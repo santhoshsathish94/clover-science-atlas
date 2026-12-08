@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.07641",
+  "md_path": "streams/materials/solved/2020-applying-the-field-emission-orthodoxy-test-to-murphy-good-plots-arxiv-2006.07641.md",
+  "md_sha256": "0c84e455bd062b55474a5b4282b0436d18dfab4d72ef3986ba414d6b4f926846",
+  "source_sha256": "05b4fd2dde32197473bf8ec7a171577121e21a9bbdc1d2b8d993c6ee6a6eae0d",
+  "canonical_title": "Applying the field emission orthodoxy test to Murphy-Good plots",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:50:13.987646+00:00"
+}
