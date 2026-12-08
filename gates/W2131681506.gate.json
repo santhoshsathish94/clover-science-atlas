@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2131681506",
+  "md_path": "streams/physics/solved/2008-fast-unfolding-of-communities-in-large-networks-w2131681506.md",
+  "md_sha256": "432b00b6507f60a7eaa0995ac3aab0a26c082aeb7937f330ba44e3918e34c9e2",
+  "source_sha256": "fa17035ecee406708ff796876474f74432c459d815bbe3142cb7c24b2d4d5330",
+  "canonical_title": "Fast unfolding of communities in large networks",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:38:55.417470+00:00"
+}
