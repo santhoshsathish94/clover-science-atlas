@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1910.07015",
+  "md_path": "streams/economics/solved/2019-dynamically-aggregating-diverse-information-arxiv-1910.07015.md",
+  "md_sha256": "1aeefc7e2f821ed6ed8c130f261e996c832531ee5858b8526b5560e541adc344",
+  "source_sha256": "7e007af3279b8b8fed3027274d48d6d68d21097761e79b63a562f0a513fec352",
+  "canonical_title": "Dynamically Aggregating Diverse Information",
+  "canonical_year": 2019,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:11:13.573513+00:00"
+}
