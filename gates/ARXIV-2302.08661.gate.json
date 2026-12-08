@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2302.08661",
+  "md_path": "streams/computer-science/solved/2023-subsampling-suffices-for-adaptive-data-analysis-arxiv-2302.08661.md",
+  "md_sha256": "c34e5e268b1c28e87b0ea0538f3d45d97eb1f6fdad4a6e7e0ca9a0be14ee112e",
+  "source_sha256": "98186c38743210105af1e311bba9a2da18da31aa30e65b89cfbb8b02d77a23a2",
+  "canonical_title": "Subsampling Suffices for Adaptive Data Analysis",
+  "canonical_year": 2023,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:16:43.364814+00:00"
+}
