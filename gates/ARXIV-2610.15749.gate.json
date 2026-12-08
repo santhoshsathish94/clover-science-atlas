@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2610.15749",
+  "md_path": "streams/physics/solved/2026-nonperturbative-optomechanics-with-thin-weakly-reflective-intracavit-arxiv-2610.15749.md",
+  "md_sha256": "c8042ce7dc8b28b0646fc1d6f605312d08fd9f891d8a897cc3bfa6eccd5bee82",
+  "source_sha256": "6156f320fb4fe654c11186bb6e385bac496c52e28979e33870b0445c76cd9b66",
+  "canonical_title": "Nonperturbative optomechanics with thin, weakly reflective intracavity dielectrics",
+  "canonical_year": 2026,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:49:22.776482+00:00"
+}
