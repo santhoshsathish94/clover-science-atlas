@@ -16,3 +16,4 @@
 - [2026-12-08 22:08 UTC] `PMC-7931819` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 40, in <module>\nAssertionError: Expected 0/0 but got genotype index 1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:09 UTC] `ARXIV-1911.07125` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a perspective/review article that surveys existing applications of ML/DL in biomedicine (digital pathology, single-cell analysi
 - [2026-12-08 22:10 UTC] `PMC-7092803` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:11 UTC] `ARXIV-2003.13655` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
