@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2160234571",
+  "md_path": "streams/medicine/solved/1985-homeostasis-model-assessment-insulin-resistance-and-cell-function-fr-w2160234571.md",
+  "md_sha256": "38148cfe29a1dfed9d3a5fa302a0f2f05cbee7558801ad84b9ecfec8870bf6c9",
+  "source_sha256": "fc39304bc5a35b76be36e9318ca16e4c3d3c2acd10577d18591f3679b3c95ef5",
+  "canonical_title": "Homeostasis model assessment: insulin resistance and ?-cell function from fasting plasma glucose and insulin concentrations in man",
+  "canonical_year": 1985,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T20:24:07.716988+00:00"
+}
