@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 21:12 UTC] `W2092188263` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
 - [2026-12-08 21:43 UTC] `ARXIV-2012.13970` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 28, in <module>\nAssertionError: Cooling effect must reduce effective temperature'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 21:50 UTC] `ARXIV-2006.07641` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-08 22:19 UTC] `ARXIV-0911.0808` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an experimental characterization study of MWCNT+5CB composites across a concentration range, reporting observed optical singula
 - [2026-12-08 22:21 UTC] `ARXIV-1811.04041` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 22:23 UTC] `ARXIV-0906.4640` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
+- [2026-12-08 22:24 UTC] `ARXIV-1004.0546` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.61', 'ungrounded_number_in_claim:0.61', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 19, in <module>\nAssertionError: Crossover failed: ind=1.900, dir=1.900'] — avoid ung
