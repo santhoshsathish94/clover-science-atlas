@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:39 UTC] `ARXIV-0904.2732` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:40 UTC] `ARXIV-2403.03491` (`rejected_triage`): eng-11 rejected (METHOD): The paper proposes a continuous-variable entanglement-assisted scheme for extending telescope baselines (s:004), but the authors themselves
 - [2026-12-08 22:40 UTC] `ARXIV-0905.2246` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:41 UTC] `W2148606196` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article. Span s:002 states "Here we review developments in this field," and s:004 confirms "This paper revi
@@ -19,3 +18,4 @@ Span s:001 identifies the claim under scrutiny (Belgiorno et a
 - [2026-12-08 22:50 UTC] `W1853767801` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:52 UTC] `ARXIV-2304.00093` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-08 23:00 UTC] `ARXIV-2109.11742` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 49, in <module>\nAssertionError: TLS 2 detuning must exceed Gamma2_low so it enters the Lorentzian tail at low T'] — avoid ungrounded glosses/untagged line
+- [2026-12-08 23:01 UTC] `ARXIV-2206.15456` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
