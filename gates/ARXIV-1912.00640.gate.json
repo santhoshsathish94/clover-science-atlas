@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1912.00640",
+  "md_path": "streams/chemistry/solved/2019-temperature-effects-on-the-ionic-conductivity-in-concentrated-alkali-arxiv-1912.00640.md",
+  "md_sha256": "0a6da0dd46b7194b91b212da7fa810ce55055ce849512a7b3fecace1d4e3be5c",
+  "source_sha256": "cc6c4d0a7df472623ff3a40b334c7e5f073f64e64c946c2bbd71deb2509c9056",
+  "canonical_title": "Temperature effects on the ionic conductivity in concentrated alkaline electrolyte solutions",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:15:29.842867+00:00"
+}
