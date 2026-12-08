@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:49 UTC] `W1910657905` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nAssertionError: Expected 1, got 3'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:49 UTC] `ARXIV-1808.00033` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey of existing interpretable ML techniques (s:002: "We provide a survey covering existing techniques"), not a
 - [2026-12-08 22:51 UTC] `W1565746575` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true', 'untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:52 UTC] `W2150593711` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:20 UTC] `ARXIV-1901.03035` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:24 UTC] `ARXIV-1811.08973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:30 UTC] `ARXIV-1810.04554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 23:37 UTC] `ARXIV-1903.03557` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
