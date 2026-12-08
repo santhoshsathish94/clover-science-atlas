@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2302.02554",
+  "md_path": "streams/materials/solved/2023-anisotropic-lattice-expansion-of-monolayer-wse2-revealed-by-ultrafas-arxiv-2302.02554.md",
+  "md_sha256": "b6b3a36ed9561051254869906a9c84fe7dbb4b02761962cd56998bfe1e7d94be",
+  "source_sha256": "e88ba900eeeb367dc36bd862fd8f2b1e68f696100a8edf392fd9398e98083d53",
+  "canonical_title": "Anisotropic Lattice Expansion of Monolayer WSe2 Revealed by Ultrafast Electron Diffraction",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:22:57.561302+00:00"
+}

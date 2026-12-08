@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:37 UTC] `W2118492507` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 22:39 UTC] `ARXIV-2402.08735` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nAssertionError: KK check failed! numerical=[ 0.29574993 -5.04
 - [2026-12-08 22:41 UTC] `ARXIV-0809.4215` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 22:44 UTC] `W2125284466` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:3'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-08 23:09 UTC] `ARXIV-2311.11276` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 54, in <module>\nAssertionError: Expected sigma(mu=0.8) > sigma(mu=0), got -0.0000 vs 0.0000', 'clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoi
 - [2026-12-08 23:09 UTC] `ARXIV-2207.05944` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 23:14 UTC] `ARXIV-2209.03460` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
+- [2026-12-08 23:22 UTC] `ARXIV-2302.02554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
