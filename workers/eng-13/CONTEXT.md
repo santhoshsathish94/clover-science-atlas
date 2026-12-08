@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:15 UTC] `PMC-4750478` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale reference data resource (the 1000 Genomes Project Phase 3), not a solved problem, discovery, mechanism, or method
 - [2026-12-08 22:16 UTC] `PMC-4402510` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
 - [2026-12-08 22:17 UTC] `PMC-4103590` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:21 UTC] `PMC-4271533` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=stochastic_or_evolutionary_search)
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-08 22:39 UTC] `PMC-3163565` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-08 22:48 UTC] `PMC-3571712` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Expected (\'ATG\', \'CCA\', \'TTT\', \'GAA\'), got (\'ATG\', \'CCA\', \'GGG\')'] — av
 - [2026-12-08 22:51 UTC] `ARXIV-1004.5048` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 22:51 UTC] `ARXIV-1011.0765` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
