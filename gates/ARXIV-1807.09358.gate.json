@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.09358",
+  "md_path": "streams/ai-solved-science/solved/2018-an-approximation-algorithm-for-risk-averse-submodular-optimization-arxiv-1807.09358.md",
+  "md_sha256": "bac1ee32a6ad018eb2a55f3b776ef2218fe5dc37d9f6c917be9b87ceaead0092",
+  "source_sha256": "7927a119bb35fdc870b0fba9956d0e126029a6feacd79161452383c9a03f4cc8",
+  "canonical_title": "An Approximation Algorithm for Risk-averse Submodular Optimization",
+  "canonical_year": 2018,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:03:49.064514+00:00"
+}
