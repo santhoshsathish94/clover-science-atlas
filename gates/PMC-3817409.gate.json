@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3817409",
+  "md_path": "streams/neuroscience/solved/2013-cerebral-organoids-model-human-brain-development-and-microcephaly-pmc-3817409.md",
+  "md_sha256": "1d2599b09d50430b07ae387bf2b10c379c3afc065a8489b60f2060a6bde76d09",
+  "source_sha256": "fd0f720fd0e3cc9618827efc13929cbe52d446375d5e02c748a5f3a16c4a03a7",
+  "canonical_title": "Cerebral organoids model human brain development and microcephaly",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:15:36.380643+00:00"
+}
