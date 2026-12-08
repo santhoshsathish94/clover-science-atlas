@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:42 UTC] `ARXIV-1704.02719` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:43 UTC] `ARXIV-1807.05676` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:46 UTC] `W1485504984` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:46 UTC] `ARXIV-1311.6349` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:55 UTC] `ARXIV-0912.4319` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:56 UTC] `ARXIV-0801.0320` (`rejected_triage`): eng-11 rejected (METHOD): The paper proposes a speculative geo-engineering concept (ANHISHA) for hurricane control and desert rainmaking via nuclear heat injection, b
 - [2026-12-08 22:56 UTC] `ARXIV-0706.4294` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly reaches tentative negative conclusions ("we have not found any" evidence, "our tentative conclusions are to doubt it").
+- [2026-12-08 22:56 UTC] `W2004529964` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a standardized vocabulary (boulder, cobble, pebble, sand, clay) for clastic sediment grain sizes. Spans s:002 and s:007 m
