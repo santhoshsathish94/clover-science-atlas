@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract strategic/incentive/identification bottleneck, exact mechanism/theorem that solved it, toy 2-player/2-variable walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
 - [2026-12-08 22:03 UTC] `ARXIV-2607.15452` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:03 UTC] `ARXIV-2609.10759` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:04 UTC] `ARXIV-2612.00556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract strategic/incentive/identification bottleneck, exact mechanism/theorem t
 - [2026-12-08 22:21 UTC] `ARXIV-2306.12667` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:21 UTC] `ARXIV-2302.06559` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The provided spans (s:001–s:008) are entirely introductory and survey-descriptive. They establish the feedback-loop context (s:001–s:002), p
 - [2026-12-08 22:23 UTC] `ARXIV-2203.07279` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
+- [2026-12-08 22:27 UTC] `ARXIV-2511.11157` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
