@@ -25,3 +25,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-08 22:06 UTC] `ARXIV-1602.03837` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:07 UTC] `ARXIV-1811.01019` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 22:07 UTC] `ARXIV-2007.04545` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
+- [2026-12-08 22:11 UTC] `ARXIV-1911.00945` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
