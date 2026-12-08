@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1709.02087",
+  "md_path": "streams/computer-science/solved/2017-sharp-bounds-for-generalized-uniformity-testing-arxiv-1709.02087.md",
+  "md_sha256": "4a01576e595a1fd89543050471c69404e7919bdc6dbe6dfaff0cd4f51077c55a",
+  "source_sha256": "6e396f8cea226f0f5bf5d07d2cc634b8ba34fa4455aa35f50d579f5f4da3bf51",
+  "canonical_title": "Sharp Bounds for Generalized Uniformity Testing",
+  "canonical_year": 2017,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:33:36.199227+00:00"
+}
