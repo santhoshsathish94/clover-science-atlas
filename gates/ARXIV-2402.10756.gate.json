@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2402.10756",
+  "md_path": "streams/computer-science/solved/2024-towards-cohesion-fairness-harmony-contrastive-regularization-in-indi-arxiv-2402.10756.md",
+  "md_sha256": "b3899254346665f16ab92333c020e8cb2e827677f48da89bd627a56f47cc3dd8",
+  "source_sha256": "d89d96daece391dcc67c77fa7d300285491b43157d0cbfbb23eef3c3a8d6ef49",
+  "canonical_title": "Towards Cohesion-Fairness Harmony: Contrastive Regularization in Individual Fair Graph Clustering",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:22:24.444523+00:00"
+}
