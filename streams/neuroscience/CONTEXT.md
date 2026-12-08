@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:08 UTC] `PMC-5708080` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:08 UTC] `PMC-4112379` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale GWAS meta-analysis that identifies 108 loci associated with schizophrenia. It does not solve a specific problem,
 - [2026-12-08 22:09 UTC] `PMC-4990127` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:12 UTC] `PMC-3777791` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -19,3 +18,4 @@
 - [2026-12-08 22:30 UTC] `PMC-3069738` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an explicit overview and citation guide for the CCP4 software suite. Span s:004 states the intent directly: "we give an overvie
 - [2026-12-08 22:33 UTC] `W2058317558` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-08 22:34 UTC] `PMC-3356448` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:34 UTC] `PMC-2593745` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
