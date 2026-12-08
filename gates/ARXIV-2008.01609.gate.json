@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2008.01609",
+  "md_path": "streams/ai-solved-science/solved/2020-exploiting-game-theory-for-analysing-justifications-arxiv-2008.01609.md",
+  "md_sha256": "af2963e685f17a7c1fafb7915e5c33a442ab512ab5901820d5e1da27f14c3865",
+  "source_sha256": "6ad40c4ec76dc8e1ee537a891efce285e97fd21866c347ce9d1360be49a0e14b",
+  "canonical_title": "Exploiting Game Theory for Analysing Justifications",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:10:42.208628+00:00"
+}
