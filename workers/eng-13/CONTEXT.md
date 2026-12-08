@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 21:20 UTC] `ARXIV-2506.01714` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): This is a review/perspective paper, not a solved problem. Spans s:002–s:004 explicitly frame the work as a "review" that "contrasts" existin
 - [2026-12-08 21:24 UTC] `ARXIV-2312.07012` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a book chapter that "thoroughly investigates the wide range of methodologies" (s:001) for inferring interaction netw
 - [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
 - [2026-12-08 21:38 UTC] `ARXIV-2103.04283` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-08 22:12 UTC] `ARXIV-1710.01236` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:15 UTC] `PMC-4750478` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale reference data resource (the 1000 Genomes Project Phase 3), not a solved problem, discovery, mechanism, or method
 - [2026-12-08 22:16 UTC] `PMC-4402510` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
+- [2026-12-08 22:17 UTC] `PMC-4103590` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
