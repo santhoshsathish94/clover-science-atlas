@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1009.4102",
+  "md_path": "streams/computer-science/solved/2010-the-lazy-flipper-map-inference-in-higher-order-graphical-models-by-d-arxiv-1009.4102.md",
+  "md_sha256": "7bcc0184a89c8a4184f67a8ceac70858f42e082e7a7eac236f5a08ead905560f",
+  "source_sha256": "55564062d258a86310b99c52a3a5ed9a75c00a00aec42ae854d5b11be9fa5e06",
+  "canonical_title": "The Lazy Flipper: MAP Inference in Higher-Order Graphical Models by Depth-limited Exhaustive Search",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:18:06.398535+00:00"
+}
