@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2303.01709",
+  "md_path": "streams/computer-science/solved/2023-streaming-algorithms-for-learning-with-experts-deterministic-versus-arxiv-2303.01709.md",
+  "md_sha256": "0038e7be817162296be10ca6b942d862c535a7cb51d7df5bd54d093541abd6be",
+  "source_sha256": "ecd3b1cf0114ed725c4aedf8c5f73ef090975c7e50cc82e1c2855ed09f08653c",
+  "canonical_title": "Streaming Algorithms for Learning with Experts: Deterministic Versus Robust",
+  "canonical_year": 2023,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:26:47.813910+00:00"
+}
