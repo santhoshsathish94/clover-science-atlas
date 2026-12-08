@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:00 UTC] `ARXIV-2109.11742` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 49, in <module>\nAssertionError: TLS 2 detuning must exceed Gamma2_low so it enters the Lorentzian tail at low T'] — avoid ungrounded glosses/untagged line
 - [2026-12-08 23:01 UTC] `ARXIV-2206.15456` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 23:02 UTC] `W2073832139` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: Excess -0.4626 is not positive; sign contradicts [s:003]'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:04 UTC] `ARXIV-2201.09517` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=spectral_or_eigen_relaxation)
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-08 23:41 UTC] `ARXIV-2302.02685` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:44 UTC] `ARXIV-2305.12215` (`rejected_triage`): eng-11 rejected (SURVEY): These spans are a transcript of lecture notes (s:001) providing an introductory overview of Loop Quantum Gravity. The content covers motivat
 - [2026-12-08 23:51 UTC] `ARXIV-2205.03309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-08 23:55 UTC] `ARXIV-2203.03505` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
