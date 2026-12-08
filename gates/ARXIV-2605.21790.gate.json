@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2605.21790",
+  "md_path": "streams/earth-climate/solved/2026-microwave-stimulated-serpentinization-of-olivine-for-geological-hydr-arxiv-2605.21790.md",
+  "md_sha256": "2545b97076e2ea419c5105b1ef71bc55741779a0d6dd5bc4ad764ffdf723e240",
+  "source_sha256": "2bc9267c78e586a880b6ebe3189abe08ff31084124f5b071631997aea7cbb1cf",
+  "canonical_title": "Microwave-Stimulated Serpentinization of Olivine for Geological Hydrogen Production",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:17:27.245094+00:00"
+}
