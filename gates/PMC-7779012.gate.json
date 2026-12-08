@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7779012",
+  "md_path": "streams/neuroscience/solved/2020-the-gene-ontology-resource-enriching-a-gold-mine-pmc-7779012.md",
+  "md_sha256": "9c529d85271174207deffdeb4b772051f53374539eb1fb4ee8ec14c7d263f627",
+  "source_sha256": "60e50fe6b034175c5dc26623946dedd026b5f93bc36b8ce4c40cab89eeb551e7",
+  "canonical_title": "The Gene Ontology resource: enriching a GOld mine",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:24:48.866879+00:00"
+}
