@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:17 UTC] `ARXIV-2605.21790` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 22:18 UTC] `ARXIV-1911.08878` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 47, in <module>\nAssertionError: Bulk density must be lower than pure rock: rho_planet=5803.4, rho_core=5513.3'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:20 UTC] `ARXIV-1910.10595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:21 UTC] `ARXIV-1805.00834` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a point-by-point rebuttal to Pauluis (2018) arguing that the term "relative entropy" is a misnomer (it is actually "exergy"), t
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:41 UTC] `ARXIV-1605.04926` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a first-cut modeling assessment, not a solved problem or established mechanism.
 The authors explicitly frame their work as "a f
 - [2026-12-08 22:42 UTC] `ARXIV-1704.02719` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:43 UTC] `ARXIV-1807.05676` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
