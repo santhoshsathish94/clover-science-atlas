@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.04682",
+  "md_path": "streams/computer-science/solved/2020-an-ensemble-approach-for-compressive-sensing-with-quantum-arxiv-2006.04682.md",
+  "md_sha256": "2192eac47d754c4b948fbc05769c09c51ed31689b5606026f1acd2e9094c4f56",
+  "source_sha256": "fe7a68cba21bb58b9ad13bfa904c0a9c70fd1ef50f846ed3bca806ac6dbfcbb0",
+  "canonical_title": "An Ensemble Approach for Compressive Sensing with Quantum",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:40:55.788811+00:00"
+}
