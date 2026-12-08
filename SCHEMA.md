@@ -1,23 +1,25 @@
-# Clover Science Atlas — Canonical `SCHEMA.md` (Single Source of Truth for All 5 Squads)
+# Clover Science Atlas — Canonical `SCHEMA.md` (v2.0)
 
-Every Engineer (`eng-00 .. eng-19`), the `0B` Deterministic Verifier (`tools/verify_distillation_0b.py`), `k3`'s Git `pre-receive` hook, and Final Reviewer (`Claude Opus 5.5`) enforce **this exact contract**. Any commit violating `SCHEMA.md` is automatically rejected before reaching `main`.
+Single source of truth enforced across all 20 Engineer forks, `verify_distillation_0b.py`, `k3` PR merge gate, and `Claude Opus 5.5` Final Review.
 
----
-
-## Contract A — Solved Breakthrough Context File (`streams/<stream>/solved/<year>-<slug>-<id>.md`)
-
-### 1. Required YAML Frontmatter (Exact Keys & Types)
+## 1. Required YAML Frontmatter
 ```yaml
 ---
-id: "<CANONICAL_ID>"                  # e.g. ARXIV-2210.04860, PMC-8371605, W2741809807
+schema_version: "2.0"
+id: "<CANONICAL_ID>"
 kind: "solved_problem"
 title: "<Exact Breakthrough Title>"
-year: 2022                            # Integer publication/breakthrough year
-streams: ["<primary-stream>"]         # 1+ of the 12 canonical stream slugs
-solved_by: "Human"                    # "Human" | "AI+Human" | "Human+Verifier"
-epistemic_status: "verified_open_source"
-verification_status: "peer_proved_or_replicated" # formally_verified | peer_proved | replicated | benchmark | clinical_rct
-source_tier: "A"                      # "A" (primary OA .tex/XML/PDF) | "B" (Nobel/Fields/Abel/Turing lecture)
+year: 2022
+streams: ["<primary-stream>"]
+solved_by: "Human"                    # Human | AI+Human | Human+Verifier
+epistemic_status: "replicated"        # proven | formally_verified | replicated | benchmark | clinical_rct
+distillation_status: "recon_passed"   # draft | span_audited | recon_passed | opus_reviewed
+source_tier: "A"
+source_sha256: "<64-hex-sha256-of-ingested-spans>"
+one_sentence_insight: "<=25 plain words stating the core winning truth with zero jargon"
+the_trick: "<The single key conceptual move that unlocked the wall>"
+counterfactual: "<What immediately breaks or blows up if you remove the_trick>"
+enabling_conditions: ["<instrument, dataset, prior lemma, or hardware that made this possible>"]
 sources:
   - id: "<CANONICAL_ID>"
     title: "<Paper Title>"
@@ -25,32 +27,35 @@ sources:
 solves: ["P-<PROBLEM_SLUG>"]
 uses: ["<mechanism-slug-1>", "<mechanism-slug-2>"]
 breaks_obstacle: ["<obstacle-slug>"]
-depends_on: []                        # Optional [{id: "...", reason: "..."}] -> triggers depth<=2 prerequisite fetch
-combines_with: []                     # Companion papers/mechanisms required for the full working solution
-operator_card:                        # DOMAIN-NOUN-FREE (no field jargon — pure structural move!)
-  before_state: "<input objects, constraints, and scale hierarchy>"
-  obstacle: "<exact formal barrier: combinatorial_blowup | ill_conditioning | missing_invariant | sequential_bottleneck | measurement_noise | non_identifiability>"
+depends_on: []
+combines_with: []
+provenance:
+  domain_engineer: "eng-XX"
+  clarity_editor: "eng-YY"
+  operator_normalizer: "eng-10"
+  faithfulness_auditor: "eng-18"
+  blind_critic: "eng-ZZ"
+operator_card:
+  operator_class: "<primary_class_from_controlled_vocab>"
+  abstract_form: "<1 sentence with ZERO domain nouns>"
+  before_state: "<input structure, constraints, and scale>"
+  obstacle: "<formal barrier broken>"
   transformation: "<what structure was mapped/lifted/factored into what>"
-  invariant_exploited: "<symmetry, conservation law, sparsity, triangle inequality, or 0B verifier exploited>"
-  cost_paid: "<tradeoff, asymptotic constant, or regime restriction paid>"
-  preconditions: "<structural conditions that MUST hold for this move to work>"
-  failure_modes: "<exact conditions where this move fails>"
+  invariant_exploited: "<symmetry, conservation law, sparsity, inequality, or 0B verifier exploited>"
+  cost_paid: "<compute, generality, accuracy, or assumption tradeoff paid>"
+  preconditions: "<structural conditions required>"
+  failure_modes: "<when this move fails>"
 ---
 ```
 
-### 2. Required 6 Plain-English Sections (Exact Headings, Zero Academic Fog, `[s:NNN]` Grounded)
-1. `## 1. What Was the Problem?` — Plain, vivid statement of what could not be computed, proved, built, or cured (understandable outside the field), citing `[s:NNN]`.
-2. `## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)` — The exact structural wall or hidden assumption that blocked earlier attempts, citing `[s:NNN]`.
-3. `## 3. What Solution Worked` — Crisp 1–2 paragraph statement of the winning move, citing `[s:NNN]`.
-4. `## 4. How & Why It Worked (Step-by-Step, Zero Noise)` — Numbered causal steps stripped of academic filler; every step MUST cite `[s:NNN]`.
-5. `## 5. Concrete Walkthrough / Core Equation` — A tiny concrete walkthrough (small numbers, 3-node graph, 1 molecule, or core equation with every symbol explained in plain words), citing `[s:NNN]`.
-6. `## 6. Verification & Where It Breaks` — How it was proven/replicated + exact boundary conditions where it fails, citing `[s:NNN]`.
+## 2. Controlled `operator_class` Vocabulary (20 Classes)
+`change_of_representation` | `duality_or_inversion` | `symmetry_or_invariant` | `decomposition_or_factorization` | `coarse_graining_or_renormalization` | `relaxation_or_convexification` | `randomization_or_hashing` | `feedback_or_homeostasis` | `sparsity_or_compression` | `dimensional_lifting` | `reduction_to_known_problem` | `search_with_exact_verifier` | `evolutionary_or_directed_selection` | `catalysis_or_barrier_lowering` | `error_correction_or_polarization` | `equivariant_message_passing` | `orthogonalization_or_debiasing` | `empirical_bayes_shrinkage` | `diagonalization_or_impossibility` | `interferometric_or_differential_sensing`
 
----
-
-## Contract B — Stage Handoff Schemas Between the 5 Specialized Squads
-- **Squads 1–3 (`Domain Specialists` `eng-00..07, 12..15`):** Emit Technical Mechanism Drafts covering Sections 1–6 with strict `[s:NNN]` span citations.
-- **Squad 4 (`Simplifiers & Operator/Graph Specialists` `eng-08..11`):** Convert the technical draft into Contract A (`SCHEMA.md`) plain English + 7-slot domain-free `operator_card` + `depends_on` / `combines_with` graph links.
-- **Squad 5 (`Independent Blind QA & Pattern Scouts` `eng-16..19`):**
-  - `eng-16..18` return strict JSON `{"clarity_score": 1..5, "reconstructed_core_move": "...", "verdict": "PASS|REVISE", "fix_needed": "..."}` from the anonymized text (score `< 4` forces revision).
-  - `eng-19` emits `patterns/candidates/<slug>.md` ONLY for operators spanning **>= 3 distinct streams**.
+## 3. Required Markdown Body Sections (Zero Academic Noise, `[s:NNN]` Anchored)
+- `## 0. One-Sentence Insight & The Trick` (Plain <=25-word insight + counterfactual)
+- `## 1. What Was the Problem?` (`[s:NNN]`)
+- `## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)` (`[s:NNN]`)
+- `## 3. What Solution Worked` (`[s:NNN]`)
+- `## 4. How & Why It Worked (Step-by-Step, Zero Noise)` (Numbered causal steps, every step citing `[s:NNN]`)
+- `## 5. Concrete Walkthrough / Core Equation` (Small worked numbers / toy case / equation with every symbol explained simply, `[s:NNN]`)
+- `## 6. Verification & Where It Breaks` (Evidence + failure boundaries + enabling conditions, `[s:NNN]`)
