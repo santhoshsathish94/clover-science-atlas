@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0907.2051",
+  "md_path": "streams/mathematics/solved/2009-slightly-improved-sum-product-estimates-in-fields-of-prime-order-arxiv-0907.2051.md",
+  "md_sha256": "43b899b97bb21c2f4c94e1b74f8b5349c752f3747ea3f930c78e880f1e7067b2",
+  "source_sha256": "c71ff8925b6f1cc8d51ba3077db7b1e6bf3cf9f1abcc8d09e0a0a2a61fc47ef1",
+  "canonical_title": "Slightly improved sum-product estimates in fields of prime order",
+  "canonical_year": 2009,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:37:37.250935+00:00"
+}
