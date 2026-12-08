@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1811.01019",
+  "md_path": "streams/physics/solved/2018-vacuum-radiation-and-frequency-mixing-in-linear-light-matter-systems-arxiv-1811.01019.md",
+  "md_sha256": "e2e741b3dcaac293d3ef12b8691791c17b570ae2ce495517aeeb109ff3ee9333",
+  "source_sha256": "900883372966bbc0536c46a0c055ae56e7d247c67ff28f299e62c51ee582ef5c",
+  "canonical_title": "Vacuum radiation and frequency-mixing in linear light-matter systems",
+  "canonical_year": 2018,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:07:32.466613+00:00"
+}
