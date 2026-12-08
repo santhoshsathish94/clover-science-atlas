@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1206.1551",
+  "md_path": "streams/mathematics/solved/2012-lattice-point-generating-functions-and-symmetric-cones-arxiv-1206.1551.md",
+  "md_sha256": "c73319b928833b5e9ee76b13a0419c7d4bf5d6e02d1fe594b541f8bbc85bca22",
+  "source_sha256": "078ffe8c7473440e5d87efce559fb4a99ba2b3f51dcd173875ed84d4661d266e",
+  "canonical_title": "Lattice Point Generating Functions and Symmetric Cones",
+  "canonical_year": 2012,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:58:24.568991+00:00"
+}
