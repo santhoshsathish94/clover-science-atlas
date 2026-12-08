@@ -43,6 +43,7 @@ import verify_distillation_0b as V0
 import verify_trusted_gate as VG
 import compile_science_graph as CG
 import clover_discovery_engine as DE
+import atlas_shm_memory as MEM
 
 QUEUE_DB = Path("/mnt/nvme1/atlas-sources/queue.sqlite3")
 ITEMS_DIR = Path("/mnt/nvme1/atlas-sources/items")
@@ -117,7 +118,7 @@ class TeamState:
                 "engineers": per_eng,
             }
         GRAPH_DIR.mkdir(parents=True, exist_ok=True)
-        tmp = STATUS_JSON.with_suffix(".tmp")
+        tmp = STATUS_JSON.with_name(f"live_team_status.{threading.get_ident()}.tmp")
         tmp.write_text(json.dumps(snap, indent=2), encoding="utf-8")
         tmp.replace(STATUS_JSON)
 
@@ -510,8 +511,8 @@ def build_markdown_v21(
         "solves": [f"P-{re.sub(r'[^a-z0-9]+', '-', canon['canonical_title'].lower()).strip('-')[:56]}"],
         "uses": [str(x) for x in (op_obj.get("uses") or [op_card["operator_class"]])[:5]],
         "breaks_obstacle": [str(x) for x in (op_obj.get("breaks_obstacle") or [fa_clean[0]["failure_class"]])[:4]],
-        "depends_on": [],
-        "combines_with": [],
+        "depends_on": op_obj.get("_verified_depends_on") or [],
+        "combines_with": op_obj.get("_verified_combines_with") or [],
         "provenance": prov,
     }
     yaml_str = yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=100).strip()
@@ -654,8 +655,14 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "```"
     )
 
+    mem_recall = MEM.recall(f"{canon['canonical_title']} {draft_body[:900]}", exclude_id=tid, top_k=5)
+    mem_ctx_block = MEM.format_memory_context_block(mem_recall)
+    recalled_valid_ids = {str(h["id"]) for h in (mem_recall.get("hits") or [])}
+    state.counters["shm_memory_recalls"] += 1
+
     op_prompt = (
         f"Title: {canon['canonical_title']} ({canon['canonical_year']}) | Stream: {stream}\n\n"
+        + (f"{mem_ctx_block}\n\n" if mem_ctx_block else "") +
         f"Distilled Body:\n{draft_body}\n\n"
         "Extract the domain-noun-free `operator_card` (Step 3) and composability `operator_interface` (Step 5) in YAML.\n"
         f"Allowed `operator_class` values (pick EXACTLY ONE): {op_classes_str}\n"
@@ -672,6 +679,14 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "  - mechanism-slug-2\n"
         "breaks_obstacle:\n"
         "  - obstacle-slug-1\n"
+        "depends_on: []\n"
+        "# Optional: ONLY if `[s:NNN]` explicitly cites/builds on a recalled Atlas node above, write:\n"
+        "# depends_on:\n"
+        "#   - id: ARXIV-XXXX.XXXXX\n"
+        "#     span: s:004\n"
+        "#     reason: Short reason grounded in span\n"
+        "combines_with: []\n"
+        "# Optional: Recalled Atlas node IDs whose operator_interface genuinely composes with this operator\n"
         "operator_interface:\n"
         "  requires:\n"
         "    - Precondition 1 required on input representation\n"
@@ -706,6 +721,22 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         f_op   = sub_ex.submit(call_yaml_role, state, "eng-10", op_prompt,   session_id=f"v21_op_{tid}",   max_tokens=1600, pool_candidates=["eng-10", "eng-09"] + list(state.fleet.eng_info.keys()))
         clar_obj, m_clar = f_clar.result()
         op_obj, m_op = f_op.result()
+
+    # Opus Guardrail: validate `depends_on` & `combines_with` strictly against recalled Atlas IDs + valid `[s:NNN]` spans!
+    valid_span_tags = {f"s:{int(sp['idx']):03d}" for sp in spans} | {f"s:{int(sp['idx'])}" for sp in spans}
+    ver_deps = []
+    for d_it in (op_obj.get("depends_on") or []):
+        if isinstance(d_it, dict) and str(d_it.get("id") or "") in recalled_valid_ids:
+            sp_tag = str(d_it.get("span") or "").strip().strip("[]")
+            if sp_tag in valid_span_tags:
+                ver_deps.append({"id": str(d_it["id"]), "span": sp_tag, "reason": _ensure_complete_sentence(str(d_it.get("reason") or "Builds on prior mechanism."))})
+    ver_comb = []
+    for c_it in (op_obj.get("combines_with") or []):
+        cid = str(c_it.get("id") if isinstance(c_it, dict) else c_it).strip()
+        if cid in recalled_valid_ids and cid not in ver_comb:
+            ver_comb.append(cid)
+    op_obj["_verified_depends_on"] = ver_deps[:4]
+    op_obj["_verified_combines_with"] = ver_comb[:4]
 
     prov = {
         "domain_engineer": {"role": dom_eid, "exec_on": m_dom["exec_eid"], "box": m_dom["gpu_box"], "port": m_dom["gpu_port"], "tok_s": m_dom["decode_tok_s"]},
@@ -1018,7 +1049,7 @@ def main() -> None:
     def tunnel_and_publisher_loop() -> None:
         while not state.stop_event.is_set():
             # Auto-respawn any dead SSH tunnel
-            for idx_b, b in enumerate(P.BOXES):
+            for idx_b, b in enumerate(getattr(P, 'BOXES', [])):
                 if idx_b < len(fleet._tunnels) and fleet._tunnels[idx_b].poll() is not None:
                     host, sport, lbase = b["host"], b["ssh_port"], b["local_port_base"]
                     fwd_args = ["ssh", "-n", "-i", P.SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=2", "-N"]

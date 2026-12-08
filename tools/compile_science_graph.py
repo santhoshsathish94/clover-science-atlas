@@ -8,6 +8,7 @@ from __future__ import annotations
 
 import hashlib
 import json
+import os
 import re
 import sqlite3
 import subprocess
@@ -318,9 +319,15 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
 
         for dep in (meta.get("depends_on") or []):
             if isinstance(dep, dict) and dep.get("id"):
-                edge_rows.add((nid, "DEPENDS_ON", str(dep["id"]).strip(), json.dumps({"reason": dep.get("reason", "")})))
+                edge_rows.add((nid, "DEPENDS_ON", str(dep["id"]).strip(), json.dumps({"reason": dep.get("reason", ""), "span": dep.get("span", "")})))
             elif isinstance(dep, str) and dep.strip():
                 edge_rows.add((nid, "DEPENDS_ON", dep.strip(), "{}"))
+
+        for cw in (meta.get("combines_with") or []):
+            if isinstance(cw, dict) and cw.get("id"):
+                edge_rows.add((nid, "COMBINES_WITH", str(cw["id"]).strip(), json.dumps({"reason": cw.get("reason", "")})))
+            elif isinstance(cw, str) and cw.strip():
+                edge_rows.add((nid, "COMBINES_WITH", cw.strip(), "{}"))
 
         for src_p in (meta.get("sources") or []):
             if isinstance(src_p, dict) and src_p.get("id"):
@@ -396,6 +403,11 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
     if final_db.exists():
         final_db.unlink()
     tmp_db.rename(final_db)
+    shm_dir = Path("/dev/shm/clover-memory")
+    shm_dir.mkdir(parents=True, exist_ok=True)
+    shm_tmp = shm_dir / f"science_graph.{os.getpid()}.tmp.sqlite3"
+    __import__("shutil").copy2(final_db, shm_tmp)
+    shm_tmp.replace(shm_dir / "science_graph.sqlite3")
 
     manifest = {
         "schema_version": SCHEMA["schema_version"],
