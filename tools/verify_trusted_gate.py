@@ -13,7 +13,12 @@ import re
 import subprocess
 import sys
 import urllib.parse
+import threading
+import time
 import urllib.request
+
+_API_LOCK = threading.Lock()
+_LAST_ARXIV_TS = 0.0
 import xml.etree.ElementTree as ET
 from difflib import SequenceMatcher
 from pathlib import Path
@@ -62,7 +67,7 @@ def _reconstruct_openalex_abstract(inv: dict[str, list[int]] | None) -> str:
     return " ".join(pos_to_w[k] for k in sorted(pos_to_w))
 
 
-def fetch_canonical_metadata(item_id: str, force: bool = False) -> dict[str, Any]:
+def _fetch_canonical_uncached(item_id: str, force: bool = False) -> dict[str, Any]:
     CANON_META_DIR.mkdir(parents=True, exist_ok=True)
     cache_p = CANON_META_DIR / f"{item_id}.json"
     if cache_p.is_file() and not force:
@@ -377,3 +382,26 @@ if __name__ == "__main__":
     res = verify_four_pillars(mp, triage_result=tri, auditor_result=aud, critic_result=crit, write_seal=False)
     print(json.dumps(res, indent=2))
     sys.exit(0 if res["passed"] else 1)
+
+
+_META_LOCK = __import__("threading").Lock()
+_LAST_NET_CALL = 0.0
+
+def fetch_canonical_metadata(item_id: str, force: bool = False) -> dict[str, Any]:
+    global _LAST_NET_CALL
+    cache_p = CANON_META_DIR / f"{item_id}.json"
+    if cache_p.is_file() and not force:
+        return json.loads(cache_p.read_text(encoding="utf-8"))
+    with _META_LOCK:
+        if cache_p.is_file() and not force:
+            return json.loads(cache_p.read_text(encoding="utf-8"))
+        for attempt in range(3):
+            dt_wait = 0.36 - (__import__("time").time() - _LAST_NET_CALL)
+            if dt_wait > 0:
+                __import__("time").sleep(dt_wait)
+            _LAST_NET_CALL = __import__("time").time()
+            try:
+                return _fetch_canonical_uncached(item_id, force=force)
+            except Exception:
+                __import__("time").sleep(0.8 * (attempt + 1))
+        return {"id": item_id, "fetched": False}
