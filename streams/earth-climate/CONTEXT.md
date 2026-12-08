@@ -8,3 +8,4 @@
 - [2026-12-08 21:13 UTC] `W1631559605` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-08 21:31 UTC] `ARXIV-1808.03975` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 21:48 UTC] `ARXIV-2602.05083` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 21:50 UTC] `ARXIV-1805.10849` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)

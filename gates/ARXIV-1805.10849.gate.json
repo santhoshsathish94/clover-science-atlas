@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1805.10849",
+  "md_path": "streams/earth-climate/solved/2018-energy-transport-due-to-pressure-diffusion-enhanced-by-helicity-and-arxiv-1805.10849.md",
+  "md_sha256": "de1f2846f39bab883dc22296af71ffaef65474832c70ecce4f8bbd8224ec5da5",
+  "source_sha256": "e3dfb210ef6486639c478bfd1a0309e2a453d7664e32902b935e38957bb0a574",
+  "canonical_title": "Energy transport due to pressure diffusion enhanced by helicity and system rotation in inhomogeneous turbulence",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:50:21.363951+00:00"
+}
