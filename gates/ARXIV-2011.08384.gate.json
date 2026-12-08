@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2011.08384",
+  "md_path": "streams/computer-science/solved/2020-optimal-sub-gaussian-mean-estimation-in-mathbb-r-arxiv-2011.08384.md",
+  "md_sha256": "4747aea87f471df9328131deb024106b3617cc694fb12b4ff81b31d5f740c2d7",
+  "source_sha256": "c4da56066b5ddadc44c2f698fe7f1b830c6e8b394a49ead569b5aeb9b4ff609e",
+  "canonical_title": "Optimal Sub-Gaussian Mean Estimation in $\\mathbb{R}$",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:20:53.721569+00:00"
+}
