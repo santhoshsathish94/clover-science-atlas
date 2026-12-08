@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 20:36 UTC] `W2105685140` (`rejected_triage`): eng-11 rejected (SURVEY): The abstract (s:003) explicitly states "This article reviews the basic theoretical aspects of graphene," covering a broad range of topics (D
 - [2026-12-08 20:42 UTC] `W2078792724` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/perspective article ("This review analyses recent trends in graphene research and applications, and attempt
 - [2026-12-08 21:12 UTC] `W2092188263` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-08 22:15 UTC] `ARXIV-1807.08802` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: Susceptibility mismatch! Got: -V*e**2*k_F/(6*pi**2*c**2*m), Expected: -V*e**2*k_F/(12*pi**2*c**2*m)'] — avoid ungrounded g
 - [2026-12-08 22:15 UTC] `ARXIV-1812.11265` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-08 22:19 UTC] `ARXIV-0911.0808` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an experimental characterization study of MWCNT+5CB composites across a concentration range, reporting observed optical singula
+- [2026-12-08 22:21 UTC] `ARXIV-1811.04041` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)

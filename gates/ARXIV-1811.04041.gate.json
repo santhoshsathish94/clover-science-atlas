@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1811.04041",
+  "md_path": "streams/materials/solved/2018-two-dimensional-hybrid-perovskites-sustaining-strong-polariton-inter-arxiv-1811.04041.md",
+  "md_sha256": "835005b7d6a46719a2111dfa3f7ce29ab64691a494cea5dd2c029728fe1d39e0",
+  "source_sha256": "b2c1670b2d032274bc34ae3881ef69e4210b5661d443f5d3b560b21dc7012fe6",
+  "canonical_title": "Two-Dimensional hybrid perovskites sustaining strong polariton interactions at room temperature",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:21:38.114952+00:00"
+}
