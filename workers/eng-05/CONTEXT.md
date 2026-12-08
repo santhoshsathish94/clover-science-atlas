@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:25 UTC] `ARXIV-1009.4598` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:26 UTC] `ARXIV-1807.10932` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 47, in <module>\nAssertionError: Mismatch: numerical=[-1.31763503 -0.88143031  0.88143031  1.31763503], analytical=[-1.26176922 -0.95969781  0'] — avoid un
 - [2026-12-08 22:27 UTC] `ARXIV-1007.3759` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:29 UTC] `ARXIV-0904.2617` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-08 22:44 UTC] `W2125284466` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:3'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:45 UTC] `ARXIV-2303.14554` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 34, in <module>\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?
 - [2026-12-08 22:45 UTC] `ARXIV-2310.14202` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-08 22:47 UTC] `W2122765624` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)

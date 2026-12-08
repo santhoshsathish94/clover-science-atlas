@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2122765624",
+  "md_path": "streams/materials/solved/2000-negative-refraction-makes-a-perfect-lens-w2122765624.md",
+  "md_sha256": "0cd5bdb91d353443d8fc045e5581eab9ebe3a55030f582f15b6c7e70578a4ef1",
+  "source_sha256": "5b7e01a88b931c31698fb4c286f1233f7e9547dfe594ff9bf81fa3d68dcfb074",
+  "canonical_title": "Negative Refraction Makes a Perfect Lens",
+  "canonical_year": 2000,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:47:43.351517+00:00"
+}
