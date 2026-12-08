@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 20:46 UTC] `ARXIV-2301.06878` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 20:50 UTC] `W3001118548` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a prospective descriptive case series of 41 laboratory-confirmed 2019-nCoV patients in Wuhan. It reports epidemiological, clin
 - [2026-12-08 21:03 UTC] `W3009885589` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a retrospective observational cohort study describing the clinical course, risk factors for mortality, and viral shedding dyna
 - [2026-12-08 21:06 UTC] `W3008827533` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale descriptive epidemiological study reporting clinical characteristics (symptoms, radiologic findings, lab results
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-08 22:04 UTC] `PMC-7095418` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:04 UTC] `PMC-6227754` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale systematic estimation exercise (GBD 2017) that compiles incidence, prevalence, and YLD estimates for 354 disease
 - [2026-12-08 22:08 UTC] `PMC-5062054` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:09 UTC] `PMC-6323986` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
