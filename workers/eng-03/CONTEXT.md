@@ -11,3 +11,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 
 ## Your Specific Role & Quality Bar
 Extract strategic/incentive/identification bottleneck, exact mechanism/theorem that solved it, toy 2-player/2-variable walkthrough, and `[s:NNN]` anchors.
+
+## Live Empirical Growth Log
+- [2026-12-08 20:38 UTC] `ARXIV-2605.22865` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
