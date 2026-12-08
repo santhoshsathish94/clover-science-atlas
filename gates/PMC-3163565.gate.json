@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3163565",
+  "md_path": "streams/biology-genetics/solved/2011-rsem-accurate-transcript-quantification-from-rna-seq-data-with-or-wi-pmc-3163565.md",
+  "md_sha256": "4e673f6621223ef51c8b80786c1463714dc5f7fdc69497e5ef79293d31f6655c",
+  "source_sha256": "58a0227d5d673e39f190570b5b1a4107f9e577a54459fe6dcda7ee0624c38e00",
+  "canonical_title": "RSEM: accurate transcript quantification from RNA-Seq data with or without a reference genome",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:39:24.822902+00:00"
+}
