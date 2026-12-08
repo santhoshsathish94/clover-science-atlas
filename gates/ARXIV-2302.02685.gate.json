@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2302.02685",
+  "md_path": "streams/physics/solved/2023-electromagnetic-vacuum-stresses-and-energy-fluxes-induced-by-a-cosmi-arxiv-2302.02685.md",
+  "md_sha256": "678f8b653c8a182397ac7f464ae083a2d41e5993471129c8a8e704679387a0be",
+  "source_sha256": "b238af0e75dbe8edff5f5a5e19d718d5ead15e1164473a6fd33615a9dc086403",
+  "canonical_title": "Electromagnetic vacuum stresses and energy fluxes induced by a cosmic string in de Sitter spacetime",
+  "canonical_year": 2023,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:41:30.841451+00:00"
+}
