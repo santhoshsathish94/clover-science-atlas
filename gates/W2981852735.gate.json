@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2981852735",
+  "md_path": "streams/computer-science/solved/2019-exploring-the-limits-of-transfer-learning-with-a-unified-text-to-tex-w2981852735.md",
+  "md_sha256": "622a15b172717626e27bd9d7dcf62cf6e775e2b8a7099c8bd41349ad3e7a53de",
+  "source_sha256": "02ff7217292148506530bdfcd8c5d794edd471b907a723f9a1a40bb3d596c9f2",
+  "canonical_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T20:26:54.392668+00:00"
+}
