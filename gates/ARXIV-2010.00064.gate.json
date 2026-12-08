@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.00064",
+  "md_path": "streams/computer-science/solved/2020-linear-sample-learning-of-low-rank-distributions-arxiv-2010.00064.md",
+  "md_sha256": "3d767db789e7106dbfb7897bd37ec9c312ea7bcb8d49a2c0675a00de93db0e7a",
+  "source_sha256": "ae5af8c05aafbe542cb3dced771df140bd7ed72d3989840466bba53be83f4b33",
+  "canonical_title": "Linear-Sample Learning of Low-Rank Distributions",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:45:46.569303+00:00"
+}
