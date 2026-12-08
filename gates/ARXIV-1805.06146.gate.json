@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1805.06146",
+  "md_path": "streams/ai-solved-science/solved/2018-optimized-computation-offloading-performance-in-virtual-edge-computi-arxiv-1805.06146.md",
+  "md_sha256": "d015bc0c6a3d86eb3670f1db39a31fdb841e5c60758fe0f9422b00748ebce235",
+  "source_sha256": "bb298316afd265fb83db8dee6670e4323d90d2765ccbd9eeeaa8c0b9ffabf928",
+  "canonical_title": "Optimized Computation Offloading Performance in Virtual Edge Computing Systems via Deep Reinforcement Learning",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:51:25.939397+00:00"
+}
