@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.04554",
+  "md_path": "streams/ai-solved-science/solved/2018-interpreting-winograd-schemas-via-the-sp-theory-of-intelligence-and-arxiv-1810.04554.md",
+  "md_sha256": "591401b014e016a5c8fe0265646883575b1f863cd9b10e77ca181117107a057a",
+  "source_sha256": "402ff70771e2b28f9305de74ca53aa212172a201bf44d3c475fbc065aad8c48b",
+  "canonical_title": "Interpreting Winograd Schemas Via the SP Theory of Intelligence and Its Realisation in the SP Computer Model",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:30:00.186695+00:00"
+}
