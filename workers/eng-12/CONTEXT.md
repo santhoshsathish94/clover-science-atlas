@@ -19,3 +19,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-08 21:48 UTC] `ARXIV-2006.00504` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper reports a large curated dataset of 4,466 transition-state and 143,200 reactant-complex geometries and energies for competing E2 an
 - [2026-12-08 21:50 UTC] `ARXIV-2006.00136` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=stochastic_or_low_rank_projection)
 - [2026-12-08 21:50 UTC] `ARXIV-2212.12201` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-08 21:51 UTC] `ARXIV-2208.14033` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!

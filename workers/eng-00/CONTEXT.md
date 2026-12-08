@@ -18,3 +18,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
 - [2026-12-08 21:49 UTC] `ARXIV-2110.07556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:50 UTC] `ARXIV-2510.18414` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-08 21:51 UTC] `ARXIV-2311.07078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)

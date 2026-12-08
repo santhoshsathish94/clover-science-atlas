@@ -9,3 +9,4 @@
 - [2026-12-08 21:30 UTC] `W2774486220` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 63, in <module>\nAssertionError: Satterthwaite df should equal exact df in balanced case'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 21:49 UTC] `ARXIV-2110.07556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:50 UTC] `ARXIV-2510.18414` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-08 21:51 UTC] `ARXIV-2311.07078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)

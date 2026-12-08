@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2311.07078",
+  "md_path": "streams/mathematics/solved/2023-the-distribution-of-sandpile-groups-of-random-graphs-with-their-pair-arxiv-2311.07078.md",
+  "md_sha256": "f3cdbc944d95f88686ca02836990c18074403829d8f7c2bb2587fbacd6b6e72a",
+  "source_sha256": "5611f484c065c15e4280168a001c7a4f75dfe7c4eccadd971e9b27ba80b090b7",
+  "canonical_title": "The Distribution of Sandpile Groups of Random Graphs with their Pairings",
+  "canonical_year": 2023,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:51:16.303081+00:00"
+}
