@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1103.3099",
+  "md_path": "streams/engineering/solved/2011-optimal-power-cost-management-using-stored-energy-in-data-centers-arxiv-1103.3099.md",
+  "md_sha256": "d5e030e600baa4dc69ee18ed9b0a81cc0a328bc10085a3020979d2eea0354907",
+  "source_sha256": "4f9af1eacb2b9deab68d1a337ffeb0d5b3d8f74b364c920e02fca14bfdbb65ca",
+  "canonical_title": "Optimal Power Cost Management Using Stored Energy in Data Centers",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:53:24.730731+00:00"
+}
