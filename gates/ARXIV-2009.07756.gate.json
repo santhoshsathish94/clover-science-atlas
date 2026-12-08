@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2009.07756",
+  "md_path": "streams/ai-solved-science/solved/2020-exploring-bayesian-surprise-to-prevent-overfitting-and-to-predict-mo-arxiv-2009.07756.md",
+  "md_sha256": "68579e05ac50b1281609f1186840f0267cb5916b03e1d687a9e1e48e51eddfa6",
+  "source_sha256": "2361313e3be8fb45319620212e6622d839f86aba924935d79ac8c195460cf6fe",
+  "canonical_title": "Exploring Bayesian Surprise to Prevent Overfitting and to Predict Model Performance in Non-Intrusive Load Monitoring",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:28:09.325568+00:00"
+}
