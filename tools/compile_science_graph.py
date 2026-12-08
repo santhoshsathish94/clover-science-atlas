@@ -339,36 +339,48 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
                 )
                 edge_rows.add((pid, "SOLVES", nid, "{}"))
 
-    # Populate `hypotheses` table (`candidate_analogy` by default; NEVER trusted `edges`!)
+    # Populate `hypotheses` table: calibrated threshold >= 0.19 (above refuted H2=0.18 & ResNet-T5=0.03) + top-5 per node -> `candidate_analogy`; weaker pairs stored as `pruned_low_signal` for auditability!
     candidate_hypotheses = 0
+    per_node_cand_count: dict[str, int] = defaultdict(int)
+    scored_pairs: list[tuple[float, str, dict[str, Any], dict[str, Any], dict[str, float]]] = []
     for op_cls, recs in sorted(op_class_to_records.items()):
+        if op_cls == "unclassified_novel":
+            continue
         for i in range(len(recs)):
             for j in range(i + 1, len(recs)):
                 a, b = recs[i], recs[j]
                 if a["stream"] == b["stream"]:
                     continue
                 lo, hi = (a, b) if a["id"] < b["id"] else (b, a)
-                hid = f"HYP-{lo['id']}__{hi['id']}"
                 score, per_slot = _slot_alignment_score(lo["operator_card"], hi["operator_card"])
-                conn.execute(
-                    "INSERT OR REPLACE INTO hypotheses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
-                    (
-                        hid,
-                        f"Candidate {op_cls} analogy: {lo['stream']} ({lo['id']}) <-> {hi['stream']} ({hi['id']})",
-                        json.dumps([lo["id"], hi["id"]]),
-                        json.dumps([lo["stream"], hi["stream"]]),
-                        op_cls,
-                        json.dumps(per_slot),
-                        score,
-                        "Requires independent mathematical/simulation verification before promotion.",
-                        "Run tools/clover_discovery_engine.py --test-hypothesis " + hid,
-                        "{}",
-                        "{}",
-                        "unverified_label_and_slot_overlap",
-                        "candidate_analogy",
-                    ),
-                )
-                candidate_hypotheses += 1
+                scored_pairs.append((score, op_cls, lo, hi, per_slot))
+    scored_pairs.sort(key=lambda x: x[0], reverse=True)
+    for score, op_cls, lo, hi, per_slot in scored_pairs:
+        hid = f"HYP-{lo['id']}__{hi['id']}"
+        is_cand = (score >= 0.19 and per_node_cand_count[lo["id"]] < 5 and per_node_cand_count[hi["id"]] < 5)
+        st_lbl = "candidate_analogy" if is_cand else "pruned_low_signal"
+        if is_cand:
+            per_node_cand_count[lo["id"]] += 1
+            per_node_cand_count[hi["id"]] += 1
+            candidate_hypotheses += 1
+        conn.execute(
+            "INSERT OR REPLACE INTO hypotheses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                hid,
+                f"Candidate {op_cls} analogy: {lo['stream']} ({lo['id']}) <-> {hi['stream']} ({hi['id']})",
+                json.dumps([lo["id"], hi["id"]]),
+                json.dumps([lo["stream"], hi["stream"]]),
+                op_cls,
+                json.dumps(per_slot),
+                score,
+                "Requires independent mathematical/simulation verification before promotion.",
+                "Run tools/clover_discovery_engine.py --test-hypothesis " + hid,
+                "{}",
+                "{}",
+                "slot_aligned_candidate" if is_cand else "below_0.19_or_top5_cap",
+                st_lbl,
+            ),
+        )
 
     # Load any explicitly tested/confirmed/refuted hypotheses & test logs from `gates/tested_hypotheses.json`
     tested_file = gates_dir / "tested_hypotheses.json"
@@ -397,7 +409,7 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
     n_nodes = conn.execute("SELECT COUNT(*) FROM nodes").fetchone()[0]
     n_edges = conn.execute("SELECT COUNT(*) FROM edges").fetchone()[0]
     n_failed = conn.execute("SELECT COUNT(*) FROM failed_attempts").fetchone()[0]
-    n_hyps = conn.execute("SELECT COUNT(*) FROM hypotheses").fetchone()[0]
+    n_hyps = conn.execute("SELECT COUNT(*) FROM hypotheses WHERE status != 'pruned_low_signal'").fetchone()[0]
     conn.close()
 
     if final_db.exists():

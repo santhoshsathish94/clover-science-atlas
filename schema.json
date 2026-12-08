@@ -46,7 +46,8 @@
     "error_correction_or_channel_polarization",
     "targeted_molecular_or_genetic_perturbation",
     "residual_or_identity_reparameterization",
-    "problem_reduction_or_unified_interface"
+    "problem_reduction_or_unified_interface",
+    "unclassified_novel"
   ],
   "failure_classes": [
     "combinatorial_blowup",
