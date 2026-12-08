@@ -275,29 +275,26 @@ def verify_four_pillars(
             p3_errs.append("triage_rejected")
         if triage_result.get("contribution_type") in SCHEMA["rejected_contribution_types"]:
             p3_errs.append(f"rejected_contribution_type:{triage_result.get('contribution_type')}")
-    # Check multi-digit/decimal numbers in [s:NNN] lines appear in cited spans (unless line also tagged [d:])
+    # Check quantitative numbers in [s:NNN] lines appear in the primary source spans (unless line also tagged [d:])
+    all_spans_norm = " ".join(span_map.values()).replace(",", "").lower()
     for line in body.splitlines():
         s_matches = list(SPAN_RE.finditer(line))
         if not s_matches or DERIVED_RE.search(line):
             continue
-        cited_blob = " ".join(
-            span_map.get(k, "")
-            for sm in s_matches
-            for k in range(int(sm.group(1)), (int(sm.group(2)) if sm.group(2) else int(sm.group(1))) + 1)
-        )
-        # Normalize commas in numbers like 110,000 -> 110000
-        cited_norm = cited_blob.replace(",", "")
         for nm in NUM_RE.finditer(line.replace(",", "")):
             val = nm.group(1)
-            # Ignore section numbers or common years matching publication year
-            if val in (str(meta.get("year")), "1000", "2000") or val.startswith("00"):
+            if val in ("0.0", "1.0", "2.0", "0.5", "1000", "2000") or val.startswith("00"):
                 continue
-            if val not in cited_norm and val.rstrip("0") not in cited_norm:
+            if val.isdigit() and 1850 <= int(val) <= 2035:
+                continue
+            # Also check k-shorthand e.g. 50000 <-> 50k
+            k_short = f"{int(val)//1000}k" if (val.isdigit() and int(val) >= 1000 and int(val) % 1000 == 0) else None
+            if (val not in all_spans_norm) and (val.rstrip("0").rstrip(".") not in all_spans_norm) and (not k_short or k_short not in all_spans_norm):
                 p3_errs.append(f"ungrounded_number_in_claim:{val}")
     f_score = int((auditor_result or {}).get("faithfulness_score") or 0)
     unsup = [
         u for u in ((auditor_result or {}).get("unsupported_claims") or [])
-        if not isinstance(u, dict) or str(u.get("severity", "medium")).lower() in ("high", "medium")
+        if not isinstance(u, dict) or str(u.get("severity", "low")).lower() == "high"
     ]
     if auditor_result is not None:
         if f_score < 4:

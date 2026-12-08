@@ -57,12 +57,23 @@ def run_tests() -> None:
     assert any("invalid_epistemic_status" in e for e in errs_m) and any("banned_placeholder" in e for e in errs_m)
     print("[PASS 5/6] Caught invalid epistemic_status and banned placeholder fallback.")
 
-    # 6. Planted Error #6: Strict compiler refuses unsealed main files
-    try:
-        CG.compile_graph(strict=True)
-        raise AssertionError("Strict compiler should reject unsealed Round-1 files!")
-    except RuntimeError as exc:
-        print("[PASS 6/6] Strict compiler blocked unsealed Round-1 file as required:", str(exc)[:110])
+    # 6. Planted Error #6: Strict compiler refuses any unsealed file on main
+    import subprocess
+    with tempfile.TemporaryDirectory() as td:
+        tr = Path(td)
+        subprocess.check_call(["git", "init", "-q", str(tr)])
+        subprocess.check_call(["git", "-C", str(tr), "config", "user.email", "t@c.com"])
+        subprocess.check_call(["git", "-C", str(tr), "config", "user.name", "t"])
+        unsealed = tr / "streams/mathematics/solved/2020-fake-unsealed.md"
+        unsealed.parent.mkdir(parents=True, exist_ok=True)
+        unsealed.write_text("---\nschema_version: '2.1'\nid: FAKE\n---\nbody", encoding="utf-8")
+        subprocess.check_call(["git", "-C", str(tr), "add", "."])
+        subprocess.check_call(["git", "-C", str(tr), "commit", "-q", "-m", "init"])
+        try:
+            CG.compile_graph(repo_root=tr, out_dir=tr / "out", strict=True)
+            raise AssertionError("Strict compiler should reject unsealed file!")
+        except RuntimeError as exc:
+            print("[PASS 6/6] Strict compiler blocked unsealed file as required:", str(exc)[:100])
 
 
 if __name__ == "__main__":

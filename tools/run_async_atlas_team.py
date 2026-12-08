@@ -170,7 +170,8 @@ def call_role(
         exec_eid = healthy_cands[0] if healthy_cands else state.fleet.pick_specialist([], state.fleet.healthy_engineers())
 
     info = state.fleet.eng_info[exec_eid]
-    state.fleet.refresh_box_key_if_needed(exec_eid)
+    if not info.get("gw_key"):
+        state.fleet.refresh_box_key_if_needed(exec_eid)
     hdrs = {
         "Content-Type": "application/json",
         "X-Clover-Owner": role_eid,
@@ -533,7 +534,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "  Concise reason grounded in spans.\n"
         "```"
     )
-    tri, m_tri = call_yaml_role(state, "eng-11", tri_prompt, session_id=f"v21_tri_{tid}", max_tokens=500, pool_candidates=["eng-11"])
+    tri, m_tri = call_yaml_role(state, "eng-11", tri_prompt, session_id=f"v21_tri_{tid}", max_tokens=500, pool_candidates=["eng-11", "eng-09", "eng-17"] + state.fleet.healthy_engineers())
     if not tri.get("accept") or str(tri.get("contribution_type") or "").upper() in V0.SCHEMA["rejected_contribution_types"]:
         with state.db_lock:
             conn = sqlite3.connect(str(QUEUE_DB))
@@ -682,8 +683,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     )
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as sub_ex:
-        f_clar = sub_ex.submit(call_yaml_role, state, "eng-08", clar_prompt, session_id=f"v21_clar_{tid}", max_tokens=1600, pool_candidates=["eng-08", "eng-09"])
-        f_op   = sub_ex.submit(call_yaml_role, state, "eng-10", op_prompt,   session_id=f"v21_op_{tid}",   max_tokens=1600, pool_candidates=["eng-10"])
+        f_clar = sub_ex.submit(call_yaml_role, state, "eng-08", clar_prompt, session_id=f"v21_clar_{tid}", max_tokens=1600, pool_candidates=["eng-08", "eng-09"] + state.fleet.healthy_engineers())
+        f_op   = sub_ex.submit(call_yaml_role, state, "eng-10", op_prompt,   session_id=f"v21_op_{tid}",   max_tokens=1600, pool_candidates=["eng-10", "eng-09"] + state.fleet.healthy_engineers())
         clar_obj, m_clar = f_clar.result()
         op_obj, m_op = f_op.result()
 
@@ -703,6 +704,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     )
     staging_sha = push_to_fork_and_staging(state, dom_eid, rel_md, staged_md, f"stage({stream}): {tid} by {dom_eid}")
     state.counters["staged"] += 1
+    print(f"[STAGED] {stream:18s} | {tid:16s} | by {dom_eid} -> staging@{staging_sha[:8]}", flush=True)
 
     revisions_used = 0
     gate_res: dict[str, Any] = {}
@@ -739,8 +741,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             "```"
         )
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as gate_ex:
-            f_aud  = gate_ex.submit(call_yaml_role, state, "eng-18", aud_prompt,  session_id=f"v21_aud_{tid}_r{rev_round}",  max_tokens=2600, reasoning_effort="low", pool_candidates=["eng-18"])
-            f_crit = gate_ex.submit(call_yaml_role, state, "eng-16", crit_prompt, session_id=f"v21_crit_{tid}_r{rev_round}", max_tokens=1000, pool_candidates=["eng-16", "eng-17"])
+            f_aud  = gate_ex.submit(call_yaml_role, state, "eng-18", aud_prompt,  session_id=f"v21_aud_{tid}_r{rev_round}",  max_tokens=3200, reasoning_effort="low", pool_candidates=["eng-18", "eng-17", "eng-09", "eng-11"] + state.fleet.healthy_engineers())
+            f_crit = gate_ex.submit(call_yaml_role, state, "eng-16", crit_prompt, session_id=f"v21_crit_{tid}_r{rev_round}", max_tokens=1000, pool_candidates=["eng-16", "eng-17"] + state.fleet.healthy_engineers())
             aud_obj, m_aud = f_aud.result()
             crit_obj, m_crit = f_crit.result()
 
@@ -763,6 +765,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 write_seal=False,
             )
 
+        print(f"[AUDIT r={rev_round}] {stream:18s} | {tid:16s} | aud_on={m_aud['exec_eid']} faith={gate_res['auditor_score']} clar={gate_res['critic_score']} passed={gate_res['passed']} errs={gate_res['errors'][:3]}", flush=True)
         if gate_res["passed"]:
             gate_res["md_path"] = rel_md
             gate_rel = f"gates/{tid}.gate.json"
@@ -772,6 +775,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
                 state, dom_eid, rel_md, candidate_trusted_md, gate_rel, json.dumps(gate_res, indent=2) + "\n",
                 f"feat({stream}): promote 4-pillar trusted {tid} ({canon['canonical_title'][:54]})\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
             )
+            print(f"[PROMOTED ✅] {stream:18s} | {tid:16s} | main@{main_sha[:8]} | trusted_files={manifest['trusted_distilled_files']} | nodes={manifest['total_graph_nodes']}", flush=True)
             with state.db_lock:
                 conn = sqlite3.connect(str(QUEUE_DB))
                 conn.execute("UPDATE tasks SET status='trusted' WHERE id=?", (tid,))
