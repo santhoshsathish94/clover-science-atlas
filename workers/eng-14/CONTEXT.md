@@ -25,3 +25,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-08 21:36 UTC] `PMC-7092819` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale descriptive epidemiological study reporting clinical characteristics (symptoms, radiologic findings, lab results
 - [2026-12-08 21:47 UTC] `PMC-7135076` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a retrospective, single-centre descriptive study of 99 confirmed 2019-nCoV cases at Wuhan Jinyintan Hospital. It reports epide
 - [2026-12-08 22:04 UTC] `PMC-7745181` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-08 22:04 UTC] `PMC-7095418` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
