@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:53 UTC] `W1969360633` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:53 UTC] `ARXIV-1510.06354` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:54 UTC] `ARXIV-1503.04365` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:55 UTC] `ARXIV-1910.06644` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:14 UTC] `ARXIV-2404.17650` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:15 UTC] `ARXIV-0706.0687` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:16 UTC] `W1986113254` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
+- [2026-12-08 23:16 UTC] `W1978890358` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)

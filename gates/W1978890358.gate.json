@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1978890358",
+  "md_path": "streams/chemistry/solved/1995-palladium-catalyzed-cross-coupling-reactions-of-organoboron-compound-w1978890358.md",
+  "md_sha256": "2435f64acbcda0a65eba53e3e2f9dbce98b3b75838b80e7e1fc39e3d64356104",
+  "source_sha256": "99c9a0f1324b41be06804124e49777124ddf43b95fb8251bcb70b57ac133fd4b",
+  "canonical_title": "Palladium-Catalyzed Cross-Coupling Reactions of Organoboron Compounds",
+  "canonical_year": 1995,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:16:25.876875+00:00"
+}
