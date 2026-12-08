@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2609.10759",
+  "md_path": "streams/economics/solved/2026-where-should-society-draw-the-line-a-social-choice-approach-to-colle-arxiv-2609.10759.md",
+  "md_sha256": "bde8eeb9b3258d139f7a20d1c29e3e51286d683239a6d88fa4ada0ba8e9ec545",
+  "source_sha256": "554983335db6053c732832d7e2c87a030194c9925dd6f660b1b7da9293a6783c",
+  "canonical_title": "Where Should Society Draw the Line? A Social Choice Approach to Collective Consent",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:03:55.118819+00:00"
+}
