@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4239510810",
+  "md_path": "streams/computer-science/solved/1995-support-vector-networks-w4239510810.md",
+  "md_sha256": "d0131c939a52afb61f77e233ef5991158ad8f0af2340bdd45d0c93c934a7fa5c",
+  "source_sha256": "739abe3ff8a2273e042b2f3aa09ef906dcec3bc3dc0ab71be01626892f139e24",
+  "canonical_title": "Support-Vector Networks",
+  "canonical_year": 1995,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:09:57.746280+00:00"
+}
