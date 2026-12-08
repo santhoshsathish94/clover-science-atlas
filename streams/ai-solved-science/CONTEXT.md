@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:30 UTC] `ARXIV-2010.11362` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:31 UTC] `ARXIV-2010.04927` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-08 22:36 UTC] `ARXIV-2006.08333` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:36 UTC] `ARXIV-2009.13931` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
@@ -19,3 +18,4 @@
 - [2026-12-08 22:51 UTC] `W1565746575` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true', 'untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:52 UTC] `W2150593711` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:54 UTC] `ARXIV-1809.11044` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=equivariant_message_passing)
+- [2026-12-08 22:55 UTC] `W32403112` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 26, in <module>\nAssertionError: Q did not converge: [[0.60024101 0.90222712]\n [0.         0.        ]]'] — avoid ungrounded glosses/untagged lines!
