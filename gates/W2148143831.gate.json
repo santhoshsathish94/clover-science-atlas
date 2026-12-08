@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2148143831",
+  "md_path": "streams/computer-science/solved/2002-smote-synthetic-minority-over-sampling-technique-w2148143831.md",
+  "md_sha256": "52248d7e82aafbfc9e8511af1f3693dd8da5fdaf87a566ae92bd642cd2d79cab",
+  "source_sha256": "35676cd9d9699998fa6cd04db4f4427cc9ebe9d912847975a3a350aa29d788bf",
+  "canonical_title": "SMOTE: Synthetic Minority Over-sampling Technique",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:03:10.104830+00:00"
+}
