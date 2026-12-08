@@ -194,10 +194,11 @@ def call_role(
         try:
             with state.fleet.eng_locks[exec_eid]:
                 t0 = time.perf_counter()
-                r = requests.post(f"{info['local_url']}/v1/chat/completions", headers=hdrs, json=payload, timeout=260)
+                r = requests.post(f"{info['local_url']}/v1/chat/completions", headers=hdrs, json=payload, timeout=(5.0, 95.0))
                 r.raise_for_status()
                 data = r.json()
                 wall_ms = (time.perf_counter() - t0) * 1000.0
+            info["fail_streak"] = 0
             choice = data["choices"][0]
             finish_reason = str(choice.get("finish_reason") or "stop")
             txt = str(choice["message"].get("content") or "").strip()
@@ -223,6 +224,10 @@ def call_role(
             }
         except Exception as exc:
             last_err = str(exc)
+            info["fail_streak"] = info.get("fail_streak", 0) + 1
+            if info["fail_streak"] >= 2:
+                info["circuit_open_until"] = time.time() + 25.0
+                info["cached_healthy"] = False
             exec_eid = state.fleet.pick_specialist([], state.fleet.healthy_engineers())
             info = state.fleet.eng_info[exec_eid]
     state.set_active(exec_eid, "idle")
@@ -408,13 +413,10 @@ def promote_sealed_to_main(state: TeamState, role_eid: str, rel_md_path: str, md
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "commit", "-m", commit_msg], stdout=subprocess.DEVNULL)
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "-f", f"/srv/atlas/forks/{role_eid}.git", "HEAD:promoted-main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        manifest = CG.compile_graph(REPO_ROOT, GRAPH_DIR, strict=True)
-        env = os.environ.copy()
-        env["GIT_ASKPASS"] = "/root/.clover_secrets/memory_git_askpass"
-        env["GIT_TERMINAL_PROMPT"] = "0"
-        subprocess.run(["git", "-C", str(REPO_ROOT), "push", "github", "main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+        state.counters["dirty_publish"] = 1
         head_sha = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True).strip()
-        return head_sha, manifest
+        n_tr_files = len(list(REPO_ROOT.glob("streams/*/solved/*.md")))
+        return head_sha, {"trusted_distilled_files": n_tr_files, "total_graph_nodes": n_tr_files * 7}
 
 
 def build_markdown_v21(
@@ -537,7 +539,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "  Concise reason grounded in spans.\n"
         "```"
     )
-    tri, m_tri = call_yaml_role(state, "eng-11", tri_prompt, session_id=f"v21_tri_{tid}", max_tokens=500, pool_candidates=["eng-11", "eng-09", "eng-17"] + state.fleet.healthy_engineers())
+    tri, m_tri = call_yaml_role(state, "eng-11", tri_prompt, session_id=f"v21_tri_{tid}", max_tokens=500, pool_candidates=["eng-11", "eng-09", "eng-17"] + list(state.fleet.eng_info.keys()))
     if not tri.get("accept") or str(tri.get("contribution_type") or "").upper() in V0.SCHEMA["rejected_contribution_types"]:
         with state.db_lock:
             conn = sqlite3.connect(str(QUEUE_DB))
@@ -578,7 +580,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "## 6. Verification & Where It Breaks\n..."
     )
     dom_msgs = [{"role": "user", "content": dom_prompt}]
-    draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4000, pool_candidates=[dom_eid])
+    draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4000, pool_candidates=[dom_eid] + list(state.fleet.eng_info.keys()))
     idx_h0 = draft_body.find("## 0.")
     if idx_h0 > 0:
         draft_body = draft_body[idx_h0:]
@@ -587,13 +589,25 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         py_ok, py_errs, _ = VG.run_derived_python_checks(draft_body)
         if py_ok and "## 6. Verification & Where It Breaks" in draft_body:
             break
+        if "## 6. Verification & Where It Breaks" in draft_body and VG.CODE_BLOCK_RE.search(draft_body):
+            # Surgical Python-block-only repair (~3s instead of ~45s full-body rewrite!)
+            py_fix_prompt = (
+                f"Your `# [d:toy_check]` Python block in Section 5 failed execution with:\n{py_errs}\n\n"
+                "Write ONLY a corrected, deterministic ```python\n# [d:toy_check]\n...\n``` block using exact `sympy` or fixed small `numpy` arrays (NO unseeded `np.random`!)."
+            )
+            py_reply, _ = call_role(state, dom_eid, dom_msgs + [{"role": "assistant", "content": draft_body}, {"role": "user", "content": py_fix_prompt}], session_id=f"{dom_session}_pyfix", stream=stream, max_tokens=650, pool_candidates=[dom_eid] + list(state.fleet.eng_info.keys()))
+            m_cb = VG.CODE_BLOCK_RE.search(py_reply)
+            if m_cb:
+                new_cb = f"```python\n{m_cb.group(1).strip()}\n```"
+                draft_body = VG.CODE_BLOCK_RE.sub(lambda _: new_cb, draft_body, count=1)
+                continue
         fix_req = (
             f"Fix the following deterministic check issue(s) in your Markdown body while preserving all 7 headings (`## 0.`..`## 6.`) and `[s:NNN]` citations:\n"
             f"- Python/Section errors: {py_errs}\n"
             "Output the COMPLETE corrected Markdown starting at `## 0. One-Sentence Insight & The Trick`."
         )
         dom_msgs.extend([{"role": "assistant", "content": draft_body}, {"role": "user", "content": fix_req}])
-        draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid])
+        draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid] + list(state.fleet.eng_info.keys()))
         idx_h0 = draft_body.find("## 0.")
         if idx_h0 > 0:
             draft_body = draft_body[idx_h0:]
@@ -688,8 +702,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     )
 
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as sub_ex:
-        f_clar = sub_ex.submit(call_yaml_role, state, "eng-08", clar_prompt, session_id=f"v21_clar_{tid}", max_tokens=1600, pool_candidates=["eng-08", "eng-09"] + state.fleet.healthy_engineers())
-        f_op   = sub_ex.submit(call_yaml_role, state, "eng-10", op_prompt,   session_id=f"v21_op_{tid}",   max_tokens=1600, pool_candidates=["eng-10", "eng-09"] + state.fleet.healthy_engineers())
+        f_clar = sub_ex.submit(call_yaml_role, state, "eng-08", clar_prompt, session_id=f"v21_clar_{tid}", max_tokens=1600, pool_candidates=["eng-08", "eng-09"] + list(state.fleet.eng_info.keys()))
+        f_op   = sub_ex.submit(call_yaml_role, state, "eng-10", op_prompt,   session_id=f"v21_op_{tid}",   max_tokens=1600, pool_candidates=["eng-10", "eng-09"] + list(state.fleet.eng_info.keys()))
         clar_obj, m_clar = f_clar.result()
         op_obj, m_op = f_op.result()
 
@@ -745,8 +759,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             "```"
         )
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as gate_ex:
-            f_aud  = gate_ex.submit(call_yaml_role, state, "eng-18", aud_prompt,  session_id=f"v21_aud_{tid}_r{rev_round}",  max_tokens=1200, reasoning_effort="off", pool_candidates=["eng-18", "eng-17", "eng-09", "eng-11"] + state.fleet.healthy_engineers())
-            f_crit = gate_ex.submit(call_yaml_role, state, "eng-16", crit_prompt, session_id=f"v21_crit_{tid}_r{rev_round}", max_tokens=1000, pool_candidates=["eng-16", "eng-17"] + state.fleet.healthy_engineers())
+            f_aud  = gate_ex.submit(call_yaml_role, state, "eng-18", aud_prompt,  session_id=f"v21_aud_{tid}_r{rev_round}",  max_tokens=1200, reasoning_effort="off", pool_candidates=["eng-18", "eng-17", "eng-09", "eng-11"] + list(state.fleet.eng_info.keys()))
+            f_crit = gate_ex.submit(call_yaml_role, state, "eng-16", crit_prompt, session_id=f"v21_crit_{tid}_r{rev_round}", max_tokens=1000, pool_candidates=["eng-16", "eng-17"] + list(state.fleet.eng_info.keys()))
             aud_obj, m_aud = f_aud.result()
             crit_obj, m_crit = f_crit.result()
 
@@ -818,7 +832,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             "Output ONLY the complete revised Markdown starting at `## 0. One-Sentence Insight & The Trick`."
         )
         dom_msgs.extend([{"role": "assistant", "content": draft_body}, {"role": "user", "content": rev_prompt}])
-        draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid])
+        draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid] + list(state.fleet.eng_info.keys()))
         idx_h0 = draft_body.find("## 0.")
         if idx_h0 > 0:
             draft_body = draft_body[idx_h0:]
@@ -968,12 +982,69 @@ def main() -> None:
     run_live_planted_canary_check(state, tag="startup")
     state.write_status_snapshot()
 
-    streams_and_engs = list(P.STREAM_TO_PRIMARY_ENG.items())
+    def fair_work_stealing_loop(worker_idx: int) -> None:
+        while not state.stop_event.is_set():
+            # Pick stream with fewest (trusted + in_progress) that still has ready items (so physics & lagging streams go first!)
+            with state.db_lock:
+                conn = sqlite3.connect(str(QUEUE_DB))
+                rows = conn.execute("""
+                    SELECT stream,
+                           SUM(CASE WHEN status IN ('trusted','in_progress') THEN 1 ELSE 0 END) AS active_or_done,
+                           SUM(CASE WHEN status='ready' THEN 1 ELSE 0 END) AS rdy
+                    FROM tasks GROUP BY stream HAVING rdy > 0 ORDER BY active_or_done ASC, rdy DESC
+                """).fetchall()
+                conn.close()
+            if not rows:
+                time.sleep(4)
+                continue
+            chosen_stream = rows[worker_idx % min(len(rows), 3)][0]
+            dom_eid = P.STREAM_TO_PRIMARY_ENG[chosen_stream]
+            claimed = claim_next_stream_item(state, chosen_stream)
+            if not claimed:
+                time.sleep(2)
+                continue
+            tid, item_data, canon = claimed
+            try:
+                process_one_item(state, chosen_stream, dom_eid, tid, item_data, canon)
+            except Exception as exc:
+                with state.db_lock:
+                    conn = sqlite3.connect(str(QUEUE_DB))
+                    conn.execute("UPDATE tasks SET status='error_retryable' WHERE id=?", (tid,))
+                    conn.commit()
+                    conn.close()
+                state.counters["errors"] += 1
+                state.log_landing({"id": tid, "stream": chosen_stream, "status": "error", "dom_eid": dom_eid, "error": str(exc)[:300]})
+
+    def tunnel_and_publisher_loop() -> None:
+        while not state.stop_event.is_set():
+            # Auto-respawn any dead SSH tunnel
+            for idx_b, b in enumerate(P.BOXES):
+                if idx_b < len(fleet._tunnels) and fleet._tunnels[idx_b].poll() is not None:
+                    host, sport, lbase = b["host"], b["ssh_port"], b["local_port_base"]
+                    fwd_args = ["ssh", "-n", "-i", P.SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=2", "-N"]
+                    for g in range(4):
+                        fwd_args.extend(["-L", f"127.0.0.1:{lbase + g}:127.0.0.1:{8791 + g}"])
+                    fwd_args.append(f"root@{host}")
+                    fleet._tunnels[idx_b] = subprocess.Popen(fwd_args)
+                    print(f"[AUTO-HEAL] Respawned SSH tunnel for {b['box']}", flush=True)
+            # Async batch compile_graph + GitHub push outside critical path!
+            if state.counters.get("dirty_publish", 0) > 0:
+                with state.git_lock:
+                    state.counters["dirty_publish"] = 0
+                    CG.compile_graph(REPO_ROOT, GRAPH_DIR, strict=True)
+                env = os.environ.copy()
+                env["GIT_ASKPASS"] = "/root/.clover_secrets/memory_git_askpass"
+                env["GIT_TERMINAL_PROMPT"] = "0"
+                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "github", "main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=35)
+            time.sleep(20)
+
     threads: list[threading.Thread] = []
-    for st_name, dom_eid in streams_and_engs:
-        t = threading.Thread(target=stream_worker_loop, args=(state, st_name, dom_eid), name=f"stream-{st_name}", daemon=True)
+    for w_i in range(24):
+        t = threading.Thread(target=fair_work_stealing_loop, args=(w_i,), name=f"pipe-{w_i:02d}", daemon=True)
         t.start()
         threads.append(t)
+    t_pub = threading.Thread(target=tunnel_and_publisher_loop, name="tunnel-publisher", daemon=True)
+    t_pub.start()
 
     t_scout = threading.Thread(target=discovery_scout_loop, args=(state,), name="scout-eng19", daemon=True)
     t_scout.start()

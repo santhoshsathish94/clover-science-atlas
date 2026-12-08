@@ -73,7 +73,7 @@ class FleetManager:
             except Exception:
                 gw_key = ""
             subprocess.run(["pkill", "-f", f"127.0.0.1:{lbase}:127.0.0.1:8791"], check=False)
-            fwd_args = ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-N"]
+            fwd_args = ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=2", "-N"]
             for g in range(4):
                 fwd_args.extend(["-L", f"127.0.0.1:{lbase + g}:127.0.0.1:{8791 + g}"])
             fwd_args.append(f"root@{host}")
@@ -88,7 +88,7 @@ class FleetManager:
                     "host": host,
                     "ssh_port": sport,
                     "local_url": f"http://127.0.0.1:{lbase + g}",
-                    "gw_key": gw_key,
+                    "gw_key": gw_key, "gw_key_checked": True,
                     "sys_prompt": ctx_p.read_text(encoding="utf-8") if ctx_p.is_file() else "You are a specialized Clover Science Atlas Engineer.",
                 }
                 self.eng_locks[eid] = threading.Lock()
@@ -103,8 +103,9 @@ class FleetManager:
 
     def refresh_box_key_if_needed(self, eid: str) -> None:
         info = self.eng_info[eid]
-        if info["gw_key"]:
+        if info.get("gw_key_checked") or info.get("gw_key"):
             return
+        info["gw_key_checked"] = True
         try:
             gw_key = subprocess.check_output(
                 ["ssh", "-n", "-i", SSH_KEY, "-p", str(info["ssh_port"]), "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=6", f"root@{info['host']}", "cat /workspace/gw_key 2>/dev/null || echo ''"],
@@ -118,13 +119,19 @@ class FleetManager:
             pass
 
     def is_healthy(self, eid: str) -> bool:
-        self.refresh_box_key_if_needed(eid)
         info = self.eng_info[eid]
-        try:
-            r = requests.get(f"{info['local_url']}/health", timeout=2.0)
-            return r.status_code == 200
-        except Exception:
+        if info.get("circuit_open_until", 0.0) > time.time():
             return False
+        if "cached_healthy" in info and (time.time() - info.get("health_ts", 0.0)) < 8.0:
+            return bool(info["cached_healthy"])
+        try:
+            r = requests.get(f"{info['local_url']}/health", timeout=1.2)
+            ok = (r.status_code == 200)
+        except Exception:
+            ok = False
+        info["cached_healthy"] = ok
+        info["health_ts"] = time.time()
+        return ok
 
     def healthy_engineers(self) -> list[str]:
         return [eid for eid in sorted(self.eng_info) if self.is_healthy(eid)]

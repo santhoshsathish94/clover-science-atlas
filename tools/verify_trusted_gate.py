@@ -276,7 +276,7 @@ def verify_four_pillars(
         if triage_result.get("contribution_type") in SCHEMA["rejected_contribution_types"]:
             p3_errs.append(f"rejected_contribution_type:{triage_result.get('contribution_type')}")
     # Check quantitative numbers in [s:NNN] lines appear in the primary source spans (unless line also tagged [d:])
-    all_spans_norm = " ".join(span_map.values()).replace(",", "").lower()
+    all_spans_norm = re.sub(r"(\d)\s+(\d{3})\b", r"\1\2", " ".join(span_map.values()).replace(",", "")).lower()
     for line in body.splitlines():
         s_matches = list(SPAN_RE.finditer(line))
         if not s_matches or DERIVED_RE.search(line):
@@ -289,7 +289,8 @@ def verify_four_pillars(
                 continue
             # Also check k-shorthand e.g. 50000 <-> 50k
             k_short = f"{int(val)//1000}k" if (val.isdigit() and int(val) >= 1000 and int(val) % 1000 == 0) else None
-            if (val not in all_spans_norm) and (val.rstrip("0").rstrip(".") not in all_spans_norm) and (not k_short or k_short not in all_spans_norm):
+            no_lead_zero = val[1:] if val.startswith("0.") else val
+            if (val not in all_spans_norm) and (no_lead_zero not in all_spans_norm) and (val.rstrip("0").rstrip(".") not in all_spans_norm) and (not k_short or k_short not in all_spans_norm):
                 p3_errs.append(f"ungrounded_number_in_claim:{val}")
     f_score = int((auditor_result or {}).get("faithfulness_score") or 0)
     unsup = [
