@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2602.05083",
+  "md_path": "streams/earth-climate/solved/2026-large-ensemble-simulations-reveal-links-between-atmospheric-blocking-arxiv-2602.05083.md",
+  "md_sha256": "1aea1a68f4f1d3c32acbaa4d6edd8e0885fbc75702a9f62e5a46c0d6948a69f4",
+  "source_sha256": "fdd95f94595431a69d7ed4bc8430600c91b58ed1ddf89244e747bf99377cb639",
+  "canonical_title": "Large-Ensemble Simulations Reveal Links Between Atmospheric Blocking Frequency and Sea Surface Temperature Variability",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:48:58.159125+00:00"
+}
