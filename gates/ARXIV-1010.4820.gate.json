@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1010.4820",
+  "md_path": "streams/engineering/solved/2010-random-time-state-dependent-stochastic-drift-for-markov-chains-and-a-arxiv-1010.4820.md",
+  "md_sha256": "2653df20fe37cc524b41ac43d3e96d62efe4bab192455f0a1b908ea36048c863",
+  "source_sha256": "d328b3e354db2d1f086b0a4ec46efbfd7764950e4cfaddbde8a4f0c10d111e07",
+  "canonical_title": "Random-Time, State-Dependent Stochastic Drift for Markov Chains and Application to Stochastic Stabilization Over Erasure Channels",
+  "canonical_year": 2010,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:49:44.670745+00:00"
+}
