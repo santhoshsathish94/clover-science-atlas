@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1805.08296",
+  "md_path": "streams/ai-solved-science/solved/2018-data-efficient-hierarchical-reinforcement-learning-arxiv-1805.08296.md",
+  "md_sha256": "0b6e6ab532f02eea5179df85c0aae2f03df79dce2ba4b991287b287b9fd6f5fb",
+  "source_sha256": "832a0cb6ed37731f2fd3121ebe51f8b2b9dee9998ce444ec0782f2a2ca51d6b6",
+  "canonical_title": "Data-Efficient Hierarchical Reinforcement Learning",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:55:38.274695+00:00"
+}

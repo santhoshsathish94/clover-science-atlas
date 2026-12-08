@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:56 UTC] `ARXIV-0706.4294` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly reaches tentative negative conclusions ("we have not found any" evidence, "our tentative conclusions are to doubt it").
 - [2026-12-08 22:56 UTC] `W2004529964` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a standardized vocabulary (boulder, cobble, pebble, sand, clay) for clastic sediment grain sizes. Spans s:002 and s:007 m
 - [2026-12-08 22:58 UTC] `ARXIV-1607.06252` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:00 UTC] `ARXIV-2610.29630` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 23:37 UTC] `ARXIV-2604.26295` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:41 UTC] `ARXIV-0906.0429` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this paper, we review the electrification processes of a thunderstorm, lightning processes and their a
 - [2026-12-08 23:46 UTC] `ARXIV-2202.03182` (`rejected_triage`): eng-11 rejected (METHOD): The paper is a mission concept / instrument proposal (C3IEL) still at the end of Phase A. It describes a planned constellation of nanosatell
+- [2026-12-08 23:55 UTC] `ARXIV-2105.06389` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive cohort analysis of near-surface air temperature records for Poland (1781–2016) and Tbilisi (1881–2016). It applie
