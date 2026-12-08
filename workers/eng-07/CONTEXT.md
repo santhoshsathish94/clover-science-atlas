@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:34 UTC] `ARXIV-2304.06905` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
-- [2026-12-08 22:40 UTC] `ARXIV-1808.01910` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:41 UTC] `ARXIV-1605.04926` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a first-cut modeling assessment, not a solved problem or established mechanism.
 The authors explicitly frame their work as "a f
 - [2026-12-08 22:42 UTC] `ARXIV-1704.02719` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +25,5 @@ The authors explicitly frame their work as "a f
 - [2026-12-08 22:48 UTC] `ARXIV-2606.04278` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale statistical correlation study: it compiles 623 CNEOS bolide events (2007–2025), cross-references them against IMS
 - [2026-12-08 22:51 UTC] `ARXIV-1110.6635` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
 - [2026-12-08 22:54 UTC] `ARXIV-1105.3136` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nAssertionError: Anomaly northward must be negative'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:55 UTC] `ARXIV-0905.4927` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports simultaneous measurements of positive ion concentrations and air-earth current density at Maitri, Antarctica during a sing
+- [2026-12-08 22:55 UTC] `ARXIV-0912.4319` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
