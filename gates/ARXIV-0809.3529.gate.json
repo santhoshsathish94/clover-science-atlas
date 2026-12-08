@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0809.3529",
+  "md_path": "streams/chemistry/solved/2008-a-new-approach-for-the-limit-to-tree-height-using-a-liquid-nanolayer-arxiv-0809.3529.md",
+  "md_sha256": "780e775aa261bd0bfa61b0d195038652206cae3eecebd92e4cb2b4feaffbfbfb",
+  "source_sha256": "dd68b3899a743a032d6dae2c4cb57ec82b3c9ba79b34b7f5974309a8d238924c",
+  "canonical_title": "A new approach for the limit to tree height using a liquid nanolayer model",
+  "canonical_year": 2008,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:11:13.835515+00:00"
+}
