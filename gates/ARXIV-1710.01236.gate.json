@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1710.01236",
+  "md_path": "streams/biology-genetics/solved/2017-netgwas-an-r-package-for-network-based-genome-wide-association-studi-arxiv-1710.01236.md",
+  "md_sha256": "d0fb685d3de618639afd4852fdf4c8f6a43e8fdcb638c26cce1014d10e33af66",
+  "source_sha256": "451abe502a5a8dcd478d022141f5701db686837297013bf7882980911108cac7",
+  "canonical_title": "netgwas: An R Package for Network-Based Genome-Wide Association Studies",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:12:51.892601+00:00"
+}

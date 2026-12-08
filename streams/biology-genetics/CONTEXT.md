@@ -18,3 +18,4 @@
 - [2026-12-08 22:10 UTC] `PMC-7092803` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:11 UTC] `ARXIV-2003.13655` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:12 UTC] `PMC-6129281` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:12 UTC] `ARXIV-1710.01236` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)

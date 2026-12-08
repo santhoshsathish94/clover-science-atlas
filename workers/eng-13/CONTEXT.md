@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 20:30 UTC] `W2179438025` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=empirical_bayes_shrinkage)
 - [2026-12-08 20:46 UTC] `ARXIV-0812.3910` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 21:16 UTC] `ARXIV-2606.13556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-08 21:20 UTC] `ARXIV-2506.01714` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): This is a review/perspective paper, not a solved problem. Spans s:002–s:004 explicitly frame the work as a "review" that "contrasts" existin
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-08 22:10 UTC] `PMC-7092803` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:11 UTC] `ARXIV-2003.13655` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:12 UTC] `PMC-6129281` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:12 UTC] `ARXIV-1710.01236` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
