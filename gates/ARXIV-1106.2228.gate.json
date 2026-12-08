@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1106.2228",
+  "md_path": "streams/chemistry/solved/2011-fabrication-of-hydrophobic-inorganic-coatings-on-natural-lotus-leave-arxiv-1106.2228.md",
+  "md_sha256": "580926bb891c3fe848ab8341a3e6a36af18263c304a2b7a21005f4151620764b",
+  "source_sha256": "ed363d5bfbd3f65f7a79b78d56c947ea6fb54f8ae9ddc853e60e1593c7b14371",
+  "canonical_title": "Fabrication of hydrophobic inorganic coatings on natural lotus leaves for nanoimprint stamps",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:07:20.434967+00:00"
+}
