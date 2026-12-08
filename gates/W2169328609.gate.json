@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2169328609",
+  "md_path": "streams/engineering/solved/2012-lead-iodide-perovskite-sensitized-all-solid-state-submicron-thin-fil-w2169328609.md",
+  "md_sha256": "386ecb533c12f4f7f6248137e35f08ad9f26d728f9fc4c4cbd3555b6de74fc08",
+  "source_sha256": "ea0ca885ab00fd9d06897f7ce09c177b65d30a9c26f286264579c7e3b9563eab",
+  "canonical_title": "Lead Iodide Perovskite Sensitized All-Solid-State Submicron Thin Film Mesoscopic Solar Cell with Efficiency Exceeding 9%",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:06:39.834467+00:00"
+}
