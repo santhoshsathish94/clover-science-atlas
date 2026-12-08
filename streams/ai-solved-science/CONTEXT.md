@@ -14,3 +14,4 @@
 - [2026-12-08 22:09 UTC] `ARXIV-2005.12974` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:10 UTC] `ARXIV-2008.01609` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:10 UTC] `ARXIV-2008.04165` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:11 UTC] `ARXIV-2203.15556` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.55'] — avoid ungrounded glosses/untagged lines!

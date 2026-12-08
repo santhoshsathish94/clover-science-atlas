@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1903.02560",
+  "md_path": "streams/materials/solved/2019-control-of-superconducting-pairing-symmetries-in-monolayer-black-pho-arxiv-1903.02560.md",
+  "md_sha256": "b895846ab67cca3379ab9dd32e75b32567a2d48efa1fccbc75750078f1351796",
+  "source_sha256": "991b8e637aca51cf3697b5eec0a2ecf02dd7d98a99a108e417498cae67483c3f",
+  "canonical_title": "Control of superconducting pairing symmetries in monolayer black phosphorus",
+  "canonical_year": 2019,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:11:12.293448+00:00"
+}
