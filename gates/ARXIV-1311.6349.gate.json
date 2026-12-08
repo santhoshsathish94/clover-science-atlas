@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1311.6349",
+  "md_path": "streams/earth-climate/solved/2013-on-stratification-barotropic-tides-and-secular-changes-in-surface-ti-arxiv-1311.6349.md",
+  "md_sha256": "032a5e8da3fd874dee6ff34eb40b9e84f3bcf76efd2cc4058f9db67a60fd6d73",
+  "source_sha256": "73c85f84f7fbc7af99de30f3abd173fbe55bf8cb4506ae7a4aec16ae37ebe246",
+  "canonical_title": "On stratification, barotropic tides, and secular changes in surface tidal elevations: Two-layer analytical model",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:46:31.158408+00:00"
+}
