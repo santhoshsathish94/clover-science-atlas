@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:46 UTC] `ARXIV-1311.6349` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
 - [2026-12-08 22:46 UTC] `ARXIV-1411.5564` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 22:47 UTC] `ARXIV-1506.05863` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 43, in <module>\nAssertionError: No pressure peak found (max = 0.0)'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:48 UTC] `ARXIV-1307.6557` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:56 UTC] `W2004529964` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a standardized vocabulary (boulder, cobble, pebble, sand, clay) for clastic sediment grain sizes. Spans s:002 and s:007 m
 - [2026-12-08 22:58 UTC] `ARXIV-1607.06252` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:00 UTC] `ARXIV-2610.29630` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 23:09 UTC] `ARXIV-2209.00309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
