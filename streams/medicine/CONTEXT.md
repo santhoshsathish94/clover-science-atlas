@@ -6,3 +6,4 @@
 
 ## Live Empirical Growth Log
 - [2026-12-08 20:24 UTC] `W2160234571` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-08 20:46 UTC] `ARXIV-2301.06878` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
