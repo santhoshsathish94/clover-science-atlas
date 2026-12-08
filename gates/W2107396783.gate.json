@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2107396783",
+  "md_path": "streams/engineering/solved/2004-consensus-problems-in-networks-of-agents-with-switching-topology-and-w2107396783.md",
+  "md_sha256": "afb73e35847c9c5a6ff4934ea1f7056d5f597e7b619ce0acdda73f44deac160e",
+  "source_sha256": "37144a0cc48deaab8a368e46619474f8e724b94d27c7d5a3f5fb3279614f33be",
+  "canonical_title": "Consensus Problems in Networks of Agents With Switching Topology and Time-Delays",
+  "canonical_year": 2004,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:07:34.889574+00:00"
+}
