@@ -18,3 +18,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-08 21:38 UTC] `W4414281281` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 21:49 UTC] `ARXIV-2411.12370` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 21:49 UTC] `ARXIV-2402.04845` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:05 UTC] `ARXIV-2106.09685` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
