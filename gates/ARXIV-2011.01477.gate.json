@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2011.01477",
+  "md_path": "streams/ai-solved-science/solved/2020-kernel-two-dimensional-ridge-regression-for-subspace-clustering-arxiv-2011.01477.md",
+  "md_sha256": "ef7bedb83c044f3d874f6970881ba4279d391e23461ab28b3a6a643da382118d",
+  "source_sha256": "87d3e95feeecdc131b8fae9d9359a5cdb5827d9f891e0561bb013b506d02941b",
+  "canonical_title": "Kernel Two-Dimensional Ridge Regression for Subspace Clustering",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:12:38.253218+00:00"
+}
