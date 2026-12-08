@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4015143",
+  "md_path": "streams/neuroscience/solved/2013-dna-methylation-age-of-human-tissues-and-cell-types-pmc-4015143.md",
+  "md_sha256": "8b5fe61a08821a2a2ac167eff68178fcb86f37f08260a40b666f6c83224f49f5",
+  "source_sha256": "ebc90e7374368e22f8182e4104957593767c6f097e3a8f2c406afe44c194609e",
+  "canonical_title": "DNA methylation age of human tissues and cell types",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:12:22.550624+00:00"
+}
