@@ -13,3 +13,4 @@
 - [2026-12-08 22:09 UTC] `ARXIV-2511.19398` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:12 UTC] `ARXIV-2501.13093` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:16 UTC] `ARXIV-2302.08661` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 22:17 UTC] `ARXIV-2210.02672` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
