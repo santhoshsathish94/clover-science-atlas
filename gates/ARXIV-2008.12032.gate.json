@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2008.12032",
+  "md_path": "streams/economics/solved/2020-a-competitive-search-game-with-a-moving-target-arxiv-2008.12032.md",
+  "md_sha256": "953fda33c1781e38e3c64804a4cdaf38e1f0c8889e8300123675c1e832c2ae7c",
+  "source_sha256": "664f0715a04b62a5e0ec4060a0aa8486d340fb80e6ec374d1303121e09edba62",
+  "canonical_title": "A competitive search game with a moving target",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:48:06.034363+00:00"
+}
