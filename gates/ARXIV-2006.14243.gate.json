@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.14243",
+  "md_path": "streams/economics/solved/2020-matching-multidimensional-types-theory-and-application-arxiv-2006.14243.md",
+  "md_sha256": "0276c804cc09892b04b1c4e3324bcd5769aeb92bba398157063999f710b08000",
+  "source_sha256": "f81a3a2aaa090262e843248084933ac55579ab42e52b1e1364f7355b000a75df",
+  "canonical_title": "Matching Multidimensional Types: Theory and Application",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:06:42.353284+00:00"
+}
