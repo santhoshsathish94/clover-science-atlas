@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2403.17515",
+  "md_path": "streams/economics/solved/2024-prediction-sharing-during-training-and-inference-arxiv-2403.17515.md",
+  "md_sha256": "7541152bdbb840fc52bb26b33184dc42e4f85f69dc3e1709e681a1a821af161e",
+  "source_sha256": "25357faf82014427913a8f7e65d5fc644fd4d176380222a4732cb86659032115",
+  "canonical_title": "Prediction-sharing During Training and Inference",
+  "canonical_year": 2024,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:45:29.845450+00:00"
+}
