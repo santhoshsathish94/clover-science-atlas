@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8238499",
+  "md_path": "streams/biology-genetics/solved/2021-integrated-analysis-of-multimodal-single-cell-data-pmc-8238499.md",
+  "md_sha256": "47820f9c1952936f2840c28b4c625c22115e07e7425d41fe392b53ba548a4600",
+  "source_sha256": "c050dcae3b22acf0909c5dfdf41d30b97fdf645c6560aea8b98792bb2a275609",
+  "canonical_title": "Integrated analysis of multimodal single-cell data",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:04:59.477470+00:00"
+}
