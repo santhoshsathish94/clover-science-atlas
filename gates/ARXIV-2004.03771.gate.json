@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2004.03771",
+  "md_path": "streams/physics/solved/2020-quantum-field-theory-for-spin-operator-of-the-photon-arxiv-2004.03771.md",
+  "md_sha256": "d85e28e3c65f8093a9bc5b326e4bc7e01e03080b0debca922231441fc12d3544",
+  "source_sha256": "4a85e5492b0c2d268ef016e2c704b60e858b7bd0a535f11abd1b1e504af6cbba",
+  "canonical_title": "Quantum field theory for spin operator of the photon",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:50:48.282538+00:00"
+}
