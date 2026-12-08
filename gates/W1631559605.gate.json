@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1631559605",
+  "md_path": "streams/earth-climate/solved/2005-a-pliocene-pleistocene-stack-of-57-globally-distributed-benthic-18-o-w1631559605.md",
+  "md_sha256": "bef01fad28a379b2a0b7b31b1aa2fc332c538076367d9f3ca812725549b3b4ed",
+  "source_sha256": "cc52f14ec4538af0d5f27682ef0d6a48d4a6b5619636910001937f4516244d85",
+  "canonical_title": "A Pliocene\u2010Pleistocene stack of 57 globally distributed benthic \u03b4 18 O records",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:13:51.975796+00:00"
+}
