@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2203.09862",
+  "md_path": "streams/engineering/solved/2022-finite-sample-analysis-of-identification-of-switched-linear-systems-arxiv-2203.09862.md",
+  "md_sha256": "ddfa0953f2d72a160d650cd5e311f913add91fdaf09f0b133d238f8aa663216b",
+  "source_sha256": "e2fe197b14a02171e55f91af775f63351f6d663ddb35963e510c3f9429646cd7",
+  "canonical_title": "Finite-sample analysis of identification of switched linear systems with arbitrary or restricted switching",
+  "canonical_year": 2022,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:23:38.660124+00:00"
+}
