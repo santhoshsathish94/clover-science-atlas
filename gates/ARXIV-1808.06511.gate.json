@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1808.06511",
+  "md_path": "streams/ai-solved-science/solved/2018-state-of-the-art-chinese-word-segmentation-with-bi-lstms-arxiv-1808.06511.md",
+  "md_sha256": "662b93c07a95e03f315b3b1ddbd23bb0e7a997a82bc206f2f165c037647723a0",
+  "source_sha256": "436d1b645be0422118df0748e3d215f398e4b472a38fa583f2d0d45c32fed179",
+  "canonical_title": "State-of-the-art Chinese Word Segmentation with Bi-LSTMs",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:47:11.940385+00:00"
+}
