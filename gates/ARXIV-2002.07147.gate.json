@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2002.07147",
+  "md_path": "streams/economics/solved/2020-fair-prediction-with-endogenous-behavior-arxiv-2002.07147.md",
+  "md_sha256": "5332e55f4cecc4b78e1dec2953ac35f7873d114d33b9658666bafdab2d0892e7",
+  "source_sha256": "08fc2e1525d47fcaf2076d928911cc5687a12b45f440ff2c4fdfcbba23342674",
+  "canonical_title": "Fair Prediction with Endogenous Behavior",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:54:10.037177+00:00"
+}
