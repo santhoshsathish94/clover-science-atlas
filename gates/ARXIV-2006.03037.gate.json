@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.03037",
+  "md_path": "streams/materials/solved/2020-mass-renormalization-in-transition-metal-dichalcogenides-arxiv-2006.03037.md",
+  "md_sha256": "2bac9b49d562e901fe1db49764280b45ffb880aa3581886ddf688b9769cf9f42",
+  "source_sha256": "6f6e4a64f5da050db7abe39430643914a943b5c22a4e9f8749b77d8443dfe445",
+  "canonical_title": "Mass Renormalization in Transition Metal Dichalcogenides",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:04:49.802194+00:00"
+}
