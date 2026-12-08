@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1402.0058",
+  "md_path": "streams/chemistry/solved/2014-water-purification-by-shock-electrodialysis-deionization-filtration-arxiv-1402.0058.md",
+  "md_sha256": "908866408b352d86ddebfc8c7e04634e6eb7e66b2356b6238dc4bc9eb119a86d",
+  "source_sha256": "f9b58832f5946aed5d022a8d505478620a6ae6d9a45f0b5f2688f72addda2b91",
+  "canonical_title": "Water Purification by Shock Electrodialysis: Deionization, Filtration, Separation, and Disinfection",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:47:32.616881+00:00"
+}

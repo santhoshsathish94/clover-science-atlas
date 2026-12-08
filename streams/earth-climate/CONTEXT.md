@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:56 UTC] `ARXIV-0801.0320` (`rejected_triage`): eng-11 rejected (METHOD): The paper proposes a speculative geo-engineering concept (ANHISHA) for hurricane control and desert rainmaking via nuclear heat injection, b
 - [2026-12-08 22:56 UTC] `ARXIV-0706.4294` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly reaches tentative negative conclusions ("we have not found any" evidence, "our tentative conclusions are to doubt it").
 - [2026-12-08 22:56 UTC] `W2004529964` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper proposes a standardized vocabulary (boulder, cobble, pebble, sand, clay) for clastic sediment grain sizes. Spans s:002 and s:007 m
 - [2026-12-08 22:58 UTC] `ARXIV-1607.06252` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:31 UTC] `ARXIV-2212.02628` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-08 23:37 UTC] `ARXIV-2604.26295` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:41 UTC] `ARXIV-0906.0429` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this paper, we review the electrification processes of a thunderstorm, lightning processes and their a
+- [2026-12-08 23:46 UTC] `ARXIV-2202.03182` (`rejected_triage`): eng-11 rejected (METHOD): The paper is a mission concept / instrument proposal (C3IEL) still at the end of Phase A. It describes a planned constellation of nanosatell
