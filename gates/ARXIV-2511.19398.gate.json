@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2511.19398",
+  "md_path": "streams/computer-science/solved/2025-ptf-testing-lower-bounds-for-non-gaussian-component-analysis-arxiv-2511.19398.md",
+  "md_sha256": "9742bbf31df165165d7e449f6e08066227162d0bb43a720e51286a8df7f02a96",
+  "source_sha256": "6c5189261f8dcb2db755c31eaeff77e618212457b41400ff9894e7e45c2baeee",
+  "canonical_title": "PTF Testing Lower Bounds for Non-Gaussian Component Analysis",
+  "canonical_year": 2025,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:09:50.601867+00:00"
+}

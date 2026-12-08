@@ -11,3 +11,4 @@
 - [2026-12-08 21:49 UTC] `ARXIV-2402.04845` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:05 UTC] `ARXIV-2106.09685` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:07 UTC] `ARXIV-2312.00752` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:09 UTC] `ARXIV-2005.12974` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
