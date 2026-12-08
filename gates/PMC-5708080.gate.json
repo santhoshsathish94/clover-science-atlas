@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5708080",
+  "md_path": "streams/neuroscience/solved/2017-imagej2-imagej-for-the-next-generation-of-scientific-image-data-pmc-5708080.md",
+  "md_sha256": "6055826222f9b33663a99e3979eb41944a979780a2ea6ca9763e02951b71a41e",
+  "source_sha256": "be719ff2f927cdcc1483ad55df1f65bc200cb385a93f698aef30f6d45d98000a",
+  "canonical_title": "ImageJ2: ImageJ for the next generation of scientific image data",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:08:24.254964+00:00"
+}
