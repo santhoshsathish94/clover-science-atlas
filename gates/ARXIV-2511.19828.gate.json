@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2511.19828",
+  "md_path": "streams/economics/solved/2025-expectation-enforcing-strategies-for-repeated-games-arxiv-2511.19828.md",
+  "md_sha256": "3e913a71d501ebf636c5478c9d5b9dc96d09d73a08744ce7c587f26f7369d47a",
+  "source_sha256": "e1facd9a08f1850ad6f7c0b9990726ad6408b799ba7658c2e4ef3d77f770e6a6",
+  "canonical_title": "Expectation-enforcing strategies for repeated games",
+  "canonical_year": 2025,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:28:18.800961+00:00"
+}
