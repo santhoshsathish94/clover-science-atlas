@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.12723",
+  "md_path": "streams/economics/solved/2024-federated-learning-and-free-riding-in-a-competitive-market-arxiv-2410.12723.md",
+  "md_sha256": "af9f6d12b1d51f2604700a5f04de600a6072921ec5ce6a8a36d8b98d8d43653f",
+  "source_sha256": "7d9644dc7a4f584cfcb49cb686efcc8c00a7cdacc70be220149416d572a13633",
+  "canonical_title": "Federated Learning and Free-riding in a Competitive Market",
+  "canonical_year": 2024,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:17:15.588652+00:00"
+}
