@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1801.04130",
+  "md_path": "streams/chemistry/solved/2018-interpretation-of-the-vibrational-spectra-of-glassy-polymers-using-c-arxiv-1801.04130.md",
+  "md_sha256": "8ed2141809b4f1c147215792ca2e936d42c1a48ba5eed3ebeb7fcec9d994a787",
+  "source_sha256": "4917374456f02099ae04dbe222dc5a9a5c3112a017efbfc0d954d78d57ba7294",
+  "canonical_title": "Interpretation of the vibrational spectra of glassy polymers using coarse-grained simulations",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:18:28.255216+00:00"
+}

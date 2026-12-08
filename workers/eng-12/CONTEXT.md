@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:55 UTC] `ARXIV-1910.06644` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-08 22:58 UTC] `ARXIV-2203.15757` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as "a comprehensive review of methods and data from infrared optical spectroscopic measurements on mol
 - [2026-12-08 23:01 UTC] `ARXIV-1309.1187` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-08 23:02 UTC] `ARXIV-1304.1747` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-08 23:16 UTC] `W1978890358` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 23:17 UTC] `W2314104404` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:17 UTC] `ARXIV-0809.2844` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Poisson equation residual too large: 0.41425533142681187'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 23:18 UTC] `ARXIV-1801.04130` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
