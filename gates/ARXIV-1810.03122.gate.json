@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.03122",
+  "md_path": "streams/physics/solved/2018-optomechanically-induced-nonreciprocity-in-a-three-mode-optomechanic-arxiv-1810.03122.md",
+  "md_sha256": "fff866cce5ad7b47c6ae5f96b6f4b05213ba31f251e3de715e30e87776af3c8f",
+  "source_sha256": "6f645db5a982ea6915c45f602b4a3eeee80af753cb31d53e8d9db1965bced7c1",
+  "canonical_title": "Optomechanically induced nonreciprocity in a three-mode optomechanical system",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:13:42.731460+00:00"
+}
