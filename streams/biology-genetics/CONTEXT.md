@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 21:20 UTC] `ARXIV-2506.01714` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): This is a review/perspective paper, not a solved problem. Spans s:002–s:004 explicitly frame the work as a "review" that "contrasts" existin
 - [2026-12-08 21:24 UTC] `ARXIV-2312.07012` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a book chapter that "thoroughly investigates the wide range of methodologies" (s:001) for inferring interaction netw
 - [2026-12-08 21:38 UTC] `ARXIV-2103.04283` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:04 UTC] `PMC-8238499` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-08 22:15 UTC] `PMC-4750478` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale reference data resource (the 1000 Genomes Project Phase 3), not a solved problem, discovery, mechanism, or method
 - [2026-12-08 22:16 UTC] `PMC-4402510` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
 - [2026-12-08 22:17 UTC] `PMC-4103590` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:21 UTC] `PMC-4271533` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=stochastic_or_evolutionary_search)
