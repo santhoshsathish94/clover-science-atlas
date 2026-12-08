@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 20:09 UTC] `ARXIV-1512.03385` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 20:26 UTC] `W2981852735` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 20:44 UTC] `W639708223` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 21:10 UTC] `W2095705004` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -19,3 +18,4 @@
 - [2026-12-08 22:25 UTC] `ARXIV-2007.10976` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:25 UTC] `ARXIV-2605.28952` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-08 22:26 UTC] `ARXIV-1911.03858` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=error_correction_or_channel_polarization)
+- [2026-12-08 22:27 UTC] `ARXIV-2609.32176` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
