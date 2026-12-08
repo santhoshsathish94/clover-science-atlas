@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1512.03385",
+  "md_path": "streams/computer-science/solved/2015-deep-residual-learning-for-image-recognition-arxiv-1512.03385.md",
+  "md_sha256": "6557d8319193dc6c7b9e53c18057ff334f910832095ba7da77d60951c1b778a2",
+  "source_sha256": "f3823fe6c233836328f13382cb2547dda21bd85a8f47643088cea7d23d2a9df9",
+  "canonical_title": "Deep Residual Learning for Image Recognition",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T20:09:09.105111+00:00"
+}
