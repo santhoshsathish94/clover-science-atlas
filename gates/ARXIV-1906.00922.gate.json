@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1906.00922",
+  "md_path": "streams/chemistry/solved/2019-the-role-of-orbital-angular-momentum-constraints-in-the-variational-arxiv-1906.00922.md",
+  "md_sha256": "07ceecf8a8939e5a6e0a34f9992992965740a286e619dd3cfd1cb1f49a78d1f1",
+  "source_sha256": "8316ff14864ba30d640bbeac3dbed810cd9e37f01aa86ec42c2b34d15807203a",
+  "canonical_title": "The role of orbital angular momentum constraints in the variational optimization of the two-electron reduced-density matrix",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:09:06.712896+00:00"
+}

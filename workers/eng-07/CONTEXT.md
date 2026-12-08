@@ -24,3 +24,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:06 UTC] `ARXIV-2409.03494` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:07 UTC] `ARXIV-2312.16326` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:07 UTC] `ARXIV-2006.07148` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
+- [2026-12-08 22:09 UTC] `ARXIV-1911.09541` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a workshop summary and roadmap article. Span s:003 explicitly states the workshop's objective was "to produce a road map for th
