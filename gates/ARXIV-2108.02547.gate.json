@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2108.02547",
+  "md_path": "streams/economics/solved/2021-fairer-chess-a-reversal-of-two-opening-moves-in-chess-creates-balanc-arxiv-2108.02547.md",
+  "md_sha256": "e0c4e0b85c4fd7d985e0cede6261be04f4ba70bee178ecee2213368b3ac6a59a",
+  "source_sha256": "7b24bfb914570e8d5362aeeb94d6f1f738fb3258e2c1b88d2262f231182eb3a7",
+  "canonical_title": "Fairer Chess: A Reversal of Two Opening Moves in Chess Creates Balance Between White and Black",
+  "canonical_year": 2021,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:53:02.537549+00:00"
+}
