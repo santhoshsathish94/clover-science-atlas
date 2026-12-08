@@ -16,3 +16,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-08 20:33 UTC] `W2017871657` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-08 20:36 UTC] `W2105685140` (`rejected_triage`): eng-11 rejected (SURVEY): The abstract (s:003) explicitly states "This article reviews the basic theoretical aspects of graphene," covering a broad range of topics (D
 - [2026-12-08 20:42 UTC] `W2078792724` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/perspective article ("This review analyses recent trends in graphene research and applications, and attempt
+- [2026-12-08 21:12 UTC] `W2092188263` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)

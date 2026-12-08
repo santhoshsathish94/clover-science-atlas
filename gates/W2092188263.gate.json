@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2092188263",
+  "md_path": "streams/materials/solved/2009-large-area-synthesis-of-high-quality-and-uniform-graphene-films-on-c-w2092188263.md",
+  "md_sha256": "f493837c2c8a0ad2bc8823c2b7f4939cc5159c1be783632890b1d7a03c9266c0",
+  "source_sha256": "0f08f64c082ad4822ac84c363040797a4191c8cecc31af1eb8faa2413c5dcd9a",
+  "canonical_title": "Large-Area Synthesis of High-Quality and Uniform Graphene Films on Copper Foils",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:12:37.017191+00:00"
+}
