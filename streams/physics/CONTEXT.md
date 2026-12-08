@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:25 UTC] `ARXIV-2401.05793` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 28, in <module>\nAssertionError: Mismatch: integral=-0.00000000, Bessel=3.05420147'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-08 22:27 UTC] `ARXIV-1003.5582` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a speculative perspective piece, not a solved problem or concrete mechanism.
 Span s:001 frames the work as "possible benefits o
 - [2026-12-08 22:27 UTC] `ARXIV-1406.4263` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:28 UTC] `W2102074887` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "Colloquium" review article (s:002, s:007, s:008). It surveys and synthesizes existing theoretical foundations and
@@ -19,3 +17,5 @@ Span s:001 frames the work as "possible benefits o
 - [2026-12-08 22:40 UTC] `ARXIV-2403.03491` (`rejected_triage`): eng-11 rejected (METHOD): The paper proposes a continuous-variable entanglement-assisted scheme for extending telescope baselines (s:004), but the authors themselves
 - [2026-12-08 22:40 UTC] `ARXIV-0905.2246` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:41 UTC] `W2148606196` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article. Span s:002 states "Here we review developments in this field," and s:004 confirms "This paper revi
+- [2026-12-08 22:41 UTC] `W2124637492` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("Here we review the recent advances in the field of complex networks, focusing on the statistical mechanic
+- [2026-12-08 22:41 UTC] `W2150697053` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=variational_or_energy_minimization)

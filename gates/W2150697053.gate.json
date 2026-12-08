@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2150697053",
+  "md_path": "streams/physics/solved/2007-the-m06-suite-of-density-functionals-for-main-group-thermochemistry-w2150697053.md",
+  "md_sha256": "01f3fb88afb1a5a6d74207083332fe4ae3afa8b637c9213196e62c0d619e3a2e",
+  "source_sha256": "fe3f50a875113af1f7907f3e0a8eb86071675c4ed1217ce6a8876db9d8675830",
+  "canonical_title": "The M06 suite of density functionals for main group thermochemistry, thermochemical kinetics, noncovalent interactions, excited states, and transition elements: two new functionals and systematic testing of four M06-class functionals and 12 other functionals",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:41:54.348992+00:00"
+}
