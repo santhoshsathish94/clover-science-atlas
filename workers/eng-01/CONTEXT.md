@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:59 UTC] `ARXIV-1902.04340` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:59 UTC] `ARXIV-1107.3059` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:00 UTC] `ARXIV-1805.10611` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=convex_or_lagrangian_duality)
 - [2026-12-08 23:01 UTC] `W1880262756` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
@@ -27,3 +26,4 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-08 23:18 UTC] `ARXIV-1009.4102` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:22 UTC] `ARXIV-2402.10756` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:26 UTC] `ARXIV-2303.01709` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 23:34 UTC] `ARXIV-2207.09797` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 28, in <module>\nAssertionError: Expected weight -2, got 2'] — avoid ungrounded glosses/untagged lines!

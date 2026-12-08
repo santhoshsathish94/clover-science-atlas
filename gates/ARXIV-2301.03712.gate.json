@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2301.03712",
+  "md_path": "streams/physics/solved/2023-cavity-quantum-electrodynamics-with-hyperbolic-van-der-waals-materia-arxiv-2301.03712.md",
+  "md_sha256": "83b4465d84cdbe77f2656f6e9dd4efab97e348ecf6211908f6c33680eac98ddd",
+  "source_sha256": "546d653606194e2183128cb2a95572310d3f4a33e12bb80577eac29c997d9fe6",
+  "canonical_title": "Cavity Quantum Electrodynamics with Hyperbolic van der Waals Materials",
+  "canonical_year": 2023,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:35:33.065271+00:00"
+}

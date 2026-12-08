@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-Span s:001 identifies the claim under scrutiny (Belgiorno et a
 - [2026-12-08 22:49 UTC] `W2008620264` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 22:50 UTC] `W1853767801` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:52 UTC] `ARXIV-2304.00093` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
@@ -19,3 +18,4 @@ Span s:001 identifies the claim under scrutiny (Belgiorno et a
 - [2026-12-08 23:24 UTC] `ARXIV-2211.09805` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 58, in <module>\nAssertionError: Trotter error too large: 0.00015909703697757053'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:29 UTC] `ARXIV-2210.10943` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:30 UTC] `ARXIV-2208.05841` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 63, in <module>\nAssertionError: Ratio mismatch: 8.5017385876752 vs 0.36787944117144233'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 23:35 UTC] `ARXIV-2301.03712` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
