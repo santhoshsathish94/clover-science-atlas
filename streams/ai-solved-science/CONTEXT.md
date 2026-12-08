@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:21 UTC] `ARXIV-2011.12582` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-08 22:24 UTC] `ARXIV-2009.03034` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:27 UTC] `ARXIV-2008.13261` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper explicitly positions itself as a benchmarking study: it "perform[s] detailed benchmarking of well-proven adversarial defense metho
 - [2026-12-08 22:27 UTC] `ARXIV-2012.08206` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 31, in <module>\nAssertionError: CRDC Doc A: (0, 1, 2, 3)'] — avoid ungrounded
 - [2026-12-08 22:28 UTC] `ARXIV-2009.07756` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -19,3 +17,5 @@
 - [2026-12-08 22:42 UTC] `ARXIV-1809.03119` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:46 UTC] `ARXIV-1906.01407` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:47 UTC] `ARXIV-1808.06511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-08 22:49 UTC] `W1910657905` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nAssertionError: Expected 1, got 3'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:49 UTC] `ARXIV-1808.00033` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey of existing interpretable ML techniques (s:002: "We provide a survey covering existing techniques"), not a

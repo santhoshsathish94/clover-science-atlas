@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0811.3652",
+  "md_path": "streams/mathematics/solved/2008-polynomial-coefficient-enumeration-arxiv-0811.3652.md",
+  "md_sha256": "e7617ea99de7ceacc46bf3920eb17d11c2a15485f09a7e2d782dea1147a1a300",
+  "source_sha256": "5abe3dd6f8076f4f132169e84d2c696fd941f4411ea400b02cf1136fa063ac5a",
+  "canonical_title": "Polynomial Coefficient Enumeration",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:50:15.027339+00:00"
+}
