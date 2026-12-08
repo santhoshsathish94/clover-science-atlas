@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2611.00223",
+  "md_path": "streams/chemistry/solved/2026-intermolecular-and-interfacial-origins-of-layering-in-a-near-isotrop-arxiv-2611.00223.md",
+  "md_sha256": "9e6ee11abcdf764bd4b0fe5ec0d85885ecb4b15d3a1457e5df4456972a606cd0",
+  "source_sha256": "abf6ef38e3ba0a67879d4c276210a670cf956e5f7741d03241b175ed222e189e",
+  "canonical_title": "Intermolecular and Interfacial Origins of Layering in a Near-Isotropic Organic Glass Former",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:40:16.605189+00:00"
+}
