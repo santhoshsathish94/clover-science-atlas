@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:02 UTC] `ARXIV-2407.14617` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this review, focusing on the Canadian northern boreal and southern arctic, we identify these gaps and
 - [2026-12-08 22:05 UTC] `ARXIV-2203.10023` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("we review major geophysical and geochemical processes", s:002; "we here review the physics and chemistry
 - [2026-12-08 22:05 UTC] `ARXIV-2009.07307` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports observational results of two categories of radiation events (TGE and short radiation bursts) during thunderstorms at Tien
 - [2026-12-08 22:06 UTC] `ARXIV-2409.03494` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:18 UTC] `ARXIV-1911.08878` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 47, in <module>\nAssertionError: Bulk density must be lower than pure rock: rho_planet=5803.4, rho_core=5513.3'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:20 UTC] `ARXIV-1910.10595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:21 UTC] `ARXIV-1805.00834` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a point-by-point rebuttal to Pauluis (2018) arguing that the term "relative entropy" is a misnomer (it is actually "exergy"), t
+- [2026-12-08 22:26 UTC] `ARXIV-2106.05032` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
