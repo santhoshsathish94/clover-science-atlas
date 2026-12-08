@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2310.15567",
+  "md_path": "streams/chemistry/solved/2023-unveiling-low-thz-dynamics-of-liquid-crystals-identification-of-inte-arxiv-2310.15567.md",
+  "md_sha256": "1b6ab1b96e4e1cede0cc6a3e74491b805bcba01c838987d75d4ac9409277d582",
+  "source_sha256": "1e66b325c52f71c7317196fda4b68c49d290c9158b2260dbe944c08534c826f1",
+  "canonical_title": "Unveiling low THz Dynamics of Liquid Crystals: Identification of Intermolecular Interaction among Intramolecular Modes",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:32:40.740418+00:00"
+}
