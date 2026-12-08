@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1910.09412",
+  "md_path": "streams/materials/solved/2019-high-frequency-magnon-excitation-due-to-femtosecond-spin-transfer-to-arxiv-1910.09412.md",
+  "md_sha256": "0e4dcb3e19aa7686c7ee909c5ea45ce8999ef1994945bb4f2824fd72effc5100",
+  "source_sha256": "1a9577d27875f6671b696411d09f3fed2a1cedf9ae9d0c76378934c9240aaef0",
+  "canonical_title": "High-frequency magnon excitation due to femtosecond spin-transfer torques",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:05:19.936236+00:00"
+}
