@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2005.00795",
+  "md_path": "streams/engineering/solved/2020-structure-preserving-interpolation-of-bilinear-control-systems-arxiv-2005.00795.md",
+  "md_sha256": "ccb1437593afe596d222880cc647e21225e966e699855eae40708b9c0ab9ad6a",
+  "source_sha256": "32a88f199efe34e45c8bbea526718dded336391768d9aed669ec750cf3d33d17",
+  "canonical_title": "Structure-Preserving Interpolation of Bilinear Control Systems",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:33:50.809428+00:00"
+}
