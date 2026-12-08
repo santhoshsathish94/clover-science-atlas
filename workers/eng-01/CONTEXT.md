@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:25 UTC] `ARXIV-2007.10976` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:25 UTC] `ARXIV-2605.28952` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-08 22:26 UTC] `ARXIV-1911.03858` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=error_correction_or_channel_polarization)
 - [2026-12-08 22:27 UTC] `ARXIV-2609.32176` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -27,3 +26,4 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-08 22:45 UTC] `ARXIV-2010.00064` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:46 UTC] `ARXIV-1808.08271` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 22:49 UTC] `ARXIV-1605.02065` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 22:51 UTC] `ARXIV-1806.07066` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an introduction and review of restricted Boltzmann machines (title s:001, abstract s:002–s:003). It "gives an introd

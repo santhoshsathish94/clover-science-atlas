@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:38 UTC] `W2131681506` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:39 UTC] `ARXIV-1007.2858` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 22:39 UTC] `ARXIV-0904.2732` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:40 UTC] `ARXIV-2403.03491` (`rejected_triage`): eng-11 rejected (METHOD): The paper proposes a continuous-variable entanglement-assisted scheme for extending telescope baselines (s:004), but the authors themselves
@@ -19,3 +18,4 @@
 Span s:001 identifies the claim under scrutiny (Belgiorno et a
 - [2026-12-08 22:49 UTC] `W2008620264` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 22:50 UTC] `W1853767801` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
+- [2026-12-08 22:52 UTC] `ARXIV-2304.00093` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
