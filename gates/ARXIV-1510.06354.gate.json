@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1510.06354",
+  "md_path": "streams/chemistry/solved/2015-microscopic-mechanism-of-thermomolecular-orientation-and-polarizatio-arxiv-1510.06354.md",
+  "md_sha256": "733b71ce8448af47aca97c7e01dc99f890cf773a1d576dbfdb6458e168f2bf31",
+  "source_sha256": "7aa8ae933bfec3e96fe15523a9243df20f28bd5ab61d9a4315d2aa0a77f9c7e5",
+  "canonical_title": "Microscopic mechanism of thermomolecular orientation and polarization",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:53:46.272061+00:00"
+}
