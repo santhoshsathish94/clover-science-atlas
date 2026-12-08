@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.07148",
+  "md_path": "streams/earth-climate/solved/2020-long-term-and-seasonal-variability-of-wind-and-wave-extremes-in-the-arxiv-2006.07148.md",
+  "md_sha256": "d92874114882fbc390b2f19f4552ca441d81a8399ab1b4b172073b745041dbf6",
+  "source_sha256": "c623ee7a3a0d535fa0056aa5c96c4910223b37e58f8196d7e4747e10eabf1bc1",
+  "canonical_title": "Long-term and seasonal variability of wind and wave extremes in the Arctic Ocean",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:07:40.173445+00:00"
+}

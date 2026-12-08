@@ -23,3 +23,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:05 UTC] `ARXIV-2009.07307` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports observational results of two categories of radiation events (TGE and short radiation bursts) during thunderstorms at Tien
 - [2026-12-08 22:06 UTC] `ARXIV-2409.03494` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:07 UTC] `ARXIV-2312.16326` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:07 UTC] `ARXIV-2006.07148` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
