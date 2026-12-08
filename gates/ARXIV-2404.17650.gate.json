@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2404.17650",
+  "md_path": "streams/chemistry/solved/2024-thermodynamic-origin-of-water-s-thermal-conductivity-maximum-arxiv-2404.17650.md",
+  "md_sha256": "06f27ef63692f979a55f568348daf0d93c645b7d3ecc97b477ff493a958c33e7",
+  "source_sha256": "79463a460ed249277997396406b28d68ae43a68aef38f101117480cb9b1a5e06",
+  "canonical_title": "Thermodynamic Origin of Water's Thermal Conductivity Maximum",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:14:53.486454+00:00"
+}
