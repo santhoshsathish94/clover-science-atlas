@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1901.07677",
+  "md_path": "streams/ai-solved-science/solved/2019-modeling-human-motion-with-quaternion-based-neural-networks-arxiv-1901.07677.md",
+  "md_sha256": "d384a4485903d9f7337553b29a212339abf680a794f32515cb7a3567b9e9e23c",
+  "source_sha256": "5368275c1f68669bd3cafe12859f65ba8ba99da1ea8f61b11289d9462b714432",
+  "canonical_title": "Modeling Human Motion with Quaternion-based Neural Networks",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:18:55.172833+00:00"
+}
