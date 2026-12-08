@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.07868",
+  "md_path": "streams/earth-climate/solved/2018-power-law-size-distributions-in-geoscience-revisited-arxiv-1810.07868.md",
+  "md_sha256": "aa4a12aa54600b25303ca6baeb1d040604d848997a15cfb2e8de3243aa6df160",
+  "source_sha256": "8e53d931d9166fd0242dbd9f5ce4301c265f6ba7feccda2ea81ff047cca0c824",
+  "canonical_title": "Power-law size distributions in geoscience revisited",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:29:27.565310+00:00"
+}
