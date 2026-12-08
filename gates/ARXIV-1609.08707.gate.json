@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1609.08707",
+  "md_path": "streams/earth-climate/solved/2016-high-frequency-measurements-of-aeolian-saltation-flux-field-based-me-arxiv-1609.08707.md",
+  "md_sha256": "eb6a96d66132a16d2cba35142282f06fef44cbbae48cd5fe6e133ffce7328dee",
+  "source_sha256": "f3f329e220c27a0d22789cc2bbaa6365a64d7aa0c2f8bf45dbde69035d8693ba",
+  "canonical_title": "High-frequency measurements of aeolian saltation flux: Field-based methodology and applications",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:26:11.508724+00:00"
+}
