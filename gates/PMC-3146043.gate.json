@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3146043",
+  "md_path": "streams/medicine/solved/2010-transcript-assembly-and-quantification-by-rna-seq-reveals-unannotate-pmc-3146043.md",
+  "md_sha256": "abf0cbfe0c8330c0ba49462f9ae452ff4782d17dc1d748270162e7dd7a6f1274",
+  "source_sha256": "10e4f45f8ca488da53779880ceb61a37d0c1c8beecd8e6ec7c34a373af584d7f",
+  "canonical_title": "Transcript assembly and quantification by RNA-Seq reveals unannotated transcripts and isoform switching during cell differentiation",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:23:45.613953+00:00"
+}
