@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2201.09517",
+  "md_path": "streams/physics/solved/2022-flat-optics-generation-of-broadband-photon-pairs-with-tunable-polari-arxiv-2201.09517.md",
+  "md_sha256": "4a13eb173dac6dbe0c3b86e15cbc1d00062e9a52ccf751dcec26da802a419200",
+  "source_sha256": "75edf2981c27438db64964ec937deed1feac7bf4f483a7278a35c66b96bb7f18",
+  "canonical_title": "Flat-optics generation of broadband photon pairs with tunable polarization entanglement",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:04:41.752852+00:00"
+}
