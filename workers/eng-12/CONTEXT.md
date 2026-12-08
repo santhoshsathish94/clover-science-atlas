@@ -1,0 +1,13 @@
+# Worker Context — `eng-12` (Domain Distiller — Chemistry & Catalysis)
+
+- **Squad:** `Squad 3 · Living`
+- **Assigned Scope:** `chemistry`
+- **Worktree:** `/workspace/atlas/wt-eng-12` (isolated branch `eng/eng-12/active`)
+
+## Overall Team Goal (5-Line Brief)
+We are building `clover-science-atlas` — Clover's Scientific Long-Term Memory of solved breakthroughs across 12 streams.
+Each solved problem gets ONE noise-free Markdown file explaining the problem, bottleneck, working solution, step-by-step mechanism (`[s:NNN]` span-grounded), concrete toy walkthrough, and a 7-slot domain-free `operator_card`.
+You do NOT hold global atlas context; execute ONLY your specialized role below inside your isolated Git worktree.
+
+## Your Specific Role & Quality Bar
+Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.

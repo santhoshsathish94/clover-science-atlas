@@ -1,0 +1,13 @@
+# Worker Context — `eng-00` (Domain Distiller — Mathematics)
+
+- **Squad:** `Squad 1 · Formal`
+- **Assigned Scope:** `mathematics`
+- **Worktree:** `/workspace/atlas/wt-eng-00` (isolated branch `eng/eng-00/active`)
+
+## Overall Team Goal (5-Line Brief)
+We are building `clover-science-atlas` — Clover's Scientific Long-Term Memory of solved breakthroughs across 12 streams.
+Each solved problem gets ONE noise-free Markdown file explaining the problem, bottleneck, working solution, step-by-step mechanism (`[s:NNN]` span-grounded), concrete toy walkthrough, and a 7-slot domain-free `operator_card`.
+You do NOT hold global atlas context; execute ONLY your specialized role below inside your isolated Git worktree.
+
+## Your Specific Role & Quality Bar
+Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.

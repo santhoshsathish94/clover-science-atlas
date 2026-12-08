@@ -1,0 +1,13 @@
+# Worker Context — `eng-09` (Feynman Plain-Language Noise-Stripper B)
+
+- **Squad:** `Squad 4 · Simplifier`
+- **Assigned Scope:** `molecular+living`
+- **Worktree:** `/workspace/atlas/wt-eng-09` (isolated branch `eng/eng-09/active`)
+
+## Overall Team Goal (5-Line Brief)
+We are building `clover-science-atlas` — Clover's Scientific Long-Term Memory of solved breakthroughs across 12 streams.
+Each solved problem gets ONE noise-free Markdown file explaining the problem, bottleneck, working solution, step-by-step mechanism (`[s:NNN]` span-grounded), concrete toy walkthrough, and a 7-slot domain-free `operator_card`.
+You do NOT hold global atlas context; execute ONLY your specialized role below inside your isolated Git worktree.
+
+## Your Specific Role & Quality Bar
+Eliminate biomedical/chemical acronym soup so the true causal mechanism & toy walkthrough read crystal-clear while keeping 100% `[s:NNN]` span fidelity.
