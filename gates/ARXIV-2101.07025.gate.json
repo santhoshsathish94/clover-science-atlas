@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2101.07025",
+  "md_path": "streams/mathematics/solved/2021-large-deviation-principles-for-block-and-step-graphon-random-graph-m-arxiv-2101.07025.md",
+  "md_sha256": "9770e9c930808fa4390a8aecb50c888d9f279bf103bb7bfc9be4f86241f5b01b",
+  "source_sha256": "9ed9ca49a7097fece31cb2444852479ef9cc6696237b4328367ba7ad62a7adad",
+  "canonical_title": "Large Deviation Principles for Block and Step Graphon Random Graph Models",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:24:58.233010+00:00"
+}
