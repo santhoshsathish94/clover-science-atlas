@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2612.00556",
+  "md_path": "streams/economics/solved/2026-computing-fair-and-efficient-indivisible-chore-allocations-with-boun-arxiv-2612.00556.md",
+  "md_sha256": "496b3531e0453eaeeaf1d020e0a0ca14bac6ae6484139b61ef94708027f4d982",
+  "source_sha256": "213ba00a3c75c34c4fb3e3d0a2c823ef5b556dc8c12a5d723d3a25dc4032ae97",
+  "canonical_title": "Computing Fair and Efficient Indivisible Chore Allocations with Bounded Surplus",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:04:41.751316+00:00"
+}
