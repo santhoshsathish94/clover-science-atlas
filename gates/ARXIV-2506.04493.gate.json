@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2506.04493",
+  "md_path": "streams/chemistry/solved/2025-accelerated-ostwald-ripening-by-chemical-activity-arxiv-2506.04493.md",
+  "md_sha256": "5c2671a676e80a71103ae37c5d0d111ebac83e67ae0955f621074ed6c876c1ce",
+  "source_sha256": "4390b858b37a69ca81911bc69c6a207cfafee5c653dfc6631aab4719d580a386",
+  "canonical_title": "Accelerated Ostwald ripening by chemical activity",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:21:30.897931+00:00"
+}

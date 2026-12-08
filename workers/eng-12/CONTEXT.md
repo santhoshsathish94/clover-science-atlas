@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
 - [2026-12-08 21:48 UTC] `ARXIV-2006.00504` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper reports a large curated dataset of 4,466 transition-state and 143,200 reactant-complex geometries and energies for competing E2 an
 - [2026-12-08 21:50 UTC] `ARXIV-2006.00136` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=stochastic_or_low_rank_projection)
 - [2026-12-08 21:50 UTC] `ARXIV-2212.12201` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-08 22:15 UTC] `ARXIV-1904.12693` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)
 - [2026-12-08 22:15 UTC] `ARXIV-1912.00640` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:17 UTC] `ARXIV-1905.03101` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
+- [2026-12-08 22:21 UTC] `ARXIV-2506.04493` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
