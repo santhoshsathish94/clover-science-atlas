@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
 - [2026-12-08 21:47 UTC] `ARXIV-2203.09417` (`rejected_triage`): eng-11 rejected (SURVEY): The abstract (s:001) explicitly frames the work as a review ("We review and discuss some recent developments"). The introduction (s:003–s:00
 - [2026-12-08 21:49 UTC] `ARXIV-2610.15749` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 21:50 UTC] `ARXIV-2611.16071` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-08 22:12 UTC] `ARXIV-1812.11443` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:13 UTC] `ARXIV-1810.03122` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:21 UTC] `W2252795400` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
+- [2026-12-08 22:23 UTC] `ARXIV-1601.06816` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=change_of_representation)
