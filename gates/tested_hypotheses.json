@@ -1,0 +1,85 @@
+{
+  "hypotheses": [
+    {
+      "id": "HYP-NUISANCE-ORTHOGONALIZATION-H1",
+      "title": "First-Order Nuisance Cancellation Isomorphism (LIGO Interferometry <-> Double/Debiased ML <-> fMRI Targeted Contrasts)",
+      "source_ids": [
+        "ARXIV-1602.03837",
+        "ARXIV-1608.00060",
+        "W2123341385"
+      ],
+      "streams": [
+        "physics",
+        "economics",
+        "neuroscience"
+      ],
+      "operator_class": "orthogonalization_or_nuisance_cancellation",
+      "structural_alignment": {
+        "before_state": "Composite observation S = target(theta) + high-amplitude nuisance(eta)",
+        "obstacle": "Direct estimation bias scales O(d_eta) when nuisance dominates target",
+        "transformation": "Construct parallel/residualized linear functional annihilating nuisance to 1st order",
+        "invariant_exploited": "Symmetry or L2-orthogonality between target variation and nuisance tangent space",
+        "cost_paid": "Requires auxiliary arm/channel/sample-split; leaves O(d_eta^2) second-order product error in DML"
+      },
+      "slot_match_score": 0.91,
+      "prediction": "Any measurement system with non-orthogonal nuisance bias O(d_eta) reduces error to O(d_eta^2) whenever an auxiliary channel estimates the nuisance tangent space on independent splits.",
+      "test_protocol": "SymPy symbolic verification of 1st-order Gateaux derivative d/d(d_eta)|_0 == 0 across LIGO differential readout and DML Neyman-orthogonal score.",
+      "test_result": {
+        "passed": true,
+        "stdout": "H1_VERIFIED: LIGO exact cancellation=0, DML 1st-order Gateaux sensitivity=0, 2nd-order residual=m1*(g1 - m1*theta)"
+      },
+      "prior_art": {
+        "status": "known_unification",
+        "notes": "Connects physical common-mode rejection with statistical Neyman orthogonality (1959/2018); valid transferable operator template, not a new theorem."
+      },
+      "triviality_assessment": "Non-trivial cross-discipline operator unification; algebraically verified to 1st order.",
+      "status": "confirmed"
+    },
+    {
+      "id": "HYP-LIFTING-VS-CONFINEMENT-H2",
+      "title": "Refuted Conflation: Osher-Sethian Level-Set Lifting (d->d+1) vs Monolayer MoS2 Quantum Confinement (3D->2D)",
+      "source_ids": [
+        "W1991113069",
+        "W2017871657"
+      ],
+      "streams": [
+        "engineering",
+        "materials"
+      ],
+      "operator_class": "dimensional_lifting_vs_confinement_audit",
+      "structural_alignment": {
+        "direction_mismatch": "Level sets increase ambient dimension (+1) to regularize topological pinching; MoS2 removes out-of-plane dimension (-1) to shift heavy-mass indirect band energy."
+      },
+      "slot_match_score": 0.18,
+      "prediction": "False analogy if grouped under one label: opposite transformations with non-composable invariants.",
+      "test_protocol": "Dimensional Jacobian sign test + 7-slot alignment audit.",
+      "test_result": {
+        "passed": false,
+        "refuted_conflation": true,
+        "stdout": "H2_REFUTED_AS_EXPECTED: delta_dim_levelset=+1 vs delta_dim_mos2=-1 (inverse directions)"
+      },
+      "prior_art": {
+        "status": "taxonomy_correction"
+      },
+      "triviality_assessment": "Proves why shared surface words ('dimension') require independent mathematical testing.",
+      "status": "refuted"
+    }
+  ],
+  "tests": [
+    {
+      "id": "TEST-HYP-H1",
+      "hypothesis_id": "HYP-NUISANCE-ORTHOGONALIZATION-H1",
+      "exit_code": 0,
+      "stdout": "H1_VERIFIED: LIGO exact cancellation=0, DML 1st-order Gateaux sensitivity=0, 2nd-order residual=m1*(g1 - m1*theta)",
+      "executed_at": "2026-12-08T19:07:01.453517+00:00"
+    },
+    {
+      "id": "TEST-HYP-H2",
+      "hypothesis_id": "HYP-LIFTING-VS-CONFINEMENT-H2",
+      "exit_code": 0,
+      "stdout": "H2_REFUTED_AS_EXPECTED: delta_dim_levelset=+1 vs delta_dim_mos2=-1 (inverse directions)",
+      "executed_at": "2026-12-08T19:07:01.453517+00:00"
+    }
+  ],
+  "updated_at": "2026-12-08T19:07:01.453517+00:00"
+}

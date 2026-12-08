@@ -1,0 +1,116 @@
+{
+  "schema_version": "2.1",
+  "epistemic_statuses": [
+    "proved",
+    "replicated",
+    "clinical_consensus",
+    "benchmark",
+    "theoretical",
+    "retracted"
+  ],
+  "distillation_statuses": [
+    "staged",
+    "trusted",
+    "quarantined"
+  ],
+  "rejected_contribution_types": [
+    "SURVEY",
+    "DESCRIPTIVE_COHORT",
+    "NAMING_CONVENTION",
+    "BENCHMARK_COMPILATION",
+    "OPINION_OR_PERSPECTIVE"
+  ],
+  "operator_classes": [
+    "spectral_or_eigen_relaxation",
+    "fourier_or_ntt_transform",
+    "invariant_radial_kernel",
+    "equivariant_message_passing",
+    "amortized_neural_inference",
+    "renormalization_or_coarse_graining",
+    "variational_or_energy_minimization",
+    "convex_or_lagrangian_duality",
+    "orthogonalization_or_nuisance_cancellation",
+    "interferometric_differential_sensing",
+    "fixed_point_or_contraction",
+    "probabilistic_method_or_concentration",
+    "empirical_bayes_shrinkage",
+    "causal_identification_or_iv",
+    "feedback_or_homeostatic_control",
+    "dimensional_lifting",
+    "dimensional_confinement",
+    "change_of_representation",
+    "divide_and_conquer_or_multiscale",
+    "sparse_or_low_rank_projection",
+    "evolutionary_or_program_search",
+    "game_theoretic_or_mechanism_design",
+    "error_correction_or_channel_polarization",
+    "targeted_molecular_or_genetic_perturbation"
+  ],
+  "failure_classes": [
+    "combinatorial_blowup",
+    "ill_conditioning",
+    "discontinuity_or_nondifferentiability",
+    "non_identifiability_or_confounding",
+    "missing_observable",
+    "asymptotic_or_regime_breakdown",
+    "quadratic_or_superlinear_scaling",
+    "expressiveness_bottleneck"
+  ],
+  "required_meta": [
+    "schema_version",
+    "id",
+    "kind",
+    "title",
+    "year",
+    "streams",
+    "solved_by",
+    "epistemic_status",
+    "distillation_status",
+    "source_tier",
+    "license",
+    "source_sha256",
+    "one_sentence_insight",
+    "the_trick",
+    "counterfactual",
+    "enabling_conditions",
+    "problem_structure",
+    "failed_attempts",
+    "operator_interface",
+    "operator_card",
+    "sources",
+    "provenance"
+  ],
+  "problem_structure_slots": [
+    "objects",
+    "unknown",
+    "constraints",
+    "objective",
+    "regime",
+    "invariants"
+  ],
+  "operator_card_slots": [
+    "operator_class",
+    "abstract_form",
+    "before_state",
+    "obstacle",
+    "transformation",
+    "invariant_exploited",
+    "cost_paid",
+    "preconditions",
+    "failure_modes"
+  ],
+  "operator_interface_slots": [
+    "requires",
+    "produces",
+    "conflicts_with"
+  ],
+  "required_sections": [
+    "## 0. One-Sentence Insight & The Trick",
+    "## 1. What Was the Problem?",
+    "## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)",
+    "## 3. What Solution Worked",
+    "## 4. How & Why It Worked (Step-by-Step, Zero Noise)",
+    "## 5. Concrete Walkthrough / Core Equation",
+    "## 6. Verification & Where It Breaks"
+  ]
+}

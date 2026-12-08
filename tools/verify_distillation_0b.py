@@ -1,13 +1,5 @@
 #!/usr/bin/env python3
-"""0B Deterministic Verifier for Clover Science Atlas Context Files.
-
-Checks:
-  1. Valid YAML frontmatter + required metadata & graph relation lists.
-  2. Complete 7-slot domain-noun-free `operator_card`.
-  3. All 6 plain-English sections present & substantive (zero empty placeholders).
-  4. >=95% of `[s:NNN]` span citations exist in `/mnt/nvme1/atlas-sources/<source_id>.json`
-     AND exhibit real lexical grounding against the cited source spans.
-"""
+"""Fast 0B Structural Verifier driven directly by `schema.json` (v2.1)."""
 from __future__ import annotations
 
 import json
@@ -17,25 +9,19 @@ from pathlib import Path
 from typing import Any
 import yaml
 
-REQUIRED_META = (
-    "id", "kind", "title", "year", "streams", "solved_by",
-    "epistemic_status", "distillation_status", "source_tier", "sources", "operator_card",
-)
-REQUIRED_OP_SLOTS = (
-    "before_state", "obstacle", "transformation", "invariant_exploited",
-    "cost_paid", "preconditions", "failure_modes",
-)
-REQUIRED_SECTIONS = (
-    "## 0. One-Sentence Insight",
-    "## 1. What Was the Problem?",
-    "## 2. Why Prior Approaches Got Stuck",
-    "## 3. What Solution Worked",
-    "## 4. How & Why It Worked",
-    "## 5. Concrete Walkthrough",
-    "## 6. Verification & Where It Breaks",
-)
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCHEMA = json.loads((REPO_ROOT / "schema.json").read_text(encoding="utf-8"))
+
 SPAN_RE = re.compile(r"\[s:(\d{1,4})(?:\s*[-,]\s*s?:?(\d{1,4}))?\]")
+DERIVED_RE = re.compile(r"\[d:([a-zA-Z0-9_-]+)\]")
 WORD_RE = re.compile(r"[a-zA-Z]{4,}")
+BANNED_PLACEHOLDERS = (
+    "structured before_state extracted",
+    "structured obstacle extracted",
+    "structured transformation extracted",
+    "core-mechanism",
+    "core-bottleneck",
+)
 STOPWORDS = {
     "that", "this", "with", "from", "have", "were", "their", "which", "when", "where",
     "what", "into", "only", "also", "than", "then", "they", "them", "these", "those",
@@ -62,31 +48,86 @@ def verify_distilled_markdown(md_text: str, source_spans: list[dict[str, Any]] |
     try:
         meta, body = parse_markdown_frontmatter(md_text)
     except Exception as exc:
-        return False, [f"frontmatter_error: {exc}"]
+        return False, [f"frontmatter_error:{exc}"]
 
-    for k in REQUIRED_META:
-        if k not in meta or meta[k] in (None, "", []):
+    low_all = md_text.lower()
+    for bp in BANNED_PLACEHOLDERS:
+        if bp in low_all:
+            errors.append(f"banned_placeholder:{bp}")
+
+    if str(meta.get("schema_version")) != SCHEMA["schema_version"]:
+        errors.append(f"schema_version_mismatch:{meta.get('schema_version')}!={SCHEMA['schema_version']}")
+
+    for k in SCHEMA["required_meta"]:
+        if k not in meta or meta[k] in (None, ""):
             errors.append(f"missing_meta:{k}")
+
+    if meta.get("epistemic_status") not in SCHEMA["epistemic_statuses"]:
+        errors.append(f"invalid_epistemic_status:{meta.get('epistemic_status')}")
+    if meta.get("distillation_status") not in SCHEMA["distillation_statuses"]:
+        errors.append(f"invalid_distillation_status:{meta.get('distillation_status')}")
+
+    osi = str(meta.get("one_sentence_insight") or "").strip()
+    if len(osi.split()) > 40 or (osi and osi[-1] not in ".!?)]\"'"):
+        errors.append("one_sentence_insight_truncated_or_too_long")
+
+    for str_key in ("the_trick", "counterfactual"):
+        sv = str(meta.get(str_key) or "").strip()
+        if len(sv) < 25 or sv[-1] not in ".!?)]\"'":
+            errors.append(f"{str_key}_truncated_or_incomplete")
+
+    ps = meta.get("problem_structure")
+    if not isinstance(ps, dict):
+        errors.append("problem_structure_not_dict")
+    else:
+        for sk in SCHEMA["problem_structure_slots"]:
+            if len(str(ps.get(sk) or "").strip()) < 6:
+                errors.append(f"problem_structure_slot_too_short:{sk}")
 
     op = meta.get("operator_card")
     if not isinstance(op, dict):
         errors.append("operator_card_not_dict")
     else:
-        for sk in REQUIRED_OP_SLOTS:
-            val = str(op.get(sk) or "").strip()
-            if len(val) < 12:
+        if op.get("operator_class") not in SCHEMA["operator_classes"]:
+            errors.append(f"invalid_operator_class:{op.get('operator_class')}")
+        for sk in SCHEMA["operator_card_slots"]:
+            val = op.get(sk)
+            sval = json.dumps(val) if isinstance(val, list) else str(val or "").strip()
+            if len(sval) < 12:
                 errors.append(f"operator_slot_too_short:{sk}")
 
-    for sec in REQUIRED_SECTIONS:
-        if sec not in body:
-            errors.append(f"missing_section:{sec}")
+    oi = meta.get("operator_interface")
+    if not isinstance(oi, dict):
+        errors.append("operator_interface_not_dict")
+    else:
+        for sk in SCHEMA["operator_interface_slots"]:
+            if not isinstance(oi.get(sk), list):
+                errors.append(f"operator_interface_slot_not_list:{sk}")
 
-    if len(body) < 900:
+    fa = meta.get("failed_attempts")
+    if not isinstance(fa, list) or len(fa) < 1:
+        errors.append("failed_attempts_empty_or_not_list")
+    else:
+        for idx, item in enumerate(fa):
+            if not isinstance(item, dict):
+                errors.append(f"failed_attempt_not_dict:{idx}")
+                continue
+            if item.get("failure_class") not in SCHEMA["failure_classes"]:
+                errors.append(f"invalid_failure_class:{item.get('failure_class')}")
+            if len(str(item.get("approach") or "").strip()) < 5 or len(str(item.get("why_it_failed") or "").strip()) < 10:
+                errors.append(f"failed_attempt_incomplete:{idx}")
+
+    for sec in SCHEMA["required_sections"]:
+        # Match section prefix up to "(" if parenthetical subtitle varies slightly, no - require exact prefix before "("
+        sec_prefix = sec.split(" (")[0]
+        if sec_prefix not in body:
+            errors.append(f"missing_section:{sec_prefix}")
+
+    if len(body) < 1000:
         errors.append(f"body_too_short:{len(body)}")
 
-    # Extract all [s:NNN] citations
     cited_nums: list[int] = []
-    for m in SPAN_RE.finditer(body):
+    for m in SPAN_RE.finditer(md_text):
         a = int(m.group(1))
         cited_nums.append(a)
         if m.group(2):
@@ -94,15 +135,15 @@ def verify_distilled_markdown(md_text: str, source_spans: list[dict[str, Any]] |
             if b >= a and (b - a) <= 10:
                 cited_nums.extend(range(a + 1, b + 1))
 
-    if len(cited_nums) < 3:
-        errors.append(f"insufficient_span_anchors:{len(cited_nums)}<3")
+    if len(cited_nums) < 5:
+        errors.append(f"insufficient_span_anchors:{len(cited_nums)}<5")
 
     if source_spans is not None and cited_nums:
         span_map = {int(s["idx"]): str(s["text"]) for s in source_spans if "idx" in s and "text" in s}
+        invalid = [n for n in cited_nums if n not in span_map]
+        if invalid:
+            errors.append(f"unresolved_span_ids:{sorted(set(invalid))[:8]}")
         valid = [n for n in cited_nums if n in span_map]
-        ratio = len(valid) / max(1, len(cited_nums))
-        if ratio < 0.95:
-            errors.append(f"invalid_span_ids_ratio:{ratio:.2f}")
         if valid:
             src_vocab = {
                 w.lower()
@@ -112,7 +153,7 @@ def verify_distilled_markdown(md_text: str, source_spans: list[dict[str, Any]] |
             }
             body_vocab = {w.lower() for w in WORD_RE.findall(body) if w.lower() not in STOPWORDS}
             overlap = len(body_vocab & src_vocab)
-            if overlap < 12:
+            if overlap < 15:
                 errors.append(f"weak_lexical_grounding:{overlap}")
 
     return (len(errors) == 0), errors

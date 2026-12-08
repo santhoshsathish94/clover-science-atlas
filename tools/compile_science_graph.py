@@ -1,10 +1,8 @@
 #!/usr/bin/env python3
-"""Deterministic Clover Scientific Long-Term Memory Graph Compiler (`science_graph.sqlite3`).
+"""Deterministic Clover Scientific Long-Term Memory & 8-Step Discovery Graph Compiler (`v2.1`).
 
-Compiles all `streams/*/solved/*.md`, `papers/**/*.md`, and `edges/**/*.md` on `main` into:
-  - `/mnt/nvme1/atlas-graph/science_graph.sqlite3` (SQLite WAL/immutable + FTS5 `nodes_fts` + typed edges + derived `SHARES_OPERATOR_WITH` cross-stream isomorphisms)
-  - `/mnt/nvme1/atlas-graph/edges.jsonl` & `manifest.build.json`
-  - Ready for atomic `<1 ms` hop / `1-5 ms` RRF mounting in `/dev/shm/clover-memory/science/`!
+Driven by `schema.json`. Admits ONLY `streams/*/solved/*.md` files whose cryptographic
+`gates/<id>.gate.json` seal matches `sha256(md_bytes)` and `distillation_status == 'trusted'`.
 """
 from __future__ import annotations
 
@@ -15,11 +13,13 @@ import sqlite3
 import subprocess
 import sys
 from collections import defaultdict
+from difflib import SequenceMatcher
 from pathlib import Path
 from typing import Any
 import yaml
 
-REPO_ROOT = Path("/opt/clover-atlas/repo")
+REPO_ROOT = Path(__file__).resolve().parent.parent
+SCHEMA = json.loads((REPO_ROOT / "schema.json").read_text(encoding="utf-8"))
 OUT_DIR = Path("/mnt/nvme1/atlas-graph")
 
 
@@ -27,8 +27,24 @@ def _norm_slug(s: str) -> str:
     return re.sub(r"[^a-z0-9]+", "-", str(s).lower()).strip("-")[:80]
 
 
-def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR) -> dict[str, Any]:
+def _slot_alignment_score(op_a: dict[str, Any], op_b: dict[str, Any]) -> tuple[float, dict[str, float]]:
+    slots = ("before_state", "obstacle", "transformation", "invariant_exploited", "cost_paid")
+    per_slot: dict[str, float] = {}
+    for sk in slots:
+        sa = re.sub(r"[^a-z0-9 ]+", " ", str(op_a.get(sk) or "").lower())
+        sb = re.sub(r"[^a-z0-9 ]+", " ", str(op_b.get(sk) or "").lower())
+        wa = {w for w in sa.split() if len(w) >= 4}
+        wb = {w for w in sb.split() if len(w) >= 4}
+        jacc = (len(wa & wb) / max(1, len(wa | wb))) if (wa and wb) else 0.0
+        seq = SequenceMatcher(None, sa[:240], sb[:240]).ratio()
+        per_slot[sk] = round(0.6 * jacc + 0.4 * seq, 3)
+    mean_s = round(sum(per_slot.values()) / len(slots), 3)
+    return mean_s, per_slot
+
+
+def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: bool = True) -> dict[str, Any]:
     out_dir.mkdir(parents=True, exist_ok=True)
+    gates_dir = repo_root / "gates"
     head_sha = subprocess.check_output(["git", "-C", str(repo_root), "rev-parse", "HEAD"], text=True).strip()
     tmp_db = out_dir / "science_graph.tmp.sqlite3"
     final_db = out_dir / "science_graph.sqlite3"
@@ -44,92 +60,265 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR) -> dict[
             title TEXT NOT NULL,
             year INTEGER,
             streams_json TEXT NOT NULL,
-            solved_by TEXT,
-            verification_status TEXT,
-            path TEXT,
+            solved_by TEXT NOT NULL,
+            epistemic_status TEXT NOT NULL,
+            distillation_status TEXT NOT NULL,
+            license TEXT NOT NULL,
+            source_sha256 TEXT NOT NULL,
+            path TEXT NOT NULL,
+            one_sentence_insight TEXT NOT NULL,
             summary TEXT NOT NULL,
-            operator_json TEXT
+            operator_json TEXT NOT NULL
         );
         CREATE TABLE edges (
             src TEXT NOT NULL,
             rel TEXT NOT NULL,
             dst TEXT NOT NULL,
-            meta_json TEXT,
+            meta_json TEXT NOT NULL,
             PRIMARY KEY (src, rel, dst)
         );
         CREATE INDEX idx_edges_dst ON edges(dst, rel);
         CREATE INDEX idx_edges_rel ON edges(rel);
-        CREATE VIRTUAL TABLE nodes_fts USING fts5(id UNINDEXED, kind, title, streams, summary, operator_text);
+
+        CREATE TABLE problem_structures (
+            problem_id TEXT PRIMARY KEY,
+            stream TEXT NOT NULL,
+            objects TEXT NOT NULL,
+            unknown TEXT NOT NULL,
+            constraints TEXT NOT NULL,
+            objective TEXT NOT NULL,
+            regime TEXT NOT NULL,
+            invariants TEXT NOT NULL
+        );
+
+        CREATE TABLE failed_attempts (
+            id TEXT PRIMARY KEY,
+            problem_id TEXT NOT NULL,
+            stream TEXT NOT NULL,
+            approach TEXT NOT NULL,
+            operator_class TEXT NOT NULL,
+            failure_class TEXT NOT NULL,
+            why_it_failed TEXT NOT NULL,
+            span TEXT NOT NULL
+        );
+        CREATE INDEX idx_failed_class ON failed_attempts(failure_class);
+        CREATE INDEX idx_failed_problem ON failed_attempts(problem_id);
+
+        CREATE TABLE operator_interfaces (
+            problem_id TEXT PRIMARY KEY,
+            stream TEXT NOT NULL,
+            operator_class TEXT NOT NULL,
+            requires_json TEXT NOT NULL,
+            produces_json TEXT NOT NULL,
+            conflicts_with_json TEXT NOT NULL
+        );
+        CREATE INDEX idx_op_iface_class ON operator_interfaces(operator_class);
+
+        CREATE TABLE hypotheses (
+            id TEXT PRIMARY KEY,
+            title TEXT NOT NULL,
+            source_ids_json TEXT NOT NULL,
+            streams_json TEXT NOT NULL,
+            operator_class TEXT NOT NULL,
+            structural_alignment_json TEXT NOT NULL,
+            slot_match_score REAL NOT NULL,
+            prediction TEXT NOT NULL,
+            test_protocol TEXT NOT NULL,
+            test_result_json TEXT NOT NULL,
+            prior_art_json TEXT NOT NULL,
+            triviality_assessment TEXT NOT NULL,
+            status TEXT NOT NULL
+        );
+
+        CREATE TABLE tests (
+            id TEXT PRIMARY KEY,
+            hypothesis_id TEXT NOT NULL,
+            exit_code INTEGER NOT NULL,
+            stdout TEXT NOT NULL,
+            executed_at TEXT NOT NULL
+        );
+
+        CREATE TABLE gate_records (
+            id TEXT PRIMARY KEY,
+            md_sha256 TEXT NOT NULL,
+            source_sha256 TEXT NOT NULL,
+            epistemic_status TEXT NOT NULL,
+            auditor_score INTEGER NOT NULL,
+            critic_score INTEGER NOT NULL,
+            sympy_checks_passed INTEGER NOT NULL,
+            verified_at TEXT NOT NULL
+        );
+
+        CREATE VIRTUAL TABLE nodes_fts USING fts5(
+            id UNINDEXED, kind, title, streams, one_sentence_insight,
+            summary, problem_structure_text, operator_text, failed_attempts_text
+        );
     """)
 
-    md_files = sorted(list(repo_root.glob("streams/*/solved/*.md")) + list(repo_root.glob("papers/*/*/*.md")))
-    op_signature_to_nodes: dict[str, list[tuple[str, str]]] = defaultdict(list)
-    n_problems = 0
+    md_files = sorted(repo_root.glob("streams/*/solved/*.md"))
+    op_class_to_records: dict[str, list[dict[str, Any]]] = defaultdict(list)
+    n_trusted = 0
+    rejected_files: list[dict[str, str]] = []
     edge_rows: set[tuple[str, str, str, str]] = set()
 
     for mp in md_files:
-        raw = mp.read_text(encoding="utf-8", errors="replace").lstrip("\ufeff").strip()
+        raw_bytes = mp.read_bytes()
+        md_sha = hashlib.sha256(raw_bytes).hexdigest()
+        raw = raw_bytes.decode("utf-8", errors="replace").lstrip("\ufeff").strip()
         if not raw.startswith("---\n") or "\n---\n" not in raw:
+            if strict:
+                raise RuntimeError(f"Malformed frontmatter in {mp}")
+            rejected_files.append({"path": str(mp), "reason": "malformed_frontmatter"})
             continue
+
         fm_s, body = raw.split("\n---\n", 1)
         meta = yaml.safe_load(fm_s[4:])
-        if not isinstance(meta, dict) or not meta.get("id"):
+        if not isinstance(meta, dict):
+            if strict:
+                raise RuntimeError(f"Non-dict YAML in {mp}")
             continue
+
+        # Enforce required keys & enums from single schema.json
+        missing = [k for k in SCHEMA["required_meta"] if k not in meta or meta[k] in (None, "")]
+        if missing:
+            msg = f"missing_required_keys:{missing}"
+            if strict:
+                raise RuntimeError(f"{mp}: {msg}")
+            rejected_files.append({"path": str(mp), "reason": msg})
+            continue
+
+        ep_status = str(meta["epistemic_status"])
+        dist_status = str(meta["distillation_status"])
+        if ep_status not in SCHEMA["epistemic_statuses"]:
+            raise RuntimeError(f"{mp}: invalid epistemic_status={ep_status}")
+        if dist_status != "trusted":
+            rejected_files.append({"path": str(mp), "reason": f"not_trusted:{dist_status}"})
+            if strict:
+                raise RuntimeError(f"{mp}: main file has distillation_status={dist_status} != trusted")
+            continue
+
         nid = str(meta["id"]).strip()
-        kind = str(meta.get("kind") or "solved_problem")
-        title = str(meta.get("title") or mp.stem)
-        year = int(meta["year"]) if str(meta.get("year") or "").isdigit() else None
-        streams = meta.get("streams") if isinstance(meta.get("streams"), list) else [str(meta.get("streams") or "general")]
-        streams_clean = [str(s).strip() for s in streams if str(s).strip()]
-        op_card = meta.get("operator_card") if isinstance(meta.get("operator_card"), dict) else {}
+        gate_p = gates_dir / f"{nid}.gate.json"
+        if not gate_p.is_file():
+            if strict:
+                raise RuntimeError(f"{mp}: missing cryptographic gate seal {gate_p}")
+            rejected_files.append({"path": str(mp), "reason": "missing_gate_json"})
+            continue
+        gate_obj = json.loads(gate_p.read_text(encoding="utf-8"))
+        if not gate_obj.get("passed") or gate_obj.get("md_sha256") != md_sha:
+            if strict:
+                raise RuntimeError(f"{mp}: gate_sha256_mismatch ({gate_obj.get('md_sha256')} != {md_sha})")
+            rejected_files.append({"path": str(mp), "reason": "gate_sha256_mismatch"})
+            continue
+
+        kind = str(meta["kind"])
+        title = str(meta["title"])
+        year = int(meta["year"])
+        streams = [str(s).strip() for s in (meta["streams"] if isinstance(meta["streams"], list) else [meta["streams"]]) if str(s).strip()]
+        primary_stream = streams[0] if streams else "general"
+        op_card = meta["operator_card"]
+        ps = meta["problem_structure"]
+        oi = meta["operator_interface"]
+        fa_list = meta["failed_attempts"]
         rel_path = str(mp.relative_to(repo_root)).replace("\\", "/")
-        first_para = body.strip()[:1200]
+        osi = str(meta["one_sentence_insight"]).strip()
+        first_para = body.strip()[:1500]
 
         conn.execute(
-            "INSERT OR REPLACE INTO nodes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            "INSERT OR REPLACE INTO nodes VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
             (
-                nid, kind, title, year, json.dumps(streams_clean),
-                str(meta.get("solved_by") or ""), str(meta.get("verification_status") or ""),
-                rel_path, first_para, json.dumps(op_card, sort_keys=True),
+                nid, kind, title, year, json.dumps(streams),
+                str(meta["solved_by"]), ep_status, dist_status,
+                str(meta["license"]), str(meta["source_sha256"]),
+                rel_path, osi, first_para, json.dumps(op_card, sort_keys=True),
             ),
         )
+
+        conn.execute(
+            "INSERT OR REPLACE INTO gate_records VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                nid, md_sha, str(gate_obj["source_sha256"]), ep_status,
+                int(gate_obj.get("auditor_score", 0)), int(gate_obj.get("critic_score", 0)),
+                int(gate_obj.get("sympy_checks_passed", 0)), str(gate_obj.get("verified_at", "")),
+            ),
+        )
+
+        conn.execute(
+            "INSERT OR REPLACE INTO problem_structures VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+            (
+                nid, primary_stream,
+                str(ps["objects"]), str(ps["unknown"]), str(ps["constraints"]),
+                str(ps["objective"]), str(ps["regime"]), str(ps["invariants"]),
+            ),
+        )
+
+        conn.execute(
+            "INSERT OR REPLACE INTO operator_interfaces VALUES (?, ?, ?, ?, ?, ?)",
+            (
+                nid, primary_stream, str(op_card["operator_class"]),
+                json.dumps(oi["requires"]), json.dumps(oi["produces"]), json.dumps(oi["conflicts_with"]),
+            ),
+        )
+
+        fa_texts: list[str] = []
+        for idx, fa in enumerate(fa_list):
+            fa_id = f"{nid}-fail-{idx+1}"
+            f_cls = str(fa["failure_class"])
+            f_app = str(fa["approach"])
+            f_why = str(fa["why_it_failed"])
+            f_op = str(fa.get("operator_class") or "prior_heuristic")
+            f_sp = str(fa.get("span") or "")
+            conn.execute(
+                "INSERT OR REPLACE INTO failed_attempts VALUES (?, ?, ?, ?, ?, ?, ?, ?)",
+                (fa_id, nid, primary_stream, f_app, f_op, f_cls, f_why, f_sp),
+            )
+            obs_node = f"FAIL-{_norm_slug(f_cls)}"
+            conn.execute(
+                "INSERT OR IGNORE INTO nodes VALUES (?, 'failure_class', ?, NULL, '[]', '', 'proved', 'trusted', 'internal', '', '', ?, ?, '{}')",
+                (obs_node, f_cls, f"Failure mode: {f_cls}", f_why[:300]),
+            )
+            edge_rows.add((fa_id, "FAILED_ON", nid, json.dumps({"failure_class": f_cls, "approach": f_app})))
+            fa_texts.append(f"{f_app} ({f_cls}): {f_why}")
+
+        ps_txt = " ".join(f"{k}: {v}" for k, v in sorted(ps.items()))
         op_txt = " ".join(f"{k}: {v}" for k, v in sorted(op_card.items()))
         conn.execute(
-            "INSERT INTO nodes_fts VALUES (?, ?, ?, ?, ?, ?)",
-            (nid, kind, title, " ".join(streams_clean), body[:4000], op_txt),
+            "INSERT INTO nodes_fts VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?)",
+            (nid, kind, title, " ".join(streams), osi, body[:4000], ps_txt, op_txt, " | ".join(fa_texts)),
         )
-        n_problems += 1
+        n_trusted += 1
 
-        for st in streams_clean:
+        op_class_to_records[str(op_card["operator_class"])].append({
+            "id": nid, "stream": primary_stream, "title": title, "operator_card": op_card,
+        })
+
+        for st in streams:
             sid = f"S-{_norm_slug(st)}"
             conn.execute(
-                "INSERT OR IGNORE INTO nodes VALUES (?, 'stream', ?, NULL, ?, '', '', '', ?, '{}')",
-                (sid, st, json.dumps([st]), f"Scientific stream {st}"),
+                "INSERT OR IGNORE INTO nodes VALUES (?, 'stream', ?, NULL, ?, '', 'proved', 'trusted', 'internal', '', '', ?, ?, '{}')",
+                (sid, st, json.dumps([st]), f"Scientific stream {st}", f"Scientific stream {st}"),
             )
             edge_rows.add((nid, "PART_OF_STREAM", sid, "{}"))
 
         for u in (meta.get("uses") or []):
             u_slug = f"M-{_norm_slug(u)}"
             conn.execute(
-                "INSERT OR IGNORE INTO nodes VALUES (?, 'mechanism', ?, NULL, '[]', '', '', '', ?, '{}')",
-                (u_slug, str(u), f"Mechanism/Operator: {u}"),
+                "INSERT OR IGNORE INTO nodes VALUES (?, 'mechanism', ?, NULL, '[]', '', 'proved', 'trusted', 'internal', '', '', ?, ?, '{}')",
+                (u_slug, str(u), f"Mechanism: {u}", f"Mechanism: {u}"),
             )
             edge_rows.add((nid, "USES", u_slug, "{}"))
-            for st in streams_clean:
-                op_signature_to_nodes[u_slug].append((nid, st))
 
         for ob in (meta.get("breaks_obstacle") or []):
             o_slug = f"O-{_norm_slug(ob)}"
             conn.execute(
-                "INSERT OR IGNORE INTO nodes VALUES (?, 'obstacle', ?, NULL, '[]', '', '', '', ?, '{}')",
-                (o_slug, str(ob), f"Bottleneck/Obstacle: {ob}"),
+                "INSERT OR IGNORE INTO nodes VALUES (?, 'obstacle', ?, NULL, '[]', '', 'proved', 'trusted', 'internal', '', '', ?, ?, '{}')",
+                (o_slug, str(ob), f"Obstacle: {ob}", f"Obstacle: {ob}"),
             )
             edge_rows.add((nid, "BREAKS_OBSTACLE", o_slug, "{}"))
 
         for dep in (meta.get("depends_on") or []):
             if isinstance(dep, dict) and dep.get("id"):
-                did = str(dep["id"]).strip()
-                edge_rows.add((nid, "DEPENDS_ON", did, json.dumps({"reason": dep.get("reason", "")})))
+                edge_rows.add((nid, "DEPENDS_ON", str(dep["id"]).strip(), json.dumps({"reason": dep.get("reason", "")})))
             elif isinstance(dep, str) and dep.strip():
                 edge_rows.add((nid, "DEPENDS_ON", dep.strip(), "{}"))
 
@@ -138,23 +327,61 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR) -> dict[
                 pid = str(src_p["id"]).strip()
                 ptitle = str(src_p.get("title") or pid)
                 conn.execute(
-                    "INSERT OR IGNORE INTO nodes VALUES (?, 'paper', ?, ?, ?, '', '', '', ?, '{}')",
-                    (pid, ptitle, year, json.dumps(streams_clean), ptitle),
+                    "INSERT OR IGNORE INTO nodes VALUES (?, 'paper', ?, ?, ?, '', ?, 'trusted', ?, ?, ?, ?, ?, '{}')",
+                    (pid, ptitle, year, json.dumps(streams), ep_status, str(meta["license"]), str(meta["source_sha256"]), rel_path, ptitle, ptitle),
                 )
                 edge_rows.add((pid, "SOLVES", nid, "{}"))
 
-    # Derive cross-stream SHARES_OPERATOR_WITH edges automatically
-    cross_stream_links = 0
-    for m_id, members in op_signature_to_nodes.items():
-        uniq = sorted(set(members))
-        for i in range(len(uniq)):
-            for j in range(i + 1, len(uniq)):
-                a_id, a_st = uniq[i]
-                b_id, b_st = uniq[j]
-                if a_id != b_id and a_st != b_st:
-                    lo, hi = (a_id, b_id) if a_id < b_id else (b_id, a_id)
-                    edge_rows.add((lo, "SHARES_OPERATOR_WITH", hi, json.dumps({"via": m_id, "streams": [a_st, b_st]})))
-                    cross_stream_links += 1
+    # Populate `hypotheses` table (`candidate_analogy` by default; NEVER trusted `edges`!)
+    candidate_hypotheses = 0
+    for op_cls, recs in sorted(op_class_to_records.items()):
+        for i in range(len(recs)):
+            for j in range(i + 1, len(recs)):
+                a, b = recs[i], recs[j]
+                if a["stream"] == b["stream"]:
+                    continue
+                lo, hi = (a, b) if a["id"] < b["id"] else (b, a)
+                hid = f"HYP-{lo['id']}__{hi['id']}"
+                score, per_slot = _slot_alignment_score(lo["operator_card"], hi["operator_card"])
+                conn.execute(
+                    "INSERT OR REPLACE INTO hypotheses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                    (
+                        hid,
+                        f"Candidate {op_cls} analogy: {lo['stream']} ({lo['id']}) <-> {hi['stream']} ({hi['id']})",
+                        json.dumps([lo["id"], hi["id"]]),
+                        json.dumps([lo["stream"], hi["stream"]]),
+                        op_cls,
+                        json.dumps(per_slot),
+                        score,
+                        "Requires independent mathematical/simulation verification before promotion.",
+                        "Run tools/clover_discovery_engine.py --test-hypothesis " + hid,
+                        "{}",
+                        "{}",
+                        "unverified_label_and_slot_overlap",
+                        "candidate_analogy",
+                    ),
+                )
+                candidate_hypotheses += 1
+
+    # Load any explicitly tested/confirmed/refuted hypotheses & test logs from `gates/tested_hypotheses.json`
+    tested_file = gates_dir / "tested_hypotheses.json"
+    if tested_file.is_file():
+        tdata = json.loads(tested_file.read_text(encoding="utf-8"))
+        for h in tdata.get("hypotheses", []):
+            conn.execute(
+                "INSERT OR REPLACE INTO hypotheses VALUES (?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?, ?)",
+                (
+                    h["id"], h["title"], json.dumps(h["source_ids"]), json.dumps(h["streams"]),
+                    h["operator_class"], json.dumps(h["structural_alignment"]), float(h["slot_match_score"]),
+                    h["prediction"], h["test_protocol"], json.dumps(h["test_result"]),
+                    json.dumps(h["prior_art"]), h["triviality_assessment"], h["status"],
+                ),
+            )
+        for t in tdata.get("tests", []):
+            conn.execute(
+                "INSERT OR REPLACE INTO tests VALUES (?, ?, ?, ?, ?)",
+                (t["id"], t["hypothesis_id"], int(t["exit_code"]), t["stdout"], t["executed_at"]),
+            )
 
     for s, r, d, mj in sorted(edge_rows):
         conn.execute("INSERT OR IGNORE INTO edges VALUES (?, ?, ?, ?)", (s, r, d, mj))
@@ -162,23 +389,23 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR) -> dict[
     conn.commit()
     n_nodes = conn.execute("SELECT COUNT(*) FROM nodes").fetchone()[0]
     n_edges = conn.execute("SELECT COUNT(*) FROM edges").fetchone()[0]
+    n_failed = conn.execute("SELECT COUNT(*) FROM failed_attempts").fetchone()[0]
+    n_hyps = conn.execute("SELECT COUNT(*) FROM hypotheses").fetchone()[0]
     conn.close()
 
     if final_db.exists():
         final_db.unlink()
     tmp_db.rename(final_db)
 
-    edges_jsonl = out_dir / "edges.jsonl"
-    with edges_jsonl.open("w", encoding="utf-8") as fh:
-        for s, r, d, mj in sorted(edge_rows):
-            fh.write(json.dumps({"src": s, "rel": r, "dst": d, "meta": json.loads(mj)}) + "\n")
-
     manifest = {
+        "schema_version": SCHEMA["schema_version"],
         "git_main_sha": head_sha,
-        "distilled_files": n_problems,
+        "trusted_distilled_files": n_trusted,
+        "rejected_unsealed_files": len(rejected_files),
         "total_graph_nodes": n_nodes,
         "total_graph_edges": n_edges,
-        "cross_stream_operator_edges": cross_stream_links,
+        "failed_attempts_indexed": n_failed,
+        "hypotheses_tracked": n_hyps,
         "sqlite_sha256": hashlib.sha256(final_db.read_bytes()).hexdigest(),
     }
     (out_dir / "manifest.build.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
@@ -186,4 +413,5 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR) -> dict[
 
 
 if __name__ == "__main__":
-    print(json.dumps(compile_graph(), indent=2))
+    strict_mode = "--non-strict" not in sys.argv
+    print(json.dumps(compile_graph(strict=strict_mode), indent=2))
