@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1951724000",
+  "md_path": "streams/mathematics/solved/2015-fitting-linear-mixed-effects-models-using-lme4-w1951724000.md",
+  "md_sha256": "de0602eae64394a3bf9134ffc30f0555367bc833e3c0148cdad5d5035b3b887c",
+  "source_sha256": "f8fa361f07ba40c784d726aa66b377f06a43d2ba730a255e6c7b1b9a741e9037",
+  "canonical_title": "Fitting Linear Mixed-Effects Models Using lme4",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:29:48.309668+00:00"
+}
