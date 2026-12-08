@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1605.02065",
+  "md_path": "streams/computer-science/solved/2016-concentrated-differential-privacy-simplifications-extensions-and-low-arxiv-1605.02065.md",
+  "md_sha256": "8cb75214aaa791f7f66b9166e4e28f3858e2357f054f398a31584ac5a3a7a961",
+  "source_sha256": "7dbf675585ebec1ee2aded54234cd0553a632426083e1ede9254f06d9945f580",
+  "canonical_title": "Concentrated Differential Privacy: Simplifications, Extensions, and Lower Bounds",
+  "canonical_year": 2016,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:49:30.193052+00:00"
+}
