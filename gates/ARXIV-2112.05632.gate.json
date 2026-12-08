@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2112.05632",
+  "md_path": "streams/economics/solved/2021-truthful-cake-sharing-arxiv-2112.05632.md",
+  "md_sha256": "d898f8a85e19c9238c3845834b67564799ca832d6f915f6ad3f5e66e2df42925",
+  "source_sha256": "22c2f07d933019c6987cef0f3b9a983b81fe55c3078f3752701a62b4120853a5",
+  "canonical_title": "Truthful Cake Sharing",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:02:43.133454+00:00"
+}
