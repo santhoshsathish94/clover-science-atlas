@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2309.10985",
+  "md_path": "streams/materials/solved/2023-giant-interfacial-spin-hall-angle-from-rashba-edelstein-effect-revea-arxiv-2309.10985.md",
+  "md_sha256": "921a244c42079c27058d613d1e34f6bf783b2441c0fb0f2b425fa5e9f2043526",
+  "source_sha256": "4544d51ba51bce935e0c21da758b8b0cdd18242e6687a797aba7dc0044226beb",
+  "canonical_title": "Giant interfacial spin-Hall angle from Rashba-Edelstein effect revealed by the spin-Hall Hanle processes",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:00:28.293363+00:00"
+}
