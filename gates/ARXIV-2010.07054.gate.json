@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.07054",
+  "md_path": "streams/ai-solved-science/solved/2020-representativity-fairness-in-clustering-arxiv-2010.07054.md",
+  "md_sha256": "74922860636e603b68d1ed048f6bfe837c86566e2611cd3ab47902e8f9be869e",
+  "source_sha256": "cb8b5ab15e624848d254ff02755931d22796eed39cf6cf6eb09fa5d7d953a9f6",
+  "canonical_title": "Representativity Fairness in Clustering",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:13:08.711530+00:00"
+}
