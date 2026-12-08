@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1801.05194",
+  "md_path": "streams/engineering/solved/2018-sparsity-preserving-optimal-control-of-discretized-pde-systems-arxiv-1801.05194.md",
+  "md_sha256": "70f25a23ef426f6f6ed760ad56958efa362f88e628cac2d34a4df33483f21bd5",
+  "source_sha256": "bf8cff23122824f2add4fa6aa0062a579fda47ceadd9aecf7893fc88c2330768",
+  "canonical_title": "Sparsity Preserving Optimal Control of Discretized PDE Systems",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:59:00.774662+00:00"
+}
