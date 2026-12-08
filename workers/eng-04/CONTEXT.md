@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:31 UTC] `ARXIV-1003.4654` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.923'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-08 22:32 UTC] `W2120145199` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:32 UTC] `ARXIV-1009.3425` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a proposal, not a demonstration of a solved problem. Span s:003 explicitly uses "We propose to couple…" and "We propose to coup
 - [2026-12-08 22:38 UTC] `W2131681506` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:39 UTC] `ARXIV-1007.2858` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
@@ -28,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-08 22:43 UTC] `W2166248051` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:46 UTC] `ARXIV-1012.2686` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): This is a critical comment / rebuttal, not a solved problem or new mechanism.
 Span s:001 identifies the claim under scrutiny (Belgiorno et a
+- [2026-12-08 22:49 UTC] `W2008620264` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
