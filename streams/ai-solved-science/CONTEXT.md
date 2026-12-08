@@ -18,3 +18,4 @@
 - [2026-12-08 22:12 UTC] `ARXIV-2006.14923` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=renormalization_or_coarse_graining)
 - [2026-12-08 22:12 UTC] `ARXIV-2011.01477` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:13 UTC] `ARXIV-2010.07054` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
+- [2026-12-08 22:16 UTC] `ARXIV-2010.14322` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.14322",
+  "md_path": "streams/ai-solved-science/solved/2020-an-efficient-nonconvex-reformulation-of-stagewise-convex-optimizatio-arxiv-2010.14322.md",
+  "md_sha256": "5c4065c0d31074011fa9ca1d8166e881220e79ddd5fc3aaf93cc9f799755bc8b",
+  "source_sha256": "ea6d6348d0ee5dbb85bf234e7df32c8badab99bb2c854d6323b1b870d2ebbce1",
+  "canonical_title": "An efficient nonconvex reformulation of stagewise convex optimization problems",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:16:03.929053+00:00"
+}
