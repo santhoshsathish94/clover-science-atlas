@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.12090",
+  "md_path": "streams/chemistry/solved/2020-microwave-sintering-of-alumina-at-915-mhz-modeling-process-control-a-arxiv-2012.12090.md",
+  "md_sha256": "320f28f3d083c3a9865e747bded1f08efa99f811805899fc1f4624c92edb641a",
+  "source_sha256": "8359ab81541fd24cebadf583f1b29bdff55fed455ed0a1741a97c6e7a811c944",
+  "canonical_title": "Microwave Sintering of Alumina at 915 MHz: Modeling, Process Control, and Microstructure Distribution",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:06:17.145163+00:00"
+}
