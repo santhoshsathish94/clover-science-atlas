@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:10 UTC] `ARXIV-2006.16162` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:11 UTC] `ARXIV-1909.03244` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 22:16 UTC] `ARXIV-1911.02784` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:17 UTC] `ARXIV-2605.21790` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=feedback_or_homeostatic_control)
@@ -19,3 +18,5 @@
 - [2026-12-08 22:30 UTC] `ARXIV-1807.08261` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:34 UTC] `ARXIV-2304.06905` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:40 UTC] `ARXIV-1808.01910` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:41 UTC] `ARXIV-1605.04926` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a first-cut modeling assessment, not a solved problem or established mechanism.
+The authors explicitly frame their work as "a f

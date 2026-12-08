@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1909.01728",
+  "md_path": "streams/chemistry/solved/2019-electrocrystallization-of-supercooled-water-confined-by-graphene-wal-arxiv-1909.01728.md",
+  "md_sha256": "8acf572f6d418c8f6ab14211283c9af6049f40100a83bfa6bbe722bcf738f46e",
+  "source_sha256": "fa82772c5d2dde2f0e1afc186d01639d8398ba1c63add0bef064a99e6f6218a9",
+  "canonical_title": "Electrocrystallization of Supercooled Water Confined by Graphene Walls",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:41:45.405783+00:00"
+}
