@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1812.11443",
+  "md_path": "streams/physics/solved/2018-mathcal-p-mathcal-t-symmetric-coherent-perfect-absorber-with-graphen-arxiv-1812.11443.md",
+  "md_sha256": "3d6faf5cff58f90657e8cd905239a6ee069e4e60d0b20cd89555872ec923b1b3",
+  "source_sha256": "bf43871787b1a9b58ee02a449f5d19cb546262d82075d8402147f83a0752f064",
+  "canonical_title": "$\\mathcal{P}\\mathcal{T}$-Symmetric Coherent Perfect Absorber with Graphene",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:12:14.490599+00:00"
+}
