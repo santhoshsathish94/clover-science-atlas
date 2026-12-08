@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2207.05944",
+  "md_path": "streams/materials/solved/2022-wafer-scale-epitaxial-growth-of-the-thickness-controllable-van-der-w-arxiv-2207.05944.md",
+  "md_sha256": "f3b3ed5e2d5b975289f1597d1a524b3333c28f749baa9d4c85bfa04e426ba311",
+  "source_sha256": "f094cd637a5bdc22c79ed92d56994ca4686643396852bc886ca3143242d00451",
+  "canonical_title": "Wafer-scale epitaxial growth of the thickness-controllable van der Waals ferromagnet CrTe2 for reliable magnetic memory applications",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:09:50.190309+00:00"
+}
