@@ -6,3 +6,4 @@
 
 ## Live Empirical Growth Log
 - [2026-12-08 21:13 UTC] `PMC-10794145` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=evolutionary_or_program_search)
+- [2026-12-08 21:38 UTC] `W4414281281` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.2'] — avoid ungrounded glosses/untagged lines!

@@ -15,3 +15,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 ## Live Empirical Growth Log
 - [2026-12-08 20:32 UTC] `ARXIV-1706.08566` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=invariant_radial_kernel)
 - [2026-12-08 21:29 UTC] `W2057477511` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 67, in <module>\nAssertionError: Var K=48.4663 deviates from theoretical 50.0000'] — avoid ungrounded glosses/untagged lines!
+- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).

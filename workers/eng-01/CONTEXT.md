@@ -18,3 +18,4 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-08 20:44 UTC] `W639708223` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 21:10 UTC] `W2095705004` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 21:25 UTC] `ARXIV-2404.06720` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).

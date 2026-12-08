@@ -17,3 +17,4 @@ Extract strategic/incentive/identification bottleneck, exact mechanism/theorem t
 - [2026-12-08 20:51 UTC] `W3121401171` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 21:13 UTC] `ARXIV-2605.22865` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 21:26 UTC] `ARXIV-2605.31072` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
+- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).

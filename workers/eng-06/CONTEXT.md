@@ -15,3 +15,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 ## Live Empirical Growth Log
 - [2026-12-08 20:28 UTC] `W1991113069` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=change_of_representation)
 - [2026-12-08 21:21 UTC] `ARXIV-1801.01290` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
+- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).

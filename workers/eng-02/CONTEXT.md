@@ -14,3 +14,5 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 
 ## Live Empirical Growth Log
 - [2026-12-08 21:13 UTC] `PMC-10794145` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=evolutionary_or_program_search)
+- [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
+- [2026-12-08 21:38 UTC] `W4414281281` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.2'] — avoid ungrounded glosses/untagged lines!

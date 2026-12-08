@@ -12,3 +12,5 @@
 - [2026-12-08 21:06 UTC] `W3008827533` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale descriptive epidemiological study reporting clinical characteristics (symptoms, radiologic findings, lab results
 - [2026-12-08 21:22 UTC] `W3001897055` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 21:26 UTC] `PMC-7270627` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a retrospective observational cohort study describing the clinical course, risk factors for mortality, and viral shedding dyna
+- [2026-12-08 21:31 UTC] `PMC-7567026` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale descriptive epidemiological data compilation (the GBD 2019 study). It reports incidence, prevalence, mortality,
+- [2026-12-08 21:36 UTC] `PMC-7092819` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale descriptive epidemiological study reporting clinical characteristics (symptoms, radiologic findings, lab results
