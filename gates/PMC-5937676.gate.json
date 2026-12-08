@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5937676",
+  "md_path": "streams/neuroscience/solved/2017-scenic-single-cell-regulatory-network-inference-and-clustering-pmc-5937676.md",
+  "md_sha256": "6a29932699dd83bbd924f2c4cdbaec38d5990bb6bf6231bf2a83649fbdd0a2b9",
+  "source_sha256": "ef10f1c60b5c7f09c359d259d60d0303afd206d419a725c40bd4562b505116bf",
+  "canonical_title": "SCENIC: single-cell regulatory network inference and clustering",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:06:56.892040+00:00"
+}
