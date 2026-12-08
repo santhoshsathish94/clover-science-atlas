@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.00617",
+  "md_path": "streams/chemistry/solved/2016-new-insights-into-the-dynamics-of-zwitterionic-micelles-and-their-hy-arxiv-1610.00617.md",
+  "md_sha256": "76f7c6caa93127d8b234e12a604d3912234aa427555a0a295f54656d63e58b24",
+  "source_sha256": "e8f273147187c2a2e1fd9e9fc9ee89422d4b6db251f4ac67e223d731704de75c",
+  "canonical_title": "New Insights into the Dynamics of Zwitterionic Micelles and Their Hydration Waters by Gigahertz-to-Terahertz Dielectric Spectroscopy",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:54:45.456845+00:00"
+}
