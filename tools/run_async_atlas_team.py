@@ -725,9 +725,10 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             "```\n"
             "(If any unsupported claims exist, list items as `- location: Section X\n  severity: medium\n  issue: | ...`)"
         )
+        blind_body = re.sub(r"\[s:\d+(?:[-,]\s*s?:?\d+)?\]", "", draft_body)
         crit_prompt = (
             "BLIND FEYNMAN RECONSTRUCTION TEST (you do NOT see the original paper — judge ONLY from this explanation):\n\n"
-            f"{draft_body}\n\n"
+            f"{blind_body}\n\n"
             "Can a strong technical reader reconstruct (1) the exact bottleneck, (2) the core mechanism/equation, and (3) where it breaks?\n"
             "Output ONLY a ```yaml ... ``` block:\n"
             "```yaml\n"
@@ -889,7 +890,14 @@ def main() -> None:
     ap.add_argument("--max-trusted", type=int, default=16, help="0 = run continuously without bound")
     args = ap.parse_args()
 
+    # Recover any stale in_progress items from interrupted run
+    conn_init = sqlite3.connect(str(QUEUE_DB))
+    conn_init.execute("UPDATE tasks SET status='ready' WHERE status='in_progress'")
+    conn_init.commit()
+    conn_init.close()
+
     fleet = P.FleetManager()
+    fleet.setup_tunnels_and_keys()
     healthy = fleet.healthy_engineers()
     print(f"[async-team] Healthy GPUs: {len(healthy)}/20 -> {healthy}", flush=True)
     state = TeamState(fleet, max_trusted=args.max_trusted)
@@ -922,6 +930,7 @@ def main() -> None:
             t.join(timeout=15.0)
         state.write_status_snapshot()
         print("[async-team] Snapshot:", json.dumps(state.counters), flush=True)
+        fleet.close_tunnels()
 
 
 if __name__ == "__main__":
