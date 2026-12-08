@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:01 UTC] `ARXIV-2006.04428` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:02 UTC] `ARXIV-2112.05632` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 23:03 UTC] `ARXIV-2006.05192` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-08 23:05 UTC] `ARXIV-2307.07672` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:15 UTC] `W2102897370` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents cross-country empirical correlations (≈80 countries, 1960–1989) between financial development indicators and subsequent e
 - [2026-12-08 23:16 UTC] `ARXIV-1912.06831` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 23:17 UTC] `W2168605160` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
+- [2026-12-08 23:18 UTC] `ARXIV-2502.18984` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=game_theoretic_or_mechanism_design)

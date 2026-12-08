@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2502.18984",
+  "md_path": "streams/economics/solved/2025-cycles-and-collusion-in-congestion-games-under-q-learning-arxiv-2502.18984.md",
+  "md_sha256": "c1bb9bdb09095f6fa7c0582365f7241221f1cdec38b60f2ce737a431b2ce8d21",
+  "source_sha256": "30780d925c204bac5cb446ef79a33e6c29afaf47e3e2e2ec63964e08272b02c3",
+  "canonical_title": "Cycles and collusion in congestion games under Q-learning",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:18:45.089813+00:00"
+}
