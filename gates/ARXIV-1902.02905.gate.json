@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1902.02905",
+  "md_path": "streams/ai-solved-science/solved/2019-mobile-artificial-intelligence-technology-for-detecting-macula-edema-arxiv-1902.02905.md",
+  "md_sha256": "5a425041b98de7c4416ebc51c9c9318344ba3aa6c2604bb802cd9fd0947a9710",
+  "source_sha256": "9ed3367627e9d11bb46d254bc2972693b2c36a33b17f673c5cba4ed08a715053",
+  "canonical_title": "Mobile Artificial Intelligence Technology for Detecting Macula Edema and Subretinal Fluid on OCT Scans: Initial Results from the DATUM alpha Study",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:41:19.530076+00:00"
+}
