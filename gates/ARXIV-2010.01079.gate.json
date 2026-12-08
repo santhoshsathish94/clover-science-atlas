@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.01079",
+  "md_path": "streams/economics/solved/2020-on-statistical-discrimination-as-a-failure-of-social-learning-a-mult-arxiv-2010.01079.md",
+  "md_sha256": "8e2e73ef34b49f9472f5c66b223d161bd345fed69a42979dbf11fd2bc19814e2",
+  "source_sha256": "04b3a9c2eee9d54da29e7ecd8c3945275cb5c4e983786c74e5310eb94810f56f",
+  "canonical_title": "On Statistical Discrimination as a Failure of Social Learning: A Multi-Armed Bandit Approach",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:51:36.720032+00:00"
+}
