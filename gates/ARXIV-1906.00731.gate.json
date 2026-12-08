@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1906.00731",
+  "md_path": "streams/engineering/solved/2019-convergence-analysis-of-gradient-based-learning-with-non-uniform-lea-arxiv-1906.00731.md",
+  "md_sha256": "8eb2743b12b7f72a74dde928866449ad72d77fe52a1fee1361305d90aab99215",
+  "source_sha256": "8bc89aebd2f8c98304131d74b209cfc45c5c7b2339d4d4f8c5e92a67f4d217ce",
+  "canonical_title": "Convergence Analysis of Gradient-Based Learning with Non-Uniform Learning Rates in Non-Cooperative Multi-Agent Settings",
+  "canonical_year": 2019,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:14:13.861558+00:00"
+}
