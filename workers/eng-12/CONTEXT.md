@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:32 UTC] `ARXIV-2310.15567` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:36 UTC] `ARXIV-1812.10647` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:40 UTC] `ARXIV-2611.00223` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:41 UTC] `ARXIV-1909.01728` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-08 22:53 UTC] `ARXIV-1510.06354` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:54 UTC] `ARXIV-1503.04365` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:55 UTC] `ARXIV-1910.06644` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
+- [2026-12-08 22:58 UTC] `ARXIV-2203.15757` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as "a comprehensive review of methods and data from infrared optical spectroscopic measurements on mol
