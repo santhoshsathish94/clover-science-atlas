@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.05192",
+  "md_path": "streams/economics/solved/2020-an-optimal-distributionally-robust-auction-arxiv-2006.05192.md",
+  "md_sha256": "540a278e80902635b817004eb0b3a45916b3672af545d1f597d894aba7d91491",
+  "source_sha256": "27200d03d8d8b13081caa0f9b8b2aa86aaef8256e44131c876bd0da3c3622680",
+  "canonical_title": "An Optimal Distributionally Robust Auction",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:03:04.917819+00:00"
+}
