@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2111.03611",
+  "md_path": "streams/economics/solved/2021-approximately-efficient-bilateral-trade-arxiv-2111.03611.md",
+  "md_sha256": "d0eb06232fc0076d8787f57c25efb19abd1d56c24ee1c1493e7560428f72dcaf",
+  "source_sha256": "acdf94bf135e05c1b2202b1dc747cd1752d746ad0625952183855b5608d7c57e",
+  "canonical_title": "Approximately Efficient Bilateral Trade",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:45:58.725735+00:00"
+}
