@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2150593711",
+  "md_path": "streams/ai-solved-science/solved/1982-least-squares-quantization-in-pcm-w2150593711.md",
+  "md_sha256": "cc48b5a632cc0d1f38f56fea8e2894776db8ef2c5bcd9c644d5042a01fd42f1c",
+  "source_sha256": "3c5de1ed3cba1d56986f440ba1f16d57188909460706021b8984822b0fd76420",
+  "canonical_title": "Least squares quantization in PCM",
+  "canonical_year": 1982,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:52:52.344076+00:00"
+}
