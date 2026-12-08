@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.12675",
+  "md_path": "streams/mathematics/solved/2020-arithmetization-of-well-formed-parenthesis-strings-motzkin-numbers-o-arxiv-2012.12675.md",
+  "md_sha256": "7abcfc2761b99c3e7a4585cb691e57bf08f1bbf471ae79e92d6d8efb5699ed3a",
+  "source_sha256": "383a66b16459f75bb123dd4033018dcf37e1a99ae4f63d77b414e2fd25dab5f4",
+  "canonical_title": "Arithmetization of well-formed parenthesis strings. Motzkin Numbers of the Second Kind",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:08:00.326935+00:00"
+}
