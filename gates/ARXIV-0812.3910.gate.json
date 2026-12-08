@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0812.3910",
+  "md_path": "streams/biology-genetics/solved/2008-fundamentally-different-strategies-for-transcriptional-regulation-ar-arxiv-0812.3910.md",
+  "md_sha256": "56900d6f34ef88af7e1e93d759c8e6458c947aa97a64f35e1aa6d84e8628bb38",
+  "source_sha256": "d4e633b09b4c0501e26a194b9076a3914f345fd0a74d3941d446aa62e96ba752",
+  "canonical_title": "Fundamentally different strategies for transcriptional regulation are revealed by information-theoretical analysis of binding motifs",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T20:46:27.016359+00:00"
+}
