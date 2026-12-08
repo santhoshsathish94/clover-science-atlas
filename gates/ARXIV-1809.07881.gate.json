@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1809.07881",
+  "md_path": "streams/mathematics/solved/2018-triple-correlation-and-long-gaps-in-the-spectrum-of-flat-tori-arxiv-1809.07881.md",
+  "md_sha256": "4d4bffdcc48ffc4d2dff44b6b1929b2807f6c2cc44fcd024fcc1c878e14cbaea",
+  "source_sha256": "aae4d267b4dab0fc600da862a1e9b7f898204257c27b5aa423cca482389db991",
+  "canonical_title": "Triple correlation and long gaps in the spectrum of flat tori",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:12:48.298332+00:00"
+}
