@@ -6,3 +6,6 @@
 
 ## Live Empirical Growth Log
 - [2026-12-08 21:15 UTC] `W2123341385` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
+- [2026-12-08 21:43 UTC] `ARXIV-1904.12591` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 34, in <module>\nAssertionError: final state has more than one firing output'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 21:47 UTC] `PMC-10850029` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): MISEV2023 is a field-wide consensus guideline / standardisation document, not a solved problem, discovery, or novel mechanism. Spans s:003–s
+- [2026-12-08 21:48 UTC] `ARXIV-2006.05113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=sparse_or_low_rank_projection)

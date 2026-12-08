@@ -7,3 +7,4 @@
 ## Live Empirical Growth Log
 - [2026-12-08 20:44 UTC] `ARXIV-1602.03837` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:22500', 'ungrounded_number_in_claim:22500'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 21:28 UTC] `W2252795400` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:22500'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 21:47 UTC] `ARXIV-2203.09417` (`rejected_triage`): eng-11 rejected (SURVEY): The abstract (s:001) explicitly frames the work as a review ("We review and discuss some recent developments"). The introduction (s:003–s:00
