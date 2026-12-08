@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.00581",
+  "md_path": "streams/economics/solved/2020-shared-value-economics-an-axiomatic-approach-arxiv-2006.00581.md",
+  "md_sha256": "3ba9af2a0766e079fa668ecf324f5fc71ba55e91f24365c6c3ffb1fc22dbbf4f",
+  "source_sha256": "36e6d107efe940abad7731c5f0d3d6c6cfce41660da9d7b23e4e9ae61a44ecab",
+  "canonical_title": "Shared value economics: an axiomatic approach",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:57:55.346560+00:00"
+}

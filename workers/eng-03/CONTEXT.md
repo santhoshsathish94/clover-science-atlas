@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract strategic/incentive/identification bottleneck, exact mechanism/theorem that solved it, toy 2-player/2-variable walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:21 UTC] `ARXIV-2302.06559` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The provided spans (s:001–s:008) are entirely introductory and survey-descriptive. They establish the feedback-loop context (s:001–s:002), p
-- [2026-12-08 22:23 UTC] `ARXIV-2203.07279` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:27 UTC] `ARXIV-2511.11157` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:30 UTC] `ARXIV-2211.07412` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 22:31 UTC] `ARXIV-2106.01340` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
@@ -27,3 +25,5 @@ Extract strategic/incentive/identification bottleneck, exact mechanism/theorem t
 - [2026-12-08 22:53 UTC] `ARXIV-2203.17232` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-08 22:53 UTC] `ARXIV-2102.02931` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:54 UTC] `ARXIV-2002.07147` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
+- [2026-12-08 22:57 UTC] `ARXIV-2305.02834` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 39, in <module>\nAssertionError: Boundary formula from s:033 not found among roots'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:57 UTC] `ARXIV-2006.00581` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
