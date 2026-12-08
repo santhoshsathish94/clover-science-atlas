@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1880262756",
+  "md_path": "streams/computer-science/solved/2003-latent-dirichlet-allocation-w1880262756.md",
+  "md_sha256": "cf7b502d4eda8bed12118c0f4960bc7983a542e3912092545ce973111e84c970",
+  "source_sha256": "72733d86f140a6f75bc460a70c04e674ee1c751f74162c0afba769dcdec5dde7",
+  "canonical_title": "Latent dirichlet allocation",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:01:07.904662+00:00"
+}
