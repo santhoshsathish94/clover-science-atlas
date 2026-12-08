@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5062054",
+  "md_path": "streams/medicine/solved/2016-robins-i-a-tool-for-assessing-risk-of-bias-in-non-randomised-studies-pmc-5062054.md",
+  "md_sha256": "be4622e7f989372bc9ce03d584317a22b2e9b817e9a76ed74f66dbf4becceb74",
+  "source_sha256": "1b11eed5dc0673670291a023656b72b4165268539ef6952e47062080d9a38f81",
+  "canonical_title": "ROBINS-I: a tool for assessing risk of bias in non-randomised studies of interventions",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:08:54.738585+00:00"
+}
