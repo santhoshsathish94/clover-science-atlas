@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2606.13556",
+  "md_path": "streams/biology-genetics/solved/2026-is-it-you-or-your-environment-a-bayesian-inference-framework-for-gen-arxiv-2606.13556.md",
+  "md_sha256": "2dff38cb6a5f81398c2bde3145a9ce892b6c7f6010c245442025d30cdb2fc99e",
+  "source_sha256": "4cc250f86fd7e9652f189d4bb053e416adc4790951c9fdefc1b7b681ece453ba",
+  "canonical_title": "Is It You or Your Environment? A Bayesian Inference Framework for Genomically-Anchored Personalized Physiological Interpretation",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:16:43.332850+00:00"
+}
