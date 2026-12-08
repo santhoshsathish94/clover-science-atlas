@@ -11,3 +11,4 @@
 - [2026-12-08 21:12 UTC] `W2092188263` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 21:43 UTC] `ARXIV-2012.13970` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 28, in <module>\nAssertionError: Cooling effect must reduce effective temperature'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 21:50 UTC] `ARXIV-2006.07641` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 21:51 UTC] `ARXIV-2008.07521` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)

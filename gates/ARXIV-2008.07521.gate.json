@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2008.07521",
+  "md_path": "streams/materials/solved/2020-surface-conductivity-in-antiferromagnetic-semiconductor-crsb-2-arxiv-2008.07521.md",
+  "md_sha256": "002591738f04cc4f93c97a3928c1a06d17bc01d2b274f68620c4e9b72c429cb1",
+  "source_sha256": "ddf32c72c923e807c02ccd35cb5c5c5510e529682642c84cfea789f44bbb1bcb",
+  "canonical_title": "Surface Conductivity in Antiferromagnetic Semiconductor CrSb$_2$",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:51:05.252496+00:00"
+}
