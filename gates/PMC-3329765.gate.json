@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3329765",
+  "md_path": "streams/biology-genetics/solved/2012-mrbayes-3-2-efficient-bayesian-phylogenetic-inference-and-model-choi-pmc-3329765.md",
+  "md_sha256": "1beb57fbb76ab4c4d8029bcc85b26bbb8b5375f58500025d9756046be39e2ef3",
+  "source_sha256": "5f1dc242def8992ebb1c27108ef0184c77bd2c6f4924a0e05e5610522dc806ce",
+  "canonical_title": "MrBayes 3.2: Efficient Bayesian Phylogenetic Inference and Model Choice Across a Large Model Space",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:34:43.895626+00:00"
+}
