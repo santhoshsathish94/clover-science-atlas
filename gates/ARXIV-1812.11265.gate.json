@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1812.11265",
+  "md_path": "streams/materials/solved/2018-crystallization-in-three-dimensions-defect-driven-topological-orderi-arxiv-1812.11265.md",
+  "md_sha256": "a49bf8535b8238d572604b9aacf6116b18e3c7c4cce4b9a1ece447e35b5daba1",
+  "source_sha256": "4f14299691699db421a420cbb367cee53a0c82253f9706ee0a4efce008381bdd",
+  "canonical_title": "Crystallization in Three-Dimensions: Defect-Driven Topological Ordering and the Role of Geometrical Frustration",
+  "canonical_year": 2018,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:15:38.985891+00:00"
+}

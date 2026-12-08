@@ -17,3 +17,4 @@
 - [2026-12-08 22:11 UTC] `ARXIV-1903.02560` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=renormalization_or_coarse_graining)
 - [2026-12-08 22:13 UTC] `ARXIV-1810.01076` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:15 UTC] `ARXIV-1807.08802` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: Susceptibility mismatch! Got: -V*e**2*k_F/(6*pi**2*c**2*m), Expected: -V*e**2*k_F/(12*pi**2*c**2*m)'] — avoid ungrounded g
+- [2026-12-08 22:15 UTC] `ARXIV-1812.11265` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
