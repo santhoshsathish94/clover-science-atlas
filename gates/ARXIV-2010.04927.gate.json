@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.04927",
+  "md_path": "streams/ai-solved-science/solved/2020-cue-word-driven-neural-response-generation-with-a-shrinking-vocabula-arxiv-2010.04927.md",
+  "md_sha256": "eb2cb5b3f91abbd6985338a9aff690c69ef22b24ce3fccc633f2001ce26c41a3",
+  "source_sha256": "0fa42a2f475507c1317f1a7d7a78526ba7b91924463e9835a747850bbfb0cf3e",
+  "canonical_title": "Cue-word Driven Neural Response Generation with a Shrinking Vocabulary",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:31:08.923256+00:00"
+}
