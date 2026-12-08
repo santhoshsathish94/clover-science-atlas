@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2409.06182",
+  "md_path": "streams/chemistry/solved/2024-influence-of-temperature-and-crack-tip-speed-on-crack-propagation-in-arxiv-2409.06182.md",
+  "md_sha256": "75b7d78aeec40245046f791784499abf74dd02727f05bdde3d46ee4f4f89ab90",
+  "source_sha256": "487fc8b1325daaa3b5a7de5869a08a4101286f127d9467e3d180c3f355adf0d7",
+  "canonical_title": "Influence of temperature and crack-tip speed on crack propagation in elastic solids",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:22:57.548831+00:00"
+}
