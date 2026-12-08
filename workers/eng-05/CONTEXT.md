@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:45 UTC] `ARXIV-2310.14202` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 22:47 UTC] `W2122765624` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:48 UTC] `ARXIV-2207.02806` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 22:54 UTC] `ARXIV-2201.07732` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-08 23:33 UTC] `ARXIV-2305.13670` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 22, in <module>\nAssertionError: K gap closes at eps=0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:37 UTC] `ARXIV-2203.02869` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:38 UTC] `ARXIV-2204.06400` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-08 23:43 UTC] `ARXIV-2202.10652` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
