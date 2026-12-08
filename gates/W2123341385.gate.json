@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2123341385",
+  "md_path": "streams/neuroscience/solved/1997-the-fusiform-face-area-a-module-in-human-extrastriate-cortex-special-w2123341385.md",
+  "md_sha256": "47ac293eef3d27266e6c5730494aed2fc957ba79cc084c7b362670c79a40dd21",
+  "source_sha256": "d1c270c45422bfc6be58faeee3eca2026730b6d30fad3911b103cbacceef623b",
+  "canonical_title": "The Fusiform Face Area: A Module in Human Extrastriate Cortex Specialized for Face Perception",
+  "canonical_year": 1997,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:15:01.439750+00:00"
+}
