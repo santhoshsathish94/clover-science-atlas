@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1485504984",
+  "md_path": "streams/earth-climate/solved/2015-noaa-s-hysplit-atmospheric-transport-and-dispersion-modeling-system-w1485504984.md",
+  "md_sha256": "de6668802f5581458de7a72c21d6c02acd78e9fce9d92164ac3422d2c38f06e7",
+  "source_sha256": "bc974814f31dee446a2cfc44bcead3e90da10f1db6239dccad51d499f215c715",
+  "canonical_title": "NOAA\u2019s HYSPLIT Atmospheric Transport and Dispersion Modeling System",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:46:07.896747+00:00"
+}
