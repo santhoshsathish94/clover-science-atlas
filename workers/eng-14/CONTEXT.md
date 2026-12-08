@@ -16,3 +16,5 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-08 20:24 UTC] `W2160234571` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 20:46 UTC] `ARXIV-2301.06878` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 20:50 UTC] `W3001118548` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a prospective descriptive case series of 41 laboratory-confirmed 2019-nCoV patients in Wuhan. It reports epidemiological, clin
+- [2026-12-08 21:03 UTC] `W3009885589` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a retrospective observational cohort study describing the clinical course, risk factors for mortality, and viral shedding dyna
+- [2026-12-08 21:06 UTC] `W3008827533` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale descriptive epidemiological study reporting clinical characteristics (symptoms, radiologic findings, lab results
