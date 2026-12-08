@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.07566",
+  "md_path": "streams/economics/solved/2024-revisiting-the-primitives-of-transaction-fee-mechanism-design-arxiv-2410.07566.md",
+  "md_sha256": "17d38294c1361166e9164912738b7ac32d376f293ce0a6d22aea30a1481c66ad",
+  "source_sha256": "c51e0caa780b2db772a12dc5f509031798c5b58400e40241b0ad8ebb0cb0775f",
+  "canonical_title": "Revisiting the Primitives of Transaction Fee Mechanism Design",
+  "canonical_year": 2024,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:14:44.110359+00:00"
+}
