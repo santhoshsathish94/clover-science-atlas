@@ -13,3 +13,4 @@
 - [2026-12-08 22:03 UTC] `ARXIV-2609.10759` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:04 UTC] `ARXIV-2612.00556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:10 UTC] `ARXIV-2504.21060` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:11 UTC] `ARXIV-2512.19405` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
