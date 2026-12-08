@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2007.09213",
+  "md_path": "streams/economics/solved/2020-how-flexible-is-that-functional-form-quantifying-the-restrictiveness-arxiv-2007.09213.md",
+  "md_sha256": "03e72951ebb6fe748b8b83aa24f933fd12daf2388c59525dc4d51c5fe6162b27",
+  "source_sha256": "4a0884825ad08d28dacf8b25c6183e49083bb1fc69325aeb69d5ae8708e2b657",
+  "canonical_title": "How Flexible is that Functional Form? Quantifying the Restrictiveness of Theories",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:44:33.414494+00:00"
+}
