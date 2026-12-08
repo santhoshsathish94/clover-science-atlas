@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.00136",
+  "md_path": "streams/chemistry/solved/2020-quasiparticles-and-band-transport-in-organized-nanostructures-of-don-arxiv-2006.00136.md",
+  "md_sha256": "31f1cf14a91b80b27c5b1db1d0ab51e804cf10c497bb2df851d06ea896a6bd05",
+  "source_sha256": "307bda9ce4e93e2bd8e4d2b8b64549f9469bf4c204161c56b0710ec2a95c48bb",
+  "canonical_title": "Quasiparticles and Band Transport in Organized Nanostructures of Donor-Acceptor Copolymers",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:50:00.795828+00:00"
+}
