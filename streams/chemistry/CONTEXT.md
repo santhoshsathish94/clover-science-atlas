@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:01 UTC] `ARXIV-1309.1187` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-08 23:02 UTC] `ARXIV-1304.1747` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:04 UTC] `ARXIV-2305.10981` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:07 UTC] `ARXIV-1106.2228` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=dimensional_confinement)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:17 UTC] `ARXIV-0809.2844` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Poisson equation residual too large: 0.41425533142681187'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:18 UTC] `ARXIV-1801.04130` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 23:22 UTC] `ARXIV-2409.06182` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 23:30 UTC] `ARXIV-1506.05309` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 45, in <module>\nAssertionError: Prefactor mismatch: fitted C=-0.03915407613195926, theoretical C=-0.08885765876316735'] — avoid ungrounded glosses/untagge

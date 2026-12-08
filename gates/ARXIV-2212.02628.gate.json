@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2212.02628",
+  "md_path": "streams/earth-climate/solved/2022-detecting-and-attributing-change-in-climate-and-complex-systems-foun-arxiv-2212.02628.md",
+  "md_sha256": "6970ff393bc618aae2dc0583ea091ff91541784d9ba86512d8c2940f2206022f",
+  "source_sha256": "709a19a2f565966393c2cc0142785291e4ea6115178e8a3191c41d5de0382105",
+  "canonical_title": "Detecting and Attributing Change in Climate and Complex Systems: Foundations, Green's Functions, and Nonlinear Fingerprints",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:31:36.907442+00:00"
+}

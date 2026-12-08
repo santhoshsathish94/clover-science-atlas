@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:54 UTC] `ARXIV-1105.3136` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nAssertionError: Anomaly northward must be negative'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:55 UTC] `ARXIV-0905.4927` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports simultaneous measurements of positive ion concentrations and air-earth current density at Maitri, Antarctica during a sing
 - [2026-12-08 22:55 UTC] `ARXIV-0912.4319` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:56 UTC] `ARXIV-0801.0320` (`rejected_triage`): eng-11 rejected (METHOD): The paper proposes a speculative geo-engineering concept (ANHISHA) for hurricane control and desert rainmaking via nuclear heat injection, b
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 23:19 UTC] `ARXIV-2102.11675` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:24 UTC] `ARXIV-0704.2571` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:26 UTC] `ARXIV-1609.08707` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 23:31 UTC] `ARXIV-2212.02628` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
