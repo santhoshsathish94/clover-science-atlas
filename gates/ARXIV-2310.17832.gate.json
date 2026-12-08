@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2310.17832",
+  "md_path": "streams/engineering/solved/2023-controlled-transport-of-fluid-particles-by-microrotors-in-a-stokes-f-arxiv-2310.17832.md",
+  "md_sha256": "661b2b6cf35e825de851f1354c0371f64780bbe14beb8261dcae290be924be1e",
+  "source_sha256": "eeeea87b297f0703d8a35a83d761d5b5af39ae5b1e8d30bcdfed79fe7831571a",
+  "canonical_title": "Controlled transport of fluid particles by microrotors in a Stokes flow using linear transfer operators",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:08:17.470600+00:00"
+}

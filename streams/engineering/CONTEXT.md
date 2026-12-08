@@ -10,3 +10,4 @@
 - [2026-12-08 21:51 UTC] `ARXIV-2311.17836` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:05 UTC] `ARXIV-2303.00873` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:06 UTC] `ARXIV-2310.00775` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:08 UTC] `ARXIV-2310.17832` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=dimensional_lifting)
