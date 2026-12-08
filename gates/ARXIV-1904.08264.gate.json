@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1904.08264",
+  "md_path": "streams/chemistry/solved/2019-three-dimensional-femtosecond-laser-nanolithography-of-crystals-arxiv-1904.08264.md",
+  "md_sha256": "725c91f269ea1d33bcbb74085df9827ac327cab876369b020415d9a681ca46af",
+  "source_sha256": "aad4379ff1c92735c1530e998b7c3399ee65b32a923c4b0e460640bb6b7f481b",
+  "canonical_title": "Three-dimensional femtosecond laser nanolithography of crystals",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:11:16.124061+00:00"
+}
