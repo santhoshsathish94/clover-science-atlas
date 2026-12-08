@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2109.15064",
+  "md_path": "streams/engineering/solved/2021-finite-time-and-fixed-time-convergence-in-continuous-time-optimizati-arxiv-2109.15064.md",
+  "md_sha256": "258d842b0e38c7877917c9d5c788b3f9a8b494a054c46fce45ab64c095e496f2",
+  "source_sha256": "fbe7f7d3abf5acb1cefba76b556d48ee27a3f182d311432e5733bdd15f2b4ca0",
+  "canonical_title": "Finite-time and Fixed-time Convergence in Continuous-time Optimization",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:08:57.069332+00:00"
+}
