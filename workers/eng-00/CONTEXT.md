@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 21:49 UTC] `ARXIV-2110.07556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:50 UTC] `ARXIV-2510.18414` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:51 UTC] `ARXIV-2311.07078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)
 - [2026-12-08 22:04 UTC] `ARXIV-2006.13162` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-08 22:27 UTC] `ARXIV-1805.08900` (`quarantined`): Quarantined on ['blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:27 UTC] `ARXIV-1809.07766` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:29 UTC] `ARXIV-1802.09214` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 21, in <module>\nAssertionError: (np.float64(0.8116126200701154), np.float64(1.1380711874576983))'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:29 UTC] `ARXIV-1009.3799` (`rejected_triage`): eng-11 rejected (SURVEY): The document is explicitly described as "this survey" (s:006). Spans s:003–s:008 provide motivational examples (square vs. lizard tilings, n
