@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-126239",
+  "md_path": "streams/biology-genetics/solved/2002-accurate-normalization-of-real-time-quantitative-rt-pcr-data-by-geom-pmc-126239.md",
+  "md_sha256": "ae5ca5279be740666bbc849de90d2c95215ea18a8be938ae1e240f72c2f1e013",
+  "source_sha256": "c362e9a7757ab29986c821021b6487d186b8469c865673290c76073ee46fbc50",
+  "canonical_title": "Accurate normalization of real-time quantitative RT-PCR data by geometric averaging of multiple internal control genes",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:02:13.652545+00:00"
+}

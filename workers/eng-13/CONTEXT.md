@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:27 UTC] `ARXIV-1406.0399` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:31 UTC] `ARXIV-1210.6605` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/overview ("This study gives an overview of the recent research on gene products, phytohormones and other me
 - [2026-12-08 22:32 UTC] `ARXIV-1303.2399` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 22:33 UTC] `PMC-3603318` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-08 22:54 UTC] `PMC-2723002` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:58 UTC] `PMC-2705234` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:1569108'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:59 UTC] `PMC-2592715` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-08 23:02 UTC] `PMC-126239` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
