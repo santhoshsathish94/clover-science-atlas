@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2106.01340",
+  "md_path": "streams/economics/solved/2021-transaction-fee-mechanism-design-arxiv-2106.01340.md",
+  "md_sha256": "cf30e0bbd30574733a4f0c1bfbc51c1ea8e35cfd3a08c538d301435f391db61b",
+  "source_sha256": "f5b1755d5be97a107753828e7c905e33dee1056fecc0fa528047c61e2a2a9f0e",
+  "canonical_title": "Transaction Fee Mechanism Design",
+  "canonical_year": 2021,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:31:18.041115+00:00"
+}
