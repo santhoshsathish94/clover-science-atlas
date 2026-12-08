@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2310.14202",
+  "md_path": "streams/materials/solved/2023-controlling-spin-orbit-coupling-to-tailor-type-ii-dirac-bands-arxiv-2310.14202.md",
+  "md_sha256": "d1b1f4496d43e0bce365eaac150dc307e39979c86a67c73a3251fc9067bcbf83",
+  "source_sha256": "a817921483bcf885318be50f23321c0ffcb795c870b55d68cde578b9095e5352",
+  "canonical_title": "Controlling spin-orbit coupling to tailor type-II Dirac bands",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:45:58.701047+00:00"
+}
