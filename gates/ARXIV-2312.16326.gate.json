@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2312.16326",
+  "md_path": "streams/earth-climate/solved/2023-transparent-framework-to-assess-the-revision-of-climate-pledges-afte-arxiv-2312.16326.md",
+  "md_sha256": "b097e3d3c71dcfaae3a12fb5229b6b3d47afded126dcfe225aeb26d04d450f05",
+  "source_sha256": "9d607f7dbd2366f21179dd11fced0ba9b311cc6733ad27ff011bbc0ec7e6e712",
+  "canonical_title": "Transparent framework to assess the revision of climate pledges after the first Global Stocktake",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:07:19.120961+00:00"
+}
