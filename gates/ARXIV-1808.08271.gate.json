@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1808.08271",
+  "md_path": "streams/computer-science/solved/2018-an-elementary-introduction-to-information-geometry-arxiv-1808.08271.md",
+  "md_sha256": "c6a37f2fb902b427ddb82da38d5b75c47a92af4b83ff4924b3d0fec7aeacefdd",
+  "source_sha256": "d3e0af2c16ea14e0137a287a0fd8e4178b4468adc7e26fc89563660c5d993681",
+  "canonical_title": "An elementary introduction to information geometry",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:46:31.062477+00:00"
+}

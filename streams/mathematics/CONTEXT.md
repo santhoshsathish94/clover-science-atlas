@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:16 UTC] `ARXIV-1804.06486` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 7, in <module>\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/sympy/core/singleton.py", line 143, in __getattr__\n    raise Attri'] — avoid u
 - [2026-12-08 22:17 UTC] `ARXIV-1809.02012` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:23 UTC] `ARXIV-1810.05684` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:27 UTC] `ARXIV-1805.08900` (`quarantined`): Quarantined on ['blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-08 22:37 UTC] `ARXIV-0907.2051` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:44 UTC] `ARXIV-2309.07680` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:45 UTC] `ARXIV-2311.11733` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:46 UTC] `W2072500831` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 37, in <module>\nAssertionError: Variance must be positive, got -0.0826680944561722', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged
