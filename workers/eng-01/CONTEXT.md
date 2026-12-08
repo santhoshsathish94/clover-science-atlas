@@ -26,3 +26,4 @@ Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity
 - [2026-12-08 22:20 UTC] `ARXIV-2011.08384` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-08 22:22 UTC] `ARXIV-2010.06083` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey. Span s:002 states "we introduce several new trace generation models and open questions … survey theoretica
 - [2026-12-08 22:25 UTC] `ARXIV-2007.10976` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 22:25 UTC] `ARXIV-2605.28952` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
