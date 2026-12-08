@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2510.25513",
+  "md_path": "streams/engineering/solved/2025-sum-of-squares-certificates-for-almost-sure-reachability-of-stochast-arxiv-2510.25513.md",
+  "md_sha256": "09fc141a6001ceb3831e577f97c3771326042f7e6cf97dd3858397c363093514",
+  "source_sha256": "2d093dc56b5ef7f8d742ceee763ffb8e718971a561cd96ff6ceb34df58a50b6d",
+  "canonical_title": "Sum-of-Squares Certificates for Almost-Sure Reachability of Stochastic Polynomial Systems",
+  "canonical_year": 2025,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:43:24.177734+00:00"
+}
