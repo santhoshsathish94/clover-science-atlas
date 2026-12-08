@@ -17,3 +17,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-08 20:46 UTC] `ARXIV-0812.3910` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 21:16 UTC] `ARXIV-2606.13556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-08 21:20 UTC] `ARXIV-2506.01714` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): This is a review/perspective paper, not a solved problem. Spans s:002–s:004 explicitly frame the work as a "review" that "contrasts" existin
+- [2026-12-08 21:24 UTC] `ARXIV-2312.07012` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a book chapter that "thoroughly investigates the wide range of methodologies" (s:001) for inferring interaction netw

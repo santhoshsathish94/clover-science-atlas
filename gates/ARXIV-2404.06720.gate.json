@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2404.06720",
+  "md_path": "streams/computer-science/solved/2024-gradient-descent-is-pareto-optimal-in-the-oracle-complexity-and-memo-arxiv-2404.06720.md",
+  "md_sha256": "1a39725f0fdda0f2de45a2e5d82a9015a34f834fefe2500a5819920ebb65b08a",
+  "source_sha256": "0706c404c6cb7229fe979ff1e956765fba5ecb9f481b86d4029b61142a6bfb1e",
+  "canonical_title": "Gradient Descent is Pareto-Optimal in the Oracle Complexity and Memory Tradeoff for Feasibility Problems",
+  "canonical_year": 2024,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:25:28.054230+00:00"
+}
