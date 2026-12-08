@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2210.15966",
+  "md_path": "streams/mathematics/solved/2022-some-algebraic-identity-and-its-relations-to-stirling-numbers-of-the-arxiv-2210.15966.md",
+  "md_sha256": "2f03b8979f85ec242429bab8c5464f55f09a34620fd1922b3b3cbe05a43d0285",
+  "source_sha256": "2b545108e814006a303efa4e821fb5ed59ba82e3186418b269b081bdfaa48611",
+  "canonical_title": "Some algebraic identity and its relations to Stirling numbers of the second kind",
+  "canonical_year": 2022,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:05:50.152319+00:00"
+}
