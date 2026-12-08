@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1406.0399",
+  "md_path": "streams/biology-genetics/solved/2014-differential-stoichiometry-among-core-ribosomal-proteins-arxiv-1406.0399.md",
+  "md_sha256": "f1c714fbdf257b37d4d803d5f4af10d698fad0fc065d7dc194358ba5d8fefa92",
+  "source_sha256": "44d67dfc0042ad1eba13c2126104299f50126af740592c07da412a2d724fc5ba",
+  "canonical_title": "Differential stoichiometry among core ribosomal proteins",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:27:38.383338+00:00"
+}
