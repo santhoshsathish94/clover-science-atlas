@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.18413",
+  "md_path": "streams/engineering/solved/2024-ac-network-informed-dc-optimal-power-flow-for-electricity-markets-arxiv-2410.18413.md",
+  "md_sha256": "460bf691adbcdbc7b67c945cc528c65700804c72a74fac66f702ce878e7a1cb0",
+  "source_sha256": "cf111c02768c8867c4ac02b8da4207ae5777d7aa6117c6712e3c7962fa03a064",
+  "canonical_title": "AC-Network-Informed DC Optimal Power Flow for Electricity Markets",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:18:55.177594+00:00"
+}
