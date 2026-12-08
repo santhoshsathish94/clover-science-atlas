@@ -14,3 +14,4 @@
 - [2026-12-08 22:05 UTC] `PMC-8081667` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:06 UTC] `PMC-5937676` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:08 UTC] `PMC-5708080` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:08 UTC] `PMC-4112379` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale GWAS meta-analysis that identifies 108 loci associated with schizophrenia. It does not solve a specific problem,
