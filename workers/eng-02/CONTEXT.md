@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:36 UTC] `ARXIV-2009.13931` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:36 UTC] `ARXIV-1905.02845` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a literature review ("This paper reviews theory and motivation of different common methods of feature selection and
 - [2026-12-08 22:39 UTC] `ARXIV-1810.02689` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a conceptual framework / survey paper, not a solved problem. It models elements of ML-based AI systems in public sector decisio
 - [2026-12-08 22:42 UTC] `ARXIV-1809.03119` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-08 22:55 UTC] `W32403112` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 26, in <module>\nAssertionError: Q did not converge: [[0.60024101 0.90222712]\n [0.         0.        ]]'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:00 UTC] `ARXIV-1807.08173` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:03 UTC] `ARXIV-1807.09358` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 23:08 UTC] `ARXIV-1805.11867` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)

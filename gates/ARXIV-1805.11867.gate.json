@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1805.11867",
+  "md_path": "streams/ai-solved-science/solved/2018-using-inter-sentence-diverse-beam-search-to-reduce-redundancy-in-vis-arxiv-1805.11867.md",
+  "md_sha256": "53ff337f3366defb3d8495d15c12688ddf39c8c3735ae6b8f626a6fe7e89c924",
+  "source_sha256": "39a07fecaacfe2b263afb7448233f1d2cc17197e0460871ffc4a1dcbf607800e",
+  "canonical_title": "Using Inter-Sentence Diverse Beam Search to Reduce Redundancy in Visual Storytelling",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:08:03.517914+00:00"
+}
