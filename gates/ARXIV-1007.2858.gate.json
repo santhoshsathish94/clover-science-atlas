@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1007.2858",
+  "md_path": "streams/physics/solved/2010-quantum-entanglement-produced-in-the-formation-of-a-black-hole-arxiv-1007.2858.md",
+  "md_sha256": "7d116ee47cc81f0e0ae343b60fe04226b712f367383f02beacef4a4beecce143",
+  "source_sha256": "c5ef763127d67b5a19c01845444e53c8b8c461369a547f8435daa5b6a64b7eca",
+  "canonical_title": "Quantum entanglement produced in the formation of a black hole",
+  "canonical_year": 2010,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:39:16.954592+00:00"
+}

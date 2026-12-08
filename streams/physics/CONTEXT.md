@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:12 UTC] `ARXIV-1812.11443` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:13 UTC] `ARXIV-1810.03122` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:21 UTC] `W2252795400` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:23 UTC] `ARXIV-1601.06816` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=change_of_representation)
@@ -19,3 +18,4 @@ Span s:001 frames the work as "possible benefits o
 - [2026-12-08 22:32 UTC] `W2120145199` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:32 UTC] `ARXIV-1009.3425` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a proposal, not a demonstration of a solved problem. Span s:003 explicitly uses "We propose to couple…" and "We propose to coup
 - [2026-12-08 22:38 UTC] `W2131681506` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-08 22:39 UTC] `ARXIV-1007.2858` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)

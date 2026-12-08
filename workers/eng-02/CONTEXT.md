@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:12 UTC] `ARXIV-2011.01477` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:13 UTC] `ARXIV-2010.07054` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:16 UTC] `ARXIV-2010.14322` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:17 UTC] `ARXIV-2010.05867` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-08 22:36 UTC] `ARXIV-2006.08333` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:36 UTC] `ARXIV-2009.13931` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:36 UTC] `ARXIV-1905.02845` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a literature review ("This paper reviews theory and motivation of different common methods of feature selection and
+- [2026-12-08 22:39 UTC] `ARXIV-1810.02689` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a conceptual framework / survey paper, not a solved problem. It models elements of ML-based AI systems in public sector decisio
