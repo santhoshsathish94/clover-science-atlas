@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 21:30 UTC] `W2774486220` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 63, in <module>\nAssertionError: Satterthwaite df should equal exact df in balanced case'] — avoid ungrounded glosses/untagged lines!
 - [Growth Rule — Deterministic `[d:toy_check]`]: In Section 5 `# [d:toy_check]`, ALWAYS use exact algebraic/symbolic `sympy` or small fixed `numpy` arrays (NEVER noisy random Monte Carlo `np.random` simulations with tight tolerances), and quote empirical numbers strictly verbatim from `[s:NNN]` (tag any derived calculation with `[d:toy_check]`).
 - [2026-12-08 21:49 UTC] `ARXIV-2110.07556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:50 UTC] `ARXIV-2510.18414` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-08 22:17 UTC] `ARXIV-1809.02012` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:23 UTC] `ARXIV-1810.05684` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:27 UTC] `ARXIV-1805.08900` (`quarantined`): Quarantined on ['blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:27 UTC] `ARXIV-1809.07766` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

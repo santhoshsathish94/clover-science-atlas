@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1809.07766",
+  "md_path": "streams/mathematics/solved/2018-quadratic-residues-and-related-permutations-and-identities-arxiv-1809.07766.md",
+  "md_sha256": "54cba677708c779a6ff445d9a106c5b5f6bc13a5bea3bc8480d7be79b5463bff",
+  "source_sha256": "bd422faf49225c9995ab6ffe0f152a44bc437a69289be35aa28a66f7aa4295b0",
+  "canonical_title": "Quadratic residues and related permutations and identities",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:27:58.047727+00:00"
+}
