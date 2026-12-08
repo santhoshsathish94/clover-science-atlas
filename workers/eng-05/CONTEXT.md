@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:13 UTC] `ARXIV-1810.01076` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:15 UTC] `ARXIV-1807.08802` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: Susceptibility mismatch! Got: -V*e**2*k_F/(6*pi**2*c**2*m), Expected: -V*e**2*k_F/(12*pi**2*c**2*m)'] — avoid ungrounded g
 - [2026-12-08 22:15 UTC] `ARXIV-1812.11265` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-08 22:19 UTC] `ARXIV-0911.0808` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an experimental characterization study of MWCNT+5CB composites across a concentration range, reporting observed optical singula
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-08 22:29 UTC] `ARXIV-0904.2617` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:31 UTC] `ARXIV-0910.3267` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.20'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:32 UTC] `W2014935324` (`rejected_triage`): eng-11 rejected (SURVEY): This is a review/perspective article (Nature Materials, 2007) surveying the emerging field of graphene. Span s:001 explicitly frames the pap
+- [2026-12-08 22:36 UTC] `ARXIV-1012.5175` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
