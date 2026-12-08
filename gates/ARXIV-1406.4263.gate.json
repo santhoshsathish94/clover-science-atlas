@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1406.4263",
+  "md_path": "streams/physics/solved/2014-quantum-emulation-of-gravitational-waves-arxiv-1406.4263.md",
+  "md_sha256": "17740a32381f75744abe67ffc8048267e3ca6e71d2c4a4c4652ab407b231fd1b",
+  "source_sha256": "3abd3b1154cfbb808ffb8deff15d41cadeefefb0cadf1b6faf97154561508d1c",
+  "canonical_title": "Quantum Emulation of Gravitational Waves",
+  "canonical_year": 2014,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:27:03.990823+00:00"
+}
