@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2308.10547",
+  "md_path": "streams/engineering/solved/2023-decentralized-riemannian-conjugate-gradient-method-on-the-stiefel-ma-arxiv-2308.10547.md",
+  "md_sha256": "9e3007fbd7ff6877801d955f30033f383de0779f57388f9908fce647699323ef",
+  "source_sha256": "90b0e88cca1105dfed5791c785bb8ce132d6fe145e7daada23f038dc478cd22c",
+  "canonical_title": "Decentralized Riemannian Conjugate Gradient Method on the Stiefel Manifold",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:21:37.005823+00:00"
+}
