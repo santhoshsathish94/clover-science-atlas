@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2303.09379",
+  "md_path": "streams/materials/solved/2023-remote-gate-control-of-topological-transitions-in-moir-superlattices-arxiv-2303.09379.md",
+  "md_sha256": "cf904b4e273c0e4d34bca3dd04a9ff5bf67f6937236fbb59eea8e48c69515916",
+  "source_sha256": "d64eacaa97a9062da536ff5ec7fdaedb0f979bb4a846c613e45364dd7443679b",
+  "canonical_title": "Remote gate control of topological transitions in moir\u00e9 superlattices via cavity vacuum fields",
+  "canonical_year": 2023,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:56:22.395205+00:00"
+}
