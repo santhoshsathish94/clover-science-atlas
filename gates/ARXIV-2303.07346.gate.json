@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2303.07346",
+  "md_path": "streams/physics/solved/2023-observation-of-a-topological-edge-state-stabilized-by-dissipation-arxiv-2303.07346.md",
+  "md_sha256": "7a4124ccb2e9d2b4ab0a8adafd0271e4243720dae603eb942a1f0c7daa886414",
+  "source_sha256": "dc3eb2f7f01827bb3b137cce247da4896162e5ecd65c867f357c1b47e66730cf",
+  "canonical_title": "Observation of a topological edge state stabilized by dissipation",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:12:36.630311+00:00"
+}
