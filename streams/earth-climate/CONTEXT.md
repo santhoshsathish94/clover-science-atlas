@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:29 UTC] `ARXIV-1810.03596` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:30 UTC] `ARXIV-1807.08261` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:34 UTC] `ARXIV-2304.06905` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:40 UTC] `ARXIV-1808.01910` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@ The authors explicitly frame their work as "a f
 - [2026-12-08 22:47 UTC] `ARXIV-1506.05863` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 43, in <module>\nAssertionError: No pressure peak found (max = 0.0)'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:48 UTC] `ARXIV-1307.6557` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:48 UTC] `ARXIV-2606.04278` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale statistical correlation study: it compiles 623 CNEOS bolide events (2007–2025), cross-references them against IMS
+- [2026-12-08 22:51 UTC] `ARXIV-1110.6635` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
