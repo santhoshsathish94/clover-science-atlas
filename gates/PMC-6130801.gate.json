@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6130801",
+  "md_path": "streams/neuroscience/solved/2018-rna-velocity-of-single-cells-pmc-6130801.md",
+  "md_sha256": "35b3133f3793d862704542d9e8c9956548222a6f6e3c00a221e33b345668ebf1",
+  "source_sha256": "40a42589aa63c3c576a1adc0c9acb69779cb39636a5ef3f5d4c8c2af0c0ed6c3",
+  "canonical_title": "RNA velocity of single cells",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:03:20.817573+00:00"
+}
