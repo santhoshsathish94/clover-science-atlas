@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1809.06170",
+  "md_path": "streams/chemistry/solved/2018-molecular-structure-and-multi-body-potential-of-mean-force-in-silica-arxiv-1809.06170.md",
+  "md_sha256": "ff978fe4545165d916537973da28f52a156c7435cc4bc8ede9a4538c83ea4a23",
+  "source_sha256": "5f458fe64abf87355ca575a0bf633480973dd6a5eb082873660b2c72e689d6e5",
+  "canonical_title": "Molecular Structure and Multi-Body Potential of Mean Force in Silica-Polystyrene Nanocomposites",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:52:43.540380+00:00"
+}
