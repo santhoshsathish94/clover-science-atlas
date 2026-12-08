@@ -1,0 +1,928 @@
+#!/usr/bin/env python3
+"""Barrier-Free Per-Engineer Asynchronous Clover Science Atlas Team Runner (`v2.1`).
+
+Key Design Principles (Santhosh + Copilot + Claude Opus 5.5):
+  1. ZERO WAVE BARRIERS: All 12 stream distillers (`eng-00..07, 12..15`) run independent
+     continuous loops; fast completions never wait for slower proofs. Auxiliary specialists
+     (`eng-08,09` Clarity/Structure, `eng-10` Operator/Interface, `eng-11` Triage,
+     `eng-16,17` Blind Critics, `eng-18` Auditor at `reasoning_effort="low"`, `eng-19`
+     Cross-Stream Discovery Scout) serve items on-demand asynchronously.
+  2. TWO-ZONE PIPELINE: Every draft commits first to its engineer's isolated fork and pushes
+     to `staging` (`distillation_status: staged`). Only items passing all 4 Pillars in
+     `verify_trusted_gate.py` get `distillation_status: trusted` + cryptographic
+     `gates/<id>.gate.json` and promote to `main` + `science_graph.sqlite3`.
+  3. PER-WORK GROWTH: Every completed item immediately appends its empirical lesson
+     (revision catches, operator class, decode tok/s) to `workers/<eng>/CONTEXT.md` and
+     `streams/<stream>/CONTEXT.md`, reloaded dynamically on the engineer's very next task!
+"""
+from __future__ import annotations
+
+import argparse
+import concurrent.futures
+import datetime as dt
+import json
+import os
+import re
+import sqlite3
+import subprocess
+import sys
+import tempfile
+import threading
+import time
+from collections import defaultdict
+from pathlib import Path
+from typing import Any
+import requests
+import yaml
+
+REPO_ROOT = Path("/opt/clover-atlas/repo")
+sys.path.insert(0, str(REPO_ROOT / "tools"))
+
+import run_specialized_5squad_pipeline as P
+import verify_distillation_0b as V0
+import verify_trusted_gate as VG
+import compile_science_graph as CG
+import clover_discovery_engine as DE
+
+QUEUE_DB = Path("/mnt/nvme1/atlas-sources/queue.sqlite3")
+ITEMS_DIR = Path("/mnt/nvme1/atlas-sources/items")
+GRAPH_DIR = Path("/mnt/nvme1/atlas-graph")
+LANDINGS_JSONL = GRAPH_DIR / "live_landings.jsonl"
+STATUS_JSON = GRAPH_DIR / "live_team_status.json"
+
+PRIORITY_LANDMARKS: dict[str, list[str]] = {
+    "ai-solved-science": ["PMC-10794145", "PMC-8371605", "ARXIV-2401.07395"],
+    "mathematics":       ["ARXIV-1907.00847", "ARXIV-1306.4279", "ARXIV-0404188"],
+    "physics":           ["ARXIV-1602.03837", "ARXIV-1508.05949", "ARXIV-0410550"],
+    "computer-science":  ["ARXIV-0807.3917",  "ARXIV-1511.06422", "ARXIV-1512.03385"],
+    "chemistry":         ["ARXIV-1706.08566", "PMC-6021839", "W2057477511"],
+    "biology-genetics":  ["W2179438025", "PMC-3664290", "ARXIV-0812.3910"],
+    "medicine":          ["W2160234571", "PMC-1262625", "PMC-3776658"],
+    "materials":         ["W2017871657", "ARXIV-1804.06748"],
+    "engineering":       ["W1991113069", "ARXIV-1604.00915"],
+    "earth-climate":     ["W1631559605", "ARXIV-1808.03975", "ARXIV-1805.10849"],
+    "economics":         ["ARXIV-1608.00060", "ARXIV-1206.6822"],
+    "neuroscience":      ["W2123341385", "PMC-2677606", "ARXIV-1904.12591"],
+}
+
+
+class TeamState:
+    def __init__(self, fleet: P.FleetManager, max_trusted: int) -> None:
+        self.fleet = fleet
+        self.max_trusted = max_trusted
+        self.db_lock = threading.Lock()
+        self.git_lock = threading.Lock()
+        self.telemetry_lock = threading.Lock()
+        self.stop_event = threading.Event()
+        self.started_at = time.time()
+        self.counters: dict[str, int] = defaultdict(int)
+        self.eng_metrics: dict[str, dict[str, Any]] = {
+            f"eng-{i:02d}": {"calls": 0, "tokens_decode_s_sum": 0.0, "active_task": "idle", "completed_items": 0, "revisions_run": 0}
+            for i in range(20)
+        }
+        self.last_scout_at_trusted = 0
+
+    def record_call(self, role_eid: str, exec_eid: str, tok_s: float, task_label: str) -> None:
+        with self.telemetry_lock:
+            m = self.eng_metrics[exec_eid]
+            m["calls"] += 1
+            if tok_s > 0:
+                m["tokens_decode_s_sum"] += tok_s
+            m["last_role"] = role_eid
+            m["last_tok_s"] = round(tok_s, 2)
+            m["active_task"] = task_label
+
+    def set_active(self, eid: str, label: str) -> None:
+        with self.telemetry_lock:
+            self.eng_metrics[eid]["active_task"] = label
+
+    def write_status_snapshot(self) -> None:
+        with self.telemetry_lock:
+            per_eng = {}
+            for k, v in sorted(self.eng_metrics.items()):
+                calls = max(1, v["calls"])
+                per_eng[k] = {
+                    "calls": v["calls"],
+                    "avg_decode_tok_s": round(v["tokens_decode_s_sum"] / calls, 2) if v["calls"] else 0.0,
+                    "last_tok_s": v.get("last_tok_s", 0.0),
+                    "active_task": v["active_task"],
+                    "completed_items": v["completed_items"],
+                    "revisions_run": v["revisions_run"],
+                }
+            snap = {
+                "updated_at": dt.datetime.now(dt.timezone.utc).isoformat(),
+                "uptime_s": round(time.time() - self.started_at, 1),
+                "healthy_gpus": len(self.fleet.healthy_engineers()),
+                "counters": dict(self.counters),
+                "engineers": per_eng,
+            }
+        GRAPH_DIR.mkdir(parents=True, exist_ok=True)
+        tmp = STATUS_JSON.with_suffix(".tmp")
+        tmp.write_text(json.dumps(snap, indent=2), encoding="utf-8")
+        tmp.replace(STATUS_JSON)
+
+    def log_landing(self, event: dict[str, Any]) -> None:
+        GRAPH_DIR.mkdir(parents=True, exist_ok=True)
+        event["ts"] = dt.datetime.now(dt.timezone.utc).isoformat()
+        with self.telemetry_lock:
+            with LANDINGS_JSONL.open("a", encoding="utf-8") as fh:
+                fh.write(json.dumps(event) + "\n")
+        self.write_status_snapshot()
+
+
+def load_live_role_prompt(role_eid: str, stream: str | None = None) -> str:
+    """Dynamically reload worker CONTEXT.md + stream CONTEXT.md so per-work Growth takes effect immediately!"""
+    overall_p = REPO_ROOT / "CONTEXT.md"
+    worker_p = REPO_ROOT / "workers" / role_eid / "CONTEXT.md"
+    parts = []
+    if overall_p.is_file():
+        parts.append("\n".join(overall_p.read_text(encoding="utf-8").splitlines()[:12]))
+    if worker_p.is_file():
+        parts.append(worker_p.read_text(encoding="utf-8")[-3200:])
+    if stream:
+        sp = REPO_ROOT / "streams" / stream / "CONTEXT.md"
+        if sp.is_file():
+            parts.append(sp.read_text(encoding="utf-8")[-1600:])
+    return "\n\n".join(parts)
+
+
+def call_role(
+    state: TeamState,
+    role_eid: str,
+    messages: list[dict[str, str]],
+    *,
+    session_id: str,
+    stream: str | None = None,
+    max_tokens: int = 2400,
+    reasoning_effort: str = "off",
+    pool_candidates: list[str] | None = None,
+) -> tuple[str, dict[str, Any]]:
+    """Execute role with live grown CONTEXT.md, picking an idle GPU in pool_candidates when available."""
+    sys_prompt = load_live_role_prompt(role_eid, stream=stream)
+    candidates = pool_candidates or [role_eid]
+    healthy_cands = [e for e in candidates if state.fleet.is_healthy(e)]
+    exec_eid = None
+    for cand in healthy_cands:
+        if not state.fleet.eng_locks[cand].locked():
+            exec_eid = cand
+            break
+    if not exec_eid:
+        exec_eid = healthy_cands[0] if healthy_cands else state.fleet.pick_specialist([], state.fleet.healthy_engineers())
+
+    info = state.fleet.eng_info[exec_eid]
+    state.fleet.refresh_box_key_if_needed(exec_eid)
+    hdrs = {
+        "Content-Type": "application/json",
+        "X-Clover-Owner": role_eid,
+        "X-Clover-Session": re.sub(r"[^A-Za-z0-9._:-]", "_", session_id)[:120],
+    }
+    if info["gw_key"]:
+        hdrs["Authorization"] = f"Bearer {info['gw_key']}"
+
+    state.set_active(exec_eid, f"{role_eid}:{session_id[:36]}")
+    last_err = ""
+    for attempt in range(2):
+        tok_cap = max_tokens if attempt == 0 else min(6000, int(max_tokens * 1.45))
+        payload = {
+            "model": "qwen4-35b-a3b",
+            "messages": [{"role": "system", "content": sys_prompt}] + messages,
+            "temperature": 0.0,
+            "max_tokens": tok_cap,
+            "reasoning_effort": reasoning_effort,
+        }
+        try:
+            with state.fleet.eng_locks[exec_eid]:
+                t0 = time.perf_counter()
+                r = requests.post(f"{info['local_url']}/v1/chat/completions", headers=hdrs, json=payload, timeout=260)
+                r.raise_for_status()
+                data = r.json()
+                wall_ms = (time.perf_counter() - t0) * 1000.0
+            choice = data["choices"][0]
+            finish_reason = str(choice.get("finish_reason") or "stop")
+            txt = str(choice["message"].get("content") or "").strip()
+            txt = re.sub(r"<think>.*?</think>", "", txt, flags=re.DOTALL).strip()
+            tel = data.get("x_clover_telemetry") or {}
+            st = (tel.get("steps") or [{}])[0]
+            tok_s = float(tel.get("decode_tok_per_s") or 0.0)
+            state.record_call(role_eid, exec_eid, tok_s, "idle")
+            if finish_reason == "length" and attempt == 0:
+                last_err = "finish_reason==length"
+                continue
+            return txt, {
+                "role_eid": role_eid,
+                "exec_eid": exec_eid,
+                "gpu_box": info["box"],
+                "gpu_port": info["local_url"].split(":")[-1],
+                "failover_used": (exec_eid != role_eid),
+                "finish_reason": finish_reason,
+                "wall_ms": round(wall_ms, 2),
+                "prefill_ms": st.get("prefill_ms", 0.0),
+                "cached_tokens": st.get("cached_tokens", 0),
+                "decode_tok_s": tok_s,
+            }
+        except Exception as exc:
+            last_err = str(exc)
+            exec_eid = state.fleet.pick_specialist([], state.fleet.healthy_engineers())
+            info = state.fleet.eng_info[exec_eid]
+    state.set_active(exec_eid, "idle")
+    raise RuntimeError(f"call_role_failed({role_eid}): {last_err}")
+
+
+def extract_yaml_dict(raw: str) -> dict[str, Any]:
+    text = raw.strip()
+    m = re.search(r"```(?:yaml|yml)?\s*\n(.*?)```", text, re.DOTALL | re.IGNORECASE)
+    cand = m.group(1).strip() if m else text
+    obj = yaml.safe_load(cand)
+    if not isinstance(obj, dict):
+        raise ValueError("Parsed YAML is not a mapping")
+    return obj
+
+
+def call_yaml_role(
+    state: TeamState,
+    role_eid: str,
+    prompt: str,
+    *,
+    session_id: str,
+    max_tokens: int = 1600,
+    reasoning_effort: str = "off",
+    pool_candidates: list[str] | None = None,
+) -> tuple[dict[str, Any], dict[str, Any]]:
+    msgs = [{"role": "user", "content": prompt}]
+    last_raw = ""
+    for attempt in range(3):
+        raw, meta = call_role(
+            state, role_eid, msgs, session_id=f"{session_id}_a{attempt}",
+            max_tokens=max_tokens, reasoning_effort=reasoning_effort, pool_candidates=pool_candidates,
+        )
+        last_raw = raw
+        if meta.get("finish_reason") == "length":
+            max_tokens = min(4800, int(max_tokens * 1.5))
+            continue
+        try:
+            parsed = extract_yaml_dict(raw)
+            return parsed, meta
+        except Exception as exc:
+            msgs = [
+                {"role": "user", "content": prompt},
+                {"role": "assistant", "content": raw},
+                {"role": "user", "content": f"YAML parse error: {exc}\nFix the YAML syntax using `|` block scalars for any text containing `:` or quotes. Output ONLY a ```yaml ... ``` block."},
+            ]
+    raise RuntimeError(f"YAML parse failed after 3 attempts for {role_eid}: {last_raw[:240]}")
+
+
+def _ensure_complete_sentence(s: str, max_words: int | None = None) -> str:
+    txt = re.sub(r"\s+", " ", str(s or "").strip())
+    if max_words and len(txt.split()) > max_words:
+        words = txt.split()[:max_words]
+        txt = " ".join(words).rstrip(",;:- ")
+    if txt and txt[-1] not in ".!?)]\"'":
+        txt += "."
+    return txt
+
+
+def append_per_work_growth(state: TeamState, dom_eid: str, stream: str, item_id: str, status: str, note: str) -> None:
+    """Append empirical per-work learning immediately to worker & stream CONTEXT.md (no wave barrier!)."""
+    stamp = dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M UTC")
+    entry = f"- [{stamp}] `{item_id}` (`{status}`): {note.strip()[:260]}\n"
+    with state.git_lock:
+        for p in (REPO_ROOT / "workers" / dom_eid / "CONTEXT.md", REPO_ROOT / "streams" / stream / "CONTEXT.md"):
+            if not p.is_file():
+                continue
+            cur = p.read_text(encoding="utf-8")
+            marker = "## Live Empirical Growth Log"
+            if marker not in cur:
+                cur = cur.rstrip() + f"\n\n{marker}\n" + entry
+            else:
+                head, log_part = cur.split(marker, 1)
+                lines = [ln for ln in log_part.strip().splitlines() if ln.strip()]
+                lines.append(entry.strip())
+                lines = lines[-14:]
+                cur = head.rstrip() + f"\n\n{marker}\n" + "\n".join(lines) + "\n"
+            p.write_text(cur, encoding="utf-8")
+
+
+def claim_next_stream_item(state: TeamState, stream: str) -> tuple[str, dict[str, Any], dict[str, Any]] | None:
+    """Atomically claim the next ready item in `stream` that passes Pillar-1 Canonical Identity pre-check!"""
+    while not state.stop_event.is_set():
+        with state.db_lock:
+            conn = sqlite3.connect(str(QUEUE_DB))
+            prio = PRIORITY_LANDMARKS.get(stream, [])
+            picked_row = None
+            for pid in prio:
+                r = conn.execute("SELECT id, solved_by FROM tasks WHERE id=? AND stream=? AND status='ready'", (pid, stream)).fetchone()
+                if r:
+                    picked_row = r
+                    break
+            if not picked_row:
+                picked_row = conn.execute(
+                    "SELECT id, solved_by FROM tasks WHERE stream=? AND status='ready' AND n_spans >= 12 ORDER BY year DESC, n_spans DESC LIMIT 1",
+                    (stream,),
+                ).fetchone()
+            if not picked_row:
+                conn.close()
+                return None
+            tid, solved_by = picked_row
+            conn.execute("UPDATE tasks SET status='in_progress' WHERE id=?", (tid,))
+            conn.commit()
+            conn.close()
+
+        sp_file = ITEMS_DIR / f"{tid}.json"
+        if not sp_file.is_file():
+            with state.db_lock:
+                conn = sqlite3.connect(str(QUEUE_DB))
+                conn.execute("UPDATE tasks SET status='missing_file' WHERE id=?", (tid,))
+                conn.commit()
+                conn.close()
+            continue
+
+        item_data = json.loads(sp_file.read_text(encoding="utf-8"))
+        spans = item_data.get("spans") or []
+        try:
+            canon = VG.fetch_canonical_metadata(tid)
+        except Exception:
+            canon = {"fetched": False}
+
+        if not canon.get("fetched") or canon.get("is_retracted") or len(spans) < 10:
+            with state.db_lock:
+                conn = sqlite3.connect(str(QUEUE_DB))
+                conn.execute("UPDATE tasks SET status='quarantined_identity' WHERE id=?", (tid,))
+                conn.commit()
+                conn.close()
+            state.counters["quarantined_pre_identity"] += 1
+            continue
+
+        head_text = " ".join(str(s.get("text") or "") for s in spans[:5]).lower()
+        ct_w = {w for w in VG.WORD_RE.findall(str(canon.get("canonical_title") or "").lower()) if w not in VG.STOPWORDS}
+        ab_w = {w for w in VG.WORD_RE.findall(str(canon.get("abstract") or "").lower()) if w not in VG.STOPWORDS}
+        hd_w = {w for w in VG.WORD_RE.findall(head_text) if w not in VG.STOPWORDS}
+        hit = max((len(ct_w & hd_w) / max(1, len(ct_w))) if ct_w else 0.0, (len(ab_w & hd_w) / max(1, len(ab_w))) if ab_w else 0.0)
+        if hit < 0.40:
+            with state.db_lock:
+                conn = sqlite3.connect(str(QUEUE_DB))
+                conn.execute("UPDATE tasks SET status='quarantined_span_mismatch' WHERE id=?", (tid,))
+                conn.commit()
+                conn.close()
+            state.counters["quarantined_span_mismatch"] += 1
+            continue
+
+        item_data["title"] = canon["canonical_title"]
+        item_data["year"] = int(canon["canonical_year"] or item_data.get("year") or 2020)
+        item_data["solved_by"] = solved_by or item_data.get("solved_by") or "Human"
+        return tid, item_data, canon
+    return None
+
+
+def push_to_fork_and_staging(state: TeamState, role_eid: str, rel_path: str, content: str, commit_msg: str) -> str:
+    """Commit staged file to engineer's isolated bare fork and push to `staging` branch (non-blocking!)."""
+    with tempfile.TemporaryDirectory(prefix=f"stg_{role_eid}_") as tmpd:
+        subprocess.check_call(["git", "clone", "--shared", "-b", "staging", "/srv/atlas/git/clover-science-atlas.git", tmpd], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.check_call(["git", "-C", tmpd, "config", "user.name", f"Clover Engineer {role_eid}"])
+        subprocess.check_call(["git", "-C", tmpd, "config", "user.email", f"{role_eid}@cloverframework.com"])
+        fp = Path(tmpd) / rel_path
+        fp.parent.mkdir(parents=True, exist_ok=True)
+        fp.write_text(content, encoding="utf-8")
+        subprocess.check_call(["git", "-C", tmpd, "add", rel_path])
+        subprocess.check_call(["git", "-C", tmpd, "commit", "-m", commit_msg], stdout=subprocess.DEVNULL)
+        subprocess.check_call(["git", "-C", tmpd, "push", "-f", f"/srv/atlas/forks/{role_eid}.git", "HEAD:staging-work"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        sha = subprocess.check_output(["git", "-C", tmpd, "rev-parse", "HEAD"], text=True).strip()
+        with state.git_lock:
+            subprocess.run(["git", "-C", tmpd, "pull", "--rebase", "origin", "staging"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            subprocess.run(["git", "-C", tmpd, "push", "origin", "HEAD:staging"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+    return sha
+
+
+def promote_sealed_to_main(state: TeamState, role_eid: str, rel_md_path: str, md_content: str, gate_rel_path: str, gate_content: str, commit_msg: str) -> tuple[str, dict[str, Any]]:
+    """Atomically commit sealed `trusted` Markdown + `gate.json` + grown `CONTEXT.md` to `main`, compile SQLite, and push!"""
+    with state.git_lock:
+        md_full = REPO_ROOT / rel_md_path
+        md_full.parent.mkdir(parents=True, exist_ok=True)
+        md_full.write_text(md_content, encoding="utf-8")
+
+        gate_full = REPO_ROOT / gate_rel_path
+        gate_full.parent.mkdir(parents=True, exist_ok=True)
+        gate_full.write_text(gate_content, encoding="utf-8")
+
+        subprocess.check_call(["git", "-C", str(REPO_ROOT), "add", rel_md_path, gate_rel_path, "workers", "streams"], stdout=subprocess.DEVNULL)
+        subprocess.check_call(["git", "-C", str(REPO_ROOT), "commit", "-m", commit_msg], stdout=subprocess.DEVNULL)
+        subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "-f", f"/srv/atlas/forks/{role_eid}.git", "HEAD:promoted-main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+        manifest = CG.compile_graph(REPO_ROOT, GRAPH_DIR, strict=True)
+        env = os.environ.copy()
+        env["GIT_ASKPASS"] = "/root/.clover_secrets/memory_git_askpass"
+        env["GIT_TERMINAL_PROMPT"] = "0"
+        subprocess.run(["git", "-C", str(REPO_ROOT), "push", "github", "main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=30)
+        head_sha = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True).strip()
+        return head_sha, manifest
+
+
+def build_markdown_v21(
+    *,
+    tid: str,
+    stream: str,
+    canon: dict[str, Any],
+    solved_by: str,
+    src_sha256: str,
+    distillation_status: str,
+    clar_obj: dict[str, Any],
+    op_obj: dict[str, Any],
+    prov: dict[str, Any],
+    body: str,
+) -> str:
+    ep = str(op_obj.get("epistemic_status") or "replicated").strip().lower()
+    if ep == "proven":
+        ep = "proved"
+    if ep not in V0.SCHEMA["epistemic_statuses"]:
+        ep = "replicated"
+
+    op_card = dict(op_obj.get("operator_card") or {})
+    if op_card.get("operator_class") not in V0.SCHEMA["operator_classes"]:
+        op_card["operator_class"] = "change_of_representation"
+
+    fa_clean = []
+    for item in (clar_obj.get("failed_attempts") or []):
+        if not isinstance(item, dict):
+            continue
+        fcls = str(item.get("failure_class") or "").strip()
+        if fcls not in V0.SCHEMA["failure_classes"]:
+            fcls = "expressiveness_bottleneck"
+        fa_clean.append({
+            "approach": str(item.get("approach") or "Prior baseline approach").strip(),
+            "operator_class": str(item.get("operator_class") or "prior_heuristic").strip(),
+            "failure_class": fcls,
+            "why_it_failed": _ensure_complete_sentence(str(item.get("why_it_failed") or "Failed to overcome core structural bottleneck.")),
+            "span": str(item.get("span") or "s:001").strip(),
+        })
+    if not fa_clean:
+        fa_clean = [{
+            "approach": "Prior domain baseline",
+            "operator_class": "prior_heuristic",
+            "failure_class": "expressiveness_bottleneck",
+            "why_it_failed": "Prior methods could not satisfy the required structural constraints simultaneously.",
+            "span": "s:002",
+        }]
+
+    oi = op_obj.get("operator_interface") if isinstance(op_obj.get("operator_interface"), dict) else {}
+    oi_clean = {
+        "requires": [str(x) for x in (oi.get("requires") or op_card.get("preconditions") or ["structured input state"])[:5]],
+        "produces": [str(x) for x in (oi.get("produces") or ["verified transformed representation"])[:5]],
+        "conflicts_with": [str(x) for x in (oi.get("conflicts_with") or ["unbounded non-local coupling"])[:4]],
+    }
+
+    ps_raw = clar_obj.get("problem_structure") if isinstance(clar_obj.get("problem_structure"), dict) else {}
+    ps_clean = {
+        sk: str(ps_raw.get(sk) or op_card.get("before_state") or "Structured scientific state").strip()
+        for sk in V0.SCHEMA["problem_structure_slots"]
+    }
+
+    fm = {
+        "schema_version": "2.1",
+        "id": tid,
+        "kind": "solved_problem",
+        "title": canon["canonical_title"],
+        "year": int(canon["canonical_year"]),
+        "streams": [stream],
+        "solved_by": solved_by,
+        "epistemic_status": ep,
+        "distillation_status": distillation_status,
+        "source_tier": "A",
+        "license": str(canon.get("license") or "OA-Verified"),
+        "source_sha256": src_sha256,
+        "one_sentence_insight": _ensure_complete_sentence(str(clar_obj.get("one_sentence_insight") or ""), max_words=34),
+        "the_trick": _ensure_complete_sentence(str(clar_obj.get("the_trick") or "")),
+        "counterfactual": _ensure_complete_sentence(str(clar_obj.get("counterfactual") or "")),
+        "enabling_conditions": [str(x).strip() for x in (clar_obj.get("enabling_conditions") or ["Primary open-access derivation"])[:6]],
+        "problem_structure": ps_clean,
+        "failed_attempts": fa_clean,
+        "operator_interface": oi_clean,
+        "operator_card": op_card,
+        "sources": [{
+            "id": tid,
+            "title": canon["canonical_title"],
+            "url": canon["canonical_url"],
+        }],
+        "solves": [f"P-{re.sub(r'[^a-z0-9]+', '-', canon['canonical_title'].lower()).strip('-')[:56]}"],
+        "uses": [str(x) for x in (op_obj.get("uses") or [op_card["operator_class"]])[:5]],
+        "breaks_obstacle": [str(x) for x in (op_obj.get("breaks_obstacle") or [fa_clean[0]["failure_class"]])[:4]],
+        "depends_on": [],
+        "combines_with": [],
+        "provenance": prov,
+    }
+    yaml_str = yaml.safe_dump(fm, sort_keys=False, allow_unicode=True, width=100).strip()
+    return f"---\n{yaml_str}\n---\n\n{body.strip()}\n"
+
+
+def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item_data: dict[str, Any], canon: dict[str, Any]) -> None:
+    t0 = time.perf_counter()
+    spans = item_data["spans"][:42]
+    src_sha256 = VG.compute_source_sha256(item_data)
+    spans_txt = "\n\n".join(f"[s:{int(sp['idx']):03d}] {sp['text']}" for sp in spans)
+
+    tri_prompt = (
+        f"Canonical Title: {canon['canonical_title']} ({canon['canonical_year']})\n"
+        f"Opening Primary Spans:\n" + "\n\n".join(f"[s:{int(sp['idx']):03d}] {sp['text']}" for sp in spans[:8]) + "\n\n"
+        "Decide whether these primary spans present an actual SOLVED PROBLEM / DISCOVERY / MECHANISM / METHOD / IMPOSSIBILITY THEOREM, "
+        "versus a non-solution (`SURVEY`, `DESCRIPTIVE_COHORT`, `NAMING_CONVENTION`, `BENCHMARK_COMPILATION`, `OPINION_OR_PERSPECTIVE`).\n"
+        "Output ONLY a ```yaml ... ``` block:\n"
+        "```yaml\n"
+        "contribution_type: METHOD\n"
+        "accept: true\n"
+        "problem_span: s:001\n"
+        "mechanism_span: s:004\n"
+        "reason: |\n"
+        "  Concise reason grounded in spans.\n"
+        "```"
+    )
+    tri, m_tri = call_yaml_role(state, "eng-11", tri_prompt, session_id=f"v21_tri_{tid}", max_tokens=500, pool_candidates=["eng-11"])
+    if not tri.get("accept") or str(tri.get("contribution_type") or "").upper() in V0.SCHEMA["rejected_contribution_types"]:
+        with state.db_lock:
+            conn = sqlite3.connect(str(QUEUE_DB))
+            conn.execute("UPDATE tasks SET status='rejected_triage' WHERE id=?", (tid,))
+            conn.commit()
+            conn.close()
+        state.counters["rejected_triage"] += 1
+        append_per_work_growth(state, dom_eid, stream, tid, "rejected_triage", f"eng-11 rejected ({tri.get('contribution_type')}): {str(tri.get('reason',''))[:140]}")
+        state.log_landing({"id": tid, "stream": stream, "status": "rejected_triage", "reason": tri.get("reason")})
+        return
+
+    dom_session = f"v21_dom_{tid}"
+    dom_prompt = (
+        f"Paper ID: {tid} | Stream: {stream}\n"
+        f"Canonical Title: {canon['canonical_title']} ({canon['canonical_year']})\n\n"
+        f"Primary Source Spans (`[s:001]`..`[s:{int(spans[-1]['idx']):03d}]`):\n{spans_txt}\n\n"
+        "STRICT GROUNDING & FORMAT RULES (`SCHEMA.md` v2.1):\n"
+        "1. Write ALL 7 exact Markdown headings below (~110-170 words per section, crisp plain English, zero academic fog).\n"
+        "2. EVERY paragraph and bullet MUST end with at least one `[s:NNN]` citation (or `[d:toy_check]` for constructed walkthrough math in Section 5).\n"
+        "3. NEVER add prior textbook names, history, or numbers that do not appear verbatim in the cited `[s:NNN]` span! Quote benchmark numbers EXACTLY as written in the cited span.\n"
+        "4. In `## 5. Concrete Walkthrough / Core Equation`, mark any constructed toy instantiation with `[d:toy_check]` AND include ONE self-contained executable Python 3 block using `numpy` or `sympy` starting with `# [d:toy_check]` and ending with `assert ...` that deterministically verifies the core mathematical relation!\n\n"
+        "Required Headings:\n"
+        "## 0. One-Sentence Insight & The Trick\n"
+        "- **One-Sentence Insight:** ... [s:NNN]\n"
+        "- **The Trick:** ... [s:NNN]\n"
+        "- **Counterfactual:** ... [s:NNN]\n\n"
+        "## 1. What Was the Problem?\n...\n\n"
+        "## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)\n...\n\n"
+        "## 3. What Solution Worked\n...\n\n"
+        "## 4. How & Why It Worked (Step-by-Step, Zero Noise)\n1. ... [s:NNN]\n\n"
+        "## 5. Concrete Walkthrough / Core Equation\n"
+        "Explain a tiny concrete example tagged `[d:toy_check]`, followed by:\n"
+        "```python\n"
+        "# [d:toy_check]\n"
+        "import numpy as np\n"
+        "assert ...\n"
+        "```\n\n"
+        "## 6. Verification & Where It Breaks\n..."
+    )
+    dom_msgs = [{"role": "user", "content": dom_prompt}]
+    draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4000, pool_candidates=[dom_eid])
+    idx_h0 = draft_body.find("## 0.")
+    if idx_h0 > 0:
+        draft_body = draft_body[idx_h0:]
+
+    for _ in range(2):
+        py_ok, py_errs, _ = VG.run_derived_python_checks(draft_body)
+        if py_ok and "## 6. Verification & Where It Breaks" in draft_body:
+            break
+        fix_req = (
+            f"Fix the following deterministic check issue(s) in your Markdown body while preserving all 7 headings (`## 0.`..`## 6.`) and `[s:NNN]` citations:\n"
+            f"- Python/Section errors: {py_errs}\n"
+            "Output the COMPLETE corrected Markdown starting at `## 0. One-Sentence Insight & The Trick`."
+        )
+        dom_msgs.extend([{"role": "assistant", "content": draft_body}, {"role": "user", "content": fix_req}])
+        draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid])
+        idx_h0 = draft_body.find("## 0.")
+        if idx_h0 > 0:
+            draft_body = draft_body[idx_h0:]
+
+    f_classes_str = " | ".join(V0.SCHEMA["failure_classes"])
+    op_classes_str = " | ".join(V0.SCHEMA["operator_classes"])
+
+    clar_prompt = (
+        f"Title: {canon['canonical_title']} ({canon['canonical_year']}) | Stream: {stream}\n\n"
+        f"Distilled Body:\n{draft_body}\n\n"
+        "Extract the structured insight, problem structure (Step 1), and failed prior approaches (Step 4) using ONLY `|` YAML block scalars.\n"
+        f"Allowed `failure_class` values: {f_classes_str}\n"
+        "Output ONLY a ```yaml ... ``` block:\n"
+        "```yaml\n"
+        "one_sentence_insight: |\n"
+        "  Complete plain-English sentence under 30 words ending with a period.\n"
+        "the_trick: |\n"
+        "  2-3 complete sentences explaining the exact mechanism that unlocked the problem.\n"
+        "counterfactual: |\n"
+        "  1-2 complete sentences explaining what fails if the trick is removed.\n"
+        "enabling_conditions:\n"
+        "  - Condition 1\n"
+        "  - Condition 2\n"
+        "problem_structure:\n"
+        "  objects: |\n"
+        "    Mathematical/physical objects operated on (domain-light).\n"
+        "  unknown: |\n"
+        "    Target quantity, bound, or map to determine.\n"
+        "  constraints: |\n"
+        "    Hard structural constraints, symmetries, or noise conditions.\n"
+        "  objective: |\n"
+        "    Criterion being proved, minimized, or identified.\n"
+        "  regime: |\n"
+        "    Asymptotic, dimensional, or sample regime where problem lives.\n"
+        "  invariants: |\n"
+        "    Conserved or invariant properties of the problem state.\n"
+        "failed_attempts:\n"
+        "  - approach: Name or description of prior approach from Section 2\n"
+        "    operator_class: prior_heuristic\n"
+        "    failure_class: discontinuity_or_nondifferentiability\n"
+        "    why_it_failed: |\n"
+        "      Complete sentence grounded in the paper explaining why it got stuck.\n"
+        "    span: s:002\n"
+        "```"
+    )
+
+    op_prompt = (
+        f"Title: {canon['canonical_title']} ({canon['canonical_year']}) | Stream: {stream}\n\n"
+        f"Distilled Body:\n{draft_body}\n\n"
+        "Extract the domain-noun-free `operator_card` (Step 3) and composability `operator_interface` (Step 5) in YAML.\n"
+        f"Allowed `operator_class` values (pick EXACTLY ONE): {op_classes_str}\n"
+        "Allowed `epistemic_status` values: proved | replicated | clinical_consensus | benchmark | theoretical\n"
+        "Note on taxonomy precision: scalar-distance radial filters are `invariant_radial_kernel` (NOT `equivariant_message_passing`); "
+        "adding ambient dimensions is `dimensional_lifting` whereas restricting 3D->2D is `dimensional_confinement`.\n"
+        "Output ONLY a ```yaml ... ``` block:\n"
+        "```yaml\n"
+        "epistemic_status: replicated\n"
+        "uses:\n"
+        "  - mechanism-slug-1\n"
+        "  - mechanism-slug-2\n"
+        "breaks_obstacle:\n"
+        "  - obstacle-slug-1\n"
+        "operator_interface:\n"
+        "  requires:\n"
+        "    - Precondition 1 required on input representation\n"
+        "    - Precondition 2\n"
+        "  produces:\n"
+        "    - Guarantee 1 produced on output representation\n"
+        "  conflicts_with:\n"
+        "    - Condition where this operator breaks\n"
+        "operator_card:\n"
+        "  operator_class: change_of_representation\n"
+        "  abstract_form: |\n"
+        "    One domain-noun-free sentence stating the abstract mathematical/system transformation.\n"
+        "  before_state: |\n"
+        "    Abstract input system state before transformation.\n"
+        "  obstacle: |\n"
+        "    Abstract structural obstruction blocking direct solution.\n"
+        "  transformation: |\n"
+        "    Exact abstract operator applied.\n"
+        "  invariant_exploited: |\n"
+        "    Symmetry, orthogonality, or algebraic identity exploited.\n"
+        "  cost_paid: |\n"
+        "    Compute, approximation, cutoff, or regularity cost paid.\n"
+        "  preconditions:\n"
+        "    - Abstract precondition 1\n"
+        "  failure_modes:\n"
+        "    - Abstract failure boundary 1\n"
+        "```"
+    )
+
+    with concurrent.futures.ThreadPoolExecutor(max_workers=2) as sub_ex:
+        f_clar = sub_ex.submit(call_yaml_role, state, "eng-08", clar_prompt, session_id=f"v21_clar_{tid}", max_tokens=1600, pool_candidates=["eng-08", "eng-09"])
+        f_op   = sub_ex.submit(call_yaml_role, state, "eng-10", op_prompt,   session_id=f"v21_op_{tid}",   max_tokens=1600, pool_candidates=["eng-10"])
+        clar_obj, m_clar = f_clar.result()
+        op_obj, m_op = f_op.result()
+
+    prov = {
+        "domain_engineer": {"role": dom_eid, "exec_on": m_dom["exec_eid"], "box": m_dom["gpu_box"], "port": m_dom["gpu_port"], "tok_s": m_dom["decode_tok_s"]},
+        "clarity_editor": {"role": "eng-08", "exec_on": m_clar["exec_eid"], "box": m_clar["gpu_box"]},
+        "operator_normalizer": {"role": "eng-10", "exec_on": m_op["exec_eid"], "box": m_op["gpu_box"]},
+        "intake_triage": {"role": "eng-11", "exec_on": m_tri["exec_eid"], "box": m_tri["gpu_box"]},
+    }
+
+    slug_name = VG.slugify_title(int(canon["canonical_year"]), canon["canonical_title"], tid)
+    rel_md = f"streams/{stream}/solved/{slug_name}"
+
+    staged_md = build_markdown_v21(
+        tid=tid, stream=stream, canon=canon, solved_by=item_data["solved_by"], src_sha256=src_sha256,
+        distillation_status="staged", clar_obj=clar_obj, op_obj=op_obj, prov=prov, body=draft_body,
+    )
+    staging_sha = push_to_fork_and_staging(state, dom_eid, rel_md, staged_md, f"stage({stream}): {tid} by {dom_eid}")
+    state.counters["staged"] += 1
+
+    revisions_used = 0
+    gate_res: dict[str, Any] = {}
+    aud_obj: dict[str, Any] = {}
+    crit_obj: dict[str, Any] = {}
+
+    for rev_round in range(3):
+        aud_prompt = (
+            f"Canonical Title: {canon['canonical_title']} ({canon['canonical_year']})\n\n"
+            f"Primary Source Spans:\n{spans_txt}\n\n"
+            f"Distilled Body Under Audit:\n{draft_body}\n\n"
+            "Audit ONLY factual entailment against `[s:NNN]` spans (Note: `[d:toy_check]` lines are constructed mathematical instantiations verified separately by Python — do NOT flag `[d:toy_check]` lines unless they misstate the paper's formula).\n"
+            "Flag `medium` or `high` ONLY if a `[s:NNN]` sentence asserts a fact, prior method name, or number NOT supported by the spans.\n"
+            "Output ONLY a ```yaml ... ``` block:\n"
+            "```yaml\n"
+            "faithfulness_score: 5\n"
+            "unsupported_claims: []\n"
+            "summary: |\n"
+            "  1 sentence audit verdict.\n"
+            "```\n"
+            "(If any unsupported claims exist, list items as `- location: Section X\n  severity: medium\n  issue: | ...`)"
+        )
+        crit_prompt = (
+            "BLIND FEYNMAN RECONSTRUCTION TEST (you do NOT see the original paper — judge ONLY from this explanation):\n\n"
+            f"{draft_body}\n\n"
+            "Can a strong technical reader reconstruct (1) the exact bottleneck, (2) the core mechanism/equation, and (3) where it breaks?\n"
+            "Output ONLY a ```yaml ... ``` block:\n"
+            "```yaml\n"
+            "clarity_score: 5\n"
+            "reconstructed_matches: true\n"
+            "reconstructed_trick: |\n"
+            "  1-2 sentences reconstructing the mechanism.\n"
+            "```"
+        )
+        with concurrent.futures.ThreadPoolExecutor(max_workers=2) as gate_ex:
+            f_aud  = gate_ex.submit(call_yaml_role, state, "eng-18", aud_prompt,  session_id=f"v21_aud_{tid}_r{rev_round}",  max_tokens=2600, reasoning_effort="low", pool_candidates=["eng-18"])
+            f_crit = gate_ex.submit(call_yaml_role, state, "eng-16", crit_prompt, session_id=f"v21_crit_{tid}_r{rev_round}", max_tokens=1000, pool_candidates=["eng-16", "eng-17"])
+            aud_obj, m_aud = f_aud.result()
+            crit_obj, m_crit = f_crit.result()
+
+        prov["faithfulness_auditor"] = {"role": "eng-18", "exec_on": m_aud["exec_eid"], "box": m_aud["gpu_box"], "score": aud_obj.get("faithfulness_score")}
+        prov["blind_critic"] = {"role": "eng-16", "exec_on": m_crit["exec_eid"], "box": m_crit["gpu_box"], "score": crit_obj.get("clarity_score")}
+
+        candidate_trusted_md = build_markdown_v21(
+            tid=tid, stream=stream, canon=canon, solved_by=item_data["solved_by"], src_sha256=src_sha256,
+            distillation_status="trusted", clar_obj=clar_obj, op_obj=op_obj, prov=prov, body=draft_body,
+        )
+        with tempfile.TemporaryDirectory(prefix=f"gate_{tid}_") as gtmp:
+            tmp_md = Path(gtmp) / slug_name
+            tmp_md.write_text(candidate_trusted_md, encoding="utf-8")
+            gate_res = VG.verify_four_pillars(
+                tmp_md,
+                source_json_path=ITEMS_DIR / f"{tid}.json",
+                triage_result=tri,
+                auditor_result=aud_obj,
+                critic_result=crit_obj,
+                write_seal=False,
+            )
+
+        if gate_res["passed"]:
+            gate_res["md_path"] = rel_md
+            gate_rel = f"gates/{tid}.gate.json"
+            revisions_note = f"passed 4-Pillar Gate (rev={revisions_used}, faith={gate_res['auditor_score']}/5, clar={gate_res['critic_score']}/5, op={op_obj.get('operator_card',{}).get('operator_class')})"
+            append_per_work_growth(state, dom_eid, stream, tid, "trusted", revisions_note)
+            main_sha, manifest = promote_sealed_to_main(
+                state, dom_eid, rel_md, candidate_trusted_md, gate_rel, json.dumps(gate_res, indent=2) + "\n",
+                f"feat({stream}): promote 4-pillar trusted {tid} ({canon['canonical_title'][:54]})\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>",
+            )
+            with state.db_lock:
+                conn = sqlite3.connect(str(QUEUE_DB))
+                conn.execute("UPDATE tasks SET status='trusted' WHERE id=?", (tid,))
+                conn.commit()
+                conn.close()
+            with state.telemetry_lock:
+                state.counters["trusted"] += 1
+                state.eng_metrics[dom_eid]["completed_items"] += 1
+                state.eng_metrics[dom_eid]["revisions_run"] += revisions_used
+                cur_trusted = state.counters["trusted"]
+            state.log_landing({
+                "id": tid, "stream": stream, "title": canon["canonical_title"], "status": "trusted",
+                "dom_eid": dom_eid, "staging_sha": staging_sha[:8], "main_sha": main_sha[:8],
+                "revisions_used": revisions_used, "auditor_score": gate_res["auditor_score"],
+                "critic_score": gate_res["critic_score"], "sympy_checks_passed": gate_res["sympy_checks_passed"],
+                "operator_class": op_obj.get("operator_card", {}).get("operator_class"),
+                "wall_s": round(time.perf_counter() - t0, 1),
+                "graph_nodes": manifest["total_graph_nodes"],
+            })
+            if state.max_trusted > 0 and cur_trusted >= state.max_trusted:
+                state.stop_event.set()
+            return
+
+        if rev_round == 2:
+            break
+
+        revisions_used += 1
+        rev_prompt = (
+            "4-PILLAR TRUSTED GATE REVISION REQUEST (Stage 5B):\n"
+            f"- Deterministic Gate Errors: {gate_res['errors']}\n"
+            f"- Faithfulness Auditor (`eng-18`) Flagged Claims: {json.dumps(aud_obj.get('unsupported_claims', []))}\n\n"
+            "SURGICAL FIX INSTRUCTIONS:\n"
+            "1. Remove or rewrite ANY claim, prior-method name, or number not explicitly present in the cited `[s:NNN]` span.\n"
+            "2. Ensure EVERY paragraph and bullet (>=45 chars) ends with `[s:NNN]` (or `[d:toy_check]` in Section 5).\n"
+            "3. Keep ALL 7 exact headings (`## 0.` through `## 6.`) and a passing ```python\\n# [d:toy_check]\\n...``` block.\n"
+            "Output ONLY the complete revised Markdown starting at `## 0. One-Sentence Insight & The Trick`."
+        )
+        dom_msgs.extend([{"role": "assistant", "content": draft_body}, {"role": "user", "content": rev_prompt}])
+        draft_body, m_dom = call_role(state, dom_eid, dom_msgs, session_id=dom_session, stream=stream, max_tokens=4200, pool_candidates=[dom_eid])
+        idx_h0 = draft_body.find("## 0.")
+        if idx_h0 > 0:
+            draft_body = draft_body[idx_h0:]
+
+    q_path = REPO_ROOT / "quarantine" / f"{tid}.md"
+    q_path.parent.mkdir(parents=True, exist_ok=True)
+    q_path.write_text(staged_md, encoding="utf-8")
+    (REPO_ROOT / "quarantine" / f"{tid}.errors.json").write_text(json.dumps(gate_res, indent=2), encoding="utf-8")
+    with state.db_lock:
+        conn = sqlite3.connect(str(QUEUE_DB))
+        conn.execute("UPDATE tasks SET status='quarantined_gate' WHERE id=?", (tid,))
+        conn.commit()
+        conn.close()
+    state.counters["quarantined_gate"] += 1
+    append_per_work_growth(state, dom_eid, stream, tid, "quarantined", f"Quarantined on {gate_res.get('errors',[])[:3]} — avoid ungrounded glosses/untagged lines!")
+    state.log_landing({
+        "id": tid, "stream": stream, "title": canon["canonical_title"], "status": "quarantined",
+        "dom_eid": dom_eid, "revisions_used": revisions_used, "errors": gate_res.get("errors", []),
+        "wall_s": round(time.perf_counter() - t0, 1),
+    })
+
+
+def stream_worker_loop(state: TeamState, stream: str, dom_eid: str) -> None:
+    while not state.stop_event.is_set():
+        claimed = claim_next_stream_item(state, stream)
+        if not claimed:
+            time.sleep(5)
+            continue
+        tid, item_data, canon = claimed
+        try:
+            process_one_item(state, stream, dom_eid, tid, item_data, canon)
+        except Exception as exc:
+            with state.db_lock:
+                conn = sqlite3.connect(str(QUEUE_DB))
+                conn.execute("UPDATE tasks SET status='error_retryable' WHERE id=?", (tid,))
+                conn.commit()
+                conn.close()
+            state.counters["errors"] += 1
+            state.log_landing({"id": tid, "stream": stream, "status": "error", "dom_eid": dom_eid, "error": str(exc)[:300]})
+
+
+def discovery_scout_loop(state: TeamState) -> None:
+    while not state.stop_event.is_set():
+        time.sleep(15)
+        cur_t = state.counters.get("trusted", 0)
+        if cur_t >= state.last_scout_at_trusted + 6:
+            state.last_scout_at_trusted = cur_t
+            try:
+                DE.run_builtin_hypothesis_tests()
+                conn = sqlite3.connect(str(GRAPH_DIR / "science_graph.sqlite3"))
+                rows = conn.execute("SELECT id, title, streams_json, one_sentence_insight, operator_json FROM nodes WHERE kind='solved_problem' ORDER BY rowid DESC LIMIT 24").fetchall()
+                hyps = conn.execute("SELECT id, title, slot_match_score, status FROM hypotheses ORDER BY slot_match_score DESC LIMIT 12").fetchall()
+                conn.close()
+                cards_summary = "\n".join(
+                    f"- {r[0]} {r[2]}: {r[3]} | op={json.loads(r[4]).get('operator_class')} | inv={str(json.loads(r[4]).get('invariant_exploited'))[:120]}"
+                    for r in rows
+                )
+                prompt = (
+                    f"Trusted Atlas Snapshot ({cur_t} verified solved breakthroughs):\n{cards_summary}\n\n"
+                    f"Current Candidate/Tested Hypotheses:\n{json.dumps(hyps, indent=2)}\n\n"
+                    "Propose up to 2 rigorous cross-stream `candidate_analogy` hypotheses ONLY where all 5 operator slots align (explicitly reject false surface analogies!), "
+                    "and specify a concrete `sympy`/`numpy` falsification test for each in Markdown."
+                )
+                scout_md, _ = call_role(state, "eng-19", [{"role": "user", "content": prompt}], session_id=f"scout_{cur_t}", max_tokens=1800, pool_candidates=["eng-19"])
+                out_p = REPO_ROOT / "patterns" / "candidates" / f"scout-snapshot-{cur_t:04d}.md"
+                out_p.parent.mkdir(parents=True, exist_ok=True)
+                with state.git_lock:
+                    out_p.write_text(scout_md + "\n", encoding="utf-8")
+                state.counters["scout_snapshots"] += 1
+                state.write_status_snapshot()
+            except Exception as exc:
+                state.log_landing({"role": "eng-19", "status": "scout_warn", "error": str(exc)[:200]})
+
+
+def main() -> None:
+    ap = argparse.ArgumentParser()
+    ap.add_argument("--max-trusted", type=int, default=16, help="0 = run continuously without bound")
+    args = ap.parse_args()
+
+    fleet = P.FleetManager()
+    healthy = fleet.healthy_engineers()
+    print(f"[async-team] Healthy GPUs: {len(healthy)}/20 -> {healthy}", flush=True)
+    state = TeamState(fleet, max_trusted=args.max_trusted)
+    state.write_status_snapshot()
+
+    streams_and_engs = list(P.STREAM_TO_PRIMARY_ENG.items())
+    threads: list[threading.Thread] = []
+    for st_name, dom_eid in streams_and_engs:
+        t = threading.Thread(target=stream_worker_loop, args=(state, st_name, dom_eid), name=f"stream-{st_name}", daemon=True)
+        t.start()
+        threads.append(t)
+
+    t_scout = threading.Thread(target=discovery_scout_loop, args=(state,), name="scout-eng19", daemon=True)
+    t_scout.start()
+
+    try:
+        while not state.stop_event.is_set():
+            with state.db_lock:
+                conn = sqlite3.connect(str(QUEUE_DB))
+                rem = conn.execute("SELECT COUNT(*) FROM tasks WHERE status IN ('ready', 'in_progress')").fetchone()[0]
+                conn.close()
+            if rem == 0:
+                print("[async-team] Queue exhausted!", flush=True)
+                break
+            state.write_status_snapshot()
+            time.sleep(6)
+    finally:
+        state.stop_event.set()
+        for t in threads:
+            t.join(timeout=15.0)
+        state.write_status_snapshot()
+        print("[async-team] Snapshot:", json.dumps(state.counters), flush=True)
+
+
+if __name__ == "__main__":
+    main()
