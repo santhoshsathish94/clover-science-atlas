@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.13162",
+  "md_path": "streams/mathematics/solved/2020-discrete-correlations-of-order-2-of-generalised-rudin-shapiro-sequen-arxiv-2006.13162.md",
+  "md_sha256": "2dff1f7e18ac8e817ee0452620a548c48248d4f682e7dffb9a794ce7e76b3b2e",
+  "source_sha256": "6ab82cd1ea81dfc5667da20666ba11d454a5622bddf720d77f91e61c548ce01c",
+  "canonical_title": "Discrete correlations of order 2 of generalised Rudin-Shapiro sequences: a combinatorial approach",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:04:49.495379+00:00"
+}

@@ -19,3 +19,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-08 21:49 UTC] `ARXIV-2110.07556` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:50 UTC] `ARXIV-2510.18414` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:51 UTC] `ARXIV-2311.07078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)
+- [2026-12-08 22:04 UTC] `ARXIV-2006.13162` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
