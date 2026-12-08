@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.08261",
+  "md_path": "streams/earth-climate/solved/2018-a-large-deviation-theory-based-analysis-of-heat-waves-and-cold-spell-arxiv-1807.08261.md",
+  "md_sha256": "90fd8a37491ef8428413636cb2f29305f7045f5146da15756e8e51a46ac857b8",
+  "source_sha256": "687ed274eeb9bee13c16828004441db561af6fbc371f53f1c5c15ec9679072e3",
+  "canonical_title": "A Large Deviation Theory-based Analysis of Heat Waves and Cold Spells in a Simplified Model of the General Circulation of the Atmosphere",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:30:01.433944+00:00"
+}

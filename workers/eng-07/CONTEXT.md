@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:07 UTC] `ARXIV-2312.16326` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:07 UTC] `ARXIV-2006.07148` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 22:09 UTC] `ARXIV-1911.09541` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a workshop summary and roadmap article. Span s:003 explicitly states the workshop's objective was "to produce a road map for th
 - [2026-12-08 22:10 UTC] `ARXIV-2006.16162` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:26 UTC] `ARXIV-2611.36280` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError: Pooled slope 1.1887 should be biased away from true 1.19'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:29 UTC] `ARXIV-1810.07868` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:29 UTC] `ARXIV-1810.03596` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-08 22:30 UTC] `ARXIV-1807.08261` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
