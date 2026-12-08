@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3998144",
+  "md_path": "streams/medicine/solved/2014-raxml-version-8-a-tool-for-phylogenetic-analysis-and-post-analysis-o-pmc-3998144.md",
+  "md_sha256": "c275a85b57eea467d2acbc171f0d1afd09b19b7873fec2a74db063970ed5a71e",
+  "source_sha256": "77a3cc538c341c303adb3cd1e34f2faf3b19509adc80d50411e3b3f32c82ebe8",
+  "canonical_title": "RAxML version 8: a tool for phylogenetic analysis and post-analysis of large phylogenies",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:10:20.068260+00:00"
+}
