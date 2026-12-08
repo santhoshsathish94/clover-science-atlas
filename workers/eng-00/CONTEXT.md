@@ -14,3 +14,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 
 ## Live Empirical Growth Log
 - [2026-12-08 20:51 UTC] `ARXIV-1907.00847` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
+- [2026-12-08 21:30 UTC] `W2774486220` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 63, in <module>\nAssertionError: Satterthwaite df should equal exact df in balanced case'] — avoid ungrounded glosses/untagged lines!
