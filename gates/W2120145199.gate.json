@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2120145199",
+  "md_path": "streams/physics/solved/2009-quantum-espresso-a-modular-and-open-source-software-project-for-quan-w2120145199.md",
+  "md_sha256": "491f2a04fd0613a510c4e59444371d40349a24ab7a75d451fae8c63adbab0cfc",
+  "source_sha256": "d66689523fd1c61e9051a72463c70dd3609214ba9b4acc2630fcf70dad346f99",
+  "canonical_title": "QUANTUM ESPRESSO: a modular and open-source software project for quantum simulations of materials",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:32:13.750630+00:00"
+}
