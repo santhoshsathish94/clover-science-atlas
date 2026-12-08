@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.02688",
+  "md_path": "streams/engineering/solved/2020-state-estimation-for-a-class-of-linear-systems-with-quadratic-output-arxiv-2006.02688.md",
+  "md_sha256": "d98d56cca8ea71e7c7331d0062d1cf94bb80b23922881102f02780f74704ebb0",
+  "source_sha256": "cffc7a67ea9138ce86b3ef96fd75d4f09f4cb46b53577fe72f0070e6b48fb75d",
+  "canonical_title": "State Estimation for a Class of Linear Systems with Quadratic Output",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:40:35.044158+00:00"
+}
