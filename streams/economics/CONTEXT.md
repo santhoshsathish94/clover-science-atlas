@@ -6,3 +6,4 @@
 
 ## Live Empirical Growth Log
 - [2026-12-08 20:38 UTC] `ARXIV-2605.22865` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 20:51 UTC] `W3121401171` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
