@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2604.16973",
+  "md_path": "streams/economics/solved/2026-decomposition-envy-freeness-in-random-assignment-arxiv-2604.16973.md",
+  "md_sha256": "e9c9579c85367dbde033a2ff506e84c769e14c213f83dbcc135b8863dcd2f1af",
+  "source_sha256": "c7b2013ebe71a5efc92cbfcde612aaac3b25c7adc1cf9a5d582ac6bb4e0a7908",
+  "canonical_title": "Decomposition Envy-Freeness in Random Assignment",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:17:41.342843+00:00"
+}

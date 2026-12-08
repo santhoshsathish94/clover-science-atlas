@@ -18,3 +18,4 @@
 - [2026-12-08 22:12 UTC] `ARXIV-2510.20606` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:14 UTC] `ARXIV-2410.07566` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:17 UTC] `ARXIV-2410.12723` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
+- [2026-12-08 22:17 UTC] `ARXIV-2604.16973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
