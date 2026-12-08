@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 21:31 UTC] `ARXIV-1808.03975` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
-- [2026-12-08 21:48 UTC] `ARXIV-2602.05083` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 21:50 UTC] `ARXIV-1805.10849` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:02 UTC] `ARXIV-2407.14617` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this review, focusing on the Canadian northern boreal and southern arctic, we identify these gaps and
 - [2026-12-08 22:05 UTC] `ARXIV-2203.10023` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("we review major geophysical and geochemical processes", s:002; "we here review the physics and chemistry
@@ -19,3 +17,5 @@
 - [2026-12-08 22:11 UTC] `ARXIV-1909.03244` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 22:16 UTC] `ARXIV-1911.02784` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:17 UTC] `ARXIV-2605.21790` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=feedback_or_homeostatic_control)
+- [2026-12-08 22:18 UTC] `ARXIV-1911.08878` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 47, in <module>\nAssertionError: Bulk density must be lower than pure rock: rho_planet=5803.4, rho_core=5513.3'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:20 UTC] `ARXIV-1910.10595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
