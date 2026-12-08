@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 20:36 UTC] `W2105685140` (`rejected_triage`): eng-11 rejected (SURVEY): The abstract (s:003) explicitly states "This article reviews the basic theoretical aspects of graphene," covering a broad range of topics (D
 - [2026-12-08 20:42 UTC] `W2078792724` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/perspective article ("This review analyses recent trends in graphene research and applications, and attempt
 - [2026-12-08 21:12 UTC] `W2092188263` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 21:43 UTC] `ARXIV-2012.13970` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 28, in <module>\nAssertionError: Cooling effect must reduce effective temperature'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-08 22:15 UTC] `ARXIV-1812.11265` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-08 22:19 UTC] `ARXIV-0911.0808` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an experimental characterization study of MWCNT+5CB composites across a concentration range, reporting observed optical singula
 - [2026-12-08 22:21 UTC] `ARXIV-1811.04041` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-08 22:23 UTC] `ARXIV-0906.4640` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
