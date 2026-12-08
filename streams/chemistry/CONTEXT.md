@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:21 UTC] `ARXIV-2506.04493` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 22:23 UTC] `ARXIV-1905.09079` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 22:26 UTC] `ARXIV-2410.04423` (`trusted`): passed 4-Pillar Gate (rev=0, faith=9/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:29 UTC] `ARXIV-1802.05192` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-08 22:51 UTC] `ARXIV-1809.05682` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:52 UTC] `ARXIV-1709.10139` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 28, in <module>\nAssertionError: Coexistence violated: F_gas = 0.002106126'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:52 UTC] `ARXIV-1809.06170` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-08 22:53 UTC] `W1969360633` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
