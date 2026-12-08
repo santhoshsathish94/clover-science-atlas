@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1408.4510",
+  "md_path": "streams/chemistry/solved/2014-generic-transport-coefficients-of-a-confined-electrolyte-solution-arxiv-1408.4510.md",
+  "md_sha256": "2e5b1460eb3569741e36f1d35851c5637c96e492dc491fe213002cf2ceae9b50",
+  "source_sha256": "8870011bf34b95a9df06efb7fe5524eb0826943cb8eb4596b3269c2ee900374d",
+  "canonical_title": "Generic transport coefficients of a confined electrolyte solution",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:36:49.016121+00:00"
+}

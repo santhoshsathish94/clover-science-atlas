@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:04 UTC] `ARXIV-2305.10981` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:07 UTC] `ARXIV-1106.2228` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-08 23:08 UTC] `W2145538332` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:11 UTC] `ARXIV-0809.3529` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-08 23:22 UTC] `ARXIV-2409.06182` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:30 UTC] `ARXIV-1506.05309` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 45, in <module>\nAssertionError: Prefactor mismatch: fitted C=-0.03915407613195926, theoretical C=-0.08885765876316735'] — avoid ungrounded glosses/untagge
 - [2026-12-08 23:34 UTC] `ARXIV-1606.05922` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Metal limit should give exp(-K)'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 23:36 UTC] `ARXIV-1408.4510` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
