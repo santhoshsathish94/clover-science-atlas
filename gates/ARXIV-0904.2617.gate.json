@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0904.2617",
+  "md_path": "streams/materials/solved/2009-single-electron-capacitance-spectroscopy-of-individual-dopants-in-si-arxiv-0904.2617.md",
+  "md_sha256": "815f4548f6cb190b578c1e6d8d25ac4e751481826e2c42de9b5098265ee3ea7d",
+  "source_sha256": "42657fd12ff7f1ada9f34f04000ea5def67a738b028f25990ac041f6e4ef9545",
+  "canonical_title": "Single-Electron Capacitance Spectroscopy of Individual Dopants in Silicon",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:29:10.122728+00:00"
+}
