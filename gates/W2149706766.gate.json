@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2149706766",
+  "md_path": "streams/computer-science/solved/1986-induction-of-decision-trees-w2149706766.md",
+  "md_sha256": "a5e5576a6b3f224d929e792cf59b00014c0a7c28712c1e33df135bf4f5e1078c",
+  "source_sha256": "239656487da6595e73c2160981ad4fa664f8c55853f4bed7cc0fe377eaea8004",
+  "canonical_title": "Induction of Decision Trees",
+  "canonical_year": 1986,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:11:53.477705+00:00"
+}
