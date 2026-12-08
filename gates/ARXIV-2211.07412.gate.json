@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2211.07412",
+  "md_path": "streams/economics/solved/2022-model-of-spatial-competition-on-discrete-markets-arxiv-2211.07412.md",
+  "md_sha256": "20558f07dbac951d878f83facb0de9992431f6d1e784ff42abc1f67877c29e5c",
+  "source_sha256": "db2a1eed8e601de05657bd870061c5b1258462bac7645e0fd917bd7fc935f510",
+  "canonical_title": "Model of spatial competition on discrete markets",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:30:40.510019+00:00"
+}
