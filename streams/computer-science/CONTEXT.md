@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:35 UTC] `ARXIV-2603.02594` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:37 UTC] `ARXIV-1806.06237` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:40 UTC] `ARXIV-2006.04682` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:43 UTC] `ARXIV-1704.07468` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:00 UTC] `ARXIV-1805.10611` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=convex_or_lagrangian_duality)
 - [2026-12-08 23:01 UTC] `W1880262756` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:03 UTC] `W2148143831` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)
+- [2026-12-08 23:05 UTC] `ARXIV-2011.14963` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)

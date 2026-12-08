@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2011.14963",
+  "md_path": "streams/computer-science/solved/2020-free-energy-minimization-a-unified-framework-for-modelling-inference-arxiv-2011.14963.md",
+  "md_sha256": "0509ace16d1afb639b25da3204a93e212e65900f133d1a03e4f953135de8ff43",
+  "source_sha256": "6e2815da78c664b93c9a38d0f38227471a31c17bcffbd65c43e50a9e7e68b939",
+  "canonical_title": "Free Energy Minimization: A Unified Framework for Modelling, Inference, Learning,and Optimization",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:05:15.561280+00:00"
+}
