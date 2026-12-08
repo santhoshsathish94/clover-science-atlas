@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1809.02012",
+  "md_path": "streams/mathematics/solved/2018-the-peeling-process-on-random-planar-maps-coupled-to-an-o-n-loop-mod-arxiv-1809.02012.md",
+  "md_sha256": "0892ee59c7f6a162a15e728758165332a0c3cc6d2af76656423d4744c7af5612",
+  "source_sha256": "0a3dc4c4c5e8f309a1adf7db0352097a9bd48c8feb829bf30ae06873de2d5774",
+  "canonical_title": "The peeling process on random planar maps coupled to an O(n) loop model (with an appendix by Linxiao Chen)",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:17:23.544152+00:00"
+}
