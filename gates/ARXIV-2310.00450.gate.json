@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2310.00450",
+  "md_path": "streams/physics/solved/2023-optimal-design-for-wavelength-conversion-with-a-configuration-of-wal-arxiv-2310.00450.md",
+  "md_sha256": "621481447656ba7c2ff0d00e1d8a24e31ededdc27fa8e0dd265267558a7ca702",
+  "source_sha256": "ff02fe95523fea9bb6a0a87888fb379383e0bd0a9d4ac5bfec588969ec28c063",
+  "canonical_title": "Optimal design for wavelength conversion with a configuration of walk-off compensation in free space in the nanosecond pulsed regime",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:16:44.448855+00:00"
+}
