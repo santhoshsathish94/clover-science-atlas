@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:07 UTC] `ARXIV-2007.04545` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:11 UTC] `ARXIV-1911.00945` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:12 UTC] `ARXIV-1812.11443` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=interferometric_differential_sensing)
 - [2026-12-08 22:13 UTC] `ARXIV-1810.03122` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Span s:001 frames the work as "possible benefits o
 - [2026-12-08 22:28 UTC] `W2102074887` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "Colloquium" review article (s:002, s:007, s:008). It surveys and synthesizes existing theoretical foundations and
 - [2026-12-08 22:31 UTC] `ARXIV-1003.4654` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.923'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:32 UTC] `W2120145199` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:32 UTC] `ARXIV-1009.3425` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a proposal, not a demonstration of a solved problem. Span s:003 explicitly uses "We propose to couple…" and "We propose to coup
