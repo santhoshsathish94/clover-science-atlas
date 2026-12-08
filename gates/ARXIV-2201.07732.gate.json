@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2201.07732",
+  "md_path": "streams/materials/solved/2022-visualization-of-band-shifting-and-interlayer-coupling-in-wxmo1-xs2-arxiv-2201.07732.md",
+  "md_sha256": "43a93b48225ebac00282ba92cddb93e72a08198f2b14d1d0b6e9645ed076400d",
+  "source_sha256": "9542f1600936db7e5426946526a07232cb554b8f1253d19437a85ee67789b2ea",
+  "canonical_title": "Visualization of Band Shifting and Interlayer Coupling in WxMo1-xS2 Alloys using Near-Field Broadband Absorption Microscopy",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:54:20.905932+00:00"
+}
