@@ -35,7 +35,7 @@ REPORT_JSON = Path("/mnt/nvme1/atlas-graph/round1_12stream_pilot_report.json")
 SSH_KEY = "/opt/clover-atlas/gpu_fleet_ed25519"
 
 PILOT_12_STREAMS = [
-    ("ai-solved-science", ["ARXIV-2210.04860", "PMC-8371605", "ARXIV-2312.02142"]),
+    ("ai-solved-science", ["PMC-8371605", "ARXIV-2312.02142", "ARXIV-2401.07395"]),
     ("mathematics",       ["ARXIV-1907.00847", "ARXIV-1306.4279", "ARXIV-0404188"]),
     ("physics",           ["ARXIV-1602.03837", "ARXIV-1508.05949", "ARXIV-0410550"]),
     ("computer-science",  ["ARXIV-0807.3917",  "ARXIV-1511.06422", "ARXIV-1512.03385"]),
@@ -45,7 +45,7 @@ PILOT_12_STREAMS = [
     ("materials",         ["W2017871657", "ARXIV-1804.06748"]),
     ("engineering",       ["W1991113069", "ARXIV-1604.00915"]),
     ("earth-climate",     ["ARXIV-2001.08361", "W1631559605", "ARXIV-1805.10849"]),
-    ("economics",         ["ARXIV-1607.00698", "ARXIV-1206.6822"]),
+    ("economics",         ["ARXIV-1608.00060", "ARXIV-1206.6822"]),
     ("neuroscience",      ["PMC-2677606", "W2123341385", "ARXIV-1904.12591"]),
 ]
 
@@ -190,7 +190,7 @@ def run_one_stream_item(fleet: P.FleetManager, tid: str, stream: str) -> dict[st
         f"Breakthrough ID: {tid} | Stream: {stream}\n"
         f"Title: {item_data['title']} ({item_data['year']}) | Solved By: {item_data['solved_by']}\n\n"
         f"Source Spans (`1..{len(spans)}`, cite `[s:001]` style tags on EVERY factual/mechanism step!):\n{spans_txt}\n\n"
-        "Write the plain-English body sections following `SCHEMA.md` v2 (you OWN the factual accuracy — explain clearly without academic fog!):\n"
+        "Write ALL 7 plain-English body sections (`## 0.` through `## 6.`) concisely (~120-180 words per section, complete every section through `## 6.`, zero academic fog!):\n"
         "## 0. One-Sentence Insight & The Trick\n"
         "- **One-Sentence Insight (<=25 words):** ...\n"
         "- **The Trick:** ...\n"
@@ -202,7 +202,7 @@ def run_one_stream_item(fleet: P.FleetManager, tid: str, stream: str) -> dict[st
         "## 5. Concrete Walkthrough / Core Equation\n...\n\n"
         "## 6. Verification & Where It Breaks\n..."
     )
-    draft_body, m_dom = call_role_resilient(fleet, dom_eid, [{"role": "user", "content": dom_prompt}], session_id=f"r1_dom_{tid}", max_tokens=2000)
+    draft_body, m_dom = call_role_resilient(fleet, dom_eid, [{"role": "user", "content": dom_prompt}], session_id=f"r1_dom_{tid}", max_tokens=3800)
     idx_h0 = draft_body.find("## 0.")
     if idx_h0 > 0:
         draft_body = draft_body[idx_h0:]
@@ -240,8 +240,8 @@ def run_one_stream_item(fleet: P.FleetManager, tid: str, stream: str) -> dict[st
         "}"
     )
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as sub_ex:
-        f_clar = sub_ex.submit(call_role_resilient, fleet, clar_eid, [{"role": "user", "content": clar_prompt}], session_id=f"r1_clar_{tid}", max_tokens=600)
-        f_op   = sub_ex.submit(call_role_resilient, fleet, "eng-10", [{"role": "user", "content": op_prompt}],   session_id=f"r1_op_{tid}",   max_tokens=750)
+        f_clar = sub_ex.submit(call_role_resilient, fleet, clar_eid, [{"role": "user", "content": clar_prompt}], session_id=f"r1_clar_{tid}", max_tokens=950)
+        f_op   = sub_ex.submit(call_role_resilient, fleet, "eng-10", [{"role": "user", "content": op_prompt}],   session_id=f"r1_op_{tid}",   max_tokens=1400)
         clar_raw, m_clar = f_clar.result()
         op_raw, m_op     = f_op.result()
 
@@ -305,19 +305,19 @@ def run_one_stream_item(fleet: P.FleetManager, tid: str, stream: str) -> dict[st
         trace["issues_observed"].append(f"0b_first_pass_errors:{errs_0b}")
         fix_prompt = (
             f"Your body draft missed `SCHEMA.md` checks `{errs_0b}`. "
-            f"Ensure ALL 6 exact headings (`## 1. What Was the Problem?`, `## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)`, "
+            f"Ensure ALL 7 exact headings (`## 0. One-Sentence Insight & The Trick`, `## 1. What Was the Problem?`, `## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)`, "
             f"`## 3. What Solution Worked`, `## 4. How & Why It Worked (Step-by-Step, Zero Noise)`, `## 5. Concrete Walkthrough / Core Equation`, "
             f"`## 6. Verification & Where It Breaks`) appear verbatim and cite valid `[s:001..{len(spans):03d}]` spans.\n\n"
-            f"Spans:\n{spans_txt[:10000]}\n\nCurrent Draft:\n{patched_body}"
+            f"Spans:\n{spans_txt}\n\nCurrent Draft:\n{patched_body}"
         )
-        patched_body, _ = call_role_resilient(fleet, dom_eid, [{"role": "user", "content": fix_prompt}], session_id=f"r1_dom_{tid}", max_tokens=2000)
+        patched_body, _ = call_role_resilient(fleet, dom_eid, [{"role": "user", "content": fix_prompt}], session_id=f"r1_dom_{tid}", max_tokens=3800)
         assembled_md = "---\n" + yaml.safe_dump(frontmatter, sort_keys=False, allow_unicode=True).strip() + "\n---\n\n" + patched_body.strip() + "\n"
         ok_0b, errs_0b = V.verify_distilled_markdown(assembled_md, spans)
     trace["stages"]["4_0b_verify"] = {"ok": ok_0b, "errors": errs_0b}
 
     blind_body = re.sub(r"\[s:\d+(?:[-,]\s*s?:?\d+)?\]", "", patched_body)
     aud_prompt = (
-        f"Source Spans:\n{spans_txt[:12000]}\n\nDistilled Body:\n{patched_body}\n\n"
+        f"Source Spans:\n{spans_txt}\n\nDistilled Body:\n{patched_body}\n\n"
         "Audit whether every factual/mechanism claim is faithful to the cited `[s:NNN]` spans (`0` hallucinated claims).\n"
         "Respond ONLY in JSON: `{\"faithful\": true_or_false, \"faithfulness_score\": 1..5, \"unsupported_claims\": [...]}`."
     )
@@ -329,8 +329,8 @@ def run_one_stream_item(fleet: P.FleetManager, tid: str, stream: str) -> dict[st
         "Respond ONLY in JSON: `{\"clarity_score\": 1..5, \"reconstructed_mechanism\": \"...\", \"weakest_spot\": \"...\"}`."
     )
     with concurrent.futures.ThreadPoolExecutor(max_workers=2) as qa_ex:
-        f_aud  = qa_ex.submit(call_role_resilient, fleet, "eng-18",   [{"role": "user", "content": aud_prompt}],  session_id=f"r1_aud_{tid}",  max_tokens=350)
-        f_crit = qa_ex.submit(call_role_resilient, fleet, critic_eid, [{"role": "user", "content": crit_prompt}], session_id=f"r1_crit_{tid}", max_tokens=350)
+        f_aud  = qa_ex.submit(call_role_resilient, fleet, "eng-18",   [{"role": "user", "content": aud_prompt}],  session_id=f"r1_aud_{tid}",  max_tokens=900)
+        f_crit = qa_ex.submit(call_role_resilient, fleet, critic_eid, [{"role": "user", "content": crit_prompt}], session_id=f"r1_crit_{tid}", max_tokens=900)
         aud_raw, m_aud   = f_aud.result()
         crit_raw, m_crit = f_crit.result()
 

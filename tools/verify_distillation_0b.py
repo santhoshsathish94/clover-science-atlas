@@ -19,13 +19,14 @@ import yaml
 
 REQUIRED_META = (
     "id", "kind", "title", "year", "streams", "solved_by",
-    "epistemic_status", "verification_status", "source_tier", "sources", "operator_card",
+    "epistemic_status", "distillation_status", "source_tier", "sources", "operator_card",
 )
 REQUIRED_OP_SLOTS = (
     "before_state", "obstacle", "transformation", "invariant_exploited",
     "cost_paid", "preconditions", "failure_modes",
 )
 REQUIRED_SECTIONS = (
+    "## 0. One-Sentence Insight",
     "## 1. What Was the Problem?",
     "## 2. Why Prior Approaches Got Stuck",
     "## 3. What Solution Worked",
