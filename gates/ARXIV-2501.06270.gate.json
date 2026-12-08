@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2501.06270",
+  "md_path": "streams/economics/solved/2025-sectorial-exclusion-criteria-in-the-marxist-analysis-of-the-average-arxiv-2501.06270.md",
+  "md_sha256": "2e86d5739f6cc1387913d1aa0b0db23ac645f761d874009cb535e1ed70f9425c",
+  "source_sha256": "97f44d9dbfa48c29d64e73a379e95e41cfc894e6df7b357f7050782680d6a052",
+  "canonical_title": "Sectorial Exclusion Criteria in the Marxist Analysis of the Average Rate of Profit: The United States Case (1960-2020)",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:14:33.411113+00:00"
+}
