@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2110.07556",
+  "md_path": "streams/mathematics/solved/2021-integer-superharmonic-matrices-on-the-f-lattice-arxiv-2110.07556.md",
+  "md_sha256": "9c2ed1e8811642040968d75f113dce1433ab091bd9ce62fc989fd077e05434cd",
+  "source_sha256": "41ef573d9b240e3cddc4796abed735a6e11726a02fead2195ace0c57cf1117d7",
+  "canonical_title": "Integer superharmonic matrices on the $F$-lattice",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:49:25.252665+00:00"
+}
