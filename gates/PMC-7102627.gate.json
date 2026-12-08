@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7102627",
+  "md_path": "streams/biology-genetics/solved/2020-sars-cov-2-cell-entry-depends-on-ace2-and-tmprss2-and-is-blocked-by-pmc-7102627.md",
+  "md_sha256": "6df9773088f46886e08145a722c0720bf95e2dafa2968964238d53d3192c0925",
+  "source_sha256": "5c81b999142ad130aef5d200f3f0173efb2f57d48b055993efd21f5718857032",
+  "canonical_title": "SARS-CoV-2 Cell Entry Depends on ACE2 and TMPRSS2 and Is Blocked by a Clinically Proven Protease Inhibitor",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:07:46.043355+00:00"
+}
