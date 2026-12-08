@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2303.00873",
+  "md_path": "streams/engineering/solved/2023-state-estimation-for-control-an-approach-for-output-feedback-stochas-arxiv-2303.00873.md",
+  "md_sha256": "cac1756f0ac821dd022c6d32a211d7d90eb7ed3985546a1096e5bb8b83e80f2e",
+  "source_sha256": "480dbedc287d3fb5dc2f2bbc4892b6268dce2e712205f77564f554f8164602d0",
+  "canonical_title": "State estimation for control: an approach for output-feedback stochastic MPC",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:05:09.177651+00:00"
+}
