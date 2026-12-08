@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:33 UTC] `ARXIV-1001.1977` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 22:37 UTC] `ARXIV-0907.2051` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:44 UTC] `ARXIV-2309.07680` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:45 UTC] `ARXIV-2311.11733` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.1'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-08 22:58 UTC] `ARXIV-2211.13973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:05 UTC] `ARXIV-2210.15966` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:10 UTC] `ARXIV-2210.08208` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
+- [2026-12-08 23:17 UTC] `ARXIV-2212.13555` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 15, in <module>\nAssertionError: Expected S-weight 2, got 1'] — avoid ungrounded glosses/untagged lines!

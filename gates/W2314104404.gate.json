@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2314104404",
+  "md_path": "streams/chemistry/solved/1916-the-constitution-and-fundamental-properties-of-solids-and-liquids-pa-w2314104404.md",
+  "md_sha256": "ca1b3a69ef05a9d1b31ae51c607e4f2b3a10388da52d023bb1a934352f0cea63",
+  "source_sha256": "211e25758bcaac5aeece6e8755c6ad29af96177c80f6d5fe89cd71e362aa14ba",
+  "canonical_title": "THE CONSTITUTION AND FUNDAMENTAL PROPERTIES OF SOLIDS AND LIQUIDS. PART I. SOLIDS.",
+  "canonical_year": 1916,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:17:42.535105+00:00"
+}
