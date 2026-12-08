@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2605.22865",
+  "md_path": "streams/economics/solved/2026-multi-dimensional-matching-in-market-design-arxiv-2605.22865.md",
+  "md_sha256": "ad9f1b12ec9ab4fd6aa00ab7e6991a4d33c4df87551e924abb0287bf5ca0a47c",
+  "source_sha256": "dd37c5836adc7451a3cf9cfaa9098eacf8f34bc603447255d0d4d0922448e64b",
+  "canonical_title": "Multi-Dimensional Matching in Market Design",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:13:51.992671+00:00"
+}
