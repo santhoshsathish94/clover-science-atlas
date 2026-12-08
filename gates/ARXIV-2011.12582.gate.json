@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2011.12582",
+  "md_path": "streams/ai-solved-science/solved/2020-supervised-learning-achieves-human-level-performance-in-moba-games-a-arxiv-2011.12582.md",
+  "md_sha256": "b889b858126f0d24ec3ca20454277078f8188c3995bf94a6f19108ace8c4704c",
+  "source_sha256": "a2b56e12459361706efc21cd05665b529e5afd8d4265b193edbfa8ad4aa0dc94",
+  "canonical_title": "Supervised Learning Achieves Human-Level Performance in MOBA Games: A Case Study of Honor of Kings",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:21:13.720277+00:00"
+}
