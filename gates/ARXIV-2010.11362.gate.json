@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2010.11362",
+  "md_path": "streams/ai-solved-science/solved/2020-nu-gan-high-resolution-neural-upsampling-with-gan-arxiv-2010.11362.md",
+  "md_sha256": "c39dfd1cbc112a5d10535c73b9edf2b770fe385f35483b243f85a9649602005b",
+  "source_sha256": "fdbae7dd365ebe2dc20d93ad4cd457bd5ee838f57a55162425c495c3cd320a61",
+  "canonical_title": "NU-GAN: High resolution neural upsampling with GAN",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:30:40.665771+00:00"
+}
