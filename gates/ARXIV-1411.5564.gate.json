@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1411.5564",
+  "md_path": "streams/earth-climate/solved/2014-climate-stability-of-habitable-earth-like-planets-arxiv-1411.5564.md",
+  "md_sha256": "060cf72125433ce04602bb084891282afe0d82f840f7a15d89ee0bb3feca4feb",
+  "source_sha256": "a7b412bf2bb8976910b876447ea25f4e1682d0fc2896563bc357719cb20bc2cc",
+  "canonical_title": "Climate Stability of Habitable Earth-like Planets",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:46:39.330538+00:00"
+}

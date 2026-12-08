@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:21 UTC] `ARXIV-1805.00834` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a point-by-point rebuttal to Pauluis (2018) arguing that the term "relative entropy" is a misnomer (it is actually "exergy"), t
 - [2026-12-08 22:26 UTC] `ARXIV-2106.05032` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:26 UTC] `ARXIV-2611.36280` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError: Pooled slope 1.1887 should be biased away from true 1.19'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:29 UTC] `ARXIV-1810.07868` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
@@ -27,3 +26,4 @@ The authors explicitly frame their work as "a f
 - [2026-12-08 22:43 UTC] `ARXIV-1807.05676` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:46 UTC] `W1485504984` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:46 UTC] `ARXIV-1311.6349` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
+- [2026-12-08 22:46 UTC] `ARXIV-1411.5564` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
