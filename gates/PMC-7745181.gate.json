@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7745181",
+  "md_path": "streams/medicine/solved/2020-safety-and-efficacy-of-the-bnt162b2-mrna-covid-19-vaccine-pmc-7745181.md",
+  "md_sha256": "edc1b9ffdf8e340637371fd21a7d6e2e8b52ebd92571d0b128ca5423d4856f90",
+  "source_sha256": "0ba9477b88016a0ba92c098fcf5d3d90f3d247d75d6e3d30387420fd7fb99123",
+  "canonical_title": "Safety and Efficacy of the BNT162b2 mRNA Covid-19 Vaccine",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:04:31.033388+00:00"
+}
