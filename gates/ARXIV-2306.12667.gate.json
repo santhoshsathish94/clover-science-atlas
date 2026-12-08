@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2306.12667",
+  "md_path": "streams/economics/solved/2023-the-power-of-menus-in-contract-design-arxiv-2306.12667.md",
+  "md_sha256": "30d03d4849b9390d20d73e0ffde5a1ff2a4d1ee0713801d3d4731871f555c07d",
+  "source_sha256": "8674b1ff5a63740d0fb21bd27704b7e5564daef3d669bb038bfa858c8bdfce17",
+  "canonical_title": "The Power of Menus in Contract Design",
+  "canonical_year": 2023,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:21:18.331387+00:00"
+}

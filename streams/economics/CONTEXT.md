@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 20:38 UTC] `ARXIV-2605.22865` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 20:51 UTC] `W3121401171` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 21:13 UTC] `ARXIV-2605.22865` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 21:26 UTC] `ARXIV-2605.31072` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
@@ -19,3 +18,4 @@
 - [2026-12-08 22:14 UTC] `ARXIV-2410.07566` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:17 UTC] `ARXIV-2410.12723` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:17 UTC] `ARXIV-2604.16973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
+- [2026-12-08 22:21 UTC] `ARXIV-2306.12667` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
