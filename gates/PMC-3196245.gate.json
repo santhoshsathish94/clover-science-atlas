@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3196245",
+  "md_path": "streams/medicine/solved/2011-the-cochrane-collaboration-s-tool-for-assessing-risk-of-bias-in-rand-pmc-3196245.md",
+  "md_sha256": "83b3bbd8964f643e82bd64697371589a4ff152d04a0a8aa454fa1d12bf00240b",
+  "source_sha256": "6254d84986e039ce03289175ae3f4b85e7a7e717086bfcdb8af8865888240331",
+  "canonical_title": "The Cochrane Collaboration's tool for assessing risk of bias in randomised trials",
+  "canonical_year": 2011,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:13:51.500052+00:00"
+}
