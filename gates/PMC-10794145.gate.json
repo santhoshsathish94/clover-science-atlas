@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10794145",
+  "md_path": "streams/ai-solved-science/solved/2023-mathematical-discoveries-from-program-search-with-large-language-mod-pmc-10794145.md",
+  "md_sha256": "424e3b2fc9c430baf4696f772efe88602ab06438b182f57846f3b79d26c6c506",
+  "source_sha256": "6db7cf7bb0db9ea31da11a8855aa5d5d8914121d3930f2444bde1524b71fb9f9",
+  "canonical_title": "Mathematical discoveries from program search with large language models",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:13:13.488322+00:00"
+}
