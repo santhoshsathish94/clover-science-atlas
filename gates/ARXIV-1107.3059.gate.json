@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1107.3059",
+  "md_path": "streams/computer-science/solved/2011-from-small-world-networks-to-comparison-based-search-arxiv-1107.3059.md",
+  "md_sha256": "d918bea10c29177e8932dfcc77c5b8180da8eab3f21f46447bae589ff134e83c",
+  "source_sha256": "4fbf583696e0b267760dcd78b5db8df38fbe2211fe4b4e7d0d6b5fbd6ca342cf",
+  "canonical_title": "From Small-World Networks to Comparison-Based Search",
+  "canonical_year": 2011,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:59:10.399748+00:00"
+}
