@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1811.08973",
+  "md_path": "streams/ai-solved-science/solved/2018-improving-grey-box-fuzzing-by-modeling-program-behavior-arxiv-1811.08973.md",
+  "md_sha256": "bac7a3b75258c2e3a94ecaa265539f620ad6cefb4d7d49d41e82469cf5d24dfe",
+  "source_sha256": "afb8df6b74047392a97b35b7a0cf73731342c144cc58fe8c531a8efb71881175",
+  "canonical_title": "Improving Grey-Box Fuzzing by Modeling Program Behavior",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:24:37.506574+00:00"
+}

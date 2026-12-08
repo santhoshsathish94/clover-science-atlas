@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:46 UTC] `ARXIV-1906.01407` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:47 UTC] `ARXIV-1808.06511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-08 22:49 UTC] `W1910657905` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nAssertionError: Expected 1, got 3'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:49 UTC] `ARXIV-1808.00033` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey of existing interpretable ML techniques (s:002: "We provide a survey covering existing techniques"), not a
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-08 23:13 UTC] `ARXIV-1807.00751` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:18 UTC] `ARXIV-1901.07677` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=dimensional_lifting)
 - [2026-12-08 23:20 UTC] `ARXIV-1901.03035` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-08 23:24 UTC] `ARXIV-1811.08973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)

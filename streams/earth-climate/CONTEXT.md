@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:48 UTC] `ARXIV-2606.04278` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale statistical correlation study: it compiles 623 CNEOS bolide events (2007–2025), cross-references them against IMS
 - [2026-12-08 22:51 UTC] `ARXIV-1110.6635` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
 - [2026-12-08 22:54 UTC] `ARXIV-1105.3136` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 35, in <module>\nAssertionError: Anomaly northward must be negative'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:55 UTC] `ARXIV-0905.4927` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports simultaneous measurements of positive ion concentrations and air-earth current density at Maitri, Antarctica during a sing
@@ -19,3 +18,4 @@
 - [2026-12-08 23:09 UTC] `ARXIV-1208.1760` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 43, in <module>\nAssertionError: Equilibrium T should be ~0, got 0.4715884843565469'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:12 UTC] `ARXIV-1904.03919` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly identifies a paradox (cold ocean freezes too fast for tsunamis; warm ocean would have caused far more fluvial erosion t
 - [2026-12-08 23:19 UTC] `ARXIV-2102.11675` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-08 23:24 UTC] `ARXIV-0704.2571` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
