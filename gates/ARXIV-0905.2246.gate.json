@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0905.2246",
+  "md_path": "streams/physics/solved/2009-quantum-knitting-computer-arxiv-0905.2246.md",
+  "md_sha256": "580ebb48f395d5b2ba4220fd16d5cf748e820eae0ec88e5a7558af5213d51904",
+  "source_sha256": "2ebd8fb08b153e9a5fe2253a816197da9e224236d3783aa7fa90f0e15fa99da6",
+  "canonical_title": "Quantum Knitting Computer",
+  "canonical_year": 2009,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:40:51.663402+00:00"
+}
