@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.10207",
+  "md_path": "streams/chemistry/solved/2020-mapping-humidity-dependent-mechanical-properties-of-a-single-cellulo-arxiv-2012.10207.md",
+  "md_sha256": "58ecd9c512a8a9fbc0f416b2007d4d8d29d9f7ed700ec491f8592b78c84a9ba7",
+  "source_sha256": "d4bbae4e0cd4ae5f25994085ffcf0f2d9ae82ad7b9652438fa345f09640b25bc",
+  "canonical_title": "Mapping Humidity-dependent Mechanical Properties of a Single Cellulose Fibre",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:03:31.646122+00:00"
+}

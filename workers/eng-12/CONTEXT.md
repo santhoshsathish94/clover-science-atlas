@@ -20,3 +20,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-08 21:50 UTC] `ARXIV-2006.00136` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=stochastic_or_low_rank_projection)
 - [2026-12-08 21:50 UTC] `ARXIV-2212.12201` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 21:51 UTC] `ARXIV-2208.14033` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 22:03 UTC] `ARXIV-2012.10207` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
