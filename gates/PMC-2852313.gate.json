@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2852313",
+  "md_path": "streams/medicine/solved/2010-features-and-development-of-coot-pmc-2852313.md",
+  "md_sha256": "61a360bd10804f90458c7a613ab1acca5bf7c6cb5e8ae08da0b3a513fcd1abeb",
+  "source_sha256": "3f0a3625180fd48f0aecbb222415fb7f28d6a5387561fd75efc8fa43fdaeaf94",
+  "canonical_title": "Features and development of Coot",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:21:04.766988+00:00"
+}
