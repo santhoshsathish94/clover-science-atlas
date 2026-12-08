@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2038702827",
+  "md_path": "streams/mathematics/solved/2008-asymptotic-and-resampling-strategies-for-assessing-and-comparing-ind-w2038702827.md",
+  "md_sha256": "3587e2c2b78531b82b496bedcec3b5eca6c8b8ce881a060963758d0f21ef156e",
+  "source_sha256": "cfd648575c03a3e3fb8e95f60ced73fe8368971a5017e47139a2ddfe2f35d760",
+  "canonical_title": "Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:48:07.163186+00:00"
+}

@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:26 UTC] `ARXIV-2106.05032` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:26 UTC] `ARXIV-2611.36280` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError: Pooled slope 1.1887 should be biased away from true 1.19'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:29 UTC] `ARXIV-1810.07868` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:29 UTC] `ARXIV-1810.03596` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@ The authors explicitly frame their work as "a f
 - [2026-12-08 22:46 UTC] `W1485504984` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:46 UTC] `ARXIV-1311.6349` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
 - [2026-12-08 22:46 UTC] `ARXIV-1411.5564` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-08 22:47 UTC] `ARXIV-1506.05863` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 43, in <module>\nAssertionError: No pressure peak found (max = 0.0)'] — avoid ungrounded glosses/untagged lines!
