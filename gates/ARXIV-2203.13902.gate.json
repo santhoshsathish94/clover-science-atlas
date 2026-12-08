@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2203.13902",
+  "md_path": "streams/mathematics/solved/2022-balanced-allocations-in-batches-simplified-and-generalized-arxiv-2203.13902.md",
+  "md_sha256": "589c11ed6b4efa642335de8049a7f11099380aec2010ad45d404c68d364623e9",
+  "source_sha256": "6f79729015e089b163d54dbdc706ae10070ea6ad23b88bfc1792a4377d9459f3",
+  "canonical_title": "Balanced Allocations in Batches: Simplified and Generalized",
+  "canonical_year": 2022,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:38:47.645752+00:00"
+}

@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:46 UTC] `ARXIV-0809.1310` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 26, in <module>\nAssertionError: Fokker-Planck residual is not zero: (-t - x**2*(t + 1) + x**2 - 1)*exp(-x**2/(2*(t + 1)))/(t + 1)**(5/2)'] — avoid ungroun
 - [2026-12-08 22:47 UTC] `ARXIV-2402.07413` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 22, in <module>\nAssertionError: KW duality failed: 12.419643205294609'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:48 UTC] `W2038702827` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:50 UTC] `ARXIV-0811.3652` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:24 UTC] `ARXIV-2101.07025` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:30 UTC] `ARXIV-2204.07961` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:35 UTC] `ARXIV-2202.09176` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Mismatch: 0.625 vs 1.0'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 23:38 UTC] `ARXIV-2203.13902` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
