@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.00751",
+  "md_path": "streams/ai-solved-science/solved/2018-understanding-the-effectiveness-of-lipschitz-continuity-in-generativ-arxiv-1807.00751.md",
+  "md_sha256": "aac6445290c283afc574e88e2ce83994120914dbd624289f337b1738e9986d1b",
+  "source_sha256": "033c966eb375016d534b1cf0fcefde7d23a1c24f6dfba2d52f01d7ad0cd6b1be",
+  "canonical_title": "Understanding the Effectiveness of Lipschitz-Continuity in Generative Adversarial Nets",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:13:10.783457+00:00"
+}

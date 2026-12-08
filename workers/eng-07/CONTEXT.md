@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:47 UTC] `ARXIV-1506.05863` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 43, in <module>\nAssertionError: No pressure peak found (max = 0.0)'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:48 UTC] `ARXIV-1307.6557` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:48 UTC] `ARXIV-2606.04278` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale statistical correlation study: it compiles 623 CNEOS bolide events (2007–2025), cross-references them against IMS
 - [2026-12-08 22:51 UTC] `ARXIV-1110.6635` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 23:00 UTC] `ARXIV-2610.29630` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:09 UTC] `ARXIV-2209.00309` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-08 23:09 UTC] `ARXIV-1208.1760` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 43, in <module>\nAssertionError: Equilibrium T should be ~0, got 0.4715884843565469'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 23:12 UTC] `ARXIV-1904.03919` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly identifies a paradox (cold ocean freezes too fast for tsunamis; warm ocean would have caused far more fluvial erosion t
