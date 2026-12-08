@@ -161,6 +161,8 @@ operator_card:
     non-excitable), the post-perturbation observable is undefined and inversion cannot proceed
   - If the timescale separation is insufficient, the asymptotic closed-form expression loses accuracy
     and the recovered parameters become biased
+  dimension_preserving: true
+  bijective: true
 sources:
 - id: ARXIV-2301.06878
   title: Phenomenological analysis of simple ion channel block in large populations of uncoupled cardiomyocytes

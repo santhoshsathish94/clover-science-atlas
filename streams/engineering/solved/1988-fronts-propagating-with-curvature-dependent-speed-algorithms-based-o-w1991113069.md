@@ -87,7 +87,7 @@ operator_interface:
   - When the embedding grid resolution is insufficient to capture sub-grid curvature features, the viscosity
     regularization smears the true geometric effect
 operator_card:
-  operator_class: change_of_representation
+  operator_class: dimensional_lifting
   abstract_form: 'Re-express a moving boundary whose normal velocity depends on local differential geometry
     as the zero level set of a higher-dimensional scalar function evolving under a Hamilton-Jacobi PDE,
     thereby replacing explicit surface tracking with implicit function evolution on a fixed grid.

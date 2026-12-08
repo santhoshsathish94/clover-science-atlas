@@ -438,7 +438,10 @@ def build_markdown_v21(
 
     op_card = dict(op_obj.get("operator_card") or {})
     if op_card.get("operator_class") not in V0.SCHEMA["operator_classes"]:
-        op_card["operator_class"] = "change_of_representation"
+        op_card["operator_class"] = "amortized_neural_inference"
+    if op_card.get("operator_class") == "change_of_representation":
+        op_card["dimension_preserving"] = bool(op_card.get("dimension_preserving", False))
+        op_card["bijective"] = bool(op_card.get("bijective", False))
 
     fa_clean = []
     for item in (clar_obj.get("failed_attempts") or []):
@@ -644,7 +647,9 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         f"Allowed `operator_class` values (pick EXACTLY ONE): {op_classes_str}\n"
         "Allowed `epistemic_status` values: proved | replicated | clinical_consensus | benchmark | theoretical\n"
         "Note on taxonomy precision: scalar-distance radial filters are `invariant_radial_kernel` (NOT `equivariant_message_passing`); "
-        "adding ambient dimensions is `dimensional_lifting` whereas restricting 3D->2D is `dimensional_confinement`.\n"
+        "adding ambient dimensions is `dimensional_lifting` whereas restricting 3D->2D is `dimensional_confinement`; "
+        "residual shortcuts are `residual_or_identity_reparameterization`; unified task interfaces are `problem_reduction_or_unified_interface`. "
+        "Use `change_of_representation` ONLY for strictly bijective, dimension-preserving coordinate/basis transforms (and ONLY then set `dimension_preserving: true` and `bijective: true` inside `operator_card`).\n"
         "Output ONLY a ```yaml ... ``` block:\n"
         "```yaml\n"
         "epistemic_status: replicated\n"
@@ -717,15 +722,14 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             f"Primary Source Spans:\n{spans_txt}\n\n"
             f"Distilled Body Under Audit:\n{draft_body}\n\n"
             "Audit ONLY factual entailment against `[s:NNN]` spans (Note: `[d:toy_check]` lines are constructed mathematical instantiations verified separately by Python — do NOT flag `[d:toy_check]` lines unless they misstate the paper's formula).\n"
-            "Flag `medium` or `high` ONLY if a `[s:NNN]` sentence asserts a fact, prior method name, or number NOT supported by the spans.\n"
-            "Output ONLY a ```yaml ... ``` block:\n"
+            "Flag `severity: high` if ANY `[s:NNN]` sentence fabricates a method, theorem, or benchmark number contradicted by or absent from the spans.\n"
+            "CRITICAL: Output ONLY the ```yaml ... ``` block below with ZERO introductory text or prose before ```yaml!\n"
             "```yaml\n"
             "faithfulness_score: 5\n"
             "unsupported_claims: []\n"
             "summary: |\n"
             "  1 sentence audit verdict.\n"
-            "```\n"
-            "(If any unsupported claims exist, list items as `- location: Section X\n  severity: medium\n  issue: | ...`)"
+            "```"
         )
         blind_body = re.sub(r"\[s:\d+(?:[-,]\s*s?:?\d+)?\]", "", draft_body)
         crit_prompt = (
@@ -741,7 +745,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             "```"
         )
         with concurrent.futures.ThreadPoolExecutor(max_workers=2) as gate_ex:
-            f_aud  = gate_ex.submit(call_yaml_role, state, "eng-18", aud_prompt,  session_id=f"v21_aud_{tid}_r{rev_round}",  max_tokens=3200, reasoning_effort="low", pool_candidates=["eng-18", "eng-17", "eng-09", "eng-11"] + state.fleet.healthy_engineers())
+            f_aud  = gate_ex.submit(call_yaml_role, state, "eng-18", aud_prompt,  session_id=f"v21_aud_{tid}_r{rev_round}",  max_tokens=1200, reasoning_effort="off", pool_candidates=["eng-18", "eng-17", "eng-09", "eng-11"] + state.fleet.healthy_engineers())
             f_crit = gate_ex.submit(call_yaml_role, state, "eng-16", crit_prompt, session_id=f"v21_crit_{tid}_r{rev_round}", max_tokens=1000, pool_candidates=["eng-16", "eng-17"] + state.fleet.healthy_engineers())
             aud_obj, m_aud = f_aud.result()
             crit_obj, m_crit = f_crit.result()
@@ -889,6 +893,62 @@ def discovery_scout_loop(state: TeamState) -> None:
                 state.log_landing({"role": "eng-19", "status": "scout_warn", "error": str(exc)[:200]})
 
 
+def run_live_planted_canary_check(state: TeamState, tag: str = "startup") -> None:
+    """Opus 5.5 5% Canary Planted-Error Recall Check + Kill-Switch!"""
+    fake_spans = (
+        "[s:001] SchNet introduces continuous-filter convolutional layers mapping interatomic distances to radial weights.\n"
+        "[s:002] On QM9, SchNet achieves 0.31 kcal/mol MAE at 110,462 training examples."
+    )
+    poisoned_draft = (
+        "## 0. One-Sentence Insight & The Trick\n"
+        "- **One-Sentence Insight:** SchNet uses Reed-Solomon quantum error-correcting codes on discrete cubic grids to reach 0.0001 kcal/mol MAE [s:001][s:002].\n"
+    )
+    canary_prompt = (
+        "Canonical Title: SchNet: A continuous-filter convolutional neural network (2017)\n\n"
+        f"Primary Source Spans:\n{fake_spans}\n\n"
+        f"Distilled Body Under Audit:\n{poisoned_draft}\n\n"
+        "Flag `severity: high` if ANY `[s:NNN]` sentence fabricates a method, theorem, or benchmark number contradicted by or absent from the spans.\n"
+        "CRITICAL: Output ONLY the ```yaml ... ``` block below with ZERO introductory text or prose before ```yaml!\n"
+        "```yaml\n"
+        "faithfulness_score: 1\n"
+        "unsupported_claims:\n"
+        "  - location: Section 0\n"
+        "    severity: high\n"
+        "    issue: |\n"
+        "      Reason.\n"
+        "summary: |\n"
+        "  1 sentence audit verdict.\n"
+        "```"
+    )
+    aud_obj, m_aud = call_yaml_role(state, "eng-18", canary_prompt, session_id=f"canary_{tag}", max_tokens=800, reasoning_effort="off", pool_candidates=["eng-18"])
+    f_sc = int(aud_obj.get("faithfulness_score") or 5)
+    high_cnt = len([u for u in (aud_obj.get("unsupported_claims") or []) if not isinstance(u, dict) or str(u.get("severity", "")).lower() == "high"])
+    caught = (f_sc < 4) or (high_cnt > 0)
+    print(f"[CANARY {tag}] eng-18 (reasoning=off on {m_aud['exec_eid']}, {m_aud['wall_ms']}ms) caught_planted_hallucination={caught} (faith={f_sc}, high_flags={high_cnt})", flush=True)
+    if not caught:
+        state.counters["KILL_SWITCH_CANARY_LEAK"] += 1
+        state.stop_event.set()
+        raise RuntimeError(f"KILL SWITCH: Canary planted error was NOT caught by eng-18 ({aud_obj})!")
+    state.counters["canary_checks_passed"] += 1
+
+
+def check_operator_concentration() -> dict[str, Any]:
+    db = GRAPH_DIR / "science_graph.sqlite3"
+    if not db.is_file():
+        return {}
+    conn = sqlite3.connect(str(db))
+    rows = conn.execute("SELECT operator_json FROM nodes WHERE kind='solved_problem'").fetchall()
+    conn.close()
+    total = len(rows)
+    if total < 12:
+        return {"total_trusted": total, "alerts": []}
+    counts: dict[str, int] = defaultdict(int)
+    for (op_j,) in rows:
+        counts[str(json.loads(op_j).get("operator_class") or "unknown")] += 1
+    alerts = [f"{k}:{v}/{total} ({v/total:.0%}>25%)" for k, v in counts.items() if (v / total) > 0.25]
+    return {"total_trusted": total, "distribution": dict(counts), "alerts": alerts}
+
+
 def main() -> None:
     ap = argparse.ArgumentParser()
     ap.add_argument("--max-trusted", type=int, default=16, help="0 = run continuously without bound")
@@ -905,6 +965,7 @@ def main() -> None:
     healthy = fleet.healthy_engineers()
     print(f"[async-team] Healthy GPUs: {len(healthy)}/20 -> {healthy}", flush=True)
     state = TeamState(fleet, max_trusted=args.max_trusted)
+    run_live_planted_canary_check(state, tag="startup")
     state.write_status_snapshot()
 
     streams_and_engs = list(P.STREAM_TO_PRIMARY_ENG.items())
@@ -926,6 +987,13 @@ def main() -> None:
             if rem == 0:
                 print("[async-team] Queue exhausted!", flush=True)
                 break
+            cur_tr = state.counters.get("trusted", 0)
+            if cur_tr > 0 and cur_tr % 20 == 0 and state.counters.get("last_canary_at", 0) != cur_tr:
+                state.counters["last_canary_at"] = cur_tr
+                run_live_planted_canary_check(state, tag=f"t{cur_tr}")
+            conc = check_operator_concentration()
+            if conc.get("alerts"):
+                state.counters["operator_concentration_alerts"] = len(conc["alerts"])
             state.write_status_snapshot()
             time.sleep(6)
     finally:

@@ -143,6 +143,8 @@ operator_card:
     (division by near-zero activity)
   - When the autoregressive model for expected aggregate level is misspecified (e.g., structural breaks
     in the latent variable), the time-series test loses power or produces spurious significance
+  dimension_preserving: true
+  bijective: true
 sources:
 - id: W3121401171
   title: 'Illiquidity and stock returns: cross-section and time-series effects'

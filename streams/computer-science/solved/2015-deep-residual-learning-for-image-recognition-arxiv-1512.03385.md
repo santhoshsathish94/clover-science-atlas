@@ -94,7 +94,7 @@ operator_interface:
   - Architectures where input and output dimensions differ and no projection shortcut is used, breaking
     the additive identity path
 operator_card:
-  operator_class: change_of_representation
+  operator_class: residual_or_identity_reparameterization
   abstract_form: 'Reparameterize a learnable mapping H(x) as H(x) = F(x) + x by introducing an identity
     skip path, so the optimization target shifts from the full mapping to a residual correction that is
     trivially zero when the identity is optimal.

@@ -90,6 +90,9 @@ def verify_distilled_markdown(md_text: str, source_spans: list[dict[str, Any]] |
     else:
         if op.get("operator_class") not in SCHEMA["operator_classes"]:
             errors.append(f"invalid_operator_class:{op.get('operator_class')}")
+        if op.get("operator_class") == "change_of_representation":
+            if not (op.get("dimension_preserving") is True and op.get("bijective") is True):
+                errors.append("change_of_representation_requires_dimension_preserving_and_bijective_true")
         for sk in SCHEMA["operator_card_slots"]:
             val = op.get(sk)
             sval = json.dumps(val) if isinstance(val, list) else str(val or "").strip()

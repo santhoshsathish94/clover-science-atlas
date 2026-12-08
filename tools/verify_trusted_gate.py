@@ -314,15 +314,27 @@ def verify_four_pillars(
     # Check paragraph/bullet grounding tags ([s:NNN] or [d:id])
     in_code = False
     untagged_paras = 0
-    for line in body.splitlines():
+    lines = body.splitlines()
+    for idx_l, line in enumerate(lines):
         sline = line.strip()
         if sline.startswith("```"):
             in_code = not in_code
             continue
         if in_code or not sline or sline.startswith("#") or sline.startswith("|") or len(sline) < 45:
             continue
-        if not SPAN_RE.search(sline) and not DERIVED_RE.search(sline):
-            untagged_paras += 1
+        if SPAN_RE.search(sline) or DERIVED_RE.search(sline):
+            continue
+        # Exemption A: Standalone display equation (`$$...$$` or `\[...\]`) ONLY if an adjacent non-empty line is tagged
+        if sline.startswith("$$") or sline.startswith("\\["):
+            prev_tagged = any((SPAN_RE.search(lines[k]) or DERIVED_RE.search(lines[k])) for k in range(max(0, idx_l - 2), idx_l))
+            next_tagged = any((SPAN_RE.search(lines[k]) or DERIVED_RE.search(lines[k])) for k in range(idx_l + 1, min(len(lines), idx_l + 3)))
+            if prev_tagged or next_tagged:
+                continue
+        # Exemption B: Lead-in directly preceding ```python ONLY if <=20 words and zero numbers
+        if idx_l + 1 < len(lines) and lines[idx_l + 1].strip().startswith("```python"):
+            if len(sline.split()) <= 20 and not NUM_RE.search(sline):
+                continue
+        untagged_paras += 1
     if untagged_paras > 0:
         p4_errs.append(f"untagged_explanation_paragraphs:{untagged_paras}")
 

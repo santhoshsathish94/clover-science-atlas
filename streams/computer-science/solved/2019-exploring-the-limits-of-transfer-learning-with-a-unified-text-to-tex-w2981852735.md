@@ -98,7 +98,7 @@ operator_interface:
   - Regimes where the unified cross-entropy objective is a poor surrogate for the true task-specific loss
     (e.g., highly imbalanced classification with calibrated probability requirements)
 operator_card:
-  operator_class: change_of_representation
+  operator_class: problem_reduction_or_unified_interface
   abstract_form: 'Map a heterogeneous collection of problem instances—each originally requiring its own
     output format, loss function, and decoding procedure—into a single canonical input-output representation
     by prepending a task-identity tag to the input and casting all outputs as tokens from a shared discrete

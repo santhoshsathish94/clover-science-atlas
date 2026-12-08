@@ -98,7 +98,7 @@ operator_interface:
   - Regimes requiring end-to-end differentiable gradients through discrete region-selection boundaries
     without a differentiable relaxation
 operator_card:
-  operator_class: change_of_representation
+  operator_class: amortized_neural_inference
   abstract_form: 'Replace an external, decoupled hypothesis-generation module with a lightweight sliding-window
     head that shares the primary computation backbone and reparameterizes hypothesis coordinates as normalized
     offsets from a fixed set of multi-scale reference frames, collapsing two separate pipelines into one.

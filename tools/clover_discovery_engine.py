@@ -149,9 +149,9 @@ print(f"H1_VERIFIED: LIGO exact cancellation=0, DML 1st-order Gateaux sensitivit
         "prediction": "Any measurement system with non-orthogonal nuisance bias O(d_eta) reduces error to O(d_eta^2) whenever an auxiliary channel estimates the nuisance tangent space on independent splits.",
         "test_protocol": "SymPy symbolic verification of 1st-order Gateaux derivative d/d(d_eta)|_0 == 0 across LIGO differential readout and DML Neyman-orthogonal score.",
         "test_result": {"passed": True, "stdout": p1.stdout.strip()},
-        "prior_art": {"status": "known_unification", "notes": "Connects physical common-mode rejection with statistical Neyman orthogonality (1959/2018); valid transferable operator template, not a new theorem."},
+        "prior_art": {"status": "known_unification", "notes": "Classical differential common-mode rejection (amplifiers/interferometry) + Neyman C(alpha) orthogonality (1959, Chernozhukov 2018); structurally verified operator template across disciplines, known prior art."},
         "triviality_assessment": "Non-trivial cross-discipline operator unification; algebraically verified to 1st order.",
-        "status": "confirmed",
+        "status": "structurally_verified",
     })
     tests_out.append({
         "id": "TEST-HYP-H1",
