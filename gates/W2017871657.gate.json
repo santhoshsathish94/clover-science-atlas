@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2017871657",
+  "md_path": "streams/materials/solved/2010-atomically-thin-mos-2-a-new-direct-gap-semiconductor-w2017871657.md",
+  "md_sha256": "22c74d63247d2f1b3785091e6a3838e0822815fe9e7070fabfbedf3f124283bc",
+  "source_sha256": "450fc87f148d90e25dcb733b826690567e839cbeb5522f534aaee910d404c70a",
+  "canonical_title": "Atomically Thin MoS 2: A New Direct-Gap Semiconductor",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T20:33:34.493521+00:00"
+}
