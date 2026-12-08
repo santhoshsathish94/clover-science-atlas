@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2007.10976",
+  "md_path": "streams/computer-science/solved/2020-interactive-inference-under-information-constraints-arxiv-2007.10976.md",
+  "md_sha256": "828fc563f400f68aa69753eed56720b25fe8e3df27ec769949688266e4b88ab7",
+  "source_sha256": "3800e1e90aef09562d0d6ed196b5e39c2bc99456bd3754b458c19077ed281924",
+  "canonical_title": "Interactive Inference under Information Constraints",
+  "canonical_year": 2020,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:25:02.249750+00:00"
+}
