@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1007.3759",
+  "md_path": "streams/materials/solved/2010-phonon-transport-in-large-scale-carbon-based-disordered-materials-im-arxiv-1007.3759.md",
+  "md_sha256": "f30c779a28d7ed4f6a681a603367df28dd0ad26b2758a1f1dc897eae04fa9d26",
+  "source_sha256": "0c59c6707e2c6841389d08aeb23c7b7d59971fd2a8f2f142a2a2ed8ee2e44884",
+  "canonical_title": "Phonon transport in large scale carbon-based disordered materials: Implementation of an efficient order-N and real-space Kubo methodology",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:27:58.055533+00:00"
+}
