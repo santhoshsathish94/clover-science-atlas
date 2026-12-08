@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2145538332",
+  "md_path": "streams/chemistry/solved/2009-structure-validation-in-chemical-crystallography-w2145538332.md",
+  "md_sha256": "05c802ebf1998cdb0c9f1603041321400d3afe26ba4bf1822e5965c1a6d01acb",
+  "source_sha256": "75309207f516288970e83ac767d46b360560299101ab433f459be91f94953051",
+  "canonical_title": "Structure validation in chemical crystallography",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:08:16.286235+00:00"
+}
