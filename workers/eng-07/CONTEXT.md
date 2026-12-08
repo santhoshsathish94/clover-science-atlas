@@ -21,3 +21,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-08 22:02 UTC] `ARXIV-2407.14617` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this review, focusing on the Canadian northern boreal and southern arctic, we identify these gaps and
 - [2026-12-08 22:05 UTC] `ARXIV-2203.10023` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("we review major geophysical and geochemical processes", s:002; "we here review the physics and chemistry
 - [2026-12-08 22:05 UTC] `ARXIV-2009.07307` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports observational results of two categories of radiation events (TGE and short radiation bursts) during thunderstorms at Tien
+- [2026-12-08 22:06 UTC] `ARXIV-2409.03494` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
