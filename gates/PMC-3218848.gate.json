@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3218848",
+  "md_path": "streams/medicine/solved/2011-metagenomic-biomarker-discovery-and-explanation-pmc-3218848.md",
+  "md_sha256": "015c5cbdaa2b5cb8c97be06a58a9a3a4fa1452a7c183ba1f67c86b876e0fdd8f",
+  "source_sha256": "cf8b67722e252f9abbe54f468079707a68ad31130bd68b93d1ba37c2103b9dea",
+  "canonical_title": "Metagenomic biomarker discovery and explanation",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:15:54.683686+00:00"
+}
