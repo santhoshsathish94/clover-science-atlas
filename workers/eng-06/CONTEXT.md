@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:33 UTC] `ARXIV-2005.00795` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 22:35 UTC] `ARXIV-2109.07643` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:38 UTC] `ARXIV-2001.06231` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=fixed_point_or_contraction)
 - [2026-12-08 22:40 UTC] `ARXIV-2008.11487` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-08 22:56 UTC] `ARXIV-2105.04750` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:59 UTC] `ARXIV-1801.05194` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-08 23:01 UTC] `W2054692642` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The spans survey and compare existing spectrum-policy paradigms (exclusive licensing, market-based auctions, open access, shared access) and
+- [2026-12-08 23:04 UTC] `ARXIV-1206.0101` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)

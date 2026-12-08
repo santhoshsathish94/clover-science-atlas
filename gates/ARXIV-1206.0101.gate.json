@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1206.0101",
+  "md_path": "streams/engineering/solved/2012-model-based-design-of-transverse-wall-oscillations-for-turbulent-dra-arxiv-1206.0101.md",
+  "md_sha256": "f70115fb17c7bbe41a6e7b45e36151bb7e65df040e466202109d1a8fbdbc1f9c",
+  "source_sha256": "b9f1ece06e79c79c597b8c14c20f7c8f7f5d7c992ef9fd985957341b09974d02",
+  "canonical_title": "Model-based design of transverse wall oscillations for turbulent drag reduction",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:04:37.115827+00:00"
+}
