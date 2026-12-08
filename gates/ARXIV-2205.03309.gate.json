@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2205.03309",
+  "md_path": "streams/physics/solved/2022-direct-observation-of-photon-bound-states-using-a-single-artificial-arxiv-2205.03309.md",
+  "md_sha256": "010bded6c84b43e6fb41be1007bf9db16d5ae37a0f74b589c5674de07a77f473",
+  "source_sha256": "c39d923468c49b636ef8956228bc2ac17e7f0ebf39f63ab00366b8bdf5db3ed9",
+  "canonical_title": "Direct observation of photon bound states using a single artificial atom",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:51:27.753784+00:00"
+}
