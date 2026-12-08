@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2401.07425",
+  "md_path": "streams/engineering/solved/2024-net-zero-energy-house-oriented-linear-programming-for-the-sizing-pro-arxiv-2401.07425.md",
+  "md_sha256": "5bb34d8769a10a0296de2a15d93859c0b0285ba159178508ff9c5216060ee971",
+  "source_sha256": "7b5662c48edd7aa01ff5a2d41188aae43dbc2ff3e93bb94de441522357a2ac8a",
+  "canonical_title": "Net-Zero Energy House-oriented Linear Programming for the Sizing Problem of Photovoltaic Panels and Batteries",
+  "canonical_year": 2024,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:27:02.244408+00:00"
+}
