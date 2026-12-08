@@ -11,3 +11,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 
 ## Your Specific Role & Quality Bar
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
+
+## Live Empirical Growth Log
+- [2026-12-08 20:32 UTC] `ARXIV-1706.08566` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=invariant_radial_kernel)
