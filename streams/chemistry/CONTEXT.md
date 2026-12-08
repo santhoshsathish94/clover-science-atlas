@@ -9,3 +9,4 @@
 - [2026-12-08 21:29 UTC] `W2057477511` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 67, in <module>\nAssertionError: Var K=48.4663 deviates from theoretical 50.0000'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 21:48 UTC] `ARXIV-2006.00504` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper reports a large curated dataset of 4,466 transition-state and 143,200 reactant-complex geometries and energies for competing E2 an
 - [2026-12-08 21:50 UTC] `ARXIV-2006.00136` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=stochastic_or_low_rank_projection)
+- [2026-12-08 21:50 UTC] `ARXIV-2212.12201` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)

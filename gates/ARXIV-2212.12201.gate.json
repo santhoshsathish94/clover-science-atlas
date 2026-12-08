@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2212.12201",
+  "md_path": "streams/chemistry/solved/2022-delocalized-electronic-excitations-and-their-role-in-directional-cha-arxiv-2212.12201.md",
+  "md_sha256": "72d3a3d71a33c3dde72afc243836d6e80adf3248ea9d68cb74a7ea175e18f9e8",
+  "source_sha256": "c8cc118f13efd1ab8a43036233b8a1a64983645ee35e496d3218ad6c5f042ac9",
+  "canonical_title": "Delocalized Electronic Excitations and their Role in Directional Charge Transfer in the Reaction Center of Rhodobacter Sphaeroides",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T21:50:47.840368+00:00"
+}
