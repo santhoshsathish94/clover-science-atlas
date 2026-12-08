@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7092803",
+  "md_path": "streams/biology-genetics/solved/2020-a-novel-coronavirus-from-patients-with-pneumonia-in-china-2019-pmc-7092803.md",
+  "md_sha256": "072206876ca677e429b450b3f54fe272627f21d4de9987c80f4aca3565af84c4",
+  "source_sha256": "373732091ce0f55c6bb55683d5abda92b20940f8573a9d6226caa8bf3ecba2dc",
+  "canonical_title": "A Novel Coronavirus from Patients with Pneumonia in China, 2019",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:10:06.431420+00:00"
+}
