@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1307.6557",
+  "md_path": "streams/earth-climate/solved/2013-cosmogenic-nuclide-enhancement-via-deposition-from-long-period-comet-arxiv-1307.6557.md",
+  "md_sha256": "2f2074410181e8e7a8da2d7ea5794eb5d984037644486c659c4c74c3b280b5f6",
+  "source_sha256": "7da735398cf4f778bba856f4075833a6d999634d4dee7b347c584dc2bfc9aa87",
+  "canonical_title": "Cosmogenic nuclide enhancement via deposition from long-period comets as a test of the Younger Dryas impact hypothesis",
+  "canonical_year": 2013,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:48:42.009958+00:00"
+}
