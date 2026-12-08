@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:44 UTC] `W2125284466` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:3'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-08 22:45 UTC] `ARXIV-2303.14554` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 34, in <module>\nValueError: matmul: Input operand 1 has a mismatch in its core dimension 0, with gufunc signature (n?
 - [2026-12-08 22:45 UTC] `ARXIV-2310.14202` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 22:47 UTC] `W2122765624` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:48 UTC] `ARXIV-2207.02806` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)
@@ -27,3 +25,5 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-08 23:22 UTC] `ARXIV-2302.02554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-08 23:23 UTC] `ARXIV-2301.04917` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 31, in <module>\nAssertionError: Expected s=-2 for honeycomb, got 11.001451377465898'] — avoid ungrounded glosses/unta
 - [2026-12-08 23:33 UTC] `ARXIV-2305.13670` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 22, in <module>\nAssertionError: K gap closes at eps=0'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 23:37 UTC] `ARXIV-2203.02869` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-08 23:38 UTC] `ARXIV-2204.06400` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)

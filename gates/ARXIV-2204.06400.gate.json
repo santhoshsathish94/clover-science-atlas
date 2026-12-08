@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2204.06400",
+  "md_path": "streams/materials/solved/2022-donor-acceptor-discrete-optical-emission-in-2d-perovskites-arxiv-2204.06400.md",
+  "md_sha256": "7742d02f0be2cc8ccffb6e24a41c5da7d7dbc62b2d5aca7509f8a34cd12c51c0",
+  "source_sha256": "403b9a7cf8b884ef8914084ef5c81fb814dfeb451483d92b97273fd9a9bb4fa2",
+  "canonical_title": "Donor-acceptor discrete optical emission in 2D perovskites",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:38:36.045862+00:00"
+}
