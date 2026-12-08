@@ -1,0 +1,9 @@
+# Generated graph binaries & raw source caches (built deterministically on k3; never committed by workers)
+*.sqlite3
+*.sqlite3-wal
+*.sqlite3-shm
+edges.jsonl
+manifest.build.json
+__pycache__/
+*.pyc
+.DS_Store
