@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1207.0225",
+  "md_path": "streams/chemistry/solved/2012-spectral-rate-theory-for-projected-two-state-kinetics-arxiv-1207.0225.md",
+  "md_sha256": "409fd7e4a3ce5130a46b0adc4fdc57eb3cedcfb53114c68433a84e9599854f92",
+  "source_sha256": "56b8de1cf4f2cc616578d5c09732c62d825247b705262d98e833fc7e697d6226",
+  "canonical_title": "Spectral rate theory for projected two-state kinetics",
+  "canonical_year": 2012,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:42:31.791137+00:00"
+}
