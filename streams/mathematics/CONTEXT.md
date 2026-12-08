@@ -12,3 +12,5 @@
 - [2026-12-08 21:51 UTC] `ARXIV-2311.07078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)
 - [2026-12-08 22:04 UTC] `ARXIV-2006.13162` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 22:08 UTC] `ARXIV-2012.12675` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
+- [2026-12-08 22:08 UTC] `ARXIV-1911.07733` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/expository article. Span s:003 states "we discuss the notion of (statistical) independence embedded in its
+- [2026-12-08 22:08 UTC] `ARXIV-2006.03300` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
