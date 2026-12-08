@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1611.09949",
+  "md_path": "streams/physics/solved/2016-uv-sensitive-superconducting-nanowire-single-photon-detectors-for-in-arxiv-1611.09949.md",
+  "md_sha256": "f9b51d1b89423b57fdbecd9b07e03606e3b63b33e62d8d6df798ae0297a5ba7a",
+  "source_sha256": "c37cbfee2d8b66d3ec09d033cf7da53b606f1b399491705d2f0102c9f56fcac0",
+  "canonical_title": "UV-sensitive superconducting nanowire single photon detectors for integration in an ion trap",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:23:50.493463+00:00"
+}
