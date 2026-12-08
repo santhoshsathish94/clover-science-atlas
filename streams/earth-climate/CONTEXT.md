@@ -18,3 +18,4 @@
 - [2026-12-08 22:09 UTC] `ARXIV-1911.09541` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a workshop summary and roadmap article. Span s:003 explicitly states the workshop's objective was "to produce a road map for th
 - [2026-12-08 22:10 UTC] `ARXIV-2006.16162` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:11 UTC] `ARXIV-1909.03244` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-08 22:16 UTC] `ARXIV-1911.02784` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)

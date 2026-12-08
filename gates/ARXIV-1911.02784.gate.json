@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1911.02784",
+  "md_path": "streams/earth-climate/solved/2019-comparison-of-aatr-and-wtec-indices-in-the-studies-of-the-level-of-i-arxiv-1911.02784.md",
+  "md_sha256": "6f5810aa81b079ddcdd10c5cda64d6376c26d77ca52539f70da6cd94a38b520b",
+  "source_sha256": "74f1afb2b7a2f5976ba499ffb8128fd5d5c631de2358304acf34c7b6b3d3e16b",
+  "canonical_title": "Comparison of AATR and WTEC indices in the studies of the level of ionospheric disturbance",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:16:53.930819+00:00"
+}
