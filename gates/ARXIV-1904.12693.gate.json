@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1904.12693",
+  "md_path": "streams/chemistry/solved/2019-quantum-control-with-quantum-light-of-molecular-nonadiabaticity-arxiv-1904.12693.md",
+  "md_sha256": "520142b5dba521c065c869755c1e0e14c9091c538674b46c3f5909700a52b1dc",
+  "source_sha256": "5760f5752e8723938d26f2b0d04e59ded415f31792d735d2aba18daeda9bca06",
+  "canonical_title": "Quantum Control with Quantum Light of Molecular Nonadiabaticity",
+  "canonical_year": 2019,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:15:26.531299+00:00"
+}

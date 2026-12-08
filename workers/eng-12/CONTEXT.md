@@ -26,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-08 22:08 UTC] `ARXIV-1906.00822` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-08 22:09 UTC] `ARXIV-1906.00922` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 22:11 UTC] `ARXIV-1904.08264` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-08 22:15 UTC] `ARXIV-1904.12693` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_lifting)

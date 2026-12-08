@@ -18,3 +18,4 @@
 - [2026-12-08 22:09 UTC] `PMC-4990127` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:12 UTC] `PMC-3777791` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 22:12 UTC] `PMC-4015143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
+- [2026-12-08 22:15 UTC] `PMC-5776756` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive cohort study (GTEx v6p) that catalogs eQTL associations across 44 tissues from 449 donors. It does no
