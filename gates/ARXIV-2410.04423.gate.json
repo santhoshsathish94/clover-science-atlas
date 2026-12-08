@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.04423",
+  "md_path": "streams/chemistry/solved/2024-flexible-framework-of-computing-binding-free-energy-using-the-energy-arxiv-2410.04423.md",
+  "md_sha256": "c798fb4d02983d2579564fcdbaf4b64bfe1c8605f546fedfa61c0bfe88fe5589",
+  "source_sha256": "6b06a425f193dfb1331caf9a88c924d8b95ba85d577cf25c8b7d4bf405236686",
+  "canonical_title": "Flexible framework of computing binding free energy using the energy representation theory of solution",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 9,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:26:28.964387+00:00"
+}
