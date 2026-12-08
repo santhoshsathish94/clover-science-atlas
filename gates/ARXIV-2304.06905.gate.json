@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2304.06905",
+  "md_path": "streams/earth-climate/solved/2023-how-the-moon-impacts-subsea-communication-cables-arxiv-2304.06905.md",
+  "md_sha256": "9f5b112f6550bd4770150d2bb5df10ab047a588854cc2785fca4e71384e9d747",
+  "source_sha256": "194c46e0d5527a33f7a9af5d95e193c99d42f32a7250681996367c8a633cc659",
+  "canonical_title": "How the Moon Impacts Subsea Communication Cables",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:34:30.718370+00:00"
+}
