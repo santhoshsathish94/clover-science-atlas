@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1704.07468",
+  "md_path": "streams/computer-science/solved/2017-gakco-a-fast-gapped-k-mer-string-kernel-using-counting-arxiv-1704.07468.md",
+  "md_sha256": "cbc128d30f73df8be2eeef05e38cf14af9aee68346d26cb189edd2a50ff46e99",
+  "source_sha256": "fa731ca6604f1ed2b8f0449af0b78b4d9b51f77b73d623fc0cc429285acaac10",
+  "canonical_title": "GaKCo: a Fast GApped k-mer string Kernel using COunting",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T22:43:29.566442+00:00"
+}

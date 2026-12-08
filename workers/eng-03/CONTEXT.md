@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract strategic/incentive/identification bottleneck, exact mechanism/theorem that solved it, toy 2-player/2-variable walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:10 UTC] `ARXIV-2504.21060` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:11 UTC] `ARXIV-2512.19405` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:11 UTC] `ARXIV-2410.14904` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 22:12 UTC] `ARXIV-2510.20606` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
@@ -27,3 +26,4 @@ Extract strategic/incentive/identification bottleneck, exact mechanism/theorem t
 - [2026-12-08 22:30 UTC] `ARXIV-2211.07412` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 22:31 UTC] `ARXIV-2106.01340` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 22:38 UTC] `ARXIV-2304.01385` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
+- [2026-12-08 22:42 UTC] `ARXIV-2602.16071` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 18, in <module>\nAssertionError: CRS aggregate violated'] — avoid ungrounded glosses/untagged lines!
