@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0706.0687",
+  "md_path": "streams/chemistry/solved/2007-guiding-fields-for-phase-separation-controlling-liesegang-patterns-arxiv-0706.0687.md",
+  "md_sha256": "a436fb84cb387d0b26f5690104cb7bf1d30bced807ded85a8d7ae9b9f6fbe3c8",
+  "source_sha256": "15806691ec24cd792638c7bee7ba62f99eadcfb9999a46050652a0d423dddd11",
+  "canonical_title": "Guiding-fields for phase-separation: Controlling Liesegang patterns",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-08T23:15:47.333549+00:00"
+}
