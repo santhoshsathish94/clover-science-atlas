@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4684949",
+  "md_path": "streams/medicine/solved/2014-efficacy-and-toxicity-management-of-19-28z-car-t-cell-therapy-in-b-c-pmc-4684949.md",
+  "md_sha256": "77c0f9a93743bbf050a76f61df5f782e6cc74636a1bfcad6726a8529da384e9b",
+  "source_sha256": "22a929ae065af6ba6244912699914ae080f64b4591c47ca6ea2a58cb002893fc",
+  "canonical_title": "Efficacy and Toxicity Management of 19-28z CAR T Cell Therapy in B Cell Acute Lymphoblastic Leukemia",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:16:52.415383+00:00"
+}
