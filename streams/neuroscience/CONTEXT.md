@@ -5,9 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:42 UTC] `W1885639605` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
-- [2026-12-09 01:42 UTC] `W2058046532` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 01:43 UTC] `PMC-3260536` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a consensus-based safety and application guidelines document, not a solved problem, discovery, mechanism, or method. Spans s:0
 - [2026-12-09 01:43 UTC] `PMC-3254728` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:44 UTC] `PMC-2593745` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:44 UTC] `W2159929956` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +16,6 @@
 - [2026-12-09 01:46 UTC] `PMC-6454898` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports a large-scale GWAS meta-analysis that identifies five genome-wide significant loci and seven additional shared loci for A
 - [2026-12-09 01:46 UTC] `PMC-4006295` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a narrative review proposing a theoretical framework ("we propose a biologically plausible, multilevel theory"), syn
 - [2026-12-09 01:46 UTC] `PMC-3719181` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 01:46 UTC] `PMC-7250485` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale exome sequencing association study that identifies 102 ASD risk genes through statistical enrichment of de novo a
+- [2026-12-09 01:46 UTC] `PMC-5404890` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:46 UTC] `PMC-3683830` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper systematically quantifies how head motion confounds resting-state fcMRI metrics using a large cohort (n=1088), but does not propos
