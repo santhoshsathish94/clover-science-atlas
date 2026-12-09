@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.06369",
+  "md_path": "streams/engineering/solved/2017-ion-sieving-in-graphene-oxide-membranes-via-cationic-control-of-inte-arxiv-1610.06369.md",
+  "md_sha256": "2292c1231818d6553aa36b978343d1e2bed1960e8df01ef096f4498ab874b40c",
+  "source_sha256": "17b1080298237a0a6c362f438c42d754b9498b0e6a05ab2f693771f934adf695",
+  "canonical_title": "Ion sieving in graphene oxide membranes via cationic control of interlayer spacing",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:57.695966+00:00"
+}
