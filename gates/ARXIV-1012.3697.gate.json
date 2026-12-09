@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1012.3697",
+  "md_path": "streams/computer-science/solved/2010-analysis-of-agglomerative-clustering-arxiv-1012.3697.md",
+  "md_sha256": "549e3752c69509799e3f4d105e12d7b6c0b32d411e0fdc02f912970c0b7e2bc9",
+  "source_sha256": "330b1e111bb67cf1110c31cb49f5c2fe45fa5779e23ccb0998c0dfa694a9b97c",
+  "canonical_title": "Analysis of Agglomerative Clustering",
+  "canonical_year": 2010,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:34:20.651170+00:00"
+}
