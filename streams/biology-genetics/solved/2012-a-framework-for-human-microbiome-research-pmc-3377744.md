@@ -109,72 +109,76 @@ failed_attempts:
   span: s:023
 operator_interface:
   requires:
-  - A known-composition reference standard whose ground-truth output is fully specified
-  - Multiple independent production sites each capable of executing the same protocol
-  - A shared data repository or harmonized schema for downstream aggregation
+  - A known-composition reference standard (mock community or equivalent ground-truth ensemble) against
+    which each measurement node's pipeline can be calibrated
+  - Multiple independent measurement nodes (sites, centers, instruments) producing data from the same
+    underlying population
+  - A shared sampling and quality-control protocol that can be uniformly enforced across all nodes
   produces:
-  - A calibrated, cross-site-comparable dataset with quantified per-site bias removed
-  - A multi-tier complementary analysis yielding overlapping but distinct information layers from the
-    same raw input
+  - A harmonized, cross-node-comparable dataset whose inter-node variance is dominated by true signal
+    rather than protocol artifacts
+  - A multi-tier complementary analysis in which each tier extracts a distinct information class from
+    the same input, with tier yields in decreasing order of data utilization
   conflicts_with:
-  - Sites where the known-composition reference standard does not span the diversity of the actual sample
-  - When assembly or analysis quality plateaus below the sequencing depth already achieved, making deeper
-    sequencing unproductive
+  - When no known-composition reference standard exists, calibration cannot anchor inter-node comparability
+  - When measurement-node-specific biases are non-stationary over time, a single static calibration standard
+    becomes stale
 operator_card:
   operator_class: precision_instrumentation_or_calibration
-  abstract_form: 'A known-composition synthetic standard is measured through each production pipeline
-    to quantify and remove site-specific systematic bias, then a multi-tier complementary analysis strategy
-    extracts maximally distinct information layers from the same calibrated raw data.
+  abstract_form: 'Deploy a known-composition reference standard to calibrate and validate every component
+    of a multi-node measurement pipeline, then apply a tiered complementary analysis strategy that extracts
+    maximally distinct information classes from the same calibrated input data.
 
     '
-  before_state: 'Multiple independent production sites each generate measurements from the same class
-    of input, but no shared calibration standard exists; each site''s output carries unquantifiable site-specific
-    systematic bias that is confounded with genuine signal variation, making cross-site comparison impossible.
+  before_state: 'Multiple independent measurement nodes each produce data streams from the same target
+    population, but each node''s pipeline introduces idiosyncratic biases; no ground-truth reference exists
+    to distinguish node-specific artifacts from genuine population-level variation, rendering cross-node
+    comparison meaningless.
 
     '
-  obstacle: 'Without a ground-truth reference of known composition passing through every pipeline, site-specific
-    artifacts are indistinguishable from real variation in the measured quantity, so data from different
-    sites cannot be combined into a coherent population-level catalogue.
+  obstacle: 'Absence of a shared calibration anchor: without a known-composition standard, each node''s
+    output carries an inseparable mixture of true signal and node-specific protocol bias, making population-scale
+    aggregation impossible.
 
     '
-  transformation: '(1) Construct a synthetic reference standard of known composition spanning the expected
-    diversity of real inputs. (2) Pass this standard through every production pipeline at every site,
-    measuring each pipeline''s recovery accuracy and bias profile. (3) Select and lock a single standardized
-    protocol per pipeline based on calibration results. (4) Apply the locked protocol uniformly across
-    all sites. (5) Apply a multi-tier complementary analysis strategy where each tier uses a different
-    analytical lens (e.g., reference mapping, de novo assembly, functional reconstruction) on the same
-    calibrated input, extracting overlapping but non-redundant information layers.
+  transformation: '(1) Construct a synthetic reference ensemble of known composition spanning the expected
+    diversity range; (2) run every node''s full pipeline against this reference, measure per-node deviation,
+    and iteratively refine protocols until inter-node agreement meets a pre-set threshold; (3) once calibrated,
+    apply a tiered analysis strategy where each tier uses a different analytical lens (e.g., reference-mapping,
+    de novo assembly, pathway reconstruction) on the same calibrated data, with each tier operating on
+    a nested decreasing fraction of the input.
 
     '
-  invariant_exploited: 'The assumption that a synthetic standard of known composition, when processed
-    identically to real samples, reveals the same systematic bias that would be applied to real samples
-    — i.e., pipeline artifacts are sample-independent and reproducible across sites when the protocol
-    is held fixed.
+  invariant_exploited: 'The known ground-truth composition of the reference ensemble is invariant across
+    all measurement nodes; any deviation between a node''s output and the reference is attributable to
+    that node''s pipeline, enabling systematic bias identification and correction. The tiered analysis
+    exploits the set-theoretic nesting property that each analytical lens requires a different (decreasing)
+    subset of the input, so their union covers at least the largest individual tier.
 
     '
-  cost_paid: 'Significant upfront investment in constructing the calibration standard, running iterative
-    protocol evaluations across all sites before production begins, and discarding a large fraction of
-    raw data (approximately 60% in this case) as human contamination or quality-control failures before
-    analysis. Additionally, the multi-tier strategy means each tier operates on a different subset of
-    the data, so no single tier sees the full input.
+  cost_paid: 'Significant upfront investment in constructing and validating the reference standard; approximately
+    60% of raw data is lost to quality-control filtering and host-contamination removal before analysis;
+    assembly quality plateaus at a finite sequencing depth (~6 Gb), so deeper sequencing yields diminishing
+    returns; gene-level discovery rate lags behind organism-level discovery due to fragmentary intermediate
+    assemblies.
 
     '
   preconditions:
-  - A synthetic reference standard of known composition can be constructed that spans the diversity of
-    real samples
-  - Multiple production sites can execute the same standardized protocol
-  - A central data repository exists for aggregation and cross-site quality control
-  - The quantity being measured has a ground-truth or near-ground-truth composition that the standard
-    can approximate
+  - A constructible reference ensemble of known composition exists or can be synthesized, spanning the
+    diversity range of the target population
+  - Multiple measurement nodes are available whose outputs must be made mutually comparable
+  - A common sampling protocol can be defined and enforced across all nodes and body sites
+  - Sufficient sequencing or measurement depth is available to support tiered analysis (each tier requires
+    a minimum data fraction)
   failure_modes:
-  - The synthetic standard does not span the full diversity of real samples, so calibration underestimates
-    bias for underrepresented sample types
-  - Assembly or analysis quality plateaus at a fixed depth regardless of additional sequencing, making
-    deeper sequencing unproductive
-  - Discovery rate of novel components lags behind known-component discovery due to fragmentary data,
-    so the catalogue remains incomplete for novel elements even at scale
-  - When the proportion of contaminating signal (e.g., host DNA) is extremely high at certain sites, the
-    effective data yield drops below the threshold needed for any tier to function
+  - If no known-composition reference standard can be constructed (e.g., the target diversity is unbounded
+    or unknown), calibration cannot proceed and inter-node biases remain unresolvable
+  - If node-specific biases are non-stationary (drift over time), a single-point calibration becomes stale
+    and requires repeated recalibration
+  - If the target population's diversity far exceeds the reference ensemble's coverage, the calibration
+    under-corrects for rare taxa or genes, leaving a long tail of uncharacterized signal
+  - Assembly-based tiers plateau at finite depth, so increasing input data beyond the plateau yields no
+    improvement in that tier's output quality
 sources:
 - id: PMC-3377744
   title: A framework for human microbiome research
@@ -188,34 +192,34 @@ breaks_obstacle:
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 7c0e3b3dbf5b
+  memory_snapshot_sha: eb249143d93d
   domain_engineer:
     role: eng-13
-    exec_on: eng-05
-    box: BoxB
-    port: '19005'
-    tok_s: 65.92
-  clarity_editor:
-    role: eng-08
-    exec_on: eng-00
-    box: BoxA
-  operator_normalizer:
-    role: eng-10
-    exec_on: eng-00
-    box: BoxA
-  intake_triage:
-    role: eng-11
-    exec_on: eng-05
-    box: BoxB
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-07
     box: BoxB
+    port: '19007'
+    tok_s: 65.27
+  clarity_editor:
+    role: eng-08
+    exec_on: eng-06
+    box: BoxB
+  operator_normalizer:
+    role: eng-10
+    exec_on: eng-06
+    box: BoxB
+  intake_triage:
+    role: eng-11
+    exec_on: eng-11
+    box: BoxC
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-19
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-16
+    box: BoxE
     score: 4
 ---
 

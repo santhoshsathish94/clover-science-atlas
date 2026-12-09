@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3377744",
   "md_path": "streams/biology-genetics/solved/2012-a-framework-for-human-microbiome-research-pmc-3377744.md",
-  "md_sha256": "c6a61cf605e192b742ebb174e498e240450603f6619f45467fb84260c2c24d3c",
+  "md_sha256": "502453949f2c540d5aefa2dbdde3b5e19300006368b5f31e607dd0e1b93591fe",
   "source_sha256": "45a936535c176cb045b1d8ec8203c926c8285ea9624b47778218161b40e541d3",
   "canonical_title": "A framework for human microbiome research",
   "canonical_year": 2012,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T10:18:23.751694+00:00"
+  "verified_at": "2026-12-09T10:20:35.496055+00:00"
 }
