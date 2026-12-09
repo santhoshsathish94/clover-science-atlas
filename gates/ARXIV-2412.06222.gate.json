@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2412.06222",
+  "md_path": "streams/economics/solved/2024-blotto-on-the-ballot-a-ballot-stuffing-blotto-game-arxiv-2412.06222.md",
+  "md_sha256": "a9acf022740e26b576ff6251394b69ed5e7f34b738b6b906226a5a49b7de51ed",
+  "source_sha256": "d33dd0269dbd4e3b3f17b1154c15a16042abba26962375514543bfc14daab371",
+  "canonical_title": "Blotto on the Ballot: A Ballot Stuffing Blotto Game",
+  "canonical_year": 2024,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:11:57.514409+00:00"
+}
