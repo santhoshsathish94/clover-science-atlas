@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3640850",
+  "md_path": "streams/neuroscience/solved/2012-reach-and-grasp-by-people-with-tetraplegia-using-a-neurally-controll-pmc-3640850.md",
+  "md_sha256": "919c9835071d35d873afa7e8586d38cc1aca32ee7155afdac5e90ad73cc287d8",
+  "source_sha256": "750973c98d6a2f7df727dc67293e1a4728300eb8320f79ea5ce4efffd8d2283e",
+  "canonical_title": "Reach and grasp by people with tetraplegia using a neurally controlled robotic arm",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:30.341768+00:00"
+}
