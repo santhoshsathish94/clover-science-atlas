@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2154010459",
   "md_path": "streams/computer-science/solved/2001-the-anatomy-of-the-grid-enabling-scalable-virtual-organizations-w2154010459.md",
-  "md_sha256": "9e937072725946d4585aca2f52d84a1a8c09bef7d330713481ceb8605ddc8b36",
+  "md_sha256": "1b465df22ceacc6d1a97090729a4b8b229309611c5a2fa8d33f08d9fb227ee1e",
   "source_sha256": "6dc1124c0d92733f70824bf8cdf9acbffd025d387b29a4b4d50cee07b8bcb6ea",
   "canonical_title": "The Anatomy of the Grid: Enabling Scalable Virtual Organizations",
   "canonical_year": 2001,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:33:44.043964+00:00"
+  "verified_at": "2026-12-09T04:33:44.043964+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0706.1678",
   "md_path": "streams/mathematics/solved/2007-nonequilibrium-steady-states-of-matrix-product-form-a-solver-s-guide-arxiv-0706.1678.md",
-  "md_sha256": "8dc851d88e29bb2f16a9041bc008d9489a0c2901be101a8c878b0edd0f6cb144",
+  "md_sha256": "6ca52b78d70b7858920df4a253f97ed0979201e97613815f369fad19173c9b06",
   "source_sha256": "f4df937e02180b1500cc89bdfc77dfb1f49b48c3bc8caab07a18f608f8f97111",
   "canonical_title": "Nonequilibrium steady states of matrix-product form: a solver's guide",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:07:15.416348+00:00"
+  "verified_at": "2026-12-09T04:07:15.416348+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

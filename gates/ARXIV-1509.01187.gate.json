@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1509.01187",
   "md_path": "streams/engineering/solved/2016-unmanned-aerial-vehicle-with-underlaid-device-to-device-communicatio-arxiv-1509.01187.md",
-  "md_sha256": "e9aab701d8b42c9791139a12e39911da9cdb6b39b4e3068ec7a5a55b116e2193",
+  "md_sha256": "5bd4856f0fd79873c06046ebe7ce9ba9ae4f00959313400e0fddb7db3ace8ade",
   "source_sha256": "0db842d48cff10830b7b1ba72bc214051776c55e4be4556a192ebd8ec91aed4b",
   "canonical_title": "Unmanned Aerial Vehicle With Underlaid Device-to-Device Communications: Performance and Tradeoffs",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:32:02.319685+00:00"
+  "verified_at": "2026-12-09T05:32:02.319685+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

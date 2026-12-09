@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2605.28952",
   "md_path": "streams/computer-science/solved/2026-optimal-rates-for-differentially-private-hypothesis-testing-with-e-v-arxiv-2605.28952.md",
-  "md_sha256": "be9fe318bc383b1b11576919814bf53cb02798a94ce522a670ef10a520c639ba",
+  "md_sha256": "6976ab790e55c9d921ca21df26b3955dbcac84997b2c1193fc1540a41dde5dd4",
   "source_sha256": "b5a6b9e1d19bcefdf2c668294e95c135a4b03f2f23fb8f5706e666f237dd93f6",
   "canonical_title": "Optimal Rates for Differentially Private Hypothesis Testing with E-values",
   "canonical_year": 2026,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:25:50.265727+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

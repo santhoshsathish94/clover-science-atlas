@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1810.05684",
   "md_path": "streams/mathematics/solved/2018-non-vanishing-of-theta-functions-and-sets-of-small-multiplicative-en-arxiv-1810.05684.md",
-  "md_sha256": "49e1312d00c75ef73253a775bcfb710cbc116e07d561906f310005bb151c3cef",
+  "md_sha256": "9e1bbfa1554a61b7811856253e617eb91ac2d1f5be274099a9ac86efcea94749",
   "source_sha256": "f2e821c42ffc81c8028b0ee65253aceb423c725c5b0e42508d83a16269bb203f",
   "canonical_title": "Non vanishing of theta functions and sets of small multiplicative energy",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:23:01.509998+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

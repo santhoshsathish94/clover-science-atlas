@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3945918",
   "md_path": "streams/chemistry/solved/2014-targeted-peptide-measurements-in-biology-and-medicine-best-practices-pmc-3945918.md",
-  "md_sha256": "a6cd3d17d65e575e6542a40661c2f9aa6c5f4541106232cbf8da8e8a122e2be5",
+  "md_sha256": "713574e0df6b95f4b96dc9b7955f237b3846ffee87c17d5793a6e9be32cc6d40",
   "source_sha256": "af6cb89f797e87e271701427ca3ace970585c96509944f61bf76dca39adb793c",
   "canonical_title": "Targeted Peptide Measurements in Biology and Medicine: Best Practices for Mass Spectrometry-based Assay Development Using a Fit-for-Purpose Approach",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:37:48.846264+00:00"
+  "verified_at": "2026-12-09T07:37:48.846264+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

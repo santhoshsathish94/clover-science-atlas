@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2845804",
   "md_path": "streams/neuroscience/solved/2010-the-role-of-the-right-inferior-frontal-gyrus-inhibition-and-attentio-pmc-2845804.md",
-  "md_sha256": "d2228b4618900e8c165b1091f82365f507e44dc905cad86562b82ce9a15c04d9",
+  "md_sha256": "dbda7ee9abf22656d5c8f6941971985a069c14688edd3caf11b1fef4fd057739",
   "source_sha256": "3578a9b49798535875c7e307b46e90a6498e7ad255f126f242ae997269410baf",
   "canonical_title": "The role of the right inferior frontal gyrus: inhibition and attentional control",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:13:38.194598+00:00"
+  "verified_at": "2026-12-09T06:13:38.194598+00:00",
+  "experimental_model": "observational_or_computational"
 }

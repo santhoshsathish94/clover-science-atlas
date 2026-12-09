@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4416404",
   "md_path": "streams/medicine/solved/2015-randomized-trial-of-peanut-consumption-in-infants-at-risk-for-peanut-pmc-4416404.md",
-  "md_sha256": "f2475a9a92f36ec8fdf098e878c1dea564547bbb16aae1941fa2cfc02db9417d",
+  "md_sha256": "d36f96c2b071dea57eb6f5671af630919bbf07ee53cee7dbd9436788a0ca8526",
   "source_sha256": "c5a6ccdad0823be0cc4412b5a9b755106d92868e2403402c9216a66b669d8c43",
   "canonical_title": "Randomized Trial of Peanut Consumption in Infants at Risk for Peanut Allergy",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:18:23.545208+00:00"
+  "verified_at": "2026-12-09T02:18:23.545208+00:00",
+  "experimental_model": "human_clinical"
 }

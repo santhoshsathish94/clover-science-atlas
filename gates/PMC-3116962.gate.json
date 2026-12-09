@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3116962",
   "md_path": "streams/neuroscience/solved/2011-mapping-the-moral-domain-pmc-3116962.md",
-  "md_sha256": "f3d977a0a5a16b2b71ef0720e2fe49416b0609763ab3fa8a669c8e4c4a301057",
+  "md_sha256": "fc94de3bb572e8bad53ba6da7743e1bfc4dbdc3530898b620ee06e43b7c09977",
   "source_sha256": "48a4a5a1c5002573409e9320be3760698a9e6d87ee65600ec3ab98f99a0d1076",
   "canonical_title": "Mapping the moral domain",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:09:49.739759+00:00"
+  "verified_at": "2026-12-09T07:09:49.739759+00:00",
+  "experimental_model": "observational_or_computational"
 }

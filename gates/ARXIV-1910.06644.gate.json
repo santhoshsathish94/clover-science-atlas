@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1910.06644",
   "md_path": "streams/chemistry/solved/2019-mechanical-transmission-of-rotational-motion-between-molecular-scale-arxiv-1910.06644.md",
-  "md_sha256": "f5b8147385fb90f08ba8e31bce63b61a6931e018e0e484e1e11106aa57db01c8",
+  "md_sha256": "1253d8a50a154ee061c8a746b2bceec789c7f223b84890b9de3415d63342417a",
   "source_sha256": "67c9c33d1ea567a4d3ed0d6dea8fbaaa19297c85e1140915f2bccf3b54166622",
   "canonical_title": "Mechanical transmission of rotational motion between molecular-scale gears",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:55:48.042197+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

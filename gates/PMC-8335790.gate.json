@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8335790",
   "md_path": "streams/engineering/solved/2010-reconstituting-organ-level-lung-functions-on-a-chip-pmc-8335790.md",
-  "md_sha256": "ef3eafc735e009fb2022c3afbb8499d4f2ed9c97728d33c01c4a8f53acab2f06",
+  "md_sha256": "daf5d2b37be6c7a469e3f1c542a9c0cfb27a679d702868114d70508ce47e7eca",
   "source_sha256": "ae341afa5c8c1e3eb8856232909e9b38e08266767a02f3216d53f45d839adb0b",
   "canonical_title": "Reconstituting Organ-Level Lung Functions on a Chip",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:08:32.926195+00:00"
+  "verified_at": "2026-12-09T06:08:32.926195+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

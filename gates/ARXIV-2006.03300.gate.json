@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2006.03300",
   "md_path": "streams/mathematics/solved/2020-the-values-of-zeta-functions-composed-by-the-hurwitz-and-periodic-ze-arxiv-2006.03300.md",
-  "md_sha256": "dd502fb26cdcc4f6f63291ab9c97cba48566a9b79c04806fc5777754c1fc83ef",
+  "md_sha256": "88340a581a1bca40ab17bb950257e994fb44ef545158dc4f5c6859a26257d198",
   "source_sha256": "15713c869f1342f35eef0116cb0c1d1b5cbabf852da24611c2bc8aeed97e4579",
   "canonical_title": "The values of zeta functions composed by the Hurwitz and periodic zeta functions at integers",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:08:13.205896+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

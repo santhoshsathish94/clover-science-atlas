@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6095740",
   "md_path": "streams/medicine/solved/2018-exosomal-pd-l1-contributes-to-immunosuppression-and-is-associated-wi-pmc-6095740.md",
-  "md_sha256": "78b94449c10ace2984be3321017b7d2f91a5c29c89dc725e16955a96b2408d9d",
+  "md_sha256": "3389e595b5ce2fcd51ef81d00449a6be56838b72fdf635454d0e0bfaeea82c30",
   "source_sha256": "dc6f1091062e225469547d04ba1d96ce78fc4b341346ab4dee97379895222a6a",
   "canonical_title": "Exosomal PD-L1 contributes to immunosuppression and is associated with anti-PD-1 response",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:27:42.082740+00:00"
+  "verified_at": "2026-12-09T07:27:42.082740+00:00",
+  "experimental_model": "human_clinical"
 }

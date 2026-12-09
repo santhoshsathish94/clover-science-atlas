@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4047116",
   "md_path": "streams/neuroscience/solved/2012-apolipoprotein-e-controls-cerebrovascular-integrity-via-cyclophilin-pmc-4047116.md",
-  "md_sha256": "cbd0548b43a7c2d84e299c53b8bc85297d449ce9789ce8bc998a0226a7838e67",
+  "md_sha256": "05a6599e6b1258fb8d4d2a088f862a3edef0b08383ebffb8512c9c5c68f2fa7d",
   "source_sha256": "f11a9cdcfc62886109458d2cb52a77c170e52ea658f6fec99d5122a43984a794",
   "canonical_title": "Apolipoprotein E controls cerebrovascular integrity via cyclophilin A",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:01:54.278071+00:00"
+  "verified_at": "2026-12-09T02:01:54.278071+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6323986",
   "md_path": "streams/medicine/solved/2018-string-v11-protein-protein-association-networks-with-increased-cover-pmc-6323986.md",
-  "md_sha256": "159c11363c1ac07e01e7f41513f953e99d936e1f1f195cb3257823f25b4c2056",
+  "md_sha256": "cabaee4b49438aaeaab4bdc1315e0cbcd5c8ad74a69d12dd41bd67d24826e9c7",
   "source_sha256": "533d5c9091d2357f960f87632fb7b5e68755947ed3e85e1af07481a697149694",
   "canonical_title": "STRING v11: protein\u2013protein association networks with increased coverage, supporting functional discovery in genome-wide experimental datasets",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:09:06.758991+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 408.93
+  "fwci": 408.93,
+  "experimental_model": "observational_or_computational"
 }

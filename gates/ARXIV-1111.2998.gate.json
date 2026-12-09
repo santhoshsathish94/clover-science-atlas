@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1111.2998",
   "md_path": "streams/biology-genetics/solved/2011-dna-sequence-correlations-shape-nonspecific-transcription-factor-dna-arxiv-1111.2998.md",
-  "md_sha256": "0f21a3d935004f121b428d554b8fe005760f3fb3a27900bd9302366af4f13df9",
+  "md_sha256": "8038e7c359fa9456f32d910de345ab423d650cbe5e388dfc727f8aca1d3e1804",
   "source_sha256": "a099deb0c1dc960699a20c575ed71a35997f744b674b6639f9dca2b3e28b1abc",
   "canonical_title": "DNA sequence correlations shape nonspecific transcription factor-DNA binding affinity",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:40:15.355143+00:00"
+  "verified_at": "2026-12-09T01:40:15.355143+00:00",
+  "experimental_model": "observational_or_computational"
 }

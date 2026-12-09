@@ -504,6 +504,11 @@ def compile_graph(repo_root: Path = REPO_ROOT, out_dir: Path = OUT_DIR, strict: 
         "graph_gate_sha256": graph_digest,
     }
     (out_dir / "manifest.build.json").write_text(json.dumps(manifest, indent=2), encoding="utf-8")
+    try:
+        import export_github_ledgers as EGL
+        EGL.export_all()
+    except Exception as _egl_e:
+        print(f"[ledger-export warn] {_egl_e}")
     return manifest
 
 

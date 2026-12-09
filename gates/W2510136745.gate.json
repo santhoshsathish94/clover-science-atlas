@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2510136745",
   "md_path": "streams/earth-climate/solved/2016-biodiversity-at-multiple-trophic-levels-is-needed-for-ecosystem-mult-w2510136745.md",
-  "md_sha256": "894704b531b84acc095ec1c5639200846d6718f67a77ca10414b389cdf4f11a7",
+  "md_sha256": "14b7a08d8fc6429e5bc7c5520902b3b72f63a006c55890101e5b910661d58e07",
   "source_sha256": "194fe4a4a02522409bf459348414e2d0f967662680a8a436f813951d0c5112c4",
   "canonical_title": "Biodiversity at multiple trophic levels is needed for ecosystem multifunctionality",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:24:02.789377+00:00"
+  "verified_at": "2026-12-09T07:24:02.789377+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

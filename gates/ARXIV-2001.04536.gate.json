@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2001.04536",
   "md_path": "streams/physics/solved/2021-understanding-and-mitigating-gradient-flow-pathologies-in-physics-in-arxiv-2001.04536.md",
-  "md_sha256": "9094aebab44e3a45d748ecc4f4bb76944ce22046439cbbc0c6a2a0f43ddf1ab1",
+  "md_sha256": "cf51f3703467a7529c056f2d7592fd38ec813fa6f5db5e329df1868563707b47",
   "source_sha256": "a43eb6bb22a80bae85d3406b93546e5c29c28b5e5e438c975b98ba2ae6e06214",
   "canonical_title": "Understanding and Mitigating Gradient Flow Pathologies in Physics-Informed Neural Networks",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:56:42.905699+00:00"
+  "verified_at": "2026-12-09T05:56:42.905699+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

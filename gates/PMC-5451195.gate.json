@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5451195",
   "md_path": "streams/materials/solved/2017-van-der-waals-engineering-of-ferromagnetic-semiconductor-heterostruc-pmc-5451195.md",
-  "md_sha256": "db1358e89ce990b737c0d42d3afbc0ca1cd5b9970277314804bd171801469796",
+  "md_sha256": "1a9cf959c506f0fa7252b1a7e43266ee547a55ff8af3af0f21fac0d724b17f07",
   "source_sha256": "fc27a561fe1782ac4f9375df8f89aeb08b4aacb8710790efb9a7db989b3505c9",
   "canonical_title": "Van der Waals engineering of ferromagnetic semiconductor heterostructures for spin and valleytronics",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:27:25.503691+00:00"
+  "verified_at": "2026-12-09T07:27:25.503691+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

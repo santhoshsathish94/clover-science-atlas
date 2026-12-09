@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2110.02755",
   "md_path": "streams/economics/solved/2021-gambits-theory-and-evidence-arxiv-2110.02755.md",
-  "md_sha256": "ed153971cd0e57f8ed3c8c308ba42b54cc63a45d75cb1c593db878b89be451ca",
+  "md_sha256": "25a6dd38f217350744c40578cbb6256885b69d93c4d21f4e08262bb2b3d15709",
   "source_sha256": "36bf247d746d6200a2588820e9fb842d5f4b20e5fa9cb1534c5281d7b6824420",
   "canonical_title": "Gambits: Theory and Evidence",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:22:57.562403+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

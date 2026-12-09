@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4834717",
   "md_path": "streams/medicine/solved/2010-phase-i-study-of-single-agent-anti-programmed-death-1-mdx-1106-in-re-pmc-4834717.md",
-  "md_sha256": "d61397ec7f638a576845d309622d90d0588edde23609c29204f8eca7d453a097",
+  "md_sha256": "e99ad0900d97649d2d94f3b87b2835b93cf78bf41c8669b1f7a6acd42d78b9dc",
   "source_sha256": "2139d4f6ded5472d5cb68dde577b1a4a7007bd78a38756206281d6e4e5d429f4",
   "canonical_title": "Phase I Study of Single-Agent Anti\u2013Programmed Death-1 (MDX-1106) in Refractory Solid Tumors: Safety, Clinical Activity, Pharmacodynamics, and Immunologic Correlates",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:24:50.994324+00:00"
+  "verified_at": "2026-12-09T07:24:50.994324+00:00",
+  "experimental_model": "human_clinical"
 }

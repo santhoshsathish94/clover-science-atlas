@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2743290",
   "md_path": "streams/biology-genetics/solved/2009-a-mechanism-linking-extra-centrosomes-to-chromosomal-instability-pmc-2743290.md",
-  "md_sha256": "e7d2b982ea118ff44492ae93905063ae9907c53d7bed61b2238a6365df239168",
+  "md_sha256": "6c9daa4f7df1fa0a58a2097d155c88ebe31a3cdabd5e3432ee37953e0be34aad",
   "source_sha256": "950ca0ef5e6b50b23bcca5ea7e55693c681eab88b5722c09b98c1428e9c8dbcd",
   "canonical_title": "A mechanism linking extra centrosomes to chromosomal instability",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:47:43.437031+00:00"
+  "verified_at": "2026-12-09T07:47:43.437031+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

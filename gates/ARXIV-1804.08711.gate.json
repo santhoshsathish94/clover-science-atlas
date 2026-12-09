@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1804.08711",
   "md_path": "streams/ai-solved-science/solved/2018-all-optical-machine-learning-using-diffractive-deep-neural-networks-arxiv-1804.08711.md",
-  "md_sha256": "d5674e74f9aec6bd571712bdf65e984d4e52c0e7fc2a8f17ae2ca0cd6879d91a",
+  "md_sha256": "8eb6517d6f6b382244b6db8f5d181abf2ae260dd06aef1380968d59b9a1f3e7e",
   "source_sha256": "db4675271d92ec7bc0a428c62cf00f8b978bea9c339ba1c7ed0ecc46c6ba80ff",
   "canonical_title": "All-optical machine learning using diffractive deep neural networks",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:22:34.355994+00:00"
+  "verified_at": "2026-12-09T06:22:34.355994+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

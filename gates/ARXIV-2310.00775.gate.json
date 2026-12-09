@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2310.00775",
   "md_path": "streams/engineering/solved/2023-multi-market-optimal-energy-storage-arbitrage-with-capacity-blocking-arxiv-2310.00775.md",
-  "md_sha256": "533720bb50345ed3ab23273872fa7f14c8436bbb9f6d82e169b7eac024dede65",
+  "md_sha256": "4f3273c2594ed4a12227291172e776a3eacd6d3e5906632a19df7a98cc76e49e",
   "source_sha256": "fda538acb8bf21f3a27249190e60480130f35473293a21a2f6679174dfcb8bc3",
   "canonical_title": "Multi-market Optimal Energy Storage Arbitrage with Capacity Blocking for Emergency Services",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:06:44.807691+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

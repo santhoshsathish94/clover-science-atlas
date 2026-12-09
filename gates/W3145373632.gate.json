@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3145373632",
   "md_path": "streams/earth-climate/solved/2021-risk-of-pesticide-pollution-at-the-global-scale-w3145373632.md",
-  "md_sha256": "88dda99b39edba1ff569e4f3fdad4e5e806dc38d17ff97847db07fc710b4b283",
+  "md_sha256": "54b5721ec61fb2559a2f5119b17882b736f78f8768c7173870bba44e770113a0",
   "source_sha256": "7724d46db1367d71cea53a21212d10573a026d065de887c2100e5d716fb01175",
   "canonical_title": "Risk of pesticide pollution at the global scale",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:31:27.099933+00:00"
+  "verified_at": "2026-12-09T02:31:27.099933+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1905.12497",
   "md_path": "streams/materials/solved/2019-extracting-the-dynamic-magnetic-contrast-in-time-resolved-x-ray-tran-arxiv-1905.12497.md",
-  "md_sha256": "ec9a3649bbf531071ff556ce4d1b52eb209ef2e456d02ed20ae3ad42aee7c1e1",
+  "md_sha256": "aa7cc3f3cc8b42ef8e266c331602892cafb835b48fc487f357bbc9d74b5c5618",
   "source_sha256": "88d23e4a7a98e9be7e5048d93064d6114e0e4b3a1b8d951aad33de1c47a857c6",
   "canonical_title": "Extracting the Dynamic Magnetic Contrast in Time-Resolved X-ray Transmission Microscopy",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:24:59.821084+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

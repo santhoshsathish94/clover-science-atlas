@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1994870116",
   "md_path": "streams/physics/solved/2014-advanced-virgo-a-second-generation-interferometric-gravitational-wav-w1994870116.md",
-  "md_sha256": "7292d5fff807a8c5c0fae863e09ad7a26c4566e1eb5db92e81d67686aa05812c",
+  "md_sha256": "c076cef19a77ad0e4b7d6e2cb36456eeb7eb41ddd7cf9412bda34305ee000244",
   "source_sha256": "98434e33e22432a9de14bd7fae84a834dbadb4ba23a1d93413510374e1a4f25a",
   "canonical_title": "Advanced Virgo: a second-generation interferometric gravitational wave detector",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:51:26.190561+00:00"
+  "verified_at": "2026-12-09T07:51:26.190561+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

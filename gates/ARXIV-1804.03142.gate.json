@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1804.03142",
   "md_path": "streams/computer-science/solved/2018-deeplabcut-markerless-pose-estimation-of-user-defined-body-parts-wit-arxiv-1804.03142.md",
-  "md_sha256": "dfafb32a616f45d056574fe3466635566a05b5c5a3fdd74392984a47331120a7",
+  "md_sha256": "9d33beb9c7929bb5e222024cd8e46bc2a279e1eead815708a142de904f8ca4e8",
   "source_sha256": "7484a2eccf996c267b350c287d2b0c6a962aaba9bb988eb22baece6f4908e632",
   "canonical_title": "DeepLabCut: markerless pose estimation of user-defined body parts with deep learning",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:12:54.347041+00:00"
+  "verified_at": "2026-12-09T07:12:54.347041+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

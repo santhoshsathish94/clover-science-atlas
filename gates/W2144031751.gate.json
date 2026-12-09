@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2144031751",
   "md_path": "streams/economics/solved/2009-real-time-measurement-of-business-conditions-w2144031751.md",
-  "md_sha256": "ec814715f7c06fabfcba38c55065bb7d4dd1dfdc3448a1e89dea48cd0a64e19b",
+  "md_sha256": "a7c3fff8ad720e3ad5a0bb658061eb2fddb547ed561cf83fffb7aa2b2970b8aa",
   "source_sha256": "547a5c3acea394cefafd3642acdeecd5932f6ab5147657fad620839f88be4284",
   "canonical_title": "Real-Time Measurement of Business Conditions",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:28:12.585134+00:00"
+  "verified_at": "2026-12-09T07:28:12.585134+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

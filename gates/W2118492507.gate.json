@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2118492507",
   "md_path": "streams/materials/solved/2005-experimental-observation-of-the-quantum-hall-effect-and-berry-s-phas-w2118492507.md",
-  "md_sha256": "6084e0e4fdd493da97cfcb716e524ce0bd9553f3333cd513142f8ad294a22a08",
+  "md_sha256": "9fc715abf0f0eb1b609c469a718c9f228f0a4a250e13962d03dfef05359ed353",
   "source_sha256": "77f43d3ec93234ec3043a602c182fbe63e146ca5afbb5457c3a87fd5c524d10a",
   "canonical_title": "Experimental observation of the quantum Hall effect and Berry's phase in graphene",
   "canonical_year": 2005,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:37:43.148393+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 183.65
+  "fwci": 183.65,
+  "experimental_model": "physical_or_computational_experiment"
 }

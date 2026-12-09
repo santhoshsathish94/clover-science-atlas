@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2305.10981",
   "md_path": "streams/chemistry/solved/2023-curvature-effects-in-interfacial-acidity-of-amphiphilic-vesicles-arxiv-2305.10981.md",
-  "md_sha256": "5f561f80fb6015b9c236b819ec998051d62c13f65e2af68a18c56b9b4755a22f",
+  "md_sha256": "ab6f5b637e9e783370d634954e876a7de2ea893efa45da183c5bfcd2b5f05f30",
   "source_sha256": "b76ab95b9f18692a5ba446d59431ed8b38490ac275238c82cfe9d12c292b1692",
   "canonical_title": "Curvature effects in interfacial acidity of amphiphilic vesicles",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:04:20.521062+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

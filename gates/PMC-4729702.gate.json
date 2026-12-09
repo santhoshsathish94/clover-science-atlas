@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4729702",
   "md_path": "streams/ai-solved-science/solved/2015-stacked-sparse-autoencoder-ssae-for-nuclei-detection-on-breast-cance-pmc-4729702.md",
-  "md_sha256": "5a90bd226da2feb5339bc33e522b6f7aecbdbb55f38ccb5a0c129eb92627640a",
+  "md_sha256": "801dfe79168de274d9b80e5a75179178774eff4b819413a0b483f2f173a0c352",
   "source_sha256": "340772e16084d46cebc4dec74cf6763303c60ad8095bc775bfe365d327d0f94f",
   "canonical_title": "Stacked Sparse Autoencoder (SSAE) for Nuclei Detection on Breast Cancer Histopathology Images",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:10:17.237079+00:00"
+  "verified_at": "2026-12-09T07:10:17.237079+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

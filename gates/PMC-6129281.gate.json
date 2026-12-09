@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6129281",
   "md_path": "streams/biology-genetics/solved/2018-fastp-an-ultra-fast-all-in-one-fastq-preprocessor-pmc-6129281.md",
-  "md_sha256": "5a0a66272976411fc549a8c8786092cfcd2d2d45d068cc0a1d133e300f3283de",
+  "md_sha256": "5944296332bdf5ed9157139d3aac352b64a6254e50cb86993c70b0a788df953f",
   "source_sha256": "86690e38bdc1b74f83a54f77fe744cfbd494ae8dac7dbc305fb6484a7ff32fd0",
   "canonical_title": "fastp: an ultra-fast all-in-one FASTQ preprocessor",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:12:11.253185+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9999,
-  "fwci": 172.71
+  "fwci": 172.71,
+  "experimental_model": "observational_or_computational"
 }

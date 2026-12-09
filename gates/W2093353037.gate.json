@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2093353037",
   "md_path": "streams/neuroscience/solved/1994-guided-search-2-0-a-revised-model-of-visual-search-w2093353037.md",
-  "md_sha256": "1a78d212876964f53fe257632181dbbbffa37f92e7e6618ee32483d821c5a7e6",
+  "md_sha256": "a5c20f1ba49567ee98c87ee807199fd4c069e3f7784aaeac92897ef4a0403bba",
   "source_sha256": "dc58da4fe5b0154f8d45a15118bfee57b03d87076f765a46eddffd55ba1e81f6",
   "canonical_title": "Guided Search 2.0 A revised model of visual search",
   "canonical_year": 1994,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:41:32.296614+00:00"
+  "verified_at": "2026-12-09T01:41:32.296614+00:00",
+  "experimental_model": "observational_or_computational"
 }

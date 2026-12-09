@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9844513",
   "md_path": "streams/medicine/solved/2022-relatlimab-and-nivolumab-versus-nivolumab-in-untreated-advanced-mela-pmc-9844513.md",
-  "md_sha256": "0e19dbaf29577bc82618bef2fa25281747289bc90931ec55c083bf86d41b61ab",
+  "md_sha256": "6b64b3a4cdad7e1d82a3c65622aa95dbdfdb51afda958f39014077be6e849376",
   "source_sha256": "69e4489df1de008f28ec981ca74980674d5611865fda8f36a1fda5434b08e3e4",
   "canonical_title": "Relatlimab and Nivolumab versus Nivolumab in Untreated Advanced Melanoma",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:06:07.742519+00:00"
+  "verified_at": "2026-12-09T06:06:07.742519+00:00",
+  "experimental_model": "human_clinical"
 }

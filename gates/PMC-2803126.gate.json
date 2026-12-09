@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2803126",
   "md_path": "streams/biology-genetics/solved/2009-molprobity-all-atom-structure-validation-for-macromolecular-crystall-pmc-2803126.md",
-  "md_sha256": "a908fdf050cd41072a58960225806886fdb89630d78ffec8997a98fff92e55f2",
+  "md_sha256": "7003b59d9ab418591eddcec1a466989882fc24c2919be56cce4caed6425e5c74",
   "source_sha256": "fcd7cf9d389129cde422aefca9976db04ed58dd133179adeeecad74163787f78",
   "canonical_title": "MolProbity: all-atom structure validation for macromolecular crystallography",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:47:20.079718+00:00"
+  "verified_at": "2026-12-09T01:47:20.079718+00:00",
+  "experimental_model": "observational_or_computational"
 }

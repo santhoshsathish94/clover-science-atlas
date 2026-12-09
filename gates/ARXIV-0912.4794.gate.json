@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0912.4794",
   "md_path": "streams/materials/solved/2009-ultrafast-graphene-photodetector-arxiv-0912.4794.md",
-  "md_sha256": "d47438ac08cf8484ff7b06d78da61e4eb381bb93a7db2e90ed015f34f78f9a80",
+  "md_sha256": "a746bd6a09974c3fc66c3a78eb8f2edf72bb004e1364670d1b0b35dbc188c7fa",
   "source_sha256": "736230be22859decea668cc36e96a51dacd8de6e56e211e128a5d278980ef111",
   "canonical_title": "Ultrafast graphene photodetector",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:47:34.676062+00:00"
+  "verified_at": "2026-12-09T07:47:34.676062+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

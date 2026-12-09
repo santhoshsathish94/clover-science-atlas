@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3080319602",
   "md_path": "streams/earth-climate/solved/2020-reconstructing-three-decades-of-land-use-and-land-cover-changes-in-b-w3080319602.md",
-  "md_sha256": "5240c205b12dda37e1f816be072068cdd718d4550cbc7290a9536486db7783e1",
+  "md_sha256": "f937088710ff880e91e0f3f38263b06654e7e02713a11de964e5651fce9fbb28",
   "source_sha256": "33be076faae419bb289c0c8ea3c62aa86dff5de79e99f8fabd70624c999f2866",
   "canonical_title": "Reconstructing Three Decades of Land Use and Land Cover Changes in Brazilian Biomes with Landsat Archive and Earth Engine",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:02:35.936041+00:00"
+  "verified_at": "2026-12-09T02:02:35.936041+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

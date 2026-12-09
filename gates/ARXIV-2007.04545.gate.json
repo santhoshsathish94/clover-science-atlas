@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2007.04545",
   "md_path": "streams/physics/solved/2020-adjoint-optimized-nanoscale-light-extractor-for-nitrogen-vacancy-cen-arxiv-2007.04545.md",
-  "md_sha256": "5acbd8520d46b19684fef9e9ac09cedd4812e0e6a9d44a0b7eacc88315ef956b",
+  "md_sha256": "31245cb0fd71c9b63f2a14a174ca440662cda77624ae03d864a45ea9c7d0f09f",
   "source_sha256": "1702ac538e45dc8ebafcd19b908bba273b754a17c220831fa0089a3ae8d6cc66",
   "canonical_title": "Adjoint-optimized nanoscale light extractor for nitrogen-vacancy centers in diamond",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:07:41.306918+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

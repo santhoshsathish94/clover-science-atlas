@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1809.06467",
   "md_path": "streams/earth-climate/solved/2018-atmospheric-variability-driven-by-radiative-cloud-feedback-in-brown-arxiv-1809.06467.md",
-  "md_sha256": "c441d05f337fe4ff1be727b1633119672b438fc4a82c93b74ed220afc663a933",
+  "md_sha256": "984b2a5626be83537282a0fa907122baacc0709d3e3a097c9118f7ce88d13247",
   "source_sha256": "fcfa67b9fb1cd543ca1351ac05cacf0e68a52c8e7113ea2db1d3473ff6ed049b",
   "canonical_title": "Atmospheric variability driven by radiative cloud feedback in brown dwarfs and directly imaged extrasolar giant planets",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:45:31.757448+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

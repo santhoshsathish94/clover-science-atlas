@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7456150",
   "md_path": "streams/earth-climate/solved/2020-large-stocks-of-peatland-carbon-and-nitrogen-are-vulnerable-to-perma-pmc-7456150.md",
-  "md_sha256": "642f9c57c0bc8fe2b828b9e7e70c6c124e8a6a8f967f12ae4120fae02d7d9c72",
+  "md_sha256": "f0c1232c36c3a7168f4899fd71802117978bac6414cb7e8ce36066b061d886b5",
   "source_sha256": "71bce9cde8a943135adf1242389373c8793d2c97c88a8627ea074bf2ad5fc392",
   "canonical_title": "Large stocks of peatland carbon and nitrogen are vulnerable to permafrost thaw",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:35:14.997893+00:00"
+  "verified_at": "2026-12-09T05:35:14.997893+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4786850",
   "md_path": "streams/engineering/solved/2016-three-dimensional-printing-of-continuous-fiber-composites-by-in-nozz-pmc-4786850.md",
-  "md_sha256": "c466e2a4e4558c0c6e85cd52a9018b05e606ccc21540f3556c107764d0b3cdcf",
+  "md_sha256": "89574e3ea56ed6552736ce5275d5b5b0fc8b6d689739f7c270f4afc556f8bc8d",
   "source_sha256": "9f306e6aca4f340552f42b8bdf08f46b879e9a0e069cd18a1d2f391ca7501956",
   "canonical_title": "Three-dimensional printing of continuous-fiber composites by in-nozzle impregnation",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:51:34.390322+00:00"
+  "verified_at": "2026-12-09T07:51:34.390322+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

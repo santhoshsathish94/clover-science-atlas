@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3038120",
   "md_path": "streams/chemistry/solved/2009-formation-of-arf-from-lpdar-f-catalytic-conversion-of-aryl-triflates-pmc-3038120.md",
-  "md_sha256": "7a873e94810dd4fa1b73089f0f0bd421bb5e36bda59d8201d006d5eb36576e5d",
+  "md_sha256": "8eefbd358f64af0ab9d2227249403f0559b485a2eeb89d15d9035a9342da8284",
   "source_sha256": "bdf79159c4cf0404cbace58b499858283fcfafe4feb89b55f692db290dd4e750",
   "canonical_title": "Formation of ArF from LPdAr(F): Catalytic Conversion of Aryl Triflates to Aryl Fluorides",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:20:55.066083+00:00"
+  "verified_at": "2026-12-09T07:20:55.066083+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3817409",
   "md_path": "streams/neuroscience/solved/2013-cerebral-organoids-model-human-brain-development-and-microcephaly-pmc-3817409.md",
-  "md_sha256": "7bde22c83eac6596ccf5d32d7b89e85927d50d27e348ad9e82f3e19c7ace99e5",
+  "md_sha256": "6ff3a015aa53c3aeb3728857f8b0baf9de5a6eebad8c18958175d72e41f943a3",
   "source_sha256": "fd0f720fd0e3cc9618827efc13929cbe52d446375d5e02c748a5f3a16c4a03a7",
   "canonical_title": "Cerebral organoids model human brain development and microcephaly",
   "canonical_year": 2013,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:15:36.380643+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 51.26
+  "fwci": 51.26,
+  "experimental_model": "animal_in_vivo"
 }

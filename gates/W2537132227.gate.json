@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2537132227",
   "md_path": "streams/earth-climate/solved/2017-global-anthropogenic-emissions-of-particulate-matter-including-black-w2537132227.md",
-  "md_sha256": "766f572b517d51595646ef21740315efc4deac0360dc8991e68a7098e53cde6f",
+  "md_sha256": "229ccf82409be00cb73b3e420205f65a0ce0f937a840ac37279a6b54400898dc",
   "source_sha256": "1808ebf0d31371a854342f04694ba908935d1473f1cf2dd27ac012bdd65a534e",
   "canonical_title": "Global anthropogenic emissions of particulate matter including black carbon",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:26:37.091492+00:00"
+  "verified_at": "2026-12-09T06:26:37.091492+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

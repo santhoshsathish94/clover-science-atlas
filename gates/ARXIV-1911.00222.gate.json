@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1911.00222",
   "md_path": "streams/ai-solved-science/solved/2020-federated-learning-with-differential-privacy-algorithms-and-performa-arxiv-1911.00222.md",
-  "md_sha256": "039e8592a319b53665d65dc10de1a7d820403a6d97047959663b53dfc4de1fad",
+  "md_sha256": "aaa88e99ca37a82c9b4489fe33386f035fa6d48d62b1b3e089dbaf94b8fc64f3",
   "source_sha256": "7831922066c3d40a964b206116a085fab4bacd8acb08070ed3ae85e3df214fcf",
   "canonical_title": "Federated Learning With Differential Privacy: Algorithms and Performance Analysis",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:15:48.498752+00:00"
+  "verified_at": "2026-12-09T06:15:48.498752+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

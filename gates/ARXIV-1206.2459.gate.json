@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1206.2459",
   "md_path": "streams/physics/solved/2014-r-nyi-divergence-and-kullback-leibler-divergence-arxiv-1206.2459.md",
-  "md_sha256": "4c0281902cbe3c0415cac32b849b94cfab1da1c897361a2c4c0aea8c58d0b727",
+  "md_sha256": "ae653034828b5d8ce7cd8fabf50d86b3c099107e167799c880b25007ad1e2d1b",
   "source_sha256": "4682c5abf9657f41101ca270229855781fb46aa36481a1cb4f2137bd2a6ba3e0",
   "canonical_title": "R\u00e9nyi Divergence and Kullback-Leibler Divergence",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:16:49.704706+00:00"
+  "verified_at": "2026-12-09T07:16:49.704706+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

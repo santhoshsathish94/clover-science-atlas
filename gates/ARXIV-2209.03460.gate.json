@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2209.03460",
   "md_path": "streams/materials/solved/2022-ferro-rotational-domain-walls-revealed-by-electric-quadrupole-second-arxiv-2209.03460.md",
-  "md_sha256": "1b93e0526c466d383ae53a0c82b6f4a2855c3ca88ec9008391e6cbb0f4e1e276",
+  "md_sha256": "40cce958d6214a05ceedb8a53ddf29489cc5b531192693c3153006f46fc79790",
   "source_sha256": "519ae5244228b7bba77bde31dff49a1da0410b617e9c7f200e960e67bc7f7908",
   "canonical_title": "Ferro-rotational domain walls revealed by electric quadrupole second harmonic generation microscopy",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:14:11.464522+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

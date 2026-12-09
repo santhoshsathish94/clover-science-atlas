@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4544059",
   "md_path": "streams/engineering/solved/2015-high-quality-bulk-hybrid-perovskite-single-crystals-within-minutes-b-pmc-4544059.md",
-  "md_sha256": "581f9c5f8cbdb0ed04446fed0499665e905cfddc235581fdefce0b9581e883b4",
+  "md_sha256": "42a7a249f811df3804edd87bbe761e2f7ac97955413ca94ebbd3f194da48dd50",
   "source_sha256": "9e21111a6794ce7f6e4523d1969500863f80b1783154df9cfa0e0870c49494fd",
   "canonical_title": "High-quality bulk hybrid perovskite single crystals within minutes by inverse temperature crystallization",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:25:49.244197+00:00"
+  "verified_at": "2026-12-09T07:25:49.244197+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

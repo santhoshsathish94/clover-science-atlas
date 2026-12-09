@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3811142",
   "md_path": "streams/neuroscience/solved/2012-an-improved-framework-for-confound-regression-and-filtering-for-cont-pmc-3811142.md",
-  "md_sha256": "67f1398c68fd1feb8ae5402bd3652ec9e8aa36dbde8948452df26c698365e9ff",
+  "md_sha256": "8b9e8daf9012e37bda470e016ce65bce6668cae878d1296812ab591738f7ce38",
   "source_sha256": "5a7f1b2fbf9bd921bc843c49d13ed32d47ea5ce95e1a7e5c4fe10834f5257e41",
   "canonical_title": "An improved framework for confound regression and filtering for control of motion artifact in the preprocessing of resting-state functional connectivity data",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:48:13.587450+00:00"
+  "verified_at": "2026-12-09T06:48:13.587450+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5505565",
   "md_path": "streams/neuroscience/solved/2016-amyloid-peptide-protects-against-microbial-infection-in-mouse-and-wo-pmc-5505565.md",
-  "md_sha256": "46321599169680860c106e81b00f388497ae938b598767dcb40ccec377753a82",
+  "md_sha256": "b348fc6f6d249c11f8a31b3e6c1bca70b8e8c37ab296ed3c7875801ef6de251b",
   "source_sha256": "ca194bbb2f8c9ab070e70c9bd9bb6ed2eb5a814d4b3a10da4caad0a0e46fe462",
   "canonical_title": "Amyloid-\u03b2 peptide protects against microbial infection in mouse and worm models of Alzheimer\u2019s disease",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:08:51.883157+00:00"
+  "verified_at": "2026-12-09T02:08:51.883157+00:00",
+  "experimental_model": "animal_in_vivo"
 }

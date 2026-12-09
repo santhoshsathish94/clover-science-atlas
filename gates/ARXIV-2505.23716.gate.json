@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2505.23716",
   "md_path": "streams/computer-science/solved/2025-anysplat-feed-forward-3d-gaussian-splatting-from-unconstrained-views-arxiv-2505.23716.md",
-  "md_sha256": "31af35d508de4d632da6d1770737cc1f015b8f89eb3734565adaf31a8142b25d",
+  "md_sha256": "4bdc8217872b0efa6bf2562c5a3d4435b2180d8f32cf935333b483a3efc4c174",
   "source_sha256": "f3ac187c1b1a097f533467fd0043d0d2579b0b87d96287d07809a00be79f8038",
   "canonical_title": "AnySplat: Feed-forward 3D Gaussian Splatting from Unconstrained Views",
   "canonical_year": 2025,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:06:46.500435+00:00"
+  "verified_at": "2026-12-09T07:06:46.500435+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

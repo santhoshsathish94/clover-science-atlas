@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2110999179",
   "md_path": "streams/physics/solved/2014-the-automated-computation-of-tree-level-and-next-to-leading-order-di-w2110999179.md",
-  "md_sha256": "f3fdf7834e63e719e31ebeb998fdb1119fad9445457dbc0a79e4791ffb849af4",
+  "md_sha256": "05e82e57e0ba41532fb537bbf018e25de23e541934ddef229c01486ca661a5b7",
   "source_sha256": "1177667b0ac8bf6e035ee38e7a1c9c2bc097bff56730ed8ffe4a9f61a26e4d3c",
   "canonical_title": "The automated computation of tree-level and next-to-leading order differential cross sections, and their matching to parton shower simulations",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:31:30.245955+00:00"
+  "verified_at": "2026-12-09T02:31:30.245955+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

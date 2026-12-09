@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2090349830",
   "md_path": "streams/earth-climate/solved/2001-arsenic-contamination-of-groundwater-and-drinking-water-in-vietnam-a-w2090349830.md",
-  "md_sha256": "9b1c26da151c3a3064e0dcc30782bc03fc5c444c1579031c3c5fcf7cfa81299b",
+  "md_sha256": "128c37273eee8d4c5018e827b80b08b28c14f3fbf28084351d7b1ac3660df833",
   "source_sha256": "32a5ab82c70dd6e16f9e1d1ff476af2d41701bd5615d0c8a525836d316e019e6",
   "canonical_title": "Arsenic Contamination of Groundwater and Drinking Water in Vietnam: A Human Health Threat",
   "canonical_year": 2001,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:45:39.151883+00:00"
+  "verified_at": "2026-12-09T07:45:39.151883+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1608.03981",
   "md_path": "streams/computer-science/solved/2017-beyond-a-gaussian-denoiser-residual-learning-of-deep-cnn-for-image-d-arxiv-1608.03981.md",
-  "md_sha256": "9b6b9c4bb0d8d9678ace03c8c16aae5f5135abf6ab7809e6b8c3f42bc192a8a5",
+  "md_sha256": "8c9a7955600e4acb62b6e8d475858392f547a3c27f61c5b4ae3c1d106da95705",
   "source_sha256": "d1fb59f11b422b54186cd9904901aecb172266d6c6ddd515f3145d4418a44155",
   "canonical_title": "Beyond a Gaussian Denoiser: Residual Learning of Deep CNN for Image Denoising",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:30:18.183022+00:00"
+  "verified_at": "2026-12-09T06:30:18.183022+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

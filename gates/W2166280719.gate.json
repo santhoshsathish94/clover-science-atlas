@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2166280719",
   "md_path": "streams/ai-solved-science/solved/1992-fuzzy-artmap-a-neural-network-architecture-for-incremental-supervise-w2166280719.md",
-  "md_sha256": "81407b71406da806c36016b6b5a4d88bd5ad1c3c569a4b39f506d25f4eb124bb",
+  "md_sha256": "dcd73b7d57c2206ce7fc6eb9b7b38efb7f196b0370df8c97c2f203d04259787c",
   "source_sha256": "cc805e4623b9afff95e45e2e1d58bcf13ca83c1857c899a181f3cfdf7cfb4be6",
   "canonical_title": "Fuzzy ARTMAP: A neural network architecture for incremental supervised learning of analog multidimensional maps",
   "canonical_year": 1992,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:38:06.231719+00:00"
+  "verified_at": "2026-12-09T06:38:06.231719+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

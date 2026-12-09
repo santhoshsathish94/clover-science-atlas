@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5889714",
   "md_path": "streams/biology-genetics/solved/2018-nanopore-sequencing-and-assembly-of-a-human-genome-with-ultra-long-r-pmc-5889714.md",
-  "md_sha256": "5d14d6e710bc33e13de31d637262561e1cd109956924d68938fc4d7113d0f39f",
+  "md_sha256": "aa77ce064f0f55f3d6a3a094a28081d5f06189f2266ad2ed21526296bda71594",
   "source_sha256": "c1056c520ff59c66f9a2b229f6b3d7710f9adc7a2be6823a5012c2e4d8a035b7",
   "canonical_title": "Nanopore sequencing and assembly of a human genome with ultra-long reads",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:49:49.561105+00:00"
+  "verified_at": "2026-12-09T07:49:49.561105+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

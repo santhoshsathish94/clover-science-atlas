@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2193503481",
   "md_path": "streams/earth-climate/solved/2016-overview-of-the-coupled-model-intercomparison-project-phase-6-cmip6-w2193503481.md",
-  "md_sha256": "e60cd871379752b730abc4bc21800ccd771be2a0df45487952d5d9fb81eb9a89",
+  "md_sha256": "bde2afe493a5482798d097f12ba31141eddb2a78ba4d03aac21691e4c37856aa",
   "source_sha256": "585770f95a8e5b59e78cca081d051ee2f05925ce4f931d16fca50c3fbe01721d",
   "canonical_title": "Overview of the Coupled Model Intercomparison Project Phase 6 (CMIP6) experimental design and organization",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:41:10.092328+00:00"
+  "verified_at": "2026-12-09T01:41:10.092328+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

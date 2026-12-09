@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2304.00093",
   "md_path": "streams/physics/solved/2023-dicke-superradiance-in-ordered-arrays-of-multilevel-atoms-arxiv-2304.00093.md",
-  "md_sha256": "554adab5f461a13ccfc85b85880396bd9378caabeaea0218b334efaf4dcc2980",
+  "md_sha256": "bb3568635ad0b0d7cebf63d5f49c75dba882b08e86e8fdc1e1388f504bc8028d",
   "source_sha256": "782ca66b74db657797a4c4aaf910f6518f93c8ca0a68d1b109e9a1f55ebcdd94",
   "canonical_title": "Dicke superradiance in ordered arrays of multilevel atoms",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:52:07.088018+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

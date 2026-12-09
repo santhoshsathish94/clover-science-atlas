@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3272464",
   "md_path": "streams/biology-genetics/solved/2012-differential-oestrogen-receptor-binding-is-associated-with-clinical-pmc-3272464.md",
-  "md_sha256": "e43c48d7bebbcffd79a2721617677af7f710386d3d884d24c0d3400915a6a580",
+  "md_sha256": "0cc416dda3e52bc759d98e8b25e0ee28e0c9c54ffdd8dc9759a2fb36617da283",
   "source_sha256": "58c61dce0d22b1110a2ae4392629240f67df4f72797aba2764f59f283a825aec",
   "canonical_title": "Differential oestrogen receptor binding is associated with clinical outcome in breast cancer",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:25:15.565066+00:00"
+  "verified_at": "2026-12-09T02:25:15.565066+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

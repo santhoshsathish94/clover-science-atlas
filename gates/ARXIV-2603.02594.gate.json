@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2603.02594",
   "md_path": "streams/computer-science/solved/2026-low-degree-method-fails-to-predict-robust-subspace-recovery-arxiv-2603.02594.md",
-  "md_sha256": "de5628274210cdbc3e92be53186db5c2f5e756b72c5128c040d426fa71e0e27d",
+  "md_sha256": "5127b420cf59c1796f1d62bd2a4e8c17aafd82305831d1cd15d433f9716e938a",
   "source_sha256": "d13be5f231e98973858e6f2e6053e49a6760ee0583decfadd475eabb705c3053",
   "canonical_title": "Low-Degree Method Fails to Predict Robust Subspace Recovery",
   "canonical_year": 2026,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:35:20.606919+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

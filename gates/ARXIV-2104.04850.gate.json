@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2104.04850",
   "md_path": "streams/mathematics/solved/2021-lower-tails-via-relative-entropy-arxiv-2104.04850.md",
-  "md_sha256": "0cdfe3cf5630be59966a0934820e420239514fc840ed61385a8870f66a338054",
+  "md_sha256": "800500320218ce05232d7fd093383871541b313810b09d7061cb8339e6a1cb9a",
   "source_sha256": "fdc6ea46b9d3ec210463a6b2262a3861e046a0c0596176ef967eadbe8c3400f4",
   "canonical_title": "Lower tails via relative entropy",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:23:10.223860+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

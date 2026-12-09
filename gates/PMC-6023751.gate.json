@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6023751",
   "md_path": "streams/neuroscience/solved/2018-apoe4-causes-widespread-molecular-and-cellular-alterations-associate-pmc-6023751.md",
-  "md_sha256": "7352cbdb1abcbaeb618d433bc8714e7c9537b6c58178deda415802bd9a5c8b8d",
+  "md_sha256": "2aef7a6789ee3f5973f7bce153c87b87449db2764cdd385777a3cff7cbc03781",
   "source_sha256": "48ab2cec3d28b06c6df38893d4e62b8063a6918fb20fb2c802085b964e06b7a0",
   "canonical_title": "APOE4 Causes Widespread Molecular and Cellular Alterations Associated with Alzheimer\u2019s Disease Phenotypes in Human iPSC-Derived Brain Cell Types",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:16:59.186611+00:00"
+  "verified_at": "2026-12-09T07:16:59.186611+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

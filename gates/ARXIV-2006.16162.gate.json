@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2006.16162",
   "md_path": "streams/earth-climate/solved/2020-a-didactic-approach-to-the-machine-learning-application-to-weather-f-arxiv-2006.16162.md",
-  "md_sha256": "2aa9941b732502497b32696061c34ea61e0eb42dfe5bca41b3ec4c8e4163da91",
+  "md_sha256": "47d03900655d7e9ee8b74cdf929b40226c534909ffc878b0ef40e9c6c0909fdb",
   "source_sha256": "f9ecc6593052b03b12936eb8d1956bb4390033e5a28f5fbc6faf9f79356b20a5",
   "canonical_title": "A didactic approach to the Machine Learning application to weather forecast",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:10:25.205676+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

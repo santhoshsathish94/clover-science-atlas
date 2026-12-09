@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W4310135808",
   "md_path": "streams/materials/solved/2022-a-universal-graph-deep-learning-interatomic-potential-for-the-period-w4310135808.md",
-  "md_sha256": "dcd8cc14993ada0cac02c1746e047e439dacc80cc13fdc2212e7307bd7a8c48b",
+  "md_sha256": "46df4d4556c38997910e3411e9f2533e04f3c6adc2aa59a17dc8ebe01ef68af4",
   "source_sha256": "0da4de2208bc1642fb7aaa60bf933eef4443686f6e8f71769a1bcf3e882ddc7e",
   "canonical_title": "A universal graph deep learning interatomic potential for the periodic table",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:31:23.567333+00:00"
+  "verified_at": "2026-12-09T04:31:23.567333+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

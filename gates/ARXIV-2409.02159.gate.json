@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2409.02159",
   "md_path": "streams/mathematics/solved/2026-generalized-tube-algebras-symmetry-resolved-partition-functions-and-arxiv-2409.02159.md",
-  "md_sha256": "d6ae277bb0c51d97994a16f259d25635d5d5ed3b42ba81e9a0f63284acb19c29",
+  "md_sha256": "c90f86f986066eeb5696f6545ceb2324b488dc16d0308e3433b424fcca56cfd1",
   "source_sha256": "ea533df555463f82bfe9ac28a9e1895f28c3d42d837c2bb156895fe5cc8ecf83",
   "canonical_title": "Generalized Tube Algebras, Symmetry-Resolved Partition Functions, and Twisted Boundary States",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:53:01.766203+00:00"
+  "verified_at": "2026-12-09T01:53:01.766203+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

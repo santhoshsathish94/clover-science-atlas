@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5552202",
   "md_path": "streams/neuroscience/solved/2017-cryo-em-structures-of-tau-filaments-from-alzheimer-s-disease-pmc-5552202.md",
-  "md_sha256": "fe9ceca0fc157b0cd8539693a5285eabfad17841ec9d07fd2b164305c558dcff",
+  "md_sha256": "6adc73cf58c8961d4eeb28b1063be675ff08e8231d37910ae983085d4274bf30",
   "source_sha256": "8c1c44251c7cd7ab8d61cf76087eda01ab76cbda93b166bc0f18607763a8bc0a",
   "canonical_title": "Cryo-EM structures of tau filaments from Alzheimer\u2019s disease",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:28.961726+00:00"
+  "verified_at": "2026-12-09T01:51:28.961726+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2303.09521",
   "md_path": "streams/mathematics/solved/2026-an-exponential-improvement-for-diagonal-ramsey-arxiv-2303.09521.md",
-  "md_sha256": "b07f8bee10df8ff153479890218aeca40ed6c130925fb51dbe907ae923428a81",
+  "md_sha256": "cf77e3c158d94f1e1e8d034d22d49d3a800d129f395963987327e949ce1b3ef0",
   "source_sha256": "a4d88119381d65fb342f78d12a7b192a24de53304cdba4e7e3c96c361eef3612",
   "canonical_title": "An exponential improvement for diagonal Ramsey",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:45:02.572933+00:00"
+  "verified_at": "2026-12-09T01:45:02.572933+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

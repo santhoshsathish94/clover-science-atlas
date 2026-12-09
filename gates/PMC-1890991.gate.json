@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-1890991",
   "md_path": "streams/earth-climate/solved/2007-bold-the-barcode-of-life-data-system-http-www-barcodinglife-org-pmc-1890991.md",
-  "md_sha256": "1a4cd3fcb57668efdfa297400da7a9020295a01468eaf7fbc550cd71a7961947",
+  "md_sha256": "02c5369780bdcc38b917ab777d8aeb6bde710880fe71ba2fefb7890cf18535d8",
   "source_sha256": "799691c82b8bb03dc777a40fadad60cdb8e61df771ad5aa2c857fbaa179ab5db",
   "canonical_title": "bold: The Barcode of Life Data System (http://www.barcodinglife.org)",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:17:10.415737+00:00"
+  "verified_at": "2026-12-09T02:17:10.415737+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

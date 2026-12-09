@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2149530077",
   "md_path": "streams/economics/solved/2007-understanding-the-effects-of-government-spending-on-consumption-w2149530077.md",
-  "md_sha256": "c408f735aa8cff37a5417c44fc7dbfb144c33b8844f6b138263d4f1c73b08a04",
+  "md_sha256": "878714c491e46a9fe91e97ceda93be5a2c78812cfd03f563a97698401862cb09",
   "source_sha256": "5ade078fd2fd65aeba4f45a26071288039ef7bcd9e24914fa852506a510e2b0d",
   "canonical_title": "Understanding the Effects of Government Spending on Consumption",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:49:38.283266+00:00"
+  "verified_at": "2026-12-09T05:49:38.283266+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

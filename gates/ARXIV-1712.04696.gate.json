@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1712.04696",
   "md_path": "streams/engineering/solved/2018-maximizing-and-stabilizing-luminescence-from-halide-perovskites-with-arxiv-1712.04696.md",
-  "md_sha256": "4586105bb1500c951305348dd642842c2e8c1326bfc9e3834c1f482381fbbe4c",
+  "md_sha256": "85c5754838c4a1b6b0b5437213403185afabb15d1ee79a393886092671357d4d",
   "source_sha256": "2314cd2a099d5f2e242d628115513db285cad0d61675413ff9efd1d25c21968a",
   "canonical_title": "Maximizing and stabilizing luminescence from halide perovskites with potassium passivation",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:35:14.999011+00:00"
+  "verified_at": "2026-12-09T05:35:14.999011+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

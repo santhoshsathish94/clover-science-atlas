@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2128551987",
   "md_path": "streams/biology-genetics/solved/2011-global-quantification-of-mammalian-gene-expression-control-w2128551987.md",
-  "md_sha256": "ea0469b1f2d83a183cdccc7db9f5746d114eb4cee22b50fad892593d950ffe52",
+  "md_sha256": "74330f332138466e89e42a5d8755699c53060f5560735a0f226ad402fa313dc3",
   "source_sha256": "ccab9e22143e47f3d2f4181ab5a04da44454737f2aea89e9b41a14e1216ff493",
   "canonical_title": "Global quantification of mammalian gene expression control",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:59:36.382197+00:00"
+  "verified_at": "2026-12-09T05:59:36.382197+00:00",
+  "experimental_model": "observational_or_computational"
 }

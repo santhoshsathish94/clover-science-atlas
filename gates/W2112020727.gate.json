@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2112020727",
   "md_path": "streams/computer-science/solved/2006-local-features-and-kernels-for-classification-of-texture-and-object-w2112020727.md",
-  "md_sha256": "766d0ee7f0e118e20f2b23cd3b2ae853cd3fbc1b388adeb7f2d782a672d95f93",
+  "md_sha256": "2dd0f86c4e2c174b7f175ffc0edb9c547146ece2ceb93fc92a449a395edcca5a",
   "source_sha256": "ad758cb1d8a4185b7fbe8efe3da8922aa46fe838c6d62a7b4db4212d72085934",
   "canonical_title": "Local Features and Kernels for Classification of Texture and Object Categories: A Comprehensive Study",
   "canonical_year": 2006,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:44:50.064878+00:00"
+  "verified_at": "2026-12-09T03:44:50.064878+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

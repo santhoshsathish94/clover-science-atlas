@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1510.04342",
   "md_path": "streams/mathematics/solved/2018-estimation-and-inference-of-heterogeneous-treatment-effects-using-ra-arxiv-1510.04342.md",
-  "md_sha256": "52b397b40a13507f8f28a594e118a94b4063f8548158379cd1641bcf2734e9ac",
+  "md_sha256": "cda676bcfb2e3aeb449cfde25afa0b5d74a804260b3111c53d20158bbfb7ea83",
   "source_sha256": "61a8deb1ef8794b0410230db2fa0ebc173e856d56643d4da04b0239de4500c14",
   "canonical_title": "Estimation and Inference of Heterogeneous Treatment Effects using Random Forests",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:28:08.328860+00:00"
+  "verified_at": "2026-12-09T02:28:08.328860+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6733524",
   "md_path": "streams/chemistry/solved/2019-asymmetric-flow-field-flow-fractionation-technology-for-exomere-and-pmc-6733524.md",
-  "md_sha256": "35c1d0a20d4d0366792ff705eb5157e4ef9ec6dcbeaeb6195fed841c85261acd",
+  "md_sha256": "e0ebe197b6b5126d9d40c2afff7398f4ae788d2cb04b8c6c0ab082d0d2b201fb",
   "source_sha256": "8cbf32256fa8a21cd7031174e0a75494b1e23ad4d40d77df2470f47f42b75fc5",
   "canonical_title": "Asymmetric-flow field-flow fractionation technology for exomere and small extracellular vesicle separation and characterization",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:59:04.852951+00:00"
+  "verified_at": "2026-12-09T06:59:04.852951+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

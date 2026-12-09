@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1605.05488",
   "md_path": "streams/computer-science/solved/2016-dynamic-computation-offloading-for-mobile-edge-computing-with-energy-arxiv-1605.05488.md",
-  "md_sha256": "b69e0cdd76f22958190545b938ec83b1f5897128f0ec875eb75bfebca52693ce",
+  "md_sha256": "62026918f1af5310a6571b69967ea01045d8768c0a39c05d6565d085dcfb818c",
   "source_sha256": "b8bbc0c90a8ca2d6de5d112f4ced7cc24190a39e1344ffac6acc323ed1cf35c2",
   "canonical_title": "Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting Devices",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:05:28.568721+00:00"
+  "verified_at": "2026-12-09T06:05:28.568721+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

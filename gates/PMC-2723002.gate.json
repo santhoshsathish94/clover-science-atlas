@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2723002",
   "md_path": "streams/biology-genetics/solved/2009-the-sequence-alignment-map-format-and-samtools-pmc-2723002.md",
-  "md_sha256": "ad9ced095a5fe95df224c0f0a203844d37bd151f2c48afe5ba6d8fd53c79536c",
+  "md_sha256": "e107afc10da7f1fb8262054fcd7a8b26f795c260a4b8b3b0cecf57548228e6b5",
   "source_sha256": "a9a1b55562bb3e103cf64b234293a988fba8541cf416fba06d76207278b78e28",
   "canonical_title": "The Sequence Alignment/Map format and SAMtools",
   "canonical_year": 2009,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:54:39.295031+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 137.09
+  "fwci": 137.09,
+  "experimental_model": "observational_or_computational"
 }

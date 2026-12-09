@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3943160",
   "md_path": "streams/chemistry/solved/2013-quantitative-analysis-of-peptides-and-proteins-in-biomedicine-by-tar-pmc-3943160.md",
-  "md_sha256": "f4f68deea87faa650764ad543b444af89d92e852f13815fcf6a312ae84be44fc",
+  "md_sha256": "c05abe8c8216699d2b7607e60692da46412691653d2f8d0c95dbda696e62be4f",
   "source_sha256": "1ffc2d8be7b56a4fec1aba42e92ed98349238ca6b2b953fefad00a43ae63b37d",
   "canonical_title": "Quantitative analysis of peptides and proteins in biomedicine by targeted mass spectrometry",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:42:17.004909+00:00"
+  "verified_at": "2026-12-09T03:42:17.004909+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

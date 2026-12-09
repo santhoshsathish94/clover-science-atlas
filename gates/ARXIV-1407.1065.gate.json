@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1407.1065",
   "md_path": "streams/computer-science/solved/2015-phase-retrieval-via-wirtinger-flow-theory-and-algorithms-arxiv-1407.1065.md",
-  "md_sha256": "669a7c21e444eee1ccbb078a6b3cfa6e53f3b617055fc643d382340d60b142d3",
+  "md_sha256": "cb86f0299fe7191a94de22fbbf9ec8db1e3b541fd1db5dc8b49c4035caa9b56f",
   "source_sha256": "136363e2d0587927f3b57a2fde99ba4dfd4916ba496155c13594d108dee83186",
   "canonical_title": "Phase Retrieval via Wirtinger Flow: Theory and Algorithms",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:44:41.251396+00:00"
+  "verified_at": "2026-12-09T03:44:41.251396+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

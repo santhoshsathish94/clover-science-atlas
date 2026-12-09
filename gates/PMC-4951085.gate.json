@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4951085",
   "md_path": "streams/neuroscience/solved/2010-randomized-controlled-trial-of-an-intervention-for-toddlers-with-aut-pmc-4951085.md",
-  "md_sha256": "2d70549ffb44eddc0aa07f1c3436cff7581cea38e8a02b08dec07be0566ee083",
+  "md_sha256": "14b401317e9be960651fae6071278ec7955a98d9d5e249530c6f57ecc0f7112d",
   "source_sha256": "cf260a3329cda8bb6f4d2efd21a4695e2d8b12e1b4f06979589fb0d37bc2ec1a",
   "canonical_title": "Randomized, Controlled Trial of an Intervention for Toddlers With Autism: The Early Start Denver Model",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:48:15.740380+00:00"
+  "verified_at": "2026-12-09T01:48:15.740380+00:00",
+  "experimental_model": "human_clinical"
 }

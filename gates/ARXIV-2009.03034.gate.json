@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2009.03034",
   "md_path": "streams/ai-solved-science/solved/2020-ordinal-content-vae-isolating-ordinal-valued-content-factors-in-deep-arxiv-2009.03034.md",
-  "md_sha256": "5242f237c7e89ee21b57a648f1c5b05fa97c71c911cd7e8fa84822361b651de0",
+  "md_sha256": "b59e6f99ad0c1690f8c701ad5323643a41f8c99a6b4204976e48309a634d4dcd",
   "source_sha256": "e74cc1d3ad16221b9d7b8fba884f44350e6d0cd03ec6ea6964780b9aa130a700",
   "canonical_title": "Ordinal-Content VAE: Isolating Ordinal-Valued Content Factors in Deep Latent Variable Models",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:24:41.663657+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

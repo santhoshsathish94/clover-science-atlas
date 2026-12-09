@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11403354",
   "md_path": "streams/ai-solved-science/solved/2024-towards-a-general-purpose-foundation-model-for-computational-patholo-pmc-11403354.md",
-  "md_sha256": "1a69bba798cd3a991ffc78950bd34cf90b3f8fd2df7ef816ee4a876347c44a31",
+  "md_sha256": "e187c279d95b375c778b8cc900f23ba941f564f209ab33b84f2af8ac53575129",
   "source_sha256": "9b2f72a7e481d24b7c68bdc3624bf78da3aaa6afabc21f562db902d1bdd0c3b1",
   "canonical_title": "Towards a general-purpose foundation model for computational pathology",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:04:30.001438+00:00"
+  "verified_at": "2026-12-09T02:04:30.001438+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

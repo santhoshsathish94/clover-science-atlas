@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2128251347",
   "md_path": "streams/earth-climate/solved/1975-theoretical-basis-of-some-empirical-relations-in-seismology-w2128251347.md",
-  "md_sha256": "71ecabd720f74ae607a2ef2e0e6a63814d9fb81d48876b7b6260991843d50488",
+  "md_sha256": "b4e0ccfeb75af687e7d3b718e9aaaa8f9062350076b9d5f2439636edc1ed7e17",
   "source_sha256": "a94fd8762697b4c70069b4b6967cefc4893c3ea27a0153e6ad0479dd587e5fe6",
   "canonical_title": "Theoretical basis of some empirical relations in seismology",
   "canonical_year": 1975,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:31:29.732777+00:00"
+  "verified_at": "2026-12-09T06:31:29.732777+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

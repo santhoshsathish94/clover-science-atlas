@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2002.05936",
   "md_path": "streams/computer-science/solved/2020-human-perception-of-intrinsically-motivated-autonomy-in-human-robot-arxiv-2002.05936.md",
-  "md_sha256": "d1904dcb90ea1349ef2b9ad5714e66664e42b974ce4f503715344903cce1cdaa",
+  "md_sha256": "01a378d35403aff5ee11ed0b0d99b7be7e13b0f3a8c2b0617edd946d43451faf",
   "source_sha256": "5ef3805d40fe87f5529be489720b1242f1af2575db93f6248985e13a9aee42d9",
   "canonical_title": "Human Perception of Intrinsically Motivated Autonomy in Human-Robot Interaction",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:01:10.907128+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

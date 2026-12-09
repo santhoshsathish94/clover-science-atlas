@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8738756",
   "md_path": "streams/chemistry/solved/2022-management-of-validation-of-hplc-method-for-determination-of-acetyls-pmc-8738756.md",
-  "md_sha256": "f9abcaec00c296d838d763f22c3a99777679527da348a7b655fbedd581b4e0bf",
+  "md_sha256": "102e764bcff2e088803fd1d866047cf340b618792cd583de246a8cd1c325ddd1",
   "source_sha256": "d16340809ce96ec2c82e24b0dd85dda55dcc9b9f4f4ce6b6ace3c23f52d91910",
   "canonical_title": "Management of validation of HPLC method for determination of acetylsalicylic acid impurities in a new pharmaceutical product",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:08:53.908892+00:00"
+  "verified_at": "2026-12-09T02:08:53.908892+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

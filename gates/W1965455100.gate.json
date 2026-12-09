@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1965455100",
   "md_path": "streams/engineering/solved/2000-congested-traffic-states-in-empirical-observations-and-microscopic-s-w1965455100.md",
-  "md_sha256": "ea59f9b4dc155f65d062b5923a9516a1c399fccae7584ace595a8098b4c306cb",
+  "md_sha256": "f5df5d9065f05f51182d2b42e22da1b6d0ef8daf63a2c7e4ce6a7afccced89ae",
   "source_sha256": "20b9533592476285dd7c9cd2caf4ea1526defd2d5bea25bb626491a2d2cb6360",
   "canonical_title": "Congested traffic states in empirical observations and microscopic simulations",
   "canonical_year": 2000,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:14:42.319080+00:00"
+  "verified_at": "2026-12-09T03:14:42.319080+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

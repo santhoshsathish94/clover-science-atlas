@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9287161",
   "md_path": "streams/biology-genetics/solved/2022-signalp-6-0-predicts-all-five-types-of-signal-peptides-using-protein-pmc-9287161.md",
-  "md_sha256": "a447bcbef2f76d7dcb77b89e3bf4e6e890f05f1f8d1c75402881d12a5cc84d9b",
+  "md_sha256": "8706f36a0af22891da5ff3dfd3de02536a226c78f6f4e02ba02c62acdcc58dd8",
   "source_sha256": "16859f818570f0635e26d1c88325446ae41fb87f7aabdd9f690a333e52d7e8f5",
   "canonical_title": "SignalP 6.0 predicts all five types of signal peptides using protein language models",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:50:32.269890+00:00"
+  "verified_at": "2026-12-09T03:50:32.269890+00:00",
+  "experimental_model": "observational_or_computational"
 }

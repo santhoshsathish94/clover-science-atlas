@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2508.08241",
   "md_path": "streams/computer-science/solved/2026-beyondmimic-from-motion-tracking-to-versatile-humanoid-control-via-g-arxiv-2508.08241.md",
-  "md_sha256": "546aed829ca6e4b95a6712b42657ba3fcbe0d0bf1a903279ae32822f58f14e56",
+  "md_sha256": "80b8a0058ee88253a63f4e9db145a3fee7916b0d2f12e3b233dbcf3305fb7e09",
   "source_sha256": "d512b2b50db102ce3ecac6bcf930cdef6b0d5e46ff9c608dad3ad62a1e5ac566",
   "canonical_title": "BeyondMimic: From motion tracking to versatile humanoid control via guided diffusion",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:23:59.975411+00:00"
+  "verified_at": "2026-12-09T02:23:59.975411+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

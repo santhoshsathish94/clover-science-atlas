@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2503.13323",
   "md_path": "streams/mathematics/solved/2026-difference-in-differences-designs-a-practitioner-s-guide-arxiv-2503.13323.md",
-  "md_sha256": "8f7278ee4c7740a671fc2e05a7cc373a8fabf0960815ee86b8b8269f59d5ffaa",
+  "md_sha256": "9d1ac296e09a5796b8fe7ace380a5026accde2b50ce5826dd0af4a067064b045",
   "source_sha256": "af6480db9291a579f7e7c927eb2bd71d3d5a6ed38278563f6d5b8bfa311c21f1",
   "canonical_title": "Difference-in-Differences Designs: A Practitioner\u2019s Guide",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:42:02.755306+00:00"
+  "verified_at": "2026-12-09T01:42:02.755306+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

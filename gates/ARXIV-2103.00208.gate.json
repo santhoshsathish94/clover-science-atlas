@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2103.00208",
   "md_path": "streams/computer-science/solved/2021-remote-sensing-image-change-detection-with-transformers-arxiv-2103.00208.md",
-  "md_sha256": "6718ba3e83d8ffcfca6f3b4b278d4db27202441b1ff3560bb0d274d38b2afeaf",
+  "md_sha256": "b2f8d9a4772e50f8d45a2eede465257ed64bc0713b1738cf28c103801b5ddacf",
   "source_sha256": "f12de2a15ea33baa0cb05b258545513e12af62847ee9f423ecf0672df3f9a9c6",
   "canonical_title": "Remote Sensing Image Change Detection With Transformers",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:50:11.440453+00:00"
+  "verified_at": "2026-12-09T07:50:11.440453+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

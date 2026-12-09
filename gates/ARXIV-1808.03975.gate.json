@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1808.03975",
   "md_path": "streams/earth-climate/solved/2018-global-existence-of-weak-solutions-to-the-compressible-primitive-equ-arxiv-1808.03975.md",
-  "md_sha256": "e7d7c4b6c83affc0a3d836bc4508f50d4a8ad535174b51f9f59b573e41409ae9",
+  "md_sha256": "0c822c3a3f3d6fc83d1772b3e95518ec7a789a91632f553b2e485ce8d504a9c8",
   "source_sha256": "2d9fadecf01fd833367c2a1f2ded7a101ffd26bd563d15094e98aa94e8a3e93a",
   "canonical_title": "Global Existence of Weak Solutions to the Compressible Primitive Equations of Atmospheric Dynamics with Degenerate Viscosities",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:31:17.336765+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

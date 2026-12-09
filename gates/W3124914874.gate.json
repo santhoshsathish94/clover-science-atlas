@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3124914874",
   "md_path": "streams/economics/solved/2004-testing-for-indeterminacy-an-application-to-u-s-monetary-policy-w3124914874.md",
-  "md_sha256": "da19064f8bbfcc6e6ea87a6c51cd63fff47dde10da0a77ef1807c47a9d8f6ced",
+  "md_sha256": "2a805ecb36765eb3ba6d0be6c8fe9ed1280d0b168dad999ef7bbed166f09674a",
   "source_sha256": "75eb9e075ac4506445f44ffea6b2eb66b681cdedf379cd66a1f7fd42a61d8352",
   "canonical_title": "Testing for Indeterminacy: An Application to U.S. Monetary Policy",
   "canonical_year": 2004,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:55:26.980939+00:00"
+  "verified_at": "2026-12-09T07:55:26.980939+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

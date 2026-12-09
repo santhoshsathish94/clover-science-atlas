@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6722431",
   "md_path": "streams/ai-solved-science/solved/2019-a-clinically-applicable-approach-to-continuous-prediction-of-future-pmc-6722431.md",
-  "md_sha256": "d0f417b9f7aa89b580b5b6f4b8ce326971bd79bb0ec2361b2eee391d97ae3851",
+  "md_sha256": "1783d3eb895522e7bccb8995809dbcdbab75f2813b86aa5b7fb629352bead9c9",
   "source_sha256": "5689f664db74576f11348575f3d1b386d746f7bb93fd51294657224efa7c4c24",
   "canonical_title": "A clinically applicable approach to continuous prediction of future acute kidney injury",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:22:02.649569+00:00"
+  "verified_at": "2026-12-09T07:22:02.649569+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

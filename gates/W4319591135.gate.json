@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W4319591135",
   "md_path": "streams/earth-climate/solved/2023-extensive-global-wetland-loss-over-the-past-three-centuries-w4319591135.md",
-  "md_sha256": "9e60741d893ad9199d146db9f71f345f9366e14205c17eb60c5e515232047b0c",
+  "md_sha256": "39ff10b8971042ebbf6a325663e8c7440a924d305c0bc5988733588366154070",
   "source_sha256": "034628c8b57ab2702b2c2a3ac2a7f75a36fbf6409287a0dbff0005f426210450",
   "canonical_title": "Extensive global wetland loss over the past three centuries",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:27:57.026082+00:00"
+  "verified_at": "2026-12-09T02:27:57.026082+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

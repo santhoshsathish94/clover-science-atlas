@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2988175183",
   "md_path": "streams/ai-solved-science/solved/2021-confident-learning-estimating-uncertainty-in-dataset-labels-w2988175183.md",
-  "md_sha256": "db08f8221caa28238ba2d90d816de4d41b6fbafbd95be63f1368bd80284f0794",
+  "md_sha256": "2ef27217752a5674d749f69e6a4d95e65859fc3e31ebdb2a4e5fadd2e75bd6cd",
   "source_sha256": "7ef0b3dea9a56b9a75b46c266cccd0c34daecffe90afa5c561adca748435e806",
   "canonical_title": "Confident Learning: Estimating Uncertainty in Dataset Labels",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:41:12.848423+00:00"
+  "verified_at": "2026-12-09T07:41:12.848423+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

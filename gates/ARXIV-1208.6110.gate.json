@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1208.6110",
   "md_path": "streams/materials/solved/2012-mechanical-properties-of-freely-suspended-atomically-thin-dielectric-arxiv-1208.6110.md",
-  "md_sha256": "3f24f5a77e82428d43f4c46dd699d98c0879e037172569e01072ae09e2b21506",
+  "md_sha256": "b1537ca655875c76ee6a64ce8b34dd3d32521388865fddf9a648071a80f7843d",
   "source_sha256": "f0408b2d3d1161b7315179bb7d8665d42183d729c256a958624829e7e9655aa0",
   "canonical_title": "Mechanical properties of freely suspended atomically thin dielectric layers of mica",
   "canonical_year": 2012,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:39:07.121773+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

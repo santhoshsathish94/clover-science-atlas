@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0708.1324",
   "md_path": "streams/physics/solved/2008-thermalization-and-its-mechanism-for-generic-isolated-quantum-system-arxiv-0708.1324.md",
-  "md_sha256": "221e3b42e0746321e79eb374e059e9b8fbc6c9d97df6e1d5e3af2051367d6059",
+  "md_sha256": "e88a04d07b3ec1daabd2b69b041a6d48fcf75f6d55ddf9c5aaeffe0a985ac051",
   "source_sha256": "bb6d1ecb2ebddf357b2d6d1e0e99ac8de04e22a17817fccaeaaad63b8165b640",
   "canonical_title": "Thermalization and its mechanism for generic isolated quantum systems",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:41:33.531841+00:00"
+  "verified_at": "2026-12-09T07:41:33.531841+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

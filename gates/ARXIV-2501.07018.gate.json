@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2501.07018",
   "md_path": "streams/mathematics/solved/2026-pdlp-a-practical-first-order-method-for-large-scale-linear-programmi-arxiv-2501.07018.md",
-  "md_sha256": "50b19cff9f80af9775f9c6fb4c8c8d6a4ef994552c00e8f9cc4f21ae2b784763",
+  "md_sha256": "ec25f87c34bdce5a3caf806e808de8242fb3a26f51ebbf5ab57f7c2b28ee90ac",
   "source_sha256": "7daaf12b909a9a89b1775087422fbe121984b13afae5fbccfa06dd119e812808",
   "canonical_title": "PDLP: a practical first-order method for large-scale linear programming",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:58:55.309840+00:00"
+  "verified_at": "2026-12-09T06:58:55.309840+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

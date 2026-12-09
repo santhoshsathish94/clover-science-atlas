@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6693914",
   "md_path": "streams/earth-climate/solved/2019-increased-atmospheric-vapor-pressure-deficit-reduces-global-vegetati-pmc-6693914.md",
-  "md_sha256": "ab900d7dc84c0d989455b9da042547c6295109d27b0c96f774449c4cdc371f5c",
+  "md_sha256": "8c15becbf1535b8faf2ced351eb87d7fd592ae356176069c199712818a54e224",
   "source_sha256": "10c3cfef5d79824b1634f447cdc32be2b765095cea366f8fc65177a0c3abcabe",
   "canonical_title": "Increased atmospheric vapor pressure deficit reduces global vegetation growth",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:26:13.878162+00:00"
+  "verified_at": "2026-12-09T06:26:13.878162+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

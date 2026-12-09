@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3348677",
   "md_path": "streams/computer-science/solved/2012-routine-microsecond-molecular-dynamics-simulations-with-amber-on-gpu-pmc-3348677.md",
-  "md_sha256": "78c49e6189e86a62f98f120b1c0b1d924a400ae788d7936ddc0e81855fe9ab5f",
+  "md_sha256": "212000f7e353afe91fc9bced1aebfffe5b58818f5ba05d0ffc80104c1c9025bb",
   "source_sha256": "b3d97722ae7cd0421fdd1d2916e24cb16c489929b8f9cb05284368aa51819681",
   "canonical_title": "Routine Microsecond Molecular Dynamics Simulations with AMBER on GPUs. 1. Generalized Born",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:31:50.139541+00:00"
+  "verified_at": "2026-12-09T04:31:50.139541+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

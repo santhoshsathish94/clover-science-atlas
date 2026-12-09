@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5497063",
   "md_path": "streams/chemistry/solved/2017-ultrafast-water-sensing-and-thermal-imaging-by-a-metal-organic-frame-pmc-5497063.md",
-  "md_sha256": "043c77835980ccce78aae95e487cbcaa01de4f575bbde8b1045a3484b33a8437",
+  "md_sha256": "cb06e5c35767a0024a63d1145bb8d3dd493c7dfd7c71c9e38ceacc405003aecd",
   "source_sha256": "5adbfe2305082f5806ac575319879b0155f42a7378115c9001b40ca4628956a1",
   "canonical_title": "Ultrafast water sensing and thermal imaging by a metal-organic framework with switchable luminescence",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:54:18.290684+00:00"
+  "verified_at": "2026-12-09T07:54:18.290684+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

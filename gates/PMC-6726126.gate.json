@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6726126",
   "md_path": "streams/computer-science/solved/2019-conv-tasnet-surpassing-ideal-time-frequency-magnitude-masking-for-sp-pmc-6726126.md",
-  "md_sha256": "86c0e983a6a8aaedaa09caae2fedf08550ab03057e27d9e603ec448f6effe7e2",
+  "md_sha256": "8fc765666dedd559888ac42843f89f661f4c6ef52028a8fee95613659fee425b",
   "source_sha256": "8a43fcf0f3ef1c612d65a151f49b7ff87436033d948cfae7d8e5198f6d40a932",
   "canonical_title": "Conv-TasNet: Surpassing Ideal Time\u2013Frequency Magnitude Masking for Speech Separation",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:23:29.744370+00:00"
+  "verified_at": "2026-12-09T06:23:29.744370+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

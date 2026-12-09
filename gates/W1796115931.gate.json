@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1796115931",
   "md_path": "streams/mathematics/solved/1994-dual-polyhedra-and-mirror-symmetry-for-calabi-yau-hypersurfaces-in-t-w1796115931.md",
-  "md_sha256": "2deef78702f42c8e98d7ecb10ea60cb60442f1fa98d4721c7fcc1e37e695064e",
+  "md_sha256": "ffd1e5d8fab0ac7e2ba905d80f77dfe9070ccf2a3b78d9821fff9d7a0226f9aa",
   "source_sha256": "ced50fc2c1a363eb09a1f29ad98634dd6e60674eb5ab94cdde544b5857fb2e7a",
   "canonical_title": "Dual polyhedra and mirror symmetry for Calabi-Yau hypersurfaces in toric varieties",
   "canonical_year": 1994,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:06:46.230588+00:00"
+  "verified_at": "2026-12-09T07:06:46.230588+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

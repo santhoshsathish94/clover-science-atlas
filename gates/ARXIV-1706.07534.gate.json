@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1706.07534",
   "md_path": "streams/chemistry/solved/2017-liquid-droplets-on-a-free-standing-glassy-membrane-deformation-throu-arxiv-1706.07534.md",
-  "md_sha256": "ad488ef455ccebd82a262afffc3c13e4330deb9635b7809a14b7c12268f3675b",
+  "md_sha256": "251212c7d3d921432cba51c6e587f6a757c0f579670129f6d6003d6e1f59e38e",
   "source_sha256": "9dd714371b1e887468bdee3e31a810429d498be22a53a8014a2e166246d0edc6",
   "canonical_title": "Liquid droplets on a free-standing glassy membrane: deformation through the glass transition",
   "canonical_year": 2017,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:19:02.644526+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

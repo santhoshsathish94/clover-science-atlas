@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6883167",
   "md_path": "streams/biology-genetics/solved/2019-the-coq-oxidoreductase-fsp1-acts-parallel-to-gpx4-to-inhibit-ferropt-pmc-6883167.md",
-  "md_sha256": "eb1fb0deb7bc0170ddde633c0c5a7f621c2301f3bdb02f8219f175df27901f9e",
+  "md_sha256": "9d82028e533ee5c92d4712c7cce38974c1b2e03d16b5482477c305bf013b923b",
   "source_sha256": "b90721a7e428c349452d884605d4ff7ff9d344f353927c0088def8f6be5ccd24",
   "canonical_title": "The CoQ oxidoreductase FSP1 acts parallel to GPX4 to inhibit ferroptosis",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:24:50.194684+00:00"
+  "verified_at": "2026-12-09T06:24:50.194684+00:00",
+  "experimental_model": "animal_in_vivo"
 }

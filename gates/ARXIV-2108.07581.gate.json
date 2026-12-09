@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2108.07581",
   "md_path": "streams/engineering/solved/2022-channel-estimation-for-extremely-large-scale-mimo-far-field-or-near-arxiv-2108.07581.md",
-  "md_sha256": "218e96d8f095c6f8ac3cd354d75809a7a8e2f6d0c4ebf7b990a1b5355a8ebf12",
+  "md_sha256": "4fdcf301ab7d5596e6e840619d00068c255b0b3a67611f0e46165036c6b6c1a1",
   "source_sha256": "f64f047d2f172a8e2a65ff32eea2fc0a01573b739c6b763e1f271266a6fd4975",
   "canonical_title": "Channel Estimation for Extremely Large-Scale MIMO: Far-Field or Near-Field?",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:14:16.010768+00:00"
+  "verified_at": "2026-12-09T06:14:16.010768+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2303.10130",
   "md_path": "streams/economics/solved/2024-gpts-are-gpts-labor-market-impact-potential-of-llms-arxiv-2303.10130.md",
-  "md_sha256": "248042753dda8147a33438dd469e2274076c00a5bafb6407a98ecce8e8bc8d86",
+  "md_sha256": "9f0ef3b3197fa52d85a786794eafe48dd98f0e94698d7d64b8f432a833c19741",
   "source_sha256": "9182ea1f7e60cf45de8a0149b4c4a42a1ae8232d19cfe44befd2220406dfbe5a",
   "canonical_title": "GPTs are GPTs: Labor market impact potential of LLMs",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:29:43.103924+00:00"
+  "verified_at": "2026-12-09T02:29:43.103924+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1806.06237",
   "md_path": "streams/computer-science/solved/2018-peerreview4all-fair-and-accurate-reviewer-assignment-in-peer-review-arxiv-1806.06237.md",
-  "md_sha256": "aadb4cec25eba9490396c6a56cd07fec9325b0d375416ba48c8c43d4149416cf",
+  "md_sha256": "e8a524fd21b9a7d22f0dae40ed4ff98fdc363b3ddf1f3a3a89429cc420076f49",
   "source_sha256": "710e9cf11284b65f2456644dd90babb3a9f370a0417defcb2124498bf258bcfb",
   "canonical_title": "PeerReview4All: Fair and Accurate Reviewer Assignment in Peer Review",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:37:27.594609+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

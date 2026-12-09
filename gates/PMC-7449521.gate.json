@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7449521",
   "md_path": "streams/earth-climate/solved/2013-molecular-understanding-of-sulphuric-acid-amine-particle-nucleation-pmc-7449521.md",
-  "md_sha256": "f39d32e201dc57316485d660a1822c07124cdd9d4b52a1c47bad7073291786c9",
+  "md_sha256": "7cf8b0b7d22a1b6403bf32315e99be36f7538c368ae3b83cc0bb31b9dd03df71",
   "source_sha256": "9a0a4e5679c5e3408fde9a93f5cb60f27d21a3b4bca1655202f75fc1b4ad512a",
   "canonical_title": "Molecular understanding of sulphuric acid\u2013amine particle nucleation in the atmosphere",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:58.978310+00:00"
+  "verified_at": "2026-12-09T07:23:58.978310+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

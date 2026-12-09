@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6447622",
   "md_path": "streams/biology-genetics/solved/2019-metascape-provides-a-biologist-oriented-resource-for-the-analysis-of-pmc-6447622.md",
-  "md_sha256": "43a7270151156414937c9a87a01c4926d3dd267dddccfffe5a79743eed7adfd0",
+  "md_sha256": "cef0da0fb947c2dcbbd0a624337304f947b1d890f5e7ff1fe58d7b00f6fa5d7f",
   "source_sha256": "d616f9fa36b5c31f02b8f1ace3f1326b5ef026f07f2f6a612e00ea77b4d69085",
   "canonical_title": "Metascape provides a biologist-oriented resource for the analysis of systems-level datasets",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:47:01.557092+00:00"
+  "verified_at": "2026-12-09T01:47:01.557092+00:00",
+  "experimental_model": "observational_or_computational"
 }

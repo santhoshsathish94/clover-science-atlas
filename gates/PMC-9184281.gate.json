@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9184281",
   "md_path": "streams/biology-genetics/solved/2022-colabfold-making-protein-folding-accessible-to-all-pmc-9184281.md",
-  "md_sha256": "68bb3e82d364810d62712d136732214b8800e17d6376f1651cb4cec16f84698e",
+  "md_sha256": "b431a7ac59230484113fec2d7a441dc3f5470d06e57d9781bb12a1f014f094c9",
   "source_sha256": "e57d1b7e9409749284bf62e2b326fe1e0e633e69efd919470cdd3321dcb86948",
   "canonical_title": "ColabFold: making protein folding accessible to all",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:48:53.547349+00:00"
+  "verified_at": "2026-12-09T01:48:53.547349+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3043971245",
   "md_path": "streams/computer-science/solved/2021-orb-slam3-an-accurate-open-source-library-for-visual-visual-inertial-w3043971245.md",
-  "md_sha256": "436109ca07757824f4a348e91ae6f873c33ba0bf49a673db4531681a001cef97",
+  "md_sha256": "08425e7e8d8c7a007bf12bac8ef0a85da7ff808640622f170b7e5221a14d8235",
   "source_sha256": "de448a99afd2c33bcd7ff421b933308b42bd73999baae0b705e4bfea8d6095e5",
   "canonical_title": "ORB-SLAM3: An Accurate Open-Source Library for Visual, Visual\u2013Inertial, and Multimap SLAM",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:38:12.739780+00:00"
+  "verified_at": "2026-12-09T05:38:12.739780+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

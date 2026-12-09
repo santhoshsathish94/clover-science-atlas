@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4017867",
   "md_path": "streams/biology-genetics/solved/2014-detection-of-circulating-tumor-dna-in-early-and-late-stage-human-mal-pmc-4017867.md",
-  "md_sha256": "8bf6bd25cb1784fa24a34f0c19f635393fbd92593b642a9deda6b7399c616df5",
+  "md_sha256": "1bc91ca6af854186d59b16ef4bafa68dc44074886b72dc29392d5fcb21fcad28",
   "source_sha256": "984de5415e646fad64d38b5cbbed0099dabe5859c183ec7dab80b6e879b55d14",
   "canonical_title": "Detection of Circulating Tumor DNA in Early- and Late-Stage Human Malignancies",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:03:08.901199+00:00"
+  "verified_at": "2026-12-09T06:03:08.901199+00:00",
+  "experimental_model": "observational_or_computational"
 }

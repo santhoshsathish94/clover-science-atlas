@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1810.10255",
   "md_path": "streams/engineering/solved/2018-algebraic-solution-of-minimax-single-facility-constrained-location-p-arxiv-1810.10255.md",
-  "md_sha256": "9e3c93e1cb2705f16515304260ad0bce67bca1c6658c0c35a3dc9d036d147fcf",
+  "md_sha256": "262da09bb6c5bc55b56ed05f1c89e1470ce9c54346b9971681f4f0e6ec63cd7e",
   "source_sha256": "9aa8efa76fcd4c5114c0295ea7d7384ab9a375a0e30c2f7116b285e5a897f229",
   "canonical_title": "Algebraic solution of minimax single-facility constrained location problems with Chebyshev and rectilinear distances",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:49:43.342117+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

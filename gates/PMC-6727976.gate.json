@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6727976",
   "md_path": "streams/medicine/solved/2019-cross-species-single-cell-analysis-of-pancreatic-ductal-adenocarcino-pmc-6727976.md",
-  "md_sha256": "0378917a071d33a84deb73bfd739f296493cd96061b992974cdaae26480d9b4b",
+  "md_sha256": "e481913ec7c4925c89805d81d49f6a7d85b86890ed08a6a183738f582b7c6555",
   "source_sha256": "a7164b994f80474e0fd8dcc7d7733a51a840ff296cef0194356043d4ddad3d75",
   "canonical_title": "Cross-Species Single-Cell Analysis of Pancreatic Ductal Adenocarcinoma Reveals Antigen-Presenting Cancer-Associated Fibroblasts",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:43:53.776911+00:00"
+  "verified_at": "2026-12-09T07:43:53.776911+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1972128701",
   "md_path": "streams/chemistry/solved/1912-zur-theorie-der-spezifischen-w-rmen-w1972128701.md",
-  "md_sha256": "afc4bf0d85e08d6c41f6c4f66f6eb084ab659b5481dadee1abb6d2e19f6a1e63",
+  "md_sha256": "a34e60449fbf3bd600e6f7943a61b77c0732cadd30096fc8d40587c40bc02057",
   "source_sha256": "e0e416be2e3957d512ffeb755194c57c0217f3ab4ae07b17fd5d28c428f30f3e",
   "canonical_title": "Zur Theorie der spezifischen W\u00e4rmen",
   "canonical_year": 1912,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:19:16.596455+00:00"
+  "verified_at": "2026-12-09T02:19:16.596455+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2004.03648",
   "md_path": "streams/engineering/solved/2020-lqg-control-performance-with-low-bitrate-periodic-coding-arxiv-2004.03648.md",
-  "md_sha256": "e5e9c5fde76c11e4843a693b1f38161ea942168b83460a76650c29e02f07afe3",
+  "md_sha256": "d69383426aad3fe43ffa7f23a4cf0d336e7c4b0ff7b1abcf15b512037eabc271",
   "source_sha256": "cf74af55613063472735e52841dfa2abe0325fe55d7dc51f31afb3da8a5df22c",
   "canonical_title": "LQG Control Performance with Low Bitrate Periodic Coding",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:42:18.127512+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

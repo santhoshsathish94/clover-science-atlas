@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2410.14904",
   "md_path": "streams/economics/solved/2024-switchback-price-experiments-with-forward-looking-demand-arxiv-2410.14904.md",
-  "md_sha256": "e8226a8e07a3364afc5877a0f6db2c0958db5e8e9a288a6b13815486a9807854",
+  "md_sha256": "4dae340dee3a26fe46dfcc9398d0fc0f77fb6a272dfce8c78cabea5bb8960984",
   "source_sha256": "91d9d56a2562d7076d1b4e31c64365557ea73f0d94c9f51c94d0e861bcb9e463",
   "canonical_title": "Switchback Price Experiments with Forward-Looking Demand",
   "canonical_year": 2024,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:11:56.448578+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

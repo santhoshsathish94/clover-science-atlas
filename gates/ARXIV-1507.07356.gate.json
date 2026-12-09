@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1507.07356",
   "md_path": "streams/mathematics/solved/2017-ten-equivalent-definitions-of-the-fractional-laplace-operator-arxiv-1507.07356.md",
-  "md_sha256": "489045e2ade22ba8b7de4b22705f3f755151f5204676728dd29bd73c856bb733",
+  "md_sha256": "796ddf23dd810162780414177e6d72de03f299c9d7a4070aba79ea9dd7177235",
   "source_sha256": "5fd3b1c67488873b26cd2efbc1be8f7101261b788e463811930f998aedc0a939",
   "canonical_title": "Ten Equivalent Definitions of the Fractional Laplace Operator",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:51:51.822125+00:00"
+  "verified_at": "2026-12-09T05:51:51.822125+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

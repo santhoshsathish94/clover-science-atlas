@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0802.2389",
   "md_path": "streams/materials/solved/2008-ultrahigh-electron-mobility-in-suspended-graphene-arxiv-0802.2389.md",
-  "md_sha256": "6fac942c5094948fce0db0bdd668f7e7982425740928da9b390df74c9332497f",
+  "md_sha256": "f67a26e266dd2aded3b0ed083c9b017aaae26569c9619452eb3c6e66b574e274",
   "source_sha256": "87561f8c6c59358729752138ad54390e59ecf3b9fe345f488e1d99d23aa25640",
   "canonical_title": "Ultrahigh electron mobility in suspended graphene",
   "canonical_year": 2008,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:36:35.741608+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9999,
-  "fwci": 121.57
+  "fwci": 121.57,
+  "experimental_model": "physical_or_computational_experiment"
 }

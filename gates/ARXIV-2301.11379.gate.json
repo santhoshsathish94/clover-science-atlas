@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2301.11379",
   "md_path": "streams/engineering/solved/2023-linear-quadratic-regulation-control-for-falling-liquid-films-arxiv-2301.11379.md",
-  "md_sha256": "d0470f1e1b97d44211281c15f15417eabd6a57aeec4ce4509690bd4649004bca",
+  "md_sha256": "4a820e5ccaa90b219bbcdc3f2fbe91d823a57d2c3e33bbc1e63fc36d504c4825",
   "source_sha256": "e8504b47538d074796e57b52b5ec59b61ad41adba34a7577bb31828949be118e",
   "canonical_title": "Linear quadratic regulation control for falling liquid films",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:12:49.460714+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

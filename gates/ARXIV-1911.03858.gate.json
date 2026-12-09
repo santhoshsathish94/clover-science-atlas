@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1911.03858",
   "md_path": "streams/computer-science/solved/2019-ar-kan-meets-shannon-polar-codes-with-near-optimal-convergence-to-ch-arxiv-1911.03858.md",
-  "md_sha256": "27bb508f99be64e5c08c69527aaf93e3ef836195e6b791dba41c78cad4e0440d",
+  "md_sha256": "10fceec8081f8742bd6ab38f0f25e674fb890d235c40625a99dc72520fc23d32",
   "source_sha256": "4083b84f8350a8566bd7dcd51a60e8090e9e6228a7c57497d6fc272bc53bd74f",
   "canonical_title": "Ar\u0131kan meets Shannon: Polar codes with near-optimal convergence to channel capacity",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:26:38.634662+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

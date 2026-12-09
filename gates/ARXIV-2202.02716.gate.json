@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2202.02716",
   "md_path": "streams/chemistry/solved/2022-fluorination-increases-hydrophobicity-at-the-macroscopic-level-but-n-arxiv-2202.02716.md",
-  "md_sha256": "e1554e4a3d36ad5f5393f77070dcb399d89393dd90cfc0811c64a4f82b64ee8e",
+  "md_sha256": "147b7eb7fcfb0e05155722901154e1ed824ac6bc3113a3301589128ee54878e7",
   "source_sha256": "6445b7f41b2ff6a628c6c7a28029b3f066044c2c82844a50fe99bfeedd1ff870",
   "canonical_title": "Fluorination Increases Hydrophobicity at the Macroscopic Level but not at the Microscopic Level",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:42:35.432486+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

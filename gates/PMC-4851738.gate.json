@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4851738",
   "md_path": "streams/biology-genetics/solved/2016-high-fidelity-crispr-cas9-nucleases-with-no-detectable-genome-wide-o-pmc-4851738.md",
-  "md_sha256": "8a3db5933ddd802c50821c83b93aee096b0a2e9552313ede8494125479650080",
+  "md_sha256": "80d4d4acc165b2542b335934e37f3a094417a631c82db0c698a15b86ec36404c",
   "source_sha256": "cc53bb1da2ecbb1d26f2c9b602968b27e1b77659e66c35319029302cce455cff",
   "canonical_title": "High-fidelity CRISPR\u2013Cas9 nucleases with no detectable genome-wide off-target effects",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:23:16.788329+00:00"
+  "verified_at": "2026-12-09T06:23:16.788329+00:00",
+  "experimental_model": "observational_or_computational"
 }

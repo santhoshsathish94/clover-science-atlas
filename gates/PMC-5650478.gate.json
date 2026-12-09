@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5650478",
   "md_path": "streams/medicine/solved/2016-2016-american-college-of-rheumatology-european-league-against-rheuma-pmc-5650478.md",
-  "md_sha256": "9df54cf778cfd646f19b401d3ada63b0014991143fc5e30bb2c924e716a75f31",
+  "md_sha256": "d237d202a1131a39641c08d2b3ddf7314316686c60dbfca1f415a9187b2ba669",
   "source_sha256": "dfac63f0012623f4cab29eefa0d1d11b38734d8bb9931754632e9a7003540baf",
   "canonical_title": "2016 American College of Rheumatology/European League Against Rheumatism Classification Criteria for Primary Sj\u00f6gren's Syndrome: A Consensus and Data\u2010Driven Methodology Involving Three International Patient Cohorts",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:21.059024+00:00"
+  "verified_at": "2026-12-09T03:49:21.059024+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10396962",
   "md_path": "streams/medicine/solved/2023-large-language-models-encode-clinical-knowledge-pmc-10396962.md",
-  "md_sha256": "7293f43ce5b3b49dde808169902fb6b4aafbba30b3fc6826c9aa3032535c32d2",
+  "md_sha256": "40ab0f741e0325fa0784ef3fd93d66978ea5a57e70dc91caf729d56d6bb64741",
   "source_sha256": "68343a0a7d7cb4b48d6a2d4e89ff5ec55c906b6d8cbcec38f931e2884b533d95",
   "canonical_title": "Large language models encode clinical knowledge",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:47:20.045787+00:00"
+  "verified_at": "2026-12-09T01:47:20.045787+00:00",
+  "experimental_model": "observational_or_computational"
 }

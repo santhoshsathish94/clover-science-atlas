@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4702792",
   "md_path": "streams/biology-genetics/solved/2015-kegg-as-a-reference-resource-for-gene-and-protein-annotation-pmc-4702792.md",
-  "md_sha256": "62e6478b2ae12a16fe8c54bd180c293e29d4f9fedf6a283c02c55a778aae615f",
+  "md_sha256": "78798e80d89f170f91861baadcc2312ad5f0711fa6ce152ee68ee3d86b1f559b",
   "source_sha256": "9a90c0d00e001fd4a2cecdb7c86f0c69c05dff2e1e9101c2640efb3542d9b1b4",
   "canonical_title": "KEGG as a reference resource for gene and protein annotation",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:29:58.065773+00:00"
+  "verified_at": "2026-12-09T04:29:58.065773+00:00",
+  "experimental_model": "observational_or_computational"
 }

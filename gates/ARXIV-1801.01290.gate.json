@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1801.01290",
   "md_path": "streams/engineering/solved/2018-soft-actor-critic-off-policy-maximum-entropy-deep-reinforcement-lear-arxiv-1801.01290.md",
-  "md_sha256": "c467a66d5393ec5ee5aa7020006fc850ef882fc4c32d416a096fe293ac953e1e",
+  "md_sha256": "7002e7c936829806acff675893521a556bc144e8aa33e2ef0a091e72e0f0be23",
   "source_sha256": "349676c2c7ff51a637c5202767a10d5550edb26258daad1433cc47bbc74d02b5",
   "canonical_title": "Soft Actor-Critic: Off-Policy Maximum Entropy Deep Reinforcement Learning with a Stochastic Actor",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:21:45.339463+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

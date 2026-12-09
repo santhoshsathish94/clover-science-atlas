@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1103.2877",
   "md_path": "streams/mathematics/solved/2011-partitioning-in-the-space-of-antimonotonic-functions-arxiv-1103.2877.md",
-  "md_sha256": "e18e8e45683d2a5412e0a69442c2b112598df3a49cee365a6338424696365561",
+  "md_sha256": "4247f0ae9a605c5ac3cf4f9d7113814e3912a0f0aa4f5b3613925f2d11a7c10a",
   "source_sha256": "31181cb22ddb33b552291bca2aa7a3109dfe9a4a24e219c6db2000854f8cacf6",
   "canonical_title": "Partitioning in the space of antimonotonic functions",
   "canonical_year": 2011,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:43:44.433603+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

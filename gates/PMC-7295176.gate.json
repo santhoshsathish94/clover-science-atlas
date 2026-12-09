@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7295176",
   "md_path": "streams/chemistry/solved/2020-electrochemical-oxidation-of-organic-molecules-at-lower-overpotentia-pmc-7295176.md",
-  "md_sha256": "2174ee6e4cb79098e91e167f97ec6772d84bf53d3ba5b98df7e400d91fb0da74",
+  "md_sha256": "fa2584ca03cd6ca0e7503888da5137e4a8d3a7b138a50eab907ab4d44ba11444",
   "source_sha256": "6570a76369e72432d875a648db99b1236ddf6a76fc4a31703f3f7774da567754",
   "canonical_title": "Electrochemical Oxidation of Organic Molecules at Lower Overpotential: Accessing Broader Functional Group Compatibility with Electron\u2212Proton Transfer Mediators",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:32:49.542883+00:00"
+  "verified_at": "2026-12-09T02:32:49.542883+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

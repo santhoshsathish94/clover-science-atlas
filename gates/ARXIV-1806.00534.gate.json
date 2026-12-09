@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1806.00534",
   "md_path": "streams/computer-science/solved/2018-provably-convergent-acceleration-in-factored-gradient-descent-with-a-arxiv-1806.00534.md",
-  "md_sha256": "9a9ab4a9550a6c9ae856e6b475e7cc6a7a7eff6ce53b5d6eccb6099702bd3d9a",
+  "md_sha256": "3d133e274c147fa74bf3353a0b4e7e23de8ed41411ca2f783e2e396229c8bf08",
   "source_sha256": "c90222cfd80999a44f11effd6ccf6ed8cc086ddb03a18fef27026294dfa26e20",
   "canonical_title": "Provably convergent acceleration in factored gradient descent with applications in matrix sensing",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:34:54.371708+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

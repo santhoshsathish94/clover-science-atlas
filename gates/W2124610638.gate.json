@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2124610638",
   "md_path": "streams/earth-climate/solved/2003-protocol-for-the-development-of-the-master-chemical-mechanism-mcm-v3-w2124610638.md",
-  "md_sha256": "eed4ca13c17c77d70dbc640ca48d153d6ecf7fc3a0e99d625ab6870caa07c800",
+  "md_sha256": "d3b727a13418d4a1587a3d0f701071a6cf2377c0619fb0ded51dc77d66c42400",
   "source_sha256": "eac08dbb0bfd25f61037ca6a644980af9e60291b81c19d790e72be4c81e34ba0",
   "canonical_title": "Protocol for the development of the Master Chemical Mechanism, MCM v3 (Part A): tropospheric degradation of non-aromatic volatile organic compounds",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:51:18.794849+00:00"
+  "verified_at": "2026-12-09T07:51:18.794849+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

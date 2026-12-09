@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4919207",
   "md_path": "streams/chemistry/solved/2016-proteome-wide-covalent-ligand-discovery-in-native-biological-systems-pmc-4919207.md",
-  "md_sha256": "9c72ef9a1da6e6cfe80330ce1ead36460c8b1a55d4ca216e76cf2a0785142bc1",
+  "md_sha256": "6e743739350d88518fd5984baf5f1064a69040ac295044ecc0cf258ea664fc48",
   "source_sha256": "3bb3ad5b89767a0ec1dbb9201beca8d9682f5dcbd0aafd14785ce01dd9d7c5e7",
   "canonical_title": "Proteome-wide covalent ligand discovery in native biological systems",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:27:10.572386+00:00"
+  "verified_at": "2026-12-09T07:27:10.572386+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2505.09684",
   "md_path": "streams/physics/solved/2026-demonstration-of-low-overhead-quantum-error-correction-codes-arxiv-2505.09684.md",
-  "md_sha256": "0fc51bd3bef287c3720992c3e679a65a09ec34d0d1be3332d7b28d07c88088e5",
+  "md_sha256": "a0c8e557de9dfa38c11b0588550e0761fc5458f84895b4b82497e41801503fd7",
   "source_sha256": "e6afea0e084d474c19498278f9e6e8c902d528c901afb68c5f61b758f8de3cbf",
   "canonical_title": "Demonstration of low-overhead quantum error correction codes",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:57:07.543649+00:00"
+  "verified_at": "2026-12-09T05:57:07.543649+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

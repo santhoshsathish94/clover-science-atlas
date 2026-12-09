@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1912.13445",
   "md_path": "streams/ai-solved-science/solved/2022-robust-aggregation-for-federated-learning-arxiv-1912.13445.md",
-  "md_sha256": "1b264a15353ca2ab49b6296e914e47a0e83365ab13861d493812e334a268f251",
+  "md_sha256": "28d433d624eba969de24718b8cf9c4264944cccc3063d6166b759a3659bd981a",
   "source_sha256": "3a126e17461d9334027562fe0631d440c16f014d1dfedb6f7461f3f2996851ab",
   "canonical_title": "Robust Aggregation for Federated Learning",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:59:17.191732+00:00"
+  "verified_at": "2026-12-09T05:59:17.191732+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

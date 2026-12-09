@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2607.15452",
   "md_path": "streams/economics/solved/2026-all-games-have-equilibria-arxiv-2607.15452.md",
-  "md_sha256": "b6518588e39bc0cecaf7837829ed583fb7a820defe0a3a51b37c7a8a379c3df5",
+  "md_sha256": "23b926c625139821edfb4d6d5c2ac5260ea8a42425d613b0384b0014686fa008",
   "source_sha256": "a6fb558c91dda5f5062c73e89d75b787bb7e4c6278cfc362aa5e3dc7067b58a8",
   "canonical_title": "All Games Have Equilibria",
   "canonical_year": 2026,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:03:20.794984+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

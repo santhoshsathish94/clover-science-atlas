@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2609.05318",
   "md_path": "streams/economics/solved/2026-optimal-rates-for-agentic-networked-information-aggregation-arxiv-2609.05318.md",
-  "md_sha256": "e14a97e89937e6ca05e14aecb05cd62c2bcf0fc2e9cb3298a2f753601b611153",
+  "md_sha256": "68ce80955af798bcf2b76dc8e4719cfb4e12abaddd23a2b89120ed61cffe4651",
   "source_sha256": "9a9d5ab1d680ae2b64492e3fd240309495e1b91a2a5f6d7b51018cdfc70c616c",
   "canonical_title": "Optimal Rates for Agentic Networked Information Aggregation",
   "canonical_year": 2026,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:29:58.648384+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

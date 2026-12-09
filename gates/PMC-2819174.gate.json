@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2819174",
   "md_path": "streams/chemistry/solved/2008-evolution-of-a-fourth-generation-catalyst-for-the-amination-and-thio-pmc-2819174.md",
-  "md_sha256": "40832e00f4a1e5ab5549462c4286debeb90243ce24f5d6af310cd2691edb9ef3",
+  "md_sha256": "c86b4fe1683c38749d126d722ef5246ad1971c10798a4723d637e6478af8bfac",
   "source_sha256": "4c4986240fc5d66fcea38bdbe01524cd14324fe93f37545d34a93437de3bc44f",
   "canonical_title": "Evolution of a Fourth Generation Catalyst for the Amination and Thioetherification of Aryl Halides",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:21:05.237344+00:00"
+  "verified_at": "2026-12-09T06:21:05.237344+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

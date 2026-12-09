@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2006.14923",
   "md_path": "streams/ai-solved-science/solved/2020-approximating-euclidean-by-imprecise-markov-decision-processes-arxiv-2006.14923.md",
-  "md_sha256": "5cef3d0b41ce5bfe0e3bf81eb280252d443d7e63dcb27424c8df1c713dae74ae",
+  "md_sha256": "8a58a1fff5f2b5f1c4cb88139193e22f4f242e249f030fa2fdd41b2e7054a5eb",
   "source_sha256": "9551c44f7d6b02ada92ed61b280142a1d2569f5109a33f157c3c7a85af74fe47",
   "canonical_title": "Approximating Euclidean by Imprecise Markov Decision Processes",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:12:28.654291+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9018897",
   "md_path": "streams/ai-solved-science/solved/2022-communication-efficient-federated-learning-via-knowledge-distillatio-pmc-9018897.md",
-  "md_sha256": "adbb76a476bf49e22ba2575dd5e1612811886cb748124a234a36817bc4c0ff85",
+  "md_sha256": "74ea821b747350a50a6f6859283e45609442d78e2dfab544838323cc315ad26b",
   "source_sha256": "f6355daea22fd151b8add4699a13742f61bd2b13975435154606348134a6feed",
   "canonical_title": "Communication-efficient federated learning via knowledge distillation",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:46:47.454895+00:00"
+  "verified_at": "2026-12-09T07:46:47.454895+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

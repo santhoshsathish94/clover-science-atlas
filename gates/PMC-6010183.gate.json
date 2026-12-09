@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6010183",
   "md_path": "streams/medicine/solved/2018-genetics-and-pathogenesis-of-diffuse-large-b-cell-lymphoma-pmc-6010183.md",
-  "md_sha256": "5d1fb434a3a253b0b76be278a3dc28597f12e7228cff2bd9439dd9738227cc54",
+  "md_sha256": "167e28f1ede767abbeb99126d26a0ccc8683ff5abb58fce8abac4a172a0a354a",
   "source_sha256": "371701e630ce7de33b9347b9e00ae649ab5841f1386b3ca678a7a03c183ea776",
   "canonical_title": "Genetics and Pathogenesis of Diffuse Large B-Cell Lymphoma",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:20:20.155374+00:00"
+  "verified_at": "2026-12-09T02:20:20.155374+00:00",
+  "experimental_model": "observational_or_computational"
 }

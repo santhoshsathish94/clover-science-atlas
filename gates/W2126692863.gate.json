@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2126692863",
   "md_path": "streams/mathematics/solved/2000-renormalization-in-quantum-field-theory-and-the-riemann-hilbert-prob-w2126692863.md",
-  "md_sha256": "024ef7f2a08ff6aee92ea82e9f72d267d9a4fb14392320c079b1bc588463704e",
+  "md_sha256": "c43e350e0ecb24f8ed6e107b51135ef60af4f48a91d3f5030094659559b3da75",
   "source_sha256": "cc2d26758a8e58e42bb0c2d2644f4fd4d3d628b70e107c82388ad9b174143177",
   "canonical_title": "Renormalization in Quantum Field Theory and the Riemann-Hilbert Problem I: The Hopf Algebra Structure of Graphs and the Main Theorem",
   "canonical_year": 2000,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:26:07.801237+00:00"
+  "verified_at": "2026-12-09T02:26:07.801237+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

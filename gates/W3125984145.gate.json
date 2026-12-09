@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3125984145",
   "md_path": "streams/economics/solved/2015-arbitrage-asymmetry-and-the-idiosyncratic-volatility-puzzle-w3125984145.md",
-  "md_sha256": "68e79e39792b2d2eb00a87cfb5c9113573ae172a86a4699dc54d9ecbd03cfd0c",
+  "md_sha256": "7e77733cf4ed76d095c7d76b11e92702af47710a79f73cd5100da10845e300ed",
   "source_sha256": "b590724990d6ca1fadb68bac4279112df61332a90c431604cd8bdaed11d7f90c",
   "canonical_title": "Arbitrage Asymmetry and the Idiosyncratic Volatility Puzzle",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:17:03.122791+00:00"
+  "verified_at": "2026-12-09T06:17:03.122791+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

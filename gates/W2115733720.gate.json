@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2115733720",
   "md_path": "streams/ai-solved-science/solved/2006-one-shot-learning-of-object-categories-w2115733720.md",
-  "md_sha256": "d175f8e62bafa85a6d703c305af73b7e69a1af841211010663b3e57d77818c4d",
+  "md_sha256": "81f1926a3fed062235324b53293fd1d21634d2dec418451af6dd3da04c71f504",
   "source_sha256": "7e72b87d2e0744a1c67571f80409e645307e7ed53e6a968461d62c93ba6d93ed",
   "canonical_title": "One-shot learning of object categories",
   "canonical_year": 2006,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:05:32.165271+00:00"
+  "verified_at": "2026-12-09T07:05:32.165271+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

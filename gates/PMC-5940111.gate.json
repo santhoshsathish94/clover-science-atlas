@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5940111",
   "md_path": "streams/neuroscience/solved/2018-an-epigenetic-biomarker-of-aging-for-lifespan-and-healthspan-pmc-5940111.md",
-  "md_sha256": "15b636e94d17ee031656ff3598bfc445027db7009b56adff47ff1ab19b904a57",
+  "md_sha256": "48832a7ece01461d4ab067c2b54711aaac6ca922baec94ab183b5da76ad153a1",
   "source_sha256": "3302ddb05cbdb0490153468635853c1e8c5d506fb396a404e449df01aa85f07d",
   "canonical_title": "An epigenetic biomarker of aging for lifespan and healthspan",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:21:47.057355+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9995,
-  "fwci": 42.94
+  "fwci": 42.94,
+  "experimental_model": "observational_or_computational"
 }

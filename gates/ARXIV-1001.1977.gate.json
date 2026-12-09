@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1001.1977",
   "md_path": "streams/mathematics/solved/2010-improved-bounds-on-metastability-thresholds-and-probabilities-for-ge-arxiv-1001.1977.md",
-  "md_sha256": "cfbeb2bd7b3a326c9638d3759071c4cfdea57f5d7124d7b71ec161071c5b1f27",
+  "md_sha256": "dc73416038c6bb843cb910ba6c30c504c06f2ffbcc59fed30254e9d45ea6e452",
   "source_sha256": "f812b83671b027206c2de366331bf7cb3c8c738fe1710fb8775bbbc2a0ebf319",
   "canonical_title": "Improved bounds on metastability thresholds and probabilities for generalized bootstrap percolation",
   "canonical_year": 2010,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:33:58.692187+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

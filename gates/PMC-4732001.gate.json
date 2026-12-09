@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4732001",
   "md_path": "streams/chemistry/solved/2016-metfrag-relaunched-incorporating-strategies-beyond-in-silico-fragmen-pmc-4732001.md",
-  "md_sha256": "dd3cf72a64785f31afa68f1520e540ab39ba48228fd392a57b113bec5f90f64e",
+  "md_sha256": "e4856f3a41090dedc8128908db19867b25f4ed27050bf79d41a53ac7a465ed58",
   "source_sha256": "6fd20bb9a176bece20932dddec5624624afa3f34408e2cd2bf50c37fbacb4ab4",
   "canonical_title": "MetFrag relaunched: incorporating strategies beyond in silico fragmentation",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:47:43.710188+00:00"
+  "verified_at": "2026-12-09T06:47:43.710188+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

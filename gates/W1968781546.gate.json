@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1968781546",
   "md_path": "streams/mathematics/solved/2009-ricci-curvature-for-metric-measure-spaces-via-optimal-transport-w1968781546.md",
-  "md_sha256": "8e7c656fdf9c5795d3cabe32a43f92fae1eb96a8cc756de3727e01743d5a3816",
+  "md_sha256": "0c993efb072d9201e203b5fbcd2f7ad3e8dd22c31d84a9d65dd033e742e935ef",
   "source_sha256": "f776407c467c4bf6cd562d2a47cb90ab9bfc0ede846d9bf568629f6d34cc9af8",
   "canonical_title": "Ricci curvature for metric-measure spaces via optimal transport",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:43:38.330722+00:00"
+  "verified_at": "2026-12-09T05:43:38.330722+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

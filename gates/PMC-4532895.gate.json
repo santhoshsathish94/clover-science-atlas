@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4532895",
   "md_path": "streams/biology-genetics/solved/2015-predicting-effective-microrna-target-sites-in-mammalian-mrnas-pmc-4532895.md",
-  "md_sha256": "04ba2cabd7eab38f501e01b1b239d7f8847f542b7b3e529b35c965b2c67bd153",
+  "md_sha256": "9f3d185c84ec3f0f227d12839165e1634329dffbd40c3a8164788078af32cff5",
   "source_sha256": "9d25c6fbbd15cb88e39d1b5316bb025d3e6983d7f7879b649b319cd440006fa8",
   "canonical_title": "Predicting effective microRNA target sites in mammalian mRNAs",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:31:51.989001+00:00"
+  "verified_at": "2026-12-09T02:31:51.989001+00:00",
+  "experimental_model": "animal_in_vivo"
 }

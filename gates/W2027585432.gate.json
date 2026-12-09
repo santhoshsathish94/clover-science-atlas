@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2027585432",
   "md_path": "streams/earth-climate/solved/2014-wave-attenuation-over-coastal-salt-marshes-under-storm-surge-conditi-w2027585432.md",
-  "md_sha256": "8644231516ed5f3cceffad052d066d747d1f6bc554504f171cd30cdf309c7a99",
+  "md_sha256": "b1a83a91f1b1487e1658f2eb8cf64c590155fb2996d083316af337021171b9c2",
   "source_sha256": "35450df85e022cb6eb04806da78fdab25fb50e218575c81b15fb8ec866f4013b",
   "canonical_title": "Wave attenuation over coastal salt marshes under storm surge conditions",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:24:08.766594+00:00"
+  "verified_at": "2026-12-09T02:24:08.766594+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

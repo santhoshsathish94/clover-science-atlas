@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7146642",
   "md_path": "streams/mathematics/solved/2020-the-effect-of-human-mobility-and-control-measures-on-the-covid-19-ep-pmc-7146642.md",
-  "md_sha256": "0b3f2a3b5b01cfc4dce1841d32861893b9608782e8b9500c52b488ebcf815e49",
+  "md_sha256": "cfe65bfed1a5898488c6293f72c9d5ea92d3dee9842d857b5b4bfaa127751ac9",
   "source_sha256": "8317b9e1b04d48e94fba0d04fa7f2816f055bdd0b1e8a7f077a3e4fecd16041f",
   "canonical_title": "The effect of human mobility and control measures on the COVID-19 epidemic in China",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:49:15.561719+00:00"
+  "verified_at": "2026-12-09T06:49:15.561719+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

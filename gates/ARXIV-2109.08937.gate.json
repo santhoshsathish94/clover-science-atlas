@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2109.08937",
   "md_path": "streams/computer-science/solved/2022-unetformer-a-unet-like-transformer-for-efficient-semantic-segmentati-arxiv-2109.08937.md",
-  "md_sha256": "772d4a0d32789f680245fdb45a1911615bfe409c3280f4ce959e17c80e23fcf8",
+  "md_sha256": "b8e48e0b127f88497edf01590420e777197e80ca5638d3468f346051ba4a7947",
   "source_sha256": "3aa2c054cbb3abe41414c581c16d3333f00892af566572c93379877f677b7311",
   "canonical_title": "UNetFormer: A UNet-like transformer for efficient semantic segmentation of remote sensing urban scene imagery",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:29:22.082292+00:00"
+  "verified_at": "2026-12-09T07:29:22.082292+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2119709400",
   "md_path": "streams/ai-solved-science/solved/2003-pddl2-1-an-extension-to-pddl-for-expressing-temporal-planning-domain-w2119709400.md",
-  "md_sha256": "95f02eb269a486e24f58ae1514683d606b2351b3af0f861fc1de192d5a09c005",
+  "md_sha256": "1fae929bc1739e7ef3d22c54cba07742d7fa2e0b612ad47bf9387596f65317c0",
   "source_sha256": "6b4609bdbac164f3771f708f0e78ac8ff2e3d36fe4a1d12d6c35d8beb9019644",
   "canonical_title": "PDDL2.1: An Extension to PDDL for Expressing Temporal Planning Domains",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:09:58.670248+00:00"
+  "verified_at": "2026-12-09T06:09:58.670248+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

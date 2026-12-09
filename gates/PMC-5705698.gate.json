@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5705698",
   "md_path": "streams/neuroscience/solved/2017-functional-mapping-and-annotation-of-genetic-associations-with-fuma-pmc-5705698.md",
-  "md_sha256": "197abca8abe8b30de51e15d1d27adadf7da494cdd40dfec6a75c6a70b0be3a4b",
+  "md_sha256": "a7f3cd5ff369db62280246cfcda539cd01394406c649d7c0faa3d3e247316253",
   "source_sha256": "b495bea49de3936f4b3f689897a1c215cbcb694ab319bb7726d31c344550f682",
   "canonical_title": "Functional mapping and annotation of genetic associations with FUMA",
   "canonical_year": 2017,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:03:31.648740+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9995,
-  "fwci": 45.53
+  "fwci": 45.53,
+  "experimental_model": "human_clinical"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2008.11487",
   "md_path": "streams/engineering/solved/2020-on-the-realization-of-hidden-markov-models-and-tensor-decomposition-arxiv-2008.11487.md",
-  "md_sha256": "3a430886e867008cb626f79daddcd2e91ac3b66375cbecc09235dab84e82fe6b",
+  "md_sha256": "3861f7446cf919b6e49a529c2b85bd12b0bcfc0aa4fdfb04bbe603f4a4c93bee",
   "source_sha256": "8f779247086630cb2bb6af7ce63b280ae4b33baa1f9d0fd8527b51c80806f20b",
   "canonical_title": "On the Realization of Hidden Markov Models and Tensor Decomposition",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:40:21.576973+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

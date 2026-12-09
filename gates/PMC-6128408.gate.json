@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6128408",
   "md_path": "streams/biology-genetics/solved/2018-genome-wide-polygenic-scores-for-common-diseases-identify-individual-pmc-6128408.md",
-  "md_sha256": "601b0e7de82f63c866e1ee606becf34f057e191a6e99ec485d97e2711dc08d9e",
+  "md_sha256": "d5522f4444ef7923edaf036e05098dd122f4c01633e25ba5c0d55f4bd7418c89",
   "source_sha256": "4cdf8b29137466b303822fc2e896cfc48a4dec191deb7a5c27d6e975ef7d8cf9",
   "canonical_title": "Genome-wide polygenic scores for common diseases identify individuals with risk equivalent to monogenic mutations",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:57:36.905883+00:00"
+  "verified_at": "2026-12-09T05:57:36.905883+00:00",
+  "experimental_model": "human_clinical"
 }

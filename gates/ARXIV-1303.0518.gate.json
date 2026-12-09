@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1303.0518",
   "md_path": "streams/mathematics/solved/2014-on-asymptotically-optimal-confidence-regions-and-tests-for-high-dime-arxiv-1303.0518.md",
-  "md_sha256": "22d267c1642a79ba9c940d34d89f7969ec453264d9028ebb5a3642804f99711d",
+  "md_sha256": "36ffe282b40b9602ef774303ae7a059cb0bb908a864294e1b89cef78e97c86b5",
   "source_sha256": "738d40234d11a60d8b3d1dd593a72bb72d5a19af312a4015a46aed567765dd20",
   "canonical_title": "On asymptotically optimal confidence regions and tests for high-dimensional models",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:58:08.340016+00:00"
+  "verified_at": "2026-12-09T06:58:08.340016+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

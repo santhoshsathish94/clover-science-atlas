@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1107.5428",
   "md_path": "streams/mathematics/solved/2011-homogenization-of-a-stochastic-nonlinear-reaction-diffusion-equation-arxiv-1107.5428.md",
-  "md_sha256": "5c4239531f1aa41ceffd1ff1bd93560a2a9351f6dbd3763cc5ff76136e574482",
+  "md_sha256": "cfe8e5baed496f962ca61cfc433c81b82aca0c6df902e1ba30acdf082cf5b29c",
   "source_sha256": "2ac7ea8137b6d60837c66ba85ab6e4e07e53de46d632ac1e5ebe03b4b3338389",
   "canonical_title": "Homogenization of a stochastic nonlinear reaction-diffusion equation with a large reaction term: the almost periodic framework",
   "canonical_year": 2011,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:54:36.583180+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

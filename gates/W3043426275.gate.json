@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3043426275",
   "md_path": "streams/ai-solved-science/solved/2022-hands-on-bayesian-neural-networks-a-tutorial-for-deep-learning-users-w3043426275.md",
-  "md_sha256": "e38b315b729600e5907299ea45d92657a6ba2bb4275b5d2932853b65d0a7dc15",
+  "md_sha256": "fb0dabad11e6ba71f6bf5c3418daf9316c0a444ff3407b197f14b5996574a033",
   "source_sha256": "cb9045f62a8ebd0ef10ca4fff2e7d41d00e05bbbe5f06b45217573bad080105f",
   "canonical_title": "Hands-On Bayesian Neural Networks\u2014A Tutorial for Deep Learning Users",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:45:39.540084+00:00"
+  "verified_at": "2026-12-09T05:45:39.540084+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

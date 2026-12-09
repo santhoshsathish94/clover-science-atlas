@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2592715",
   "md_path": "streams/biology-genetics/solved/2008-model-based-analysis-of-chip-seq-macs-pmc-2592715.md",
-  "md_sha256": "fa1600c29bffd55575686302f4d88cd08e77ca1cdddfdd4642a1ac928113f3c0",
+  "md_sha256": "8c08cc7f92ef0dae6d125a8cc6cafb9e749e3cb6a0a9b0b8ecd7243469e19c82",
   "source_sha256": "0c59fe648a964b8868a04fc5896112c05cfefb1a2ba5e4dce3e0f92e37bc9b7e",
   "canonical_title": "Model-based Analysis of ChIP-Seq (MACS)",
   "canonical_year": 2008,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:59:30.886981+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9991,
-  "fwci": 37.37
+  "fwci": 37.37,
+  "experimental_model": "observational_or_computational"
 }

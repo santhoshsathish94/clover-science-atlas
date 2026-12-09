@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10989952",
   "md_path": "streams/computer-science/solved/2022-complex-heatmap-visualization-pmc-10989952.md",
-  "md_sha256": "abec724b1fdd12eba192f275139e2438d7245e90dadc26a01ed0301a589e465f",
+  "md_sha256": "fa847a44b76e86f38c5242b56c7f604fbd0b0e9e43841b2e396379f295f4abb7",
   "source_sha256": "03f5198e77345dcd6bd5bc17500c44f0f6f2be6f3d8c1f806952f1010440d335",
   "canonical_title": "Complex heatmap visualization",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:43:37.593781+00:00"
+  "verified_at": "2026-12-09T06:43:37.593781+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

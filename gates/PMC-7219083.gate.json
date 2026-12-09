@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7219083",
   "md_path": "streams/physics/solved/2020-hidden-fluid-mechanics-learning-velocity-and-pressure-fields-from-fl-pmc-7219083.md",
-  "md_sha256": "8313241887219e407463d6259af514c75bfdbbb88f05641ec0133349cc298422",
+  "md_sha256": "aa8b989dac0a9589e1a43943b8c03236b1f8793bc778fdc9ebdd52dbe0c1920a",
   "source_sha256": "e8cca7d8fdb3073b3183c2a11ccff87d283014a5f11eda702b8489bc9c6513ba",
   "canonical_title": "Hidden fluid mechanics: Learning velocity and pressure fields from flow visualizations",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:26:28.485395+00:00"
+  "verified_at": "2026-12-09T02:26:28.485395+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

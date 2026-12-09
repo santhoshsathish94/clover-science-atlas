@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2304.09242",
   "md_path": "streams/computer-science/solved/2023-a-framework-for-analyzing-cross-correlators-using-price-s-theorem-an-arxiv-2304.09242.md",
-  "md_sha256": "960fec431b6641169256b3144e87e765523e05e1402aebc473f0ebcce52ec707",
+  "md_sha256": "e590017880957d83eebc65e785b760e825bc7f8ab19c7bcc7b293248b58f35e3",
   "source_sha256": "d829fe13e0cf1eacc2100fa509d3bcdf80fe9de1b47bcf4f7f94730524381779",
   "canonical_title": "A Framework for Analyzing Cross-correlators using Price's Theorem and Piecewise-Linear Decomposition",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:10:11.729148+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

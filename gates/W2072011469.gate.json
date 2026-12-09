@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2072011469",
   "md_path": "streams/mathematics/solved/1985-non-commutative-differential-geometry-w2072011469.md",
-  "md_sha256": "4e0684c6950bd1662d11a966740ed0c4c3633271f248c3dba824039dbcc92685",
+  "md_sha256": "1cb74bb7a18d45ae697c3b401f68e6d314b397a3895f56d7f354723c42ff1e64",
   "source_sha256": "3aafdec90844244eff187becb35ef00b2855dc84bff9556f5903a3444e3dc25f",
   "canonical_title": "Non-commutative differential geometry",
   "canonical_year": 1985,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:37:03.410436+00:00"
+  "verified_at": "2026-12-09T07:37:03.410436+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1969360633",
   "md_path": "streams/chemistry/solved/2015-crystal-structure-refinement-with-shelxl-w1969360633.md",
-  "md_sha256": "9bb9771f6fe99559c7e91ad1a6e8f0b90312b00c815597ec27de73d07a916357",
+  "md_sha256": "fdeabc725d1b285667f64749a53e7e0b473c9fe96a1581d287f844ae537705b6",
   "source_sha256": "66f8024cd620091e2699e933051efb1a4115bc78a25ee8d1fe67b6677227aaad",
   "canonical_title": "Crystal structure refinement with SHELXL",
   "canonical_year": 2015,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:53:15.562930+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 948.56
+  "fwci": 948.56,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2508.18269",
   "md_path": "streams/engineering/solved/2026-flowvla-visual-chain-of-thought-based-motion-reasoning-for-vision-la-arxiv-2508.18269.md",
-  "md_sha256": "75a52eda37f8ff7420697a11cbff50af1aa28ea186e369c3344ac424fe9b318a",
+  "md_sha256": "767784b330296f16153b1993d558926f29c8f8d4594a29eebe88c21d45f95927",
   "source_sha256": "6cc15cd0d791d89965932987a1d54ee94382ac3354f2b17179b7f28033094c90",
   "canonical_title": "FlowVLA: Visual Chain of Thought-Based Motion Reasoning for Vision-Language-Action Models",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:42:48.722657+00:00"
+  "verified_at": "2026-12-09T03:42:48.722657+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

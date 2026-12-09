@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5237256",
   "md_path": "streams/neuroscience/solved/2017-the-release-and-trans-synaptic-transmission-of-tau-via-exosomes-pmc-5237256.md",
-  "md_sha256": "cf8b1ca50afaaa3c98266912ecab07e7c22edce0aa09f4b073248116df4b6a14",
+  "md_sha256": "6aa92d12ae676239fa5285e990bd7fdd72335f2b49896311126ab23f7f413714",
   "source_sha256": "d61f4c718059a18dde78c3a0b6da90bbeb40eafd8e4fe23709444b69b7e2367b",
   "canonical_title": "The release and trans-synaptic transmission of Tau via exosomes",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:14:13.566389+00:00"
+  "verified_at": "2026-12-09T07:14:13.566389+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1998544072",
   "md_path": "streams/engineering/solved/2014-soft-microfluidic-assemblies-of-sensors-circuits-and-radios-for-the-w1998544072.md",
-  "md_sha256": "307929c0425b924bb802c4b3d68e433f0431ec39a69496c9733b4d57d553efb7",
+  "md_sha256": "b3edbebdcac4767ccb95996a9aafe2946af7b1a6ec850c3116a5a1adfa9a5d27",
   "source_sha256": "4dffb4746ec730002fec8f2a1298bc2a1ad14643dbe36f48d4496046c3f2566f",
   "canonical_title": "Soft Microfluidic Assemblies of Sensors, Circuits, and Radios for the Skin",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:32:36.444201+00:00"
+  "verified_at": "2026-12-09T07:32:36.444201+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

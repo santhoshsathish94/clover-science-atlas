@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7658227",
   "md_path": "streams/medicine/solved/2020-covid-net-a-tailored-deep-convolutional-neural-network-design-for-de-pmc-7658227.md",
-  "md_sha256": "0174f39da0e8a5f68228ce846b8c977ef1940fdb85125cfd488d79f802a22695",
+  "md_sha256": "4b234a67061c6f3a007640e903b3d5a95e5f642cf90d63afdf663565128e2cf0",
   "source_sha256": "cd6f255f0303ee1b69236b45cd49f763d26c726356b703ffc2c539bfd81375f0",
   "canonical_title": "COVID-Net: a tailored deep convolutional neural network design for detection of COVID-19 cases from chest X-ray images",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:57:30.472545+00:00"
+  "verified_at": "2026-12-09T01:57:30.472545+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6535088",
   "md_path": "streams/chemistry/solved/2017-cf-2-h-a-hydrogen-bond-donor-pmc-6535088.md",
-  "md_sha256": "d0d25704738efc84eb6fe92270e0d62ff78210cb2b3776fcd143a14b5087d03e",
+  "md_sha256": "226ade5096325a56f91bd865c9fb135b0dab0f3deb03281e0898022721349b7b",
   "source_sha256": "ea1661c5535acc14f7711b2721f536455d662a1fb8da0e0a94eb7a6f15413d46",
   "canonical_title": "CF 2 H, a Hydrogen Bond Donor",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:40:22.647846+00:00"
+  "verified_at": "2026-12-09T07:40:22.647846+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

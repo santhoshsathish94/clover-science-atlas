@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2583329",
   "md_path": "streams/medicine/solved/2008-prdm16-controls-a-brown-fat-skeletal-muscle-switch-pmc-2583329.md",
-  "md_sha256": "65788c0d8767770194957e1a05e0cff01a7edc58dd4fa3e522e4e29e4f9e4468",
+  "md_sha256": "37d06129bf2c51f890272dd2fb2b3ca477eff8740f43d5e00b3d1a8e45c91c82",
   "source_sha256": "9447269333f071e2e1c27fe6ef94d4306c57e846ee9555e94f0a4c4b21e25df4",
   "canonical_title": "PRDM16 controls a brown fat/skeletal muscle switch",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:55.318415+00:00"
+  "verified_at": "2026-12-09T03:43:55.318415+00:00",
+  "experimental_model": "animal_in_vivo"
 }

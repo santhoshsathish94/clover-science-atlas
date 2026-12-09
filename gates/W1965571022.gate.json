@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1965571022",
   "md_path": "streams/earth-climate/solved/2015-elemental-ratio-measurements-of-organic-compounds-using-aerosol-mass-w1965571022.md",
-  "md_sha256": "40d3f6ca83015c89a26ff2fc3b160a2ad0c26c35606d01021bd5dd859e758659",
+  "md_sha256": "2f1ae331ced3c9afaa875010d948485829d63517fc5533b95981f835e881c1e1",
   "source_sha256": "6e9c932027a0a6afcdba2df52e4b22db355a86edfb24db086af7f8c6fc9a160c",
   "canonical_title": "Elemental ratio measurements of organic compounds using aerosol mass spectrometry: characterization, improved calibration, and implications",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:56:55.567326+00:00"
+  "verified_at": "2026-12-09T05:56:55.567326+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

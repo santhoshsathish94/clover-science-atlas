@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7319900",
   "md_path": "streams/chemistry/solved/2020-a-metabolic-pathway-for-bile-acid-dehydroxylation-by-the-gut-microbi-pmc-7319900.md",
-  "md_sha256": "923431baf5c7189f88f98a70b6d827c93522ee5bb65a09366e3673685bf89b1a",
+  "md_sha256": "a64aa629c5fe1798f5a18aad84b5b4951ffa95e99ed3844894908c816083bac2",
   "source_sha256": "c5235635f9fe1e0716008119b582e3a64475ca85bc0f0292092d69defdaff2c0",
   "canonical_title": "A metabolic pathway for bile acid dehydroxylation by the gut microbiome",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:21.846421+00:00"
+  "verified_at": "2026-12-09T03:49:21.846421+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

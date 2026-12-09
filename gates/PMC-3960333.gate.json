@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3960333",
   "md_path": "streams/chemistry/solved/2013-development-of-catalysts-and-ligands-for-enantioselective-gold-catal-pmc-3960333.md",
-  "md_sha256": "b6994ca47b9fdbfb481b3220ae5cdf7927c6768c47b5d30b81fc5c7e2eecb806",
+  "md_sha256": "b2e2fa3dd738871e93006179818eed6d2a9508879ee3a2246762037aaf713180",
   "source_sha256": "c36a82517b570a0818fd432508c7fff18e4ed0af1115b883ee9d3059b5db1f08",
   "canonical_title": "Development of Catalysts and Ligands for Enantioselective Gold Catalysis",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:12:54.432989+00:00"
+  "verified_at": "2026-12-09T07:12:54.432989+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

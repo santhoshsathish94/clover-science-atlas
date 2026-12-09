@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1984753492",
   "md_path": "streams/computer-science/solved/2005-surrogate-based-analysis-and-optimization-w1984753492.md",
-  "md_sha256": "921ea6dfed1bd0393dec3503142f5231f33556bed932487e9c686319bb974efa",
+  "md_sha256": "e6cb20e7afd0c3cc134c43af2ffbd7f69198911710bad7a0b09947cbf17100a7",
   "source_sha256": "ca55b5e5a20a5f910c2413620ccdab61af4eead7e74db5d8b6b1dc2e63275ac4",
   "canonical_title": "Surrogate-based analysis and optimization",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:55:29.761047+00:00"
+  "verified_at": "2026-12-09T07:55:29.761047+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

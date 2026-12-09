@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1998924215",
   "md_path": "streams/physics/solved/1999-out-of-this-world-supersymmetry-breaking-w1998924215.md",
-  "md_sha256": "38862f0bef219bf7821db09b01954774b2eecffbf9f75bdb8c4332e1c4c7d39b",
+  "md_sha256": "b085bfd83d08c71ea1576a71b40367815d1b717a888077ad9f615e2f064aab76",
   "source_sha256": "84430318e0412fcbb4d99c5ffef9ae790861bb066274c72699b09ee119aa3c71",
   "canonical_title": "Out of this world supersymmetry breaking",
   "canonical_year": 1999,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:28:03.879348+00:00"
+  "verified_at": "2026-12-09T07:28:03.879348+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

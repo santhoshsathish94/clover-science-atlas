@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2841226",
   "md_path": "streams/chemistry/solved/2010-auxiliary-assisted-palladium-catalyzed-arylation-and-alkylation-of-s-pmc-2841226.md",
-  "md_sha256": "40144bc1e38402f70be1841169daaa35afe0a792a54b32f1549fdc20dfb65338",
+  "md_sha256": "c1c64bde1b0a1902dce22f350cf40ab94e01d970ccc3b92bf85a3743195654ca",
   "source_sha256": "07caeee3318daa712867099546c3021eb792814ede6f43f20b849cf971ca515c",
   "canonical_title": "Auxiliary-Assisted Palladium-Catalyzed Arylation and Alkylation of sp 2 and sp 3 Carbon\u2212Hydrogen Bonds",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:30:53.312118+00:00"
+  "verified_at": "2026-12-09T07:30:53.312118+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

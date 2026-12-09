@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3322381",
   "md_path": "streams/biology-genetics/solved/2012-fast-gapped-read-alignment-with-bowtie-2-pmc-3322381.md",
-  "md_sha256": "d37ef021bfed8cb0a9dc9343d78d1234d3fd58d3aabb801b2d7fdb861a884dd4",
+  "md_sha256": "5f633c9d10064fdc7566b2b5714a0e5b6d31fe5089a50d9b3fd44425c9145d3c",
   "source_sha256": "c0f0ef9f75fa2312d8d9077b106b8f0c52fac04ab251c57879037a2d7bb4c09c",
   "canonical_title": "Fast gapped-read alignment with Bowtie 2",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:46:18.709627+00:00"
+  "verified_at": "2026-12-09T01:46:18.709627+00:00",
+  "experimental_model": "observational_or_computational"
 }

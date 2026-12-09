@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2011.00027",
   "md_path": "streams/physics/solved/2021-the-power-of-quantum-neural-networks-arxiv-2011.00027.md",
-  "md_sha256": "bc34862aeeb55d83b1be0135e2d280c213887587669a9798dd976d720f85a362",
+  "md_sha256": "304bed9efa98b7593325fe199980ccafd247c42af3230d428d69444d031ff439",
   "source_sha256": "d1ad4c66e52092b93f61e517e5bda04e3488e9b00237165057924d1bcbccc312",
   "canonical_title": "The power of quantum neural networks",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:06:12.228023+00:00"
+  "verified_at": "2026-12-09T07:06:12.228023+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

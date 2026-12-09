@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2203.07279",
   "md_path": "streams/economics/solved/2022-fairly-dividing-mixtures-of-goods-and-chores-under-lexicographic-pre-arxiv-2203.07279.md",
-  "md_sha256": "c6d186e1ec850845ed1c8f43a447e69a62cd9790e3e60748f8cdcdbcdfb82457",
+  "md_sha256": "2f2e467b9b1264c49fb242228e2e5b8f652a52d2e8c900b86b25d66ed75c8e64",
   "source_sha256": "4b18e669f3d9f1ec7c013a96e587f61b50cbf6e09eed0d1cd36c9d1568bb123c",
   "canonical_title": "Fairly Dividing Mixtures of Goods and Chores under Lexicographic Preferences",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:23:59.078867+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

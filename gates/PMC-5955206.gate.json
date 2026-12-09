@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5955206",
   "md_path": "streams/neuroscience/solved/2017-fully-integrated-silicon-probes-for-high-density-recording-of-neural-pmc-5955206.md",
-  "md_sha256": "328bf670b6253876df82813a985f3e56e63652ffa960163c97ad331448c18d4c",
+  "md_sha256": "0aec52bd6617c415269284f2c37e41aa4025dd49a961b6b64c5ffccc08f003a4",
   "source_sha256": "ac5f684940d6d2ceace9f4bc70468ed864e8e7d475c3fd68bd938a8d61871161",
   "canonical_title": "Fully integrated silicon probes for high-density recording of neural activity",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:18.291375+00:00"
+  "verified_at": "2026-12-09T01:51:18.291375+00:00",
+  "experimental_model": "human_clinical"
 }

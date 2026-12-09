@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5584549",
   "md_path": "streams/medicine/solved/2015-pertuzumab-trastuzumab-and-docetaxel-in-her2-positive-metastatic-bre-pmc-5584549.md",
-  "md_sha256": "3c9a6850a7b07a5e7464591f6054873b958ad02c514525571975a6385d8163db",
+  "md_sha256": "090c42320be9dcfbef0b2f96d81ea7ecb55b98116ef3567e332d9adde7b44609",
   "source_sha256": "53f0c938eb160ef8e1f1285b1f1470fb24ea10cbe539f17b8c1cfbe88bbd0af0",
   "canonical_title": "Pertuzumab, Trastuzumab, and Docetaxel in HER2-Positive Metastatic Breast Cancer",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:36:00.087247+00:00"
+  "verified_at": "2026-12-09T07:36:00.087247+00:00",
+  "experimental_model": "human_clinical"
 }

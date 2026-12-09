@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9270362",
   "md_path": "streams/chemistry/solved/2022-dia-pasef-data-analysis-using-fragpipe-and-dia-nn-for-deep-proteomic-pmc-9270362.md",
-  "md_sha256": "39ce1e707f102cd766e4578cbe10d4bd26f0d410127d1b01427957d8420e57df",
+  "md_sha256": "29dd8e07aa9558e89f006e364a7f2cf66244c75ec32742feb15b43741a5af925",
   "source_sha256": "1419486e822d5fe2b96ae3670b3167f1c66274e49ed46850f37509a7ee2e845b",
   "canonical_title": "dia-PASEF data analysis using FragPipe and DIA-NN for deep proteomics of low sample amounts",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:40:52.297830+00:00"
+  "verified_at": "2026-12-09T06:40:52.297830+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

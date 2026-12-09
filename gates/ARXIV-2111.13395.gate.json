@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2111.13395",
   "md_path": "streams/materials/solved/2021-phonon-dynamics-and-thermal-conductivity-of-ptse2-thin-films-impact-arxiv-2111.13395.md",
-  "md_sha256": "22e8ffcec79bf9906811cf332596eda504a8def41f3ca432df3bf98fa2ee2009",
+  "md_sha256": "d1c4d719500373f23db7fefa9143d781e307f5ffa2ca44f4fe66aae735546aa3",
   "source_sha256": "4a7d33d16baeede27a48b23e8a70814e28be5b4a1a056944ef786a125af580aa",
   "canonical_title": "Phonon dynamics and thermal conductivity of PtSe2 thin films: Impact of crystallinity and film thickness on heat dissipation",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:52:32.126013+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

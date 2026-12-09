@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1805.03409",
   "md_path": "streams/computer-science/solved/2018-n-baiot-network-based-detection-of-iot-botnet-attacks-using-deep-aut-arxiv-1805.03409.md",
-  "md_sha256": "b10c982982f4456cfaabaefa115bc57ff3d1695605b561c5253eae8bd1e8c86b",
+  "md_sha256": "2324cb8d686c5118c59b927950852e23aa451b0bdc5c66e280b0fdd4735a12c5",
   "source_sha256": "e540d90b5e29088253366234ce0c4a106f03fb124d821a44c4746732abd61a77",
   "canonical_title": "N-BaIoT\u2014Network-Based Detection of IoT Botnet Attacks Using Deep Autoencoders",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:14:18.624987+00:00"
+  "verified_at": "2026-12-09T07:14:18.624987+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

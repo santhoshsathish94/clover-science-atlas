@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1105.5827",
   "md_path": "streams/materials/solved/2011-a-phenomenological-model-for-the-quantum-capacitance-of-monolayer-an-arxiv-1105.5827.md",
-  "md_sha256": "48b5ff70b2f7d6e0626cbc091ffbf4ce5304ed63d51b3cafbb658ecdf1164615",
+  "md_sha256": "6db88fea338d27b4d1cd43c5ff4a500853ae1c47fe2b1fa8158e10dbe21753df",
   "source_sha256": "fa564724b46f6d990cd4a4e53051fc9a32934c330c180d7cadfd9b68ae5ad323",
   "canonical_title": "A Phenomenological Model for the Quantum Capacitance of Monolayer and Bilayer Graphene Devices",
   "canonical_year": 2011,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:12:16.746771+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

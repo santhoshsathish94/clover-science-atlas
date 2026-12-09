@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2302.13455",
   "md_path": "streams/economics/solved/2026-nickell-bias-in-panel-local-projection-financial-crises-are-worse-th-arxiv-2302.13455.md",
-  "md_sha256": "05add8df31d858fee6f6b57103d142a5dee17c2aa541a4e7ade34287d98635c7",
+  "md_sha256": "fc4798ce89c2da4049d288673204af8be8b4289e1e28abff87af35c03b6b0785",
   "source_sha256": "8b28bd2a695b181e60b8f833cf761392575f4ae2349998a15d9fe524128cd390",
   "canonical_title": "Nickell bias in panel local projection: Financial crises are worse than you think",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:02:26.439911+00:00"
+  "verified_at": "2026-12-09T07:02:26.439911+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

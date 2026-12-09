@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4019210",
   "md_path": "streams/neuroscience/solved/2014-automatic-denoising-of-functional-mri-data-combining-independent-com-pmc-4019210.md",
-  "md_sha256": "494bb6b25fa4c0d2dbbe3fee62114ee26c80ab89521abde3bdb1f34091af0d80",
+  "md_sha256": "5cb0a09c72cf22093938491da9fd866646956d49831f3e5f87ef823f06ffef4d",
   "source_sha256": "a68e6c6f13bef48558fcc5a8068b8c202b38d6ea96127f8d43d67ea0b772b317",
   "canonical_title": "Automatic denoising of functional MRI data: Combining independent component analysis and hierarchical fusion of classifiers",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:43:10.724734+00:00"
+  "verified_at": "2026-12-09T05:43:10.724734+00:00",
+  "experimental_model": "observational_or_computational"
 }

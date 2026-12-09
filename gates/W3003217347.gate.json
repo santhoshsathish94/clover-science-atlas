@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3003217347",
   "md_path": "streams/medicine/solved/2020-a-new-coronavirus-associated-with-human-respiratory-disease-in-china-w3003217347.md",
-  "md_sha256": "982c8ca054ae8c988446b2d02790446e6564fe97ea8b01c9e99c4fa0040a0c96",
+  "md_sha256": "a352698a0aac3f985fca6030c6d4bd6be213839a5a72bf6976ffa4b63b09c94b",
   "source_sha256": "e6be0a044a5d0e1ef5b8ee5bc7e02ab0e40355ffcb730f23d0d9fdc6f1298d26",
   "canonical_title": "A new coronavirus associated with human respiratory disease in China",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:41:15.190314+00:00"
+  "verified_at": "2026-12-09T01:41:15.190314+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1901.03035",
   "md_path": "streams/ai-solved-science/solved/2019-self-monitoring-navigation-agent-via-auxiliary-progress-estimation-arxiv-1901.03035.md",
-  "md_sha256": "fef3712920f4110e845666c2f0c32cfe639de2a0516e93f72a0d0b47ad96ef3f",
+  "md_sha256": "08a9bdf906e0c769602b040bcce4008b58b3fa7ff8b69241f836d8fb6b231bfa",
   "source_sha256": "d357a9fd1cd0b8414a2156d5f6dc3641fe67b70cb983dbcc006b1ea75b353b1b",
   "canonical_title": "Self-Monitoring Navigation Agent via Auxiliary Progress Estimation",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:20:31.374353+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

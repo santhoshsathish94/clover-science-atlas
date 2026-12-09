@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1910.03751",
   "md_path": "streams/computer-science/solved/2019-an-mdl-based-classifier-for-transactional-datasets-with-application-arxiv-1910.03751.md",
-  "md_sha256": "ede3c3fe14054ddfb5ed21790d2eb2dab7379b2e6450eea35af8d9d67b1441dd",
+  "md_sha256": "ecac5409de2e46285477bfd40459047d4b2e72d849341d105a48f602f414d3dc",
   "source_sha256": "9f57a192524f3eee4ca3abb0966b0c37b13e37ff8cf8f739b4400341c1ed1859",
   "canonical_title": "An MDL-Based Classifier for Transactional Datasets with Application in Malware Detection",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:29:51.550674+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

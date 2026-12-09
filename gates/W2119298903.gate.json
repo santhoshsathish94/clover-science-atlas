@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2119298903",
   "md_path": "streams/computer-science/solved/2012-evaluating-online-labor-markets-for-experimental-research-amazon-com-w2119298903.md",
-  "md_sha256": "7b64d256b47bfe11987f7211baadeab6fc96b1750924961e4b79845f3a34df1c",
+  "md_sha256": "abc4e8ac28086cbfcf84f454358751574de71f76eccc56ae2012a171f5fc4a78",
   "source_sha256": "295cb379c88164e73176f712261f312bfececebb5afbd67686b7277da0b27ad3",
   "canonical_title": "Evaluating Online Labor Markets for Experimental Research: Amazon.com's Mechanical Turk",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:33:13.193369+00:00"
+  "verified_at": "2026-12-09T05:33:13.193369+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

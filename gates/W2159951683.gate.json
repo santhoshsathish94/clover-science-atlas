@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2159951683",
   "md_path": "streams/computer-science/solved/2014-the-spinnaker-project-w2159951683.md",
-  "md_sha256": "e575bb833eb6c22db335b047e2c8048e13b20d507ebdb9f4ac63fe06224292f2",
+  "md_sha256": "12d55c8490e0a6a976ece495d0f6f2372d0d1397fdbdd51718f7661d8f305a05",
   "source_sha256": "ac85c2e19d2bb05c91da93256a2780572e74d8b209f1337294b9152c0fae581d",
   "canonical_title": "The SpiNNaker Project",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:17.815409+00:00"
+  "verified_at": "2026-12-09T03:43:17.815409+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

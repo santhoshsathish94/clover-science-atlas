@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2766901392",
   "md_path": "streams/engineering/solved/2017-additively-manufactured-hierarchical-stainless-steels-with-high-stre-w2766901392.md",
-  "md_sha256": "af90888a7303bd7d1b6b324adfa212f20c3b84a8cc6ea13251a1c4b94ad2cfa1",
+  "md_sha256": "f0d215955eaa144cbf288f99312956d48c84141280cb986840d774efa201c5e9",
   "source_sha256": "602be7c295f546d09a1637f91dbe6a7482bb95e72ad4ef5b1ccc03a722cf0d0d",
   "canonical_title": "Additively manufactured hierarchical stainless steels with high strength and ductility",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:40:36.695648+00:00"
+  "verified_at": "2026-12-09T02:40:36.695648+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

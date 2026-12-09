@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5811599",
   "md_path": "streams/earth-climate/solved/2018-21st-century-drought-related-fires-counteract-the-decline-of-amazon-pmc-5811599.md",
-  "md_sha256": "54d2004a2bf2c881daf42f5eb362fdf43f2ad0d2f32f42eafc6e6fbbd69fcf38",
+  "md_sha256": "db22c9c9e7a2d6154409993a75145394e322ba103c6650c1926ef68fced9d33c",
   "source_sha256": "4b1eef9205fab7a8ec4206540e50dff20cd2a79a858a48139a8fbb58455c77ae",
   "canonical_title": "21st Century drought-related fires counteract the decline of Amazon deforestation carbon emissions",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:00:55.331729+00:00"
+  "verified_at": "2026-12-09T07:00:55.331729+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

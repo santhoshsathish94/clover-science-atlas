@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2002.02830",
   "md_path": "streams/engineering/solved/2020-h2-and-h-infinity-suboptimal-distributed-filter-design-for-linear-sy-arxiv-2002.02830.md",
-  "md_sha256": "7b05046575a37990ddaf909fed5f9f3519dced135a02c6e90bcc626bef98fc95",
+  "md_sha256": "8181eb374f9560cda789342117a21de4f03d892ce0dd6e6b43f1e2d19f6a5a92",
   "source_sha256": "f5b60cdc53136cae6638f42284d7c18196b5cc0d3bda9b820fb3b9718a5774ca",
   "canonical_title": "H2 and H-infinity Suboptimal Distributed Filter Design for Linear Systems",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:48:49.402989+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

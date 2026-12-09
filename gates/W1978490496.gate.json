@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1978490496",
   "md_path": "streams/mathematics/solved/1998-hopf-algebras-renormalization-and-noncommutative-geometry-w1978490496.md",
-  "md_sha256": "8f4625a56e744ac4fec0430a18ce07e24b7f8ed56b4327ef5440695ffcab0142",
+  "md_sha256": "c58a4680ed84468dd0a742bfaadab137929a66aca916fa9f43a729b46c2ce725",
   "source_sha256": "9352d72d0e06f8096ec40100c9b5830916a9873603c8fc2536a19af767e0f10b",
   "canonical_title": "Hopf Algebras, Renormalization and Noncommutative Geometry",
   "canonical_year": 1998,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:34:32.657268+00:00"
+  "verified_at": "2026-12-09T05:34:32.657268+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

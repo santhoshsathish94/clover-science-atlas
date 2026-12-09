@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0910.2370",
   "md_path": "streams/computer-science/solved/2009-on-the-hardness-of-the-noncommutative-determinant-arxiv-0910.2370.md",
-  "md_sha256": "88035e3dce0663ca96f6e1cfb7db73f723170bbaf076f15444f82aa6b36da0dc",
+  "md_sha256": "10cf7466ba5822648c46242c33d087fce455a2f167afcfdc287b2099cefeccda",
   "source_sha256": "40ba1326008412970f3668521b9e87bd1d621eec7e616afdf3f2e26edfe19c1a",
   "canonical_title": "On the hardness of the noncommutative determinant",
   "canonical_year": 2009,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:13:20.084926+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

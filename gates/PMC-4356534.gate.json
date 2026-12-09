@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4356534",
   "md_path": "streams/medicine/solved/2011-reduced-lung-cancer-mortality-with-low-dose-computed-tomographic-scr-pmc-4356534.md",
-  "md_sha256": "4d6f910497ead12854bc8e89c9d92fc92086adc257769f58314797a2166029ea",
+  "md_sha256": "1d5568d918d2be0f28948e9798178bd653d0e3681472f6d7c14577ffd66eacaf",
   "source_sha256": "bdec07c6c2c255d69dd77543b42513066bb7fa0ea5d3baf92c08c784791c95d2",
   "canonical_title": "Reduced Lung-Cancer Mortality with Low-Dose Computed Tomographic Screening",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:45:46.023223+00:00"
+  "verified_at": "2026-12-09T01:45:46.023223+00:00",
+  "experimental_model": "human_clinical"
 }

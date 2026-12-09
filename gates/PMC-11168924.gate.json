@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11168924",
   "md_path": "streams/biology-genetics/solved/2024-accurate-structure-prediction-of-biomolecular-interactions-with-alph-pmc-11168924.md",
-  "md_sha256": "ee57c637d3b9bcef8058132effaeb3fb3d83e9675cf3273de6f9336eea80161e",
+  "md_sha256": "4287c168b021165fc7b845cae11c3418fdf9075cd99642f2245e63adea99c167",
   "source_sha256": "e05cf5c1235ae05aa94b420cd309e571c583a41cc0db0be8bb598bd353197f7e",
   "canonical_title": "Accurate structure prediction of biomolecular interactions with AlphaFold 3",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:50:47.152517+00:00"
+  "verified_at": "2026-12-09T01:50:47.152517+00:00",
+  "experimental_model": "observational_or_computational"
 }

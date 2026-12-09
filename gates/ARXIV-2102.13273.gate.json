@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2102.13273",
   "md_path": "streams/engineering/solved/2021-application-driven-learning-a-closed-loop-prediction-and-optimizatio-arxiv-2102.13273.md",
-  "md_sha256": "cb469276e4119cc6a59e3b92969e94b25342015dc506c8d274bb81bd1cecd00d",
+  "md_sha256": "8e2cce24af7ccef2e02db2c275988ece99498e5c5b1493c1eebb8919300109ad",
   "source_sha256": "10e8d8ef1b4e7f1ce7ff18d7ad562b6c675a0e31536b01b2376ffb1c54ba73db",
   "canonical_title": "Application-Driven Learning: A Closed-Loop Prediction and Optimization Approach Applied to Dynamic Reserves and Demand Forecasting",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:26:50.367471+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

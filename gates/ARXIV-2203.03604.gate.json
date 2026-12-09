@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2203.03604",
   "md_path": "streams/computer-science/solved/2022-differential-privacy-amplification-in-quantum-and-quantum-inspired-a-arxiv-2203.03604.md",
-  "md_sha256": "a03fc6e2d0d30c482995f1b0297e10ca92b304d8b4ce84dedc536e0e531f7102",
+  "md_sha256": "76510fd6ac47cdae5a4cd7eeae6391b08d24a35b136349e944c22795c5711892",
   "source_sha256": "81b0fd9f2972123057b1ee4f5becfdce181bd307d1ee71c2bcc2b9c5cff6fe99",
   "canonical_title": "Differential Privacy Amplification in Quantum and Quantum-inspired Algorithms",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:20:47.791782+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

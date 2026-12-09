@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9963545",
   "md_path": "streams/ai-solved-science/solved/2023-using-cognitive-psychology-to-understand-gpt-3-pmc-9963545.md",
-  "md_sha256": "1b3c18985d1b216e1f375d8cc164746dd43f0c107ee10df7395c12fdea3f58a6",
+  "md_sha256": "0e502b5339656907db465448525cd29c2855f8a147c9d19b63706f870841791a",
   "source_sha256": "127b00719e9d79926468e1dfce3509dc383a8b8a0ed7bda8657c6117ed39f695",
   "canonical_title": "Using cognitive psychology to understand GPT-3",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:42:40.434983+00:00"
+  "verified_at": "2026-12-09T03:42:40.434983+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

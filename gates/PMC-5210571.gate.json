@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5210571",
   "md_path": "streams/biology-genetics/solved/2016-uniprot-the-universal-protein-knowledgebase-pmc-5210571.md",
-  "md_sha256": "599c5e0e4450679e900b06b53445fbc597022406d124361b760ff66109831475",
+  "md_sha256": "b6e7243c4da2dc4a1e04a2e2cd40f057c5903365e6c8bf19d0d094d169c6cd45",
   "source_sha256": "99efa44fb56ed72fc51b9ec1c415e6ed441b918512a6908177038795723655e8",
   "canonical_title": "UniProt: the universal protein knowledgebase",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:01:58.777885+00:00"
+  "verified_at": "2026-12-09T02:01:58.777885+00:00",
+  "experimental_model": "observational_or_computational"
 }

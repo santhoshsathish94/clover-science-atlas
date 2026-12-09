@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4111214",
   "md_path": "streams/chemistry/solved/2014-polymerization-induced-self-assembly-of-block-copolymer-nano-objects-pmc-4111214.md",
-  "md_sha256": "fc6fa21fde8e9e5ee5dcc83fde8f85521bf4793e20db3d942d873e0b3a68e555",
+  "md_sha256": "7d1118e5226679397e0565e81796cd31fe1f48f180eac4fe47e91165c3096a97",
   "source_sha256": "3ac8011ead0c7c926f524d41858031598d64dba22f266ba26d691fed02dec60d",
   "canonical_title": "Polymerization-Induced Self-Assembly of Block Copolymer Nano-objects via RAFT Aqueous Dispersion Polymerization",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:40:42.937004+00:00"
+  "verified_at": "2026-12-09T05:40:42.937004+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

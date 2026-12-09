@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3186755990",
   "md_path": "streams/chemistry/solved/2021-orthogonal-array-dynamic-molecular-sieving-of-propylene-propane-mixt-w3186755990.md",
-  "md_sha256": "92cd6d036ca7e0151c6f9d509cc15560e8e7c0b8caf98aca596a91f748fb3628",
+  "md_sha256": "69abcdd149f2cfdbda69fbc8909f3351e5a88d2b10a6b62a6b172537754f06ac",
   "source_sha256": "c7117d7c9f508c0366fb8bcc24fb4273ebec3fabc28b18927aacf0f1342587b4",
   "canonical_title": "Orthogonal-array dynamic molecular sieving of propylene/propane mixtures",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:28:52.018445+00:00"
+  "verified_at": "2026-12-09T06:28:52.018445+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

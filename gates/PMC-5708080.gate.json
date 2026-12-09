@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5708080",
   "md_path": "streams/neuroscience/solved/2017-imagej2-imagej-for-the-next-generation-of-scientific-image-data-pmc-5708080.md",
-  "md_sha256": "6055826222f9b33663a99e3979eb41944a979780a2ea6ca9763e02951b71a41e",
+  "md_sha256": "869f4e1061b8a6af60be3c327c3582024f143db5e12a6c10224005e4a1fb890d",
   "source_sha256": "be719ff2f927cdcc1483ad55df1f65bc200cb385a93f698aef30f6d45d98000a",
   "canonical_title": "ImageJ2: ImageJ for the next generation of scientific image data",
   "canonical_year": 2017,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:08:24.254964+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 258.17
+  "fwci": 258.17,
+  "experimental_model": "observational_or_computational"
 }

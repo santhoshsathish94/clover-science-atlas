@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3015099",
   "md_path": "streams/medicine/solved/2010-treating-rheumatoid-arthritis-to-target-recommendations-of-an-intern-pmc-3015099.md",
-  "md_sha256": "027c207efc6f6cf3cb55e992daedc52e45d555ff46645e627512a489b2dcf89b",
+  "md_sha256": "fdc51955b32a2de6276d60ad26f73924a936885b55fb59728a566a8f303d15fb",
   "source_sha256": "c5076899378364414b4368cf6d6652687165aab8ec5074ca6089128ea3aef045",
   "canonical_title": "Treating rheumatoid arthritis to target: recommendations of an international task force",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:09:58.674264+00:00"
+  "verified_at": "2026-12-09T06:09:58.674264+00:00",
+  "experimental_model": "observational_or_computational"
 }

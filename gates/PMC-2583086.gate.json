@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2583086",
   "md_path": "streams/chemistry/solved/2008-selected-reaction-monitoring-for-quantitative-proteomics-a-tutorial-pmc-2583086.md",
-  "md_sha256": "a0e80d37c007d13495ba3356de1ad4ffecd7b04b58a89914b88641ef3815145f",
+  "md_sha256": "df57937ab4fe42ac5fbee1eb2435ae8467d48355941edbd3341420fda4c0b15a",
   "source_sha256": "c7d4dabe1462563ea8dbf1d104a2f202edf61cef6cc7ccc3506de03048aa7418",
   "canonical_title": "Selected reaction monitoring for quantitative proteomics: a tutorial",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:57:24.303071+00:00"
+  "verified_at": "2026-12-09T06:57:24.303071+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

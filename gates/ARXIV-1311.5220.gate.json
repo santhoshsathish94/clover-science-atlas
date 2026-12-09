@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1311.5220",
   "md_path": "streams/engineering/solved/2013-convergence-tools-for-consensus-in-multi-agent-systems-with-switchin-arxiv-1311.5220.md",
-  "md_sha256": "b9cb559da9157451a835065b6f176f5c0930088637bb87367e6c61eaf9ba924d",
+  "md_sha256": "1ec331d11874103eaf5bc0ce57568de9e04c5d510cb22460e0cabe3458f9f752",
   "source_sha256": "2180b35a154d819b9434cb176783bea39807e61b38212e3cc1d29932c412bbc4",
   "canonical_title": "Convergence Tools for Consensus in Multi-Agent Systems with Switching Topologies",
   "canonical_year": 2013,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:33:39.524515+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

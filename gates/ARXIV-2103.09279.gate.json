@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2103.09279",
   "md_path": "streams/engineering/solved/2021-quadratic-exponential-functionals-of-gaussian-quantum-processes-arxiv-2103.09279.md",
-  "md_sha256": "0c16fc724bdeb78f56a2828913a89278d14b3356cc69a37eeaae4f72ac19b129",
+  "md_sha256": "af7b7d04d0e909f82f0211273b293c8addbc2c417aa7dba19a43bb43ebbb25ba",
   "source_sha256": "d38d21add5ad780c2d7a08e1e1a8b6772da408d7a78bbc85b6da71ce8299e914",
   "canonical_title": "Quadratic-exponential functionals of Gaussian quantum processes",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:55:37.190081+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

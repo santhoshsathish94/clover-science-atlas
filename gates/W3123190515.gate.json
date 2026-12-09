@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3123190515",
   "md_path": "streams/economics/solved/2002-understanding-social-preferences-with-simple-tests-w3123190515.md",
-  "md_sha256": "76947f405bc7c865bce67214d57e2dc8732bac28d4d9f9154e135788b6a8ded3",
+  "md_sha256": "ae45bf249e40a714fae1029bb22099257f215ce35991ba493ef5d90540e86bca",
   "source_sha256": "ca4fe42860a35540a303dd0d39cac8428229fed57f69fda4629efc6916e1b7c1",
   "canonical_title": "Understanding Social Preferences with Simple Tests",
   "canonical_year": 2002,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:28:32.333784+00:00"
+  "verified_at": "2026-12-09T05:28:32.333784+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

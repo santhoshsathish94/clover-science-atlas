@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5705936",
   "md_path": "streams/medicine/solved/2015-nivolumab-versus-docetaxel-in-advanced-nonsquamous-non-small-cell-lu-pmc-5705936.md",
-  "md_sha256": "d80b7d5cd1a22b76e99c283f9a126c79cf591ecc1f92df8e83c557b33fc64986",
+  "md_sha256": "b36ef3dadaa8e95d9769966d0798ac8033bd53c6e3c0821fab9657060b0bdb83",
   "source_sha256": "e3c03219d89c254cc2258a434d418d905050a59134e6925e6b1c74b7a4626cf6",
   "canonical_title": "Nivolumab versus Docetaxel in Advanced Nonsquamous Non\u2013Small-Cell Lung Cancer",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:49:26.701536+00:00"
+  "verified_at": "2026-12-09T01:49:26.701536+00:00",
+  "experimental_model": "human_clinical"
 }

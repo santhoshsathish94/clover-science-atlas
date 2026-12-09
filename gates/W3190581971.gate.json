@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3190581971",
   "md_path": "streams/earth-climate/solved/2021-satellite-imaging-reveals-increased-proportion-of-population-exposed-w3190581971.md",
-  "md_sha256": "7962a7292d5cfbf5b23dcaabdc458b356c002a048d8800e76aa5e9e879fed255",
+  "md_sha256": "b633e9af506a794ca67e7c9142f0a79bef67c9701b1340719cb4873281c65169",
   "source_sha256": "e71d4f1a2bb05823dbc38e91ee92313f6a36329ce1068bb11d05969ef42aa5dc",
   "canonical_title": "Satellite imaging reveals increased proportion of population exposed to floods",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:31:51.423739+00:00"
+  "verified_at": "2026-12-09T04:31:51.423739+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

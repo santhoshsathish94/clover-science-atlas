@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2067087368",
   "md_path": "streams/economics/solved/2011-rcp4-5-a-pathway-for-stabilization-of-radiative-forcing-by-2100-w2067087368.md",
-  "md_sha256": "3f3f4bf90c98ca293a2d30fbe1c531d31739ebb990adf46c2e45876bc91e48a6",
+  "md_sha256": "eccd0fcf1f27359169466bc667875ec3cff2fbc53b4048c06eafe0b5635a9360",
   "source_sha256": "c4f1866929bd16d69b752d9e7afa80664d038cb4c5a71502b7c19a84cc3799f3",
   "canonical_title": "RCP4.5: a pathway for stabilization of radiative forcing by 2100",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:57:43.183639+00:00"
+  "verified_at": "2026-12-09T05:57:43.183639+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

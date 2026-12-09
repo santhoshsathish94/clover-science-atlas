@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4746745",
   "md_path": "streams/chemistry/solved/2013-solid-phase-synthesis-of-molecularly-imprinted-polymer-nanoparticles-pmc-4746745.md",
-  "md_sha256": "fde19f5ef4c7c34f9db38559909283ca854d7ad1f7345640ebe9391e25024759",
+  "md_sha256": "40ec4baec39a98356ed9e696add35c6adb1899a6b516103ccda858233552ab88",
   "source_sha256": "f0c160aa56bc31357efc8edbedfc9daea540cbe613d70d212d9dcfe4f81dfa10",
   "canonical_title": "Solid\u2010Phase Synthesis of Molecularly Imprinted Polymer Nanoparticles with a Reusable Template\u2013\u201cPlastic Antibodies\u201d",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:48:05.975755+00:00"
+  "verified_at": "2026-12-09T07:48:05.975755+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

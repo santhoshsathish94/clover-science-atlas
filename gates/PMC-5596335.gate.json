@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5596335",
   "md_path": "streams/chemistry/solved/2017-the-effect-of-water-upon-deep-eutectic-solvent-nanostructure-an-unus-pmc-5596335.md",
-  "md_sha256": "cb3384a2f9fbf47aa6d055bb7bfbd0bb988183c8e7161fd0b3ef82c67a3ade98",
+  "md_sha256": "d545577458c2288d0e7877c631abb57d8bc051d8aea2507ca3deeb901a6098b9",
   "source_sha256": "b57e2f29d739392188c134768c925b1db9d2e8a8be67931292e95710fe3d552d",
   "canonical_title": "The Effect of Water upon Deep Eutectic Solvent Nanostructure: An Unusual Transition from Ionic Mixture to Aqueous Solution",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:51:49.907558+00:00"
+  "verified_at": "2026-12-09T05:51:49.907558+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2110.13900",
   "md_path": "streams/ai-solved-science/solved/2022-wavlm-large-scale-self-supervised-pre-training-for-full-stack-speech-arxiv-2110.13900.md",
-  "md_sha256": "04511afbb1cc5ebf27b78c38f12d9ad8393b4635b3682c79fa26f191313f634c",
+  "md_sha256": "83090ce9135dc9b8af08f123de4f37d1159761044c76bfef8c75502b6f70ea60",
   "source_sha256": "66a01a8893d2a1aa9125b99876cb50381dc009a8fe8cbf29dcb8492226cc4281",
   "canonical_title": "WavLM: Large-Scale Self-Supervised Pre-Training for Full Stack Speech Processing",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:55:22.506437+00:00"
+  "verified_at": "2026-12-09T01:55:22.506437+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

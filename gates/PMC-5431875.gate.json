@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5431875",
   "md_path": "streams/chemistry/solved/2017-in-situ-click-chemistry-generation-of-cyclooxygenase-2-inhibitors-pmc-5431875.md",
-  "md_sha256": "edcab771b7c3e451756e681a83e3b2ebff1c85c7ab0b67a81f0b58ef83953021",
+  "md_sha256": "ffebce18fa7c222d362f6f828621e689bf9c63c69101df3fcbfb0372e272063a",
   "source_sha256": "5ed6e55ddeb08db3190679c0e09e0c85df425d794c1d528cbed4243672e8f6dd",
   "canonical_title": "In situ click chemistry generation of cyclooxygenase-2 inhibitors",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:07:29.733677+00:00"
+  "verified_at": "2026-12-09T02:07:29.733677+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0802.2933",
   "md_path": "streams/materials/solved/2008-approaching-ballistic-transport-in-suspended-graphene-arxiv-0802.2933.md",
-  "md_sha256": "a4328732d4cca4017c83e7b8167d4f06bdf0ebbaa498658b8b32c68d3912f388",
+  "md_sha256": "b5ebd64d2997b1899c402d6c5a1df87075fd847fe7db592755e299c30f106fda",
   "source_sha256": "2f0b40a294ee228a1c91cd22a72219c9491347d2997abecba19f9b2d5a7b3930",
   "canonical_title": "Approaching ballistic transport in suspended graphene",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:50:13.625274+00:00"
+  "verified_at": "2026-12-09T03:50:13.625274+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

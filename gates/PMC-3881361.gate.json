@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3881361",
   "md_path": "streams/mathematics/solved/2013-random-effects-structure-for-confirmatory-hypothesis-testing-keep-it-pmc-3881361.md",
-  "md_sha256": "1ced500a9fc098d4789c15a452c485af2c7795b012576707d1bca17e5a59c3aa",
+  "md_sha256": "18f7f55da8d00b17887b9f147999c203e5992b779627e7a58f0e61f420b30198",
   "source_sha256": "6995bae93268fc26610e399a32e4f32fa8f4bec55642879bb27a0a1ca411ff76",
   "canonical_title": "Random effects structure for confirmatory hypothesis testing: Keep it maximal",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:56:04.278150+00:00"
+  "verified_at": "2026-12-09T01:56:04.278150+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

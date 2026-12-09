@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2015857587",
   "md_path": "streams/ai-solved-science/solved/1991-artmap-supervised-real-time-learning-and-classification-of-nonstatio-w2015857587.md",
-  "md_sha256": "c1ade16c7b05f768e6616e6687e27c8df1cda663e61792a6430d15557291c62e",
+  "md_sha256": "ecb611e7df5493a3c233eb5e9410e0033daf2250611e9f46aac1a8f5056ef755",
   "source_sha256": "d6bceecd9206473a7de9b77906989e5a3719740d1987cac0321ee067f6a45459",
   "canonical_title": "ARTMAP: Supervised real-time learning and classification of nonstationary data by a self-organizing neural network",
   "canonical_year": 1991,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:57:01.139465+00:00"
+  "verified_at": "2026-12-09T07:57:01.139465+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

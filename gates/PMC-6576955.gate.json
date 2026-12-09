@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6576955",
   "md_path": "streams/neuroscience/solved/1994-motor-sequence-learning-a-study-with-positron-emission-tomography-pmc-6576955.md",
-  "md_sha256": "f25f84734bf1948047504fbebfde8449391b123b6d8576c1670a6931be3fb41f",
+  "md_sha256": "f780bfaefc120d92e8f5d74d97a5b25268e509487814ed09b44cdfd72495c084",
   "source_sha256": "b535c7a288289e38acdb8a5f67e8353b90ff46168ca2be59571180e99c084bec",
   "canonical_title": "Motor sequence learning: a study with positron emission tomography",
   "canonical_year": 1994,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:28:17.941311+00:00"
+  "verified_at": "2026-12-09T05:28:17.941311+00:00",
+  "experimental_model": "observational_or_computational"
 }

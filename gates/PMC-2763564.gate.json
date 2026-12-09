@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2763564",
   "md_path": "streams/medicine/solved/2009-a-new-equation-to-estimate-glomerular-filtration-rate-pmc-2763564.md",
-  "md_sha256": "a564c0f879fb5b10efade27075a544ab1877b986fd2a4ab5a96fdaad6b75a42a",
+  "md_sha256": "dd1f72fe52b2343e2a9530046d7ef646f420cfacc7e71685e42d47cfac317c64",
   "source_sha256": "7e23a09345028a36e96b8f6707c7c3e0a3a5d85ff4f5d2910c5fa59e10127d97",
   "canonical_title": "A New Equation to Estimate Glomerular Filtration Rate",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:44:50.468618+00:00"
+  "verified_at": "2026-12-09T01:44:50.468618+00:00",
+  "experimental_model": "observational_or_computational"
 }

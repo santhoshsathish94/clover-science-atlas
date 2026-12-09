@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1885639605",
   "md_path": "streams/neuroscience/solved/1985-the-coordination-of-arm-movements-an-experimentally-confirmed-mathem-w1885639605.md",
-  "md_sha256": "49600f6897df4956c21bda116812e6d23561835539f6c010f0a05f41244df43b",
+  "md_sha256": "005a76ef931c12cbde64bf52e7ca918abb925725349700487f4aafcc646a3e1c",
   "source_sha256": "3b5ac868637693b7955264f2ce62974c8f17ffba6e9e3a6c33347391b2221a59",
   "canonical_title": "The coordination of arm movements: an experimentally confirmed mathematical model",
   "canonical_year": 1985,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:42:39.601223+00:00"
+  "verified_at": "2026-12-09T01:42:39.601223+00:00",
+  "experimental_model": "observational_or_computational"
 }

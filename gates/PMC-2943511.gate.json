@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2943511",
   "md_path": "streams/neuroscience/solved/2009-common-genetic-variants-on-5p14-1-associate-with-autism-spectrum-dis-pmc-2943511.md",
-  "md_sha256": "74b4571dcc5a6c6d157574bb14077e9965b2318381f4f42e5b841ec3a0c5fe3c",
+  "md_sha256": "284e294055abb3b429aabb8a70a4d1bf44171ae3e0d5dd0b4e376a572da020e4",
   "source_sha256": "49c502b75d5ef4d2054bd5eee093124a677546c88f17a3d16eecaba7cbb80cec",
   "canonical_title": "Common genetic variants on 5p14.1 associate with autism spectrum disorders",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:17:05.625949+00:00"
+  "verified_at": "2026-12-09T06:17:05.625949+00:00",
+  "experimental_model": "observational_or_computational"
 }

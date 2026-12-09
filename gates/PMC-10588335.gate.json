@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10588335",
   "md_path": "streams/biology-genetics/solved/2023-ucsf-chimerax-tools-for-structure-building-and-analysis-pmc-10588335.md",
-  "md_sha256": "c29bde3e4f10358071c8a64e849b201ab764c5691c8765f73d85aa49b80ad108",
+  "md_sha256": "707ea8f5dab62c4f6b53e83d9bb7a432a3ed69166679a4ca871177fcc8145f40",
   "source_sha256": "8f0177f81592612de1d410397a86c6157da0cd1312c17eb4173c46b49dfbc354",
   "canonical_title": "UCSF ChimeraX: Tools for structure building and analysis",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:52:10.183599+00:00"
+  "verified_at": "2026-12-09T01:52:10.183599+00:00",
+  "experimental_model": "observational_or_computational"
 }

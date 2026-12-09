@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2844771",
   "md_path": "streams/biology-genetics/solved/2009-targeted-capture-and-massively-parallel-sequencing-of-12-human-exome-pmc-2844771.md",
-  "md_sha256": "fdd25cd6ee539543b4ece8090890ffda542730bea953cd6d158b9ad1ea12a28d",
+  "md_sha256": "05b59ed45497d6bdd233f98745068dd76badbfa36e61c374acba02dc9003e502",
   "source_sha256": "af32958da45deeb2c4e04d8a639186bfe5ad2b4cd20dffa7fdef80196d6eff7e",
   "canonical_title": "Targeted capture and massively parallel sequencing of 12 human exomes",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:27:08.312579+00:00"
+  "verified_at": "2026-12-09T06:27:08.312579+00:00",
+  "experimental_model": "observational_or_computational"
 }

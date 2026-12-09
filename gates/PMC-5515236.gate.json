@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5515236",
   "md_path": "streams/medicine/solved/2015-global-regional-and-national-levels-and-trends-in-maternal-mortality-pmc-5515236.md",
-  "md_sha256": "864c6d1b091eefda31e3db7ea915701a0618724ceae17b39bbf8f9e826876f36",
+  "md_sha256": "9bce2864a408b903b0656660d9213873defe4fa3693bb797850863c5b29e5dd6",
   "source_sha256": "50b3d2860bb112236245f53d1b130e9fa3aad37f4170c6df8e3d66d479951ac1",
   "canonical_title": "Global, regional, and national levels and trends in maternal mortality between 1990 and 2015, with scenario-based projections to 2030: a systematic analysis by the UN Maternal Mortality Estimation Inter-Agency Group",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:30:24.369099+00:00"
+  "verified_at": "2026-12-09T02:30:24.369099+00:00",
+  "experimental_model": "observational_or_computational"
 }

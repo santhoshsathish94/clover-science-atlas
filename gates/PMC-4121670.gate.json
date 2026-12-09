@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4121670",
   "md_path": "streams/neuroscience/solved/2013-context-dependent-computation-by-recurrent-dynamics-in-prefrontal-co-pmc-4121670.md",
-  "md_sha256": "cbc5daa8b2d79023fbd9ab16f716c9df3c06508146e7f7fa5354f6ec40b3d9d4",
+  "md_sha256": "a1043d7a3e9064c266bcd573a629c3a001d2930f27a07db36de9c18c2849f956",
   "source_sha256": "f0c1538c98749488c082c8b9d29b9b120a400127a080bfe04ebf196eaf0a5642",
   "canonical_title": "Context-dependent computation by recurrent dynamics in prefrontal cortex",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:16:45.041959+00:00"
+  "verified_at": "2026-12-09T06:16:45.041959+00:00",
+  "experimental_model": "animal_in_vivo"
 }

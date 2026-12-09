@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4271533",
   "md_path": "streams/biology-genetics/solved/2014-iq-tree-a-fast-and-effective-stochastic-algorithm-for-estimating-max-pmc-4271533.md",
-  "md_sha256": "8993348c2a4c72969d5221f74178d98eccf2f8ad44453130cb931994ab090d23",
+  "md_sha256": "fe1fe55a092f6bcb4a32ee7f0cea69c8ec65fc117b2f80869ac9d5609fdf3c5e",
   "source_sha256": "30be3669a73cd470b97f70624aefea995f54562429c315dea05167af18183db5",
   "canonical_title": "IQ-TREE: A Fast and Effective Stochastic Algorithm for Estimating Maximum-Likelihood Phylogenies",
   "canonical_year": 2014,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:21:25.298166+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9995,
-  "fwci": 47.53
+  "fwci": 47.53,
+  "experimental_model": "observational_or_computational"
 }

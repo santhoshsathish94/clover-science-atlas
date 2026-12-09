@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2210.08208",
   "md_path": "streams/mathematics/solved/2022-a-new-type-of-degenerate-poly-euler-polynomials-arxiv-2210.08208.md",
-  "md_sha256": "9724c3cb93e7ecde11ab4821849ac012a46207759385020ef64589414915f766",
+  "md_sha256": "c58a0faf7c816f47d1312066ecf3f797dc845080c387a02f5d21af46f78b28dc",
   "source_sha256": "fe14776e2fb53a4597a502be7b1c060563b625751a692bfdaa98e44b53d1b1cb",
   "canonical_title": "A new type of degenerate poly-Euler polynomials",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:10:03.821610+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

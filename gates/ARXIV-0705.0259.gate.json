@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0705.0259",
   "md_path": "streams/materials/solved/2007-making-graphene-visible-arxiv-0705.0259.md",
-  "md_sha256": "c2f889867efa5ef598cb12af889131ba139e6d26a2f391122da04f6cb61227d9",
+  "md_sha256": "15119f989b4631d0495c8a31a6cb00860d56b194de2b3dcf63f22d3b1983625a",
   "source_sha256": "b5d08a3968837a0df99ee07d73ff50907d244bb5c8513d624ca68986b716131b",
   "canonical_title": "Making graphene visible",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:07:56.058088+00:00"
+  "verified_at": "2026-12-09T08:07:56.058088+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

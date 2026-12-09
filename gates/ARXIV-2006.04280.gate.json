@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2006.04280",
   "md_path": "streams/economics/solved/2020-on-forward-invariance-in-lyapunov-stability-theorem-for-local-stabil-arxiv-2006.04280.md",
-  "md_sha256": "9a848997d0dd4a53893871c769910361d5404acf78b110a8c4d2638c587c2be1",
+  "md_sha256": "8dfccc1fe6c2c2e6c19964328e860ea23ed35e188c2cff1866e0257f2b8a0b39",
   "source_sha256": "16d127af908bf8ca75d88bdf3ab7bc770c543b7c23322f9fa60331f94e735c83",
   "canonical_title": "On forward invariance in Lyapunov stability theorem for local stability",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:08:08.244796+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

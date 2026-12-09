@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7095854",
   "md_path": "streams/medicine/solved/2001-a-newly-discovered-human-pneumovirus-isolated-from-young-children-wi-pmc-7095854.md",
-  "md_sha256": "1720b90df6bba701103cf6ddb3c106ce3032997e0562b8196326dabd5db2ef44",
+  "md_sha256": "056ff3f7c0c2cf06a7e8ae19938faa4ad25a0625bc923ea4c6ae798ec257fb3d",
   "source_sha256": "248329276d033f1595a591536b51cc21333b013beee091e34fd241ce7c5f645c",
   "canonical_title": "A newly discovered human pneumovirus isolated from young children with respiratory tract disease",
   "canonical_year": 2001,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:24:34.335734+00:00"
+  "verified_at": "2026-12-09T07:24:34.335734+00:00",
+  "experimental_model": "animal_in_vivo"
 }

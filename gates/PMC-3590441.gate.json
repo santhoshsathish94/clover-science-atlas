@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3590441",
   "md_path": "streams/mathematics/solved/2012-investigation-of-the-freely-available-easy-to-use-software-ezr-for-m-pmc-3590441.md",
-  "md_sha256": "e6bac6b3541bc22e7564581953256ac7107d2cf280a27eaf3e36fa30e96b7837",
+  "md_sha256": "b7342ea80d5d825d447a1b324a4a16f1d50d58f0e4c64f2879fa7ec50fd0df93",
   "source_sha256": "82774cc64c0a3f5c83b2cacfc0f3ed754400dc3dbba5e24a743f62a1a7b28092",
   "canonical_title": "Investigation of the freely available easy-to-use software \u2018EZR\u2019 for medical statistics",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:35:38.623536+00:00"
+  "verified_at": "2026-12-09T05:35:38.623536+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

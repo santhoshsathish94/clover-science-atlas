@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10700133",
   "md_path": "streams/materials/solved/2023-an-autonomous-laboratory-for-the-accelerated-synthesis-of-inorganic-pmc-10700133.md",
-  "md_sha256": "2c58b023b803ff7744926b9597c6451eab89f6f0f0854e631307bacffa11b399",
+  "md_sha256": "c64bc1aa3fbe46fc59dc318a812b3926842f39ce4909dac4fbbc62d551cbfbde",
   "source_sha256": "8f71dc0d88244482984b5e9230b2608e6cc97be4e586b56d1a75206a78b23b14",
   "canonical_title": "An autonomous laboratory for the accelerated synthesis of inorganic materials",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:28:16.229044+00:00"
+  "verified_at": "2026-12-09T02:28:16.229044+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

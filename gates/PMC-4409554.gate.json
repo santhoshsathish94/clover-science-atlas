@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4409554",
   "md_path": "streams/neuroscience/solved/2015-oxytocin-enables-maternal-behaviour-by-balancing-cortical-inhibition-pmc-4409554.md",
-  "md_sha256": "a2b7e10b83dcaa987fa956a114ef04e2a766d77c34e099c3b34ec215b91a6c47",
+  "md_sha256": "65b8aa884b2397b9e267c9d6de180a9f9d3434b77874a3a8dc1500fd64625fa1",
   "source_sha256": "4e4f57951b0bd6389119d4c6ff9c5f545e1cce9cc4b04140a676f2b25c3e6f4e",
   "canonical_title": "Oxytocin enables maternal behaviour by balancing cortical inhibition",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:25:33.093503+00:00"
+  "verified_at": "2026-12-09T02:25:33.093503+00:00",
+  "experimental_model": "animal_in_vivo"
 }

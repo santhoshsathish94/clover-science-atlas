@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2512.19405",
   "md_path": "streams/economics/solved/2025-three-tiers-and-thresholds-incentives-in-private-market-investing-arxiv-2512.19405.md",
-  "md_sha256": "5b6adb0e371109d1b1b9bc7f838a11456b95e5af6d3aa86eabb698474e54c9b6",
+  "md_sha256": "4a589de77792c3a1ffe00dba1c0712bd129f8089792b3a927a339c16f69e4166",
   "source_sha256": "45af42af8f92b0f7b615ad1e39c11b064b41a4851f6e35be03021b0cf6afd63a",
   "canonical_title": "Three Tiers and Thresholds: Incentives in Private Market Investing",
   "canonical_year": 2025,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:11:15.101730+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

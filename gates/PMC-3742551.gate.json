@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3742551",
   "md_path": "streams/medicine/solved/2013-cd19-targeted-t-cells-rapidly-induce-molecular-remissions-in-adults-pmc-3742551.md",
-  "md_sha256": "56c34a5b2fd647abdb92bf0141e4435f701e9795ebef30389a01d30c8dcb4da9",
+  "md_sha256": "cea3b777df3ca8ba0fc17b2826546f4f19d3f0bc463efeea4cf8181f721ad017",
   "source_sha256": "45aac6c5a4025fb23d8924335d19d96168ce46a87edb0533a6c4ebf3a4cde096",
   "canonical_title": "CD19-Targeted T Cells Rapidly Induce Molecular Remissions in Adults with Chemotherapy-Refractory Acute Lymphoblastic Leukemia",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:59:53.402206+00:00"
+  "verified_at": "2026-12-09T06:59:53.402206+00:00",
+  "experimental_model": "human_clinical"
 }

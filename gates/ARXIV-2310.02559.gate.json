@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2310.02559",
   "md_path": "streams/computer-science/solved/2023-semi-federated-learning-convergence-analysis-and-optimization-of-a-h-arxiv-2310.02559.md",
-  "md_sha256": "b3d4aa9025cef72ca1151dddd4b28511def6789ae050070212da961a31d628e4",
+  "md_sha256": "3a4b69953b9b4b8d01525a7e147e288f811d12cad706ce6202ed7c3cbc239224",
   "source_sha256": "2a31d1930d951e88bc0fde814ee7b7f586e0cd939e1025c5f31a7d120f0f6aef",
   "canonical_title": "Semi-Federated Learning: Convergence Analysis and Optimization of A Hybrid Learning Framework",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:47:41.082989+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

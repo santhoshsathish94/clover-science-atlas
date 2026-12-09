@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0711.3646",
   "md_path": "streams/materials/solved/2008-intrinsic-and-extrinsic-performance-limits-of-graphene-devices-on-si-arxiv-0711.3646.md",
-  "md_sha256": "a5ed38c102479c7265cafbbce00dbcf535dcb8ee42a0700fd2e264197beab40a",
+  "md_sha256": "ebc011bab8e931db6ba8ba861d28d816cd92dd2d05087f15ef218064ba759d6a",
   "source_sha256": "c108919173657a43b7f7800a8f6595a90edc74d96e093330b9a289bf76f1f444",
   "canonical_title": "Intrinsic and extrinsic performance limits of graphene devices on SiO2",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:28:51.345910+00:00"
+  "verified_at": "2026-12-09T06:28:51.345910+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2111.13710",
   "md_path": "streams/physics/solved/2021-absence-versus-presence-of-dissipative-quantum-phase-transition-in-j-arxiv-2111.13710.md",
-  "md_sha256": "50649d4c2410852506a5fd6414a298cef34ff1984c1239bbf9f4290ca1c5cf53",
+  "md_sha256": "9a7fdc11d5b8ceefbd1abfb4770267545aaf3c36a908b0aca6ff935ab04315d3",
   "source_sha256": "1729ce03b18fb2dc81daa256876f537d6e95715cde83301a42520680dcc17b47",
   "canonical_title": "Absence versus Presence of Dissipative Quantum Phase Transition in Josephson Junctions",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:34:00.675600+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2694190980",
   "md_path": "streams/economics/solved/2017-volatility-estimation-for-bitcoin-a-comparison-of-garch-models-w2694190980.md",
-  "md_sha256": "981ee04419494af4c80ce81ee9ea63a1b1a4f5492a2425ad336d2c28beb18dcd",
+  "md_sha256": "72388d6c36a7f7ca3ab37b36995c8bc2f26565427592a2eabc3a07789431e088",
   "source_sha256": "532dc90d0be9e204dcadcb2d9ed8b362ae79950ac016f1ecfdfc091ad89d01f2",
   "canonical_title": "Volatility estimation for Bitcoin: A comparison of GARCH models",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:31:59.537561+00:00"
+  "verified_at": "2026-12-09T02:31:59.537561+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

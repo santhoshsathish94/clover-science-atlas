@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2128158076",
   "md_path": "streams/physics/solved/2003-geant4-a-simulation-toolkit-w2128158076.md",
-  "md_sha256": "8af7399b4b8d9695c780b036c58a0a1d92b3e21f56dc1d8aca7f252075ad24f5",
+  "md_sha256": "7eaaf52bffe8818ffe7dd73b10c66e96200312554933eb658963e0c6f12cd822",
   "source_sha256": "d40ace8fa29ac995a514310a199a2ac5afde99dc8bac680dff0a5313504d88b1",
   "canonical_title": "Geant4\u2014a simulation toolkit",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:05:13.990436+00:00"
+  "verified_at": "2026-12-09T04:05:13.990436+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

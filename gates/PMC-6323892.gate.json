@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6323892",
   "md_path": "streams/biology-genetics/solved/2018-cadd-predicting-the-deleteriousness-of-variants-throughout-the-human-pmc-6323892.md",
-  "md_sha256": "ffed38146e46533b46fc1ab3d61333e30e84a15297b5da19899ace703d6f296b",
+  "md_sha256": "2a63b3778b7b66b452ae78c147efb5ce95ba4514715ab62561566491ec58b6d2",
   "source_sha256": "e6218290f5d3ea16107c3a46c1b33a3548cb780a6081228f44ed0827c06c2b35",
   "canonical_title": "CADD: predicting the deleteriousness of variants throughout the human genome",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:37:22.051429+00:00"
+  "verified_at": "2026-12-09T04:37:22.051429+00:00",
+  "experimental_model": "observational_or_computational"
 }

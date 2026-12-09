@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2314210620",
   "md_path": "streams/earth-climate/solved/2012-public-participation-in-scientific-research-a-framework-for-delibera-w2314210620.md",
-  "md_sha256": "6595da69b2888bedadc9764bb0f49a6ba1e1fd7a19b761c4b2a1869ee738c14c",
+  "md_sha256": "4a2872abcc5a3761bcd8cfc268cf7da803c3dc1272e24813f5489bfae29e6485",
   "source_sha256": "1c6d439c63eb4bdeeecc2bec432884b64d57106a8aa10e786c7e289cba90ead0",
   "canonical_title": "Public Participation in Scientific Research: a Framework for Deliberate Design",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:15:57.943760+00:00"
+  "verified_at": "2026-12-09T06:15:57.943760+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

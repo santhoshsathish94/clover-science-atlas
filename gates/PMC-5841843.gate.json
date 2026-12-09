@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5841843",
   "md_path": "streams/mathematics/solved/2017-triangulation-in-aetiological-epidemiology-pmc-5841843.md",
-  "md_sha256": "a15aec2b63b6263ca78c82eae0d2e405c08dce3e25bcaaaf19b9e9ec5048daed",
+  "md_sha256": "8163b3188f09843552381c09c0e2c91408bcc85ade5d4f3d6e84083c781ea1e9",
   "source_sha256": "58e59491b0f4fe8e6cb27edf39e4668a2d6be21db165ba67b213ad98812d250b",
   "canonical_title": "Triangulation in aetiological epidemiology",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:55:39.658297+00:00"
+  "verified_at": "2026-12-09T07:55:39.658297+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

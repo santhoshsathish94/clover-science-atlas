@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2511.11157",
   "md_path": "streams/economics/solved/2025-peer-selection-with-friends-and-enemies-arxiv-2511.11157.md",
-  "md_sha256": "aad5771ebc5bdaf975a5074230875b81ea8779c8e8d7e16345b62288308f4e26",
+  "md_sha256": "04d996bd1efcd2c5bdc228a7bab64d833c65ead2262afa2d8925dad5b58ef03d",
   "source_sha256": "f93bdbefb830047c3d5056d8f72e7f5c478fefa58f8a4c311c63fd416df8785d",
   "canonical_title": "Peer Selection with Friends and Enemies",
   "canonical_year": 2025,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:27:26.048623+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

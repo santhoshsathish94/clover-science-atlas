@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1303.2399",
   "md_path": "streams/biology-genetics/solved/2013-starch-metabolism-and-antiflorigenic-signals-modulate-the-juvenile-t-arxiv-1303.2399.md",
-  "md_sha256": "4df3007526866f269d0441d26385153091affdf222c7ba58f967eb6ccebe5659",
+  "md_sha256": "8f90ff7f8e26b3f11edd1550833b91cdc0c4b14480cc606b1e4ec19dcc425e9e",
   "source_sha256": "d09efd205afe96c3b59c091266e89640390c94cbd8af05b1b5fe1e682c80638b",
   "canonical_title": "Starch metabolism and antiflorigenic signals modulate the juvenile-to-adult phase transition in Arabidopsis",
   "canonical_year": 2013,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:32:20.591373+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "human_clinical"
 }

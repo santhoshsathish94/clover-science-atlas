@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3121401171",
   "md_path": "streams/economics/solved/2002-illiquidity-and-stock-returns-cross-section-and-time-series-effects-w3121401171.md",
-  "md_sha256": "3f28d1f98831a3fe0056eb8dbf4625ec0eae7ed6ce5ce04cfaea2f2e049a92a8",
+  "md_sha256": "f1d3f23d55a9157888cae85817b94b5491aff975c22842b6a8c747ba272fcac0",
   "source_sha256": "95d20ab6133fe1e8df1a639f0089d538dbcfab190fea4f076bce1d89e54ed48c",
   "canonical_title": "Illiquidity and stock returns: cross-section and time-series effects",
   "canonical_year": 2002,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T20:51:26.455802+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9978,
-  "fwci": 45.72
+  "fwci": 45.72,
+  "experimental_model": "physical_or_computational_experiment"
 }

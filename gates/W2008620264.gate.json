@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2008620264",
   "md_path": "streams/physics/solved/1999-emergence-of-scaling-in-random-networks-w2008620264.md",
-  "md_sha256": "afe21aaa8df629367deb411dd6b82ed91a63a05ac49997ba4cc595c97bedf384",
+  "md_sha256": "d7b04a9cc62dc1f7a9192a1a17ea24a49a607a8ee4f8b81a0917115d52290ecd",
   "source_sha256": "d82da1cf7df324595aab6ee3be321c8b76153ddbea3171ce61a043345c25700c",
   "canonical_title": "Emergence of Scaling in Random Networks",
   "canonical_year": 1999,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:49:40.778076+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 93.78
+  "fwci": 93.78,
+  "experimental_model": "physical_or_computational_experiment"
 }

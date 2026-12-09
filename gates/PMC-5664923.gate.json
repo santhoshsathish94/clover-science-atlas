@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5664923",
   "md_path": "streams/chemistry/solved/2017-photosensitized-energy-transfer-mediated-organometallic-catalysis-th-pmc-5664923.md",
-  "md_sha256": "83273f2812dc0aa693698bcb2e86f7a060e438a287797336b7b279822aed4297",
+  "md_sha256": "2d071a90e14bf2dc7ed5590e74e5c9be4604091b699f8c5bd77a60c4f726838d",
   "source_sha256": "677706793e7deb9ff6ddd4d8346a2772a12ed16a13925dab554ef33ff3f1b72d",
   "canonical_title": "Photosensitized, energy transfer-mediated organometallic catalysis through electronically excited nickel(II)",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:18:06.199759+00:00"
+  "verified_at": "2026-12-09T06:18:06.199759+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

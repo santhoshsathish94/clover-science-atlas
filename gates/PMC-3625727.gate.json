@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3625727",
   "md_path": "streams/neuroscience/solved/2010-temperature-as-a-universal-resetting-cue-for-mammalian-circadian-osc-pmc-3625727.md",
-  "md_sha256": "52d964ab8714ea8a5e3c61ad60634f91e69126a1d96a7df61206e9f6bee313eb",
+  "md_sha256": "69e6fae0eda53ca9259e4bdab257dc818f3707850458c0f4b8c6bdd3aa7436d9",
   "source_sha256": "488fc9fd5feeffbd9d12e3f16f44a32f84a04cceae892f7d07eb4fcdbed07e6d",
   "canonical_title": "Temperature as a Universal Resetting Cue for Mammalian Circadian Oscillators",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:38:41.256755+00:00"
+  "verified_at": "2026-12-09T07:38:41.256755+00:00",
+  "experimental_model": "animal_in_vivo"
 }

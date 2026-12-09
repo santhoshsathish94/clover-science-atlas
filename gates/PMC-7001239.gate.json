@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7001239",
   "md_path": "streams/mathematics/solved/2020-pattern-of-early-human-to-human-transmission-of-wuhan-2019-novel-cor-pmc-7001239.md",
-  "md_sha256": "ae2b69163fb6968525352f9fe7f9cade84d295a65ce972e62ddaa6b9c7073325",
+  "md_sha256": "f27c4fed99f095d66448efb33febe0760583d72055fdd4d121c1ae6280826d27",
   "source_sha256": "5a1e220584c20227d0ea884271635e9bf1ab2c3d4c1dbd7f862485b6e882144d",
   "canonical_title": "Pattern of early human-to-human transmission of Wuhan 2019 novel coronavirus (2019-nCoV), December 2019 to January 2020",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:48:45.253686+00:00"
+  "verified_at": "2026-12-09T07:48:45.253686+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

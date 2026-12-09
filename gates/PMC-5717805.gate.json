@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5717805",
   "md_path": "streams/mathematics/solved/2017-when-and-how-should-multiple-imputation-be-used-for-handling-missing-pmc-5717805.md",
-  "md_sha256": "acaf197e718d225b7b4da227455598339dd283fa1be3cae0553d8167b791f97d",
+  "md_sha256": "6f79f7507d628ccb3f3984b6f4df7da2ae339a146716622640d706b366b8eea8",
   "source_sha256": "9984b1ef9d2e86b438bc7725e0925527401804d7b3a7af266eeafe241c95acd0",
   "canonical_title": "When and how should multiple imputation be used for handling missing data in randomised clinical trials \u2013 a practical guide with flowcharts",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:57:26.221448+00:00"
+  "verified_at": "2026-12-09T07:57:26.221448+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

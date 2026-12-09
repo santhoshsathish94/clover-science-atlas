@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1702.08734",
   "md_path": "streams/computer-science/solved/2019-billion-scale-similarity-search-with-gpus-arxiv-1702.08734.md",
-  "md_sha256": "fa4676a7fd3e3481d4af963211b140345c9bdfc72a3af41e89f152ad70014c6c",
+  "md_sha256": "502685e50cc76604debf36eab380889342bc862da3062a30b425453e989b8686",
   "source_sha256": "9f0964720b347c6eadfca1cbc0f224e69989a9362f937361ebce91cba7b4fe0e",
   "canonical_title": "Billion-Scale Similarity Search with GPUs",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:01:57.624704+00:00"
+  "verified_at": "2026-12-09T07:01:57.624704+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

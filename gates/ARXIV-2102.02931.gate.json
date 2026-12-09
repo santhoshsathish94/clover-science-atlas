@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2102.02931",
   "md_path": "streams/economics/solved/2021-cutoff-stability-under-distributional-constraints-with-an-applicatio-arxiv-2102.02931.md",
-  "md_sha256": "fd62d5a783b211a1bddf1ff94ba39b37a8b25cebf5ecd14c3233a5dd38cf87c4",
+  "md_sha256": "87ef44dd54b1f61ba4c735b824b670e5934d0b37030a45308cd98a26c3e13ac8",
   "source_sha256": "f757dfb286222cd0103efecce1979aec83ef0a1d19130ef182bd0e9c8c09c269",
   "canonical_title": "Cutoff stability under distributional constraints with an application to summer internship matching",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:53:57.668655+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

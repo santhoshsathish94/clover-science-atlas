@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2070533532",
   "md_path": "streams/earth-climate/solved/2007-an-asian-emission-inventory-of-anthropogenic-emission-sources-for-th-w2070533532.md",
-  "md_sha256": "6df26cd5542f56f67cdd5d79d9bd51c5e0ab36377d08b5117b752dbedbf498d6",
+  "md_sha256": "af28ab0bb5e425c22dd39892924b4118ec1d4c16f9e98336beaedf1d10c3f685",
   "source_sha256": "924c1e4aae878787fa2342dbe93375a470ed406667a4fedcd9071099e66cf856",
   "canonical_title": "An Asian emission inventory of anthropogenic emission sources for the period 1980\u20132020",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:41:22.806413+00:00"
+  "verified_at": "2026-12-09T06:41:22.806413+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

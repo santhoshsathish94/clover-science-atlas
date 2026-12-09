@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2258584306",
   "md_path": "streams/physics/solved/2006-pythia-6-4-physics-and-manual-w2258584306.md",
-  "md_sha256": "708d679e67b3b33a5247c2ea1c1163140383f16e0d49a2416bd2a4f76fd9f833",
+  "md_sha256": "4ff30f33690cedce479f0e12345889826a102c4299def473b596d30514412401",
   "source_sha256": "a33c6bf1fc68517a5bddbe39817913c382c4f7132e46e204cf02dc42d474b051",
   "canonical_title": "PYTHIA 6.4 physics and manual",
   "canonical_year": 2006,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:34:07.400089+00:00"
+  "verified_at": "2026-12-09T02:34:07.400089+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

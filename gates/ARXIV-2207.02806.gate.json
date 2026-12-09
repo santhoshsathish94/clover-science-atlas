@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2207.02806",
   "md_path": "streams/materials/solved/2022-moir-engineering-of-nonsymmorphic-symmetries-and-hourglass-supercond-arxiv-2207.02806.md",
-  "md_sha256": "45c058303ae2f654a577176b3580c6e0cf213c29332fc055bd8cc939273e5209",
+  "md_sha256": "c77cb84550abba09afa1602477a48722b691218c8c96aa1cff9da0e16400af0a",
   "source_sha256": "8e7298478e712be6fa191da0183f23f7d3a2f01cfaf49758f52793f3ffcb04b2",
   "canonical_title": "Moir\u00e9 Engineering of Nonsymmorphic Symmetries and Hourglass Superconductors",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:48:07.198857+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

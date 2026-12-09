@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2928471",
   "md_path": "streams/medicine/solved/2010-pioglitazone-vitamin-e-or-placebo-for-nonalcoholic-steatohepatitis-pmc-2928471.md",
-  "md_sha256": "edd7cfc54b870c5937ad63ee20abca3f8c0b1eb90ba3eca1e9059e85f28de95f",
+  "md_sha256": "07de5570cc27a10e2854b72f379db005fa7252b577225f2175562a102705d51f",
   "source_sha256": "74f413dda2589b3eaa05802fdd046922cbc936fbcc282da1d8c5dfe309369feb",
   "canonical_title": "Pioglitazone, Vitamin E, or Placebo for Nonalcoholic Steatohepatitis",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:43:20.802843+00:00"
+  "verified_at": "2026-12-09T05:43:20.802843+00:00",
+  "experimental_model": "human_clinical"
 }

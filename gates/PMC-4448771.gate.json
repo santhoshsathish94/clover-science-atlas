@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4448771",
   "md_path": "streams/earth-climate/solved/2014-the-deep-sea-is-a-major-sink-for-microplastic-debris-pmc-4448771.md",
-  "md_sha256": "f3cda6a6bcb28244f53468e426f784a1f845a5fb9706251e7c2c2e6902d95df2",
+  "md_sha256": "c87a0147d348bd2f9d2d8ca764138048a090a2e4b852050527682154c4171a31",
   "source_sha256": "d4295a0bfcf63f7c1e38f0e22c482b317695cfb9d302df42826e3e68bf110036",
   "canonical_title": "The deep sea is a major sink for microplastic debris",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:55:29.036309+00:00"
+  "verified_at": "2026-12-09T05:55:29.036309+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

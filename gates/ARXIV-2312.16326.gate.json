@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2312.16326",
   "md_path": "streams/earth-climate/solved/2023-transparent-framework-to-assess-the-revision-of-climate-pledges-afte-arxiv-2312.16326.md",
-  "md_sha256": "b097e3d3c71dcfaae3a12fb5229b6b3d47afded126dcfe225aeb26d04d450f05",
+  "md_sha256": "c2da4d3a04a30cd566b9654b2f7a4a39c4ee7a7dc3b303af97ddd6be04595c5d",
   "source_sha256": "9d607f7dbd2366f21179dd11fced0ba9b311cc6733ad27ff011bbc0ec7e6e712",
   "canonical_title": "Transparent framework to assess the revision of climate pledges after the first Global Stocktake",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:07:19.120961+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1102.3841",
   "md_path": "streams/physics/solved/2011-rare-earth-spin-ensemble-magnetically-coupled-to-a-superconducting-r-arxiv-1102.3841.md",
-  "md_sha256": "caf85fd9c5a9a42e465a0b10028450edd15db3224b8286e6b9a7dd1b7526ca55",
+  "md_sha256": "f6cc1902bf8979dd9e3b0ba7ac091c16964c041ea066250bec11ebb53b4d648c",
   "source_sha256": "bf56bd15f8d342f2e7ecb4ee39a52c168079a036cefd39fce8da904dd18180ff",
   "canonical_title": "Rare earth spin ensemble magnetically coupled to a superconducting resonator",
   "canonical_year": 2011,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:22:13.931820+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3661305",
   "md_path": "streams/materials/solved/2013-use-of-intensity-quotients-and-differences-in-absolute-structure-ref-pmc-3661305.md",
-  "md_sha256": "dd3f99005778646e756e02908c3d255eb8c098a63bf6a12a906259ac1c093de2",
+  "md_sha256": "1ec798ebec6a51247afffaf3609890694f85915586a4bec587e159eabfa2d00f",
   "source_sha256": "a4eafdd18b155da85be6c9aa512dc591af7848cc1fbb97676973b61fcc007f7e",
   "canonical_title": "Use of intensity quotients and differences in absolute structure refinement",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:09:08.622184+00:00"
+  "verified_at": "2026-12-09T07:09:08.622184+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

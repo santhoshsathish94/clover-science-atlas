@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6778852",
   "md_path": "streams/biology-genetics/solved/2019-macromolecular-structure-determination-using-x-rays-neutrons-and-ele-pmc-6778852.md",
-  "md_sha256": "5e7103f9def8c172eebdb0548b971996761310a2a4d98a45fc37e562d27d5a8e",
+  "md_sha256": "eace8f768db165f861e6eb26ef52f78fe95f068d4d1c1414bccd5a083e1aff52",
   "source_sha256": "925739fb88858c462fe778b43349f5ace6c9dde69f0f3d506ffddd948bb55cb8",
   "canonical_title": "Macromolecular structure determination using X-rays, neutrons and electrons: recent developments in Phenix",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:52:41.361328+00:00"
+  "verified_at": "2026-12-09T01:52:41.361328+00:00",
+  "experimental_model": "observational_or_computational"
 }

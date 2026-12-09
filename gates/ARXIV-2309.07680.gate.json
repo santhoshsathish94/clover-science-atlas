@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2309.07680",
   "md_path": "streams/mathematics/solved/2023-inhomogeneous-order-1-iterative-functional-equations-with-applicatio-arxiv-2309.07680.md",
-  "md_sha256": "c9fd947b2ee4c853b7ffffbd5fcc323f32ba0c43aa1667f03fccec5ef9c8731a",
+  "md_sha256": "14a796fd7c90afa74297cf818563bf4d827c75fcb49b659afab5136a5a9cc94a",
   "source_sha256": "0033b0ab4a01e1ba52ad7ca41fac04798fcc141e13dbc522f9e80ad1b977dcee",
   "canonical_title": "Inhomogeneous order 1 iterative functional equations with applications to combinatorics",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:44:04.564778+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

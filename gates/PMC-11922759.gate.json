@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11922759",
   "md_path": "streams/earth-climate/solved/2025-integrating-the-environmental-and-genetic-architectures-of-aging-and-pmc-11922759.md",
-  "md_sha256": "147feaa2e08319632814d65813385ddb78fdc668a0023e7728c7475c13db8cd3",
+  "md_sha256": "1023636b07c8db61e967f5579a180cd07aa5859ee112614c4e355262b8ba1246",
   "source_sha256": "cf68ca63740a859a6d8dd43eba6b1c65041b6eaa1c9ef5e56f929934cf8dda14",
   "canonical_title": "Integrating the environmental and genetic architectures of aging and mortality",
   "canonical_year": 2025,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:27:12.829351+00:00"
+  "verified_at": "2026-12-09T05:27:12.829351+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

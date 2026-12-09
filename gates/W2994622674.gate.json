@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2994622674",
   "md_path": "streams/engineering/solved/2019-constructive-molecular-configurations-for-surface-defect-passivation-w2994622674.md",
-  "md_sha256": "c78e9680f94be147d1136e8bcf41ebcb644349062a55d4a7cebc5891e9989717",
+  "md_sha256": "61e6b3668d90111ca2843c42858f930a62ce0ec4dfea9db63936ed9a9702d6b7",
   "source_sha256": "ca1a62cf4b8c7f3f0e3fd503d9b1f986b3fe03209054a539de4a14a664277932",
   "canonical_title": "Constructive molecular configurations for surface-defect passivation of perovskite photovoltaics",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:38:47.965279+00:00"
+  "verified_at": "2026-12-09T07:38:47.965279+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

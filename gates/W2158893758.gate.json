@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2158893758",
   "md_path": "streams/engineering/solved/2007-layering-as-optimization-decomposition-a-mathematical-theory-of-netw-w2158893758.md",
-  "md_sha256": "ae180cd1b8e98a3d462fa05a215cee7228bf361175c307d199fa3c6b4802f42e",
+  "md_sha256": "12e2b151cca46ba0ea7fd49f5e1a50689b1023f5997af25e1b2ddfae6f3ccc9d",
   "source_sha256": "6377a673a4212470249df69b54a4f66f2adeea229ddd46915dd8e7d19754a0ee",
   "canonical_title": "Layering as Optimization Decomposition: A Mathematical Theory of Network Architectures",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:58:41.787402+00:00"
+  "verified_at": "2026-12-09T05:58:41.787402+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

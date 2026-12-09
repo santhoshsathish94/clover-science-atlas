@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3613737",
   "md_path": "streams/neuroscience/solved/2012-glycolytic-oligodendrocytes-maintain-myelin-and-long-term-axonal-int-pmc-3613737.md",
-  "md_sha256": "c93f46edbf8cd3b9d25cd45d54671ddc8ec34071a5806c184d40642ac66fe5c1",
+  "md_sha256": "82d82d96ddb6baf120d5a22b6f72fe1a0dacb3533294c7f46f4d7af8bd023d97",
   "source_sha256": "4488700cf21330e8009096222a0eedc48505949ec649fb9fa5d72dfb90fd24a8",
   "canonical_title": "Glycolytic oligodendrocytes maintain myelin and long-term axonal integrity",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:38.305806+00:00"
+  "verified_at": "2026-12-09T03:49:38.305806+00:00",
+  "experimental_model": "animal_in_vivo"
 }

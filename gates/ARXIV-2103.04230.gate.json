@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2103.04230",
   "md_path": "streams/engineering/solved/2021-carbon-free-high-loading-silicon-anodes-enabled-by-sulfide-solid-ele-arxiv-2103.04230.md",
-  "md_sha256": "9ca048eab6aa79c293a17b4cdcc4a8814e14b8109c067e06147a0353ff29e669",
+  "md_sha256": "5249e68e073b9d97da4e9a09d14319c36b66e71d8b1dcbd53ff858473dc5ac0f",
   "source_sha256": "fcdd4b062b859089e1509415aadac5761218612e2794763509b00394e63fe24a",
   "canonical_title": "Carbon-free high-loading silicon anodes enabled by sulfide solid electrolytes",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:48:14.512330+00:00"
+  "verified_at": "2026-12-09T03:48:14.512330+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

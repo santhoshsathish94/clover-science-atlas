@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1401.3134",
   "md_path": "streams/engineering/solved/2014-precise-and-ultrafast-molecular-sieving-through-graphene-oxide-membr-arxiv-1401.3134.md",
-  "md_sha256": "acad5c520e03c25f7006deb7ede0e8e8f4b6ca6c0e147261b7b9a71655f20b98",
+  "md_sha256": "1039036f10b7c1c3f3bdef02977a5c28c716ea1e19816bdf2c99937b8734ddb6",
   "source_sha256": "f9a8a514bb7bc3ab17badec32b0a1c9552fb0b4cc76978619ff8c0ed251a1c08",
   "canonical_title": "Precise and Ultrafast Molecular Sieving Through Graphene Oxide Membranes",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:29:42.096482+00:00"
+  "verified_at": "2026-12-09T05:29:42.096482+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

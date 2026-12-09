@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2158023121",
   "md_path": "streams/medicine/solved/1998-deciphering-the-biology-of-mycobacterium-tuberculosis-from-the-compl-w2158023121.md",
-  "md_sha256": "9008712e60f4050892f90efecf35cac1cb7af604b5a1f5c684ebd6bc76736a2d",
+  "md_sha256": "9a9224aa78a55ee69785635297e60331892890502e2ed82e009225888fa4c649",
   "source_sha256": "3039d710bde7f5c7bc256c5084c3a3567af1af3491cdd733a15c798c41b86acf",
   "canonical_title": "Deciphering the biology of Mycobacterium tuberculosis from the complete genome sequence",
   "canonical_year": 1998,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:30:55.176395+00:00"
+  "verified_at": "2026-12-09T05:30:55.176395+00:00",
+  "experimental_model": "observational_or_computational"
 }

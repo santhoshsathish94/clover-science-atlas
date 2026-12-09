@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4694577",
   "md_path": "streams/neuroscience/solved/2015-depletion-of-microglia-and-inhibition-of-exosome-synthesis-halt-tau-pmc-4694577.md",
-  "md_sha256": "04bfeb1fb95a4a9a6864324875b16743b66c75ea45ea5620a3d6e89c025558c9",
+  "md_sha256": "f3af6114c50142522ecd60f48ea6d653c35d3794823563f759af9fd0c6d4d0c9",
   "source_sha256": "2f1704314845422f1b48ef8b20e371e9ca9d097e468706a99056e2ea9f48a2cf",
   "canonical_title": "Depletion of microglia and inhibition of exosome synthesis halt tau propagation",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:20.781567+00:00"
+  "verified_at": "2026-12-09T01:51:20.781567+00:00",
+  "experimental_model": "animal_in_vivo"
 }

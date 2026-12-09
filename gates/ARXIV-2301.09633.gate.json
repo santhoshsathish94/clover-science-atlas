@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2301.09633",
   "md_path": "streams/mathematics/solved/2023-prediction-powered-inference-arxiv-2301.09633.md",
-  "md_sha256": "f6e941253b4b7530edba519e9e79841e26b0edde49deebf535328762ada22719",
+  "md_sha256": "1ed775538f029386cee03af6eb34c94aa0b16b8dc418a0ffa9b2e75cedb60a64",
   "source_sha256": "a43d3c10a76027e21bb4e39d8d32124ff1e1f07c46b47098785160d47b687114",
   "canonical_title": "Prediction-powered inference",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:44:33.175061+00:00"
+  "verified_at": "2026-12-09T03:44:33.175061+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

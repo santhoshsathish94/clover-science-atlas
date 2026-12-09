@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6054510",
   "md_path": "streams/chemistry/solved/2018-molecularly-selective-nanoporous-membrane-based-wearable-organic-ele-pmc-6054510.md",
-  "md_sha256": "90e732dd350baae275f14c731b7557e8b18747d2f49716e79239511dc9141d42",
+  "md_sha256": "31b994609aa94ebd8864fbc627bb521956942bd24e323daa64d3de17edf7a1b9",
   "source_sha256": "0b30be310d271402e6bb798f89f17da0be9af37a62666cd1f64ea64973c6041b",
   "canonical_title": "Molecularly selective nanoporous membrane-based wearable organic electrochemical device for noninvasive cortisol sensing",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:26:27.212532+00:00"
+  "verified_at": "2026-12-09T05:26:27.212532+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

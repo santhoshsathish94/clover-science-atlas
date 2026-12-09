@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6315036",
   "md_path": "streams/physics/solved/2019-double-slit-photoelectron-interference-in-strong-field-ionization-of-pmc-6315036.md",
-  "md_sha256": "f4c08f953e9ee95893b05baece29f90c4680f53fb52d2b0e7aa391810226a4cf",
+  "md_sha256": "37c29490b3c0cad84ebbbfc91dd350bc6f97e66cf6ff5a1a60e768dd38187959",
   "source_sha256": "e6c725c3e69b31456530edcf28eb855f9c2f20114faf09fa107aeafe4a8fc1d2",
   "canonical_title": "Double-slit photoelectron interference in strong-field ionization of the neon dimer",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:18:29.593897+00:00"
+  "verified_at": "2026-12-09T02:18:29.593897+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

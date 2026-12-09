@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0905.2685",
   "md_path": "streams/materials/solved/2009-theoretical-study-of-atomic-structure-and-elastic-properties-of-bran-arxiv-0905.2685.md",
-  "md_sha256": "deb610617a436931cf4200fa2da51fffda7f2e3efee63bad1537293e018c8f37",
+  "md_sha256": "ea4359c0d62a7f78b4ece7e6a0e5b781511a78ec0121cdfe557db30b5dd0dd21",
   "source_sha256": "4291ee82818cf9ad833771d2bf2f60a9a0eb468c831ae9cb50081abd11e11aff",
   "canonical_title": "Theoretical Study of Atomic Structure and Elastic Properties of Branched Silicon Nanowires",
   "canonical_year": 2009,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:24:50.789554+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

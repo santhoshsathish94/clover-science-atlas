@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2864780",
   "md_path": "streams/neuroscience/solved/2010-direct-current-stimulation-promotes-bdnf-dependent-synaptic-plastici-pmc-2864780.md",
-  "md_sha256": "195683d3e84f1c2b45b221d17b0592720314903f95cf79073b68e8a66eabd817",
+  "md_sha256": "0463293d0af3f47ecfca00c2cc75ef47650f52c2e96e175a3ba1cf3db8b38f9c",
   "source_sha256": "cb2d690d1c12f087865a2eb94fd2e310f164492b49bf432190525bc610f096de",
   "canonical_title": "Direct Current Stimulation Promotes BDNF-Dependent Synaptic Plasticity: Potential Implications for Motor Learning",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:21:14.707874+00:00"
+  "verified_at": "2026-12-09T06:21:14.707874+00:00",
+  "experimental_model": "animal_in_vivo"
 }

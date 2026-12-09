@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0706.4138",
   "md_path": "streams/computer-science/solved/2010-guaranteed-minimum-rank-solutions-of-linear-matrix-equations-via-nuc-arxiv-0706.4138.md",
-  "md_sha256": "fe517e7017561683cdfc93d192b9aed82bf28a3db111eab23aee97cc8efa4e1c",
+  "md_sha256": "e8e61f3123ed3997ad4e8bda9f85944301d8c10a41750393cfffb7f4cd1cf61c",
   "source_sha256": "5d216bba3cab0c0a133dd1878679ccdaaa55882400111de0e6e1f951f6140705",
   "canonical_title": "Guaranteed Minimum-Rank Solutions of Linear Matrix Equations via Nuclear Norm Minimization",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:57.787833+00:00"
+  "verified_at": "2026-12-09T03:49:57.787833+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

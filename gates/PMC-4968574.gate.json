@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4968574",
   "md_path": "streams/medicine/solved/2016-the-third-international-consensus-definitions-for-sepsis-and-septic-pmc-4968574.md",
-  "md_sha256": "d36004bcef79717065a37cc3321809517903cb638231ee3e5922c83894427429",
+  "md_sha256": "5a43fbe561526e7d6b033acbd69dfba2daff899e5db6e76f07a8ae54cf0f8744",
   "source_sha256": "1dbba97f7f1dad54959a1b529ab7644be5d8758fe76024518b7ca1053e59a8c4",
   "canonical_title": "The Third International Consensus Definitions for Sepsis and Septic Shock (Sepsis-3)",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:43:35.605425+00:00"
+  "verified_at": "2026-12-09T01:43:35.605425+00:00",
+  "experimental_model": "observational_or_computational"
 }

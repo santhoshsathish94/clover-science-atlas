@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8058701",
   "md_path": "streams/chemistry/solved/2020-cuh-catalyzed-olefin-functionalization-from-hydroamination-to-carbon-pmc-8058701.md",
-  "md_sha256": "94116b55ed317dfe94bca3996b3ff826c26c8d634e49aff03f73d520aa36647c",
+  "md_sha256": "477675121dc4bb8152efd9d97b858fa660a62d62640787c0a7559c8e31a92d5c",
   "source_sha256": "c5068a0998598dc52eaf698896a0114029a74e8046b444c50109cd62ca79dc90",
   "canonical_title": "CuH-Catalyzed Olefin Functionalization: From Hydroamination to Carbonyl Addition",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:05:45.707918+00:00"
+  "verified_at": "2026-12-09T07:05:45.707918+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

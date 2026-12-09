@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1403.4270",
   "md_path": "streams/materials/solved/2014-exciton-binding-energy-and-nonhydrogenic-rydberg-series-in-monolayer-arxiv-1403.4270.md",
-  "md_sha256": "cec2964c7ff41f06e5773c50e9161a1cf9448ff171f11a71ca4446f4bb7c173e",
+  "md_sha256": "429175b6ed045387835d286b3430aaf83ead8f67a6a4273eee075c07a24b712c",
   "source_sha256": "35608f49ae99494200dcca3ca0b19dc42318f4e2d0e65d3d045c85c59e87f7b5",
   "canonical_title": "Exciton Binding Energy and Nonhydrogenic Rydberg Series in Monolayer WS 2",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:45:47.379371+00:00"
+  "verified_at": "2026-12-09T06:45:47.379371+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4348009",
   "md_path": "streams/medicine/solved/2014-pd-1-blockade-with-nivolumab-in-relapsed-or-refractory-hodgkin-s-lym-pmc-4348009.md",
-  "md_sha256": "cdae8365c54bbc10153668ad17b0fb733f5813768401961292c25ce3fae7d2f5",
+  "md_sha256": "6e885cb06c13271fae4c7327574dd6307a6a2608ef9bd4309051248de6c7b7be",
   "source_sha256": "e1541973887be45d021d21c7793f41da1b0535440732a29d9d617c3f554b6c47",
   "canonical_title": "PD-1 Blockade with Nivolumab in Relapsed or Refractory Hodgkin's Lymphoma",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:26:52.983203+00:00"
+  "verified_at": "2026-12-09T02:26:52.983203+00:00",
+  "experimental_model": "human_clinical"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2139577967",
   "md_path": "streams/mathematics/solved/2007-matching-as-nonparametric-preprocessing-for-reducing-model-dependenc-w2139577967.md",
-  "md_sha256": "3e5f6eefb37f9fd7da43954e7df00a9f958324ced36b4fd0ca28129d6a203837",
+  "md_sha256": "9ecde87b9f85c9388fcbd51c232cbb69891911b5f8a2ef3c9909e369b6cd9921",
   "source_sha256": "da6b99f46dfbb0801006ade6f0d100223b2cbda8578d8dcdc36715fba8c742f6",
   "canonical_title": "Matching as Nonparametric Preprocessing for Reducing Model Dependence in Parametric Causal Inference",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:18:19.243128+00:00"
+  "verified_at": "2026-12-09T06:18:19.243128+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1707.08477",
   "md_path": "streams/engineering/solved/2017-resilient-energy-allocation-model-for-supply-shortage-outages-arxiv-1707.08477.md",
-  "md_sha256": "e5b45ad0e50ef7c0ed350b0e39176f357426038cc9371f707537ec7f04a184ed",
+  "md_sha256": "f348d3f71efdb4f895600dfe448efc676b4f04271e30e76e0de64892818366cf",
   "source_sha256": "791bab990520b25ecd4e474eea66f5fe1ba71bcf4d9acf8d2b8bea1a09b02723",
   "canonical_title": "Resilient Energy Allocation Model for Supply Shortage Outages",
   "canonical_year": 2017,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:59:28.106415+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

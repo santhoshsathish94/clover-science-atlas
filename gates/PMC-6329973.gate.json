@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6329973",
   "md_path": "streams/earth-climate/solved/2018-anthropogenic-drivers-of-2013-2017-trends-in-summer-surface-ozone-in-pmc-6329973.md",
-  "md_sha256": "58cbca2c0f80793afbffab0591970ec025cc5e2e1958f3beffca3c0a464cbcf7",
+  "md_sha256": "840f3dd06b89c0eb139a6b5e208101d6bf43d35e768997acc042f0d9eb8e1fa7",
   "source_sha256": "46a2382b4656196e40c29862d5781f775bb557cdadda816e5292bda34b9bb3eb",
   "canonical_title": "Anthropogenic drivers of 2013\u20132017 trends in summer surface ozone in China",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:36:24.872984+00:00"
+  "verified_at": "2026-12-09T05:36:24.872984+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3218848",
   "md_path": "streams/medicine/solved/2011-metagenomic-biomarker-discovery-and-explanation-pmc-3218848.md",
-  "md_sha256": "7358a03d3aa38b4dbb04edbc6809adc32248acaf4740594e1fd01f24ab16a686",
+  "md_sha256": "1f95404a2eb5926202d1f2e7bd2b794de0bd294eb47e726c62866967fe995709",
   "source_sha256": "cf8b67722e252f9abbe54f468079707a68ad31130bd68b93d1ba37c2103b9dea",
   "canonical_title": "Metagenomic biomarker discovery and explanation",
   "canonical_year": 2011,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:15:54.683686+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9962,
-  "fwci": 15.9
+  "fwci": 15.9,
+  "experimental_model": "animal_in_vivo"
 }

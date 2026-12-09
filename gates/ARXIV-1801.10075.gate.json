@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1801.10075",
   "md_path": "streams/materials/solved/2018-probing-magnetism-in-2d-van-der-waals-crystalline-insulators-via-ele-arxiv-1801.10075.md",
-  "md_sha256": "f85ba2d3fdfd71610136a0a5db39e25c69796c2e0dc10820e4995f397dfeec3a",
+  "md_sha256": "92638d762a8e5d5b2ea7764a6cb59ff2489bc53952875de526e7b05267e2ec3f",
   "source_sha256": "9e928323b3f7e679fb57104882c1f886364c349cb946fde989ba929efb4df998",
   "canonical_title": "Probing magnetism in 2D van der Waals crystalline insulators via electron tunneling",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:56:55.184166+00:00"
+  "verified_at": "2026-12-09T06:56:55.184166+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

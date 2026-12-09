@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2860804",
   "md_path": "streams/medicine/solved/2010-diagnosis-of-arrhythmogenic-right-ventricular-cardiomyopathy-dysplas-pmc-2860804.md",
-  "md_sha256": "b594329936e6721324727048083f908da460d2beef537c4b14c9d44c200c44d1",
+  "md_sha256": "41d0c6ecbb64053dbdd25aab41196e308feb1ffca56486610ccb48234bcf953a",
   "source_sha256": "3789d0132a7a7d3571d003513636bc9a5ea0335837113ac7cac6a36116846936",
   "canonical_title": "Diagnosis of Arrhythmogenic Right Ventricular Cardiomyopathy/Dysplasia: Proposed Modification of the Task Force Criteria",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:31:23.769392+00:00"
+  "verified_at": "2026-12-09T07:31:23.769392+00:00",
+  "experimental_model": "observational_or_computational"
 }

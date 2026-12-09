@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5719487",
   "md_path": "streams/medicine/solved/2015-nivolumab-versus-everolimus-in-advanced-renal-cell-carcinoma-pmc-5719487.md",
-  "md_sha256": "44f074d6c2b159b64a06022237381483448fd83752cb04c22f089d6df7d3e20a",
+  "md_sha256": "b91042ef635f51d53adde31e2f6a377f656e68876258bfbeba1367bdb4848b42",
   "source_sha256": "83f758eb374588d53204ac591e32ab38ac367bc976d69e684f2d1c07a463e669",
   "canonical_title": "Nivolumab versus Everolimus in Advanced Renal-Cell Carcinoma",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:52:43.054878+00:00"
+  "verified_at": "2026-12-09T01:52:43.054878+00:00",
+  "experimental_model": "human_clinical"
 }

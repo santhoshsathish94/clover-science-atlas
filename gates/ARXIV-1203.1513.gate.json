@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1203.1513",
   "md_path": "streams/mathematics/solved/2013-invariant-scattering-convolution-networks-arxiv-1203.1513.md",
-  "md_sha256": "5610b7dcd4c1688948dc7c8e87539ec616be85e9d37f63c4ca14e815523764b4",
+  "md_sha256": "d087fed78ae2577e420483fb410d49a3b1d74d6fa5abcff04b64d697678ae208",
   "source_sha256": "b4b93696e506718f6b144d1fa8ddb1c56bb901e152d47be152867c91db186c8d",
   "canonical_title": "Invariant Scattering Convolution Networks",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:40:51.321685+00:00"
+  "verified_at": "2026-12-09T01:40:51.321685+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4311404",
   "md_path": "streams/chemistry/solved/2015-metal-catalysed-azidation-of-tertiary-c-h-bonds-suitable-for-late-st-pmc-4311404.md",
-  "md_sha256": "9d9d79e488d09c4ac499e8edb99286aefad775eeba6f7f5146b3daa12e2ab118",
+  "md_sha256": "a22b9379fa4f3dde552a91134624af195df5883f3e36a6f3dff2f0fc2574e0e6",
   "source_sha256": "6145b43da11f0480cdc9ef167ac1566dfbeb76237fbc49e726d69415cf27e262",
   "canonical_title": "Metal-catalysed azidation of tertiary C\u2013H bonds suitable for late-stage functionalization",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:44:46.752813+00:00"
+  "verified_at": "2026-12-09T07:44:46.752813+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

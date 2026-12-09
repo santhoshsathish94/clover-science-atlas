@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2766227262",
   "md_path": "streams/physics/solved/2017-a-gravitational-wave-standard-siren-measurement-of-the-hubble-consta-w2766227262.md",
-  "md_sha256": "1b4d1b8d1cdb0da917845db7dd6605d2c8c3199690c9fc92963f9341352ba100",
+  "md_sha256": "4a66f9cfc3c66e61f511dcdf1057ddb4bcc730c2b23dd8b6922399392c2cf587",
   "source_sha256": "a65a9a85844710137d82997042b1a8ff317e601c9c5a71435245d555959b82fa",
   "canonical_title": "A gravitational-wave standard siren measurement of the Hubble constant",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:38:47.819397+00:00"
+  "verified_at": "2026-12-09T07:38:47.819397+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

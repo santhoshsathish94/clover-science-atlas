@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2305.16416",
   "md_path": "streams/computer-science/solved/2023-federated-neural-compression-under-heterogeneous-data-arxiv-2305.16416.md",
-  "md_sha256": "b779c0083cd6a378d6f928297c70c3bf9bc5fadc1ffcb2978668f6210d88d448",
+  "md_sha256": "f272097efdde3532f824b33944480221488ec3888f68f7864240301490f0d343",
   "source_sha256": "52c5a8d88ace24c0f3755d81bec40238bacfea7c7715775d5217a60b1fda81d9",
   "canonical_title": "Federated Neural Compression Under Heterogeneous Data",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:01:09.610774+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

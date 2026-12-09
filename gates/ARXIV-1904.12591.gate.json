@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1904.12591",
   "md_path": "streams/neuroscience/solved/2019-winner-take-all-computation-in-spiking-neural-networks-arxiv-1904.12591.md",
-  "md_sha256": "70dca5868066b80afafdbcafdda593b92fe9b7e94b5ddc0797fb4bd104aec795",
+  "md_sha256": "f6372a3391fcf6136f08542c9f75a8320a8dff5101f84ae8a11b305207259473",
   "source_sha256": "3b47235b9e3d5275fa5b69c29dd7bf779120a754b65b4863e8d3c9f80e1d9c37",
   "canonical_title": "Winner-Take-All Computation in Spiking Neural Networks",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:42:05.852360+00:00"
+  "verified_at": "2026-12-09T01:42:05.852360+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1010.5788",
   "md_path": "streams/physics/solved/2010-a-two-solar-mass-neutron-star-measured-using-shapiro-delay-arxiv-1010.5788.md",
-  "md_sha256": "89f4bf312092d520919dfed5db36cd345f10440199910e46a62727d4797b715e",
+  "md_sha256": "12f0ca393bfaf993220d1923e4e8a021b2cc34107d5fc1dc27ac79f28ee5ac96",
   "source_sha256": "5907c61f24fc29fbd5b27bd5a54f3afc91566a0a3fad1c6a5ac060fe264a192c",
   "canonical_title": "A two-solar-mass neutron star measured using Shapiro delay",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:31:29.504039+00:00"
+  "verified_at": "2026-12-09T04:31:29.504039+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

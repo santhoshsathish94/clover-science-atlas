@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5797140",
   "md_path": "streams/neuroscience/solved/2018-direct-effects-of-transcranial-electric-stimulation-on-brain-circuit-pmc-5797140.md",
-  "md_sha256": "568bd7ddb4a86d510398444d7c180ea9928d46854751c59331d9f837ec6f61fe",
+  "md_sha256": "28e13771b633830d0176c76bdc56060625f0046531dc9ad9797a3e5f860d69b1",
   "source_sha256": "690bcf6667c2059ac28e8c691effe8c0584e018fe2770b0ce11c7a26023fd1f5",
   "canonical_title": "Direct effects of transcranial electric stimulation on brain circuits in rats and humans",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:21:46.003248+00:00"
+  "verified_at": "2026-12-09T07:21:46.003248+00:00",
+  "experimental_model": "observational_or_computational"
 }

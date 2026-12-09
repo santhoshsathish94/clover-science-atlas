@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2098645122",
   "md_path": "streams/engineering/solved/2012-advanced-control-architectures-for-intelligent-microgrids-part-ii-po-w2098645122.md",
-  "md_sha256": "9eda6005b3c33792907849450310b6c8ee83a9e9c07e385be55ebedc6c6c1666",
+  "md_sha256": "b24ae9eb1c10bddc7cdd58972c3aa4b9cb7772a7a3533af39e457074d433f928",
   "source_sha256": "51c1af5604dde305e65396c358c3c04b4f9271b037aad443bce06c9ac93c8ee0",
   "canonical_title": "Advanced Control Architectures for Intelligent Microgrids\u2014Part II: Power Quality, Energy Storage, and AC/DC Microgrids",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:27:34.669492+00:00"
+  "verified_at": "2026-12-09T07:27:34.669492+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

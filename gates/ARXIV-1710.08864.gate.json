@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1710.08864",
   "md_path": "streams/ai-solved-science/solved/2019-one-pixel-attack-for-fooling-deep-neural-networks-arxiv-1710.08864.md",
-  "md_sha256": "d27c50f23e35b7a2363b1f008901159d1e7831992dffdc19be0e5a3fc6c23b00",
+  "md_sha256": "aff1b630e2098307d363c8f5633228baa97092c6096050f601f8a442b8e5eeab",
   "source_sha256": "d68f4605eb8e315cbc9913fb9bc100c9c7bf3ca4b4aacbf97aebb171919b2d60",
   "canonical_title": "One Pixel Attack for Fooling Deep Neural Networks",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:05:32.053680+00:00"
+  "verified_at": "2026-12-09T04:05:32.053680+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2204.03883",
   "md_path": "streams/computer-science/solved/2023-vision-transformers-for-single-image-dehazing-arxiv-2204.03883.md",
-  "md_sha256": "54221dfbf8642c83498309e9d22dc452a9fc06812bb1e91d5ccd3aad6e2670db",
+  "md_sha256": "7fa1ab4f4df6dce0c2343b55cd5289c2c0bc2eeb3e4bf238b61ec3317e2c7876",
   "source_sha256": "f89430bbfce47a2baeea7e930ca57e32d1555aa16f38a33aab5114d2a2b5df9e",
   "canonical_title": "Vision Transformers for Single Image Dehazing",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:48.356144+00:00"
+  "verified_at": "2026-12-09T03:49:48.356144+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

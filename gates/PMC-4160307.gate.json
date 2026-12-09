@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4160307",
   "md_path": "streams/biology-genetics/solved/2013-integrative-analysis-of-complex-cancer-genomics-and-clinical-profile-pmc-4160307.md",
-  "md_sha256": "b9327b32fc68f178791a399ad30149eb8ac1e5493556892304f93b04b2a01bca",
+  "md_sha256": "6766897d228eba6088b4bad3a1d0137d478890777afd5693f7da313c2925bc3b",
   "source_sha256": "d3bd0986eb34a8848856f3658f7d3ecc62509c219dca156ac9c4aead2fbe148d",
   "canonical_title": "Integrative Analysis of Complex Cancer Genomics and Clinical Profiles Using the cBioPortal",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:47:09.813804+00:00"
+  "verified_at": "2026-12-09T01:47:09.813804+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

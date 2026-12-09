@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2007.15779",
   "md_path": "streams/ai-solved-science/solved/2021-domain-specific-language-model-pretraining-for-biomedical-natural-la-arxiv-2007.15779.md",
-  "md_sha256": "16f3b4e376f88f55074fc1b4a3a1704285a22fa5a7d2c7324206f690b206004e",
+  "md_sha256": "728965c7fdba1fddb7ea11bdd5861d2129f907d1018674349fa6a0cecd09fbc1",
   "source_sha256": "d1bd37fc6254af99f5b28c02577e6855ea8db84a7080c46deb8b0c7976111f95",
   "canonical_title": "Domain-Specific Language Model Pretraining for Biomedical Natural Language Processing",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:25:11.648441+00:00"
+  "verified_at": "2026-12-09T05:25:11.648441+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

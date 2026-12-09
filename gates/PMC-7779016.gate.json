@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7779016",
   "md_path": "streams/biology-genetics/solved/2020-kegg-integrating-viruses-and-cellular-organisms-pmc-7779016.md",
-  "md_sha256": "d5f6de60c0c9a968b8c6dcaf1f4e21623776511098c59b6c0cd7d82857f986c9",
+  "md_sha256": "d37e70a4188dd1b4eca29de416d29481ed18b95cbb4f69b75e41bf9c0159d7ad",
   "source_sha256": "8b93b313ff14979f0ec959b85a0e9554dc7e5a2620c5b60ee7034c468333df24",
   "canonical_title": "KEGG: integrating viruses and cellular organisms",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:49:44.034916+00:00"
+  "verified_at": "2026-12-09T05:49:44.034916+00:00",
+  "experimental_model": "observational_or_computational"
 }

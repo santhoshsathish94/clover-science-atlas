@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2815670",
   "md_path": "streams/biology-genetics/solved/2010-phenix-a-comprehensive-python-based-system-for-macromolecular-struct-pmc-2815670.md",
-  "md_sha256": "2ad45303e7a9045ed5312626175d0a9a3e881d069cad4c994abdb2f02b0f8339",
+  "md_sha256": "8c66889d4b2d26f72bce1519f668a8fb682c8fba6f43a662d2894aa54e85a647",
   "source_sha256": "67bf8c4df2efa007b68aa5f9f15525f73d01ba54b714aefe3b09c99f1b5e4fda",
   "canonical_title": "PHENIX: a comprehensive Python-based system for macromolecular structure solution",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:48:34.433149+00:00"
+  "verified_at": "2026-12-09T01:48:34.433149+00:00",
+  "experimental_model": "observational_or_computational"
 }

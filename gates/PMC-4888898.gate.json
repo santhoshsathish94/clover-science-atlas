@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4888898",
   "md_path": "streams/mathematics/solved/2016-multicollinearity-in-regression-analyses-conducted-in-epidemiologic-pmc-4888898.md",
-  "md_sha256": "3ccfe091edea9ed988d34c20a0a5fc846be6bb00bc0490c092e9634ab6710088",
+  "md_sha256": "d0fbaded720b393b13be17ba5e92cc7e889c3eee3d0a9010222251984516da3f",
   "source_sha256": "a70cd6e62076a6085cee092fac9988fffeeb06843cd3a09f50a41192152d4de0",
   "canonical_title": "Multicollinearity in Regression Analyses Conducted in Epidemiologic Studies",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:39:36.987278+00:00"
+  "verified_at": "2026-12-09T07:39:36.987278+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3310175",
   "md_path": "streams/chemistry/solved/2011-trifluoromethylation-of-arenes-and-heteroarenes-by-means-of-photored-pmc-3310175.md",
-  "md_sha256": "a24c424c418f3dff9bbc64c38d5f8424b5590aaf81c3458892bc5c89de31009f",
+  "md_sha256": "a95d17f0fb23f7c8e33a77818db0c0dd35fabea5915d2255ef49be3775380246",
   "source_sha256": "6185569af7d6d27c2b08dea69e6ca6781e3ae57324db719eea14d886de6bdd76",
   "canonical_title": "Trifluoromethylation of arenes and heteroarenes by means of photoredox catalysis",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:34:51.172218+00:00"
+  "verified_at": "2026-12-09T02:34:51.172218+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

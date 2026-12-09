@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3635219",
   "md_path": "streams/economics/solved/2013-quantifying-trading-behavior-in-financial-markets-using-google-trend-pmc-3635219.md",
-  "md_sha256": "737c54dd28ad2bc4cf0c67b06f1867bf80c741d8fe2e8427cf64097fa2a1a957",
+  "md_sha256": "3b6bef0a0ba08acacae54df3c9e456d14e0a452544bc9fc313c378eaa6b28f88",
   "source_sha256": "dbc621ad24deefe5bb79a3164a693e40965ba21c562a8ff4ee87839b034758cc",
   "canonical_title": "Quantifying Trading Behavior in Financial Markets Using Google Trends",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:34:25.452767+00:00"
+  "verified_at": "2026-12-09T05:34:25.452767+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

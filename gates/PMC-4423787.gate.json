@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4423787",
   "md_path": "streams/biology-genetics/solved/2013-highly-recurrent-tert-promoter-mutations-in-human-melanoma-pmc-4423787.md",
-  "md_sha256": "7e4b3b89562374b4245c906c288a197beb7a2adf1f0ea2b7eeef8d7546b80cea",
+  "md_sha256": "4aa3572b6bfbb869c8643dc474c11941825681573755085506281f1ad7c4c3e8",
   "source_sha256": "f7b4596a0ced10790868300868b20529ac03757c62315c97924e8d225e5a2a5d",
   "canonical_title": "Highly Recurrent TERT Promoter Mutations in Human Melanoma",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:38:03.544019+00:00"
+  "verified_at": "2026-12-09T05:38:03.544019+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

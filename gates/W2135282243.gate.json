@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2135282243",
   "md_path": "streams/economics/solved/1999-universal-and-nonuniversal-properties-of-cross-correlations-in-finan-w2135282243.md",
-  "md_sha256": "43761f9b2a219a088a092c9d0f625d1b91eb3b3030f9957789c838956a9eab73",
+  "md_sha256": "5016bfacbb492166bf1c92cedff4e47e03785762eb94000111e8710ff469ba1c",
   "source_sha256": "c937bb57ccb58dceb2a1a809468bd83647f61b06f96bfc1a0863d63192b2a2cb",
   "canonical_title": "Universal and Nonuniversal Properties of Cross Correlations in Financial Time Series",
   "canonical_year": 1999,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:33:27.742461+00:00"
+  "verified_at": "2026-12-09T07:33:27.742461+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7116650",
   "md_path": "streams/medicine/solved/2008-tdp-43-mutations-in-familial-and-sporadic-amyotrophic-lateral-sclero-pmc-7116650.md",
-  "md_sha256": "2d8ba261fdbc40a1f8506596109dc22df7bdf3341d2a9887807f69532f441e66",
+  "md_sha256": "15e640efcb14e6f5d981fcaa76f8aa6839f9efe4ed224aac7692ad79bfecc24a",
   "source_sha256": "8059bd1d34aa978319bc18bf700bd451a903cfa1ce04012622223249c9e40e1a",
   "canonical_title": "TDP-43 Mutations in Familial and Sporadic Amyotrophic Lateral Sclerosis",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:51:02.211161+00:00"
+  "verified_at": "2026-12-09T05:51:02.211161+00:00",
+  "experimental_model": "animal_in_vivo"
 }

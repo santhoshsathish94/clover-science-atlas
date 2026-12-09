@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1311.0963",
   "md_path": "streams/materials/solved/2013-optical-spectrum-of-mos-2-many-body-effects-and-diversity-of-exciton-arxiv-1311.0963.md",
-  "md_sha256": "09bb6932d31515f052febf7801cb656f1f4ef1cf462506793ae481e599f06311",
+  "md_sha256": "068d7147e94d3dcbf365ed7679b020878c3059da825da3d4204877267a94b6b2",
   "source_sha256": "d1d83b8e533faba3714997916de37a79dbc73e7c78c05e55ccb2003b06953f36",
   "canonical_title": "Optical Spectrum of MoS 2: Many-Body Effects and Diversity of Exciton States",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:15.705221+00:00"
+  "verified_at": "2026-12-09T07:23:15.705221+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

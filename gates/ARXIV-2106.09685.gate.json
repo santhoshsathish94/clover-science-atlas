@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2106.09685",
   "md_path": "streams/ai-solved-science/solved/2021-lora-low-rank-adaptation-of-large-language-models-arxiv-2106.09685.md",
-  "md_sha256": "d5f287ace547349ca83f1173896f71c583b4ff69f9540aca03f8580ba99a446c",
+  "md_sha256": "166a493adb738f0a694f51ad523414534790664bd5fb1c3c0939d717b8bba149",
   "source_sha256": "7850c39b735200103a851a1aaea4349e4f9bcd5021ed195d913a4d4955b156d9",
   "canonical_title": "LoRA: Low-Rank Adaptation of Large Language Models",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:05:06.265479+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

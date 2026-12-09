@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1610.02391",
   "md_path": "streams/ai-solved-science/solved/2019-grad-cam-visual-explanations-from-deep-networks-via-gradient-based-l-arxiv-1610.02391.md",
-  "md_sha256": "64e2b91c2b787e9ef65a600fc47d8abbf61d559d6a61de36d854f0ccfcdbef89",
+  "md_sha256": "2d11ec394ec9734ee8d9308acfef77056e97c334bfd8cf5908221f1230c8e4a5",
   "source_sha256": "d9a161c1a2d40feb04a8ab476774e8e2b1ec6814beb915cf9c10c12fb3eef875",
   "canonical_title": "Grad-CAM: Visual Explanations from Deep Networks via Gradient-Based Localization",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:30:59.774928+00:00"
+  "verified_at": "2026-12-09T02:30:59.774928+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

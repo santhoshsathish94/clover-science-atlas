@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6883579",
   "md_path": "streams/biology-genetics/solved/2019-improved-metagenomic-analysis-with-kraken-2-pmc-6883579.md",
-  "md_sha256": "3b6de6c67cb180733219f420aaf32343c40c7daf617ff7599a928a5b6f39dc89",
+  "md_sha256": "481179c8b05d0a336d50449e4580bc859f8ce26ca6f1c3ca9fbfd3026260e20f",
   "source_sha256": "c4c956d9d9dd1d4308dc1765eef7e6677dc91d6522cc423416565fafe065251c",
   "canonical_title": "Improved metagenomic analysis with Kraken 2",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:03:55.693867+00:00"
+  "verified_at": "2026-12-09T06:03:55.693867+00:00",
+  "experimental_model": "observational_or_computational"
 }

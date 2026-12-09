@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3770179",
   "md_path": "streams/medicine/solved/2011-a-randomized-trial-of-prenatal-versus-postnatal-repair-of-myelomenin-pmc-3770179.md",
-  "md_sha256": "beff9a5f8189207ccaaefd77bb204e7561e78a2307ee904f7c8ee8deadf8e34b",
+  "md_sha256": "08c6d4d00df24d2ab4d8287e0a6b3e630568f4e3d5c3b7f21e777d4a925d96c4",
   "source_sha256": "24d5600ba5b7e3a555e637701919450410919be129cb37ed35b13ab67ef73802",
   "canonical_title": "A Randomized Trial of Prenatal versus Postnatal Repair of Myelomeningocele",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:26:28.337070+00:00"
+  "verified_at": "2026-12-09T06:26:28.337070+00:00",
+  "experimental_model": "human_clinical"
 }

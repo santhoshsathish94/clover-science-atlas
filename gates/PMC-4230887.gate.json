@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4230887",
   "md_path": "streams/neuroscience/solved/2014-piezo1-integration-of-vascular-architecture-with-physiological-force-pmc-4230887.md",
-  "md_sha256": "bc807156cb4a07fc5d6eabb231da320a15a2645341c21a30f172ebe51e96eb02",
+  "md_sha256": "fd4d9a6bf4e8b8537eea4e4547c1107d679b84ed92ef318124afd15ab24b0f88",
   "source_sha256": "75b034da4150ea8a3920a436cba2209dbd7d4f2c0ec39bc0f27a46a00bb805a0",
   "canonical_title": "Piezo1 integration of vascular architecture with physiological force",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:10:29.518394+00:00"
+  "verified_at": "2026-12-09T06:10:29.518394+00:00",
+  "experimental_model": "animal_in_vivo"
 }

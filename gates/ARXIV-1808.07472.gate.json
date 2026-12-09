@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1808.07472",
   "md_path": "streams/physics/solved/2018-complex-symmetric-hamiltonians-and-exceptional-points-of-order-four-arxiv-1808.07472.md",
-  "md_sha256": "adc33b63a1bc0b09cf4f19dd2780e99e46e754c45615f995494db30499a24bf9",
+  "md_sha256": "c2cd8b262be9376c1fdaa80da7adfc539a6958a49cf91f38d0ac8940ab92ecc3",
   "source_sha256": "443a73eb94df164a17c953dbbd97c975a5e200550cf462a19cc624b58c18d2a3",
   "canonical_title": "Complex symmetric Hamiltonians and exceptional points of order four and five",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:06:03.996067+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

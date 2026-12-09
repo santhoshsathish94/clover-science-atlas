@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2092904442",
   "md_path": "streams/materials/solved/2007-superconducting-interfaces-between-insulating-oxides-w2092904442.md",
-  "md_sha256": "245e6f61fa556f693d82b8f72876a6f7736871c148271c97c6456b7eab94e37c",
+  "md_sha256": "ba5a333bea9a131543f07d644a4807cba53a79f1332b44eaf8c067d6eff53e19",
   "source_sha256": "805b0aea72d4216525a4d02453cf9ef3f8077feb9ed041b13698ee22f97af39f",
   "canonical_title": "Superconducting Interfaces Between Insulating Oxides",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:42:59.574449+00:00"
+  "verified_at": "2026-12-09T07:42:59.574449+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

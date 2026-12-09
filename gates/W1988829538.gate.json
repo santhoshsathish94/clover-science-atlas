@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1988829538",
   "md_path": "streams/materials/solved/2007-bipolar-supercurrent-in-graphene-w1988829538.md",
-  "md_sha256": "040fc97f16c5212c489edd7738ce2e4ba7dd5e017481b91421ea65e70e8b00f4",
+  "md_sha256": "842c5c032d68f470a8709e31b83e7c7027d2d4f069a548d9ee6c0e48efe9e484",
   "source_sha256": "5fb022761dc4649599043ffbdfae5dce5bcb41aedb7ac946a2d8f4cfe0e507e3",
   "canonical_title": "Bipolar supercurrent in graphene",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:12:44.580798+00:00"
+  "verified_at": "2026-12-09T07:12:44.580798+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

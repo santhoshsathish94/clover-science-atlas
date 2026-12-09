@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1208.1325",
   "md_path": "streams/materials/solved/2012-extraordinary-room-temperature-photoluminescence-in-triangular-ws2-m-arxiv-1208.1325.md",
-  "md_sha256": "36817424d0469b14e49cb240a123747ece8360b94b90f453627366b8e6177a8a",
+  "md_sha256": "27df5360b24bf143610312f38045abd2eb2a5026e30a570aed7c86ec3c1c0fed",
   "source_sha256": "80fbaf96173ab9880150d75b7a0c37bde314e416295fe2209c369a3312d65679",
   "canonical_title": "Extraordinary Room-Temperature Photoluminescence in Triangular WS2 Monolayers",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:57:36.397770+00:00"
+  "verified_at": "2026-12-09T07:57:36.397770+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6340744",
   "md_path": "streams/medicine/solved/2019-reference-based-analysis-of-lung-single-cell-sequencing-reveals-a-tr-pmc-6340744.md",
-  "md_sha256": "26386eeab6e0aa574a1d3a9ddff52ede6d60b237eabc5ebb7b050bae2d629c36",
+  "md_sha256": "db38cbf8b95ae12f107daf64186d3b34c773fd6ec99c6eead25e163e93ee5d41",
   "source_sha256": "a2af1b0c55447dbf7402a6f3a336ccc10b612dd4dde52a75c735ede97bbdf7a9",
   "canonical_title": "Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:32:19.454641+00:00"
+  "verified_at": "2026-12-09T05:32:19.454641+00:00",
+  "experimental_model": "animal_in_vivo"
 }

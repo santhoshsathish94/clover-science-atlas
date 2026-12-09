@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1007.0016",
   "md_path": "streams/physics/solved/2011-topological-semimetal-and-fermi-arc-surface-states-in-the-electronic-arxiv-1007.0016.md",
-  "md_sha256": "f3a340f2ab031b839048abbec5865ea5d9df81e33418a45637d6f788aab4abd6",
+  "md_sha256": "397bb84cb737078f2a930e9cd196dec9f8d2cdaccaafdbe90e96037412fd9fac",
   "source_sha256": "ada7e0e3cb115b04a5828d9833212c03f617db2397bf08c9bc41186da6011260",
   "canonical_title": "Topological semimetal and Fermi-arc surface states in the electronic structure of pyrochlore iridates",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:45:25.607941+00:00"
+  "verified_at": "2026-12-09T05:45:25.607941+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

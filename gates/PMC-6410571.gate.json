@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6410571",
   "md_path": "streams/neuroscience/solved/2019-increased-synapse-elimination-by-microglia-in-schizophrenia-patient-pmc-6410571.md",
-  "md_sha256": "397473ff8ed60a5a0527aa142dfd62f113a4d41f6788e0891bce1f91cd1e809d",
+  "md_sha256": "b847296cb56cc8d04fa9e8507955135b459986fafa2fb1959fabf3353b612144",
   "source_sha256": "5e96b9558cbd34476fc3fa0d53ef9224c697dc825e9b51c382b6b41022ef7a58",
   "canonical_title": "Increased synapse elimination by microglia in schizophrenia patient-derived models of synaptic pruning",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:04:40.276951+00:00"
+  "verified_at": "2026-12-09T06:04:40.276951+00:00",
+  "experimental_model": "observational_or_computational"
 }

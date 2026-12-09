@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9876800",
   "md_path": "streams/chemistry/solved/2023-an-atlas-of-substrate-specificities-for-the-human-serine-threonine-k-pmc-9876800.md",
-  "md_sha256": "5678881eeeeecf5f7e94df2203c294c8a62d419ba813b422f7064769c82c6ba7",
+  "md_sha256": "d18011ec244abad82fd276242f3f4ffe0a9b7e21ca53025167b5ebda69c9fae7",
   "source_sha256": "6673da71033e222d779501c1f993bfb964ef042cca25414cae02659209232c5c",
   "canonical_title": "An atlas of substrate specificities for the human serine/threonine kinome",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:06:05.047555+00:00"
+  "verified_at": "2026-12-09T02:06:05.047555+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

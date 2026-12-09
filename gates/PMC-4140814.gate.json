@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4140814",
   "md_path": "streams/earth-climate/solved/2014-development-of-a-prokaryotic-universal-primer-for-simultaneous-analy-pmc-4140814.md",
-  "md_sha256": "0c4786b2b1b392eb166207c1ce47cbd582b4dfcc8310b0d39b2824448a79ef7a",
+  "md_sha256": "3362ea5fcf31d11b7a957ef9471e215c4868b3ead0e46a1ccab73b9679913547",
   "source_sha256": "54f5658bf3914f4e0ec11318013e862f447fa47f0b456ca471caa5529e256ece",
   "canonical_title": "Development of a Prokaryotic Universal Primer for Simultaneous Analysis of Bacteria and Archaea Using Next-Generation Sequencing",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:07:24.943345+00:00"
+  "verified_at": "2026-12-09T08:07:24.943345+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

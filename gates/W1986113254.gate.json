@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1986113254",
   "md_path": "streams/chemistry/solved/1918-the-adsorption-of-gases-on-plane-surfaces-of-glass-mica-and-platinum-w1986113254.md",
-  "md_sha256": "a8124c6d7d84c863ab48e683125248362939f4e2e14829096b3f863f46154b83",
+  "md_sha256": "e7f5af8c533ba22987528c6c8cd9b613ab11d467911d13ab886849f2515e000c",
   "source_sha256": "eeebf074f1177d9e24ebf9f6d915ee2afee03c1f48ac8f3f246da45ffb6f1230",
   "canonical_title": "THE ADSORPTION OF GASES ON PLANE SURFACES OF GLASS, MICA AND PLATINUM.",
   "canonical_year": 1918,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:16:16.790815+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9583,
-  "fwci": 8.78
+  "fwci": 8.78,
+  "experimental_model": "physical_or_computational_experiment"
 }

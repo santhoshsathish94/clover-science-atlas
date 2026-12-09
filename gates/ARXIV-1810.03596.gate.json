@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1810.03596",
   "md_path": "streams/earth-climate/solved/2018-global-regularity-for-a-rapidly-rotating-constrained-convection-mode-arxiv-1810.03596.md",
-  "md_sha256": "914e268e888e2e222f137bc6eb242f6104163a1eff760bfbd598191b7fcdeeaa",
+  "md_sha256": "31543fb3afd8b5c5b27253440fa8b9b60c8257ea66f878e4ea8d0d31a1671ec1",
   "source_sha256": "f976089e9c43b3b771d7edd0e216a993e7a72fa2c06d5ca8fc325a2f0ede0d9f",
   "canonical_title": "Global regularity for a rapidly rotating constrained convection model of tall columnar structure with weak dissipation",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:29:30.694166+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

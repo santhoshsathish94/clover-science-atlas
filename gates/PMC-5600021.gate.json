@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5600021",
   "md_path": "streams/chemistry/solved/2017-crystalexplorer-model-energies-and-energy-frameworks-extension-to-me-pmc-5600021.md",
-  "md_sha256": "39f57753fb40129e985fde679ccec406d73c765f63d35c09bd1cd8895b3f240b",
+  "md_sha256": "5213036df4eb05e3ae5262791eaf7c6553119f2ad584f2f627e7d8f8c2d1da5c",
   "source_sha256": "7b5430f37dd0cff2c79e528f809f83777276acfdfc2291fd2926737e35b7016a",
   "canonical_title": "CrystalExplorer model energies and energy frameworks: extension to metal coordination compounds, organic salts, solvates and open-shell systems",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:34:17.274272+00:00"
+  "verified_at": "2026-12-09T02:34:17.274272+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

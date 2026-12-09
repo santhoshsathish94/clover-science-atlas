@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3820005",
   "md_path": "streams/chemistry/solved/2012-biotinylated-rh-iii-complexes-in-engineered-streptavidin-for-acceler-pmc-3820005.md",
-  "md_sha256": "4574429fd62ad11b47a8ae624966f1d2b469249dd1c56bf43d8f2977c07df683",
+  "md_sha256": "c08bda152d9dcd3d73c3c390173d5e9cba18bb839d5f9a69ff4abf122da9780d",
   "source_sha256": "5b0c611dd708f616b86d292332a123434a78d218b54eee5cc1b596ce3ebf7798",
   "canonical_title": "Biotinylated Rh(III) Complexes in Engineered Streptavidin for Accelerated Asymmetric C\u2013H Activation",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:24:41.486829+00:00"
+  "verified_at": "2026-12-09T03:24:41.486829+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

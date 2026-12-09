@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4401634",
   "md_path": "streams/medicine/solved/2015-radiation-and-dual-checkpoint-blockade-activate-non-redundant-immune-pmc-4401634.md",
-  "md_sha256": "6a092a9400d913c45833537a35eb2275b2c8cc404b73b7eaa65930a32e080a28",
+  "md_sha256": "021ff5bbf4205278040b71f651b532e6444801180dfd98e3fb64cf56f4c613b2",
   "source_sha256": "a55d19837f5ad109ec221e390f5f880375ee3c7cae9e8a23563e3ba94748118e",
   "canonical_title": "Radiation and dual checkpoint blockade activate non-redundant immune mechanisms in cancer",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:30:08.152152+00:00"
+  "verified_at": "2026-12-09T07:30:08.152152+00:00",
+  "experimental_model": "human_clinical"
 }

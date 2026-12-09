@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4287950",
   "md_path": "streams/biology-genetics/solved/2014-htseq-a-python-framework-to-work-with-high-throughput-sequencing-dat-pmc-4287950.md",
-  "md_sha256": "5b5acce2340e71dbda7e647e60c87a1fb18c4a6715ea3fd0907fc656a45e87eb",
+  "md_sha256": "f00efe59607fea38c19966db8656a31bcdc4365c8fbc9e5a55ca41b64ad67787",
   "source_sha256": "1e65df083f6a1396a8390b16035695b0cebbf92915946a42ee7a8aec3724c24e",
   "canonical_title": "HTSeq\u2014a Python framework to work with high-throughput sequencing data",
   "canonical_year": 2014,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:25:23.717006+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 278.83
+  "fwci": 278.83,
+  "experimental_model": "observational_or_computational"
 }

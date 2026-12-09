@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7181833",
   "md_path": "streams/earth-climate/solved/2020-polyamide-nanofiltration-membrane-with-highly-uniform-sub-nanometre-pmc-7181833.md",
-  "md_sha256": "dd3a0f7f0aac4d4da5cf1171474b6d1a10c93611b210eed03e8dc68bc86934a2",
+  "md_sha256": "b864364cc558d7056f6ced2fe29c46dff8a02c9b8683ed507bb3b3a3c8961e9f",
   "source_sha256": "6b3ad61e3b29fd07e7288b04dbfeaec4d9ad7023c4744b0ae2b0c9e50206b637",
   "canonical_title": "Polyamide nanofiltration membrane with highly uniform sub-nanometre pores for sub-1 \u00c5 precision separation",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:55:25.267159+00:00"
+  "verified_at": "2026-12-09T05:55:25.267159+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

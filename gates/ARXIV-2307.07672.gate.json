@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2307.07672",
   "md_path": "streams/economics/solved/2023-feasible-conditional-belief-distributions-arxiv-2307.07672.md",
-  "md_sha256": "8c9fd6d3b04de13e10387904ef1be8375c3ca53b83f5ab97cfa99b63ce567fee",
+  "md_sha256": "c9775b21431844f96e80fb49c2e1bde654db5e6892b9907ab95ad5aea74e5d54",
   "source_sha256": "23caa824deb2ef4d916c4fc466208bffaeb591bae92ff05fc565f989dcc78b2f",
   "canonical_title": "Feasible Conditional Belief Distributions",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:05:50.226496+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

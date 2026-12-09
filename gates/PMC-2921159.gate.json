@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2921159",
   "md_path": "streams/earth-climate/solved/2010-microbial-electrosynthesis-feeding-microbes-electricity-to-convert-c-pmc-2921159.md",
-  "md_sha256": "b8cd79010f1007db85aaf25387baaa94a1b559e5b60a8d9cde054754da6755c7",
+  "md_sha256": "130cb5ef53b26005a7d4397220ea9094e739c5f0b81c55bee0d89ea49f0a5f94",
   "source_sha256": "4c34c0b01329b93363179ce744fb79f4c11ae2c0702572cfbb622bd22131586d",
   "canonical_title": "Microbial Electrosynthesis: Feeding Microbes Electricity To Convert Carbon Dioxide and Water to Multicarbon Extracellular Organic Compounds",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:26:08.018969+00:00"
+  "verified_at": "2026-12-09T07:26:08.018969+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

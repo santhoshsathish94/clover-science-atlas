@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2501.13093",
   "md_path": "streams/computer-science/solved/2025-guaranteed-recovery-of-unambiguous-clusters-arxiv-2501.13093.md",
-  "md_sha256": "6b56ec90e1e8306f20854289fb0ad78090d7541d3b8c40f1917dc9223f61a339",
+  "md_sha256": "2f045d47167f437cce274757d0629411ab801b9aa257156b89d58f1d2cc42a5b",
   "source_sha256": "5e06c2d0ef6f4a4d1894ae312c30bccd17d9f3dd5098d549241b15d9b5680afc",
   "canonical_title": "Guaranteed Recovery of Unambiguous Clusters",
   "canonical_year": 2025,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:12:58.869676+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

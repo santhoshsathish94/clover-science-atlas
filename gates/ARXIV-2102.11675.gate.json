@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2102.11675",
   "md_path": "streams/earth-climate/solved/2021-a-revised-lower-estimate-of-ozone-columns-during-earth-s-oxygenated-arxiv-2102.11675.md",
-  "md_sha256": "52ca76c32f4b71e088293d30afd2eddad06e1143d85f83f91dd0d57b04584e4e",
+  "md_sha256": "8ab734cbb2556365bcd344370eadd253bd44118d940fe9e7c434f1d5c132177a",
   "source_sha256": "14b78a0f902c1f71db77644347c322e1851df395e38980060ea16d40f3586290",
   "canonical_title": "A revised lower estimate of ozone columns during Earth's oxygenated history",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:19:42.683593+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

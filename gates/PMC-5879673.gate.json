@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5879673",
   "md_path": "streams/ai-solved-science/solved/2018-predicting-cancer-outcomes-from-histology-and-genomics-using-convolu-pmc-5879673.md",
-  "md_sha256": "32696b29622ba292ef7507d464d1a63df43b4b6a60f14093e96854fe37a5f4b2",
+  "md_sha256": "5fede0816432f66606603b0d1b356cd0a126c511ae92d841cf20a78f8f3e118a",
   "source_sha256": "b2987742a34f2b906a2890b3738403fa2cb0c0542c9bd8ab93cc52ab990cb596",
   "canonical_title": "Predicting cancer outcomes from histology and genomics using convolutional networks",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:47:33.520639+00:00"
+  "verified_at": "2026-12-09T07:47:33.520639+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0810.0713",
   "md_path": "streams/physics/solved/2009-a-theory-of-dark-matter-arxiv-0810.0713.md",
-  "md_sha256": "c0927190ce5d3adb3a5ae8d45e4b7a642610f0548512230a953c4b196f46833a",
+  "md_sha256": "695cfaab0212073c00b0a3c044503b74465a627dfeb1c11a34066dc660cb3d23",
   "source_sha256": "c582b562ee5692d8f7e94eee7a07391c1ed6cc7fbb0d9eb5d91644746e791a1e",
   "canonical_title": "A theory of dark matter",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:12:15.439348+00:00"
+  "verified_at": "2026-12-09T06:12:15.439348+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

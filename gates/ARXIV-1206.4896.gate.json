@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1206.4896",
   "md_path": "streams/materials/solved/2012-bending-modes-anharmonic-effects-and-thermal-expansion-coefficient-i-arxiv-1206.4896.md",
-  "md_sha256": "35c9126a7e4ec8fe7e4f2af479a7668ddbba7d9062b1f947a63edfaaa1900a39",
+  "md_sha256": "891d6f3422cb0bf52ef0c90d0a005ce6ce617cef1f5517b754845ef8cca6f6da",
   "source_sha256": "ba4c400f336048e94a3b9d38f58a6ad3ab2f430e9d8f093ec9ca33663c021ddb",
   "canonical_title": "Bending modes, anharmonic effects and thermal expansion coefficient in single layer and multilayer graphene",
   "canonical_year": 2012,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:30:20.867561+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

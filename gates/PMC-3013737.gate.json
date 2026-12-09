@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3013737",
   "md_path": "streams/biology-genetics/solved/2010-cdd-a-conserved-domain-database-for-the-functional-annotation-of-pro-pmc-3013737.md",
-  "md_sha256": "4bbfaed946fe9820f338064a21e485b6a8793463b0a6395ac5d362280be97731",
+  "md_sha256": "49d73df79eb536f96e7644a26a374abc4bac72b8896545893763857182fb5723",
   "source_sha256": "ed84e32f7316a7e4013db4d9272f0180343d801cdfab11660fd1984f06fb1756",
   "canonical_title": "CDD: a Conserved Domain Database for the functional annotation of proteins",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:03:55.668477+00:00"
+  "verified_at": "2026-12-09T06:03:55.668477+00:00",
+  "experimental_model": "observational_or_computational"
 }

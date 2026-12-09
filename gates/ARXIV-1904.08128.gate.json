@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1904.08128",
   "md_path": "streams/computer-science/solved/2020-nnu-net-a-self-configuring-method-for-deep-learning-based-biomedical-arxiv-1904.08128.md",
-  "md_sha256": "b5f3f1906bf3b27705216b3d2027102364b0f552ddd29869fe848a69e55c9dbd",
+  "md_sha256": "cf6874ae4d10926c3b9846fcd231ae6f61c244b3bf28f06bc6ce1c614f3cdd30",
   "source_sha256": "db8e7a6fbd8d4a35c42c595662d4f77b5a8c8e61ec70ae833b1ca2331bafa093",
   "canonical_title": "nnU-Net: a self-configuring method for deep learning-based biomedical image segmentation",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:39:16.353311+00:00"
+  "verified_at": "2026-12-09T05:39:16.353311+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

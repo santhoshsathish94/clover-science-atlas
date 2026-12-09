@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2304.01262",
   "md_path": "streams/mathematics/solved/2024-anomalies-of-1-1-dimensional-categorical-symmetries-arxiv-2304.01262.md",
-  "md_sha256": "7e61b457934536a15a104e62cb37de06f3d6891a75168e60664a7331d070bd36",
+  "md_sha256": "c7fb3ca20992c84dc707929ff8d5e184c013332cc8bb282f068f34b2e8256e81",
   "source_sha256": "f55070fd365e69b84463646ea9580e6e1d947e387498d70dfbee52edf0fcc5a0",
   "canonical_title": "Anomalies of (1 + 1) -dimensional categorical symmetries",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:06:07.713792+00:00"
+  "verified_at": "2026-12-09T06:06:07.713792+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

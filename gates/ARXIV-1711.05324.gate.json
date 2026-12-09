@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1711.05324",
   "md_path": "streams/engineering/solved/2017-unified-approach-to-convex-robust-distributed-control-given-arbitrar-arxiv-1711.05324.md",
-  "md_sha256": "bf503160ad3f4a4e79a206d8cdf2f75f4b5583efa5cab493eaf914a873e7133c",
+  "md_sha256": "2a3cc2c2b547136cf9c2ffdab79189b9b21f4ebb866d547dbbc2205ebdd39227",
   "source_sha256": "0b1c25b30c24b03b709a1d4d8aefda51ea07f23b16395671f56082d958d8e106",
   "canonical_title": "Unified Approach to Convex Robust Distributed Control given Arbitrary Information Structures",
   "canonical_year": 2017,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:31:23.463426+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

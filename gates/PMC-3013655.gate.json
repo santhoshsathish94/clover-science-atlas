@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3013655",
   "md_path": "streams/biology-genetics/solved/2010-mirbase-integrating-microrna-annotation-and-deep-sequencing-data-pmc-3013655.md",
-  "md_sha256": "5563a992719b82f4cc6bcf944084410c9f01da1b042f1c47d69af33a12bd6390",
+  "md_sha256": "504dd5ceaac1d77cb5ff0888d651804da520e19cef974a822185fe907a9b18a5",
   "source_sha256": "20b683f88bcacab03a7c435019145aa975e3dae61bb2b46f43f6103c4da846e1",
   "canonical_title": "miRBase: integrating microRNA annotation and deep-sequencing data",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:39:32.820420+00:00"
+  "verified_at": "2026-12-09T06:39:32.820420+00:00",
+  "experimental_model": "animal_in_vivo"
 }

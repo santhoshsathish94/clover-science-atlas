@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6590673",
   "md_path": "streams/medicine/solved/2018-thrombectomy-for-stroke-at-6-to-16-hours-with-selection-by-perfusion-pmc-6590673.md",
-  "md_sha256": "bce04a904656153235ac90c83d6da394ed2b3d8d45c2defdee1b6d16b4e69a46",
+  "md_sha256": "e5492e86da50d504ad64c99ecda77409fe29d8c410149901ec70f934bb70e4c2",
   "source_sha256": "faa6d1cb41772af0bbf631a5fb2d9d6b0ef427ecdf78959cb21cdbea20579687",
   "canonical_title": "Thrombectomy for Stroke at 6 to 16 Hours with Selection by Perfusion Imaging",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:32:04.027114+00:00"
+  "verified_at": "2026-12-09T04:32:04.027114+00:00",
+  "experimental_model": "human_clinical"
 }

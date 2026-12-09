@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2020197917",
   "md_path": "streams/engineering/solved/2005-rheophysics-of-dense-granular-materials-discrete-simulation-of-plane-w2020197917.md",
-  "md_sha256": "ca3395e93783947eac98bdd3f563c64f5e10de9a3aee67f2050522577110c28e",
+  "md_sha256": "9998cceb6357b63707c6d09b5ae070beba05feed9158ce358fa145781a0af6b2",
   "source_sha256": "9c270a3a23f8d7155a408a90dfe8f01870f6c021c99d326ff6ea132aa6d4de87",
   "canonical_title": "Rheophysics of dense granular materials: Discrete simulation of plane shear flows",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:14:56.293095+00:00"
+  "verified_at": "2026-12-09T07:14:56.293095+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

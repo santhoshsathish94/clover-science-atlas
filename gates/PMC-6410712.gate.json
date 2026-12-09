@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6410712",
   "md_path": "streams/chemistry/solved/2015-catalytic-enantioselective-construction-of-quaternary-stereocenters-pmc-6410712.md",
-  "md_sha256": "d99fbfa1cb90d6cd7184be74cbde49805d4fe5f78ed2264245b07ff9d50d259b",
+  "md_sha256": "634fb15e8bc72140fd4786687be3da7b3403fcdc95fb932bc13a212590e0cdbf",
   "source_sha256": "f90b9630fb8a10352744abeb946130768c59f8d543184a71cceff0dd3273e726",
   "canonical_title": "Catalytic Enantioselective Construction of Quaternary Stereocenters: Assembly of Key Building Blocks for the Synthesis of Biologically Active Molecules",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:09:45.336287+00:00"
+  "verified_at": "2026-12-09T07:09:45.336287+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

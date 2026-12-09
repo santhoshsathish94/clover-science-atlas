@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1808.07865",
   "md_path": "streams/materials/solved/2019-tuning-superconductivity-in-twisted-bilayer-graphene-arxiv-1808.07865.md",
-  "md_sha256": "4702c961efb462694ae4d060dd238704b5acdaae1626cb51989220d9784ab165",
+  "md_sha256": "914df1af0ab74530b09ca9f1ec8123b7c4c0b2e1574c82493f506dbf51388df3",
   "source_sha256": "00d60b0c1e7c4bf98f08f59e9eb07739e9b953dcdf963a41d4c028aa52e46969",
   "canonical_title": "Tuning superconductivity in twisted bilayer graphene",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:06:17.299370+00:00"
+  "verified_at": "2026-12-09T02:06:17.299370+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

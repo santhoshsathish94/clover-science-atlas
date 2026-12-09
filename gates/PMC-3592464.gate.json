@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3592464",
   "md_path": "streams/earth-climate/solved/2012-evaluation-of-general-16s-ribosomal-rna-gene-pcr-primers-for-classic-pmc-3592464.md",
-  "md_sha256": "70357d5fe49e5171422b8ecff5b3fc5fbdd75bff678505ae87897cfbd421ffea",
+  "md_sha256": "7128581a275c522236073107f960016fcc9a89f124bcadb919d4e74536753404",
   "source_sha256": "e515336b1399264e40fd7a7a7f658d1dcb6074f3a7c09153db20da60cd6d42b2",
   "canonical_title": "Evaluation of general 16S ribosomal RNA gene PCR primers for classical and next-generation sequencing-based diversity studies",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:06:53.458982+00:00"
+  "verified_at": "2026-12-09T02:06:53.458982+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

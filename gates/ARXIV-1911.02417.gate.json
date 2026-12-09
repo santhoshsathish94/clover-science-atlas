@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1911.02417",
   "md_path": "streams/ai-solved-science/solved/2020-energy-efficient-federated-learning-over-wireless-communication-netw-arxiv-1911.02417.md",
-  "md_sha256": "a17d04c74c66708be3035c82336e10204f379a543b5713aa8472155b12337282",
+  "md_sha256": "0421286a96da0598b77aeab97df4a0976a115baef0d1fb3274da411c64fb951e",
   "source_sha256": "6ec66c0db5b188934fff9b133a360b978c8171f8d86e02c5a3babd0462b390c5",
   "canonical_title": "Energy Efficient Federated Learning Over Wireless Communication Networks",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:14:33.189633+00:00"
+  "verified_at": "2026-12-09T07:14:33.189633+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

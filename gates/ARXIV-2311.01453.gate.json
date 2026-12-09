@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2311.01453",
   "md_path": "streams/mathematics/solved/2026-ppi-efficient-prediction-powered-inference-arxiv-2311.01453.md",
-  "md_sha256": "1cd93df3133b56ff2d2a3bf0860e5c1a99043cf61ee1c598e36b9c120d280f99",
+  "md_sha256": "e956b2305ccb12f8874a35fa7075e713a0618efa505e4623fcbd795a18224179",
   "source_sha256": "4b6c6a9029e43369a4af2103e1feb43d27e6f5250befd7b45b1210b91c81d82b",
   "canonical_title": "PPI++: Efficient prediction-powered inference",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:05:42.212006+00:00"
+  "verified_at": "2026-12-09T02:05:42.212006+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

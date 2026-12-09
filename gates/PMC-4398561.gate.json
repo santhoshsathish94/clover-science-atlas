@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4398561",
   "md_path": "streams/economics/solved/2015-what-are-the-main-drivers-of-the-bitcoin-price-evidence-from-wavelet-pmc-4398561.md",
-  "md_sha256": "1473f8c4880f496c0f4b4b202998fb0c63a8c86baac9b244e935bfd5064413cb",
+  "md_sha256": "efa4a599c169bd34c6ae037d8a198cd73ad169ae73c64b1f99184bdcc38e6da2",
   "source_sha256": "e1d5f2eeade7d0dea5f6dc209575424abcfd9d9ce3bae6a2be22abe6c86e5569",
   "canonical_title": "What Are the Main Drivers of the Bitcoin Price? Evidence from Wavelet Coherence Analysis",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:23:54.486553+00:00"
+  "verified_at": "2026-12-09T06:23:54.486553+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

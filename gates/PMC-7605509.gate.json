@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7605509",
   "md_path": "streams/biology-genetics/solved/2019-graph-based-genome-alignment-and-genotyping-with-hisat2-and-hisat-ge-pmc-7605509.md",
-  "md_sha256": "3fdbf0f20d9133bf08c9e6e109f3ae14e6fcc971b66831a1c3c98d8ca6098659",
+  "md_sha256": "2ccaacff2b6c9a3ec96998fd66679f8ba58e961803c546236ec0baa9aae88e9c",
   "source_sha256": "0da939d280fddc9d524d45dc511b6dbdf960ea2b4acb4824d1f84b99b7032727",
   "canonical_title": "Graph-based genome alignment and genotyping with HISAT2 and HISAT-genotype",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:06:26.777114+00:00"
+  "verified_at": "2026-12-09T02:06:26.777114+00:00",
+  "experimental_model": "observational_or_computational"
 }

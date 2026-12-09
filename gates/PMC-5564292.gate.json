@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5564292",
   "md_path": "streams/medicine/solved/2016-nivolumab-for-recurrent-squamous-cell-carcinoma-of-the-head-and-neck-pmc-5564292.md",
-  "md_sha256": "43b0cfa50a007a7f43d0fbf8bbc109094878146294c75024490a308f2e0f0bf6",
+  "md_sha256": "dade907f5d469bd6b2090d5411b3cc0a5d339d545c43e997c9a600a9c6817f97",
   "source_sha256": "a09b896619405646201552036d962429fb73609a88de53ef91bffa0d866e1358",
   "canonical_title": "Nivolumab for Recurrent Squamous-Cell Carcinoma of the Head and Neck",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:54:19.573361+00:00"
+  "verified_at": "2026-12-09T01:54:19.573361+00:00",
+  "experimental_model": "human_clinical"
 }

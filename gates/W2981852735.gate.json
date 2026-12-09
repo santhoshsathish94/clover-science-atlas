@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2981852735",
   "md_path": "streams/computer-science/solved/2019-exploring-the-limits-of-transfer-learning-with-a-unified-text-to-tex-w2981852735.md",
-  "md_sha256": "52ae29c7a31becc44df1b854f9db4b1924205623af4b10595904282f48ccf73e",
+  "md_sha256": "efb765babb119f5084ef67feae54cb6e20ee92d9f32b95220154e726acacdb3a",
   "source_sha256": "02ff7217292148506530bdfcd8c5d794edd471b907a723f9a1a40bb3d596c9f2",
   "canonical_title": "Exploring the Limits of Transfer Learning with a Unified Text-to-Text Transformer",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T20:26:54.392668+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 499.91
+  "fwci": 499.91,
+  "experimental_model": "physical_or_computational_experiment"
 }

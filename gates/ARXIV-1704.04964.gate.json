@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1704.04964",
   "md_path": "streams/mathematics/solved/2017-the-combinatorics-of-weighted-vector-compositions-arxiv-1704.04964.md",
-  "md_sha256": "ca010ac7659629828d33307e6ec53cc04c72947f275c7de8aba204cb8279a446",
+  "md_sha256": "9278480a4ac1c75ba7bfc6e3281742a477cf15b9df54d0b1de0a619f2144fd0b",
   "source_sha256": "de59c08c533c8724ce9ccafdeef962d400bb9475f5b8eacbf688afc4c2cf5faf",
   "canonical_title": "The Combinatorics of Weighted Vector Compositions",
   "canonical_year": 2017,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:30:29.010160+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

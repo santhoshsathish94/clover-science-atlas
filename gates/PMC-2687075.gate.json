@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2687075",
   "md_path": "streams/biology-genetics/solved/2008-large-recurrent-microdeletions-associated-with-schizophrenia-pmc-2687075.md",
-  "md_sha256": "5e9739bb8896814c6f6924d3036ed19e34b3c46b23ce3f2544cb77ef57dd2b35",
+  "md_sha256": "0d952a95ed89140612603ca9c3e77f4f9e1e603499273d00299adc68c11bc04c",
   "source_sha256": "ebd6c33e4fd5b35af625682644fe55d081608b93951c0af88cd0a9bcbd97ebe6",
   "canonical_title": "Large recurrent microdeletions associated with schizophrenia",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:38:32.405915+00:00"
+  "verified_at": "2026-12-09T05:38:32.405915+00:00",
+  "experimental_model": "human_clinical"
 }

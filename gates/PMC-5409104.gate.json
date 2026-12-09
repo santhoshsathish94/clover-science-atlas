@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5409104",
   "md_path": "streams/chemistry/solved/2017-msfragger-ultrafast-and-comprehensive-peptide-identification-in-mass-pmc-5409104.md",
-  "md_sha256": "8ed4cca924af1045c38a64b6a1b6fef646c957800a39eb4a3fad5e2ae8d3d976",
+  "md_sha256": "2519557093df33836b0c4d55c8f85886364fb88702bcff5a3544557d7b3c80e3",
   "source_sha256": "4b628251f02cf013e8b843d23e985f2ecf15e86fa7b0806f5bdb9ca529c2a9a3",
   "canonical_title": "MSFragger: ultrafast and comprehensive peptide identification in mass spectrometry\u2013based proteomics",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:35:04.002071+00:00"
+  "verified_at": "2026-12-09T05:35:04.002071+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

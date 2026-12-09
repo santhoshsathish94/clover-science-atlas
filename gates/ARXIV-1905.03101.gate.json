@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1905.03101",
   "md_path": "streams/chemistry/solved/2019-local-descriptors-of-dynamic-and-nondynamic-correlation-arxiv-1905.03101.md",
-  "md_sha256": "f62c8c029bce799518b3f6facab3f514b09075d89d96dbfebf4b75a5c746276b",
+  "md_sha256": "6c117e1c1f6d6c46e39b1fa1e65afd83cb62c3ad4ed6a1c6d11cd2c1dbbfe908",
   "source_sha256": "8a59a9c3f26325aa40ab16b27fffc7b13ff429eb8fcb2efba42f8a58169145f7",
   "canonical_title": "Local descriptors of dynamic and nondynamic correlation",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:17:32.694326+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

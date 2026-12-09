@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2411.12370",
   "md_path": "streams/ai-solved-science/solved/2024-rapid-response-to-fast-viral-evolution-using-alphafold-3-assisted-to-arxiv-2411.12370.md",
-  "md_sha256": "3b9a38f727e6237b13221dd49e2daf41693dcd25238c48f8e5e24688a5b088f1",
+  "md_sha256": "5ecba68378b052d255e1d90d04508bb5b435867b0a22dbf4083537797400dd87",
   "source_sha256": "f80063875fa84a7a202097ba3e095428b3702685d8c957c3cb482282c5206d22",
   "canonical_title": "Rapid response to fast viral evolution using AlphaFold 3-assisted topological deep learning",
   "canonical_year": 2024,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:49:13.368052+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

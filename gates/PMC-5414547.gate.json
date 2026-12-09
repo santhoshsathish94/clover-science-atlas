@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5414547",
   "md_path": "streams/materials/solved/2017-ani-1-an-extensible-neural-network-potential-with-dft-accuracy-at-fo-pmc-5414547.md",
-  "md_sha256": "1a6046b18ea4d4b897d5d4b7af8b65c44156edc06dead4c68acec6e5b8b97f76",
+  "md_sha256": "cf28d1dd202acdb32eaea668910e9f900a0b556e7064d6e7d33fdcb36b706a0a",
   "source_sha256": "becd060e16e5807b620c465506dc85d268ac86d5f5e1ba74293ddb99e70191fc",
   "canonical_title": "ANI-1: an extensible neural network potential with DFT accuracy at force field computational cost",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:47:58.854867+00:00"
+  "verified_at": "2026-12-09T05:47:58.854867+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

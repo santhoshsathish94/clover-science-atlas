@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3331914",
   "md_path": "streams/neuroscience/solved/2012-optogenetic-stimulation-of-a-hippocampal-engram-activates-fear-memor-pmc-3331914.md",
-  "md_sha256": "414e6b785f66837032b06ebf181846b76b327a843b5fa356779abb8ccbb9924b",
+  "md_sha256": "34eb58e08458c153d5f21a5df566e4460a09af5ee83d37ea6a1dc974694cef51",
   "source_sha256": "6b4ef39b103155b9cf3aa4fd619743debf6e6b98807396acb89f83e74756d881",
   "canonical_title": "Optogenetic stimulation of a hippocampal engram activates fear memory recall",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:35.704688+00:00"
+  "verified_at": "2026-12-09T03:49:35.704688+00:00",
+  "experimental_model": "animal_in_vivo"
 }

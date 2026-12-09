@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7931819",
   "md_path": "streams/biology-genetics/solved/2021-twelve-years-of-samtools-and-bcftools-pmc-7931819.md",
-  "md_sha256": "f9ad35a657465f130e814c013883df43599cee9e93a86dad73a15b5dfbea8479",
+  "md_sha256": "05deed68e71ed3ff1ae84aa2cc09c70db12093ca89053edfa815fef65a71061c",
   "source_sha256": "4cb9e243d6b867ad4067b1ddde94706c0dc00d0ac4ea2464770655d1c0fd440c",
   "canonical_title": "Twelve years of SAMtools and BCFtools",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:39:50.740690+00:00"
+  "verified_at": "2026-12-09T01:39:50.740690+00:00",
+  "experimental_model": "observational_or_computational"
 }

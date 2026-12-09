@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2148440443",
   "md_path": "streams/economics/solved/2017-the-behavioralist-as-tax-collector-using-natural-field-experiments-t-w2148440443.md",
-  "md_sha256": "2960e1ef51ea16bc11a6bce9facb21dc28d1ece1fc77799b4ab6968a15362f4e",
+  "md_sha256": "6d16b5a3e5a400f7a487a4535fc76c3aaa1d3b76229a2ef2e332e14389bd18e6",
   "source_sha256": "87297c5f8864ed931e94bd644d3a2bb943eb9705cadc88c74a443c4cabacb2d2",
   "canonical_title": "The behavioralist as tax collector: Using natural field experiments to enhance tax compliance",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:51:02.109048+00:00"
+  "verified_at": "2026-12-09T05:51:02.109048+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

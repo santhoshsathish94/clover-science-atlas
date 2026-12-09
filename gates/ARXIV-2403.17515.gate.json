@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2403.17515",
   "md_path": "streams/economics/solved/2024-prediction-sharing-during-training-and-inference-arxiv-2403.17515.md",
-  "md_sha256": "7541152bdbb840fc52bb26b33184dc42e4f85f69dc3e1709e681a1a821af161e",
+  "md_sha256": "24b70bb266258c44f4922b3f558e38b77481d0d3f9d225f12f177fa20e702485",
   "source_sha256": "25357faf82014427913a8f7e65d5fc644fd4d176380222a4732cb86659032115",
   "canonical_title": "Prediction-sharing During Training and Inference",
   "canonical_year": 2024,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:45:29.845450+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

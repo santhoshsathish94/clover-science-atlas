@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3758886",
   "md_path": "streams/chemistry/solved/2012-genetically-encoded-norbornene-directs-site-specific-cellular-protei-pmc-3758886.md",
-  "md_sha256": "7119f070e32eb53f46723cae3c4eb298cc6a58ec3d763d4edbb5a26f95aed648",
+  "md_sha256": "8178636f9fd12cc349a61bfd8a02b5b3ca13c2d3dd8c868629228f60dbe05d82",
   "source_sha256": "d1c7d83b491acd5677dbfe5837229046468f453bf6849a64d9a492f5c88ef99a",
   "canonical_title": "Genetically encoded norbornene directs site-specific cellular protein labelling via a rapid bioorthogonal reaction",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:52:23.904383+00:00"
+  "verified_at": "2026-12-09T07:52:23.904383+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

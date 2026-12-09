@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1005.4917",
   "md_path": "streams/materials/solved/2010-boron-nitride-substrates-for-high-quality-graphene-electronics-arxiv-1005.4917.md",
-  "md_sha256": "4fe066f7aac5c6c20d2185e20a47c3ee6067ae88955479b969afa254a0272bfb",
+  "md_sha256": "a74268eca104a967521a99f3a9df93b3b3cc18582c8d5c660eee3a7b288273cd",
   "source_sha256": "29ceb830860705a4d3eb0c8f09d1e9399bb6904bb5226dc96b8df9bbdc6859c0",
   "canonical_title": "Boron nitride substrates for high-quality graphene electronics",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:34:17.563226+00:00"
+  "verified_at": "2026-12-09T02:34:17.563226+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

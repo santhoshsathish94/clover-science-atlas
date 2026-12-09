@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3270376",
   "md_path": "streams/medicine/solved/2012-endothelial-and-perivascular-cells-maintain-haematopoietic-stem-cell-pmc-3270376.md",
-  "md_sha256": "1204e0993e3a8d9e1f78264a1929564629e16c78c1f0a03bb6f70f35a0c396eb",
+  "md_sha256": "af3ab684f1eacf1e292f0ff476c166ba7c8798a5236eec54f3d6e7ccfa8112f6",
   "source_sha256": "669492af00d5ff3bf7a32dc563dda52f924a9124aefa8a42a27db62020b3bf92",
   "canonical_title": "Endothelial and perivascular cells maintain haematopoietic stem cells",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:03:31.099784+00:00"
+  "verified_at": "2026-12-09T07:03:31.099784+00:00",
+  "experimental_model": "animal_in_vivo"
 }

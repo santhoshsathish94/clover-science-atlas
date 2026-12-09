@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2926701059",
   "md_path": "streams/computer-science/solved/2019-deep-learning-approach-for-intelligent-intrusion-detection-system-w2926701059.md",
-  "md_sha256": "d84c26fb8017cfd231884ff2a92089b1163835a88056aad9c90787e9ebd276bf",
+  "md_sha256": "e33f3bc412a7a13b4bf8284db53676996a48cd14a299320658fdac116b685280",
   "source_sha256": "f866eb921a8f270026d919559ddfe760149e18790eb4c634283ce23f90fc910b",
   "canonical_title": "Deep Learning Approach for Intelligent Intrusion Detection System",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:02:19.724229+00:00"
+  "verified_at": "2026-12-09T06:02:19.724229+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

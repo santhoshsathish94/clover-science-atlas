@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6399703",
   "md_path": "streams/chemistry/solved/2019-utilizing-hirshfeld-surface-calculations-non-covalent-interaction-nc-pmc-6399703.md",
-  "md_sha256": "e58ed27a2dff2985b615f46801b5933516e402adf80229f5d937eed55adb3978",
+  "md_sha256": "4667a52d0a2f29b296bddab7bd44335ac94caf0403e2c36eb3568cfdc7fb2d01",
   "source_sha256": "523cbcf3d27ac925b4ae94edb08296246d2a2663397ff2136042987cbf3023d2",
   "canonical_title": "Utilizing Hirshfeld surface calculations, non-covalent interaction (NCI) plots and the calculation of interaction energies in the analysis of molecular packing",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:55:25.622615+00:00"
+  "verified_at": "2026-12-09T05:55:25.622615+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

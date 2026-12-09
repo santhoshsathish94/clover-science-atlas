@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2409.03494",
   "md_path": "streams/earth-climate/solved/2024-the-role-of-energetic-flow-structures-on-the-aeolian-transport-of-se-arxiv-2409.03494.md",
-  "md_sha256": "9d063d5d4b2c2a9287a979c9548ee99ad3d95f259061970f02550003fedea1d6",
+  "md_sha256": "d76cbc45c202cc4184f18aad3c526008983512883f49e2b5ac3b70df95065be9",
   "source_sha256": "f79e64a3dcec29ca9974d3d98b1b0ae9062c75e6282a998f0c82153f1f5bf4f4",
   "canonical_title": "The role of energetic flow structures on the aeolian transport of sediment and plastic debris",
   "canonical_year": 2024,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:06:22.372184+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

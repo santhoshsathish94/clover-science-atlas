@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2010.06088",
   "md_path": "streams/mathematics/solved/2026-singular-hodge-theory-for-combinatorial-geometries-arxiv-2010.06088.md",
-  "md_sha256": "772258b6292a67be234a3dd2c20a870bcff246fa20fee75f0473bd01e3395cae",
+  "md_sha256": "3797def8f730fa19bf45e4fd32100fb9cc97028856fc38b78587a4bbfdad3046",
   "source_sha256": "efcdbd55597b75c0ca4a0fa61d4cb16c1221c9c00a62b17b227e141e8be9e083",
   "canonical_title": "Singular Hodge theory for combinatorial geometries",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:37:10.750924+00:00"
+  "verified_at": "2026-12-09T04:37:10.750924+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

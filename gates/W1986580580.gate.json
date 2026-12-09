@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1986580580",
   "md_path": "streams/earth-climate/solved/1989-protein-content-and-protein-synthesis-rates-of-planktonic-marine-bac-w1986580580.md",
-  "md_sha256": "88c29725a7caa8c3cfbf6954b4ed35188842e8819932a7c48d43c232fbe15b04",
+  "md_sha256": "9e4b9fda4f41ad9e1d7caf2c4a585a6cda9d7f2fa1406b531df3e6b4607b1413",
   "source_sha256": "1620ae51969e91e199f2a111291171bf93fa264e097492476d9dbde7fc115560",
   "canonical_title": "Protein content and protein synthesis rates of planktonic marine bacteria",
   "canonical_year": 1989,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:01:58.786795+00:00"
+  "verified_at": "2026-12-09T02:01:58.786795+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

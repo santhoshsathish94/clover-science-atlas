@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2116151775",
   "md_path": "streams/earth-climate/solved/2014-the-short-run-and-long-run-effects-of-behavioral-interventions-exper-w2116151775.md",
-  "md_sha256": "2398090e7864d3d3744ae390ad19b31004e3c16a680660228941d9440c61d28b",
+  "md_sha256": "94a2a48b854eb8c61ebe5870cafdfdb1b2b07e639773bf77c8d96e9b75fe8b19",
   "source_sha256": "5f9f76fe96959577e0fac2257a1d54aeeff8ae40d92b8726128b3c17c4a3a32f",
   "canonical_title": "The Short-Run and Long-Run Effects of Behavioral Interventions: Experimental Evidence from Energy Conservation",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:17:01.390676+00:00"
+  "verified_at": "2026-12-09T02:17:01.390676+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

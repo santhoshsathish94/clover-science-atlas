@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6435756",
   "md_path": "streams/physics/solved/2019-from-louvain-to-leiden-guaranteeing-well-connected-communities-pmc-6435756.md",
-  "md_sha256": "71e578549cd7b6ebdb5ec6d5551c674d8f4d97c282676e20b0278ccc642f58c3",
+  "md_sha256": "8741cce98cf659ea0d9e50e90a8569fb7c5bc49090a89dd4066a996e8db1e670",
   "source_sha256": "3740411ce6205da48b46958059321749df627d84ed20bcf9ca45e85e22ab5f99",
   "canonical_title": "From Louvain to Leiden: guaranteeing well-connected communities",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:28.669318+00:00"
+  "verified_at": "2026-12-09T01:51:28.669318+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

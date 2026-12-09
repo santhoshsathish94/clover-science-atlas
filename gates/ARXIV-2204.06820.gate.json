@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2204.06820",
   "md_path": "streams/economics/solved/2022-on-allocations-that-give-intersecting-groups-their-fair-share-arxiv-2204.06820.md",
-  "md_sha256": "a413a087b6eb0a9ab53d7dbf265e9bcdacf1fb380a9ed693756b449f1647e8e0",
+  "md_sha256": "98b08cc210c05f0ece1bc1a14b1c95be82ebcb0bd8fcd0295ec22fcab8df63f5",
   "source_sha256": "cc0ba3cf4a1ba6d3b9dacd100f64932e0c2c14626f47235e1f6d2bad77d245c5",
   "canonical_title": "On allocations that give intersecting groups their fair share",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:34:30.989959+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

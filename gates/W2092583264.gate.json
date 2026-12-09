@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2092583264",
   "md_path": "streams/physics/solved/1997-random-matrix-theory-of-quantum-transport-w2092583264.md",
-  "md_sha256": "a89f56cf11c8b91f35d5b2bcba80dfa593b0e958443a4b959ea250dd18e1a151",
+  "md_sha256": "5f07de468648c5f00369e039730f9c2980a4433fe272563468e77de7c4f56f8d",
   "source_sha256": "92c86fc3c401b7a6d2bffd276c82eecd3b7d288f4e08764e7eed2903ab31ce47",
   "canonical_title": "Random-matrix theory of quantum transport",
   "canonical_year": 1997,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:06:05.046855+00:00"
+  "verified_at": "2026-12-09T02:06:05.046855+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

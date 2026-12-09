@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3544539",
   "md_path": "streams/medicine/solved/2012-safety-activity-and-immune-correlates-of-anti-pd-1-antibody-in-cance-pmc-3544539.md",
-  "md_sha256": "72c0a324da70d42eb452d0245e6fdc65072f9602f4a0b2da2b5be4eccacd433d",
+  "md_sha256": "ad10d8387b88f406c30598e32739271f8f995e68fab339e5b95b65c5c2a79713",
   "source_sha256": "8a1e4eda9ea8704bc93f6f7f6f5e19ea905e23194658a2b126ffb4ee063a46d7",
   "canonical_title": "Safety, Activity, and Immune Correlates of Anti\u2013PD-1 Antibody in Cancer",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:44:30.720012+00:00"
+  "verified_at": "2026-12-09T01:44:30.720012+00:00",
+  "experimental_model": "human_clinical"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1004.5048",
   "md_path": "streams/biology-genetics/solved/2010-sequence-correlations-shape-protein-promiscuity-arxiv-1004.5048.md",
-  "md_sha256": "8f2eb2cabef6a269931d2752e9b4fbb6f4431ed5a45fdfa517625e9a142fa618",
+  "md_sha256": "9d60d84e94e4f1f4dd8806ab46b733072cacebbd6275ecb3cca4c3a3e91d1698",
   "source_sha256": "cc9b8c939aff148038a6382803745bab06fb6901c001c554b372071409af7ec6",
   "canonical_title": "Sequence correlations shape protein promiscuity",
   "canonical_year": 2010,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:51:24.703385+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "observational_or_computational"
 }

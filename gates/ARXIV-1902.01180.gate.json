@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1902.01180",
   "md_path": "streams/physics/solved/2019-single-photon-light-emitting-diodes-based-on-pre-selected-quantum-do-arxiv-1902.01180.md",
-  "md_sha256": "b4cd98c84c39c43997f864ef93908559c4b3142926336032e7c011ac8a64b417",
+  "md_sha256": "537ce144d021063740b0443a8e0e21c3d58e3281c627749176c7c57e5969ce4e",
   "source_sha256": "2d29c7515e5e23a7b66d3df4efc5813fd43204de60134dc3103bcbe438999caf",
   "canonical_title": "Single-photon light emitting diodes based on pre-selected quantum dots using a deterministic lithography technique",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:06:11.548607+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

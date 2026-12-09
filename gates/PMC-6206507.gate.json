@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6206507",
   "md_path": "streams/neuroscience/solved/2018-clearance-of-senescent-glial-cells-prevents-tau-dependent-pathology-pmc-6206507.md",
-  "md_sha256": "eb85efd2bd5909a4b9aafdf2e4006999f17744880dbdb7ff0cf1ab7e324e22c8",
+  "md_sha256": "3e8c2513a22d7d7e6cf887c140c3d8f85f301430a95469dd26339c7a1b0abea3",
   "source_sha256": "009d20978cf59332fab51ffd59032732a4f3522d9b40f4f129da9b3539f1e2be",
   "canonical_title": "Clearance of senescent glial cells prevents tau-dependent pathology and cognitive decline",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:34:53.759629+00:00"
+  "verified_at": "2026-12-09T02:34:53.759629+00:00",
+  "experimental_model": "animal_in_vivo"
 }

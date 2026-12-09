@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2889985731",
   "md_path": "streams/computer-science/solved/2020-albumentations-fast-and-flexible-image-augmentations-w2889985731.md",
-  "md_sha256": "0e3fa33f02eeead98bcdee6003f11582bc6bf5cde20033d33fbed5cbffe28d80",
+  "md_sha256": "ed0db21a4dcac0767d5bbb303848cc61475cc54c4cb2454ea0d01e76c1b4b6f7",
   "source_sha256": "250525832a5ee362f0ee6bdd514a415ea821e75ca346dc65672184d52995e698",
   "canonical_title": "Albumentations: Fast and Flexible Image Augmentations",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:25:40.247634+00:00"
+  "verified_at": "2026-12-09T06:25:40.247634+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

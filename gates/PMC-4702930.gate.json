@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4702930",
   "md_path": "streams/biology-genetics/solved/2015-the-pfam-protein-families-database-towards-a-more-sustainable-future-pmc-4702930.md",
-  "md_sha256": "4e1b646f53e61c087e64f02445f2ff7373bad6829d7ace4bb818d414774da6c4",
+  "md_sha256": "acad80b5feb1f9bbd5c0a19034b6f8b0832eedf355645838ad4825585a853914",
   "source_sha256": "a9c1b93a92dc6e68fbd993583c1fb78efdb2e923e07976d1254078fbf2875358",
   "canonical_title": "The Pfam protein families database: towards a more sustainable future",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:08:08.093192+00:00"
+  "verified_at": "2026-12-09T02:08:08.093192+00:00",
+  "experimental_model": "observational_or_computational"
 }

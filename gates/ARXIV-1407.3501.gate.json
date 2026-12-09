@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1407.3501",
   "md_path": "streams/ai-solved-science/solved/2015-robots-that-can-adapt-like-animals-arxiv-1407.3501.md",
-  "md_sha256": "d060c3a8282dd3a04620ee19b070a2900e85aa42393557fc1ea152e9b26720dc",
+  "md_sha256": "dba4b0cbb6b2e13ddff0371c989ad7112ab866634de52b4d74eb03f7a9c42c53",
   "source_sha256": "c64f2ad40dc08481ed8b6ccbd4b76342c3308d3f501c1262eaf82726bfc698ba",
   "canonical_title": "Robots that can adapt like animals",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:30:18.200515+00:00"
+  "verified_at": "2026-12-09T06:30:18.200515+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

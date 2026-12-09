@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2068085190",
   "md_path": "streams/engineering/solved/2009-isogeometric-analysis-using-t-splines-w2068085190.md",
-  "md_sha256": "a7738a400212ef2492b8b8cce7618f360d7f0eb80379e9d39dd0f7535da52bc3",
+  "md_sha256": "f69e667fd63e9bbe383fa16b7682dd993cf0fe5cbd5726b8649f5c697ec64041",
   "source_sha256": "4271cbc0053f152b384457f2f80140d510d971f83252a190118160a2f4d21001",
   "canonical_title": "Isogeometric analysis using T-splines",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:05:44.932477+00:00"
+  "verified_at": "2026-12-09T07:05:44.932477+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6762027",
   "md_path": "streams/medicine/solved/2016-osimertinib-or-platinum-pemetrexed-in-egfr-t790m-positive-lung-cance-pmc-6762027.md",
-  "md_sha256": "0f9ae8417546bc45bd5c42da119d90d6a8c1a5b9e9d1961ab19b372444d9711f",
+  "md_sha256": "7ce5438ead46cdfb3f15a8b0e37b119f3b4d3e394e0253499bd0e52dddbec615",
   "source_sha256": "930a97a807d9d9c5753d19b82bb4d37313c298e589122d617b0101b7decdbb21",
   "canonical_title": "Osimertinib or Platinum\u2013Pemetrexed in EGFR T790M\u2013Positive Lung Cancer",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:04:43.020073+00:00"
+  "verified_at": "2026-12-09T02:04:43.020073+00:00",
+  "experimental_model": "human_clinical"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2008.02457",
   "md_path": "streams/computer-science/solved/2020-graph-convolutional-networks-for-hyperspectral-image-classification-arxiv-2008.02457.md",
-  "md_sha256": "71100d59e4d3abaa264a3a8cef62dd5c4afd186bf331ef6af17b4fa83859a4d7",
+  "md_sha256": "3a2f0ae90439f89cebab72b48c5511335cbee70a494e4ba0bcd2bddbb43b86ee",
   "source_sha256": "747700faee8150507f24a79377dc77092e9e6c1800ca0979b4f3a9403e8a405b",
   "canonical_title": "Graph Convolutional Networks for Hyperspectral Image Classification",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:05:09.350870+00:00"
+  "verified_at": "2026-12-09T07:05:09.350870+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

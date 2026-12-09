@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3522098",
   "md_path": "streams/medicine/solved/2012-a-pgc1-dependent-myokine-that-drives-brown-fat-like-development-of-w-pmc-3522098.md",
-  "md_sha256": "24ee6542e9535d42ac270a6e28b132e8e975c3fdc057849bf339ddc51c58b436",
+  "md_sha256": "b8a19e9b24a7b52d5fe228fdc02284b41f65580e417b9f47cdd74b551e910546",
   "source_sha256": "dc6fb467827563f4b99121bb3ac9a19670b1140a9cb1affde0a7611513ef4c3e",
   "canonical_title": "A PGC1-\u03b1-dependent myokine that drives brown-fat-like development of white fat and thermogenesis",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:54:43.544146+00:00"
+  "verified_at": "2026-12-09T01:54:43.544146+00:00",
+  "experimental_model": "animal_in_vivo"
 }

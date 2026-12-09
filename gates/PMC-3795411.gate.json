@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3795411",
   "md_path": "streams/biology-genetics/solved/2013-multiplex-genome-engineering-using-crispr-cas-systems-pmc-3795411.md",
-  "md_sha256": "1adb4aaa885ee4673c1390b825bd0c00544fb47179d01245385d761f873f7864",
+  "md_sha256": "5757c8c9a63765402ce4929c36f8f3f7758d4c3c39bf563e55593d507479dbf8",
   "source_sha256": "49aa64822ec2fc07d9684f8544a142e1caad11ef2b5c48a57a4e7d09f5c8c4ec",
   "canonical_title": "Multiplex Genome Engineering Using CRISPR/Cas Systems",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:49:42.379110+00:00"
+  "verified_at": "2026-12-09T01:49:42.379110+00:00",
+  "experimental_model": "observational_or_computational"
 }

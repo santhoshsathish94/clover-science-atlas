@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0811.3652",
   "md_path": "streams/mathematics/solved/2008-polynomial-coefficient-enumeration-arxiv-0811.3652.md",
-  "md_sha256": "e7617ea99de7ceacc46bf3920eb17d11c2a15485f09a7e2d782dea1147a1a300",
+  "md_sha256": "c666958bf111b4790254aa1e25a7fc9d6f42dd4b6c3b775cb6f730e08aadb3de",
   "source_sha256": "5abe3dd6f8076f4f132169e84d2c696fd941f4411ea400b02cf1136fa063ac5a",
   "canonical_title": "Polynomial Coefficient Enumeration",
   "canonical_year": 2008,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:50:15.027339+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

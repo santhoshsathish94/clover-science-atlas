@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2765544",
   "md_path": "streams/chemistry/solved/2009-strategies-for-innovation-in-multicomponent-reaction-design-pmc-2765544.md",
-  "md_sha256": "8318c76f24d81f3699cca26e9f56b6f44b50cbb5d6582fb3d30112e975238968",
+  "md_sha256": "00edfd18a35df883c6bf8033e7cec480068a04e348e7af6d9a3eb656e41661ad",
   "source_sha256": "1d89b83e1639f7c7aff6de46832c0b203c9599bb39adce3ad5f29ec0f07a8a11",
   "canonical_title": "Strategies for Innovation in Multicomponent Reaction Design",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:25.122780+00:00"
+  "verified_at": "2026-12-09T03:43:25.122780+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

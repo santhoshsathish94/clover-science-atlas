@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2977814456",
   "md_path": "streams/ai-solved-science/solved/2020-clustered-federated-learning-model-agnostic-distributed-multitask-op-w2977814456.md",
-  "md_sha256": "74c113e81546b1d9a5cd6147667782653166cc3dbbb1ad4187fa2395caacd389",
+  "md_sha256": "32b2733d1d1ba6f4fec22109b3b24d0d649e958f85b07f93a9fd278028219736",
   "source_sha256": "3cd1d163bf84e94363dd7ef37896a0681de77f2f10f7ccdf88d6eb4069f05f89",
   "canonical_title": "Clustered Federated Learning: Model-Agnostic Distributed Multitask Optimization Under Privacy Constraints",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:31:23.800716+00:00"
+  "verified_at": "2026-12-09T07:31:23.800716+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

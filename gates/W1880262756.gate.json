@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1880262756",
   "md_path": "streams/computer-science/solved/2003-latent-dirichlet-allocation-w1880262756.md",
-  "md_sha256": "cf7b502d4eda8bed12118c0f4960bc7983a542e3912092545ce973111e84c970",
+  "md_sha256": "f9d2acf69466c233dd386b7eef8bb072937ddd9b7c98f82730b95ddc4024fd75",
   "source_sha256": "72733d86f140a6f75bc460a70c04e674ee1c751f74162c0afba769dcdec5dde7",
   "canonical_title": "Latent dirichlet allocation",
   "canonical_year": 2003,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:01:07.904662+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9998,
-  "fwci": 71.98
+  "fwci": 71.98,
+  "experimental_model": "physical_or_computational_experiment"
 }

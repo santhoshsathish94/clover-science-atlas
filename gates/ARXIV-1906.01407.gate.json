@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1906.01407",
   "md_path": "streams/ai-solved-science/solved/2019-rl4health-crowdsourcing-reinforcement-learning-for-knee-replacement-arxiv-1906.01407.md",
-  "md_sha256": "4e3dffdc882c0284afb14708162e97ea7b873206ce9003545274c8df9f1b2995",
+  "md_sha256": "824c1ae31f8c7f97890dbd6d97c6ca1e3e77ccf342e84fb1b5ab6136118c0f51",
   "source_sha256": "aa326dfdb4e9f8d4e2b384be1073ef932b1163f09b861637ca473fba576b5c6a",
   "canonical_title": "RL4health: Crowdsourcing Reinforcement Learning for Knee Replacement Pathway Optimization",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:46:40.887926+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

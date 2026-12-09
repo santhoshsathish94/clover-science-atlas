@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3058936",
   "md_path": "streams/materials/solved/2009-biodegradable-luminescent-porous-silicon-nanoparticles-for-in-vivo-a-pmc-3058936.md",
-  "md_sha256": "ce80251d19c2803ebdc7af8350bf5a19f1e74bb0bb567fb3893fa6f027a7f7a7",
+  "md_sha256": "dbdba4cf69eee14d38ed2f7dc871b24e2f4586fed2dad7c44a12fd72342fdb44",
   "source_sha256": "b714f7513b59237b24f1ebaae0a4c7f42e749ad74b8d3006e3babb81b9709212",
   "canonical_title": "Biodegradable luminescent porous silicon nanoparticles for in vivo applications",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:01:24.767325+00:00"
+  "verified_at": "2026-12-09T07:01:24.767325+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

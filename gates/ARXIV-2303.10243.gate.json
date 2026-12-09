@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2303.10243",
   "md_path": "streams/engineering/solved/2023-safety-critical-control-for-systems-with-impulsive-actuators-and-dwe-arxiv-2303.10243.md",
-  "md_sha256": "bcb98cf1283fb24865943340ecfad90cf8cd947f6f5ca2846be6b25ed046795a",
+  "md_sha256": "8bc66089074a3fba90e49e6f0a90fe5ba6b24489ec9a886eb5d820906d5f3f2b",
   "source_sha256": "f526116c7af8a1be27d33479f7fb64d369deb4572fe46123d9744f28257b03a8",
   "canonical_title": "Safety-Critical Control for Systems with Impulsive Actuators and Dwell Time Constraints",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:08:56.334399+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

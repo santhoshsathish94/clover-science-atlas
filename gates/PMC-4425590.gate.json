@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4425590",
   "md_path": "streams/neuroscience/solved/2015-arousal-and-locomotion-make-distinct-contributions-to-cortical-activ-pmc-4425590.md",
-  "md_sha256": "b0758bdc3e7863962385f7f03ac8c31f12596d0b2edb32d65133a0362bd41426",
+  "md_sha256": "c78ee425721219d2d87b4c8ee713e0171e636d51c2c49142a2a08a8eb1fa3fd9",
   "source_sha256": "9fb65a850c2e4e52f2f5dccf7ff69855e1ec24bcd2f995d6ed7d613a4a1fe2c6",
   "canonical_title": "Arousal and Locomotion Make Distinct Contributions to Cortical Activity Patterns and Visual Encoding",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:53:10.234055+00:00"
+  "verified_at": "2026-12-09T07:53:10.234055+00:00",
+  "experimental_model": "animal_in_vivo"
 }

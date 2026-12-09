@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7074281",
   "md_path": "streams/mathematics/solved/2020-estimation-of-the-transmission-risk-of-the-2019-ncov-and-its-implica-pmc-7074281.md",
-  "md_sha256": "0edc7c5eb508c509a65528960107c3b9a20b1fcc7c69066ffa01d4388b317b1d",
+  "md_sha256": "04d0c9816997887b302f2fb401f4147d26e350bac1e55465c38309499a489b4b",
   "source_sha256": "1d6a6029bd172db7e06885a25430828d06cf6bd3cc0334895743be446783b25e",
   "canonical_title": "Estimation of the Transmission Risk of the 2019-nCoV and Its Implication for Public Health Interventions",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:53:56.968083+00:00"
+  "verified_at": "2026-12-09T07:53:56.968083+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

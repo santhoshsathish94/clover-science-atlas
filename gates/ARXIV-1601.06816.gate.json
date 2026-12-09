@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1601.06816",
   "md_path": "streams/physics/solved/2016-hawking-spectrum-for-a-fiber-optical-analog-of-the-event-horizon-arxiv-1601.06816.md",
-  "md_sha256": "c7ff3184bda00597c5e6255222575b3119fc47aabe3e904f19f7683e653d7e07",
+  "md_sha256": "8c56b76e80b8428d20a7ac85b496b9a23630c4154e5a1b1f46d93c2bec2b4a93",
   "source_sha256": "b96a7424f6bef8d04c031b0cba8e801963322b203c483007bc8f4e747a2133bd",
   "canonical_title": "Hawking spectrum for a fiber-optical analog of the event horizon",
   "canonical_year": 2016,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:23:01.350861+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

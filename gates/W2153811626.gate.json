@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2153811626",
   "md_path": "streams/physics/solved/2004-cosmological-parameters-from-sdss-and-wmap-w2153811626.md",
-  "md_sha256": "ec169ee10b6d70579aa77e52440d3fcc6fbe8523d612270eaccb5b74bcff4a8e",
+  "md_sha256": "23ffb07dd8560205b1d014da214ccaace7f233d73eb6da4813c5aff6f78cdf59",
   "source_sha256": "e6fad43ea598e1ed87bf676de9e4439a3838d0155a4dfcb2dc477cb7aa0c2cb3",
   "canonical_title": "Cosmological parameters from SDSS and WMAP",
   "canonical_year": 2004,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:36:58.760471+00:00"
+  "verified_at": "2026-12-09T04:36:58.760471+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

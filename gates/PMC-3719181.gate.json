@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3719181",
   "md_path": "streams/neuroscience/solved/2010-fate-mapping-analysis-reveals-that-adult-microglia-derive-from-primi-pmc-3719181.md",
-  "md_sha256": "5bcb5f67957f1c34f4d0a6e900fa0b675a0d39691a6cb15440e7764080ec6a5e",
+  "md_sha256": "1a6480cba4e2f0d052a7a855f75471e609772cf2c3f2600e0e0b1a14e172dd7e",
   "source_sha256": "b9c08106cf6de9dd3689c2b36d2cded68ca413198b497b9bff2c11e4de0309f9",
   "canonical_title": "Fate Mapping Analysis Reveals That Adult Microglia Derive from Primitive Macrophages",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:46:40.564517+00:00"
+  "verified_at": "2026-12-09T01:46:40.564517+00:00",
+  "experimental_model": "animal_in_vivo"
 }

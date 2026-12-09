@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2609.00735",
   "md_path": "streams/mathematics/solved/2026-rigorous-analysis-of-a-nonlocal-transport-renewal-system-for-physiol-arxiv-2609.00735.md",
-  "md_sha256": "31b0cee8cbb1691ba74e2ab634f38523d0c6e864f922c991c4ccaa050a7e55fa",
+  "md_sha256": "78e9b6a3814f7268e8624c8435d33f71d2c778a010ee8071e521f69f218cdacc",
   "source_sha256": "dfe8ac9fa714c53ca191a844cd3eec75d2a38828d6393222ecb07f7c3311c33c",
   "canonical_title": "Rigorous Analysis of A Nonlocal Transport\u2013Renewal System for Physiologically Structured Populations",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:28:51.387823+00:00"
+  "verified_at": "2026-12-09T06:28:51.387823+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

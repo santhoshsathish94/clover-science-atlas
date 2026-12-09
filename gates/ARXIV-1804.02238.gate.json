@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1804.02238",
   "md_path": "streams/engineering/solved/2019-energy-minimization-for-wireless-communication-with-rotary-wing-uav-arxiv-1804.02238.md",
-  "md_sha256": "e5c2f917846fcbd5ce3379b8d608de72c6c7e913e581180432d32b088654c794",
+  "md_sha256": "c4dab87776a06b62fdfe33cec47e54350fea3df961f561ef1a6c9fbd908ba926",
   "source_sha256": "6298039fc2a86f7f907774ae014f3beac151dc62e48e57612559f8398cc8b700",
   "canonical_title": "Energy Minimization for Wireless Communication With Rotary-Wing UAV",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:58:27.119440+00:00"
+  "verified_at": "2026-12-09T05:58:27.119440+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

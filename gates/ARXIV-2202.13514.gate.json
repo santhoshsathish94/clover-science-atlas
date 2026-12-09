@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2202.13514",
   "md_path": "streams/computer-science/solved/2023-strongsort-make-deepsort-great-again-arxiv-2202.13514.md",
-  "md_sha256": "73e6fd985eadcd9ebcdc2bfe5efa67ab0548be25e64ee987df3a01d2ac59506c",
+  "md_sha256": "8299b51cd8aa5df009491f8c8232a403d154ce06e34a86570a2d2ded4b952b96",
   "source_sha256": "f97a85bc6f64e9dd5869e178377bbe1f976f44ae9d2be52e22604ca41f9feeac",
   "canonical_title": "StrongSORT: Make DeepSORT Great Again",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:57:57.109948+00:00"
+  "verified_at": "2026-12-09T06:57:57.109948+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

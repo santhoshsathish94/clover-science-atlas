@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2204.02407",
   "md_path": "streams/mathematics/solved/2023-higher-gauging-and-non-invertible-condensation-defects-arxiv-2204.02407.md",
-  "md_sha256": "0214193cd0ce5c79c734a49d07563961f435c47122edc448f65338f555aaee0b",
+  "md_sha256": "5e06831287c9e7b8844d186e43e06fcb0b0b3163a810e961fc819c44199ea6f5",
   "source_sha256": "0be1f823ca32b95bf6fcaeb20b569319ba3827dd24d23ba5d849ddd3409cdfd9",
   "canonical_title": "Higher Gauging and Non-invertible Condensation Defects",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:41:44.114378+00:00"
+  "verified_at": "2026-12-09T01:41:44.114378+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

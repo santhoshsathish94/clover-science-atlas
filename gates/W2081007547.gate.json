@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2081007547",
   "md_path": "streams/physics/solved/2003-microwave-oscillations-of-a-nanomagnet-driven-by-a-spin-polarized-cu-w2081007547.md",
-  "md_sha256": "9728982e0d02157163bc7045d890ba223c4f5b7f67b3b64dbdfd4fe407dac83c",
+  "md_sha256": "de0c4fdb83cea06ddb9003af0045a2149346cad2cfaa2b4ac2dea8aa58903fe3",
   "source_sha256": "c0c2499231e86563ae35ef39def2411d9b87c2d3880d133c64dbfe29aa803732",
   "canonical_title": "Microwave oscillations of a nanomagnet driven by a spin-polarized current",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:11:44.621567+00:00"
+  "verified_at": "2026-12-09T07:11:44.621567+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

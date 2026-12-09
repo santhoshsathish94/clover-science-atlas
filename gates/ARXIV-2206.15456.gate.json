@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2206.15456",
   "md_path": "streams/physics/solved/2022-gravity-induced-accelerating-expansion-of-excited-state-bose-einstei-arxiv-2206.15456.md",
-  "md_sha256": "85eb8d6303a17400d54968613cb9f97a8eb33ac5109493be1a685b5b0aecb005",
+  "md_sha256": "ce902ff07842ed44e7b1d439318afc412cadd39a4c12d64eb708c9a22a7d8446",
   "source_sha256": "12e51645dac59ae6b2ddfb0d58f48568f2a8b42ea6729158ac075abfc193eb97",
   "canonical_title": "Gravity-induced accelerating expansion of excited-state Bose-Einstein condensate",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:01:18.376916+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

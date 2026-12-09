@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1006.3799",
   "md_path": "streams/physics/solved/2010-single-atom-resolved-fluorescence-imaging-of-an-atomic-mott-insulato-arxiv-1006.3799.md",
-  "md_sha256": "7d207d3fcdeb7e76507e915bcc1cfba9f3521fd731aef6df462678c10dbd000a",
+  "md_sha256": "164a036d57696f468a295bb3ec78ea5f4515bbde06d35a5f7a182f4eb86cb83e",
   "source_sha256": "6ad65c148d1aabbc46050addfb9e9569f7372ea1bb7c3cf822d6b118da9fcb7f",
   "canonical_title": "Single-atom-resolved fluorescence imaging of an atomic Mott insulator",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:48:20.374805+00:00"
+  "verified_at": "2026-12-09T06:48:20.374805+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

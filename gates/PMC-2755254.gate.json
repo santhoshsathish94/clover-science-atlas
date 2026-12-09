@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2755254",
   "md_path": "streams/materials/solved/2009-facile-conjugation-of-biomolecules-onto-surfaces-via-mussel-adhesive-pmc-2755254.md",
-  "md_sha256": "6f424242da7eb2f1871d4e120766c4195fd2415575d00df94af0193c56206cb7",
+  "md_sha256": "7a5eab43a8e89f1b7022aa6f778d06958bf4ea33ebeefbb55a51710abb44aea7",
   "source_sha256": "f26f164ee69b85f6cb0117f10a7e5df2c7b92bad69e1bb02bd8216e99ba28415",
   "canonical_title": "Facile Conjugation of Biomolecules onto Surfaces via Mussel Adhesive Protein Inspired Coatings",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:04:34.056134+00:00"
+  "verified_at": "2026-12-09T02:04:34.056134+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

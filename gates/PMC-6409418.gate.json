@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6409418",
   "md_path": "streams/mathematics/solved/2018-estimation-of-clinical-trial-success-rates-and-related-parameters-pmc-6409418.md",
-  "md_sha256": "e728aa86395c8f44003ad896d6a3d623bf7d614c9289a0bb5fc878b52b9f0af7",
+  "md_sha256": "cd7d86107cbf9f07f9927537550388f45661624c987b6709f1d8cbf9bc4d9a67",
   "source_sha256": "3b169368c2781894486181846cb9436b56090727962ed83db3e16588c36e8921",
   "canonical_title": "Estimation of clinical trial success rates and related parameters",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:16:05.864074+00:00"
+  "verified_at": "2026-12-09T06:16:05.864074+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

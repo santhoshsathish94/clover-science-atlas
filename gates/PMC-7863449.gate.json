@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7863449",
   "md_path": "streams/ai-solved-science/solved/2021-the-matthews-correlation-coefficient-mcc-is-more-reliable-than-balan-pmc-7863449.md",
-  "md_sha256": "ec245c52070f31474b50c0c3bae867dcde04b10d957d59aa6d72cade03f6944f",
+  "md_sha256": "ededa33f25764e6b4cbd3df87f20ca6f9320e191a1381fa334a6d7fe9468bba1",
   "source_sha256": "f87310d6fc10ddd70ebf9427abe9e467f3d55f40fc5aef4c7fe45cf9d95f9f3b",
   "canonical_title": "The Matthews correlation coefficient (MCC) is more reliable than balanced accuracy, bookmaker informedness, and markedness in two-class confusion matrix evaluation",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:25:48.687671+00:00"
+  "verified_at": "2026-12-09T07:25:48.687671+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

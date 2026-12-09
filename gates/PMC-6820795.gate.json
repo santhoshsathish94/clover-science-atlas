@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6820795",
   "md_path": "streams/earth-climate/solved/2019-new-elevation-data-triple-estimates-of-global-vulnerability-to-sea-l-pmc-6820795.md",
-  "md_sha256": "4751e4380285c72cb166bb6d4fc7cd38c8b90b4ba3a92aa4a407b084c7c8ef4e",
+  "md_sha256": "6958e9fed0cc66b5dc906ec2288dd2738f847681526f672c8389312141ed914f",
   "source_sha256": "358d4df94609912bb12d49e359bac8eb81d4a87e18cc04a2d9a5519031dc1459",
   "canonical_title": "New elevation data triple estimates of global vulnerability to sea-level rise and coastal flooding",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:02:02.365724+00:00"
+  "verified_at": "2026-12-09T02:02:02.365724+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

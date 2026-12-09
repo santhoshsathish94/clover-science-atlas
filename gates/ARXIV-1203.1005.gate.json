@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1203.1005",
   "md_path": "streams/computer-science/solved/2013-sparse-subspace-clustering-algorithm-theory-and-applications-arxiv-1203.1005.md",
-  "md_sha256": "c521480131320b3492f8425db06f9f306aca9bab70e3c18e2e3b02057dafe5bd",
+  "md_sha256": "4d2169e023a6caa7de660b16e875e77646527bd575c638f6d8ec650b8049bcf4",
   "source_sha256": "b4dc4cee3cd47f993948ea789c15050652e3f7ccca6c61c1a1de3ed3204e1fb2",
   "canonical_title": "Sparse Subspace Clustering: Algorithm, Theory, and Applications",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:44:23.764314+00:00"
+  "verified_at": "2026-12-09T05:44:23.764314+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

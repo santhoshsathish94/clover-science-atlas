@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2602.09490",
   "md_path": "streams/economics/solved/2026-robust-trust-arxiv-2602.09490.md",
-  "md_sha256": "37518c3eac8829eb5410938d17a5c6e63eee59c690a59080ec833df88c78eedb",
+  "md_sha256": "b203242550d1efddd63e4b5ac04d74e1bba15785eda831af5b46aecd6d989bca",
   "source_sha256": "3ec39f5e6ed175ec87c64bdabe53e8fec4724f321f204eeb2cca93c74f71bad8",
   "canonical_title": "Robust Trust",
   "canonical_year": 2026,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:30:08.360079+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

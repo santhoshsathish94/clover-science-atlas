@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5210587",
   "md_path": "streams/biology-genetics/solved/2016-cdd-sparcle-functional-classification-of-proteins-via-subfamily-doma-pmc-5210587.md",
-  "md_sha256": "b7851d63250add460df3b3e7202c59d577e81b0b3d2d1e3a84e8f0ae71966afa",
+  "md_sha256": "ac345ab7bc8472cd6fb493e1fc00d40cbebfb80a27175b08a37d0b1308c691cd",
   "source_sha256": "42674cca6b901d7850243a15a48b805b382860c19c0f4af1845742fee6a256a2",
   "canonical_title": "CDD/SPARCLE: functional classification of proteins via subfamily domain architectures",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:16:15.487432+00:00"
+  "verified_at": "2026-12-09T07:16:15.487432+00:00",
+  "experimental_model": "observational_or_computational"
 }

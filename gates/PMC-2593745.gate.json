@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2593745",
   "md_path": "streams/neuroscience/solved/2008-alternative-isoform-regulation-in-human-tissue-transcriptomes-pmc-2593745.md",
-  "md_sha256": "4bfa924f165262b2d86383d00a4644a4270056ed1bb743860facb34d49895976",
+  "md_sha256": "0da60b94d73ff1ab893c29d9dba93abed011bc8b929a01324fd140d54c9d7dd1",
   "source_sha256": "14226aafc6475fc633fafbb883851fbac518e5d5382abd7f2645a5eba022fd71",
   "canonical_title": "Alternative isoform regulation in human tissue transcriptomes",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:44:03.462892+00:00"
+  "verified_at": "2026-12-09T01:44:03.462892+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

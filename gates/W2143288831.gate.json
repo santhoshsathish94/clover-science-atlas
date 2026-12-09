@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2143288831",
   "md_path": "streams/mathematics/solved/1981-several-tests-for-model-specification-in-the-presence-of-alternative-w2143288831.md",
-  "md_sha256": "8c9662a489cbfe528ae9bde725ea8af990f6e4ffeefbbfd1fa2d5dacf692dba4",
+  "md_sha256": "de326483fdf4f368818619a4fb0a892c15ced9810634749fda41364b2c7f4de9",
   "source_sha256": "2427fe40d3450a4bbd5e7fa6265c08d348ce6aee1693efcc09e4bf8b0df5966a",
   "canonical_title": "Several Tests for Model Specification in the Presence of Alternative Hypotheses",
   "canonical_year": 1981,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:46.143834+00:00"
+  "verified_at": "2026-12-09T03:49:46.143834+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

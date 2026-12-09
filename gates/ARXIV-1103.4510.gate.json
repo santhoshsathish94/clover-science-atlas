@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1103.4510",
   "md_path": "streams/materials/solved/2011-micrometer-scale-ballistic-transport-in-encapsulated-graphene-at-roo-arxiv-1103.4510.md",
-  "md_sha256": "6be3e0439458a379cf440590b9f10326e8af8c53f1132cd103cad7e447ed81d0",
+  "md_sha256": "5225b152278504030dde1310523026e1b4a683d5c0a8f3411fc00ceb39d7400f",
   "source_sha256": "a2307c7640be0e9c2115c9301e883a7ed6ae72c5377e99ba1ba04373b2fbda0d",
   "canonical_title": "Micrometer-Scale Ballistic Transport in Encapsulated Graphene at Room Temperature",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:21:34.375869+00:00"
+  "verified_at": "2026-12-09T07:21:34.375869+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

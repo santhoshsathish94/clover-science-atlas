@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-441860",
   "md_path": "streams/medicine/solved/1960-immunoassay-of-endogenous-plasma-insulin-in-man-pmc-441860.md",
-  "md_sha256": "6b9b360a03d87f6b7deaf75e6acc7fdb32e25df44590a25ee2f0b61a86dd69f7",
+  "md_sha256": "d6c2583c386479fad6eaa8e8d93fb7fe7ed17646a1b18be74a324aaacfecbc83",
   "source_sha256": "401de89d0c15cebf0ac3e5ad7e0b08e18af119e966bcffacbb5c6aaecdfd6e72",
   "canonical_title": "IMMUNOASSAY OF ENDOGENOUS PLASMA INSULIN IN MAN",
   "canonical_year": 1960,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:06:56.137125+00:00"
+  "verified_at": "2026-12-09T02:06:56.137125+00:00",
+  "experimental_model": "observational_or_computational"
 }

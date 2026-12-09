@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1911.00945",
   "md_path": "streams/physics/solved/2019-deformation-quantization-of-constrained-systems-a-group-averaging-ap-arxiv-1911.00945.md",
-  "md_sha256": "d036ad9fc7b823af47b291e09bbe6a14e2b00f4282d232276312ae5e1752bfed",
+  "md_sha256": "d76a659dea6272e20ff4d0995a80de62d52665a937c41e991fc8b4e48b5bb173",
   "source_sha256": "e2fb5f470595051c4a09ffce7d98ab2911e758b2a79b04e5219150a2bd3ecf85",
   "canonical_title": "Deformation quantization of constrained systems: a group averaging approach",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:11:45.925428+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

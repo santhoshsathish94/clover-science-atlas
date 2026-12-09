@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2306.14243",
   "md_path": "streams/mathematics/solved/2026-asymptotic-behaviour-of-the-v-number-of-homogeneous-ideals-arxiv-2306.14243.md",
-  "md_sha256": "ca20d6c41b9a5b8979f70d3b04abd7fd17095d5148fe11a3434413f3caaa173e",
+  "md_sha256": "dc18db499a0d94e32003ed4108799adb78a75571fcc1d6fbda0603b027c20ee8",
   "source_sha256": "0898fc88fee0aac26e378490f2977f880a3f2afd23f56c0c00ebf9635b7d2da4",
   "canonical_title": "Asymptotic behaviour of the v-number of homogeneous ideals",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:03:55.590406+00:00"
+  "verified_at": "2026-12-09T06:03:55.590406+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

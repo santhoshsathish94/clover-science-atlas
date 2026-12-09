@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2157151897",
   "md_path": "streams/mathematics/solved/2013-how-many-countries-for-multilevel-modeling-a-comparison-of-frequenti-w2157151897.md",
-  "md_sha256": "9b6519fb503b61dd44f851a270473a256f3b017a5838b29aa65a01d768b734b9",
+  "md_sha256": "540e8df24e0f8f459eb6800a11272eb3cee01477c0b6d6f7fd67cc1bfbed9e90",
   "source_sha256": "5f1472c46ffe9b76ee0183efd6e8f69725046b9f0b733bc65614dca014e3e4f8",
   "canonical_title": "How Many Countries for Multilevel Modeling? A Comparison of Frequentist and Bayesian Approaches",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:16:36.049748+00:00"
+  "verified_at": "2026-12-09T07:16:36.049748+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

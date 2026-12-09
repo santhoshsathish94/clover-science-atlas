@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0811.2606",
   "md_path": "streams/physics/solved/2008-direct-imaging-of-multiple-planets-orbiting-the-star-hr-8799-arxiv-0811.2606.md",
-  "md_sha256": "ee91018176ac8039b9918f619882cfcc782e6ab1b562199690eb087c57be15cd",
+  "md_sha256": "a0fd745553394ae4298fcad18f7ef0990ff6dda3fff9b0fec96f55a3ec2668a0",
   "source_sha256": "88147eb018b41367c6b69ec8fde602c1156d1473341e1cfc3048ea8677b9d114",
   "canonical_title": "Direct Imaging of Multiple Planets Orbiting the Star HR 8799",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:05:44.869946+00:00"
+  "verified_at": "2026-12-09T06:05:44.869946+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

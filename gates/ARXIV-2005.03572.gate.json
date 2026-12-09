@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2005.03572",
   "md_path": "streams/computer-science/solved/2021-enhancing-geometric-factors-in-model-learning-and-inference-for-obje-arxiv-2005.03572.md",
-  "md_sha256": "580f4a7ee6602115efcf048ca2e1ac1efb6e1d54b0458cf64704c091ccc716b3",
+  "md_sha256": "372b1632a5308b279311abf45297c9913330fb5701803f014ff45057e125be2e",
   "source_sha256": "5e4796dac438b3b3b80baf21ce7b2e237de75a6d7fea3a50faf0ce774379c2cd",
   "canonical_title": "Enhancing Geometric Factors in Model Learning and Inference for Object Detection and Instance Segmentation",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:42:32.065582+00:00"
+  "verified_at": "2026-12-09T07:42:32.065582+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

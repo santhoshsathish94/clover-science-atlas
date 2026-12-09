@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1812.01561",
   "md_path": "streams/earth-climate/solved/2019-superconductivity-at-250-k-in-lanthanum-hydride-under-high-pressures-arxiv-1812.01561.md",
-  "md_sha256": "25caef1cc5ac4e7b56d17bdb8541460914f25634d33dd42db2b4e616260f1bc2",
+  "md_sha256": "323bcf1f2103601652910fcf6a3b59d8878f9e2a00bac8a69a0b43b6cddf96f4",
   "source_sha256": "7b73b12023c49741140d24e99b1e0873f863240809264ff46ff31a1f4e94b4f4",
   "canonical_title": "Superconductivity at 250 K in lanthanum hydride under high pressures",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:57:54.678608+00:00"
+  "verified_at": "2026-12-09T01:57:54.678608+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

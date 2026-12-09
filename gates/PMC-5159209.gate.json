@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5159209",
   "md_path": "streams/medicine/solved/2016-denoising-of-diffusion-mri-using-random-matrix-theory-pmc-5159209.md",
-  "md_sha256": "12f9366d794e2a252ad8c025427945bf28083877b369106dd5e30afed9e4106f",
+  "md_sha256": "17700c113fbc0f381bb3d3e0b9e1bc7201bbe62d58c6fdf91ac2f2b2e408283c",
   "source_sha256": "c77b0e6568cf8fc662f1a0973be8d121618bce2dcce7730f8909dfd97e6f92fb",
   "canonical_title": "Denoising of diffusion MRI using random matrix theory",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:49:54.097996+00:00"
+  "verified_at": "2026-12-09T07:49:54.097996+00:00",
+  "experimental_model": "observational_or_computational"
 }

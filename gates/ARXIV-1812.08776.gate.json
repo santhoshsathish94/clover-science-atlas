@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1812.08776",
   "md_path": "streams/materials/solved/2019-maximized-electron-interactions-at-the-magic-angle-in-twisted-bilaye-arxiv-1812.08776.md",
-  "md_sha256": "2f0771a07b3f47890269f39fc9dcb52a5eb6d276ee0f200a0ec23309ff027716",
+  "md_sha256": "fb7ca2eda8fb3374d90c65fc52dd7be6838d8d436729ef9a113d7eda0da383ff",
   "source_sha256": "c8f2b4ad3e9e7696ced6f79f9264a66409d9fd746d85cdbfe69531ac1137d80e",
   "canonical_title": "Maximized electron interactions at the magic angle in twisted bilayer graphene",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:12:26.446585+00:00"
+  "verified_at": "2026-12-09T06:12:26.446585+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

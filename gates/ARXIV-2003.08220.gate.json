@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2003.08220",
   "md_path": "streams/mathematics/solved/2020-glaisher-s-partition-problem-arxiv-2003.08220.md",
-  "md_sha256": "c3fafbd4e111bda5e311ab4d83a82bce0daf490cbd42e295961341a682d35e0a",
+  "md_sha256": "bf9ef803c364140ee46cc897a881f85929ff7da0fa3dfc4441b5a36f6bfda88b",
   "source_sha256": "6da55a0b1dcdb63052375e602e58476d8dfda64815350c46067f46810433e9ca",
   "canonical_title": "Glaisher's Partition problem",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:00:02.454398+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

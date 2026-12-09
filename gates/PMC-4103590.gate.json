@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4103590",
   "md_path": "streams/biology-genetics/solved/2014-trimmomatic-a-flexible-trimmer-for-illumina-sequence-data-pmc-4103590.md",
-  "md_sha256": "dfb23bcf4826169614b4f1c94174ffe7c2b1e319be70ef31bd0e55333951e594",
+  "md_sha256": "c06cc4f5474d334fd8a9dd5a2eeb86014d3545f6f1bbfaf26b0dc793e44a3d9c",
   "source_sha256": "61e84d29d7a91fc8149c294a59a147e23d8e7e6527b7b42d705f8221c65c6c39",
   "canonical_title": "Trimmomatic: a flexible trimmer for Illumina sequence data",
   "canonical_year": 2014,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:17:51.084768+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 426.63
+  "fwci": 426.63,
+  "experimental_model": "observational_or_computational"
 }

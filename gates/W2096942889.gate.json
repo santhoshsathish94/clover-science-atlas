@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2096942889",
   "md_path": "streams/ai-solved-science/solved/2001-robust-classification-for-imprecise-environments-w2096942889.md",
-  "md_sha256": "c7025181c588bfa3a096bc0c1dacf5dc1ac376b2351c92c5f54546805a021d2c",
+  "md_sha256": "2ca28e0d473cb85a21a30a989388d68861fe48eeba9f7cb42ef252be40527375",
   "source_sha256": "9b1b4ac0029d115150d5645b49342c31fa8ba8b13784cad9d0d094525dedf66c",
   "canonical_title": "Robust Classification for Imprecise Environments",
   "canonical_year": 2001,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:34:08.568159+00:00"
+  "verified_at": "2026-12-09T07:34:08.568159+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

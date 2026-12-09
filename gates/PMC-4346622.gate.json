@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4346622",
   "md_path": "streams/engineering/solved/2015-high-rate-and-stable-cycling-of-lithium-metal-anode-pmc-4346622.md",
-  "md_sha256": "75502c2604e5310772d2fffe644c8276564aeeb2e7e75d22b7b5acde829722f5",
+  "md_sha256": "3e8a79c2f5eaa088502ee86f050e69d948d0560aae56e23fd767f8e50c6b4fb4",
   "source_sha256": "d815ed8397ec3c185c46576eb175813b547bf7081fd4dd78a133c26f51bd53fe",
   "canonical_title": "High rate and stable cycling of lithium metal anode",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:22:07.133983+00:00"
+  "verified_at": "2026-12-09T07:22:07.133983+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5094372",
   "md_path": "streams/neuroscience/solved/2016-complement-and-microglia-mediate-early-synapse-loss-in-alzheimer-mou-pmc-5094372.md",
-  "md_sha256": "f6de12f2fa7f0883fc911c1cef36ad342fcf6fc0e391ba95e063beec1792b89f",
+  "md_sha256": "b0194e9b5a333f1242c4ab79b91cd4da8d92a0218be418e0ed49deb0798ec3ab",
   "source_sha256": "c1446c7084a8712203fe8665a00bcb346b22079f7113af9a3ca2007095b01cee",
   "canonical_title": "Complement and microglia mediate early synapse loss in Alzheimer mouse models",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:48:43.504687+00:00"
+  "verified_at": "2026-12-09T01:48:43.504687+00:00",
+  "experimental_model": "animal_in_vivo"
 }

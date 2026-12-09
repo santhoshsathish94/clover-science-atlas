@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1703.05892",
   "md_path": "streams/materials/solved/2017-layer-dependent-ferromagnetism-in-a-van-der-waals-crystal-down-to-th-arxiv-1703.05892.md",
-  "md_sha256": "edb9bcf64e33abf9bd9fc4185555929877d964bc4b3d7d812e210cecda62ff74",
+  "md_sha256": "df6967d9cb7480e4c81bcbe759ea6174e7cc6b835577161afe55013fe909427a",
   "source_sha256": "9482da207a74e42e42b6f8e9d1f22c02f52d63f7e0c9b1583d01a07773640fa3",
   "canonical_title": "Layer-dependent ferromagnetism in a van der Waals crystal down to the monolayer limit",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:39:14.229653+00:00"
+  "verified_at": "2026-12-09T01:39:14.229653+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

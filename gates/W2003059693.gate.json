@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2003059693",
   "md_path": "streams/physics/solved/1995-electric-magnetic-duality-in-supersymmetric-non-abelian-gauge-theori-w2003059693.md",
-  "md_sha256": "e4e509e1502e86841c1945321e09848cd3cc8e986c0dacdf7182a50c87f21115",
+  "md_sha256": "79eec7020f9e6570daf9450b2a549ea5809324d6d4c79574cbd82cd3b44c02ff",
   "source_sha256": "8ebf9eb91d09189dc4fed086c62ed4198bf64afeb84e12674057cabcab876b2d",
   "canonical_title": "Electric-magnetic duality in supersymmetric non-Abelian gauge theories",
   "canonical_year": 1995,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:20:43.511202+00:00"
+  "verified_at": "2026-12-09T07:20:43.511202+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

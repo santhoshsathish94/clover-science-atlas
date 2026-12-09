@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4105845",
   "md_path": "streams/medicine/solved/2010-leukemic-idh1-and-idh2-mutations-result-in-a-hypermethylation-phenot-pmc-4105845.md",
-  "md_sha256": "e1be74665275a017a67dd37b1c3f18b9396ef822525038737e8549876ff15665",
+  "md_sha256": "536f7d402ad503a421535989021d05733aa0a85080c585e537af0b1de903f71f",
   "source_sha256": "c02c4b9b2e42e83d11542bed57539061314bf3f692cc1a5bd6d4205fd689067e",
   "canonical_title": "Leukemic IDH1 and IDH2 Mutations Result in a Hypermethylation Phenotype, Disrupt TET2 Function, and Impair Hematopoietic Differentiation",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:21:26.055534+00:00"
+  "verified_at": "2026-12-09T06:21:26.055534+00:00",
+  "experimental_model": "animal_in_vivo"
 }

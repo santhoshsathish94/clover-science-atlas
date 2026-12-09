@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3576036",
   "md_path": "streams/biology-genetics/solved/2008-label-free-biomedical-imaging-with-high-sensitivity-by-stimulated-ra-pmc-3576036.md",
-  "md_sha256": "a381b88e1a6c01ffefb6b5225bd85cb3df62cd863f98224cbbc06808ca5fcb51",
+  "md_sha256": "5f4d74d93dddb6e2188f9e3c639fc9ccd499982ce5c64f4ea8829140676c00c2",
   "source_sha256": "8e874046a6ca4758d9c354d1376cd7151320306f0bff0cc8375865a0aebc582d",
   "canonical_title": "Label-Free Biomedical Imaging with High Sensitivity by Stimulated Raman Scattering Microscopy",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:55:26.982226+00:00"
+  "verified_at": "2026-12-09T07:55:26.982226+00:00",
+  "experimental_model": "observational_or_computational"
 }

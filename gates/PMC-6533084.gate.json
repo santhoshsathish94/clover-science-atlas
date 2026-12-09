@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6533084",
   "md_path": "streams/neuroscience/solved/2019-a-consensus-guide-to-capturing-the-ability-to-inhibit-actions-and-im-pmc-6533084.md",
-  "md_sha256": "edb0cef733aa54429b14a62baeb39020d03968336835695d12a7fa00b39262e4",
+  "md_sha256": "f32fbdb4d0a951c6b58e2f0dc81f6b2b957ae28f7b5abc9e0a54ae3d02b9488f",
   "source_sha256": "6f63c5157cc61762c6649544f386e2fa19cc0a96fbe8954a6a217e9c7029bab8",
   "canonical_title": "A consensus guide to capturing the ability to inhibit actions and impulsive behaviors in the stop-signal task",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:16:18.822473+00:00"
+  "verified_at": "2026-12-09T02:16:18.822473+00:00",
+  "experimental_model": "observational_or_computational"
 }

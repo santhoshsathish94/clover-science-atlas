@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2099773315",
   "md_path": "streams/mathematics/solved/2005-on-fusion-categories-w2099773315.md",
-  "md_sha256": "0f55254d34d00d3e3d356686ee3166d0b0fe3fac0487f71dbd5e8014eba3f282",
+  "md_sha256": "f4c038f6ba6d46af540e960dac45c3ab25042210f23a065e3ef66d5352cdeafd",
   "source_sha256": "89b5a8392ba7f8bffc9f844f084b76f0a31f405873f7f3db73994cdae9e30e1a",
   "canonical_title": "On fusion categories",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:43:29.472471+00:00"
+  "verified_at": "2026-12-09T06:43:29.472471+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

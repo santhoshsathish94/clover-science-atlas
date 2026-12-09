@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1910.12147",
   "md_path": "streams/materials/solved/2020-correlated-electronic-phases-in-twisted-bilayer-transition-metal-dic-arxiv-1910.12147.md",
-  "md_sha256": "a1bcbb372d49d064b55b4b30c4bbd029966367aee8fe1e86862aeec6fefb3269",
+  "md_sha256": "b659ed5f6a731fa3b74c1f55e7ceb043b0ded05a0efabce0a00b901847485bed",
   "source_sha256": "6de9ab77f31c43a1234bdef0ddae5d89d25b638cca4cf926973b49f7ed955ac6",
   "canonical_title": "Correlated electronic phases in twisted bilayer transition metal dichalcogenides",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:27:04.437716+00:00"
+  "verified_at": "2026-12-09T05:27:04.437716+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

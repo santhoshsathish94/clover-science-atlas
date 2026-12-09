@@ -562,7 +562,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "STRICT GROUNDING & FORMAT RULES (`SCHEMA.md` v2.1):\n"
         "1. Write ALL 7 exact Markdown headings below (~110-170 words per section, crisp plain English, zero academic fog).\n"
         "2. EVERY paragraph and bullet MUST end with at least one `[s:NNN]` citation (or `[d:toy_check]` for constructed walkthrough math in Section 5).\n"
-        "3. NEVER add prior textbook names, history, or numbers that do not appear verbatim in the cited `[s:NNN]` span! Quote benchmark numbers EXACTLY as written in the cited span.\n"
+        "3. DISTINGUISH DEMONSTRATED FINDINGS FROM PRIOR LORE: Sections 0, 3, 4, and 5 MUST cite the authors' own Methods/Results spans (NOT merely `[s:001]`-`[s:002]` introduction background or later textbook interpretations!). Never add numbers or claims absent from the cited `[s:NNN]` span! Quote benchmark numbers EXACTLY as written in the cited span.\n"
         "4. In `## 5. Concrete Walkthrough / Core Equation`, mark any constructed toy instantiation with `[d:toy_check]` AND include ONE self-contained ~12-line Python 3 block using `sympy` or small fixed `numpy` arrays starting with `# [d:toy_check]` and ending with `assert ...` that verifies ONE exact algebraic formula/identity from the paper (NEVER write stochastic Monte Carlo or fragile multi-regime ODE simulations!).\n\n"
         "Required Headings:\n"
         "## 0. One-Sentence Insight & The Trick\n"

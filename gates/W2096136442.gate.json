@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2096136442",
   "md_path": "streams/economics/solved/1990-habit-formation-a-resolution-of-the-equity-premium-puzzle-w2096136442.md",
-  "md_sha256": "07708b9ab0b8a827adf46e3e03fca8184274ebb8cb79b8e72148f4def0f2e9fb",
+  "md_sha256": "c979cf2736171e3cabf4729c0766187ac1ccce4776fd36fd50432276dbbc696f",
   "source_sha256": "bb080f018776a9c2f77ed33a4cd50670a2e67b79de5a65d38b9fd946b0303256",
   "canonical_title": "Habit Formation: A Resolution of the Equity Premium Puzzle",
   "canonical_year": 1990,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:48:19.777919+00:00"
+  "verified_at": "2026-12-09T06:48:19.777919+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2002.08873",
   "md_path": "streams/mathematics/solved/2020-stochastic-navier-stokes-equations-on-a-thin-spherical-domain-arxiv-2002.08873.md",
-  "md_sha256": "7ec228e5d5f7ee212b2c9968e4dd775989da2ad5ac9487f543cd23174ecaa189",
+  "md_sha256": "ce1a58e8ec1215d514ccf746f61295157e25b7f4383a8cf7d2e78ce51713ec74",
   "source_sha256": "80d10d44dca19356ec1fdbd17cd975f0a13c3ebd06b23defa43196211df4ee07",
   "canonical_title": "Stochastic Navier-Stokes equations on a thin spherical domain",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:15:54.274483+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

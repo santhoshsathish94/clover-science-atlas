@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1803.07128",
   "md_path": "streams/physics/solved/2019-quantum-machine-learning-in-feature-hilbert-spaces-arxiv-1803.07128.md",
-  "md_sha256": "8b6c4d62a3c90caf8075ce992a0bf961b25b1b72f56a663ca387d52a9e8d0bf5",
+  "md_sha256": "60c52621b369652fcd276b9e19fda9fab9ed61fbda672ac28eadba69850751a7",
   "source_sha256": "224427e6fb9df5206ca1960be53b98c42f614b9076ab67f85293224533da0931",
   "canonical_title": "Quantum Machine Learning in Feature Hilbert Spaces",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:58:45.353862+00:00"
+  "verified_at": "2026-12-09T06:58:45.353862+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

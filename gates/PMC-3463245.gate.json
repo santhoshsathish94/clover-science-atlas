@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3463245",
   "md_path": "streams/biology-genetics/solved/2012-genalex-6-5-genetic-analysis-in-excel-population-genetic-software-fo-pmc-3463245.md",
-  "md_sha256": "33408e2486970dca2ef134e22b50cad650dd461b8651b7f3c2cc6e83617091fc",
+  "md_sha256": "7be9000e7aee2b3726436080aaa1518d72cfb409fde74347b563c0cba7c6f0ce",
   "source_sha256": "9c1ad8facdbd438a01ec5df7036227df8916dc026966342d5a5dccd6d6f61a42",
   "canonical_title": "GenAlEx 6.5: genetic analysis in Excel. Population genetic software for teaching and research\u2014an update",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:49:07.327042+00:00"
+  "verified_at": "2026-12-09T01:49:07.327042+00:00",
+  "experimental_model": "observational_or_computational"
 }

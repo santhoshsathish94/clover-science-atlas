@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6667459",
   "md_path": "streams/chemistry/solved/2019-a-high-speed-search-engine-plink-2-with-systematic-evaluation-for-pr-pmc-6667459.md",
-  "md_sha256": "e5b040616639feadf45a16d6ac63f7e085333c2c2624639e930ed71273065bab",
+  "md_sha256": "d6229e1f0df85ee13b2ff649a8e229c41c4d4472e497cbd918f19960a83e0bae",
   "source_sha256": "ba2b610129bd47995b30564f53757f98a715b936c319df156deb5976b2bf658a",
   "canonical_title": "A high-speed search engine pLink 2 with systematic evaluation for proteome-scale identification of cross-linked peptides",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:41:21.073942+00:00"
+  "verified_at": "2026-12-09T07:41:21.073942+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

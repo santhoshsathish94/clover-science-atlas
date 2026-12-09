@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6390846",
   "md_path": "streams/medicine/solved/2016-cdc-guideline-for-prescribing-opioids-for-chronic-pain-united-states-pmc-6390846.md",
-  "md_sha256": "5f55e194af7e58c7d16c4fe78e1de75d47d75a3ffe69a2b3f837dc8a3b3d9754",
+  "md_sha256": "f660eab463aa0c03a2dccda0d7615b1ece9ba6eaff19b65b6e9091124f495405",
   "source_sha256": "9974852133a68861c7f0bffcd42855b4c06e0aa1b84380b7357d382841317f48",
   "canonical_title": "CDC Guideline for Prescribing Opioids for Chronic Pain\u2014United States, 2016",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:07:22.966216+00:00"
+  "verified_at": "2026-12-09T02:07:22.966216+00:00",
+  "experimental_model": "human_clinical"
 }

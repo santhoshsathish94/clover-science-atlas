@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8454663",
   "md_path": "streams/biology-genetics/solved/2021-clusterprofiler-4-0-a-universal-enrichment-tool-for-interpreting-omi-pmc-8454663.md",
-  "md_sha256": "33f3cbf0f4064adcf217f8c8e899da04a8e2ef7cbd827bb915a53067c2f11f97",
+  "md_sha256": "b8b9dfcd65129107d563b20293745168c722e484ccaa07f1467f154b7f3f3b0d",
   "source_sha256": "21bde39d483b5086dcee9fdef958e47d1cd80e4e8f9f56bcf39af3bb10fe41e1",
   "canonical_title": "clusterProfiler 4.0: A universal enrichment tool for interpreting omics data",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:03:48.789084+00:00"
+  "verified_at": "2026-12-09T02:03:48.789084+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

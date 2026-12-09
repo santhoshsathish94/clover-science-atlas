@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3836256",
   "md_path": "streams/medicine/solved/2002-genome-sequence-of-the-human-malaria-parasite-plasmodium-falciparum-pmc-3836256.md",
-  "md_sha256": "2bf9977bc8028ea24cf4bdbbed7da6617f06b2e5133d623988ad53808691bf94",
+  "md_sha256": "37152bff3bcb81cc43066d68463e4af0f3c53f6c615d3418143f78eef88348d4",
   "source_sha256": "5e4f31c3c57f906018684075c4565dda1eb49138fc19d9180e3a8bbddb6881b8",
   "canonical_title": "Genome sequence of the human malaria parasite Plasmodium falciparum",
   "canonical_year": 2002,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:34:50.747894+00:00"
+  "verified_at": "2026-12-09T04:34:50.747894+00:00",
+  "experimental_model": "observational_or_computational"
 }

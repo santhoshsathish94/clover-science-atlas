@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2111817932",
   "md_path": "streams/physics/solved/1998-maps-of-dust-infrared-emission-for-use-in-estimation-of-reddening-an-w2111817932.md",
-  "md_sha256": "cda954e33adfa6a10b12609822a8fd75f3ab4c7f4be14981f6064ba47af51505",
+  "md_sha256": "e9c3b8bb481e54baf4323e1c60a1f5c9e37032f2e0894ab6818ee7a356608e50",
   "source_sha256": "6784012ea8bbdba54c3e950349bce1289bc7d226089cb81123cbd9536ae8c420",
   "canonical_title": "Maps of Dust Infrared Emission for Use in Estimation of Reddening and Cosmic Microwave Background Radiation Foregrounds",
   "canonical_year": 1998,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:24:23.245753+00:00"
+  "verified_at": "2026-12-09T05:24:23.245753+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

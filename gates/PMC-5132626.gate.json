@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5132626",
   "md_path": "streams/materials/solved/2016-mechanism-of-hard-nanomaterial-clearance-by-the-liver-pmc-5132626.md",
-  "md_sha256": "95ab65ba9ea105cb1b197c449a394908306a991f3970c1c914e47971909a3bab",
+  "md_sha256": "3c4b141c6ee87cfc7fe53c646ee203fd6f92519d916a0db08d0e5000ae23f2fe",
   "source_sha256": "238003c02500f5c0434e0368e1467eac83475e38a4ece37ac342492d94bbb55e",
   "canonical_title": "Mechanism of hard-nanomaterial clearance by the liver",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:31:03.788533+00:00"
+  "verified_at": "2026-12-09T07:31:03.788533+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

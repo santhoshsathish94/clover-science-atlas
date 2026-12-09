@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1803.09010",
   "md_path": "streams/computer-science/solved/2021-datasheets-for-datasets-arxiv-1803.09010.md",
-  "md_sha256": "25f322d1e078c79fd61eeb65c54acf86604678ad586fc10fe1a3eade94f29f9d",
+  "md_sha256": "3dd01f824c5f8fa5e81c1ec70e9b6c88f3b6adfbef8964af68ae1be5cbdd3faf",
   "source_sha256": "a8db7ff4f2a215e581673e4e2a9b1b0438b2b23f114166970dc45311182ac65e",
   "canonical_title": "Datasheets for datasets",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:29:36.846393+00:00"
+  "verified_at": "2026-12-09T04:29:36.846393+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

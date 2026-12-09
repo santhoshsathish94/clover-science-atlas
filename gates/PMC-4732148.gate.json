@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4732148",
   "md_path": "streams/computer-science/solved/2016-deep-convolutional-and-lstm-recurrent-neural-networks-for-multimodal-pmc-4732148.md",
-  "md_sha256": "ded6dce76d8cea9495aa72c15972ae1cf79706573cd6c8ce0fd9f1e3a00b7240",
+  "md_sha256": "6a6dcdea2ae5f7189c24be83d490a7af12e407f1d1c8efc98594fc24bdb5f919",
   "source_sha256": "d9490e8c4b9fe035a74c34cb19e5e102f684178e73782619bb40a270e0e4c919",
   "canonical_title": "Deep Convolutional and LSTM Recurrent Neural Networks for Multimodal Wearable Activity Recognition",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:30:43.037282+00:00"
+  "verified_at": "2026-12-09T07:30:43.037282+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

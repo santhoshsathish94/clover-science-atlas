@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3128492",
   "md_path": "streams/medicine/solved/2005-the-global-distribution-of-clinical-episodes-of-plasmodium-falciparu-pmc-3128492.md",
-  "md_sha256": "da9dca48c2148d6123a3db587a0c4d7644d1071690596f19b676915bf8bd6152",
+  "md_sha256": "3901d2083d4857bbe3c1a84c2eb3e5ea434afa5ecc76334c7f3ede47cc02e134",
   "source_sha256": "769a63007e81b780ce950d219b7904f6d2b3fc4bde99a37a45acbd7e27631f2a",
   "canonical_title": "The global distribution of clinical episodes of Plasmodium falciparum malaria",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:03:57.403080+00:00"
+  "verified_at": "2026-12-09T02:03:57.403080+00:00",
+  "experimental_model": "observational_or_computational"
 }

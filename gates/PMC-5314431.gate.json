@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5314431",
   "md_path": "streams/chemistry/solved/2017-fe-catalyzed-c-c-bond-construction-from-olefins-via-radicals-pmc-5314431.md",
-  "md_sha256": "504ae309293e38bcd328910937c17bf7192e466f4853ac67c17bff7624882e37",
+  "md_sha256": "cf7f847198d282fb696673ef14285c646d28f7a451eb0395a2a48aa0a5fb02e3",
   "source_sha256": "225dbccea4f877c94db66df1b07009d654f842783e5055601d09675010e90794",
   "canonical_title": "Fe-Catalyzed C\u2013C Bond Construction from Olefins via Radicals",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:57:52.347854+00:00"
+  "verified_at": "2026-12-09T07:57:52.347854+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

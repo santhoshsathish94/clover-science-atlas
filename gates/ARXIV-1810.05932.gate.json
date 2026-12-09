@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1810.05932",
   "md_path": "streams/earth-climate/solved/2018-spatial-temporal-densely-connected-convolutional-networks-an-applica-arxiv-1810.05932.md",
-  "md_sha256": "55f181626fbefc695784138f7059ce979a961ad5059f0b0e07100db6c3d104e6",
+  "md_sha256": "6873e7a43043c5e7266c58e152e0c0bc0212eec43524258ab9c3355cd3bbacb3",
   "source_sha256": "1ab1ed4e7fce25b828fedac389d44340c31abd625497a12e33fe2ad5cc64b06e",
   "canonical_title": "Spatial-Temporal Densely Connected Convolutional Networks: An Application to CO2 Leakage Detection",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:59:07.212138+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

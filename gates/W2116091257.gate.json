@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2116091257",
   "md_path": "streams/engineering/solved/2008-athena-a-new-code-for-astrophysical-mhd-w2116091257.md",
-  "md_sha256": "fe5f9eee7ab371a98af15391dffd3429f2eba43951dfbd3fd2f4e7126b662a93",
+  "md_sha256": "4427eb28060b5d61f8fa35e6f7a8937bec8bb6f36c0c44eb1e5c3d421b5c8f59",
   "source_sha256": "c4a9b400b1b1960cc64db802235d4d84a9187ded2818df1d9c6c808efa871ec0",
   "canonical_title": "Athena: A New Code for Astrophysical MHD",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:26.657651+00:00"
+  "verified_at": "2026-12-09T03:43:26.657651+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

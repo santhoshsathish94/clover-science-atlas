@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2405.00592",
   "md_path": "streams/mathematics/solved/2026-scaling-and-renormalization-in-high-dimensional-regression-arxiv-2405.00592.md",
-  "md_sha256": "45c43daa9be356de9d91bd1f244d4d3b7db5bc6f3765b5882f547db9661c84b3",
+  "md_sha256": "aa195ff0748a92b3c2749f4ac4f86248fb1d8deff448cb8ef16dc8906e0f7848",
   "source_sha256": "ac4107f16386d39caee012577a26afd98633e7d97c1b4427a239bd3864041a82",
   "canonical_title": "Scaling and renormalization in high-dimensional regression",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:15.456638+00:00"
+  "verified_at": "2026-12-09T03:43:15.456638+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

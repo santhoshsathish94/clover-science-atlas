@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0811.4412",
   "md_path": "streams/materials/solved/2009-two-and-one-dimensional-honeycomb-structures-of-silicon-and-germaniu-arxiv-0811.4412.md",
-  "md_sha256": "9ea2ba5780cfb4797fa2410ba9f314f7f4a9e4fd7912eb844feb4a188d7532c6",
+  "md_sha256": "96d8065b9f43bd07195fb508157c3bc52bb804762603e4d16e1dc3c6e1b4c669",
   "source_sha256": "1ab8ce183e394025b06c0d6ab902953b7b43fb0c3f7075a87b903b4a46698724",
   "canonical_title": "Two- and One-Dimensional Honeycomb Structures of Silicon and Germanium",
   "canonical_year": 2009,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:36:27.907643+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9978,
-  "fwci": 20.54
+  "fwci": 20.54,
+  "experimental_model": "physical_or_computational_experiment"
 }

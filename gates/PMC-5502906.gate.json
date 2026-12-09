@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5502906",
   "md_path": "streams/mathematics/solved/2017-equivalence-tests-a-practical-primer-for-t-tests-correlations-and-me-pmc-5502906.md",
-  "md_sha256": "a67523fea387fd7d8d55c481b2bf56985e52c37e87687501469113c36277678c",
+  "md_sha256": "5901b4e5c2f881de22e2295d12407ff0d0c813054b8f10acbb2ce0eee3155aa7",
   "source_sha256": "e8f3b8c4d6151770dedab73ad1e628b2f12e3342b5859dc683279a6a0dd31679",
   "canonical_title": "Equivalence Tests: A Practical Primer for t Tests, Correlations, and Meta-Analyses",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:02:15.679719+00:00"
+  "verified_at": "2026-12-09T07:02:15.679719+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4017628",
   "md_path": "streams/neuroscience/solved/2013-cortical-interneurons-that-specialize-in-disinhibitory-control-pmc-4017628.md",
-  "md_sha256": "4564995e482f4db60293347b01da601e2ba47d037b234c18c077d117b37dbd34",
+  "md_sha256": "5511425e63fe8082de943f27c7b7ce1f3de3451ad040f6756c650a0b3f6eae69",
   "source_sha256": "5325645add5a7684731cf1bd58b15ac5dfdcfbaedd6ea89489eee6e98fbc1279",
   "canonical_title": "Cortical interneurons that specialize in disinhibitory control",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:15:39.231893+00:00"
+  "verified_at": "2026-12-09T07:15:39.231893+00:00",
+  "experimental_model": "animal_in_vivo"
 }

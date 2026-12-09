@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1907.00847",
   "md_path": "streams/mathematics/solved/2019-induced-subgraphs-of-hypercubes-and-a-proof-of-the-sensitivity-conje-arxiv-1907.00847.md",
-  "md_sha256": "1e20b44ab8c995f439b2560231d64a03e5704f0b35861d3ec5384d2df0b48355",
+  "md_sha256": "2c86c800d47813c0591bbdeb56e25a70ceb3652c55a59a6da47ecc16489ec66e",
   "source_sha256": "caac3da89360857af1f829196de1931fc44a7a98e77fac71b26951d961a181ee",
   "canonical_title": "Induced subgraphs of hypercubes and a proof of the Sensitivity Conjecture",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T20:51:26.515467+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0809.4215",
   "md_path": "streams/materials/solved/2008-vertex-renormalization-in-dc-conductivity-of-doped-chiral-graphene-arxiv-0809.4215.md",
-  "md_sha256": "e5aa568d85857b1c68dad37a7061cff221bb592b45df5847e1d1fb4aaf6a3c28",
+  "md_sha256": "85a5c29cd2cce554a3a999d57019b5180cbbd0a730ef88c9a86e7d63c33e1000",
   "source_sha256": "9234d99b2f17e16693626bbafad76877a117b954fe392836aeb87916fb1f1d62",
   "canonical_title": "Vertex renormalization in dc conductivity of doped chiral graphene",
   "canonical_year": 2008,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:41:45.511054+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

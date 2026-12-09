@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2291561",
   "md_path": "streams/chemistry/solved/2008-sorting-signals-n-terminal-modifications-and-abundance-of-the-chloro-pmc-2291561.md",
-  "md_sha256": "9e93e91ddd2c378fde8345df18578a6dc230f116435a2dda90d65570f5749463",
+  "md_sha256": "624bce14ed1a3e273d06b13033acbd41957491daeaf7d335a476c27f5ca6ef0a",
   "source_sha256": "4be0bd761c8417b67d511e3073d6a6d301d977f345b0a234ea67b9296037ded2",
   "canonical_title": "Sorting Signals, N-Terminal Modifications and Abundance of the Chloroplast Proteome",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:38:24.366387+00:00"
+  "verified_at": "2026-12-09T07:38:24.366387+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

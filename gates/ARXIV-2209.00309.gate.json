@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2209.00309",
   "md_path": "streams/earth-climate/solved/2022-the-oscillatory-motion-of-jupiter-s-polar-cyclones-results-from-vort-arxiv-2209.00309.md",
-  "md_sha256": "b519980a0f99a916b993cff58ddd67e89d24358ab8bfeac267d3a961c03f63b8",
+  "md_sha256": "21a7d941c250acb7172b93b2f0e24c3f84fbe2e290cc261631aa2a412f1e4495",
   "source_sha256": "2913ce8237ebabcc62be5b683ba57248ba2f407bc7fcecc16dc2e085ec0ed893",
   "canonical_title": "The Oscillatory Motion of Jupiter's Polar Cyclones Results From Vorticity Dynamics",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:09:05.341793+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

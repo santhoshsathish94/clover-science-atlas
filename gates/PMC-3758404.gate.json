@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3758404",
   "md_path": "streams/neuroscience/solved/2013-multi-task-connectivity-reveals-flexible-hubs-for-adaptive-task-cont-pmc-3758404.md",
-  "md_sha256": "cd8cd3ac07d74f9ef9b412730e7d2ceefffbd6f97328150324c89fcf1d67af11",
+  "md_sha256": "d5286368d2c4ee0eaad4a48a409c26d927c5fef10448fdfbb3aa969c206fd1dc",
   "source_sha256": "ea2703cb3d073a07669297a5a8aa2bf9881a26042e0ca1a6e1aa15afdc3b07f0",
   "canonical_title": "Multi-task connectivity reveals flexible hubs for adaptive task control",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:29:29.204137+00:00"
+  "verified_at": "2026-12-09T02:29:29.204137+00:00",
+  "experimental_model": "observational_or_computational"
 }

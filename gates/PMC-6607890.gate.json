@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6607890",
   "md_path": "streams/chemistry/solved/2018-a-radical-approach-to-the-copper-oxidative-addition-problem-trifluor-pmc-6607890.md",
-  "md_sha256": "2a5fdcb57c63e8c78767ac77eabcdf38f91ed2e59ea1f787ebbaf29871a1b526",
+  "md_sha256": "2b277e6194df5e791731bbf5d8b23371bee9ed957e433bde98029eef84136aee",
   "source_sha256": "3c170dd0812736bbf7156ac2d3b76562fe646afcf6539cf2f68c7d0c3bc17109",
   "canonical_title": "A radical approach to the copper oxidative addition problem: Trifluoromethylation of bromoarenes",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:49:56.432347+00:00"
+  "verified_at": "2026-12-09T03:49:56.432347+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

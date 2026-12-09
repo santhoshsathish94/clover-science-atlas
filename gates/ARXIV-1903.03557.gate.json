@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1903.03557",
   "md_path": "streams/ai-solved-science/solved/2019-a-study-of-problems-with-multiple-interdependent-components-part-i-arxiv-1903.03557.md",
-  "md_sha256": "7231de341b92808a369200f11fbdd74a7a51bd2ab875a17d13e64cb4a4ad3c24",
+  "md_sha256": "57d1edd2e7c55f368dfde7cff62a015b2121cd431fb204f9dbb81dc99a194aac",
   "source_sha256": "dc0dfe2504b7b7bbb9759a166393172a329755ad0202705b4c8d2eb169eb25ab",
   "canonical_title": "A study of problems with multiple interdependent components - Part I",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:37:01.440114+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

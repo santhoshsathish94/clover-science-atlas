@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7123794",
   "md_path": "streams/biology-genetics/solved/2020-gasdermin-e-suppresses-tumour-growth-by-activating-anti-tumour-immun-pmc-7123794.md",
-  "md_sha256": "fe26704d248af43c7a91777533027977f0db876aeefdbe019fc0a6788dcab422",
+  "md_sha256": "e5dbe92ad223310a94226b08cbb0c7c01991719c2472af9ebab68135fc6cddf1",
   "source_sha256": "6b7426984533c08c334c2f6a0c3081f63146e162e2157c4fdf2d8d004440271f",
   "canonical_title": "Gasdermin E suppresses tumour growth by activating anti-tumour immunity",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:54:16.791656+00:00"
+  "verified_at": "2026-12-09T07:54:16.791656+00:00",
+  "experimental_model": "animal_in_vivo"
 }

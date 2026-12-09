@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1703.09207",
   "md_path": "streams/ai-solved-science/solved/2018-fairness-in-criminal-justice-risk-assessments-the-state-of-the-art-arxiv-1703.09207.md",
-  "md_sha256": "06d6a9753b97fe6d2e82d0db72625fad1df527e3be5afb2ae637c770504013a2",
+  "md_sha256": "38da4d9b884391cdbb981a76f7f0c903327557b946cd6188d85759250248ccef",
   "source_sha256": "4e0eceba39c48576ca3e441c91efbda1c81848fd9a8ba3e9fdb3e4f4b44ceb51",
   "canonical_title": "Fairness in Criminal Justice Risk Assessments: The State of the Art",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:30:40.925120+00:00"
+  "verified_at": "2026-12-09T07:30:40.925120+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

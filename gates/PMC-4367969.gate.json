@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4367969",
   "md_path": "streams/earth-climate/solved/2015-future-coastal-population-growth-and-exposure-to-sea-level-rise-and-pmc-4367969.md",
-  "md_sha256": "9dbf78cf5f715c7e2303f9a8552c3be99a9d1029bb8d2c38eb16aeee51639653",
+  "md_sha256": "0a702b8698bfe9c9f76b813ccb7f1880c1f8c5dba92706f5242a5730417444fe",
   "source_sha256": "ba916cea0348c03a8a55668c8096c3781cba8bc8f1a0e67906d55dd052acd64c",
   "canonical_title": "Future Coastal Population Growth and Exposure to Sea-Level Rise and Coastal Flooding - A Global Assessment",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:48.100512+00:00"
+  "verified_at": "2026-12-09T01:51:48.100512+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

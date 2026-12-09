@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1704.05018",
   "md_path": "streams/physics/solved/2017-hardware-efficient-variational-quantum-eigensolver-for-small-molecul-arxiv-1704.05018.md",
-  "md_sha256": "aab45180c4401d3abc6f05565c9c00c1048899f5f6db3a8d9604da04a06bfb8b",
+  "md_sha256": "2d80698defecdd10dc0c6bff90b58192e4eb61eaed0b928854c4196975be4260",
   "source_sha256": "6be3de20ee3f41af1db593e282a46490438d9d739d52a6ede0dddf6c1d11263e",
   "canonical_title": "Hardware-efficient variational quantum eigensolver for small molecules and quantum magnets",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:55:36.932887+00:00"
+  "verified_at": "2026-12-09T05:55:36.932887+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

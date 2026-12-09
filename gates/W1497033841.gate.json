@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1497033841",
   "md_path": "streams/materials/solved/2004-high-efficiency-carrier-multiplication-in-pbse-nanocrystals-implicat-w1497033841.md",
-  "md_sha256": "bef5aeafb65d36c9ae456339ea04e3d176fe556c36ee5c858e3a2bf9faf7a27c",
+  "md_sha256": "e97a096f7d712b05f3b23b4583f54985451e59900bd53d5077cc72b8bac08501",
   "source_sha256": "14783060a3b4ca1021f61e44283ee6f06c5cb6a9df0dc21c3b2dd7a6da2cd2a6",
   "canonical_title": "High Efficiency Carrier Multiplication in PbSe Nanocrystals: Implications for Solar Energy Conversion",
   "canonical_year": 2004,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:44:12.552474+00:00"
+  "verified_at": "2026-12-09T07:44:12.552474+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1605688901",
   "md_path": "streams/computer-science/solved/2000-an-experimental-comparison-of-three-methods-for-constructing-ensembl-w1605688901.md",
-  "md_sha256": "5d720215b6c691805133d80f116036e076bcb935b14bd3dce9f7c80e754af8bf",
+  "md_sha256": "dfb70700c7d70b1c1afbddb2919d33c1d3aca308ef03836f88885861351a76fb",
   "source_sha256": "083c0acd3bd2e2cf5cacd3d33eb39fc9b19b61dadc058a88633c9db1967de870",
   "canonical_title": "An Experimental Comparison of Three Methods for Constructing Ensembles of Decision Trees: Bagging, Boosting, and Randomization",
   "canonical_year": 2000,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:57:57.050055+00:00"
+  "verified_at": "2026-12-09T07:57:57.050055+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

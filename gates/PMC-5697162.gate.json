@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5697162",
   "md_path": "streams/medicine/solved/2017-managing-toxicities-associated-with-immune-checkpoint-inhibitors-con-pmc-5697162.md",
-  "md_sha256": "a63980cdf7a7c3c86a31b0198f6b27c6529b2e62ac0c8895c04218e5947c0b3d",
+  "md_sha256": "bcdcc0882518cb05ccbcd280f859b64fa97222f4c911448e9c6b5d327510b556",
   "source_sha256": "441da47ae410c0bd9374e7c747d1d0910cf5a36f39b1c5b113fb418c7692b4ec",
   "canonical_title": "Managing toxicities associated with immune checkpoint inhibitors: consensus recommendations from the Society for Immunotherapy of Cancer (SITC) Toxicity Management Working Group",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:43:21.028351+00:00"
+  "verified_at": "2026-12-09T07:43:21.028351+00:00",
+  "experimental_model": "human_clinical"
 }

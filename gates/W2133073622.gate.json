@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2133073622",
   "md_path": "streams/economics/solved/2005-measuring-the-effects-of-monetary-policy-a-factor-augmented-vector-a-w2133073622.md",
-  "md_sha256": "d91e11f10f8055d0b0c82ed9757a75b8eace5011bc417258dedd4839bf797e7b",
+  "md_sha256": "43b5c423f79065371ae91c8092499c74af5532ddf04b35e1aefabd00ad3eb296",
   "source_sha256": "22b9453805bfb203d8972c157ca909c4117872379f8f346d65c943bc7732e9a8",
   "canonical_title": "Measuring the Effects of Monetary Policy: A Factor-Augmented Vector Autoregressive (FAVAR) Approach",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:50:46.872739+00:00"
+  "verified_at": "2026-12-09T07:50:46.872739+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

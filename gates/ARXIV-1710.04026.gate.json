@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1710.04026",
   "md_path": "streams/computer-science/solved/2018-ffdnet-toward-a-fast-and-flexible-solution-for-cnn-based-image-denoi-arxiv-1710.04026.md",
-  "md_sha256": "584cbba901bc5fa9baa82347bc10acd4dbbc6558a7441d3982d4f0bfe78f9ba6",
+  "md_sha256": "c9f5f885ce094438bad3e6a45789202fea245ade594a0c8d774786ef951eb29b",
   "source_sha256": "119b793b16396a307146f11914ee49703ca135c82c4740e9dedfb6c6058ad59b",
   "canonical_title": "FFDNet: Toward a Fast and Flexible Solution for CNN-Based Image Denoising",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:24:19.434859+00:00"
+  "verified_at": "2026-12-09T07:24:19.434859+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

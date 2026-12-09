@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2423333910",
   "md_path": "streams/physics/solved/2016-binary-black-hole-mergers-in-the-first-advanced-ligo-observing-run-w2423333910.md",
-  "md_sha256": "a9d1f8b123e90238f130a176a79ad14ea20cfad010d76ef04e83ae72e205e213",
+  "md_sha256": "8a525b3f15b1b449f440c4317f48cddb46cbcf596041b1304302049aae735556",
   "source_sha256": "34b83ac0bf2e7730a64957814ab4c3d2f34a11d6735d0e07a3212520fe940cdb",
   "canonical_title": "Binary Black Hole Mergers in the First Advanced LIGO Observing Run",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:07:38.592741+00:00"
+  "verified_at": "2026-12-09T07:07:38.592741+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

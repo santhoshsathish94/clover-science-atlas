@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2896194",
   "md_path": "streams/biology-genetics/solved/2010-dali-server-conservation-mapping-in-3d-pmc-2896194.md",
-  "md_sha256": "c1c3e0a478a180968a8150e9f55fa642b8fe5bc7addad2abd084abba6401bcf2",
+  "md_sha256": "e44ebf728d026d7b6c602789dd6e26d7e206840aaa9000b6bbe1e2f8941124b2",
   "source_sha256": "71069e0a959708492890034a8aa9cb17f6750036810841a95be7b80f9d764246",
   "canonical_title": "Dali server: conservation mapping in 3D",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:57:26.838737+00:00"
+  "verified_at": "2026-12-09T06:57:26.838737+00:00",
+  "experimental_model": "observational_or_computational"
 }

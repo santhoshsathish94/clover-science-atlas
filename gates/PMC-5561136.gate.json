@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5561136",
   "md_path": "streams/neuroscience/solved/2017-liquid-liquid-phase-separation-of-the-microtubule-binding-repeats-of-pmc-5561136.md",
-  "md_sha256": "13c1456743877e36802e41c959e5cb2d71036b23bf65670bd95e56ba61e4329a",
+  "md_sha256": "585b6a1f58d13151655e121fd0ad9492d728f24557c9471ef39aad0b659796be",
   "source_sha256": "166f3efc955e354bd2427937e1030a1616a124532ca576df379456e7b4d5967e",
   "canonical_title": "Liquid\u2013liquid phase separation of the microtubule-binding repeats of the Alzheimer-related protein Tau",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:54:56.470921+00:00"
+  "verified_at": "2026-12-09T07:54:56.470921+00:00",
+  "experimental_model": "observational_or_computational"
 }

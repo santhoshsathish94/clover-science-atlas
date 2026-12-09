@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1101.2286",
   "md_path": "streams/mathematics/solved/2012-group-invariant-scattering-arxiv-1101.2286.md",
-  "md_sha256": "5e740c92a779f4798e904eb306b8e6f64d0855400d81cd9fbbde2a3ae753ee35",
+  "md_sha256": "dfb94ea55d31f4a94f54500723eca9b824a906c44caa16e906f1c690ead5f12f",
   "source_sha256": "4e9643598d4b86649e42b4a21161fc794a6ab920169816a5339edaecfa20fc88",
   "canonical_title": "Group Invariant Scattering",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:24:34.204346+00:00"
+  "verified_at": "2026-12-09T05:24:34.204346+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

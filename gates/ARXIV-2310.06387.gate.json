@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2310.06387",
   "md_path": "streams/ai-solved-science/solved/2026-jailbreak-and-guard-aligned-language-models-with-only-few-in-context-arxiv-2310.06387.md",
-  "md_sha256": "68acf6ea409ab0dad128a04e0833788423050de35d5728e9e7ca163cb11c160c",
+  "md_sha256": "15d2e6082d62dbaf65a35aa57799af6319b90a578d6de09c90fda0dd4eaff6de",
   "source_sha256": "2673746e5ee2eff72b40802c4297c66087f6fe6dfd99ffbcf8172c7dea0a1cad",
   "canonical_title": "Jailbreak and Guard Aligned Language Models With Only Few In-Context Demonstrations",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:31:40.738201+00:00"
+  "verified_at": "2026-12-09T02:31:40.738201+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

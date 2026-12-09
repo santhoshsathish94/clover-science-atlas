@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3776390",
   "md_path": "streams/biology-genetics/solved/2013-signatures-of-mutational-processes-in-human-cancer-pmc-3776390.md",
-  "md_sha256": "ee61544692e91abda987fefc2924c176590bb8c316c60ee36c8a67d498aab3f6",
+  "md_sha256": "622869ea1afed68cff56157efa25007adeb54a48e09f156ce98589040fc04757",
   "source_sha256": "fa99bad49425eeeca0911e1360e769a9489f53cf24b959c3be971d76a1ffec98",
   "canonical_title": "Signatures of mutational processes in human cancer",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:15:29.769486+00:00"
+  "verified_at": "2026-12-09T06:15:29.769486+00:00",
+  "experimental_model": "observational_or_computational"
 }

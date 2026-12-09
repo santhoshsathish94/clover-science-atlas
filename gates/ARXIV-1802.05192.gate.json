@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1802.05192",
   "md_path": "streams/chemistry/solved/2018-data-driven-charge-transfer-atlas-provides-topological-view-of-elect-arxiv-1802.05192.md",
-  "md_sha256": "923d9bb708772a02ce84af9ab2381636067d59618fce029ec6b397dcf45b9332",
+  "md_sha256": "fe87af2c1dac324e6a438d9039e965b463606dff8f338627771e85978f61e020",
   "source_sha256": "faaa4d10bc7a64852b0238d33bd7a9e4bf2e6c9c4f4c0ac09ba320b47b084795",
   "canonical_title": "Data Driven Charge Transfer Atlas Provides Topological View of Electronic Structure Properties for Arbitrary Proteins Complexes",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:29:24.623962+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

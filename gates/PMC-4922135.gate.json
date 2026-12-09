@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4922135",
   "md_path": "streams/materials/solved/2015-synthesis-of-borophenes-anisotropic-two-dimensional-boron-polymorphs-pmc-4922135.md",
-  "md_sha256": "6daea63b042c24d73df38ee419472fc6f67758101348a83df5a5cbc9ad912812",
+  "md_sha256": "4e38ede99244c06cb5c3d47145c777ca909f9ffc5ea51825653da8b28254a3b4",
   "source_sha256": "4391968cd115fe99ca0f11082020add73e4499db71e7bf45948d00a35fb0f459",
   "canonical_title": "Synthesis of borophenes: Anisotropic, two-dimensional boron polymorphs",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:40:34.801804+00:00"
+  "verified_at": "2026-12-09T05:40:34.801804+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

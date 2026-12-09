@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2305.17830",
   "md_path": "streams/engineering/solved/2023-large-banks-and-systemic-risk-insights-from-a-mean-field-game-model-arxiv-2305.17830.md",
-  "md_sha256": "c60dfaa630650e3a9b7e4ae0f9657ed4abfb4f1a58170094ff8201d664dc710c",
+  "md_sha256": "37f6da66380ccce265cfc821032088ba1fc3d7ebab3106082441f2aaf9325916",
   "source_sha256": "4a3ac4ec57b10d4ce177d8b0a5a1408e6667e1d16429bd218aeee958ceb85324",
   "canonical_title": "Large Banks and Systemic Risk: Insights from a Mean-Field Game Model",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:32:28.120706+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2816009",
   "md_path": "streams/chemistry/solved/2009-a-dual-pressure-linear-ion-trap-orbitrap-instrument-with-very-high-s-pmc-2816009.md",
-  "md_sha256": "c82a68cfcda3b4cb8f04e987a848e8ab4a52a55d255cc4ff793bb621168ee2b9",
+  "md_sha256": "3393d87e6fd5ea8a03437b18016d076a649c4515203012aaa3db0d962622333a",
   "source_sha256": "b8438c403fbf4adcc41a0a0fd827c0d6cc796468404e90240356adcceb794bc6",
   "canonical_title": "A Dual Pressure Linear Ion Trap Orbitrap Instrument with Very High Sequencing Speed",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:31:13.252134+00:00"
+  "verified_at": "2026-12-09T07:31:13.252134+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

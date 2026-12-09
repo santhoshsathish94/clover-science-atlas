@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1401.1801",
   "md_path": "streams/materials/solved/2014-strain-induced-gap-modification-in-black-phosphorus-arxiv-1401.1801.md",
-  "md_sha256": "f4eb3f1ed076600be149ba87f30156c25bd5cae48e965bdc4e9fcc7018d7d80f",
+  "md_sha256": "d8aa1821ee492b90ee7dd3ae8fe4eaccbe4d39a3a74c937e34051e9a313b5492",
   "source_sha256": "899a2e7268bdc9d5344e01a222e8d0ec3f58b7076c665a29354d61f9466d3aca",
   "canonical_title": "Strain-Induced Gap Modification in Black Phosphorus",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:09:27.160482+00:00"
+  "verified_at": "2026-12-09T06:09:27.160482+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2106.07447",
   "md_path": "streams/ai-solved-science/solved/2021-hubert-self-supervised-speech-representation-learning-by-masked-pred-arxiv-2106.07447.md",
-  "md_sha256": "1da68c5138368d269d6cf5004038d4d4379edd06444ccffd5db8cd70c40d388e",
+  "md_sha256": "9d761b6acd0352bfb95d2d8e53e1acb289b996c0be7e097eace45fa1860ff3b9",
   "source_sha256": "f3d22ed3d50491b92faf469923814bf8e49d0965cfe06a4949a745932e6bd080",
   "canonical_title": "HuBERT: Self-Supervised Speech Representation Learning by Masked Prediction of Hidden Units",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:56:04.276354+00:00"
+  "verified_at": "2026-12-09T01:56:04.276354+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

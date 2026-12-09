@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2168143240",
   "md_path": "streams/earth-climate/solved/2009-interpretation-of-organic-components-from-positive-matrix-factorizat-w2168143240.md",
-  "md_sha256": "819cb604810a0c6cc9699ce39f68a47e85c29b53c180572c675b5e43566bf77d",
+  "md_sha256": "4e776d5c0f6dd5d5cec423e94851db9cfeebb588ebcca12575259dbca801ef24",
   "source_sha256": "618b1a76f694f332e42bef5c8a962627ff256e5b7e41f25c9a4c93af7be1a757",
   "canonical_title": "Interpretation of organic components from Positive Matrix Factorization of aerosol mass spectrometric data",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:48:33.416071+00:00"
+  "verified_at": "2026-12-09T07:48:33.416071+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

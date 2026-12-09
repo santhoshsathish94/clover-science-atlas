@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4110979",
   "md_path": "streams/neuroscience/solved/2014-rest-and-stress-resistance-in-ageing-and-alzheimer-s-disease-pmc-4110979.md",
-  "md_sha256": "35d99734d391072e23709094553e97a76118458d657de69afa90dd73e0ba32f0",
+  "md_sha256": "d71bc29b2474654a20dbed5546a4469b3007c2eb0e2dc8d82a1a4eb565420e82",
   "source_sha256": "cf5cadbbb1fdc602731f196f201b1c80e893940dc3f97408511b1abf2c044aec",
   "canonical_title": "REST and stress resistance in ageing and Alzheimer\u2019s disease",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:46:22.940573+00:00"
+  "verified_at": "2026-12-09T06:46:22.940573+00:00",
+  "experimental_model": "animal_in_vivo"
 }

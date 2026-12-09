@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2994081359",
   "md_path": "streams/ai-solved-science/solved/2021-deep-double-descent-where-bigger-models-and-more-data-hurt-w2994081359.md",
-  "md_sha256": "ac217d6716f658a121382516d0050b466790a7444af6c811b49c22371c2fee35",
+  "md_sha256": "05e5b5ceb1f29ad86aadc45265842794a55d42cb34813f1611fea49565b88813",
   "source_sha256": "8b65888123722ad7f6079c548c2e18e40eae8fa69b0410f98fda0452c650b8c5",
   "canonical_title": "Deep double descent: where bigger models and more data hurt*",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:47:15.987657+00:00"
+  "verified_at": "2026-12-09T07:47:15.987657+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

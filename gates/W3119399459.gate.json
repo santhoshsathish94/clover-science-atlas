@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3119399459",
   "md_path": "streams/computer-science/solved/2021-the-cognitive-affective-model-of-immersive-learning-camil-a-theoreti-w3119399459.md",
-  "md_sha256": "3b81b372a1bfb6e495dd67234df6df34d21b70b0ec72e252a7557af28dec7040",
+  "md_sha256": "ee636ac7390f97e952eb1f6d9ee3c740260ba3b2bd0db3974cb87e21e51ac0e8",
   "source_sha256": "6f9ad12f7faa9ff5da208023dec546290960233fcbafeb255fe7907ae680e615",
   "canonical_title": "The Cognitive Affective Model of Immersive Learning (CAMIL): a Theoretical Research-Based Model of Learning in Immersive Virtual Reality",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:33:28.444965+00:00"
+  "verified_at": "2026-12-09T05:33:28.444965+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

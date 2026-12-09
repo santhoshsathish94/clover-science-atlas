@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7101242",
   "md_path": "streams/medicine/solved/2020-use-of-car-transduced-natural-killer-cells-in-cd19-positive-lymphoid-pmc-7101242.md",
-  "md_sha256": "848fe9d35c33d20812d4daaa5e1dd6a237d341ed727984c8d5ac6af1f0b2ff60",
+  "md_sha256": "e41b8c45df4971bfc2c60574511f81d787748c5d9b10694d00feb57ad390aab6",
   "source_sha256": "da59b2af9695f3fe008dbdb2e5dc94b63614057062178e43551b62f9d76b5919",
   "canonical_title": "Use of CAR-Transduced Natural Killer Cells in CD19-Positive Lymphoid Tumors",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:55:52.507699+00:00"
+  "verified_at": "2026-12-09T06:55:52.507699+00:00",
+  "experimental_model": "human_clinical"
 }

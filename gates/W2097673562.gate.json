@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2097673562",
   "md_path": "streams/mathematics/solved/2008-the-primes-contain-arbitrarily-long-arithmetic-progressions-w2097673562.md",
-  "md_sha256": "2b8f5d02bf3e7bdca7dae76bf348c69f18b72418977f32c13c162dffffc85f64",
+  "md_sha256": "4a6ad3d202cc9bcc97753b7cd6d69329ceafe6d08ea2432bef099ca860415128",
   "source_sha256": "80f05ca496fe615d0eb2ee4cd90ead204bd6289c8272914e72e7325092b386a5",
   "canonical_title": "The primes contain arbitrarily long arithmetic progressions",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:20:52.865698+00:00"
+  "verified_at": "2026-12-09T02:20:52.865698+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

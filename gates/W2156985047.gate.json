@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2156985047",
   "md_path": "streams/ai-solved-science/solved/2003-a-systematic-comparison-of-various-statistical-alignment-models-w2156985047.md",
-  "md_sha256": "797a8e3b862ffed80669c5bf0657e0c4155c6760bcceda12ea39d6a8794c61fd",
+  "md_sha256": "7260654c9671555a8ee037c6de6287334aa17bf13b2c23dc63d58906a0cd7268",
   "source_sha256": "6fcd8ee9fa7e287b464be5fac44a55d7242371a94195d1a8b420714d320f7ec5",
   "canonical_title": "A Systematic Comparison of Various Statistical Alignment Models",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:30:48.193824+00:00"
+  "verified_at": "2026-12-09T02:30:48.193824+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

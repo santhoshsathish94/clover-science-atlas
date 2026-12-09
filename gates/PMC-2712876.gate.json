@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2712876",
   "md_path": "streams/engineering/solved/2009-computationally-guided-photothermal-tumor-therapy-using-long-circula-pmc-2712876.md",
-  "md_sha256": "edd27a3c8f3768c960b434a015560406e311273de1201e64eebefc7f530cab05",
+  "md_sha256": "8000502bfbc1571f866c13888730217a58637118db06180ebab17c9e1b45465e",
   "source_sha256": "57de1354ec7ec90ea1a2d41d61ffe416e6229409786216f86d965f3f03a7aa8a",
   "canonical_title": "Computationally Guided Photothermal Tumor Therapy Using Long-Circulating Gold Nanorod Antennas",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:40:10.852535+00:00"
+  "verified_at": "2026-12-09T07:40:10.852535+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5988827",
   "md_path": "streams/materials/solved/2018-processing-and-properties-of-high-entropy-ultra-high-temperature-car-pmc-5988827.md",
-  "md_sha256": "9eb874ad4a457519f724cc9a4f67057b894f0801209cd62332abbbbd23284fb7",
+  "md_sha256": "da2ad24f267c2884c19e5540e0a23105e5746e052bd9c25e1356ac40f1e1f872",
   "source_sha256": "d5914fd4d9463d1444ec82707f1580fd0f22bb6b2716386fe28a1d63667c8a2b",
   "canonical_title": "Processing and Properties of High-Entropy Ultra-High Temperature Carbides",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:22:13.414159+00:00"
+  "verified_at": "2026-12-09T02:22:13.414159+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

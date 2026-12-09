@@ -69,7 +69,7 @@ class FleetCoordinator:
             cmd = [
                 "ssh", "-n", "-i", SSH_KEY, "-p", str(b["ssh_port"]),
                 "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes",
-                "-o", "ConnectTimeout=15", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/clover_cm_%h_%p", "-o", "ControlPersist=600", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3",
+                "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3",
                 "-N", "-L", f"127.0.0.1:{b['lb_local']}:127.0.0.1:8790",
                 f"root@{b['host']}",
             ]

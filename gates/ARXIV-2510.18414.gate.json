@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2510.18414",
   "md_path": "streams/mathematics/solved/2025-upper-bounds-for-digitwise-generating-functions-of-powers-of-two-a-p-arxiv-2510.18414.md",
-  "md_sha256": "50f2aa2e9ca7bf00fb153eeab2107dee2122c165f7540120cda4b76bc471c514",
+  "md_sha256": "0ef509b296c7166e26b7645532dd3de3b3fe56fe967376f8be7a7f94ffe64628",
   "source_sha256": "95d7172f8b63a1aa29bf5ed6edb7652d2b86e98e3525351a30c81824f883e28e",
   "canonical_title": "Upper Bounds for Digitwise Generating Functions of Powers of Two: A Problem and a Matrix Representation",
   "canonical_year": 2025,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:50:21.147404+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

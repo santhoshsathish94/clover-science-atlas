@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2206446",
   "md_path": "streams/medicine/solved/2007-acute-kidney-injury-network-report-of-an-initiative-to-improve-outco-pmc-2206446.md",
-  "md_sha256": "a0788b6e66b4eeffd83803885a01a282c014ee89fac0d70b3d8239568b164a14",
+  "md_sha256": "9d8a246e953ab879a0d48385e0afd32f0361d18aa04745d41b16b9af75261637",
   "source_sha256": "bd75d1686ebe7bb215387e95f74dde67da43943d8b1359c6aea6759eff64997e",
   "canonical_title": "Acute Kidney Injury Network: report of an initiative to improve outcomes in acute kidney injury",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:48:26.094221+00:00"
+  "verified_at": "2026-12-09T01:48:26.094221+00:00",
+  "experimental_model": "observational_or_computational"
 }

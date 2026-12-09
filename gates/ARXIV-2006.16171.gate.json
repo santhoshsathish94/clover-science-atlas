@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2006.16171",
   "md_path": "streams/ai-solved-science/solved/2020-building-rule-hierarchies-for-efficient-logical-rule-learning-from-k-arxiv-2006.16171.md",
-  "md_sha256": "3eac50338b68bde6bc3aa3452d986f56aa03ec14d7ed8486509282c2bba71c6f",
+  "md_sha256": "fe891b96ff132da2ce14f422edff303a2cbbbc07fac217db251fb9a27c571333",
   "source_sha256": "f8cf4028fc9b101b6758196a0e0e067d584603d28cbe357ff2a5bb5f94b94f67",
   "canonical_title": "Building Rule Hierarchies for Efficient Logical Rule Learning from Knowledge Graphs",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:25:08.271880+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

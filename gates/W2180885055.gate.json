@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2180885055",
   "md_path": "streams/ai-solved-science/solved/1986-explanation-based-generalization-a-unifying-view-w2180885055.md",
-  "md_sha256": "70711c00a3a920823871e1971134055ccfa1dfa804b3c39c7ddad4f9abd5cc90",
+  "md_sha256": "4eedcf9b263ee4b36cd0190cec8b7f86dae660d023656e97158407890061974e",
   "source_sha256": "5409f35442bd10832eeba42f8c0ad80fbc6fcd054b7e4597c37ce08a134965d7",
   "canonical_title": "Explanation-Based Generalization: A Unifying View",
   "canonical_year": 1986,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:11:09.132356+00:00"
+  "verified_at": "2026-12-09T02:11:09.132356+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

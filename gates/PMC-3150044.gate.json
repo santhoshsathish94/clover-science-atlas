@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3150044",
   "md_path": "streams/medicine/solved/2011-uchime-improves-sensitivity-and-speed-of-chimera-detection-pmc-3150044.md",
-  "md_sha256": "54146dfc483acf4390d350e8840fd3b2e3f45ea0e6255122673d366ac5dd75fc",
+  "md_sha256": "33ea191f95185eba69254412ab0a64c35a413e237aec0247164caeaf113d766c",
   "source_sha256": "eee51a7207c1645c4a1f6fac34d80f8e2942532b4844aa890c12c36118f706c9",
   "canonical_title": "UCHIME improves sensitivity and speed of chimera detection",
   "canonical_year": 2011,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:22:15.350804+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9999,
-  "fwci": 94.58
+  "fwci": 94.58,
+  "experimental_model": "observational_or_computational"
 }

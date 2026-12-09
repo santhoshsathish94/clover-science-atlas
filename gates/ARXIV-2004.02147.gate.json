@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2004.02147",
   "md_path": "streams/computer-science/solved/2021-bisenet-v2-bilateral-network-with-guided-aggregation-for-real-time-s-arxiv-2004.02147.md",
-  "md_sha256": "c580546c224d2efd4682689f52563349f7a5392f8343fe99a913dcd095d70ac0",
+  "md_sha256": "05ccd1e8e56f0b94733c408e3b968769935b49a0171f00ed1aec82c080448336",
   "source_sha256": "959067f9201fbbe1e1ed3e503e7b37c6f6173f4a9878689a7da29249de422640",
   "canonical_title": "BiSeNet V2: Bilateral Network with Guided Aggregation for Real-Time Semantic Segmentation",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:13:45.206140+00:00"
+  "verified_at": "2026-12-09T07:13:45.206140+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

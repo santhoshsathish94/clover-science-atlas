@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3480225",
   "md_path": "streams/neuroscience/solved/2012-genomic-analysis-of-reactive-astrogliosis-pmc-3480225.md",
-  "md_sha256": "aea82752bbad27323264943d6b93878da012b2eb6a8fcd26328cd0add38d9c5c",
+  "md_sha256": "b01f22c3322ba978d386d9e670f6dae98f568dfe0f7e0a853e66f433645d9261",
   "source_sha256": "3cb3fd86a6ba77a91e1970a8b3b2ea08a7f0f6afe24ce7e6adf3691803037330",
   "canonical_title": "Genomic Analysis of Reactive Astrogliosis",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:49:13.845580+00:00"
+  "verified_at": "2026-12-09T01:49:13.845580+00:00",
+  "experimental_model": "animal_in_vivo"
 }

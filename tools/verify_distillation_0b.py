@@ -94,6 +94,11 @@ def verify_distilled_markdown(md_text: str, source_spans: list[dict[str, Any]] |
             if not (op.get("dimension_preserving") is True and op.get("bijective") is True):
                 errors.append("change_of_representation_requires_dimension_preserving_and_bijective_true")
         if meta.get("distillation_status") != "trusted":
+            sec3_m = re.search(r"## 3\..*?(?=## 4\.)", body, re.DOTALL)
+            if sec3_m:
+                s3_nums = [int(x) for x in re.findall(r"\[s:(\d{3})\]", sec3_m.group(0))]
+                if s3_nums and max(s3_nums) <= 2:
+                    errors.append("findings_rely_only_on_intro_spans_s001_s002")
             if op.get("operator_class") == "problem_reduction_or_unified_interface":
                 if not (op.get("formal_reduction_or_ir") is True and len(str(op.get("target_problem_or_ir") or "").strip()) >= 6):
                     errors.append("problem_reduction_requires_formal_reduction_or_ir_true_and_target")

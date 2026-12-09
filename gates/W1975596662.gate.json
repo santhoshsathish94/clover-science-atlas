@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1975596662",
   "md_path": "streams/engineering/solved/2004-strongly-enhanced-current-densities-in-superconducting-coated-conduc-w1975596662.md",
-  "md_sha256": "103a95605bdda12562e47bc5f26639ac2ec48298735461caae8768bbb26bf004",
+  "md_sha256": "0959353f781044619d4024a30caa7e81e2933eef97473bea5d0c2b24602a53f4",
   "source_sha256": "6e18aad1b4231bfc3703bb2b276a20ba28edd2c6d270bc07ceaa4465c0609098",
   "canonical_title": "Strongly enhanced current densities in superconducting coated conductors of YBa2Cu3O7\u2013x + BaZrO3",
   "canonical_year": 2004,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:42.716849+00:00"
+  "verified_at": "2026-12-09T07:23:42.716849+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

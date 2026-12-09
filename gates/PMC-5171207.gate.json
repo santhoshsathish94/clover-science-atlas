@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5171207",
   "md_path": "streams/neuroscience/solved/2016-liking-wanting-and-the-incentive-sensitization-theory-of-addiction-pmc-5171207.md",
-  "md_sha256": "735d1fa74318d2132fb91a6cc30e08e69c4c01d3b9188d8c8c6ab3554e88182c",
+  "md_sha256": "dae4fdebeeae5d6b0256786e15e1b0f85f2313b7e2387ca47cf77858b6af30ae",
   "source_sha256": "a21ebc8aa519e44c2a92487f00685dbac009ad02736d97cc236d4455ecc63387",
   "canonical_title": "Liking, wanting, and the incentive-sensitization theory of addiction",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:54:25.811483+00:00"
+  "verified_at": "2026-12-09T05:54:25.811483+00:00",
+  "experimental_model": "observational_or_computational"
 }

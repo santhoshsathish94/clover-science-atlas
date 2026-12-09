@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0709.0281",
   "md_path": "streams/economics/solved/2008-detrended-cross-correlation-analysis-a-new-method-for-analyzing-two-arxiv-0709.0281.md",
-  "md_sha256": "dcda5c022742b64ecc5fafbac828cb9be4bfe26717c0692bc7698fd008e3273c",
+  "md_sha256": "c50287168c92d160189f14061d009814847d7f1589a9fff9870e08d819d2b0e1",
   "source_sha256": "5ac78e8b7c0235003f94a781fb8162e212e9b8d03d1a9cecdfb6f9fc9694e90c",
   "canonical_title": "Detrended Cross-Correlation Analysis: A New Method for Analyzing Two Nonstationary Time Series",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:31:14.463839+00:00"
+  "verified_at": "2026-12-09T07:31:14.463839+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

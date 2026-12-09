@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2840677",
   "md_path": "streams/chemistry/solved/2010-rapid-cu-free-click-chemistry-with-readily-synthesized-biarylazacycl-pmc-2840677.md",
-  "md_sha256": "fbf4a216b64302aaf15ebd4fcfbdc76f0cf33bbd8c51c4b05f783f80fb091b6f",
+  "md_sha256": "7af3c8f6b71e5d0d2ec5190ca6027d3d68180608d48bc46045ce8ab80a43021a",
   "source_sha256": "37dc97308639552d5be298942686c5d48172dfda1fed04ddd01537cdfec454e5",
   "canonical_title": "Rapid Cu-Free Click Chemistry with Readily Synthesized Biarylazacyclooctynones",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:55.171579+00:00"
+  "verified_at": "2026-12-09T07:23:55.171579+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

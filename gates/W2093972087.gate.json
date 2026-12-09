@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2093972087",
   "md_path": "streams/economics/solved/1996-what-does-monetary-policy-do-w2093972087.md",
-  "md_sha256": "3ec16c5bd3a766569f9be0063027fc82539c3f4a23ed7d16d770d68103c550c7",
+  "md_sha256": "a6338dafe7f707766c84e7d42718fe50f74f395d86b42eb8abd7eccc57174896",
   "source_sha256": "26223d742c2e2aad0be5997546485d149fd8dc60c869b299628b94828020d7f5",
   "canonical_title": "What Does Monetary Policy Do?",
   "canonical_year": 1996,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:59:32.719770+00:00"
+  "verified_at": "2026-12-09T06:59:32.719770+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

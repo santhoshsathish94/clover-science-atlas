@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2842089854",
   "md_path": "streams/mathematics/solved/2018-casadi-a-software-framework-for-nonlinear-optimization-and-optimal-c-w2842089854.md",
-  "md_sha256": "b426f2cddcbd780e359e4fb6dd60021bf23416724fa2f6f01b09543cfbdc2d1a",
+  "md_sha256": "4b4232ef6aa0d4b1e3ea4c81a5744c7a52cea3367a1fbb84124e02beff84cb87",
   "source_sha256": "d85b9c207ddffb4d4c8bfdd500f98e09266c7fb1f67eb74e8623c0d6af182ff4",
   "canonical_title": "CasADi: a software framework for nonlinear optimization and optimal control",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:04:12.391921+00:00"
+  "verified_at": "2026-12-09T02:04:12.391921+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

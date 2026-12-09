@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2911438693",
   "md_path": "streams/mathematics/solved/2019-best-practices-for-estimating-interpreting-and-presenting-nonlinear-w2911438693.md",
-  "md_sha256": "da6201971f1feb8fe567a54fc56b0db72d9a8785b913d004ea28c7ba1e1f0f42",
+  "md_sha256": "1483d187a801aac19ec411e4840adecd4fc0a91c16289f75a5e10840d0dcc2ab",
   "source_sha256": "305d897c2349c3cec150bb55448921433f75afe3aad5fbe2d43a47a49a85f4fb",
   "canonical_title": "Best Practices for Estimating, Interpreting, and Presenting Nonlinear Interaction Effects",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:33:18.139278+00:00"
+  "verified_at": "2026-12-09T07:33:18.139278+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

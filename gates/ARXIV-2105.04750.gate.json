@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2105.04750",
   "md_path": "streams/engineering/solved/2021-parameter-estimation-in-epidemic-spread-networks-using-limited-measu-arxiv-2105.04750.md",
-  "md_sha256": "b7b07322da1bf4202f450104bb33988a19d31765efc9191182a5f7306b3aff42",
+  "md_sha256": "349f1525e11482f99d01c172cdcaaf13655d070e8e27c0628b840109876ba807",
   "source_sha256": "120d12ea1e1697ecce3bef5a11d4f634c62ba5c4fffe6adf3b4593938e7ec0a6",
   "canonical_title": "Parameter Estimation in Epidemic Spread Networks Using Limited Measurements",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:56:35.768941+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

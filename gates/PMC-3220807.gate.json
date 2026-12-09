@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3220807",
   "md_path": "streams/economics/solved/2011-development-and-preliminary-testing-of-the-new-five-level-version-of-pmc-3220807.md",
-  "md_sha256": "52e4f0024af3b5b614b122058a304ceae1842cc2512c2e4396ba41dafea6073b",
+  "md_sha256": "c31f6e0aad05e48cd8531511ba8eb0b7b52eaa35ac699eef4e42b13a25f832df",
   "source_sha256": "4cc80a7aa98ad7443d84984baf97ed4f9c6ea590f6a92a6f0089e27fb7486a7b",
   "canonical_title": "Development and preliminary testing of the new five-level version of EQ-5D (EQ-5D-5L)",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:42:10.158630+00:00"
+  "verified_at": "2026-12-09T05:42:10.158630+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

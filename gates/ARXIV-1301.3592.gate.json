@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1301.3592",
   "md_path": "streams/engineering/solved/2015-deep-learning-for-detecting-robotic-grasps-arxiv-1301.3592.md",
-  "md_sha256": "416d5c70f968e6eb11d70fd538a102d086b11542859734cc99f1dcffc264e49f",
+  "md_sha256": "cf4cd168a3922eb16b4a751167ad17db53751b17ab464cbffea32cbbff2c8361",
   "source_sha256": "738cb871b90f7dad53e354be6f44591b3084652b1b476fa1512487ea464c8460",
   "canonical_title": "Deep learning for detecting robotic grasps",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:12:32.199753+00:00"
+  "verified_at": "2026-12-09T06:12:32.199753+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

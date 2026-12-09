@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6944509",
   "md_path": "streams/ai-solved-science/solved/2017-continual-learning-through-synaptic-intelligence-pmc-6944509.md",
-  "md_sha256": "1b62f00f276ce175501056710b3e298a1e442709718fed6df486e86058371968",
+  "md_sha256": "dc211f74a6a1e02eabd26b981f2f6e243304a71cd3a17a4b5d91ea007a87f2a5",
   "source_sha256": "b7820ce220205696d5f9dcf28cf4d64783adc4516753fa52f89a77ff07f94afd",
   "canonical_title": "Continual Learning Through Synaptic Intelligence",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:27:16.865783+00:00"
+  "verified_at": "2026-12-09T06:27:16.865783+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6784839",
   "md_path": "streams/medicine/solved/2019-cardiologist-level-arrhythmia-detection-and-classification-in-ambula-pmc-6784839.md",
-  "md_sha256": "863c22a7068e37dde6da80689cfc2c108709039089bccdf79df2a543952dace7",
+  "md_sha256": "a6c8ea3240878dd9f22be12fe80b628ee64ea78e1d77af28d47529eac0530369",
   "source_sha256": "98e059e030452de7b48b0f6bc5a15432f45828ea3052a893008754a2628944bf",
   "canonical_title": "Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using a deep neural network",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:08:33.208091+00:00"
+  "verified_at": "2026-12-09T06:08:33.208091+00:00",
+  "experimental_model": "observational_or_computational"
 }

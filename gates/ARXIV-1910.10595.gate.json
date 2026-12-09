@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1910.10595",
   "md_path": "streams/earth-climate/solved/2019-the-effect-of-turbulence-on-drifting-snow-sublimation-arxiv-1910.10595.md",
-  "md_sha256": "f3e533fe5df76cb20dd4a616e5d799f8a4e2b906aaf3ecd1a9e39dfc2c99ab53",
+  "md_sha256": "2032855dfd439fa13c117d6a6413e6d02b5d3da952148ec305760c2de1d0026c",
   "source_sha256": "c2ac8e31596eb10d0a569836ecb9f65538afccffd3f3287ec5b1ccc76921ef17",
   "canonical_title": "The effect of turbulence on drifting snow sublimation",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:20:21.549560+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

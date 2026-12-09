@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6156628",
   "md_path": "streams/earth-climate/solved/2018-global-estimates-of-mortality-associated-with-long-term-exposure-to-pmc-6156628.md",
-  "md_sha256": "4b0b904f310d49df808409f397e2957bed3a8a3dc6c179bb3d00b2dd75d0d8d7",
+  "md_sha256": "651ea917d1ed669da458d92663418f8c2953c27e1c4bf53bea83e7c036ddb921",
   "source_sha256": "9686edd7bd03a689a11a54124e70a71708aa24cbaa65e1e996f695abde134166",
   "canonical_title": "Global estimates of mortality associated with long-term exposure to outdoor fine particulate matter",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:27:04.291909+00:00"
+  "verified_at": "2026-12-09T05:27:04.291909+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

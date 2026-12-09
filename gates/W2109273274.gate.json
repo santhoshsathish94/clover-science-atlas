@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2109273274",
   "md_path": "streams/engineering/solved/1967-on-pole-assignment-in-multi-input-controllable-linear-systems-w2109273274.md",
-  "md_sha256": "9a9ae900fcbfc5987208007b6c1a1a543876ff7e6d6cb3826bd365145341d63d",
+  "md_sha256": "795d6df510200ad2ef6a1fd824b959ef0286094bf6dbea68ccd49fb88a48916b",
   "source_sha256": "da1bb205ab32d4de727efc8a55ecf1f756370a70459af861cd260a518ab981bf",
   "canonical_title": "On pole assignment in multi-input controllable linear systems",
   "canonical_year": 1967,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:57:21.240097+00:00"
+  "verified_at": "2026-12-09T07:57:21.240097+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

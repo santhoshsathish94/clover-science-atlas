@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1004.1228",
   "md_path": "streams/materials/solved/2010-facile-synthesis-of-high-quality-graphene-nanoribbons-arxiv-1004.1228.md",
-  "md_sha256": "898d1e128f065d0cb716b34e584115237553fae2f65911ac9fce8a22393f7160",
+  "md_sha256": "851bbd0e045ccf6a7eb8393deef913c2d961b769e34202b5c0dde57941b87071",
   "source_sha256": "3c42047b412b0344d176b4fb36a3f7112caa39bf2d965782d31bc3fb90f860e9",
   "canonical_title": "Facile synthesis of high-quality graphene nanoribbons",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:58:21.569360+00:00"
+  "verified_at": "2026-12-09T07:58:21.569360+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

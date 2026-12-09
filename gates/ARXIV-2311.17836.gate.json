@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2311.17836",
   "md_path": "streams/engineering/solved/2023-on-scaling-robust-feedback-control-and-state-estimation-problems-in-arxiv-2311.17836.md",
-  "md_sha256": "4c0ff2e869666a9abe302ab1c5b3d680de1bac9ba72148d30c7538cc9905a2df",
+  "md_sha256": "0362689a005b0c112c7c4b27e194f9db7300757ff29554a961ecf6f294e2b438",
   "source_sha256": "dde1c1ab62c67123425e04429be7dd7f3c057f87ac3dc71ab691df1a0a4c408f",
   "canonical_title": "On Scaling Robust Feedback Control and State Estimation Problems in Power Networks",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:51:21.279406+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

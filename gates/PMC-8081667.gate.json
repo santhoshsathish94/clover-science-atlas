@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8081667",
   "md_path": "streams/neuroscience/solved/2021-towards-complete-and-error-free-genome-assemblies-of-all-vertebrate-pmc-8081667.md",
-  "md_sha256": "cf8f43ce2b603904a59c1e161e589470b1bb7e702cd47e598e883c96d538ae20",
+  "md_sha256": "b22d23aac159ea1a9674ac053ddb856601f763957374129cf080ab9cc0343378",
   "source_sha256": "d90f729f14712369652816bbcbbca7f6dcddd9fc51a7feeeda36be47ebda466c",
   "canonical_title": "Towards complete and error-free genome assemblies of all vertebrate species",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:05:30.141377+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9998,
-  "fwci": 105.71
+  "fwci": 105.71,
+  "experimental_model": "observational_or_computational"
 }

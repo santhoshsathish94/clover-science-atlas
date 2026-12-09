@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6023085",
   "md_path": "streams/chemistry/solved/2018-determination-of-the-electrochemical-area-of-screen-printed-electroc-pmc-6023085.md",
-  "md_sha256": "56279fb1292bc54b894ce5848b882cfdfda06e1a75886419e62a6a6b6b6aa9fb",
+  "md_sha256": "823d05e2a35f355fe3bb78283de387278997a1af957d623ed739416dc3a7e817",
   "source_sha256": "bb8579b3cdd92b9b42005124851432f2832297eb1eb28f00b7c9ecdce4308dc6",
   "canonical_title": "Determination of the Electrochemical Area of Screen-Printed Electrochemical Sensing Platforms",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:24:55.446080+00:00"
+  "verified_at": "2026-12-09T07:24:55.446080+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

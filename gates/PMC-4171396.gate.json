@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4171396",
   "md_path": "streams/neuroscience/solved/2014-distinct-tau-prion-strains-propagate-in-cells-and-mice-and-define-di-pmc-4171396.md",
-  "md_sha256": "97ab4bb6de9f72a1611c5458dd82b688149a0722d8151971d4eed3a9fc756f49",
+  "md_sha256": "9358bb74f9b2630fd7ce860caa227b8b0695839124e6a8514fe963e3b39e98e0",
   "source_sha256": "dd1bef51d65f0fb064ab0c37aae9a997f37f5ee4abf0fc7e999767dfd3cc7cd6",
   "canonical_title": "Distinct Tau Prion Strains Propagate in Cells and Mice and Define Different Tauopathies",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:55:23.858658+00:00"
+  "verified_at": "2026-12-09T05:55:23.858658+00:00",
+  "experimental_model": "animal_in_vivo"
 }

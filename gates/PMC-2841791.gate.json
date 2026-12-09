@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2841791",
   "md_path": "streams/medicine/solved/2010-the-origin-and-pathogenesis-of-epithelial-ovarian-cancer-a-proposed-pmc-2841791.md",
-  "md_sha256": "c9461aa4d926e7670191794821c1f82a06279d6490a968f0662713f6ee3befe3",
+  "md_sha256": "c5e7024332240275388344759215fed49239a34368b9665d26026a3d24311dae",
   "source_sha256": "600dda0ccbfdc01cf5c092f4cd5e3bbc3c2e0e5ed7a7b9be4a058e3c5006f9a8",
   "canonical_title": "The Origin and Pathogenesis of Epithelial Ovarian Cancer: A Proposed Unifying Theory",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:33:19.493112+00:00"
+  "verified_at": "2026-12-09T07:33:19.493112+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7334197",
   "md_path": "streams/biology-genetics/solved/2020-the-mutational-constraint-spectrum-quantified-from-variation-in-141-pmc-7334197.md",
-  "md_sha256": "14fa2564dd30d0b7947736a8e62937811eaa6207d6e8bb5482eabbf6f1d24e59",
+  "md_sha256": "5907e15144b99ad8a169e9d72fd591b8b0e229478ab7733ad7f452fb60c30b7e",
   "source_sha256": "bdfa3b8035efc2b48c609123a632b1df90ee5e482387e1d659f1264783b49f85",
   "canonical_title": "The mutational constraint spectrum quantified from variation in 141,456 humans",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:48:14.804766+00:00"
+  "verified_at": "2026-12-09T01:48:14.804766+00:00",
+  "experimental_model": "observational_or_computational"
 }

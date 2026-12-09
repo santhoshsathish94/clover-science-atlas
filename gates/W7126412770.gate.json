@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W7126412770",
   "md_path": "streams/earth-climate/solved/2026-insights-into-evolution-of-rockfalls-on-a-high-steep-slope-using-uav-w7126412770.md",
-  "md_sha256": "cac22677848b181298337cca57e036f2de2192fe56c7571dd63a99bbc588b2fe",
+  "md_sha256": "a2ec3b4dafee84369ee3761195297ef2ab0bf1a466cf85c459a88eef29c99e0f",
   "source_sha256": "0896c09820d0a86275c778f8e5ecda49cbc6b1bf95895bae55d64684925d14e4",
   "canonical_title": "Insights into evolution of rockfalls on a high-steep slope using UAV photogrammetry and cone complementary-based 3D-DDA",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:23:50.812985+00:00"
+  "verified_at": "2026-12-09T06:23:50.812985+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

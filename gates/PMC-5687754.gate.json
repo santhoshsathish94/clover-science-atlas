@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5687754",
   "md_path": "streams/biology-genetics/solved/2017-mixomics-an-r-package-for-omics-feature-selection-and-multiple-data-pmc-5687754.md",
-  "md_sha256": "d4173042b20bf9ab5f3f8e31cd3e3715708a4a3b3b6b21cdfba960a7f5691160",
+  "md_sha256": "8655ec11375e7fc212981a6fe736abea0893244b796fb902e904a2034d8f77ca",
   "source_sha256": "e7215104bd699a8bfb19119e1ff9c2fd8d1bceda0e633dcfafa07f66fa1c1c09",
   "canonical_title": "mixOmics: An R package for \u2018omics feature selection and multiple data integration",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:34:14.604760+00:00"
+  "verified_at": "2026-12-09T07:34:14.604760+00:00",
+  "experimental_model": "observational_or_computational"
 }

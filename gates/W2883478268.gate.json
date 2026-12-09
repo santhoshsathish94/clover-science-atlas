@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2883478268",
   "md_path": "streams/earth-climate/solved/2009-etopo1-arc-minute-global-relief-model-procedures-data-sources-and-an-w2883478268.md",
-  "md_sha256": "b88126aae38a622f3cdb445383e4d387174f64c3385c90f5d035d8ba6b17ff2d",
+  "md_sha256": "fb237dc091b4cd4d7af5a6d3257e168b73b586b490dd8ad861beba3c711f094c",
   "source_sha256": "632417f663e4a9b1ed92ca75cdea740c956264e3c7266b646f97bfcb8e3fad6c",
   "canonical_title": "ETOPO1 arc-minute global relief model : procedures, data sources and analysis",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:35:48.915232+00:00"
+  "verified_at": "2026-12-09T04:35:48.915232+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

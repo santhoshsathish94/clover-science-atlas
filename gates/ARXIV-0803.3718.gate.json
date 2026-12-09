@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0803.3718",
   "md_path": "streams/materials/solved/2008-fine-structure-constant-defines-visual-transparency-of-graphene-arxiv-0803.3718.md",
-  "md_sha256": "8b9fc2305b2c4f7470925202dc4e5e89c024a1616324c32bc081faf5f25d1b98",
+  "md_sha256": "4a3c818149513f29ce260a97ed19908cd3522a27a47a4dd648994c143fc0366e",
   "source_sha256": "c1d8021db27886ce16235871a924e6a5c9c6daeb18b4835024bca85f29c54a5a",
   "canonical_title": "Fine Structure Constant Defines Visual Transparency of Graphene",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:09:27.652406+00:00"
+  "verified_at": "2026-12-09T03:09:27.652406+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

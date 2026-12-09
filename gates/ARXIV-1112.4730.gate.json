@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1112.4730",
   "md_path": "streams/materials/solved/2012-hybrid-graphene-quantum-dot-phototransistors-with-ultrahigh-gain-arxiv-1112.4730.md",
-  "md_sha256": "e90e7078c8aa59c83db541332f32eb1a42030e99dec312d0f50d14566b02736e",
+  "md_sha256": "7671a3ba99403ac2baee7237b714daec1450f790534675a4158b33056daca230",
   "source_sha256": "2166316e2ece670a7cb06be20cced895b420e3cd637627c7367e6189e6e797f2",
   "canonical_title": "Hybrid graphene\u2013quantum dot phototransistors with ultrahigh gain",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:14:24.109716+00:00"
+  "verified_at": "2026-12-09T07:14:24.109716+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

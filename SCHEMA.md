@@ -23,3 +23,5 @@ Single machine-readable source of truth: [`schema.json`](./schema.json). All ver
 - Every factual sentence from the paper MUST carry `[s:NNN]` resolving to `/mnt/nvme1/atlas-sources/items/<id>.json`.
 - Constructed toy examples or algebraic checks in `## 5.` MUST carry `[d:check_id]` accompanied by an executable ````python\n# [d:check_id]\n...```` block using `numpy` or `sympy` with `assert` statements executed deterministically by `verify_trusted_gate.py`.
 - Structured agent outputs MUST use **YAML literal block scalars (`|`)**, never raw JSON with unescaped LaTeX backslashes.
+
+- Additional precision epistemic statuses: `preclinical_in_vivo`, `in_vitro_or_cellular`; additional operator classes: `catalytic_or_intermediate_relay`, `precision_instrumentation_or_calibration`.

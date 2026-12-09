@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2412.04802",
   "md_path": "streams/engineering/solved/2026-unsupervised-hyperspectral-image-super-resolution-via-self-supervise-arxiv-2412.04802.md",
-  "md_sha256": "4d6338dd3af2746afee5d691ecc66f044164e5e936a40c81837616657dcca24b",
+  "md_sha256": "f14296768c85d077963ab078f4283789e3290a393d790674b1fd6fa4ffa6cf59",
   "source_sha256": "3cd3d8a942bc0d5f09e65b42f228e485af11b71480837f7ccb17ffabca72c3a4",
   "canonical_title": "Unsupervised Hyperspectral Image Super-Resolution via Self-Supervised Modality Decoupling",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:18:40.468161+00:00"
+  "verified_at": "2026-12-09T02:18:40.468161+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

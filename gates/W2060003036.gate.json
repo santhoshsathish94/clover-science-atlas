@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2060003036",
   "md_path": "streams/physics/solved/1997-a-universal-density-profile-from-hierarchical-clustering-w2060003036.md",
-  "md_sha256": "9e44ad61c6b93c25f0a1fa1e877437b3d518a18a19af9dcdaed33b8a5eba5542",
+  "md_sha256": "7f5c7d73f7d630a5b0b77065a71b497f1f2732eeee7ddcb20616e74afd9a8e89",
   "source_sha256": "72336b9252c98c68b007d56ed1a4a1c60eaae1936128db49bc514f73a1d6f6f2",
   "canonical_title": "A Universal Density Profile from Hierarchical Clustering",
   "canonical_year": 1997,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:08:42.569685+00:00"
+  "verified_at": "2026-12-09T02:08:42.569685+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

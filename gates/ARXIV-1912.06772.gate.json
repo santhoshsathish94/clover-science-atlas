@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1912.06772",
   "md_path": "streams/physics/solved/2019-twisting-optomechanical-cavity-arxiv-1912.06772.md",
-  "md_sha256": "51d3dd91aa301a7dbaeb0b4263ef088d92beaa442704654ba8203b15830faec2",
+  "md_sha256": "ff0c0407fc36a5a1352775ebd7e4bea87c982e835fc500990380d9a553a0202c",
   "source_sha256": "576dbd5eaac59cec3338ab6d007ab516b2a59e9cba03013fbab04e3d1056e2dd",
   "canonical_title": "Twisting Optomechanical Cavity",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:27:52.275336+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

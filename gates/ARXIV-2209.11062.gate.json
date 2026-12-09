@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2209.11062",
   "md_path": "streams/mathematics/solved/2023-symmetry-tfts-for-non-invertible-defects-arxiv-2209.11062.md",
-  "md_sha256": "13e9c32bec20e026ee5c61e629c9560d7a7c05f0801effbf9e7f13257edc81de",
+  "md_sha256": "e04d2c8186ce184ecc3aefbdf4cbf8f96f42e7d5399ba24bfadf284a40af98e8",
   "source_sha256": "2d90d91d05bbd58e7119bd19cbc53316d11af44fcb7a98502d16a7fea441dbed",
   "canonical_title": "Symmetry TFTs for Non-invertible Defects",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:18:23.512224+00:00"
+  "verified_at": "2026-12-09T02:18:23.512224+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

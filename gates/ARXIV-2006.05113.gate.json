@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2006.05113",
   "md_path": "streams/neuroscience/solved/2020-human-brain-activity-for-machine-attention-arxiv-2006.05113.md",
-  "md_sha256": "eaa49c4bc2f781542aa7097d2917ad8e13912dab359d4ec2f813147bcc312373",
+  "md_sha256": "9b8ee0019d3e564d2a7bb8530c217a79d639f65c8e11308818b3cb3e5650f405",
   "source_sha256": "64f83b60b7c832fc1220a9d52d59f1c95c3348ab9ae3345e6578f91e19026f69",
   "canonical_title": "Human brain activity for machine attention",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:48:58.052262+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "observational_or_computational"
 }

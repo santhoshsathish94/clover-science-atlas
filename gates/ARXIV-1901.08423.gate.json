@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1901.08423",
   "md_path": "streams/mathematics/solved/2019-sharp-upper-bounds-for-fractional-moments-of-the-riemann-zeta-functi-arxiv-1901.08423.md",
-  "md_sha256": "96078910b1892c63cf6267ef83ff0ff9ed7e1f434ce773a0e050fc47be7eaf8f",
+  "md_sha256": "03e4db54b36da95920db3841308d956fe82bc1db01b8cf040e176431f81a62fe",
   "source_sha256": "d66da397b22ffb820fcf529e69b33c335ff7356b493df1bb1c6256d3e3b8e711",
   "canonical_title": "Sharp upper bounds for fractional moments of the Riemann zeta function",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:25:50.901751+00:00"
+  "verified_at": "2026-12-09T06:25:50.901751+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

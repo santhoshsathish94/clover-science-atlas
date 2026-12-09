@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1204.4046",
   "md_path": "streams/biology-genetics/solved/2012-nonspecific-protein-dna-binding-is-widespread-in-the-yeast-genome-arxiv-1204.4046.md",
-  "md_sha256": "fd7acf9cd19e1dab8d6e7993e7b8a48fb7be20b188f658138718be98635c1747",
+  "md_sha256": "3ff69b562eadfe231b5672a4d059900ce3230ae2b7160c45122adfec416417ba",
   "source_sha256": "6fa3525bcb0de12cef81b96e386f36cc0e29b49de94c16b222b685a672d94fed",
   "canonical_title": "Nonspecific Protein-DNA Binding Is Widespread in the Yeast Genome",
   "canonical_year": 2012,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:38:12.338948+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "observational_or_computational"
 }

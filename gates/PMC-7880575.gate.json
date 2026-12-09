@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7880575",
   "md_path": "streams/chemistry/solved/2021-proton-coupled-electron-transfer-guidelines-fair-and-square-pmc-7880575.md",
-  "md_sha256": "d2c73f8079305e5dbbe13042106fd95b84e4f22be63df776442b64905cb86df4",
+  "md_sha256": "678a8f08df8129290ce9df837e9759b05cd38b0ea1f87adf886e2c3e8f3e1d7d",
   "source_sha256": "7cde4f62c44315122ff6d7da66e27edcc4d3a4d0aeedb62283e3867682760c1a",
   "canonical_title": "Proton-Coupled Electron Transfer Guidelines, Fair and Square",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:38:23.721111+00:00"
+  "verified_at": "2026-12-09T05:38:23.721111+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

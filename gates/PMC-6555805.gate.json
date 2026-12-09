@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6555805",
   "md_path": "streams/engineering/solved/2019-over-16-efficiency-organic-photovoltaic-cells-enabled-by-a-chlorinat-pmc-6555805.md",
-  "md_sha256": "761672b124675c23f0fd9aad9d674a1d1ff8c40ae53d07db8034b004e4d9588f",
+  "md_sha256": "e0e80f0aab8a53994dd6bad0651e1bfe586b11345af3a2cedcdbd9b274691702",
   "source_sha256": "91d62a278384959d961304d3eb83ea17458526f179dfbd9913ab7bb4b5bb3273",
   "canonical_title": "Over 16% efficiency organic photovoltaic cells enabled by a chlorinated acceptor with increased open-circuit voltages",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:50:21.965383+00:00"
+  "verified_at": "2026-12-09T05:50:21.965383+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

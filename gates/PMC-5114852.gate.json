@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5114852",
   "md_path": "streams/chemistry/solved/2016-native-functionality-in-triple-catalytic-cross-coupling-sp-3-c-h-bon-pmc-5114852.md",
-  "md_sha256": "18cb314e9dd240c2915632677bb7309c57c57681db512451ad239bca63baf0b9",
+  "md_sha256": "b31b97d6d62addcc911d4170d6a5b1a5b348bbe190610971ffa745252c790de4",
   "source_sha256": "a5428d0f6c578c53e44a1849d6295c57d6b9ac9133f294d3bb212ade44afef1e",
   "canonical_title": "Native functionality in triple catalytic cross-coupling: sp 3 C\u2013H bonds as latent nucleophiles",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:48:15.230934+00:00"
+  "verified_at": "2026-12-09T06:48:15.230934+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

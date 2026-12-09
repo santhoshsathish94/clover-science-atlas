@@ -68,14 +68,14 @@ class FleetManager:
             host, sport, lbase = b["host"], b["ssh_port"], b["local_port_base"]
             try:
                 _raw_gk = subprocess.check_output(
-                    ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=15", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/clover_cm_%h_%p", "-o", "ControlPersist=600", f"root@{host}", "cat /workspace/gw_key 2>/dev/null || true"],
+                    ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=15", f"root@{host}", "cat /workspace/gw_key 2>/dev/null || true"],
                     text=True,
                 ).strip().splitlines()
                 gw_key = next((ln.strip() for ln in reversed(_raw_gk) if re.fullmatch(r"[0-9a-fA-F]{16,128}", ln.strip())), "")
             except Exception:
                 gw_key = ""
             subprocess.run(["pkill", "-f", f"127.0.0.1:{lbase}:127.0.0.1:8791"], check=False)
-            fwd_args = ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-o", "ConnectTimeout=15", "-o", "ControlMaster=auto", "-o", "ControlPath=/tmp/clover_cm_%h_%p", "-o", "ControlPersist=600", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3", "-N"]
+            fwd_args = ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ExitOnForwardFailure=yes", "-o", "ConnectTimeout=15", "-o", "ServerAliveInterval=15", "-o", "ServerAliveCountMax=3", "-N"]
             for g in range(4):
                 fwd_args.extend(["-L", f"127.0.0.1:{lbase + g}:127.0.0.1:{8791 + g}"])
             fwd_args.append(f"root@{host}")

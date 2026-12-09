@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3218662",
   "md_path": "streams/biology-genetics/solved/2010-differential-expression-analysis-for-sequence-count-data-pmc-3218662.md",
-  "md_sha256": "9c52f652c1888f8af5201c3dc7db7e0488b3a68c1b59900715357cb970c06129",
+  "md_sha256": "21a0c6e4379763afc5dead873cb1c48506d5346575f8dd89b62922474defad1a",
   "source_sha256": "6e80a6eaa91efc5b156432d7ca9c289c20ffc4318d00fea07158e471e9b42a3a",
   "canonical_title": "Differential expression analysis for sequence count data",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:27:34.661258+00:00"
+  "verified_at": "2026-12-09T05:27:34.661258+00:00",
+  "experimental_model": "observational_or_computational"
 }

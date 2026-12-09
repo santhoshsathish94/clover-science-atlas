@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2061504687",
   "md_path": "streams/ai-solved-science/solved/1999-decision-theoretic-planning-structural-assumptions-and-computational-w2061504687.md",
-  "md_sha256": "c2e5e6f2f1971eabbac145888265aedcd2461dfc9295e6440c695f4272b0f8f4",
+  "md_sha256": "fba091cbf50cdc76927d823d46e8d2955e0c7cfac3eae4853e9f8dc1ec2a4217",
   "source_sha256": "284e5459c93d1abe7b9d61782f04709425f5c5cc5fb5b67206fc95ce63db505d",
   "canonical_title": "Decision-Theoretic Planning: Structural Assumptions and Computational Leverage",
   "canonical_year": 1999,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:11:25.464838+00:00"
+  "verified_at": "2026-12-09T07:11:25.464838+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

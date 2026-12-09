@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2012329067",
   "md_path": "streams/computer-science/solved/1981-the-ellipsoid-method-and-its-consequences-in-combinatorial-optimizat-w2012329067.md",
-  "md_sha256": "1a035420789bb48ac24acdc00048146d0a3d170ed73eab122eecc6d65631d2fb",
+  "md_sha256": "1e13c13e1db4f8a9568e93da93597674299f89ba480fd43934d2b44f5aafbc93",
   "source_sha256": "401ebe2704c84952fc22abd927da867308e8bf7286484e91023f7fd81920dc20",
   "canonical_title": "The ellipsoid method and its consequences in combinatorial optimization",
   "canonical_year": 1981,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:37:51.008337+00:00"
+  "verified_at": "2026-12-09T04:37:51.008337+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

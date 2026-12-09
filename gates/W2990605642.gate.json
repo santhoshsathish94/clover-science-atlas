@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2990605642",
   "md_path": "streams/engineering/solved/2019-a-laser-engraved-wearable-sensor-for-sensitive-detection-of-uric-aci-w2990605642.md",
-  "md_sha256": "e8439510fcf603f987ec5abe42fbf32266d75105f6cc6138448fbfbab8af0edb",
+  "md_sha256": "32cb86fe4bb13e53133ba225c4a3992fc197258738e464573579ab3186e1f53f",
   "source_sha256": "3d3e621f44ef0aaab27ecd317470920185524462993e8779cf27b183e57a1940",
   "canonical_title": "A laser-engraved wearable sensor for sensitive detection of uric acid and tyrosine in sweat",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:44:16.674578+00:00"
+  "verified_at": "2026-12-09T03:44:16.674578+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

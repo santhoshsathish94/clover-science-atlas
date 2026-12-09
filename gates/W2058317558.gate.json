@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2058317558",
   "md_path": "streams/neuroscience/solved/1974-effects-of-noise-letters-upon-the-identification-of-a-target-letter-w2058317558.md",
-  "md_sha256": "6252ed62f31015d690c66c2702d918e63caeb5130fe27326bce1ae3aa657aaa0",
+  "md_sha256": "b30bba624c2422eb53550aff4242947f309e6ee09de47fa6472bc61abba4da1e",
   "source_sha256": "3a4eb814eb97059b7bc264939f66c33a2d51de821cbc0c3d6c41fc14849e85d6",
   "canonical_title": "Effects of noise letters upon the identification of a target letter in a nonsearch task",
   "canonical_year": 1974,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:33:30.762935+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9786,
-  "fwci": 5.84
+  "fwci": 5.84,
+  "experimental_model": "observational_or_computational"
 }

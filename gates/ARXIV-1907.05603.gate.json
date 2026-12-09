@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1907.05603",
   "md_path": "streams/mathematics/solved/2019-eigenvalues-of-the-non-backtracking-operator-detached-from-the-bulk-arxiv-1907.05603.md",
-  "md_sha256": "2dcc9de6834e62c327c10fc39be3c89caab629b8d39b41114860bb6a2f8ddb2b",
+  "md_sha256": "dc16558cb79cce040dff41c87b6fc21e43917c84aca5fdaadd4a7ba61e5ae175",
   "source_sha256": "d8da0eccce3b8fd870e08035f68ee7088f2e464c790f8d36d5fd40164e834fdb",
   "canonical_title": "Eigenvalues of the non-backtracking operator detached from the bulk",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:30:57.490399+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

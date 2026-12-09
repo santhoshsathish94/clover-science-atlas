@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6323926",
   "md_path": "streams/chemistry/solved/2018-iprox-an-integrated-proteome-resource-pmc-6323926.md",
-  "md_sha256": "eb02ceeeb5e432f342b3f5d28ee349cf113c3d993c6b420150f8b7c6f6cb496c",
+  "md_sha256": "53a1e83b46a5e923dac3bc0b0339c4cafd9f59ee51c390139ce3bf895345989d",
   "source_sha256": "f7ddab15692f818bec4be439f8a9e5ae6ae624891aaf0eefecadcf1cd61c7f59",
   "canonical_title": "iProX: an integrated proteome resource",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:12:40.700665+00:00"
+  "verified_at": "2026-12-09T06:12:40.700665+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

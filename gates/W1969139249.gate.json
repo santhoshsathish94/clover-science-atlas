@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1969139249",
   "md_path": "streams/earth-climate/solved/1993-putting-things-in-even-better-order-the-advantages-of-canonical-corr-w1969139249.md",
-  "md_sha256": "743bab81c2cdda5fad91790ac4e2fdb727fd6cd672358419a25f13b9ff898172",
+  "md_sha256": "fec7c83e0e7fc8c666c1aec26aa59363c15d55457a2f9d5f63eb6f7829db0bc8",
   "source_sha256": "d3b8cd4527164eee29cda9c32bc71b8423333f6e834519441892918fb082c9ba",
   "canonical_title": "Putting Things in Even Better Order: The Advantages of Canonical Correspondence Analysis",
   "canonical_year": 1993,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:20:11.381886+00:00"
+  "verified_at": "2026-12-09T06:20:11.381886+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

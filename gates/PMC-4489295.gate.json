@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4489295",
   "md_path": "streams/computer-science/solved/2015-clustvis-a-web-tool-for-visualizing-clustering-of-multivariate-data-pmc-4489295.md",
-  "md_sha256": "4443756b7b1ac89ceb64d5efc1f8d7e822be5a3dbb641d777f0e3413f0760bc1",
+  "md_sha256": "0e9d4dc50ad291378bf790af03cac14e3208c7ca25b3cb440781e8de793a1778",
   "source_sha256": "de3977a943fc012664c903312b59ad988682ea3a9e1f74751e1d3618423330d7",
   "canonical_title": "ClustVis: a web tool for visualizing clustering of multivariate data using Principal Component Analysis and heatmap",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:39:55.700745+00:00"
+  "verified_at": "2026-12-09T06:39:55.700745+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

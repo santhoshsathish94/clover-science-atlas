@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2106963750",
   "md_path": "streams/earth-climate/solved/2010-historical-1850-2000-gridded-anthropogenic-and-biomass-burning-emiss-w2106963750.md",
-  "md_sha256": "d22f7a5c33b8b00ae13e45e5a25e4d9bd25ffa95e198e04e24f3698cead82b17",
+  "md_sha256": "f891c6e4aad9640467ca16585e06597669442f4b3d0178cc3f88bb41bdf256e5",
   "source_sha256": "c9d12cc2edae1654a649f5b4a1e59212d324fa0b7b05003cb9de1d81b6585428",
   "canonical_title": "Historical (1850\u20132000) gridded anthropogenic and biomass burning emissions of reactive gases and aerosols: methodology and application",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:31:05.887330+00:00"
+  "verified_at": "2026-12-09T04:31:05.887330+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

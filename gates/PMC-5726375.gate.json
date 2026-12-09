@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5726375",
   "md_path": "streams/earth-climate/solved/2017-bedmachine-v3-complete-bed-topography-and-ocean-bathymetry-mapping-o-pmc-5726375.md",
-  "md_sha256": "638ac99c5d0e2b40c1ef79d90465ca3bc1f8c8e170554960d5b2a3f081dd8313",
+  "md_sha256": "2c87d157731cb12075c85000b76c128cb94378b228a797b109aa897fa2f81516",
   "source_sha256": "a19e7832ed7a27d4fb35ed4323a087d6390154f85e4d39f15ecc5ec38ca93d1e",
   "canonical_title": "BedMachine v3: Complete Bed Topography and Ocean Bathymetry Mapping of Greenland From Multibeam Echo Sounding Combined With Mass Conservation",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:42:30.189872+00:00"
+  "verified_at": "2026-12-09T03:42:30.189872+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4051631",
   "md_path": "streams/computer-science/solved/2014-forceatlas2-a-continuous-graph-layout-algorithm-for-handy-network-vi-pmc-4051631.md",
-  "md_sha256": "6117625b02c78b463000247d67cd8cb7066737426269809ee36e7687a967e7ef",
+  "md_sha256": "b0af1e91da0056d10d2a5b8aa394b6b2f1a1d756f6dc2ff983bcea2ae044cd48",
   "source_sha256": "4c13a8c334ac2850cbc5885daa6436133edb89d6a261004dce4c6b2ec7a637ad",
   "canonical_title": "ForceAtlas2, a Continuous Graph Layout Algorithm for Handy Network Visualization Designed for the Gephi Software",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:27:57.027822+00:00"
+  "verified_at": "2026-12-09T02:27:57.027822+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

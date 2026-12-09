@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-1716718",
   "md_path": "streams/biology-genetics/solved/2006-ncbi-reference-sequences-refseq-a-curated-non-redundant-sequence-dat-pmc-1716718.md",
-  "md_sha256": "b76dd3f34e64f4e3f8280afe5a2d0024b06c6b5972bfe30b6445170cf3ae682e",
+  "md_sha256": "90381d74191fa1811b82b47f7439c0580b8e099daeeeb2c494004785a68eb6ac",
   "source_sha256": "8bd3877d0e12d86579bbb48734e0d0f8d647a4f9cbc569825bce2c6cb8ba742e",
   "canonical_title": "NCBI reference sequences (RefSeq): a curated non-redundant sequence database of genomes, transcripts and proteins",
   "canonical_year": 2006,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:26:59.992841+00:00"
+  "verified_at": "2026-12-09T07:26:59.992841+00:00",
+  "experimental_model": "observational_or_computational"
 }

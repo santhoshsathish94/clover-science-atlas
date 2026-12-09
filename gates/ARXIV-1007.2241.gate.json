@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1007.2241",
   "md_path": "streams/physics/solved/2010-new-parton-distributions-for-collider-physics-arxiv-1007.2241.md",
-  "md_sha256": "067a695f4b8a18ca551a41808b79c4b5b4c44ef1c0f4cb788acdf7f4be11eaf2",
+  "md_sha256": "2abf1f8b4246ebc60a062487220542765a441ebfdfcc7003a3a1d78959d951cf",
   "source_sha256": "3d97204b52f2e3754bde9de19258ab5362786b6a7a16cf66a9383e23a5f890f6",
   "canonical_title": "New parton distributions for collider physics",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:28:00.129931+00:00"
+  "verified_at": "2026-12-09T02:28:00.129931+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

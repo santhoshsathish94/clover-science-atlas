@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1909.03244",
   "md_path": "streams/earth-climate/solved/2019-shape-and-size-of-large-scale-vortices-a-generic-fluid-pattern-in-ge-arxiv-1909.03244.md",
-  "md_sha256": "76e7713fdf8caac242b88958ec40be2802030dbf02de8d67e1325a279ab7b907",
+  "md_sha256": "ed4a12dc1cd88e1d175b02b6a137844155e8eba11d5b8359b7f69e6b3e5d24c2",
   "source_sha256": "fc754b2eb236dcc84a098cbdaf641d30ef0cf50e84fa2b9c43021a8a060fbfae",
   "canonical_title": "Shape and size of large-scale vortices: A generic fluid pattern in geophysical fluid dynamics",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:11:35.979393+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

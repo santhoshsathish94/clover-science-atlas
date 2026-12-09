@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2201.10529",
   "md_path": "streams/engineering/solved/2022-epidemic-population-games-and-evolutionary-dynamics-arxiv-2201.10529.md",
-  "md_sha256": "92b6c14137178a005692da03f2e13d14c31673a21ce9456cce647c6fa521b352",
+  "md_sha256": "de56482010cffe201cdc967e594b3b29935e2f5dc910e5794f78c3d4de9621b3",
   "source_sha256": "d8c705f8d93a58f595a9fd7e3825c63eaa1041ceb0ee662df5862c1dba73a009",
   "canonical_title": "Epidemic Population Games And Evolutionary Dynamics",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:22:56.847121+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

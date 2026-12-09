@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1994671833",
   "md_path": "streams/physics/solved/2003-stellar-population-synthesis-at-the-resolution-of-2003-w1994671833.md",
-  "md_sha256": "0adde1738555bac055901280f73907c14722b9520444e82d798ad1ee4fe79469",
+  "md_sha256": "49353833ef67a29c8df0bfe772e10fbb14d8b2e6f69bc1849cf063248a2d1951",
   "source_sha256": "41154435d0b485271ce4f4abf0e892883a71bec49b222688a7ae5eef764da283",
   "canonical_title": "Stellar population synthesis at the resolution of 2003",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:46:57.164228+00:00"
+  "verified_at": "2026-12-09T05:46:57.164228+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

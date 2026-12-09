@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6517429",
   "md_path": "streams/materials/solved/2019-a-strongly-adhesive-hemostatic-hydrogel-for-the-repair-of-arterial-a-pmc-6517429.md",
-  "md_sha256": "8c86ef6c766aa5137c2806eec7423b7baea794ce1085c82d142fc54d124f8160",
+  "md_sha256": "34d3196e84bee7d2e8ba16cb159ca228d9aacebb39e53a63f5c504b6fc295a1d",
   "source_sha256": "37e6bae960364953d9b8693a962e62ba44d179890a2b578979fa8bc6255eb8a1",
   "canonical_title": "A strongly adhesive hemostatic hydrogel for the repair of arterial and heart bleeds",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:56:48.059736+00:00"
+  "verified_at": "2026-12-09T06:56:48.059736+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

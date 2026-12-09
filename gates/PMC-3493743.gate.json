@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3493743",
   "md_path": "streams/neuroscience/solved/2012-input-specific-control-of-reward-and-aversion-in-the-ventral-tegment-pmc-3493743.md",
-  "md_sha256": "b43d0ce89ec506fd325f82d7dc8ef13f6965e7e1b79d8ea623c7f091ad9129c3",
+  "md_sha256": "723c3f70861d1fd61b73ecc6ca1d8c6da7da63b15196a47b94bc8354a557441b",
   "source_sha256": "62025bbb9a3204db9364840706b40eaff5e2d92cce5467708f6371a30fa7b0ad",
   "canonical_title": "Input-specific control of reward and aversion in the ventral tegmental area",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:49:29.292874+00:00"
+  "verified_at": "2026-12-09T05:49:29.292874+00:00",
+  "experimental_model": "animal_in_vivo"
 }

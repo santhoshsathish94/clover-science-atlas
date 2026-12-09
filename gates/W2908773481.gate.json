@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2908773481",
   "md_path": "streams/earth-climate/solved/2019-the-ecmwf-operational-ensemble-reanalysis-analysis-system-for-ocean-w2908773481.md",
-  "md_sha256": "cad97011b6a8077740b7975125039ca4dee7632ad5d4ab4a21f64406f3e1a104",
+  "md_sha256": "96faec22884cc38e18142595421beb162db5dedada1c17e6d327e6445dce29c3",
   "source_sha256": "b5f05b01f9224da5734390308980ce2f5bd7cf6fa83a766b6d015ab55db1742e",
   "canonical_title": "The ECMWF operational ensemble reanalysis\u2013analysis system for ocean and sea ice: a description of the system and assessment",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:09:43.023658+00:00"
+  "verified_at": "2026-12-09T06:09:43.023658+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

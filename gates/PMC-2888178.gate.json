@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2888178",
   "md_path": "streams/economics/solved/2009-specification-and-estimation-of-spatial-autoregressive-models-with-a-pmc-2888178.md",
-  "md_sha256": "93e922c26a538c586bba3a2e4d5f343e081da4c0517149ad065aeb536a62415d",
+  "md_sha256": "ff96b82c7d11fcbb3abf371ec544f073afc581162caade29a85404cbc33757cb",
   "source_sha256": "24414ce2c65f397d08e86db3bfc65ff5d995f6688cd36f0ca08bc4326d257340",
   "canonical_title": "Specification and estimation of spatial autoregressive models with autoregressive and heteroskedastic disturbances",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:29:42.979019+00:00"
+  "verified_at": "2026-12-09T07:29:42.979019+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

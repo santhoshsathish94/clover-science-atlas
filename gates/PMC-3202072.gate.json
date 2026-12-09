@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3202072",
   "md_path": "streams/neuroscience/solved/2011-psychological-stress-in-childhood-and-susceptibility-to-the-chronic-pmc-3202072.md",
-  "md_sha256": "f883830e71b18b4d5d074404fd3c9f034c86382aaf44d2fbf74e371117e0ca5e",
+  "md_sha256": "84733b17bee3e3223befb4aca0ca2d892084f79ca9458f1dbd1092b39d954715",
   "source_sha256": "a3f6619508a7650332260cbca50481293db09bd108038d45246f471c7bb102fb",
   "canonical_title": "Psychological stress in childhood and susceptibility to the chronic diseases of aging: Moving toward a model of behavioral and biological mechanisms",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:42:45.758352+00:00"
+  "verified_at": "2026-12-09T06:42:45.758352+00:00",
+  "experimental_model": "observational_or_computational"
 }

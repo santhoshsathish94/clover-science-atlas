@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4671607",
   "md_path": "streams/ai-solved-science/solved/2015-sentiment-of-emojis-pmc-4671607.md",
-  "md_sha256": "8d8bb99e6ec773f39652952bbeaa60c7c7a3bba7c01e8ad57e9e920f7ef35833",
+  "md_sha256": "214ef14a99f3602bdaa00425d202653ec765bed461593ea34fb3285ed90287ca",
   "source_sha256": "5b10688aac6d91ba5d3ca20a532ea85752af5e2de0cf20cd7b14733ce065993c",
   "canonical_title": "Sentiment of Emojis",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:41:16.417572+00:00"
+  "verified_at": "2026-12-09T06:41:16.417572+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

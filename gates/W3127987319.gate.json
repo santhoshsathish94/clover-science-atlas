@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3127987319",
   "md_path": "streams/materials/solved/2021-poly-vinyl-alcohol-hydrogels-with-broad-range-tunable-mechanical-pro-w3127987319.md",
-  "md_sha256": "58d8ad7fc4e3587ecdff31534dfeb3958f5e52a5645e26267bda09669c6764a2",
+  "md_sha256": "8743469e765c546bd6570cecd265fdfa34744fd62cbf14bc85bfd13ae55ecd77",
   "source_sha256": "765a4c4da07746b56a0df72c61e18208bd6b6eefc96be90a92adf73741eb991e",
   "canonical_title": "Poly(vinyl alcohol) Hydrogels with Broad\u2010Range Tunable Mechanical Properties via the Hofmeister Effect",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:57:03.830612+00:00"
+  "verified_at": "2026-12-09T05:57:03.830612+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2412.02376",
   "md_path": "streams/engineering/solved/2025-flexible-antenna-systems-a-pinching-antenna-perspective-arxiv-2412.02376.md",
-  "md_sha256": "24a191ab29ee31a27aef1946dc8c6a48f7bfebad17412622a35e6c310fcf70b7",
+  "md_sha256": "c4afb6ca5f2c560ea67ec123d710595ea0491b48fb912f91c3106fe2e3e8245e",
   "source_sha256": "bd7074cdf943bb4ec2260f9a59faeeb6e13bca794d7b97708ee5dde8c46d4dad",
   "canonical_title": "Flexible-Antenna Systems: A Pinching-Antenna Perspective",
   "canonical_year": 2025,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:29:13.083835+00:00"
+  "verified_at": "2026-12-09T05:29:13.083835+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

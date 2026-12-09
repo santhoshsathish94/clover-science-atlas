@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2038702827",
   "md_path": "streams/mathematics/solved/2008-asymptotic-and-resampling-strategies-for-assessing-and-comparing-ind-w2038702827.md",
-  "md_sha256": "3587e2c2b78531b82b496bedcec3b5eca6c8b8ce881a060963758d0f21ef156e",
+  "md_sha256": "08af0a067aaec9159be1061be6cc95b4c6811f7637bb914a18e1ecbf02e26895",
   "source_sha256": "cfd648575c03a3e3fb8e95f60ced73fe8368971a5017e47139a2ddfe2f35d760",
   "canonical_title": "Asymptotic and resampling strategies for assessing and comparing indirect effects in multiple mediator models",
   "canonical_year": 2008,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:48:07.163186+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 448.89
+  "fwci": 448.89,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

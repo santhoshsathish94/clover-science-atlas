@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2610.29630",
   "md_path": "streams/earth-climate/solved/2026-space-weather-dependence-of-decameter-scale-ionospheric-irregulariti-arxiv-2610.29630.md",
-  "md_sha256": "b19936e02e4fb431d17a8f4134889a29f2cec3a5ebc5bdc0e824e420f3ec47f7",
+  "md_sha256": "74b283784ca51965f0c345ee89a4b021460b1f66b300f1411144129c39e2812a",
   "source_sha256": "ae119bca39a00427d80db3004d65513947bb1538a416b2a2e42e9813f97c302d",
   "canonical_title": "Space weather dependence of decameter-scale ionospheric irregularities spatial distribution",
   "canonical_year": 2026,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:00:57.390700+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

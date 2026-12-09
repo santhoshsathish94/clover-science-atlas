@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2916661",
   "md_path": "streams/medicine/solved/2009-efficacy-and-safety-of-exercise-training-in-patients-with-chronic-he-pmc-2916661.md",
-  "md_sha256": "b2a446a8c1157f8b820aad8e621e75b6f11db12a94e0fc278d5fe80e876bac1b",
+  "md_sha256": "de382c0d828de87ac8486563c1058ee6b3f0cf19fe1eb6e97b7aaf7ad816dc73",
   "source_sha256": "d9cff58b5be463022a6e715e5d89c8565a29bfceaf543c5ca927189b06daf889",
   "canonical_title": "Efficacy and Safety of Exercise Training in Patients With Chronic Heart Failure: HF-ACTION Randomized Controlled Trial",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:06:30.277818+00:00"
+  "verified_at": "2026-12-09T07:06:30.277818+00:00",
+  "experimental_model": "human_clinical"
 }

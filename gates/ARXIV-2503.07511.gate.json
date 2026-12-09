@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2503.07511",
   "md_path": "streams/engineering/solved/2026-pointvla-injecting-the-3d-world-into-vision-language-action-models-arxiv-2503.07511.md",
-  "md_sha256": "568be8fdb0e26516b551058afb8877a092f967eb79385e4f25f1f0a5290623d4",
+  "md_sha256": "34318a3027b3581e90320638175e07e0537837ac3794a1c00fd83cc8fabd3fb4",
   "source_sha256": "ea50f522b9849d3b6403911d9519b911f0ab6f19d05521174d7183b2e0692b18",
   "canonical_title": "PointVLA: Injecting the 3D World Into Vision-Language-Action Models",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:29:36.778925+00:00"
+  "verified_at": "2026-12-09T04:29:36.778925+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

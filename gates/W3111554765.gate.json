@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3111554765",
   "md_path": "streams/economics/solved/2009-optimal-sticky-prices-under-rational-inattention-w3111554765.md",
-  "md_sha256": "d4cb0d28b9f76c05264b050fc7543ff2501628be5892f8032bb34fd27d483913",
+  "md_sha256": "cbfefbba1b6f37f3680065abb4b9a074174f44fbf568a5bc75342e6514e8136a",
   "source_sha256": "07084d2babd21a49b8acff286ce770977734bc08c29b9f0b16ed30606ebbb38a",
   "canonical_title": "Optimal Sticky Prices under Rational Inattention",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:10:13.069049+00:00"
+  "verified_at": "2026-12-09T06:10:13.069049+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

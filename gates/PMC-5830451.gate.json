@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5830451",
   "md_path": "streams/chemistry/solved/2018-nanodroplet-processing-platform-for-deep-and-quantitative-proteome-p-pmc-5830451.md",
-  "md_sha256": "5299ae5aa75615cd2a530811168af21b5fd37b1b11f15fa9a27c0e4547523fd4",
+  "md_sha256": "6f068250e300ca9c807ca2afa8aad6a8a78c333d3700d667efaead5bf51e42a1",
   "source_sha256": "9847cb62c66dc24174a1a81e376c3bad4b56e9707e9ce0b0513be7c7f792b27b",
   "canonical_title": "Nanodroplet processing platform for deep and quantitative proteome profiling of 10\u2013100 mammalian cells",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:44:01.377429+00:00"
+  "verified_at": "2026-12-09T07:44:01.377429+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

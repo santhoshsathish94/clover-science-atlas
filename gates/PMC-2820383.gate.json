@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2820383",
   "md_path": "streams/medicine/solved/2009-idh1-and-idh2-mutations-in-gliomas-pmc-2820383.md",
-  "md_sha256": "3524eed858eaea119c65b97a01d256e4787b25d8b29ebf0d66fed6790df93fbd",
+  "md_sha256": "ae927235db46080694f3b3dd6346353cc7510ab277c6dac58d12a2866b1ab724",
   "source_sha256": "0e002918283977f35ad1dc4ab1d8c713d230b2e3efca96c985d6230dadca456c",
   "canonical_title": "IDH1 and IDH2 Mutations in Gliomas",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:19.492947+00:00"
+  "verified_at": "2026-12-09T01:51:19.492947+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

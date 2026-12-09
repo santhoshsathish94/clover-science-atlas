@@ -8,7 +8,9 @@
     "theoretical",
     "retracted",
     "claimed_preprint",
-    "trial_evidence"
+    "trial_evidence",
+    "preclinical_in_vivo",
+    "in_vitro_or_cellular"
   ],
   "distillation_statuses": [
     "staged",

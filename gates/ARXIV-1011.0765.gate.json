@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1011.0765",
   "md_path": "streams/biology-genetics/solved/2010-multi-scale-sequence-correlations-increase-proteome-structural-disor-arxiv-1011.0765.md",
-  "md_sha256": "6a6045141ba12ff46a3a4ee8fa69c96d8ba71c02db999c7bc7daabf235f6061d",
+  "md_sha256": "7098e3866a60eaf9b9cb322df03ce92aaa1acc8d0cfdd3f4472632fc9289c6cc",
   "source_sha256": "e38ff09a39b2bd7cac12f1e795bacf7f9fe9829f8315e0d1694e86f6859d143d",
   "canonical_title": "Multi-scale sequence correlations increase proteome structural disorder and promiscuity",
   "canonical_year": 2010,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:51:49.886226+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "observational_or_computational"
 }

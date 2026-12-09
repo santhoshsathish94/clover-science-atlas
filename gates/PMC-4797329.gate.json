@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4797329",
   "md_path": "streams/biology-genetics/solved/2015-an-atlas-of-genetic-correlations-across-human-diseases-and-traits-pmc-4797329.md",
-  "md_sha256": "fc2eadabffe97fed364397042e86186619e99a30f151ad9d4f541937e82a8aa9",
+  "md_sha256": "1839732ce145840e7faf18074137726cbd7fc0b70556bca5cf96b687535685f1",
   "source_sha256": "009bbca982c5c1065e001701c46a083a9180a55fbe5b3692694a0803d674f66e",
   "canonical_title": "An atlas of genetic correlations across human diseases and traits",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:03:12.400330+00:00"
+  "verified_at": "2026-12-09T07:03:12.400330+00:00",
+  "experimental_model": "human_clinical"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2162739315",
   "md_path": "streams/computer-science/solved/2008-guidelines-for-conducting-and-reporting-case-study-research-in-softw-w2162739315.md",
-  "md_sha256": "e7cbb829a7478539c8052667da643f213f6a62f3b37700ab6dfd2d18f3e305be",
+  "md_sha256": "7267d7a8081a900558d45df0b287a98758ea07ae3ae69150bdc56d90f66709fe",
   "source_sha256": "d320416b8f8bf7210a93f43f92102341b44eb6f59130eec68d05b6dca2345a80",
   "canonical_title": "Guidelines for conducting and reporting case study research in software engineering",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:44:12.134459+00:00"
+  "verified_at": "2026-12-09T06:44:12.134459+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

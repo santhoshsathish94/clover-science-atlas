@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2210.10943",
   "md_path": "streams/physics/solved/2022-dissociation-slowdown-by-collective-optical-response-under-strong-co-arxiv-2210.10943.md",
-  "md_sha256": "324b3e1ebf491b98dc572ead73cf5a21dab766a9f9055bdde84449ada4576a0a",
+  "md_sha256": "ea058204a5bfaaa53ca74bf7559d6874f7153d4e0848571e57764354983f3f32",
   "source_sha256": "ce3700da431ed17251a0f5f48d7dad6b38903a42b1bec58df5d5f8638bcf24b2",
   "canonical_title": "Dissociation slowdown by collective optical response under strong coupling conditions",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:29:49.708850+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

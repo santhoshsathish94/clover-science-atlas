@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10567572",
   "md_path": "streams/physics/solved/2023-high-fidelity-parallel-entangling-gates-on-a-neutral-atom-quantum-co-pmc-10567572.md",
-  "md_sha256": "f77c46f269a85ea9d48212c89d2e1f653cd6158954237324c50144615f932113",
+  "md_sha256": "2067d1a2d82151366c377050d864d51d9706513d0833b21bbf6ab1ec329e8cc9",
   "source_sha256": "0fd6248a8eec5a5336069b7b0e27a9745158898f1f8207d9d1b9f339ff663da9",
   "canonical_title": "High-fidelity parallel entangling gates on a neutral-atom quantum computer",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:38:23.726394+00:00"
+  "verified_at": "2026-12-09T05:38:23.726394+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4008496",
   "md_path": "streams/neuroscience/solved/2010-microglia-shape-adult-hippocampal-neurogenesis-through-apoptosis-cou-pmc-4008496.md",
-  "md_sha256": "98ccd14135d3187a7b5f285fad7b449f7513871de2ffbe9ee4e03724c5425403",
+  "md_sha256": "a658ee4b76738faa5c3d1f34d46895625252151df4ea6860bb331d715859cd80",
   "source_sha256": "f7c01b69545ec47365ab5cd6a17d1dc2db354d5ab3614beba9be05e49272fe47",
   "canonical_title": "Microglia Shape Adult Hippocampal Neurogenesis through Apoptosis-Coupled Phagocytosis",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:09:29.310248+00:00"
+  "verified_at": "2026-12-09T06:09:29.310248+00:00",
+  "experimental_model": "animal_in_vivo"
 }

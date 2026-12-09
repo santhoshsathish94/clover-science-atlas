@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5983917",
   "md_path": "streams/materials/solved/2018-nanophotonic-particle-simulation-and-inverse-design-using-artificial-pmc-5983917.md",
-  "md_sha256": "79d053566684cee761bfa34f90ca7685e18e0bb61670aa7ed2842f86f57e1685",
+  "md_sha256": "2c16ad233a87430da962be9f93c94682ba97662f64dbb150095505df6a0de722",
   "source_sha256": "2995c2ed542aec0e996fbbcc89308b249669597e128d9f31d3510d7cac808472",
   "canonical_title": "Nanophotonic particle simulation and inverse design using artificial neural networks",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:47:14.211449+00:00"
+  "verified_at": "2026-12-09T07:47:14.211449+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

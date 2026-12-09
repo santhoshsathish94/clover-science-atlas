@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8165596",
   "md_path": "streams/mathematics/solved/2021-novel-coronavirus-2019-ncov-covid-19-early-estimation-of-epidemiolog-pmc-8165596.md",
-  "md_sha256": "5193babc9e2998fce01f5dec3ddb872a2efe183026491fa8a08bdfbe0109eaca",
+  "md_sha256": "cec7eeca5d880cea0be0cce6586226c317ed540fa648d3682bd8cff716952118",
   "source_sha256": "17c4a8c1fb00b7bc819b7e9a8590c4fea3d0c2b1df81347e43d3e2d518b74a3c",
   "canonical_title": "Novel coronavirus 2019-nCoV (COVID-19): early estimation of epidemiological parameters and epidemic size estimates",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:47:32.696354+00:00"
+  "verified_at": "2026-12-09T06:47:32.696354+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1409.7395",
   "md_path": "streams/engineering/solved/2015-a-new-class-of-accurate-mesh-free-hydrodynamic-simulation-methods-arxiv-1409.7395.md",
-  "md_sha256": "8c30d628b9d99df1f76b1a400eae7b08adf54d4b0199627babf7fe184776e97c",
+  "md_sha256": "cdcacfb4394204810c371f82707ce9b23a484bee835b2b5d04ad6a37f0d77b80",
   "source_sha256": "65c055b6472839a79693cdd087bb7fe9bd0812b2211bc282d4d3cd3d1ce51d74",
   "canonical_title": "A new class of accurate, mesh-free hydrodynamic simulation methods",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:10:54.321971+00:00"
+  "verified_at": "2026-12-09T06:10:54.321971+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

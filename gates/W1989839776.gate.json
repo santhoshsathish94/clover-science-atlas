@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1989839776",
   "md_path": "streams/earth-climate/solved/2013-gpcc-s-new-land-surface-precipitation-climatology-based-on-quality-c-w1989839776.md",
-  "md_sha256": "d114c34ce8d03f19c50a117623debaee879c66eb616a61f3675f5bbed89e5275",
+  "md_sha256": "0b9b6e64127aecc3968a1f7c6e2c126b1f497b0d782078355f2c0f76bd5a6030",
   "source_sha256": "2dccf55851c56ab6b4797f5a3229b8860caabfae03db5df22f22e04852364802",
   "canonical_title": "GPCC's new land surface precipitation climatology based on quality-controlled in situ data and its role in quantifying the global water cycle",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:50:32.269684+00:00"
+  "verified_at": "2026-12-09T03:50:32.269684+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

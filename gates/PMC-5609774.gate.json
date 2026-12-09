@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5609774",
   "md_path": "streams/mathematics/solved/2017-projecting-social-contact-matrices-in-152-countries-using-contact-su-pmc-5609774.md",
-  "md_sha256": "9715abca5ec87cfcfead875eb5e2de0868fab5c9b7f8c47f532f4a9fce5a8fd7",
+  "md_sha256": "d951ad351eedab409d04079000e308923780c4a03fe309ccd95ae3e3006cf2d1",
   "source_sha256": "6182002a38d30ced27a60fc2628897d7c9cad1d80786bc6c43128e4d3575a393",
   "canonical_title": "Projecting social contact matrices in 152 countries using contact surveys and demographic data",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:36:16.836310+00:00"
+  "verified_at": "2026-12-09T05:36:16.836310+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

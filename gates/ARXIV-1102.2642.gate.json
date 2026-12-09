@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1102.2642",
   "md_path": "streams/materials/solved/2011-scanning-tunnelling-microscopy-and-spectroscopy-of-ultra-flat-graphe-arxiv-1102.2642.md",
-  "md_sha256": "eee01148ecd87b4b2b33f13ef3d8085d1d4f13e73e641797e5ceddcd67af4f41",
+  "md_sha256": "b2e8b3f1fb6de28e5f395ed14e8451d2e8bacf112fffd5155a757382430810f7",
   "source_sha256": "6ba439f5f2d18ce835c72881dcb3afcb811a7496795428891787c9b07368a494",
   "canonical_title": "Scanning tunnelling microscopy and spectroscopy of ultra-flat graphene on hexagonal boron nitride",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:58:45.354058+00:00"
+  "verified_at": "2026-12-09T06:58:45.354058+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

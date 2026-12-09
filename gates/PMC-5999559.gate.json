@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5999559",
   "md_path": "streams/neuroscience/solved/2018-the-adolescent-brain-cognitive-development-abcd-study-imaging-acquis-pmc-5999559.md",
-  "md_sha256": "dcd1ecbe26680214a5fd2ce0a1a8eed58c6464510974ba5694e629b5c3716219",
+  "md_sha256": "e633aa9f57ad8a8acc53ce0800c4c03913276134217430985d4901b3802accdd",
   "source_sha256": "490c2299c1b06fe2f0af702d18b03ddadd4d90871c87b4d4607589cda417ddb6",
   "canonical_title": "The Adolescent Brain Cognitive Development (ABCD) study: Imaging acquisition across 21 sites",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:48:14.702067+00:00"
+  "verified_at": "2026-12-09T01:48:14.702067+00:00",
+  "experimental_model": "observational_or_computational"
 }

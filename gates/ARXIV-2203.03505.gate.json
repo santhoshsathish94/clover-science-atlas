@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2203.03505",
   "md_path": "streams/physics/solved/2022-real-space-bell-inequalities-in-de-sitter-arxiv-2203.03505.md",
-  "md_sha256": "c3dcf12e9ebe48894289ff95efb656ec47812f4981b3cfe37516ad3b2f72ca31",
+  "md_sha256": "f13b98a6f866c263ddc1dccd62d7f2728d63a48e41800d1dd7753bd6538ed030",
   "source_sha256": "42af3f06851e85833e5f967b20196dd6ecab337a38e864b3e4d38e8545172a12",
   "canonical_title": "Real-space Bell inequalities in de Sitter",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:55:29.799866+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

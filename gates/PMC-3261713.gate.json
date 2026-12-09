@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3261713",
   "md_path": "streams/chemistry/solved/2011-the-quantitative-proteome-of-a-human-cell-line-pmc-3261713.md",
-  "md_sha256": "783ef9bc6ae37c53b183b96eed4a6477d204238e61accaf3fb1943c21408bfd8",
+  "md_sha256": "daeb4f09bf0aced1916a0c931a8fece1c530c2a2a4ba4f66456991dc7bdf963d",
   "source_sha256": "7fe1338f90d0b972778b88a83dec619e8d1c6eb7dde15d882e09e4184e3df540",
   "canonical_title": "The quantitative proteome of a human cell line",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:07:13.217457+00:00"
+  "verified_at": "2026-12-09T06:07:13.217457+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

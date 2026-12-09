@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6796854",
   "md_path": "streams/neuroscience/solved/2019-sodium-oligomannate-therapeutically-remodels-gut-microbiota-and-supp-pmc-6796854.md",
-  "md_sha256": "83203373203e0d70c7ba722f6bea16aec55860338bbb2cd1e0cbdb3fbb4576ba",
+  "md_sha256": "ca25a0dd9b7c1900c109226d5a1cef8830fb481d00c140c56b29894c17850e0b",
   "source_sha256": "e21771907e88239fdb5a6835933cab8870cebab9c753ba0245005bbec1db1fcb",
   "canonical_title": "Sodium oligomannate therapeutically remodels gut microbiota and suppresses gut bacterial amino acids-shaped neuroinflammation to inhibit Alzheimer\u2019s disease progression",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:28:20.888294+00:00"
+  "verified_at": "2026-12-09T05:28:20.888294+00:00",
+  "experimental_model": "human_clinical"
 }

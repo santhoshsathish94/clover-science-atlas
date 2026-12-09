@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2169471158",
   "md_path": "streams/economics/solved/1999-scaling-of-the-distribution-of-fluctuations-of-financial-market-indi-w2169471158.md",
-  "md_sha256": "8486cb68c5a5630f086d15ef4ecdd93d6b0ab9363b0391b478208ce9015ba898",
+  "md_sha256": "6d7546424b162f4166fb39d76a1302bacca8a1328c79f943630c418385530067",
   "source_sha256": "84ff292fe3558d506c6c31ba8bb42c688c9a642be48ff4f3a5ffcb3af74a0382",
   "canonical_title": "Scaling of the distribution of fluctuations of financial market indices",
   "canonical_year": 1999,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:02:25.894579+00:00"
+  "verified_at": "2026-12-09T07:02:25.894579+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3777791",
   "md_path": "streams/neuroscience/solved/2013-ultrasensitive-fluorescent-proteins-for-imaging-neuronal-activity-pmc-3777791.md",
-  "md_sha256": "059ead50f94d91d4cdf9b14020d00e9e82e1bf058532641f4b86ed38d3787679",
+  "md_sha256": "16bd07d05dd802922082e0dc398e2f966dda1a116f8fdaef2d8d4775b9a2a699",
   "source_sha256": "f761a27f2c052a6ea087d2ccad6bddb6b9bcdcb0110a7c2b928ce270e587fc14",
   "canonical_title": "Ultrasensitive fluorescent proteins for imaging neuronal activity",
   "canonical_year": 2013,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:12:21.132273+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 133.97
+  "fwci": 133.97,
+  "experimental_model": "animal_in_vivo"
 }

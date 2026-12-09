@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1205.1257",
   "md_path": "streams/physics/solved/2012-multi-color-cavity-metrology-arxiv-1205.1257.md",
-  "md_sha256": "6b6e42be6a89253310030f0b5954382d2bb26de7725d1eab9dd5c3737f31716d",
+  "md_sha256": "0f58e221873b5626b182c20f750a2985c6f528c4e9129ecf88a138cbbc8fa5c9",
   "source_sha256": "b2ce6d946e00aeb1897346f23fa807a842603cca21437e563552869534311f20",
   "canonical_title": "Multi-color Cavity Metrology",
   "canonical_year": 2012,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:41:56.557160+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

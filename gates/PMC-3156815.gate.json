@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3156815",
   "md_path": "streams/chemistry/solved/2011-mediatorless-high-power-glucose-biofuel-cells-based-on-compressed-ca-pmc-3156815.md",
-  "md_sha256": "8118186686647c57058ca73796aacf2a486c318b200319e1eb3c15bddf564a91",
+  "md_sha256": "e59fddf3f33f9538c074befb9c6cf08ae4fc1287176228b5e3e10498f8a6c260",
   "source_sha256": "1f56768f8986cbfd3f8fb91bd0cde83b6050359f84fbadd64e908ae7c43f1a80",
   "canonical_title": "Mediatorless high-power glucose biofuel cells based on compressed carbon nanotube-enzyme electrodes",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:25:15.547863+00:00"
+  "verified_at": "2026-12-09T02:25:15.547863+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2204.09811",
   "md_path": "streams/materials/solved/2022-acoustic-phonon-mediated-superconductivity-in-moir-less-graphene-mul-arxiv-2204.09811.md",
-  "md_sha256": "b6833a184c775d81eaecf3116b738746ba8947b01c620cd92ba2a694ce42278f",
+  "md_sha256": "b128af8bc5bb61b1860661958914bcc3ce56bc3c2ab08ee11baf145b9b47abf8",
   "source_sha256": "36e60353abe467b8feeb2e4101a99b29ae383de02371d833262bf40424cd41de",
   "canonical_title": "Acoustic-phonon-mediated superconductivity in moir\u00e9less graphene multilayers",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:53:49.235312+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

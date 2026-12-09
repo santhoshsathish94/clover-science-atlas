@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2758053",
   "md_path": "streams/biology-genetics/solved/2009-human-induced-pluripotent-stem-cells-free-of-vector-and-transgene-se-pmc-2758053.md",
-  "md_sha256": "0b9d10fa7a6c0d3ac96ab56cd3c6ca244adbdde95de94dd1b635e9b2b3c48f73",
+  "md_sha256": "7cc3db2e39c311f1178ecd33f760658a4438be97d974f869b925ff99f9f57047",
   "source_sha256": "a4e74895c2b442ea380054ae532ef4723fd222aef00fda3f7720c2f69c1c5c14",
   "canonical_title": "Human Induced Pluripotent Stem Cells Free of Vector and Transgene Sequences",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:07:44.740025+00:00"
+  "verified_at": "2026-12-09T07:07:44.740025+00:00",
+  "experimental_model": "observational_or_computational"
 }

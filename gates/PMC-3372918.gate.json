@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3372918",
   "md_path": "streams/medicine/solved/2012-bariatric-surgery-versus-intensive-medical-therapy-in-obese-patients-pmc-3372918.md",
-  "md_sha256": "39d331fcce52d5f96c96aff741081bdd8e7c07171c70a73919d04e7920c92d5b",
+  "md_sha256": "ef2ca4d9b3978e3c84cf74470292eaa95b841da5e9c07bda118347044de75b8a",
   "source_sha256": "c342a86c017e4db6f28d341a80fc423833bfab180cde61623ed0e0b3f5eab271",
   "canonical_title": "Bariatric Surgery versus Intensive Medical Therapy in Obese Patients with Diabetes",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:03:37.528522+00:00"
+  "verified_at": "2026-12-09T02:03:37.528522+00:00",
+  "experimental_model": "human_clinical"
 }

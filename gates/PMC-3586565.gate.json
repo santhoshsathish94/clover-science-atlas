@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3586565",
   "md_path": "streams/engineering/solved/2012-rapid-casting-of-patterned-vascular-networks-for-perfusable-engineer-pmc-3586565.md",
-  "md_sha256": "0f20512725df5f07c3b16e69dada31afc3d07868d098ce73fa61b967f919e2e8",
+  "md_sha256": "0fedc104c002b1aee1759f4c0e36b5e6fec1aa856381a594088180a8894225d2",
   "source_sha256": "280d322d815e208dc1e516ee8b1dd3e22f2b546db9db240d9cc2fd90a820541b",
   "canonical_title": "Rapid casting of patterned vascular networks for perfusable engineered three-dimensional tissues",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:38:03.551598+00:00"
+  "verified_at": "2026-12-09T05:38:03.551598+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

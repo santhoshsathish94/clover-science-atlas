@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-8106971",
   "md_path": "streams/medicine/solved/2021-automatic-detection-of-coronavirus-disease-covid-19-using-x-ray-imag-pmc-8106971.md",
-  "md_sha256": "c4c764b8a956b0c171e72808af0e2a4e6b204cf21870a83b10ecdb03980ab8b5",
+  "md_sha256": "28c259aabc5f243fc13145f3d4c1741ebdcfd53303bb4b6a800f3fb3a3f58521",
   "source_sha256": "86effce1dc38c3c3365c5c89ac62a70fc49d0c3500ea866045e910508436a29a",
   "canonical_title": "Automatic detection of coronavirus disease (COVID-19) using X-ray images and deep convolutional neural networks",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:20:49.588770+00:00"
+  "verified_at": "2026-12-09T02:20:49.588770+00:00",
+  "experimental_model": "observational_or_computational"
 }

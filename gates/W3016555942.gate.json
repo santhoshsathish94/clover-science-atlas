@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3016555942",
   "md_path": "streams/medicine/solved/2017-surviving-sepsis-campaign-international-guidelines-for-management-of-w3016555942.md",
-  "md_sha256": "689e38fc5286517de3cdcd7d9ccc4b978badff8bdeaed8aa10365428a0f7689a",
+  "md_sha256": "6efd594c602db5dcd616d5b83e438881e9b1ef8a503295b10c2fcc66779b010d",
   "source_sha256": "43539e1f832e6960b116cab634b253765e7ff42d90a731a9439caf2274327d66",
   "canonical_title": "Surviving Sepsis Campaign: International Guidelines for Management of Sepsis and Septic Shock: 2016",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:49:31.894192+00:00"
+  "verified_at": "2026-12-09T01:49:31.894192+00:00",
+  "experimental_model": "human_clinical"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6981278",
   "md_path": "streams/neuroscience/solved/2019-image-processing-and-analysis-methods-for-the-adolescent-brain-cogni-pmc-6981278.md",
-  "md_sha256": "18009da1d6b43a3413fb2f973a286b732aaa13396f056c0bb7dd9cd8661fa8ab",
+  "md_sha256": "b046a93a34f84f26ebfe2feae2bd8c41aab3e28751be09e7d8d7c6f5a13f2baf",
   "source_sha256": "0c0d6f98f80a2e903ec2494bb9b4919f7bf9ecda45921b45e34e82b89f0d7e83",
   "canonical_title": "Image processing and analysis methods for the Adolescent Brain Cognitive Development Study",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:58:03.453765+00:00"
+  "verified_at": "2026-12-09T05:58:03.453765+00:00",
+  "experimental_model": "observational_or_computational"
 }

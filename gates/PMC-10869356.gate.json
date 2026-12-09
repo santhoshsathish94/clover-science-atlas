@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10869356",
   "md_path": "streams/ai-solved-science/solved/2024-structured-information-extraction-from-scientific-text-with-large-la-pmc-10869356.md",
-  "md_sha256": "05f984bcc256e21ed18e6b89753b13f619960381dc91af028f795f4fa3efdab1",
+  "md_sha256": "ea4e9b73cff5374fa970f27d24eb540aa5c5d08e5618639219e7631f29ce94da",
   "source_sha256": "ac5006c52e9ec87a97d7c8d4a1a1514bea81bbec27b0df9efc4bb4c3c2c73b21",
   "canonical_title": "Structured information extraction from scientific text with large language models",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:28:17.153599+00:00"
+  "verified_at": "2026-12-09T05:28:17.153599+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

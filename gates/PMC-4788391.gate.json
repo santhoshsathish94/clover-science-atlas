@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4788391",
   "md_path": "streams/biology-genetics/solved/2015-tumour-exosome-integrins-determine-organotropic-metastasis-pmc-4788391.md",
-  "md_sha256": "405f459bd713c2172100466c28fbf693c4e24bef6f75984071f9e68a83f2418b",
+  "md_sha256": "64e9342e3a9ad882a666240f8077b1bf29c3295f28a7909fda1002e52710f69e",
   "source_sha256": "7f506627b7f5209430ffc7fe8e98cf3db7396ed067d72bfa002fa1ee9c06168d",
   "canonical_title": "Tumour exosome integrins determine organotropic metastasis",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:05:06.163654+00:00"
+  "verified_at": "2026-12-09T06:05:06.163654+00:00",
+  "experimental_model": "animal_in_vivo"
 }

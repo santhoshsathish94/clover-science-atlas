@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11153137",
   "md_path": "streams/ai-solved-science/solved/2024-a-whole-slide-foundation-model-for-digital-pathology-from-real-world-pmc-11153137.md",
-  "md_sha256": "f8c79902084dba20488003ac39216c69664d6d37409aa4c1989cce52d0dc4bba",
+  "md_sha256": "487271135b8edc87d213726d14722628e1e09a8e6ab7bc950f43ce4a33daa313",
   "source_sha256": "b7096b9aa6726f8841d1dea60db97f7859757cc3c4c0a0b63fee210f0257e5c2",
   "canonical_title": "A whole-slide foundation model for digital pathology from real-world data",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:30:14.701925+00:00"
+  "verified_at": "2026-12-09T04:30:14.701925+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

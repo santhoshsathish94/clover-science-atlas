@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1410.1329",
   "md_path": "streams/chemistry/solved/2014-damped-reaction-field-method-and-the-accelerated-convergence-of-the-arxiv-1410.1329.md",
-  "md_sha256": "35e31779cb4b7bc7e881de39adba5da30752854b24f14c753c467c2a409f007b",
+  "md_sha256": "3e803346b1adc2c7e6c9a04e7d86e384924a51b1d6402911e1f75de3a65dec30",
   "source_sha256": "30ce180a1e2680905fafbd1e3a454b14fe7f722f12f4a5d461bf0b23ee5f99ab",
   "canonical_title": "Damped reaction field method and the accelerated convergence of the real space Ewald summation",
   "canonical_year": 2014,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:06:49.208895+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3607702",
   "md_path": "streams/neuroscience/solved/2011-rare-de-novo-variants-associated-with-autism-implicate-a-large-funct-pmc-3607702.md",
-  "md_sha256": "67491796bd216ba5301f4c1d7084539095107096bbaea3fb342e9081903360ed",
+  "md_sha256": "cddea48812c224301687daf3f483a86e59d16fffc3be5edf5dcf39a6ee762886",
   "source_sha256": "76c952603aa8be8792439f097c7f49625bb5dadc410c7a3a588a4ccbae3893c7",
   "canonical_title": "Rare De Novo Variants Associated with Autism Implicate a Large Functional Network of Genes Involved in Formation and Function of Synapses",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:02:34.883026+00:00"
+  "verified_at": "2026-12-09T07:02:34.883026+00:00",
+  "experimental_model": "observational_or_computational"
 }

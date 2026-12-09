@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3729586",
   "md_path": "streams/neuroscience/solved/2013-inhibition-of-inhibition-in-visual-cortex-the-logic-of-connections-b-pmc-3729586.md",
-  "md_sha256": "fd8ddd38c3328981e163715d02fa63bae6a0369844c6d05d74795027885c7bd3",
+  "md_sha256": "babbacf2b87dbca359373be863565e6bb010af8e5042b7ccf5d6fa9215507a84",
   "source_sha256": "7f1c2e7ac06db68a9e6135adac911dbc6774945e1f59cc8120fc8c31cfc57ee4",
   "canonical_title": "Inhibition of inhibition in visual cortex: the logic of connections between molecularly distinct interneurons",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:37:01.960865+00:00"
+  "verified_at": "2026-12-09T05:37:01.960865+00:00",
+  "experimental_model": "animal_in_vivo"
 }

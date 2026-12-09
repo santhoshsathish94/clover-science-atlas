@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7145624",
   "md_path": "streams/medicine/solved/2019-card-2020-antibiotic-resistome-surveillance-with-the-comprehensive-a-pmc-7145624.md",
-  "md_sha256": "a32fd98ef4e43d2ac28f7551706e047fb32ed495978adb3b5c73f5d36fd9ef94",
+  "md_sha256": "2488af553ad7fce26fbd95eec4f0dc03ff251504c032280370f7090de3d97228",
   "source_sha256": "80cbd74a02e917939843ca7122ca3797ec66aba0d02cc18dd5440385a7090fb3",
   "canonical_title": "CARD 2020: antibiotic resistome surveillance with the comprehensive antibiotic resistance database",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:02:58.064803+00:00"
+  "verified_at": "2026-12-09T02:02:58.064803+00:00",
+  "experimental_model": "observational_or_computational"
 }

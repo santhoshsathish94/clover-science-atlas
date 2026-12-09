@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2952648",
   "md_path": "streams/materials/solved/2010-biocompatibility-biodistribution-and-drug-delivery-efficiency-of-mes-pmc-2952648.md",
-  "md_sha256": "b70d0829d655c06ae76a79698915eb58998db3ae7d32f35a7651828ddc5ea006",
+  "md_sha256": "9f8bdee3c028b920df40973bfb1450b21b14a8b50859794a86535cce7b94cd63",
   "source_sha256": "a94e0357f448bf7161e9f5c36df8bf477fac4d0f126bf13ac5795e3c03c04a2a",
   "canonical_title": "Biocompatibility, Biodistribution, and Drug\u2010Delivery Efficiency of Mesoporous Silica Nanoparticles for Cancer Therapy in Animals",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:56:20.171224+00:00"
+  "verified_at": "2026-12-09T06:56:20.171224+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

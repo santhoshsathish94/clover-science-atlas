@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1606.01962",
   "md_path": "streams/engineering/solved/2016-efficient-deployment-of-multiple-unmanned-aerial-vehicles-for-optima-arxiv-1606.01962.md",
-  "md_sha256": "93213326d627fa5015b481deefa0e28e39bdb7e65dc0f1a94fbb607f09a60ba2",
+  "md_sha256": "905b0f96ed4ab5918d4b7bc038f873bdd606b603a7c12c9dfc5cea2d6c74d834",
   "source_sha256": "968f6eceb215952965ddf4be9cadb9cd4ac4224abf255ec1f77d9d19ed322150",
   "canonical_title": "Efficient Deployment of Multiple Unmanned Aerial Vehicles for Optimal Wireless Coverage",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:16:34.278774+00:00"
+  "verified_at": "2026-12-09T06:16:34.278774+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

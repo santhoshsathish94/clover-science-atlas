@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2209.03143",
   "md_path": "streams/ai-solved-science/solved/2023-audiolm-a-language-modeling-approach-to-audio-generation-arxiv-2209.03143.md",
-  "md_sha256": "747c90e8a7dda3cad49755561fa18fd1c93c3dfa08324b80e6bb01ce603227f8",
+  "md_sha256": "ed8a2a3095bda65883a1ecd1e1d6d9053c4dd37d914f6d46f4772c70bbb53d79",
   "source_sha256": "69e4270944e72eaecbdddb51f6b4f71882a7fc2f42742079f45b167d811ff5e9",
   "canonical_title": "AudioLM: A Language Modeling Approach to Audio Generation",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:39:30.819526+00:00"
+  "verified_at": "2026-12-09T05:39:30.819526+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

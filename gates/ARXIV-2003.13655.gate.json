@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2003.13655",
   "md_path": "streams/biology-genetics/solved/2020-structural-analysis-of-sars-cov-2-and-prediction-of-the-human-intera-arxiv-2003.13655.md",
-  "md_sha256": "dabb7112016ffa6d66f9dc8031dd4936118a813e05f364b1578c0d3e7216e978",
+  "md_sha256": "2e1921e3794db29c62cc6feaf037f956343718f5fa89afb62635d21355d7db5f",
   "source_sha256": "b6dcb6643c7eb12c022ba11bd78cff52ca579ec7e760876c3d4ada70adc81cb3",
   "canonical_title": "Structural analysis of SARS-CoV-2 and prediction of the human interactome",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:11:32.013661+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "observational_or_computational"
 }

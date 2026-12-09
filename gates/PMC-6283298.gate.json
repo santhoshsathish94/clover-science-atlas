@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6283298",
   "md_path": "streams/chemistry/solved/2018-online-parallel-accumulation-serial-fragmentation-pasef-with-a-novel-pmc-6283298.md",
-  "md_sha256": "c83b5d699a59a7a2c8ab7907ec79caa6a07c8eee267d3ed603d3b9ea5ecdd9a9",
+  "md_sha256": "c68079b02f5cb0dc5a6fb656fa49e8ea75d1b52d66163a79d5bb697d721212fb",
   "source_sha256": "9dd39b34c732a4dbc410d6c68d8e6fd51d74941a4b3209323d7c6233a118ad1a",
   "canonical_title": "Online Parallel Accumulation\u2013Serial Fragmentation (PASEF) with a Novel Trapped Ion Mobility Mass Spectrometer",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:21:16.837764+00:00"
+  "verified_at": "2026-12-09T07:21:16.837764+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

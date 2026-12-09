@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4931236",
   "md_path": "streams/materials/solved/2016-skin-inspired-hydrogel-elastomer-hybrids-with-robust-interfaces-and-pmc-4931236.md",
-  "md_sha256": "b8c39332f8dea6fcad491d7edb351034bf3cc97819f9e8d7ab1444ce8304ee9c",
+  "md_sha256": "c1aca837dd377cef4c736a7fbb581d675e0fb21fb4a1ba63f7e822fa9a6018d3",
   "source_sha256": "06368f6b8f73f0a73bd829be580c60e08aa6b70f6a94fab485d70c7603867da6",
   "canonical_title": "Skin-inspired hydrogel\u2013elastomer hybrids with robust interfaces and functional microstructures",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:24:02.793149+00:00"
+  "verified_at": "2026-12-09T07:24:02.793149+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

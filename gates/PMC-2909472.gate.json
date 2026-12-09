@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2909472",
   "md_path": "streams/chemistry/solved/2010-sensitive-immunosensor-for-cancer-biomarker-based-on-dual-signal-amp-pmc-2909472.md",
-  "md_sha256": "b0237ecdf25c51d2a8deb9b189df5275b44785dcc0cd0ff2548784ab57c53116",
+  "md_sha256": "e71832c5386ab470f9dfc723a3dcf5111dcb79e1a092988473bff3f4b203cea8",
   "source_sha256": "559f3de0e2ebf9772252d38ee9e2e5da9168edb50b097b68998602f8856e5fe5",
   "canonical_title": "Sensitive Immunosensor for Cancer Biomarker Based on Dual Signal Amplification Strategy of Graphene Sheets and Multienzyme Functionalized Carbon Nanospheres",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:32:59.288785+00:00"
+  "verified_at": "2026-12-09T05:32:59.288785+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

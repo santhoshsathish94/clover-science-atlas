@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7262788",
   "md_path": "streams/medicine/solved/2020-remdesivir-for-the-treatment-of-covid-19-final-report-pmc-7262788.md",
-  "md_sha256": "dd363757877cb073346736683f53edff3cb60d17b35e5c60c1a3732e72be681b",
+  "md_sha256": "28d6066d0863e0e3e4074d20dff26946892b8cd6f5105d939ce5d08495def30a",
   "source_sha256": "da3479e89a883ebb540d51a631e1e72fc1f7af30374b854c763c261b76ef7372",
   "canonical_title": "Remdesivir for the Treatment of Covid-19 \u2014 Final Report",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:16:57.948324+00:00"
+  "verified_at": "2026-12-09T07:16:57.948324+00:00",
+  "experimental_model": "human_clinical"
 }

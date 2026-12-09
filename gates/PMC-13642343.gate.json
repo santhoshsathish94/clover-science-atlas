@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-13642343",
   "md_path": "streams/materials/solved/2026-thermal-conductivity-predictions-with-foundation-atomistic-models-pmc-13642343.md",
-  "md_sha256": "461eba5cf35b022ba827f2ca04f3e69f70099d7fb760f0cececbd7bf34f4db6d",
+  "md_sha256": "d7d2c09d52168ad9ff8ae9f3c2ed702c4270d7d5c4c45e0697055e3746b0cbf1",
   "source_sha256": "523eda5fd5bcc8014621572821b26f5fb5dbb3c55fea9de500e908a847c1a91f",
   "canonical_title": "Thermal conductivity predictions with foundation atomistic models",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:33:19.103628+00:00"
+  "verified_at": "2026-12-09T07:33:19.103628+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

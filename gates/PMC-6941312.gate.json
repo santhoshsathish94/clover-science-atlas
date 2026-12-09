@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6941312",
   "md_path": "streams/ai-solved-science/solved/2020-the-advantages-of-the-matthews-correlation-coefficient-mcc-over-f1-s-pmc-6941312.md",
-  "md_sha256": "230a15abc8a2c1a678b38cb414b89cd98c3c79b120aa1ca50939c02eef7772f8",
+  "md_sha256": "3e02521871b0dafe31c21a1e548f86105e5b875fe56ac525558c1098d43cec07",
   "source_sha256": "c77af14f1513211837da38339da0e2c592c81b21c05c510c6bde7778586cbcaf",
   "canonical_title": "The advantages of the Matthews correlation coefficient (MCC) over F1 score and accuracy in binary classification evaluation",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:09:02.359655+00:00"
+  "verified_at": "2026-12-09T02:09:02.359655+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

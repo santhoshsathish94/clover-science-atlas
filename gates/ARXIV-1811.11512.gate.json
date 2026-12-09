@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1811.11512",
   "md_path": "streams/mathematics/solved/2019-simple-local-polynomial-density-estimators-arxiv-1811.11512.md",
-  "md_sha256": "26c6f9dfff33aea3cd38859502f1d578a31b7d0393b8cc6ca6f38f06a6a64513",
+  "md_sha256": "c9f57f90f8aba3347957ef9f413304d3f85b6e8f729e6bc29f7e09c9f40daa67",
   "source_sha256": "4170dfcfede43617c29f806f97480cc2ecb3378962381d5c49c17cc8ab0d961a",
   "canonical_title": "Simple Local Polynomial Density Estimators",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:53:30.410046+00:00"
+  "verified_at": "2026-12-09T07:53:30.410046+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

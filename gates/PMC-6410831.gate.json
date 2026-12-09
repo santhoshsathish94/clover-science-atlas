@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6410831",
   "md_path": "streams/mathematics/solved/2019-metalearners-for-estimating-heterogeneous-treatment-effects-using-ma-pmc-6410831.md",
-  "md_sha256": "7ddff7e6880971aada8e22d34af3250c1cf7f91096fa439d494ab00984c0e4e5",
+  "md_sha256": "fd40a6a87cfae22e251d38ae5595cc2c203e821449ea6b3096ab3a9c6ac4f5b2",
   "source_sha256": "6c293f7d7320dd6be0d18a018e921edb226735d15324f8ee3e342a52777670a7",
   "canonical_title": "Metalearners for estimating heterogeneous treatment effects using machine learning",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:28:58.767010+00:00"
+  "verified_at": "2026-12-09T07:28:58.767010+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

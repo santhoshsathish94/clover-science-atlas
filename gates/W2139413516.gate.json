@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2139413516",
   "md_path": "streams/earth-climate/solved/2001-the-cluster-magnetic-field-investigation-overview-of-in-flight-perfo-w2139413516.md",
-  "md_sha256": "c019f63c2f1961c422cb00aec166511f2879d68193b4f351c1d886edbaa0df33",
+  "md_sha256": "82a74a09d7f20d1b550d99dfebd41735024d4328cc7c5fc6fa846345e2db1f0a",
   "source_sha256": "ad22e015ad7cf8e26239b60da4e9020190670d23654ca1f9ecfc7dac6cc80300",
   "canonical_title": "The Cluster Magnetic Field Investigation: overview of in-flight performance and initial results",
   "canonical_year": 2001,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:11:54.791896+00:00"
+  "verified_at": "2026-12-09T07:11:54.791896+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

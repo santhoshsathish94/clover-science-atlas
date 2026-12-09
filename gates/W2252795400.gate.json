@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2252795400",
   "md_path": "streams/physics/solved/2016-observation-of-gravitational-waves-from-a-binary-black-hole-merger-w2252795400.md",
-  "md_sha256": "d13a72b0d980af58c3931d75af0fd6861fdb375be45ab04f88bdcea5ec226bfc",
+  "md_sha256": "ab00baf7aef1bade3e75be31a9513b2ad2ca9d7ab5d58a7a7dd575507b1f027d",
   "source_sha256": "5c00c368da86e64bfc0dddc83c6de5cbb94b0424ad7a7bd6a8148efe71032836",
   "canonical_title": "Observation of Gravitational Waves from a Binary Black Hole Merger",
   "canonical_year": 2016,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:21:37.372652+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 486.87
+  "fwci": 486.87,
+  "experimental_model": "physical_or_computational_experiment"
 }

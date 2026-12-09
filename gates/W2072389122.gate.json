@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2072389122",
   "md_path": "streams/physics/solved/2006-driven-coherent-oscillations-of-a-single-electron-spin-in-a-quantum-w2072389122.md",
-  "md_sha256": "e08cc3089184a7c2e702d8100bd9e5ae6338027c61a79a4f6a1b79676094cd29",
+  "md_sha256": "c257925bbee002318a85e3f9a692d0d0b820147c1a7a394afd3dcf2fdf801deb",
   "source_sha256": "e903b1ca98fae2a469467917fb25f03cd291bd3d8354fa4ae82a5f500235d528",
   "canonical_title": "Driven coherent oscillations of a single electron spin in a quantum dot",
   "canonical_year": 2006,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:04:01.639484+00:00"
+  "verified_at": "2026-12-09T04:04:01.639484+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

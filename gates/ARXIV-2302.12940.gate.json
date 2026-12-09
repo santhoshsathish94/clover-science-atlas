@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2302.12940",
   "md_path": "streams/computer-science/solved/2023-exponential-hardness-of-reinforcement-learning-with-linear-function-arxiv-2302.12940.md",
-  "md_sha256": "1c436ae08bd7bcd445243887db77609fce8774bb17c1b6b9049aaed3a603e478",
+  "md_sha256": "8114108adcd5291c4d1447ac39bbff6908ff0630ea579ffde505234fdc2eac45",
   "source_sha256": "d83bde9dc20aa2c1292fd07eb8e86c1fda6b744d45dd220d2973969548676bfd",
   "canonical_title": "Exponential Hardness of Reinforcement Learning with Linear Function Approximation",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:42:28.318086+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

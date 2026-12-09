@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2055948489",
   "md_path": "streams/chemistry/solved/2009-proton-mediated-chemistry-and-catalysis-in-a-self-assembled-supramol-w2055948489.md",
-  "md_sha256": "fe2fff050bc688a4bc79519a9f9b351a2a6eaa9fa57d33306843672e9843a8a5",
+  "md_sha256": "3f7e335454653a57089b57a711d1b7c968ca745c118fed0e23b94a6a08ef1105",
   "source_sha256": "2d1b7a317c8433ac6c1e16db176db81fc5aeab2f245916e36bdf5cd39243c5aa",
   "canonical_title": "Proton-Mediated Chemistry and Catalysis in a Self-Assembled Supramolecular Host",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:47:43.446795+00:00"
+  "verified_at": "2026-12-09T07:47:43.446795+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

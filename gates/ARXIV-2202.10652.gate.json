@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2202.10652",
   "md_path": "streams/materials/solved/2022-signature-of-electromagnetic-quantum-fluctuations-in-exciton-physics-arxiv-2202.10652.md",
-  "md_sha256": "e8d5be6a3c5842caf28960d2cd41939c0f556d1b1d0283b6b639c9690696afa7",
+  "md_sha256": "4f1a5a3ed34d8ac837f1e39453e25eca85b3ee239f77a44f14f445a8d641c0f9",
   "source_sha256": "05e7fc08ffd5da67c65b6a5a45b5e451864f8f8f93fa5dc4be3936a3309d0dc5",
   "canonical_title": "Signature of electromagnetic quantum fluctuations in exciton physics",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:43:11.624276+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

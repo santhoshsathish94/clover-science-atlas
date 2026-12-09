@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2676208",
   "md_path": "streams/biology-genetics/solved/2009-autophagy-regulates-lipid-metabolism-pmc-2676208.md",
-  "md_sha256": "de380f58b1a395320a99754a39542daf2e3049eb2016065711a8d8b4f04bcf9c",
+  "md_sha256": "8e9d7113b4c1b9ded5e04961b6fb64bef8bd289aafa5d82848852d8291f1fd96",
   "source_sha256": "4bd739a0521c7b72547911749f74057317dc204d7565d7d330817c28e2bad6de",
   "canonical_title": "Autophagy regulates lipid metabolism",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:45:16.497982+00:00"
+  "verified_at": "2026-12-09T05:45:16.497982+00:00",
+  "experimental_model": "animal_in_vivo"
 }

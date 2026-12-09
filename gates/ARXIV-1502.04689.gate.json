@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1502.04689",
   "md_path": "streams/mathematics/solved/2016-exact-tensor-completion-using-t-svd-arxiv-1502.04689.md",
-  "md_sha256": "b46989929b0f1ef155abc40eb5eea8ab57f8bcbfba1108a7e09a27374b61a5d4",
+  "md_sha256": "f7098e9d0fbe324a44ec74539761749534b253a7dd75b6e31a97465de008bc23",
   "source_sha256": "dfbb013c54cbc0edf8235d030176da849ff163e60cccf46cfe64519a466ac909",
   "canonical_title": "Exact Tensor Completion Using t-SVD",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:05:36.569442+00:00"
+  "verified_at": "2026-12-09T04:05:36.569442+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

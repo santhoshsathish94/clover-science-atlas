@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4374744",
   "md_path": "streams/medicine/solved/2015-transfusion-of-plasma-platelets-and-red-blood-cells-in-a-1-1-1-vs-a-pmc-4374744.md",
-  "md_sha256": "8570c6c44ac788f2409c2545da2d7262dfac6a7137546aad5761bd8edb9fcde2",
+  "md_sha256": "7a4430676d4099824bfba044f749556c03891efbeeeeb4307590f2d61171cb32",
   "source_sha256": "e215a676e754b9df8b6f895d0a45b486cc2d26979f6f929edb3c308b4066ac81",
   "canonical_title": "Transfusion of Plasma, Platelets, and Red Blood Cells in a 1:1:1 vs a 1:1:2 Ratio and Mortality in Patients With Severe Trauma: The PROPPR Randomized Clinical Trial",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:52:03.029498+00:00"
+  "verified_at": "2026-12-09T05:52:03.029498+00:00",
+  "experimental_model": "human_clinical"
 }

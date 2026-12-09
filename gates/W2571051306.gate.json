@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2571051306",
   "md_path": "streams/engineering/solved/2017-highly-stretchable-polymer-semiconductor-films-through-the-nanoconfi-w2571051306.md",
-  "md_sha256": "77a87446cfdcd5b4092e898d49aa5f212aa0a8a35746a44fb24c0343d95f7fb3",
+  "md_sha256": "8ab3d8f408fb7834d55ad28075e9f770dad4ec0a86010ca182cd2b2fc8269749",
   "source_sha256": "be40e05d11be4e9fb18ae8edd6400f36983de302b8ed27b4103a9fe7fc60adc3",
   "canonical_title": "Highly stretchable polymer semiconductor films through the nanoconfinement effect",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:58:11.933105+00:00"
+  "verified_at": "2026-12-09T07:58:11.933105+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

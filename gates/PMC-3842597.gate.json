@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3842597",
   "md_path": "streams/neuroscience/solved/2013-oligodendrocyte-dynamics-in-the-healthy-adult-cns-evidence-for-myeli-pmc-3842597.md",
-  "md_sha256": "eba6ba56037cf0607ff966f4c642225b88acbfb0a94d550df2d3c14431b0922e",
+  "md_sha256": "0b0784125f02efb33f051fe8cc33cc3463e0b9a909662da5b7739b83c3a7ba5a",
   "source_sha256": "007824568ba7f62e77e011de5de7e3c42e9f7947d78aa9619c17c5836811bb35",
   "canonical_title": "Oligodendrocyte Dynamics in the Healthy Adult CNS: Evidence for Myelin Remodeling",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:33.361105+00:00"
+  "verified_at": "2026-12-09T07:23:33.361105+00:00",
+  "experimental_model": "animal_in_vivo"
 }

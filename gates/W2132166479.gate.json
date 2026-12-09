@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2132166479",
   "md_path": "streams/ai-solved-science/solved/1993-very-simple-classification-rules-perform-well-on-most-commonly-used-w2132166479.md",
-  "md_sha256": "7dabed25dadd770443b4a299f9f11b79dce233a603700c579cab8f6e7c15cd5d",
+  "md_sha256": "43d57e4f30e49ab73c268bd3970c2c557342127306f70778de9206d9ba0caf92",
   "source_sha256": "d4c78600550239abdba317173d0f430df4e494886097ad5a0e4a585e0f02bc85",
   "canonical_title": "Very Simple Classification Rules Perform Well on Most Commonly Used Datasets",
   "canonical_year": 1993,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:22:16.226473+00:00"
+  "verified_at": "2026-12-09T07:22:16.226473+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

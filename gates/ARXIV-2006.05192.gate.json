@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2006.05192",
   "md_path": "streams/economics/solved/2020-an-optimal-distributionally-robust-auction-arxiv-2006.05192.md",
-  "md_sha256": "04da5324139790c92a5e4afe4b89a03bd9a044236db2ad2ff8989dec4309aff8",
+  "md_sha256": "75b016c7ce0dd670f0cab12621e1d6e7c57c67ee62ff937cdd23446752e0b35a",
   "source_sha256": "27200d03d8d8b13081caa0f9b8b2aa86aaef8256e44131c876bd0da3c3622680",
   "canonical_title": "An Optimal Distributionally Robust Auction",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:03:04.917819+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

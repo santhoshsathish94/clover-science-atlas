@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0912.4319",
   "md_path": "streams/earth-climate/solved/2009-empirical-analysis-of-the-solar-contribution-to-global-mean-air-surf-arxiv-0912.4319.md",
-  "md_sha256": "0f51c2346a2280243bd76fcefb5870ecb3830e1fb41933bd7d778352c12aa88d",
+  "md_sha256": "f09cf3f2a8786835803088ba15c31d4e454ed93ba41be1150d56ae16be1304db",
   "source_sha256": "9e7287d1a0ea2522a4eea2bbb44160087a9dceffa8ab1d6e4776d16589f58190",
   "canonical_title": "Empirical analysis of the solar contribution to global mean air surface temperature change",
   "canonical_year": 2009,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:55:57.750703+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

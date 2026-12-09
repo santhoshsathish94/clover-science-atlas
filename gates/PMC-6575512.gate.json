@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6575512",
   "md_path": "streams/neuroscience/solved/1991-selective-and-divided-attention-during-visual-discriminations-of-sha-pmc-6575512.md",
-  "md_sha256": "b5a37dfe35f98f6144d43bc50f99184c42eacf571ef7a78f54a031f2710f789f",
+  "md_sha256": "086fdceca2d0d5fe6dbfb90965d9475a21809a34bb67a65623c00ecd3d7d685b",
   "source_sha256": "501a8af982c3187a42ecac5e4850f9a2d690f4fd792ed39b5f124de51be7fa3d",
   "canonical_title": "Selective and divided attention during visual discriminations of shape, color, and speed: functional anatomy by positron emission tomography",
   "canonical_year": 1991,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:22:00.856265+00:00"
+  "verified_at": "2026-12-09T06:22:00.856265+00:00",
+  "experimental_model": "observational_or_computational"
 }

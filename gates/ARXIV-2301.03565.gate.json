@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2301.03565",
   "md_path": "streams/engineering/solved/2023-physics-informed-kernel-embeddings-integrating-prior-system-knowledg-arxiv-2301.03565.md",
-  "md_sha256": "6610e2db16d1350e38852ec5599bac62af5c0b467428c0813f9ccddf6ed917a8",
+  "md_sha256": "9f4565c8d6a7b16368a9db8f83b1ae83fa786a0607a9f9275c4e2ac569b6eddb",
   "source_sha256": "9c5944a0eb3d8c832d31e86a735a35ee3db83bda42ec5652c032acb9089e1641",
   "canonical_title": "Physics-Informed Kernel Embeddings: Integrating Prior System Knowledge with Data-Driven Control",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:15:36.389318+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

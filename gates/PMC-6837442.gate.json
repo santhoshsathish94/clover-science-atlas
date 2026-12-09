@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6837442",
   "md_path": "streams/ai-solved-science/solved/2019-machine-learning-algorithm-validation-with-a-limited-sample-size-pmc-6837442.md",
-  "md_sha256": "a0c62ce8e5a067fb71f717234b37b68dc6f8a2e0a5dc6b5ddca14f4155cce09e",
+  "md_sha256": "e9a19f91eb391e90800cf72271e30ff6fd168025e265d5530c9666490ce20d8b",
   "source_sha256": "516f5b28fd062620823bb3ee082c39dd75edcf50f1583e628a57499e78cbbdbc",
   "canonical_title": "Machine learning algorithm validation with a limited sample size",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:31:06.930792+00:00"
+  "verified_at": "2026-12-09T07:31:06.930792+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

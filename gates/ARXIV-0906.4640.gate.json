@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0906.4640",
   "md_path": "streams/materials/solved/2009-molecular-switch-controlled-by-pulsed-bias-voltages-arxiv-0906.4640.md",
-  "md_sha256": "f5e5f71ffe39efb6da3d303ce3dcecf94ced5498c09dce9e93f79dcdc3852337",
+  "md_sha256": "d327b2065f60f146d55097874416a3eb4407a4746787cdd9445585c479468d88",
   "source_sha256": "c13c5f5f432bc816ff90ef22ebfbd5e327f958e841ef7704fd7a1ead471e1df9",
   "canonical_title": "Molecular switch controlled by pulsed bias voltages",
   "canonical_year": 2009,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:23:47.571277+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

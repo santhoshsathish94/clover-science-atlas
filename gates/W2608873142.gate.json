@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2608873142",
   "md_path": "streams/materials/solved/1948-propri-t-s-magn-tiques-des-ferrites-ferrimagn-tisme-et-antiferromagn-w2608873142.md",
-  "md_sha256": "f0a039fa35baab0d1871987cd9d65486194346aff523f6657b8efcb9f23bc8ae",
+  "md_sha256": "16553c36b0a7495f85f96c31e414258c5ef873f825f0706e2953cbd1e3feb13d",
   "source_sha256": "b6eb708e8ff104e25338531c35dcafed5028ea3d20ca879e2556b357c0c4ace6",
   "canonical_title": "Propri\u00e9t\u00e9s magn\u00e9tiques des ferrites ; ferrimagn\u00e9tisme et antiferromagn\u00e9tisme",
   "canonical_year": 1948,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:25:08.410100+00:00"
+  "verified_at": "2026-12-09T05:25:08.410100+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

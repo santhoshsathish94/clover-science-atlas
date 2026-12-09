@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1411.4038",
   "md_path": "streams/computer-science/solved/2016-fully-convolutional-networks-for-semantic-segmentation-arxiv-1411.4038.md",
-  "md_sha256": "37799492d6d1f980e4f1313e0704c7d7e76fd1aef2ffc6693ca9b5435c459987",
+  "md_sha256": "9e362beef3147df9e1472f5e723dcae1c22255e886be69ad669652860105c7de",
   "source_sha256": "6585e256cf7e804c87959b64e51a3ba762a2885ac21455bf0a4ae4565752ecc1",
   "canonical_title": "Fully Convolutional Networks for Semantic Segmentation",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:49:16.384442+00:00"
+  "verified_at": "2026-12-09T05:49:16.384442+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

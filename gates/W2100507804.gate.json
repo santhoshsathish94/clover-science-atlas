@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2100507804",
   "md_path": "streams/physics/solved/2008-the-anti-k-t-jet-clustering-algorithm-w2100507804.md",
-  "md_sha256": "60c1a9789ad3151e51e1b3c2adfa3f0cd9ca889e1668981e6d7ef77e1347ee93",
+  "md_sha256": "1b4688da489cd1885ddd0736df52cda27b33601fc3ecf612ffd03bb284f6efed",
   "source_sha256": "52c4e3236ecfb9532fd708f27849b1e6bb263b453f18ac6a4b2879a8b2c2d782",
   "canonical_title": "The anti- k t jet clustering algorithm",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:37:05.143738+00:00"
+  "verified_at": "2026-12-09T01:37:05.143738+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

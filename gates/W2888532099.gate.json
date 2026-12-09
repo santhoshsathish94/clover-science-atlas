@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2888532099",
   "md_path": "streams/computer-science/solved/2018-the-astropy-project-building-an-open-science-project-and-status-of-t-w2888532099.md",
-  "md_sha256": "9eb1d067a238f0762c01bed36a275604f64eba5204b17282cd4f2d425a01baae",
+  "md_sha256": "a4a0f5a9638be81b03b99dfcd8286b682a7a8de6b5025c7f3d80a76ec89b55c5",
   "source_sha256": "ece27c7caf26b1d0e1ca070db3b1b09bf21754d087330a05f2ef443149b4b552",
   "canonical_title": "The Astropy Project: Building an Open-science Project and Status of the v2.0 Core Package *",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:31:17.108312+00:00"
+  "verified_at": "2026-12-09T05:31:17.108312+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

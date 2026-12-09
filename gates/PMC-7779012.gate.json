@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7779012",
   "md_path": "streams/neuroscience/solved/2020-the-gene-ontology-resource-enriching-a-gold-mine-pmc-7779012.md",
-  "md_sha256": "1825a4dc77e0233dedd8f966d657871de723b1f01284d48d474cc0823cbb4d28",
+  "md_sha256": "c64f43d88a354cbd8e0faec0163af7ddab98661f7fe5c0add8b7119fee7687dd",
   "source_sha256": "60e50fe6b034175c5dc26623946dedd026b5f93bc36b8ce4c40cab89eeb551e7",
   "canonical_title": "The Gene Ontology resource: enriching a GOld mine",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:24:48.866879+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 149.57
+  "fwci": 149.57,
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2132260239",
   "md_path": "streams/medicine/solved/2003-identification-of-a-novel-coronavirus-in-patients-with-severe-acute-w2132260239.md",
-  "md_sha256": "1a7fed6dddfc606cc3c830601eb31f08c4043c944627dec2f02a6270debd55ed",
+  "md_sha256": "2fbf4c8f82c90bc13981169597639ec191f748a89fa3d2d1abb622cc5117ec36",
   "source_sha256": "553d4bcd8e6cf32d455de7cf3abb5a25710c75195ea704e7ad89d8845bc269e7",
   "canonical_title": "Identification of a Novel Coronavirus in Patients with Severe Acute Respiratory Syndrome",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:48.732525+00:00"
+  "verified_at": "2026-12-09T01:51:48.732525+00:00",
+  "experimental_model": "human_clinical"
 }

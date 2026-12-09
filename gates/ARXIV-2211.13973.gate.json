@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2211.13973",
   "md_path": "streams/mathematics/solved/2022-geodesic-l-vy-flights-and-expected-stopping-time-for-random-searches-arxiv-2211.13973.md",
-  "md_sha256": "e3246116168b6781ead67a2685ab3f39174e6a34f194575415a0c798329dc5b0",
+  "md_sha256": "b6e9477c77812e977d70b4a8ed6bcb4b61a1f54aa0a722a227fb41526b414378",
   "source_sha256": "bf5eefb76cd2d9f6429da0f914cba221533a8a10f1e1f84f4339d57541139e33",
   "canonical_title": "Geodesic L\u00e9vy flights and expected stopping time for random searches",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:58:26.426788+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "mathematical_proof_or_derivation"
 }

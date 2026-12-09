@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0803.0429",
   "md_path": "streams/materials/solved/2008-density-functional-study-of-lafeaso1-xfx-a-low-carrier-density-super-arxiv-0803.0429.md",
-  "md_sha256": "77256de8823835aaa1dac3138c939ca538286765ce9b4da85b4a5abfeaefa90b",
+  "md_sha256": "e562d8d8ff98e386f480d6a572a750262029bda1f11630f34e9fb8fa1a86a4be",
   "source_sha256": "de578f029b213d9ff00fa6ffd91f10000817d9664fa7ec74f21bb1d5b09ac876",
   "canonical_title": "Density Functional Study of LaFeAsO1\u2212xFx : A Low Carrier Density Superconductor Near Itinerant Magnetism",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:09.311395+00:00"
+  "verified_at": "2026-12-09T07:23:09.311395+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

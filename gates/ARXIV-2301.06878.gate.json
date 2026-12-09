@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2301.06878",
   "md_path": "streams/medicine/solved/2023-phenomenological-analysis-of-simple-ion-channel-block-in-large-popul-arxiv-2301.06878.md",
-  "md_sha256": "1e0f39f2d40fa4013265eac87528f0c02fb4feb2187965baf9070798c75633e0",
+  "md_sha256": "0c3b9c8e20e019ab8da88270a87c4dcee5e9f4037bb6de1b33731046b06fd83a",
   "source_sha256": "723a1a7d3defd2b64b1668fa448435ba6851927e3d6b5bc6cd22e14c775bba6b",
   "canonical_title": "Phenomenological analysis of simple ion channel block in large populations of uncoupled cardiomyocytes",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T20:46:27.024892+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "observational_or_computational"
 }

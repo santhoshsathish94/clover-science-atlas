@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2012.07279",
   "md_path": "streams/ai-solved-science/solved/2020-a-reinforcement-learning-formulation-of-the-lyapunov-optimization-ap-arxiv-2012.07279.md",
-  "md_sha256": "5d03f19a5c1c90f1d60ad91570d6f4e9195ede2550c0b3349bc9b91b7673a308",
+  "md_sha256": "9802e569734f23395faf32064b2ac8734aaa9b202c3cd40dfcbf235efccae2dd",
   "source_sha256": "cdaba6ff9d0898b7a95fff48df83ef8293dfa10a78c553e51654998e8ade8c49",
   "canonical_title": "A Reinforcement Learning Formulation of the Lyapunov Optimization: Application to Edge Computing Systems with Queue Stability",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:47:31.021909+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

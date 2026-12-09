@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10803759",
   "md_path": "streams/computer-science/solved/2024-segment-anything-in-medical-images-pmc-10803759.md",
-  "md_sha256": "2ff02c8d453ddd252e2708eaf8e95b538ed50fb93074094ac5136b8b3a660e44",
+  "md_sha256": "8753f3e0977b96c8dc8ba86ffd73949931673da6fd74b65a0f5c3f1e77ff50b2",
   "source_sha256": "a46f8c3218723f406209a2732a6fcaec357131e40a65f77c089fd139d24b8306",
   "canonical_title": "Segment anything in medical images",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:32:04.029758+00:00"
+  "verified_at": "2026-12-09T04:32:04.029758+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2886201",
   "md_path": "streams/medicine/solved/2010-sarcopenia-european-consensus-on-definition-and-diagnosis-report-of-pmc-2886201.md",
-  "md_sha256": "d74d5312fd7c91b10dcc32425ccb3a300bc12a9c7cdd98785d5bff6cced26349",
+  "md_sha256": "4db4a02904cdb9f5afe312eefc57c6110ac6413a4e6dff5d2726b8baf7d168fb",
   "source_sha256": "946f565877ab6a895af63e95c15fb4f77d392be54b52e8a81dab8b845107a70c",
   "canonical_title": "Sarcopenia: European consensus on definition and diagnosis: Report of the European Working Group on Sarcopenia in Older People",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:44:10.290014+00:00"
+  "verified_at": "2026-12-09T01:44:10.290014+00:00",
+  "experimental_model": "observational_or_computational"
 }

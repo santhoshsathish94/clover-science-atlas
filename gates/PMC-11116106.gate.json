@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11116106",
   "md_path": "streams/materials/solved/2024-augmenting-large-language-models-with-chemistry-tools-pmc-11116106.md",
-  "md_sha256": "4ffd87b2f779c134dfc1e9974a2cb159cce07a977046126697636758a5d2592a",
+  "md_sha256": "045678bfc2cbd252a31f7ce8da78dee176f767ac821444434de0e3e45400e987",
   "source_sha256": "e1c0358f0a798f927822fa0adda2d06e569915b6fd610a56ae07526e576d05bc",
   "canonical_title": "Augmenting large language models with chemistry tools",
   "canonical_year": 2024,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:54:36.389718+00:00"
+  "verified_at": "2026-12-09T01:54:36.389718+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

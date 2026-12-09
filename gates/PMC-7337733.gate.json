@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7337733",
   "md_path": "streams/earth-climate/solved/2020-enhanced-secondary-pollution-offset-reduction-of-primary-emissions-d-pmc-7337733.md",
-  "md_sha256": "809e2bbdd864a3a70ea9641e22b62fbe1a690db3c7f10559958bd0cd19961675",
+  "md_sha256": "da05123ea281dcc304d1bb6d01bcea21d440769e460271d6915594266b3b37a3",
   "source_sha256": "a4f1483d7693a8a3a87ed9d3b341c0c2337165957f82452f86d10420d74815f8",
   "canonical_title": "Enhanced secondary pollution offset reduction of primary emissions during COVID-19 lockdown in China",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:04:38.426668+00:00"
+  "verified_at": "2026-12-09T07:04:38.426668+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

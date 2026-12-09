@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1808.03314",
   "md_path": "streams/ai-solved-science/solved/2020-fundamentals-of-recurrent-neural-network-rnn-and-long-short-term-mem-arxiv-1808.03314.md",
-  "md_sha256": "24d3cadb9bdc1ac974c794a0a86fca7a4ab93d3c61b3245cde94b059aa9fda99",
+  "md_sha256": "11232107b98158601763125d803f284cb768952330272c2400a85d80449ee2d4",
   "source_sha256": "3044efca19fcd024333d93b870d74a8ad8ef2a4b13e7512b49fd94c0e587c42b",
   "canonical_title": "Fundamentals of Recurrent Neural Network (RNN) and Long Short-Term Memory (LSTM) network",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:20:18.887837+00:00"
+  "verified_at": "2026-12-09T02:20:18.887837+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

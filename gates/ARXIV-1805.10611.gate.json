@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1805.10611",
   "md_path": "streams/computer-science/solved/2018-robust-hypothesis-testing-using-wasserstein-uncertainty-sets-arxiv-1805.10611.md",
-  "md_sha256": "15514ab385afd436487ddf60fba819d6b09023347956bd5926c2cb9acd442fdf",
+  "md_sha256": "742a8f92072ac1302a5ee9b65a4f4aa558d8838a7991c846e24a309d1f0943fe",
   "source_sha256": "ec76ac82a35fd3a378729b0f661116d02c45c5a8df496c42a622c2c482e7073f",
   "canonical_title": "Robust Hypothesis Testing Using Wasserstein Uncertainty Sets",
   "canonical_year": 2018,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:00:36.993497+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

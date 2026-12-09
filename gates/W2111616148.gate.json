@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2111616148",
   "md_path": "streams/ai-solved-science/solved/2005-mutual-information-and-minimum-mean-square-error-in-gaussian-channel-w2111616148.md",
-  "md_sha256": "8f2f9acfef3906af97b397b30bd3b0c9a026c8af33ea5b34db61428c03838f64",
+  "md_sha256": "33352a8ed0e83a79e8267b937265df041e332f0b006ffa939830f80d27327eed",
   "source_sha256": "751b3b83d9fedf034efc6daeca13c1c6b59bf4895cdfab2b1293e3eef6d877ae",
   "canonical_title": "Mutual Information and Minimum Mean-Square Error in Gaussian Channels",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:12:59.474833+00:00"
+  "verified_at": "2026-12-09T06:12:59.474833+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

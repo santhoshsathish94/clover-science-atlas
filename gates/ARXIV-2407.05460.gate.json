@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2407.05460",
   "md_path": "streams/economics/solved/2024-basins-of-attraction-in-two-player-random-ordinal-potential-games-arxiv-2407.05460.md",
-  "md_sha256": "6dc39152aa6bbef15e1e1f4d21d9dd1223e60a29f2ca5c49731f8d085323bc57",
+  "md_sha256": "7e8c32c3ef496d6f1b30bded1c24f972a28d8080f3ae48ab731023dddfedd8c1",
   "source_sha256": "0c70c849efc9e8ab8c16634368beab4317382aec280372d4e3b885b1c65c62e8",
   "canonical_title": "Basins of Attraction in Two-Player Random Ordinal Potential Games",
   "canonical_year": 2024,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:58:24.423928+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

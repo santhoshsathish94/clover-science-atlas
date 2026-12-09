@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7612213",
   "md_path": "streams/biology-genetics/solved/2021-accurate-prediction-of-protein-structures-and-interactions-using-a-t-pmc-7612213.md",
-  "md_sha256": "b159079b7532d3ac099f2ab915d6ce6eef442d23fd551d06c75a48bc03feec24",
+  "md_sha256": "74bf3297570d244a3e7ac86e9e29c95d45c2564085864f88a7272efee742fd34",
   "source_sha256": "6b8e803f3de3d86e0eebe1371213b97bb040ca5ec3d299b13ba8ffc8d6968cac",
   "canonical_title": "Accurate prediction of protein structures and interactions using a three-track neural network",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:07.071486+00:00"
+  "verified_at": "2026-12-09T03:43:07.071486+00:00",
+  "experimental_model": "observational_or_computational"
 }

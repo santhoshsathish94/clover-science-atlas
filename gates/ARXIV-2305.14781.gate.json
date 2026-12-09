@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2305.14781",
   "md_path": "streams/engineering/solved/2023-accelerated-nonconvex-admm-with-self-adaptive-penalty-for-rank-const-arxiv-2305.14781.md",
-  "md_sha256": "59d0361c1b40bbdb1f000005ac03280f02f9219877ee4b9a101cbabdcf0e8c50",
+  "md_sha256": "b841535433a34553483c48b009396ed238559014af9076522c7e82615a20b1ca",
   "source_sha256": "99fbd53c38de3c79572fdc08e02545f0c288cf231a6c0a05492fe1bf2eb2e07c",
   "canonical_title": "Accelerated Nonconvex ADMM with Self-Adaptive Penalty for Rank-Constrained Model Identification",
   "canonical_year": 2023,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:22:07.436249+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

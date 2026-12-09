@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3182531",
   "md_path": "streams/medicine/solved/2011-genetic-risk-and-a-primary-role-for-cell-mediated-immune-mechanisms-pmc-3182531.md",
-  "md_sha256": "7bb1dab0b49523a998ccd92d84d50b4fa1896bc823860f710b07e8f3456ac0ed",
+  "md_sha256": "d338b6ea9147844323cdffbe581ad6df1a197b0fb4d229429cf7f808fb234b08",
   "source_sha256": "cada8dbd8888f459b14c43f6d6c0312f4d7ce270ea198d3c6585c68fba6362cc",
   "canonical_title": "Genetic risk and a primary role for cell-mediated immune mechanisms in multiple sclerosis",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:45:15.148217+00:00"
+  "verified_at": "2026-12-09T05:45:15.148217+00:00",
+  "experimental_model": "observational_or_computational"
 }

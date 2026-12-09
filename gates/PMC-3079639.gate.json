@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3079639",
   "md_path": "streams/medicine/solved/2010-preexposure-chemoprophylaxis-for-hiv-prevention-in-men-who-have-sex-pmc-3079639.md",
-  "md_sha256": "45ed1bddd91bd7022220fd5c10a8edd566f1780720c83241591bf6cb1b244676",
+  "md_sha256": "ea793a35a6fb903e548fa6ba620196fc9acdd6407532c5e336b5023886050248",
   "source_sha256": "c6a7154726d2769756774733407a745bb2ec1eeb454e166fa9d0f48329596390",
   "canonical_title": "Preexposure Chemoprophylaxis for HIV Prevention in Men Who Have Sex with Men",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:51:38.104428+00:00"
+  "verified_at": "2026-12-09T01:51:38.104428+00:00",
+  "experimental_model": "human_clinical"
 }

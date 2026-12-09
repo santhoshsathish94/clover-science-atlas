@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2837382",
   "md_path": "streams/earth-climate/solved/2010-source-partitioning-using-stable-isotopes-coping-with-too-much-varia-pmc-2837382.md",
-  "md_sha256": "794bf23b84a9f1c3b45db627babb3530f28492db92afdc81a175d5c4ab44299a",
+  "md_sha256": "b8678e1c409b1b06954804f45a59d23248207c02fdb2808b653d2c7009643a06",
   "source_sha256": "84a2528fb7dc195f34022cfa63ff12252a76d237e845872cf809d1adfcd05aef",
   "canonical_title": "Source Partitioning Using Stable Isotopes: Coping with Too Much Variation",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:54:43.554141+00:00"
+  "verified_at": "2026-12-09T01:54:43.554141+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

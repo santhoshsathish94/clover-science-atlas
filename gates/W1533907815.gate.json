@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1533907815",
   "md_path": "streams/economics/solved/2005-testing-for-localization-using-micro-geographic-data-w1533907815.md",
-  "md_sha256": "69df8b779a13d73835f7769acc317f60b31c83f7e250356e49e73f00b47bb70d",
+  "md_sha256": "21657b7f7113ef974712acc14bb01caaf19c9411f2bf397072caceacddf621b9",
   "source_sha256": "717bdac9fed3a5d6be41220589c7773745c6ea2b6bd9f7671980c0e1ef7cb59f",
   "canonical_title": "Testing for Localization Using Micro-Geographic Data",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:38:15.549535+00:00"
+  "verified_at": "2026-12-09T07:38:15.549535+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

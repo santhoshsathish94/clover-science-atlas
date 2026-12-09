@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1902.04049",
   "md_path": "streams/computer-science/solved/2019-multiresunet-rethinking-the-u-net-architecture-for-multimodal-biomed-arxiv-1902.04049.md",
-  "md_sha256": "b40b19ba010ab1617affb83e0fc8b8dccc791a81c08f47572f611a2b2f8eca60",
+  "md_sha256": "ca1437f4026b002f3673b78abf5388ce254485ef2d52a7870c32a3cef8c0a817",
   "source_sha256": "6b500c616488fc053c202a7d87d31f21f19e60a9ec30c90a79e4ffa24a6e8b84",
   "canonical_title": "MultiResUNet : Rethinking the U-Net architecture for multimodal biomedical image segmentation",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:43:00.635198+00:00"
+  "verified_at": "2026-12-09T07:43:00.635198+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0802.0007",
   "md_path": "streams/physics/solved/2008-implications-of-cteq-global-analysis-for-collider-observables-arxiv-0802.0007.md",
-  "md_sha256": "bf5af9ee81c7de6dd99dd1b5b691439530bb4eca9d109e5f7db43b098a1088d2",
+  "md_sha256": "b7fbfbb0cdd6b9b7694949c9359400b18bcf08bae5abdabed782413c43dcd757",
   "source_sha256": "69ae8864fa1180fe5b9bb89bf9db03d25df9f011c3b52f1fcc1ac37756f965e2",
   "canonical_title": "Implications of CTEQ global analysis for collider observables",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:15:25.962282+00:00"
+  "verified_at": "2026-12-09T07:15:25.962282+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

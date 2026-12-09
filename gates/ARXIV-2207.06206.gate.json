@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2207.06206",
   "md_path": "streams/engineering/solved/2022-control-of-a-wind-turbine-via-machine-learning-techniques-arxiv-2207.06206.md",
-  "md_sha256": "2b3b84c2bcb85fb067a65585b6e31215c4125e928ad8c0441b7c5f27dff2c541",
+  "md_sha256": "c9f7ff855345824beb5f6363687fd889ee76f66285b655414f0459627eec3666",
   "source_sha256": "1024a055fe288dbdfc1517711b53589375a330b1302219b9feaee7419520d33e",
   "canonical_title": "Control of a Wind-Turbine via Machine Learning techniques",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:26:09.159414+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

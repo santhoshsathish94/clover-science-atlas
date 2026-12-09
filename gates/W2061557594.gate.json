@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2061557594",
   "md_path": "streams/materials/solved/2007-graphene-nano-ribbon-electronics-w2061557594.md",
-  "md_sha256": "9765dccf49412150eca5b0096b63eb88b3ab057a9f179dc7b45b10f901762e0c",
+  "md_sha256": "a8aa124d03f21062a6b05d35fd5d185b705edac5b60a954fbaed51ecd69da63c",
   "source_sha256": "9dfdb1b2bbfde9eb4af11941eeee1dd7cb768783cc06cfb22c01b7e9eb82d727",
   "canonical_title": "Graphene nano-ribbon electronics",
   "canonical_year": 2007,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:18:38.795447+00:00"
+  "verified_at": "2026-12-09T03:18:38.795447+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

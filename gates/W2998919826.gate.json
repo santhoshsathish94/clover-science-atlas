@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2998919826",
   "md_path": "streams/engineering/solved/2020-managing-grains-and-interfaces-via-ligand-anchoring-enables-22-3-eff-w2998919826.md",
-  "md_sha256": "73442b75130e4cf34cc4d490547537c4da05531af85d596c593f7ecd27f4b176",
+  "md_sha256": "550a7c3c9b6bf215ae25bcd9810ed7317f92f56f94c2df9f0ed061aa1288ee16",
   "source_sha256": "cb62c1c0420032ec981dfbfb6649db95a9f66bfa0b43480b6e0f2544e630a00a",
   "canonical_title": "Managing grains and interfaces via ligand anchoring enables 22.3%-efficiency inverted perovskite solar cells",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:26:52.628664+00:00"
+  "verified_at": "2026-12-09T06:26:52.628664+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

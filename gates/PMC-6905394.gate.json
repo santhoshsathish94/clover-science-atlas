@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6905394",
   "md_path": "streams/earth-climate/solved/2018-counting-with-dna-in-metabarcoding-studies-how-should-we-convert-seq-pmc-6905394.md",
-  "md_sha256": "b49e8e92da72787fcc7dd42e67573848bf7e9267499989209be37f85ac56f4e7",
+  "md_sha256": "867e6ffea06b4a7fef17c0b50b94c7f4084af6095d52116fe3e0ff29b4323db4",
   "source_sha256": "547ee590919d6cb3b3516408e58b83f73106f628039034d34b470b50df1adff9",
   "canonical_title": "Counting with DNA in metabarcoding studies: How should we convert sequence reads to dietary data?",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:29:02.979978+00:00"
+  "verified_at": "2026-12-09T06:29:02.979978+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

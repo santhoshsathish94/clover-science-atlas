@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2203.07814",
   "md_path": "streams/computer-science/solved/2022-competition-level-code-generation-with-alphacode-arxiv-2203.07814.md",
-  "md_sha256": "42e885e48a227aa8a9ef96798a53ce12b1ad48869e21de307d5e0d9dd4c5b7d1",
+  "md_sha256": "9e413f1d0b9177e3e532fea8e4f998491d01ec0bd516637cd9a466d3ab15fb5f",
   "source_sha256": "a3a1dcf9600b0fed9ba4f86902087ea6fca29cb621ce1686f239bc1920077bdf",
   "canonical_title": "Competition-level code generation with AlphaCode",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:32:30.715064+00:00"
+  "verified_at": "2026-12-09T02:32:30.715064+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3549295",
   "md_path": "streams/biology-genetics/solved/2012-combined-braf-and-mek-inhibition-in-melanoma-with-braf-v600-mutation-pmc-3549295.md",
-  "md_sha256": "48efa62025ad79e3d14eb52d06e349b8918e708e3efce46c6e4a4bfd1953d527",
+  "md_sha256": "22c757cf12d2b630a33846ce7598b4b1f541644b6983a4d65c09452115c59616",
   "source_sha256": "cdf1bc99ba27d30d71094b0c3e4c832bdf9aaf29881043b0f72fa43487763e75",
   "canonical_title": "Combined BRAF and MEK Inhibition in Melanoma with BRAF V600 Mutations",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:02:18.076329+00:00"
+  "verified_at": "2026-12-09T07:02:18.076329+00:00",
+  "experimental_model": "human_clinical"
 }

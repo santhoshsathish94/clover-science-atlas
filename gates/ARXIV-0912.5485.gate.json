@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0912.5485",
   "md_path": "streams/materials/solved/2010-roll-to-roll-production-of-30-inch-graphene-films-for-transparent-el-arxiv-0912.5485.md",
-  "md_sha256": "52b1a8b0abf8783895392190695be814b038e4c7cd291c5b5eb889efe16d51ec",
+  "md_sha256": "8542570c46048a6c2ab2d2aea2d5d61952d6b9c6b00c88760c0fb857d0f11fea",
   "source_sha256": "41dde4ad18b1ddd679a88926707d030cbaa5581c8578da02cfe9833047942aaf",
   "canonical_title": "Roll-to-roll production of 30-inch graphene films for transparent electrodes",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:26:01.366409+00:00"
+  "verified_at": "2026-12-09T02:26:01.366409+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

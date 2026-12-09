@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1706.08566",
   "md_path": "streams/chemistry/solved/2017-schnet-a-continuous-filter-convolutional-neural-network-for-modeling-arxiv-1706.08566.md",
-  "md_sha256": "633b2f9feff51ee5c8f01ef7b4fead8de1252d4a29cc105e40f35bc792ba69ed",
+  "md_sha256": "3e533edf3f87f4d28ce736de6b13311ecf1c525bcec98535878084dee7f00330",
   "source_sha256": "c8a144a41500446ce2c4762423b9520d37637987b3f6525198f58a02cc0ca07e",
   "canonical_title": "SchNet: A continuous-filter convolutional neural network for modeling quantum interactions",
   "canonical_year": 2017,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T20:32:03.143139+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

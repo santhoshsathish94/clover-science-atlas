@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3760275",
   "md_path": "streams/engineering/solved/2013-inertial-focusing-for-tumor-antigen-dependent-and-independent-sortin-pmc-3760275.md",
-  "md_sha256": "0426e5e6b63e64c85081aa50518408539611aaf533e68efb7f279068053bd290",
+  "md_sha256": "22767b826103ac4ba661584a8bfaeeb7db92b6ddfe2843256daa75c535bdaaad",
   "source_sha256": "ac1c08b3bde92bb0c71811c37f16fb1e7070b5a3f0d12ea0bb3f3f940226116d",
   "canonical_title": "Inertial Focusing for Tumor Antigen\u2013Dependent and \u2013Independent Sorting of Rare Circulating Tumor Cells",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:33:10.638111+00:00"
+  "verified_at": "2026-12-09T05:33:10.638111+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

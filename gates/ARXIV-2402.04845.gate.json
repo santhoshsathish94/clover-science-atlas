@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2402.04845",
   "md_path": "streams/ai-solved-science/solved/2024-alphafold-meets-flow-matching-for-generating-protein-ensembles-arxiv-2402.04845.md",
-  "md_sha256": "cdea3c14d8c4cb5164f34cacfc574be66f9add8a599e13ef1f82a67a0af839dc",
+  "md_sha256": "d0e939d6d07905863b89563796b1254578df8bfdae0d60fbdeb17231e809c53e",
   "source_sha256": "2e510e695447685d513cc0f5329510f58479772a109a56f0a2765d36a0f175ff",
   "canonical_title": "AlphaFold Meets Flow Matching for Generating Protein Ensembles",
   "canonical_year": 2024,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:49:38.840416+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

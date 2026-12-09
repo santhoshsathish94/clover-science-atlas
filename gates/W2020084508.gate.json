@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2020084508",
   "md_path": "streams/physics/solved/2010-a-general-framework-for-implementing-nlo-calculations-in-shower-mont-w2020084508.md",
-  "md_sha256": "53c79260b5091d535f711680bf546b8f780bf14729b8eae8448861d217fb8428",
+  "md_sha256": "f03160b174dafc6906eefa5fba24f026a7cf202266fade820f6b5a0decfd11ef",
   "source_sha256": "25a3089aa29e65e3b35256ccce31ff8519d481416102dece56b948a1875ce7c1",
   "canonical_title": "A general framework for implementing NLO calculations in shower Monte Carlo programs: the POWHEG BOX",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:00:47.398871+00:00"
+  "verified_at": "2026-12-09T07:00:47.398871+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3102784",
   "md_path": "streams/neuroscience/solved/2011-neuronal-activity-regulates-the-regional-vulnerability-to-amyloid-de-pmc-3102784.md",
-  "md_sha256": "e96ca2251502f40e2d9d6dc2efe524d56a1dd293708bb954dfa88203bc6fe129",
+  "md_sha256": "2d0eeee23502376419c13dced1e8aff811573093cbcbf38cd06e9fa7ba529bd9",
   "source_sha256": "f6f34e817627ae08f7bb4a62325ee985231a429c280818542e25ca7cb02670c7",
   "canonical_title": "Neuronal activity regulates the regional vulnerability to amyloid-\u03b2 deposition",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:58:34.967391+00:00"
+  "verified_at": "2026-12-09T06:58:34.967391+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1909.03989",
   "md_path": "streams/engineering/solved/2019-perimeter-defense-game-on-arbitrary-convex-shapes-arxiv-1909.03989.md",
-  "md_sha256": "537b04d7d3b3a5c5f5f6efc79a80838f9a10235f8e1c34830d4bd0d545c7a0fb",
+  "md_sha256": "3fb9ad502e7270e2fb5ac4d58c75c5e47767d3fa8fd03ff4266f0d51d54ecbfa",
   "source_sha256": "318a35b2fa4f538326684f4f6c492b0163edc68e1007177c7e378b9130acd65a",
   "canonical_title": "Perimeter-defense Game on Arbitrary Convex Shapes",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:45:16.257529+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3266542",
   "md_path": "streams/medicine/solved/2012-emt-and-dissemination-precede-pancreatic-tumor-formation-pmc-3266542.md",
-  "md_sha256": "2615a7af840c4200efb8c2cde30fe33bd016358d46d9cef80fa63ab962279c87",
+  "md_sha256": "0bc277ea15308b37b73b37261f346e5f9f0cc4db59864fbe96abd8756a3cad9d",
   "source_sha256": "ec8108d21610717f52d41abd462650abf6d7396fa34ca8aa3dc65e706a3d93e8",
   "canonical_title": "EMT and Dissemination Precede Pancreatic Tumor Formation",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:32:59.023224+00:00"
+  "verified_at": "2026-12-09T07:32:59.023224+00:00",
+  "experimental_model": "animal_in_vivo"
 }

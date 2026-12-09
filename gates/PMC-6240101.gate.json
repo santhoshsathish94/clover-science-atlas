@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6240101",
   "md_path": "streams/physics/solved/2018-barren-plateaus-in-quantum-neural-network-training-landscapes-pmc-6240101.md",
-  "md_sha256": "a266872820458560932b661e2aa3811cf679bc9e91128f55cc5c05941c737541",
+  "md_sha256": "51ea5559441c7557fb4fccf81abb0bc88636780ec6beece87b5d07ce1cc22249",
   "source_sha256": "f8c3b3ea27a5e75d4ef9506a7cda8c249e85e094e6c47e78f31163457bff67c4",
   "canonical_title": "Barren plateaus in quantum neural network training landscapes",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:48:34.858451+00:00"
+  "verified_at": "2026-12-09T07:48:34.858451+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

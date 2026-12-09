@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2106.13123",
   "md_path": "streams/computer-science/solved/2001-proposed-nist-standard-for-role-based-access-control-arxiv-2106.13123.md",
-  "md_sha256": "1d2a10e5e2eabf46f605c6670cabeb3398395aed98e6b7ca6eb19f7fb7e0c1b6",
+  "md_sha256": "5e9eeec28f33a69e11fc33927ed58409f46b6f4b634f86d1c2d16183ced25e49",
   "source_sha256": "885217ed04c18dcb45448fa2e680d39821df23beee53954d5ac6ee9acd501be1",
   "canonical_title": "Proposed NIST standard for role-based access control",
   "canonical_year": 2001,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:29:03.595538+00:00"
+  "verified_at": "2026-12-09T07:29:03.595538+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6327967",
   "md_path": "streams/neuroscience/solved/2019-exercise-linked-fndc5-irisin-rescues-synaptic-plasticity-and-memory-pmc-6327967.md",
-  "md_sha256": "519770bcaceb845697376b8eafee68addbfa6c51ebacee05bba7875cc6660faf",
+  "md_sha256": "7322d1c20ea230cf91d6130fd61907fefe87f0bc47276d2aedd789a3e7e75c3c",
   "source_sha256": "669b5946f7a6793667b0f8ce33d053fa12506d48e888bdf2f260176c0b52c75e",
   "canonical_title": "Exercise-linked FNDC5/irisin rescues synaptic plasticity and memory defects in Alzheimer\u2019s models",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:59:40.767499+00:00"
+  "verified_at": "2026-12-09T06:59:40.767499+00:00",
+  "experimental_model": "animal_in_vivo"
 }

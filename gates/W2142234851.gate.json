@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2142234851",
   "md_path": "streams/physics/solved/2011-the-atmospheric-imaging-assembly-aia-on-the-solar-dynamics-observato-w2142234851.md",
-  "md_sha256": "df4e8abcdbdeebbd0a2e43ad21fbed092b07fd5b05c23bf287980a7dcb1ef504",
+  "md_sha256": "54619cfdf9d69b5a23e32e3f131ef3261e977f313e13036d692ad0740f038e8c",
   "source_sha256": "ce61bc7a9ebf03ebfc717c136623b22c85d89669ef85e7af19dd695ed6057785",
   "canonical_title": "The Atmospheric Imaging Assembly (AIA) on the Solar Dynamics Observatory (SDO)",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:38:59.704024+00:00"
+  "verified_at": "2026-12-09T06:38:59.704024+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

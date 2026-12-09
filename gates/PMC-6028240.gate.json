@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6028240",
   "md_path": "streams/medicine/solved/2018-tgf-attenuates-tumour-response-to-pd-l1-blockade-by-contributing-to-pmc-6028240.md",
-  "md_sha256": "5d687b063f4d4c10052bcf2392b60b6b374d0afab9fd3b4e8424b0b5a97d0554",
+  "md_sha256": "f4654353d00b06402486f73171c2e6675fa65c31340913881774306b472cf465",
   "source_sha256": "2b41e5efeae890128b40feb489417eb037228be3b3e0c562792b3978521ab28e",
   "canonical_title": "TGF\u03b2 attenuates tumour response to PD-L1 blockade by contributing to exclusion of T cells",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:21:32.474788+00:00"
+  "verified_at": "2026-12-09T06:21:32.474788+00:00",
+  "experimental_model": "human_clinical"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5584675",
   "md_path": "streams/earth-climate/solved/2017-a-spatially-resolved-estimate-of-high-mountain-asia-glacier-mass-bal-pmc-5584675.md",
-  "md_sha256": "2cc374d3fedc2d811817d37b22c0c683266e47abc16246c5b2a61f055adb24bb",
+  "md_sha256": "ba118a89eea5f7abc94f6f562363ab3ac4162a06d291f06df53032e440b2eef7",
   "source_sha256": "4787a762c864dfc5de390fe19eba181ae6939dbed883bb7a8e71fec4dd8827d4",
   "canonical_title": "A spatially resolved estimate of High Mountain Asia glacier mass balances from 2000 to 2016",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:44:14.860946+00:00"
+  "verified_at": "2026-12-09T05:44:14.860946+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

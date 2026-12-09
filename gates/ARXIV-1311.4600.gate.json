@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1311.4600",
   "md_path": "streams/mathematics/solved/2013-small-gaps-between-primes-arxiv-1311.4600.md",
-  "md_sha256": "fd6e43552d5bf290222fb6f25ee3b2fda279d0a1ef090b4371a138cf64376ebf",
+  "md_sha256": "9a920a495905ac6aacf75a43bb046afce4fe838a511aa8c6c3d5e68dfcb971c2",
   "source_sha256": "63509d36a0f258bafc005b8809b90d7a8c94a590599154b5df5ad19437977318",
   "canonical_title": "Small gaps between primes",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:02:50.520762+00:00"
+  "verified_at": "2026-12-09T06:02:50.520762+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5488708",
   "md_path": "streams/chemistry/solved/2016-enantioselective-cyanation-of-benzylic-c-h-bonds-via-copper-catalyze-pmc-5488708.md",
-  "md_sha256": "d6a8d5de3f2ffbc8d3adedc3cf75eebc8cd564a14bd7f298842b9b4d7ffe8493",
+  "md_sha256": "d2f4d0756c86e02f06bc87452f88ef5c4156e5fc025b30af0e09b1807ec42e44",
   "source_sha256": "ff397b75745096b43647471b54f25c25133af78afc63e6b59a3128af3ea0cff5",
   "canonical_title": "Enantioselective cyanation of benzylic C\u2013H bonds via copper-catalyzed radical relay",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:50:42.447793+00:00"
+  "verified_at": "2026-12-09T07:50:42.447793+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

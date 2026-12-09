@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4096908",
   "md_path": "streams/neuroscience/solved/2014-neuronal-activity-promotes-oligodendrogenesis-and-adaptive-myelinati-pmc-4096908.md",
-  "md_sha256": "3b93cd4b00b2cf5e2bfe27d58640cf45397f6bb766c99d4085fe5b770843de4a",
+  "md_sha256": "32c9b289333450374c61b549896e3224af83dc51c6c504e24cf8056967273598",
   "source_sha256": "1107a88b8a66257657cecd3ac57b51bf61cfc6065958ce144d93253d4e8cfc59",
   "canonical_title": "Neuronal Activity Promotes Oligodendrogenesis and Adaptive Myelination in the Mammalian Brain",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:50:44.341927+00:00"
+  "verified_at": "2026-12-09T05:50:44.341927+00:00",
+  "experimental_model": "animal_in_vivo"
 }

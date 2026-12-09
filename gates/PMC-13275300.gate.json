@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-13275300",
   "md_path": "streams/chemistry/solved/2026-expanding-the-human-proteome-with-microproteins-and-peptideins-pmc-13275300.md",
-  "md_sha256": "e59ec43808cea4fb5502789e3d54683cb2dad0b256083600b606421d15f5f7e4",
+  "md_sha256": "24ee61f8c86791dff09d8e2a3eb84a0a27c9f637369147fdf398d07713f08d3e",
   "source_sha256": "a290ae0ac5715b68e45cf99a36dad35b52e5972346e6203d1de3f996b0b23b8b",
   "canonical_title": "Expanding the human proteome with microproteins and peptideins",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:36:48.811840+00:00"
+  "verified_at": "2026-12-09T04:36:48.811840+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

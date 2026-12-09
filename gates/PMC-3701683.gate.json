@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3701683",
   "md_path": "streams/neuroscience/solved/2013-brainnet-viewer-a-network-visualization-tool-for-human-brain-connect-pmc-3701683.md",
-  "md_sha256": "658c56193f3a4ed3b2613f48d51ab3fc077b163e5080f7e23709672cfedc31a8",
+  "md_sha256": "b06c35f500a9742f420b70e254891640a4baa9ce96c8e1f4aeb98309c4570bcc",
   "source_sha256": "dce57115b899d18299340338fb457cb47501571990ce34477263ffca9b2641e0",
   "canonical_title": "BrainNet Viewer: A Network Visualization Tool for Human Brain Connectomics",
   "canonical_year": 2013,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:21:25.279621+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 55.07
+  "fwci": 55.07,
+  "experimental_model": "observational_or_computational"
 }

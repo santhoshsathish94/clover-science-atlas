@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7523244",
   "md_path": "streams/medicine/solved/2018-cabozantinib-in-patients-with-advanced-and-progressing-hepatocellula-pmc-7523244.md",
-  "md_sha256": "f435df9758b02796b282c0077bda684aa12e6ad382a3690ecd776a243d0a4040",
+  "md_sha256": "75a39761093add2369f05d473fbb54f3831dcb73f7bfcce426a75daa73bbe5e7",
   "source_sha256": "c659e88d8c857207ace252bfd72337c52be09a7725aa19d3285b6118ee787ee5",
   "canonical_title": "Cabozantinib in Patients with Advanced and Progressing Hepatocellular Carcinoma",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:19.075439+00:00"
+  "verified_at": "2026-12-09T07:23:19.075439+00:00",
+  "experimental_model": "human_clinical"
 }

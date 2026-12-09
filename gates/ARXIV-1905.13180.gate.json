@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1905.13180",
   "md_path": "streams/engineering/solved/2019-thermal-responses-of-connected-hevs-engine-and-aftertreatment-system-arxiv-1905.13180.md",
-  "md_sha256": "4eaa7160249c63974678ae1d135c1acdcaab0e777264fd55db986753209001ac",
+  "md_sha256": "d3900732036d364843e07a3008415899d3f65ee7203677d2ca8c7f17521babc7",
   "source_sha256": "2d5ffcb208a7e0d630c7d6fe9eed2a74f15d4deca471359ffa1d8f97baa6a15b",
   "canonical_title": "Thermal Responses of Connected HEVs Engine and Aftertreatment Systems to Eco-Driving",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:34:51.460350+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

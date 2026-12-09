@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1403.5039",
   "md_path": "streams/materials/solved/2014-the-valley-hall-effect-in-mos-2-transistors-arxiv-1403.5039.md",
-  "md_sha256": "1769122ddbf6c6c79af572dbdfe272b8ff128af89b2781bb53d1ffd5a76fe522",
+  "md_sha256": "874170ca0b709acfec986195fe61c0e30b9567492d44a6f538c6cd16efe16419",
   "source_sha256": "df84ba987fe61c4fe6a15e2040ea8ef132570ddfb61e9624f81143c68a065d4d",
   "canonical_title": "The valley Hall effect in MoS 2 transistors",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:21:06.401527+00:00"
+  "verified_at": "2026-12-09T06:21:06.401527+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

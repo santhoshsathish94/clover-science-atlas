@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9186530",
   "md_path": "streams/biology-genetics/solved/2022-the-complete-sequence-of-a-human-genome-pmc-9186530.md",
-  "md_sha256": "a44bd30088c8cb034d200f601a73fc92a2f72cca609618574c4bdcc444ec4a4e",
+  "md_sha256": "5cda4c6d8f8010da6d567bfb81fb45e089806ea810c19c728c42c4ede0fbf6c4",
   "source_sha256": "eb9d54bbba0b2cf4eb1d7a90829867b3383f8a7dddf8a02387b89f416f1f62e2",
   "canonical_title": "The complete sequence of a human genome",
   "canonical_year": 2022,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:32:47.501495+00:00"
+  "verified_at": "2026-12-09T05:32:47.501495+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

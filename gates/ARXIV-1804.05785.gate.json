@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1804.05785",
   "md_path": "streams/mathematics/solved/2020-estimating-dynamic-treatment-effects-in-event-studies-with-heterogen-arxiv-1804.05785.md",
-  "md_sha256": "3235624e2e95d3323c3af9fc0506561a11ec201dcc80448d758e40e00ec61709",
+  "md_sha256": "c9b0d041ce73aa14508acfdf5c4680327b00bcea7873da08332c69ef6efc3af5",
   "source_sha256": "5024f1404522c162b619a2808e4063ec849c40e987e06e6d70b81bbf8470216d",
   "canonical_title": "Estimating dynamic treatment effects in event studies with heterogeneous treatment effects",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:25:37.220357+00:00"
+  "verified_at": "2026-12-09T05:25:37.220357+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

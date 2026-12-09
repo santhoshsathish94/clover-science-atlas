@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3260944",
   "md_path": "streams/neuroscience/solved/2011-intranasal-insulin-therapy-for-alzheimer-disease-and-amnestic-mild-c-pmc-3260944.md",
-  "md_sha256": "e354788575d4322e719995e2304f0f2411d95d033df39644ac450c00efd109be",
+  "md_sha256": "3f9c1edb8c04729a5118762ad9cc27bfc6256c57b4c74be2d8d2fdf092513271",
   "source_sha256": "138163b98f8ce6140bd9bea3f1044631550a20482b2aaefe8ac92846186f0a9f",
   "canonical_title": "Intranasal Insulin Therapy for Alzheimer Disease and Amnestic Mild Cognitive Impairment: A Pilot Clinical Trial",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:55:24.722825+00:00"
+  "verified_at": "2026-12-09T01:55:24.722825+00:00",
+  "experimental_model": "human_clinical"
 }

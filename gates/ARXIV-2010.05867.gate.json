@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2010.05867",
   "md_path": "streams/ai-solved-science/solved/2020-differentially-private-secure-multi-party-computation-for-federated-arxiv-2010.05867.md",
-  "md_sha256": "4133323efe54f588563dddfb83407ad62452fab209d4b2a89c106993c34240c9",
+  "md_sha256": "2610e7239e8fcdae4d8b4b5836e6d900126cc1c9cb12faa4d92c8e4f25404113",
   "source_sha256": "15b365921963fd8eaf9a91b51271d7d0dd6b9ecb45d1ba69686d4946d88dddf6",
   "canonical_title": "Differentially Private Secure Multi-Party Computation for Federated Learning in Financial Applications",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:17:13.888363+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

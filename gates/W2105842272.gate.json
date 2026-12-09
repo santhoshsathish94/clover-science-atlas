@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2105842272",
   "md_path": "streams/ai-solved-science/solved/2005-large-margin-methods-for-structured-and-interdependent-output-variab-w2105842272.md",
-  "md_sha256": "d6c591965d856cb63471ab66df40e6033030cb290ce9f07bf57c76e31c1b6dfb",
+  "md_sha256": "3cc56fbaf74a164dff6d0907231ce14a6d32504c48a1799884608deb818c0b77",
   "source_sha256": "b2684e92c78a34342e729978374f95d738edc8899abce345fb663f21e9efc1cc",
   "canonical_title": "Large Margin Methods for Structured and Interdependent Output Variables",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:58:57.835364+00:00"
+  "verified_at": "2026-12-09T05:58:57.835364+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

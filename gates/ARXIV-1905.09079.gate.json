@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1905.09079",
   "md_path": "streams/chemistry/solved/2019-mobile-obstacles-accelerates-and-inhibits-the-bundle-formation-in-tw-arxiv-1905.09079.md",
-  "md_sha256": "bbad6e96d2f046eb307eafe6f12495800dca8a2efa65505f3ae36a9730c153c5",
+  "md_sha256": "1d6cc18961f52c4bd7219d5519ed1ddd01a6ec62c46894f8ddef7e0f8769e503",
   "source_sha256": "ef9d139a0b88884031e638ba424f0c3458aed3431837302e2c62f0b974981db3",
   "canonical_title": "Mobile obstacles accelerates and inhibits the bundle formation in two-patch colloidal particle",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:23:59.049414+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

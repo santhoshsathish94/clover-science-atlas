@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2159569510",
   "md_path": "streams/ai-solved-science/solved/2004-defeasible-logic-programming-an-argumentative-approach-w2159569510.md",
-  "md_sha256": "e04dc6fa29f1c2c6a529b706005d5607524555a0500a479544ad6efe1996a3f8",
+  "md_sha256": "1b745471beb5d0ce7696456e3dde5158e2da109a535492b89a95594376910d18",
   "source_sha256": "e38a4a7e71fb7468167817368bff3799312efb40c3d8b2357a1ad782959a13f7",
   "canonical_title": "Defeasible logic programming: an argumentative approach",
   "canonical_year": 2004,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:29.063102+00:00"
+  "verified_at": "2026-12-09T07:23:29.063102+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

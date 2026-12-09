@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4544753",
   "md_path": "streams/biology-genetics/solved/2015-standards-and-guidelines-for-the-interpretation-of-sequence-variants-pmc-4544753.md",
-  "md_sha256": "af17ffb699a71433efda427bc3b2b21914fea1b433c40e665f87c5a6aa9b21cd",
+  "md_sha256": "83f7d200f92c13e27fb6fdff68ccc6f58c381aa348fb60396a48658e41b8a2d5",
   "source_sha256": "9fe629470e8f51715b4a2699db4fcc2595a166487bc9dbb8366f4d517d9b0d0c",
   "canonical_title": "Standards and guidelines for the interpretation of sequence variants: a joint consensus recommendation of the American College of Medical Genetics and Genomics and the Association for Molecular Pathology",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:45:02.604105+00:00"
+  "verified_at": "2026-12-09T01:45:02.604105+00:00",
+  "experimental_model": "observational_or_computational"
 }

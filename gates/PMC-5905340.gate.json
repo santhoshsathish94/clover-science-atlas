@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5905340",
   "md_path": "streams/engineering/solved/2017-tough-adhesives-for-diverse-wet-surfaces-pmc-5905340.md",
-  "md_sha256": "5829124a5e51f65339df8b638f11492cb468ac71771566d66e351f35de0e045d",
+  "md_sha256": "065d36675f9f381436b5dddfc0b61195946bde70e04e6cb034fe9691ee18d472",
   "source_sha256": "21dabcbdc890c0d71cb1d3684a852fd6ae42207bf57497998679cfa386afade1",
   "canonical_title": "Tough adhesives for diverse wet surfaces",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:05:47.808306+00:00"
+  "verified_at": "2026-12-09T04:05:47.808306+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1711.10684",
   "md_path": "streams/computer-science/solved/2018-road-extraction-by-deep-residual-u-net-arxiv-1711.10684.md",
-  "md_sha256": "c96fcda6a2ef3d95a6f70c16e9b039fed010e3da547012e7b833608fb032b0a6",
+  "md_sha256": "ead576037575181dc30883649cb71ae230039952bae0134b15b1ea6a4c33ec53",
   "source_sha256": "dc6c213c8b03a1ca2776cf24b202c424bd4db7b0ad362b42810301c72317a21b",
   "canonical_title": "Road Extraction by Deep Residual U-Net",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:45:03.768657+00:00"
+  "verified_at": "2026-12-09T07:45:03.768657+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

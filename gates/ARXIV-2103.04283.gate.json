@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2103.04283",
   "md_path": "streams/biology-genetics/solved/2021-bio-joie-joint-representation-learning-of-biological-knowledge-bases-arxiv-2103.04283.md",
-  "md_sha256": "0f9818b1fe1f1ca80f7ad22a3a44c0104b358344f738a76e0f7e0c94d70a060d",
+  "md_sha256": "6ec8b804d008a4331d2863183e91baea4451fa5dd39c56dedc8279b208814c0c",
   "source_sha256": "edc0fcfcc675fc1a187f1ee726f3f8a9221be594092312c81a2d398e52d0affa",
   "canonical_title": "Bio-JOIE: Joint Representation Learning of Biological Knowledge Bases",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:38:07.619653+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4974472",
   "md_path": "streams/earth-climate/solved/2016-local-biodiversity-is-higher-inside-than-outside-terrestrial-protect-pmc-4974472.md",
-  "md_sha256": "7d93137bdae40504704c31bedb70784a5c74c6e72fac89523e4b791bb0339cc0",
+  "md_sha256": "31684f62d7141a48e1a71175ebbc37c7edc4865f3c1324021b3d451c18affb74",
   "source_sha256": "b1c3373c6189efa55397f63c1c7eaf32acd39573cd2c9f5fc2e2d0784cca5341",
   "canonical_title": "Local biodiversity is higher inside than outside terrestrial protected areas worldwide",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:29:36.991565+00:00"
+  "verified_at": "2026-12-09T07:29:36.991565+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

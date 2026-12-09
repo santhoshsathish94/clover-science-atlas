@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2804076223",
   "md_path": "streams/earth-climate/solved/2018-modis-collection-6-maiac-algorithm-w2804076223.md",
-  "md_sha256": "3b496cd4f06c69c5261a69340eef4f8ded977e97ca88440fc7b2b5ffdf7d527b",
+  "md_sha256": "2de5cc7cb2df1795eef9e6e4d5c96a75ce9990b2a3a825e57ac2e86bd839e15f",
   "source_sha256": "7712f6e8eddfd92651d5f4645f88575d1954bb8ae3de1da1af3f9cda0af248c4",
   "canonical_title": "MODIS Collection 6 MAIAC algorithm",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:34:12.485424+00:00"
+  "verified_at": "2026-12-09T07:34:12.485424+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

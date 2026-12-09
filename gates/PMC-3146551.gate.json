@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3146551",
   "md_path": "streams/medicine/solved/2010-mesenchymal-and-haematopoietic-stem-cells-form-a-unique-bone-marrow-pmc-3146551.md",
-  "md_sha256": "d0f63d9caeeafd998a1f5df098f49ae081f426492bbc2fcb3c70f9e8cee3ebfe",
+  "md_sha256": "1716f4b426a71f53f8b9ab92f8342512c0b33180327a4b2061991436c15e78bb",
   "source_sha256": "d4cbb7ca1558e01957c87867ee78a8c98933c0bf12a16deb6660b047f1927616",
   "canonical_title": "Mesenchymal and haematopoietic stem cells form a unique bone marrow niche",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:26:17.705363+00:00"
+  "verified_at": "2026-12-09T02:26:17.705363+00:00",
+  "experimental_model": "animal_in_vivo"
 }

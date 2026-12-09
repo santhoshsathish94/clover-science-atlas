@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5817932",
   "md_path": "streams/ai-solved-science/solved/2018-convolutional-neural-network-for-earthquake-detection-and-location-pmc-5817932.md",
-  "md_sha256": "e3c72cb97080f044ad3e8ad72f0b5a18b4cc71955fbc5b642a97209653345a7c",
+  "md_sha256": "d0ca36c319ed7133c675910787c6c34ccf6bcbb1c43675863781284f83057555",
   "source_sha256": "a890327340f15f0696799344dffe0f73681dcd58faeb36d578077076f1801791",
   "canonical_title": "Convolutional neural network for earthquake detection and location",
   "canonical_year": 2018,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:57:31.103152+00:00"
+  "verified_at": "2026-12-09T07:57:31.103152+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

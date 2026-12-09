@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2305.12616",
   "md_path": "streams/mathematics/solved/2025-conformal-prediction-with-conditional-guarantees-arxiv-2305.12616.md",
-  "md_sha256": "b4af3deb7a1ed7a36ebf00baaf6bedc752dd1a4d842d66a7743fab583580d9b1",
+  "md_sha256": "22774827bf70bd64dfaf9d69dcddae40fca637fc78828aabfaabf6bc8edebadc",
   "source_sha256": "d5fca4ad5962b87548df21f7a3ca1b7f4c1e9b5026481dac14f813621a1c405a",
   "canonical_title": "Conformal prediction with conditional guarantees",
   "canonical_year": 2025,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:48:14.548486+00:00"
+  "verified_at": "2026-12-09T05:48:14.548486+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

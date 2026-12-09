@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2742320",
   "md_path": "streams/neuroscience/solved/2008-prefrontal-subcortical-pathways-mediating-successful-emotion-regulat-pmc-2742320.md",
-  "md_sha256": "3479b29cd0d263fa75f30949648de8cc626f6a76eeab746cae8f6a3a6732c8c3",
+  "md_sha256": "e11ce5433ec32c7c135fa04fa3d95ad5f4471b54fc020d339fc801f5762863b2",
   "source_sha256": "b998da40ff5e5a98fd34dadcdad9cfa60846ec80740f4d76f8c7dac882da9639",
   "canonical_title": "Prefrontal-Subcortical Pathways Mediating Successful Emotion Regulation",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:42:24.636737+00:00"
+  "verified_at": "2026-12-09T07:42:24.636737+00:00",
+  "experimental_model": "observational_or_computational"
 }

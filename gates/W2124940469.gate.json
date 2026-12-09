@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2124940469",
   "md_path": "streams/neuroscience/solved/2008-a-transcriptome-database-for-astrocytes-neurons-and-oligodendrocytes-w2124940469.md",
-  "md_sha256": "dd30c6f3ecace00a275494fed7acf05c8aa85aecb864876887b60cc09bec3fe2",
+  "md_sha256": "0762d79647f6f62c3cd5ea66fc580081133655454558806bdb838eda9bd77b0f",
   "source_sha256": "cb778451edd9d8c1cddf8c8fad64dd4615f3842841869b56ee9892d243c81bb4",
   "canonical_title": "A Transcriptome Database for Astrocytes, Neurons, and Oligodendrocytes: A New Resource for Understanding Brain Development and Function",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:40:57.548646+00:00"
+  "verified_at": "2026-12-09T01:40:57.548646+00:00",
+  "experimental_model": "animal_in_vivo"
 }

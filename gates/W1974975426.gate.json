@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1974975426",
   "md_path": "streams/neuroscience/solved/1908-the-relation-of-strength-of-stimulus-to-rapidity-of-habit-formation-w1974975426.md",
-  "md_sha256": "a09d57ab539f4e262a17f950e069b07bc3a94a05338232be27e781fecb9ab582",
+  "md_sha256": "41ad865b5a62dc9a2082ad9ff1ee8a62c5093ad89e19a5d20e565a2d423ee081",
   "source_sha256": "1b2d94bdcaaa929747e76ffe3e3ef7fb32803b21ebb980d57bf85a4865a6e326",
   "canonical_title": "The relation of strength of stimulus to rapidity of habit\u2010formation",
   "canonical_year": 1908,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:35:30.174814+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.8986,
-  "fwci": 7.03
+  "fwci": 7.03,
+  "experimental_model": "animal_in_vivo"
 }

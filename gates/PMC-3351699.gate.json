@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3351699",
   "md_path": "streams/medicine/solved/2012-idh1-mutation-is-sufficient-to-establish-the-glioma-hypermethylator-pmc-3351699.md",
-  "md_sha256": "5cfaaec4dde50680a872b814ee55de3c986a2e430bd0e14391d459f660efa4a7",
+  "md_sha256": "3d5d66c119a524f13f902ec115a68edf5165763641ecae160396fa36594389be",
   "source_sha256": "19da382e5c50b9d0542fc56b70426e66e01f31771333418a99acb53e36f163af",
   "canonical_title": "IDH1 mutation is sufficient to establish the glioma hypermethylator phenotype",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:07:44.739415+00:00"
+  "verified_at": "2026-12-09T07:07:44.739415+00:00",
+  "experimental_model": "cellular_in_vitro"
 }

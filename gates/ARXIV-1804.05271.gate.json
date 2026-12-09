@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1804.05271",
   "md_path": "streams/ai-solved-science/solved/2019-adaptive-federated-learning-in-resource-constrained-edge-computing-s-arxiv-1804.05271.md",
-  "md_sha256": "8f10a1b02b34623bf0dde3bc8a07d67268c0a35e0cf7e68f5ee711c9efffe019",
+  "md_sha256": "49a89185927e9df4cad096fac930f204a5f13b0e492f8c1937996978dcccae90",
   "source_sha256": "aa3f5e5e3ef512064fa01b52926dcba748b0ae1928ea7bd8cedd3b2661c2ebe0",
   "canonical_title": "Adaptive Federated Learning in Resource Constrained Edge Computing Systems",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:01:13.772818+00:00"
+  "verified_at": "2026-12-09T03:01:13.772818+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

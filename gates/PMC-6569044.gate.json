@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6569044",
   "md_path": "streams/neuroscience/solved/1987-psychophysical-evidence-for-separate-channels-for-the-perception-of-pmc-6569044.md",
-  "md_sha256": "bdd86607f4230da42903b5d77342c50381158fd1d7fa15293177922f66cfa5b6",
+  "md_sha256": "3d7d5c85f075ad22f7fe3caf8084bf137c853c98149c136b0da9197165929926",
   "source_sha256": "a587b964dce0a095a585cb1ca8e265b2cd0f249a122d11a3d864625ed7f32678",
   "canonical_title": "Psychophysical evidence for separate channels for the perception of form, color, movement, and depth",
   "canonical_year": 1987,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:58:20.633122+00:00"
+  "verified_at": "2026-12-09T05:58:20.633122+00:00",
+  "experimental_model": "observational_or_computational"
 }

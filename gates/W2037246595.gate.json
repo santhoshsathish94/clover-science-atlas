@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2037246595",
   "md_path": "streams/physics/solved/2011-madgraph-5-going-beyond-w2037246595.md",
-  "md_sha256": "6463dd07584f02dd9a334ae86e59b861da7d2e1e08b02baf937fb90d13341942",
+  "md_sha256": "22e315e75ca210fc8730cd4bbf5f1eccd57ef62524d3df193f62048e148c49b9",
   "source_sha256": "68949d9b836a9af9dd5bff4b348d3711d04581935edd6451dad5f343b4df876a",
   "canonical_title": "MadGraph 5: going beyond",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:18:53.045311+00:00"
+  "verified_at": "2026-12-09T02:18:53.045311+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

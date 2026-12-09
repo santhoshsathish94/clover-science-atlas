@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6472827",
   "md_path": "streams/biology-genetics/solved/2019-beast-2-5-an-advanced-software-platform-for-bayesian-evolutionary-an-pmc-6472827.md",
-  "md_sha256": "6c98b63dd176a6e34ac946400aaee442efc9e930c6ce1bc442c7a8d4e3447f94",
+  "md_sha256": "388b7284affd2f73ddbe3f6ce8d45fe5678d24c4a45339d2132ebe24aabfe0fb",
   "source_sha256": "73fcb893843aaa9552638b0a6e3419e5ef1e85b2b3c44149c3b5b7c860e12cfd",
   "canonical_title": "BEAST 2.5: An advanced software platform for Bayesian evolutionary analysis",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:50:21.965063+00:00"
+  "verified_at": "2026-12-09T05:50:21.965063+00:00",
+  "experimental_model": "observational_or_computational"
 }

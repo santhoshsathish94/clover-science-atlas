@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2601.14559",
   "md_path": "streams/physics/solved/2026-dark-energy-survey-year-6-results-cosmological-constraints-from-gala-arxiv-2601.14559.md",
-  "md_sha256": "627ee46bc45ebdc68fb620bac5de28208c90e23c8e1671e28dd19b4b1052ff0f",
+  "md_sha256": "f6bc3a4b779d0dbd042f32b215fcda4607e2ef5c19e0c29b192f117f5146b90b",
   "source_sha256": "d12b7875034920577800aec433dfff4db95877a90f7f60e44d3bc7ea09e088d0",
   "canonical_title": "Dark Energy Survey year 6 results: Cosmological constraints from galaxy clustering and weak lensing",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:10:09.256138+00:00"
+  "verified_at": "2026-12-09T07:10:09.256138+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

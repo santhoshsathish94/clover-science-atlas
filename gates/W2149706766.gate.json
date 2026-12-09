@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2149706766",
   "md_path": "streams/computer-science/solved/1986-induction-of-decision-trees-w2149706766.md",
-  "md_sha256": "a5e5576a6b3f224d929e792cf59b00014c0a7c28712c1e33df135bf4f5e1078c",
+  "md_sha256": "e57ed03df3d176dbc1dd435e81d283cb8d0c80e1823a64858541429af1dc4692",
   "source_sha256": "239656487da6595e73c2160981ad4fa664f8c55853f4bed7cc0fe377eaea8004",
   "canonical_title": "Induction of Decision Trees",
   "canonical_year": 1986,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:11:53.477705+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 89.21
+  "fwci": 89.21,
+  "experimental_model": "physical_or_computational_experiment"
 }

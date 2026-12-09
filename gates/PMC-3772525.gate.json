@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3772525",
   "md_path": "streams/medicine/solved/2013-targeting-btk-with-ibrutinib-in-relapsed-chronic-lymphocytic-leukemi-pmc-3772525.md",
-  "md_sha256": "229ba646314e5c3b412eb08e19951c40a755fe1cb65a1dac2ccd63d73a090057",
+  "md_sha256": "efe6c6c664f4558f9653bea3635e67288089542d01d89a573e896dd7f91387a5",
   "source_sha256": "f05f71d2955ed7fd0b62a23bca316ac86efffc724675f62a2a6493fc261099b2",
   "canonical_title": "Targeting BTK with Ibrutinib in Relapsed Chronic Lymphocytic Leukemia",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:33:12.358964+00:00"
+  "verified_at": "2026-12-09T02:33:12.358964+00:00",
+  "experimental_model": "human_clinical"
 }

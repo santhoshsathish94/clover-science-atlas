@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2749069611",
   "md_path": "streams/mathematics/solved/2017-brms-an-r-package-for-bayesian-multilevel-models-using-stan-w2749069611.md",
-  "md_sha256": "df9e683a342587e96e7b63d3ad81dd409f20e0e660f56bb3888d508fd3ed610b",
+  "md_sha256": "46bf6a6aaab2c0fdaf3a72ae65e9bb5e98ea94e102ee60a37502bbf2be6cbe8b",
   "source_sha256": "9f79f638f7d2d0a7ef917a38359b43e66c3c004659559c2a787b392458e30854",
   "canonical_title": "brms: An R Package for Bayesian Multilevel Models Using Stan",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:40:19.552658+00:00"
+  "verified_at": "2026-12-09T05:40:19.552658+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

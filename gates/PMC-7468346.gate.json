@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7468346",
   "md_path": "streams/engineering/solved/2020-the-contribution-of-global-aviation-to-anthropogenic-climate-forcing-pmc-7468346.md",
-  "md_sha256": "61b58f8741ada585c07658aab0154bef6ab15ac8d8d10065e6ddc5028f1ce856",
+  "md_sha256": "fbe185d7a2f9783d1f942f460ec91c17df76679dcb496f380a9747d9a0a50232",
   "source_sha256": "4c88af44efbbc806a8673bbc75170770932da37010cecd72bde497f75e3f0a30",
   "canonical_title": "The contribution of global aviation to anthropogenic climate forcing for 2000 to 2018",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:39:39.708708+00:00"
+  "verified_at": "2026-12-09T05:39:39.708708+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3714098",
   "md_path": "streams/neuroscience/solved/2012-the-pulvinar-regulates-information-transmission-between-cortical-are-pmc-3714098.md",
-  "md_sha256": "35eeb5cdf103dd891dcef7ebbd576e93184aeb44742edd74fed26941b20718a8",
+  "md_sha256": "fe1c254e7919c37c75d4b6b0045cba626d2fc4be87810408ad79b3b7e6fd7ba5",
   "source_sha256": "9ec01ccea32ba0bf8be144a4e7db4ce84bd22c197dfa7236eaa5af9a88d88e55",
   "canonical_title": "The Pulvinar Regulates Information Transmission Between Cortical Areas Based on Attention Demands",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:09:35.679947+00:00"
+  "verified_at": "2026-12-09T07:09:35.679947+00:00",
+  "experimental_model": "animal_in_vivo"
 }

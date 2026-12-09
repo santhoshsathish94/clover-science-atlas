@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2012.13202",
   "md_path": "streams/chemistry/solved/2020-chemical-reactivity-studies-by-the-natural-orbital-functional-2nd-or-arxiv-2012.13202.md",
-  "md_sha256": "ccf21f290f67938cec3eea41246d28f1f29f64b5eee641cb07bffac9aa1a9620",
+  "md_sha256": "85bc96770d7934dce3aa7718c437fccd10ceab25f0e648dcf2d3923ec33a45e1",
   "source_sha256": "d0e1d8d62836c544c761e79b5ac986b18d9ef5f1ab937db727b7a32067bb6357",
   "canonical_title": "Chemical Reactivity Studies by the Natural-Orbital-Functional 2nd-Order-Moller-Plesset (NOF-MP2) method. Water Dehydrogenation by the Scandium Cation",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:06:31.889061+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

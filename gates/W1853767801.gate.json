@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1853767801",
   "md_path": "streams/physics/solved/1999-measurements-of-and-from-42-high-redshift-supernovae-w1853767801.md",
-  "md_sha256": "a3d2e25282d629e6447d7eae28677789d338e59d3acdbb13c785c0f11300cb47",
+  "md_sha256": "d9119263c736f021be70d65b1496babc05e150d388bcac1660c39914abbf5f47",
   "source_sha256": "d77936d227efdaf5fbe85fe54a2e985a74f86999aca7a19c47d6b3c1593a7af0",
   "canonical_title": "Measurements of \u03a9 and \u039b from 42 High\u2010Redshift Supernovae",
   "canonical_year": 1999,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:50:25.449282+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 183.21
+  "fwci": 183.21,
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5330437",
   "md_path": "streams/physics/solved/2017-seven-temperate-terrestrial-planets-around-the-nearby-ultracool-dwar-pmc-5330437.md",
-  "md_sha256": "da2965c1f9eee44a07ae7c3c46670d5805f698fe745d46493a686e5854b3a95b",
+  "md_sha256": "6ffe03e008f5923f0b16fff7db2fcf7100f2c72fe3a7761843ac421b900b15d1",
   "source_sha256": "8c530b9491c9eea48abbb3aed88051f3f6c4f892557678cf9c98b08d7dfd6209",
   "canonical_title": "Seven temperate terrestrial planets around the nearby ultracool dwarf star TRAPPIST-1",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:07:10.639881+00:00"
+  "verified_at": "2026-12-09T07:07:10.639881+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2669898",
   "md_path": "streams/biology-genetics/solved/2006-global-variation-in-copy-number-in-the-human-genome-pmc-2669898.md",
-  "md_sha256": "c37bbf8866284138321abef233e3b8c3bed300c3486c49172472bc21f0641921",
+  "md_sha256": "19e2eef544b1a7970d0ddf6c9c874d81d4c9f46433c120ba4f0f49e3296cbaaf",
   "source_sha256": "ed64d5d20ca99c0b5bb31a93b872580b0c349b6247179755cdadf1c5cda51472",
   "canonical_title": "Global variation in copy number in the human genome",
   "canonical_year": 2006,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:56:08.607871+00:00"
+  "verified_at": "2026-12-09T01:56:08.607871+00:00",
+  "experimental_model": "human_clinical"
 }

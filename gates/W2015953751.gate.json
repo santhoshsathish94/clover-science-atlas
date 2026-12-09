@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2015953751",
   "md_path": "streams/physics/solved/2006-finding-community-structure-in-networks-using-the-eigenvectors-of-ma-w2015953751.md",
-  "md_sha256": "d6069bba8a35348f01c53ba6aff7ab4ad9f410a0f0c0da3242d965e48ca7891c",
+  "md_sha256": "0f2fd3a8f6ee973b7cb916646cdac7ceb0c7466107d664f42e7e3ebbbd29d442",
   "source_sha256": "1b8011e30ce2b550513299dd05f67c4654cbbed0563a1c69f82e3ddececcb17b",
   "canonical_title": "Finding community structure in networks using the eigenvectors of matrices",
   "canonical_year": 2006,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:19:49.972679+00:00"
+  "verified_at": "2026-12-09T07:19:49.972679+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

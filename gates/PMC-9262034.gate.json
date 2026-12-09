@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-9262034",
   "md_path": "streams/neuroscience/solved/2020-disease-associated-astrocytes-in-alzheimer-s-disease-and-aging-pmc-9262034.md",
-  "md_sha256": "a56dbf1150dd99a01e7e8316b7e53eca744c0e9d54ffd1e16022545d644188a8",
+  "md_sha256": "0f95730d35fd2beab85432a62d793abdb468fc3f1a399419655797fa647c9b96",
   "source_sha256": "4dbc079cc373201d31bd55f8426f21082204bae8ea5c12ca9ade52d24a84f2ee",
   "canonical_title": "Disease-associated astrocytes in Alzheimer\u2019s disease and aging",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:09:24.471080+00:00"
+  "verified_at": "2026-12-09T02:09:24.471080+00:00",
+  "experimental_model": "animal_in_vivo"
 }

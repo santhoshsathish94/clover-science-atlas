@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2165037242",
   "md_path": "streams/physics/solved/2012-fastjet-user-manual-w2165037242.md",
-  "md_sha256": "7bfd3715e901b14ad30a1e03de4ac49aecfc5e7a70dcc07d84617d0181639ebc",
+  "md_sha256": "8da998e0324030930d32347503e1207afb10f8484c8bb6a5ab86e9471cd3abb2",
   "source_sha256": "836bf72bad4330831976338c864b4ceb118eeeb1fec60c1018bde21073ca6d7b",
   "canonical_title": "FastJet user manual",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:34.665031+00:00"
+  "verified_at": "2026-12-09T03:43:34.665031+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

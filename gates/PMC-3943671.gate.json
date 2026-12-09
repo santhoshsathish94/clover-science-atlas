@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3943671",
   "md_path": "streams/neuroscience/solved/2014-independent-optical-excitation-of-distinct-neural-populations-pmc-3943671.md",
-  "md_sha256": "1f6d999037a8830307f653935a3cefe64bbb70a389ccd03a699ae953f865f5de",
+  "md_sha256": "27b90ae0e6cbcf545f596ed8ebe0f333a5103846d151bb83cd3239ad0f42ad80",
   "source_sha256": "d0a69984d7bf3a6bcb8aeac0de12898e02f713e8b00dbc93316168916468bb83",
   "canonical_title": "Independent optical excitation of distinct neural populations",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:50:27.498576+00:00"
+  "verified_at": "2026-12-09T01:50:27.498576+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-261882",
   "md_path": "streams/neuroscience/solved/2003-learning-to-control-a-brain-machine-interface-for-reaching-and-grasp-pmc-261882.md",
-  "md_sha256": "18cdce04fb68005b25f14a765a1054c7b3d5b0ec87fb500409995c60e22d3df0",
+  "md_sha256": "a1e943d1a18098bb2cdc7ac1b724b2a4da0cad58943b2264b313e12f158e9302",
   "source_sha256": "ba0a4f84e5f31f269ceb1ab458c17caec834bf9617bfa89e67166d402346f2a1",
   "canonical_title": "Learning to Control a Brain\u2013Machine Interface for Reaching and Grasping by Primates",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T04:32:26.918179+00:00"
+  "verified_at": "2026-12-09T04:32:26.918179+00:00",
+  "experimental_model": "animal_in_vivo"
 }

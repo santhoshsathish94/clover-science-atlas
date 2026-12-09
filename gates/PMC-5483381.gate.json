@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5483381",
   "md_path": "streams/chemistry/solved/2012-metal-catalyzed-nitrogen-atom-transfer-methods-for-the-oxidation-of-pmc-5483381.md",
-  "md_sha256": "10a5748ff29c0d5f57dbd1ad8e4caee3ecb5f4ac6cf5f7ce41daafd42b5ce65b",
+  "md_sha256": "670b1c6bf29acd6989058f7820d44fe539f6d5646c7ab81d04b87ed617aa1de2",
   "source_sha256": "799775046b96f1b8e6946b9d0bb97f89b2b910bd86717f9c1312617279c83cdc",
   "canonical_title": "Metal-Catalyzed Nitrogen-Atom Transfer Methods for the Oxidation of Aliphatic C\u2013H Bonds",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:14:58.585393+00:00"
+  "verified_at": "2026-12-09T07:14:58.585393+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

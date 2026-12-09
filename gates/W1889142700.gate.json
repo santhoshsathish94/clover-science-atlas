@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1889142700",
   "md_path": "streams/physics/solved/1998-anti-de-sitter-space-and-holography-w1889142700.md",
-  "md_sha256": "e4cd81d856c0fe537674ee3f29c8cbd6083364ce2ac1d3141834c2b61c234be4",
+  "md_sha256": "91ce339b6574478f2115c750ddb266586e31f321fc43c5c86c4941911590ae8f",
   "source_sha256": "70eb788f6a2db803663b0b127374558063d9d19b82cede28ee7014639b1f8a7a",
   "canonical_title": "Anti de Sitter space and holography",
   "canonical_year": 1998,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:53:24.796827+00:00"
+  "verified_at": "2026-12-09T01:53:24.796827+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

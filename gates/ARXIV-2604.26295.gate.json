@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2604.26295",
   "md_path": "streams/earth-climate/solved/2026-a-mathematical-study-of-an-elastic-viscous-plastic-sea-ice-model-wit-arxiv-2604.26295.md",
-  "md_sha256": "7e910cac603491b67217420e1898f4916b091b95fabb9a9238b6c459c2e6dcb7",
+  "md_sha256": "8cf6d5f1ddda9cbc1047a97bb82fff8243f22ba50c8de5fa6b745ccca949ac9b",
   "source_sha256": "a90fcbdd0aad246ec5a2f59b9ce730ffe3f1fd330254f2e8aed8d64dd8d4ef54",
   "canonical_title": "A mathematical study of an elastic-viscous-plastic sea-ice model with the Kelvin-Voigt rheology",
   "canonical_year": 2026,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:37:26.674566+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

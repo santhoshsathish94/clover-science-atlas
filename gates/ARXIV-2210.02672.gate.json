@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2210.02672",
   "md_path": "streams/computer-science/solved/2022-orthogonal-nonnegative-matrix-factorization-with-sparsity-constraint-arxiv-2210.02672.md",
-  "md_sha256": "c634b0fa9590b695589761e184130c6e2bb21d31a652c9c8e9e826454cb2570d",
+  "md_sha256": "4d26dc8211ae32f5e2d99597d4f7692dc3a7da504a19c02986eb4da262ee9afa",
   "source_sha256": "db747304799c559fe9b360d26a386ea2c5641ce2e7537e0063fff85d89d13ef4",
   "canonical_title": "Orthogonal Nonnegative Matrix Factorization with Sparsity Constraints",
   "canonical_year": 2022,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:17:13.895467+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

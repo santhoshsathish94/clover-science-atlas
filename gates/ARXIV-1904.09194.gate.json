@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1904.09194",
   "md_path": "streams/chemistry/solved/2019-champagne-bubbles-isolation-and-characterization-of-amphiphilic-macr-arxiv-1904.09194.md",
-  "md_sha256": "3aa3707b772e046cc08b355c04ffd2baccd977f267c0180609b4d5a54827d9e6",
+  "md_sha256": "f13b24499215c1fbccc55627ff38b602ac08af78e1a408c1bb5a92ad6e2b97df",
   "source_sha256": "a2e7613a753d10bb88c782bdc629c92e3625893a2aec535d9341308d38d947c5",
   "canonical_title": "Champagne Bubbles : Isolation and Characterization of amphiphilic macromolecules responsible for the stability of the collar at the Champagne / air interface",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:49:43.277384+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

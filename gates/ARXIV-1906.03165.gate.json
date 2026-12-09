@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1906.03165",
   "md_path": "streams/engineering/solved/2019-beamforming-optimization-for-wireless-network-aided-by-intelligent-r-arxiv-1906.03165.md",
-  "md_sha256": "59351a833a037d0924298ad127e934cbe29457c4c60c4bf4dbf27f3cceec7cf4",
+  "md_sha256": "7c535ec7c579b961a9129ab0e12a84d29d481f36c6c8543a9bbc390bb33afd90",
   "source_sha256": "98c0fb5b8301c2f64de78e57dc32d580ae87ca05d49d0e81ed503c3573bd29e3",
   "canonical_title": "Beamforming Optimization for Wireless Network Aided by Intelligent Reflecting Surface With Discrete Phase Shifts",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:32:26.766774+00:00"
+  "verified_at": "2026-12-09T07:32:26.766774+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

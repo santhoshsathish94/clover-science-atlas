@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1411.7718",
   "md_path": "streams/ai-solved-science/solved/2015-classification-with-noisy-labels-by-importance-reweighting-arxiv-1411.7718.md",
-  "md_sha256": "6b0cb0ba383a4cdb03995493e293755a95cdf6a8e32300431996534f034f5ec6",
+  "md_sha256": "bfc734a3cb9e6a4f2cd2a8853af246a9493c437021f97bec4867af99d8bd315e",
   "source_sha256": "26e2adc90b6c456268beb7a8c93365d0cf6ceadae3c29c882c19067bc1cfbd68",
   "canonical_title": "Classification with Noisy Labels by Importance Reweighting",
   "canonical_year": 2015,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:23:41.307938+00:00"
+  "verified_at": "2026-12-09T07:23:41.307938+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2506.21303",
   "md_path": "streams/physics/solved/2002-quantum-phase-transition-from-a-superfluid-to-a-mott-insulator-in-a-arxiv-2506.21303.md",
-  "md_sha256": "50b3ff9323e4006145d506dcfc330f90c2666db190769d39d02944c06bec5483",
+  "md_sha256": "59da9324b9b015f97f1753ac2d9a02cf9869f19f8d28cd3064044bd8974441e6",
   "source_sha256": "636beab970a3e18d3b05054cfff625db86f5406dffb066af512098c893e2f2f2",
   "canonical_title": "Quantum phase transition from a superfluid to a Mott insulator in a gas of ultracold atoms",
   "canonical_year": 2002,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:46:17.656688+00:00"
+  "verified_at": "2026-12-09T01:46:17.656688+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

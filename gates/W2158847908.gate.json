@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2158847908",
   "md_path": "streams/ai-solved-science/solved/2005-the-proposition-bank-an-annotated-corpus-of-semantic-roles-w2158847908.md",
-  "md_sha256": "bb1c808e2d761e4ce78bca1ab66e684eb09493e9e1d9ff2ef0bc5d4fcfa08aae",
+  "md_sha256": "ce98b8543e279ebe82ea37b51291eda42a4e6031a6d42c162f9dbf497814f6f2",
   "source_sha256": "b525e205a43c091188d9d3a1aa509cf27b2ea19fd817188ca7395a60c7c408a8",
   "canonical_title": "The Proposition Bank: An Annotated Corpus of Semantic Roles",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:02:46.525761+00:00"
+  "verified_at": "2026-12-09T02:02:46.525761+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

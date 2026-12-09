@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3650111",
   "md_path": "streams/biology-genetics/solved/2013-intestinal-microbiota-metabolism-of-l-carnitine-a-nutrient-in-red-me-pmc-3650111.md",
-  "md_sha256": "d1ab711ff1a4f7b75102e266bca4ffa6bb2836d9cafb5bf263249e097e7cb1bf",
+  "md_sha256": "6035e23a7d38f4dffab7dc1189ad289e8be0e425e54b59a965569ee3e2102f8b",
   "source_sha256": "c2c90a77cdeedc80cec443ecebe59447c7e807a31cd46b877026d232e4d5cbfc",
   "canonical_title": "Intestinal microbiota metabolism of l-carnitine, a nutrient in red meat, promotes atherosclerosis",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:41:29.329645+00:00"
+  "verified_at": "2026-12-09T07:41:29.329645+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7065359",
   "md_path": "streams/medicine/solved/2014-t-cells-expressing-cd19-chimeric-antigen-receptors-for-acute-lymphob-pmc-7065359.md",
-  "md_sha256": "8cc0451a4310b3b64c964133ed3defd3c368997c605489da4d98d2660f869395",
+  "md_sha256": "9e1f6a1353a1f10bf3635f7df9d56668d22baa95cb9d69889e678c2ccbac930a",
   "source_sha256": "38fc94b9befab55b706fadd808c43c700317df449e08369a3a6bc2c4311b7807",
   "canonical_title": "T cells expressing CD19 chimeric antigen receptors for acute lymphoblastic leukaemia in children and young adults: a phase 1 dose-escalation trial",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:22:42.526525+00:00"
+  "verified_at": "2026-12-09T07:22:42.526525+00:00",
+  "experimental_model": "human_clinical"
 }

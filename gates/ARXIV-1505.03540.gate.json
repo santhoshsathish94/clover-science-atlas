@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1505.03540",
   "md_path": "streams/computer-science/solved/2016-brain-tumor-segmentation-with-deep-neural-networks-arxiv-1505.03540.md",
-  "md_sha256": "24474d4268086e4e310f41d2a263509a2d02493d7a479b29659c33144778d0ba",
+  "md_sha256": "66dc35423fa3615a92681ed1620ecad38f9e565ba533c2b52c6a341035406e46",
   "source_sha256": "26e7506ebbc5e5af8854dd62abd952b3d53f64977aef14689dc842df1326331d",
   "canonical_title": "Brain tumor segmentation with Deep Neural Networks",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:10:09.033514+00:00"
+  "verified_at": "2026-12-09T06:10:09.033514+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

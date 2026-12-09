@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2099372171",
   "md_path": "streams/mathematics/solved/2008-fast-stable-direct-fitting-and-smoothness-selection-for-generalized-w2099372171.md",
-  "md_sha256": "3d3c48e9752ff2d47803ff72e8aa2f1a1889a87bdee6ae77a9e97325d09032f7",
+  "md_sha256": "8ba8c9e46c333454b2cbe737e0ec1ab705e95039c7a46f7f26f60615eba027b8",
   "source_sha256": "7dffbb4339ce28824d1164cbfaa228ea6ca680eb378c248fa738df1760269f0d",
   "canonical_title": "Fast Stable Direct Fitting and Smoothness Selection for Generalized Additive Models",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:08:35.282650+00:00"
+  "verified_at": "2026-12-09T07:08:35.282650+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

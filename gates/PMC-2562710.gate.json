@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2562710",
   "md_path": "streams/materials/solved/2008-drug-delivery-with-carbon-nanotubes-for-in-vivo-cancer-treatment-pmc-2562710.md",
-  "md_sha256": "08ee1e8ec3c9e50f42896aaa7bc7b5beda45bf1f40b10e8dc2632e51430ffe5f",
+  "md_sha256": "b44cfdac30b642455153f5c595002d7f9addbbcb58157e4aca07879536d841f0",
   "source_sha256": "933a27fab1017044a75ce70a766697786daaed068fb6c77240536826ca8758a7",
   "canonical_title": "Drug Delivery with Carbon Nanotubes for In vivo Cancer Treatment",
   "canonical_year": 2008,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:44:03.497328+00:00"
+  "verified_at": "2026-12-09T06:44:03.497328+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

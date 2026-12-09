@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4996079",
   "md_path": "streams/engineering/solved/2016-fully-integrated-wearable-sensor-arrays-for-multiplexed-in-situ-pers-pmc-4996079.md",
-  "md_sha256": "c561a3c2c28fe424ff9136d47ca3322cecfbf814b780277223029710f38d3f2d",
+  "md_sha256": "527ea7852b85a209381ac5e2b2c5d20766aef74289a79066ba44e78832b37c30",
   "source_sha256": "7956391e1876c8c0b6499dd48144ed806e5c1d3a63261290d79d2afcd521c7f3",
   "canonical_title": "Fully integrated wearable sensor arrays for multiplexed in situ perspiration analysis",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:24:19.292229+00:00"
+  "verified_at": "2026-12-09T02:24:19.292229+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

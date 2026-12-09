@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7486398",
   "md_path": "streams/earth-climate/solved/2020-global-phosphorus-shortage-will-be-aggravated-by-soil-erosion-pmc-7486398.md",
-  "md_sha256": "ecb64b60e31ea670f4dfc920309f0d627e07709f5ed9ffe92533666358054a95",
+  "md_sha256": "f865c392eab12338040e0f5f5422649c41aac7a0836dc324d58b699362f5d0ec",
   "source_sha256": "c2a6313b4315cc84159981fdb523300a161f3a161378dfcda778dc1a6f98ae2c",
   "canonical_title": "Global phosphorus shortage will be aggravated by soil erosion",
   "canonical_year": 2020,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:38:07.584143+00:00"
+  "verified_at": "2026-12-09T03:38:07.584143+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

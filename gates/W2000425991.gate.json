@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2000425991",
   "md_path": "streams/engineering/solved/2005-isogeometric-analysis-cad-finite-elements-nurbs-exact-geometry-and-m-w2000425991.md",
-  "md_sha256": "706adcd1fe50bf47281d18055a2037f9eaafbe808cd3f34f64eae33bf7dd8185",
+  "md_sha256": "f3b288d695599fdacd04670df88761132a74d88ab2ae161b98368282ba42e08c",
   "source_sha256": "6f83edb52ffd1b15be4966ef344cd1106c6f099b29738795311b3577fb5b36cc",
   "canonical_title": "Isogeometric analysis: CAD, finite elements, NURBS, exact geometry and mesh refinement",
   "canonical_year": 2005,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:33:55.549065+00:00"
+  "verified_at": "2026-12-09T07:33:55.549065+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

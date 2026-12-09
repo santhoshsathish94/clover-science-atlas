@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3001897055",
   "md_path": "streams/medicine/solved/2020-a-novel-coronavirus-from-patients-with-pneumonia-in-china-2019-w3001897055.md",
-  "md_sha256": "c15ec655c3046f5314c31b91828f2df40530e004aa9d79f79c5b4a1a58fde6f1",
+  "md_sha256": "8cdda5f64b1ea44f2b96685772306d771b2c8b52592756b57616dbea8e93ed1f",
   "source_sha256": "373732091ce0f55c6bb55683d5abda92b20940f8573a9d6226caa8bf3ecba2dc",
   "canonical_title": "A Novel Coronavirus from Patients with Pneumonia in China, 2019",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T21:22:21.898792+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 909.51
+  "fwci": 909.51,
+  "experimental_model": "observational_or_computational"
 }

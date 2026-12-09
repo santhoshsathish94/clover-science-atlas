@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W4226083230",
   "md_path": "streams/physics/solved/2023-population-of-merging-compact-binaries-inferred-using-gravitational-w4226083230.md",
-  "md_sha256": "c8802f0cd82f04eba734630c9094c71ae82071e639a45c8bc21d96844c262e00",
+  "md_sha256": "642cdc90a9bb54ffd183108f568781b2977434dfc182abf688d85c7b836f4e33",
   "source_sha256": "56dff4907fc1e382cec2aaf0434612f8b2d51da410f83c7630b55d4f05932ebb",
   "canonical_title": "Population of Merging Compact Binaries Inferred Using Gravitational Waves through GWTC-3",
   "canonical_year": 2023,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:39:42.843971+00:00"
+  "verified_at": "2026-12-09T06:39:42.843971+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

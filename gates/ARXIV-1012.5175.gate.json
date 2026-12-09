@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1012.5175",
   "md_path": "streams/materials/solved/2010-efficient-radio-frequency-filters-for-space-constrained-cryogenic-se-arxiv-1012.5175.md",
-  "md_sha256": "484975a9000a74f69b646fec49e186f7347425f36f210516ae57ad56f10a9dd4",
+  "md_sha256": "a6dbd3f54dfe868f630477e415d31b325e4a1991cb203145c7a986e54ba0b523",
   "source_sha256": "a8115d910a2873d8787321a8c15a0c55d1ee460b54b7641906db8b0ed0806aaf",
   "canonical_title": "Efficient Radio Frequency filters for space constrained cryogenic set-ups",
   "canonical_year": 2010,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:36:37.357574+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

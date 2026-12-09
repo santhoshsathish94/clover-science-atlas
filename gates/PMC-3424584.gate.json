@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3424584",
   "md_path": "streams/biology-genetics/solved/2012-primer3-new-capabilities-and-interfaces-pmc-3424584.md",
-  "md_sha256": "db5296bb76ec06c3bfe8dc85f3439cadd23915fd44efa88dce28b83bbbbec176",
+  "md_sha256": "a6936f8542fea1ae6e0eeb06da56232df7e10226a8b0d0963d84182d74b93721",
   "source_sha256": "134026fa5e3471d0c560de29204d62770d1f3aedf087a71ec46643ab75b1fafd",
   "canonical_title": "Primer3\u2014new capabilities and interfaces",
   "canonical_year": 2012,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:38:17.829672+00:00"
+  "verified_at": "2026-12-09T06:38:17.829672+00:00",
+  "experimental_model": "observational_or_computational"
 }

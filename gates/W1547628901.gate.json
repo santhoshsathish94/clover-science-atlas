@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1547628901",
   "md_path": "streams/economics/solved/2003-economic-geography-and-international-inequality-w1547628901.md",
-  "md_sha256": "3d27620b40d34771e5479417aae19cae92f024524c25af41645eb080f85fbacd",
+  "md_sha256": "6619f089c900f84d50b8150fff80b3ea6178994a20d0141368cbf4732d41bf2a",
   "source_sha256": "77faf339ddd3aa596c6bc48b47a8a0fa8ea57d67b73cf81dffc6a2b8ec4c4179",
   "canonical_title": "Economic geography and international inequality",
   "canonical_year": 2003,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:42:05.720844+00:00"
+  "verified_at": "2026-12-09T07:42:05.720844+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

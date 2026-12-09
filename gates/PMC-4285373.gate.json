@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4285373",
   "md_path": "streams/mathematics/solved/2014-a-significance-test-for-the-lasso-pmc-4285373.md",
-  "md_sha256": "e21c3f8a6ba64682a87d5ec5614199bc1461c2da78d749ad262a43342d1071fb",
+  "md_sha256": "260414812e8178e3d64f4f2a076da1cc6e0a362cef5ee94372e65e03fe612fab",
   "source_sha256": "ad353a1e6a93c0b5f0ef624533e1a3509860307bd249410458d2897973e22c53",
   "canonical_title": "A significance test for the lasso",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:14:26.958921+00:00"
+  "verified_at": "2026-12-09T06:14:26.958921+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

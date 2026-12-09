@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4086106",
   "md_path": "streams/biology-genetics/solved/2014-deciphering-key-features-in-protein-structures-with-the-new-endscrip-pmc-4086106.md",
-  "md_sha256": "3e495f03b4e1bfad0f5005275058aa0235b3874f5bf650adac3edcbccadc279a",
+  "md_sha256": "f79ce516a48037257a044966a197e376cc07d310632c95976474cd33ac226673",
   "source_sha256": "394e9109783b77b4aab36dcf8433aa7d436ed89ad6e2b7f42ad569b3227fe04d",
   "canonical_title": "Deciphering key features in protein structures with the new ENDscript server",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:31:27.287521+00:00"
+  "verified_at": "2026-12-09T06:31:27.287521+00:00",
+  "experimental_model": "observational_or_computational"
 }

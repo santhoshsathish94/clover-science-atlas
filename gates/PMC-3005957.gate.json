@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3005957",
   "md_path": "streams/neuroscience/solved/2010-dissociable-roles-of-prelimbic-and-infralimbic-cortices-ventral-hipp-pmc-3005957.md",
-  "md_sha256": "13ee5d5a8db6f0214e8dbee642df81d0cea343d4e0f451cd8ef0fa00c2038ac9",
+  "md_sha256": "c4b6af965717572a12b69cd9408c5ca3f541c7ba8f88ff4ad5ffffe72c47e15d",
   "source_sha256": "0f2b607596e15cd640f5f309a633243cebc7703cb3d674fe844cae67440fef38",
   "canonical_title": "Dissociable Roles of Prelimbic and Infralimbic Cortices, Ventral Hippocampus, and Basolateral Amygdala in the Expression and Extinction of Conditioned Fear",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:43:52.437282+00:00"
+  "verified_at": "2026-12-09T07:43:52.437282+00:00",
+  "experimental_model": "observational_or_computational"
 }

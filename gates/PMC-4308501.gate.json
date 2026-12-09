@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4308501",
   "md_path": "streams/medicine/solved/2014-the-chicago-classification-of-esophageal-motility-disorders-v3-0-pmc-4308501.md",
-  "md_sha256": "8791fa462b5492e9b2d8300929b022a6f2672ddc6aa7ddb50cd1add9bd999d5d",
+  "md_sha256": "4525bdef5453198650478a6884d6e58f672ffff1e327cd660b134b8bfa716c75",
   "source_sha256": "963a411929da242b9c37d1c6f67c0ed6a884bf4ec42bf1dc7f8ab6f4c9f52252",
   "canonical_title": "The Chicago Classification of esophageal motility disorders, v3.0",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:43:27.272078+00:00"
+  "verified_at": "2026-12-09T03:43:27.272078+00:00",
+  "experimental_model": "observational_or_computational"
 }

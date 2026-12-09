@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1204.3692",
   "md_path": "streams/physics/solved/2012-probing-cooper-pairs-with-franson-interferometry-arxiv-1204.3692.md",
-  "md_sha256": "1ac9232992b96e249a6dcb18916dfef97ead5852bb9c168af34269d4928ea601",
+  "md_sha256": "b73c82ca932d2711e001be7e658b84da6110dc559a6266436aa4bfc053399b58",
   "source_sha256": "413fa4f1589259e5dffefecfb84d1e4df62a61bfe168295808356117d3e362a3",
   "canonical_title": "Probing Cooper Pairs with Franson Interferometry",
   "canonical_year": 2012,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:37:25.284899+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

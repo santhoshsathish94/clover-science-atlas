@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2003011915",
   "md_path": "streams/engineering/solved/1982-numerical-investigation-of-turbulent-channel-flow-w2003011915.md",
-  "md_sha256": "3b58ba7c7bd0e785de2033fba16b1e35a7005286caeb59be452718999fc9676d",
+  "md_sha256": "ecd12340ccabfdba081339a1709f4a934a83f1f74f6b4289ea20e347878542aa",
   "source_sha256": "205500e3e34dec0733424d0742c012a36dc5e93a52d4d1724b1281407cb1e77d",
   "canonical_title": "Numerical investigation of turbulent channel flow",
   "canonical_year": 1982,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:41:07.756169+00:00"
+  "verified_at": "2026-12-09T06:41:07.756169+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

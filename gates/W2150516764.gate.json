@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2150516764",
   "md_path": "streams/earth-climate/solved/2013-a-description-of-the-global-land-surface-precipitation-data-products-w2150516764.md",
-  "md_sha256": "00bc3232ae45d20c02b311e9066a0e7d4468eaf0de72b130edb07992742bda9c",
+  "md_sha256": "bdca98cb99a91cc9576749b3b7d614b35b8a310a535724db5163052b6e43c2e9",
   "source_sha256": "8d352a476de78626183ecd4ee81276e92ff561122005597bdd374ed7453ebe68",
   "canonical_title": "A description of the global land-surface precipitation data products of the Global Precipitation Climatology Centre with sample applications including centennial (trend) analysis from 1901\u2013present",
   "canonical_year": 2013,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:17:12.654652+00:00"
+  "verified_at": "2026-12-09T07:17:12.654652+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

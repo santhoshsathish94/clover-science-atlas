@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2947358",
   "md_path": "streams/neuroscience/solved/2010-dopamine-d2-receptors-in-addiction-like-reward-dysfunction-and-compu-pmc-2947358.md",
-  "md_sha256": "5d80914e73c6ab084360988dcb5eb514a723975aade2a3b00a4002cf74e067cf",
+  "md_sha256": "ab70c3679bd4e7bde295cdf55fb325e617e008b582934445cb37f8e5b5faf28f",
   "source_sha256": "c1556aa198872e2c98c3154c754682f4c459d6a02c3a35131ae9f1a7039ffe30",
   "canonical_title": "Dopamine D2 receptors in addiction-like reward dysfunction and compulsive eating in obese rats",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:56:16.664953+00:00"
+  "verified_at": "2026-12-09T01:56:16.664953+00:00",
+  "experimental_model": "observational_or_computational"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1402.4192",
   "md_path": "streams/materials/solved/2014-layer-controlled-band-gap-and-anisotropic-excitons-in-few-layer-blac-arxiv-1402.4192.md",
-  "md_sha256": "f038c5fcc93e9584f3e7d7719fd83c2a6368cee3d2314efa6506e383a522dc62",
+  "md_sha256": "f851b7d715716f72ec3bbdc13c3d35ea1f8d077aa77da359a2f67de016b6267d",
   "source_sha256": "9b5844330f61dbda24a64949632432976c7bae80531a60648e4a6c11969134cf",
   "canonical_title": "Layer-controlled band gap and anisotropic excitons in few-layer black phosphorus",
   "canonical_year": 2014,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:42:10.158824+00:00"
+  "verified_at": "2026-12-09T05:42:10.158824+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

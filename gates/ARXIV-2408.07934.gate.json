@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2408.07934",
   "md_path": "streams/mathematics/solved/2026-flexibility-of-two-dimensional-euler-flows-with-integrable-vorticity-arxiv-2408.07934.md",
-  "md_sha256": "3f877782e24877f309a9784af405170a9251903738c548db822f8018451df354",
+  "md_sha256": "b162916415f7481022ba6adfca46951136f371373d5d18532f636fb5e26c7dbe",
   "source_sha256": "54c48da7aed3d8c7b228d184654c7ea1f81a05259ef22c74170de784ce315da6",
   "canonical_title": "Flexibility of two-dimensional Euler flows with integrable vorticity",
   "canonical_year": 2026,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:22:30.729415+00:00"
+  "verified_at": "2026-12-09T06:22:30.729415+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

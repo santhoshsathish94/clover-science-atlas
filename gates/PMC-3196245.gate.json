@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3196245",
   "md_path": "streams/medicine/solved/2011-the-cochrane-collaboration-s-tool-for-assessing-risk-of-bias-in-rand-pmc-3196245.md",
-  "md_sha256": "83b3bbd8964f643e82bd64697371589a4ff152d04a0a8aa454fa1d12bf00240b",
+  "md_sha256": "2b6223ccb452ad27df6466283c385b508e225697bc7e87aa154e47fc686940ba",
   "source_sha256": "6254d84986e039ce03289175ae3f4b85e7a7e717086bfcdb8af8865888240331",
   "canonical_title": "The Cochrane Collaboration's tool for assessing risk of bias in randomised trials",
   "canonical_year": 2011,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:13:51.500052+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9996,
-  "fwci": 112.73
+  "fwci": 112.73,
+  "experimental_model": "observational_or_computational"
 }

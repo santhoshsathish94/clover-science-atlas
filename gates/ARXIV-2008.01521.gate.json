@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2008.01521",
   "md_path": "streams/materials/solved/2020-solvent-dependent-termination-size-and-stability-in-polyynes-synthes-arxiv-2008.01521.md",
-  "md_sha256": "4eab45def153f5c9fabc4c08ee31298e0832ea2d21061d40fe027171cbe8e202",
+  "md_sha256": "6f317153688f5d9280f377c37482ef6928e117bb9113353039e8f435616453c8",
   "source_sha256": "ea9ac0e788117afbca412316177641a20bde42129fc8752ac0545738c13e0a14",
   "canonical_title": "Solvent-dependent termination, size and stability in polyynes synthesis by laser ablation in liquids",
   "canonical_year": 2020,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T01:21:46.982734+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

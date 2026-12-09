@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2503.17387",
   "md_path": "streams/economics/solved/2025-on-nash-equilibria-in-play-once-and-terminal-deterministic-graphical-arxiv-2503.17387.md",
-  "md_sha256": "c573ac9d067e887826df4c6d1e51c398d41c17cf992db280f952d473bd2796cd",
+  "md_sha256": "76f7fef9364632eaa2fcbe1bcdbe017bece3906e2e82d2409281ab3eae71a7c5",
   "source_sha256": "5f7401db2a018c33005da7556de5288c12b194c6695f7a426e803d22bee28246",
   "canonical_title": "On Nash Equilibria in Play-Once and Terminal Deterministic Graphical Games",
   "canonical_year": 2025,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:09:28.357358+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

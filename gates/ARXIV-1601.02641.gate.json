@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1601.02641",
   "md_path": "streams/materials/solved/2016-valley-polarized-exciton-dynamics-in-a-2d-semiconductor-heterostruct-arxiv-1601.02641.md",
-  "md_sha256": "22930bd46a4a71dd92722b1acd5691ca61a4971595cc8f646f019c244c384e1b",
+  "md_sha256": "23f3ba3a4d66807423cb85dd7b7554eeb3763712e5f7780d12b8b6f5dc112f4f",
   "source_sha256": "5a43dd5126117edd4bcef90e69f0f86c17221ce225e70a4179174f1d156487f8",
   "canonical_title": "Valley-polarized exciton dynamics in a 2D semiconductor heterostructure",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:20:20.044565+00:00"
+  "verified_at": "2026-12-09T07:20:20.044565+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

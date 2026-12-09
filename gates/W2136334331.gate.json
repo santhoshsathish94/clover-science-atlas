@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2136334331",
   "md_path": "streams/materials/solved/2006-raman-spectrum-of-graphene-and-graphene-layers-w2136334331.md",
-  "md_sha256": "e52fdae344d16693fb643636f884fef16964982b0c75ac32a846410957656418",
+  "md_sha256": "786d9e2dca5a1f02f44b88f2730a86161ea83a119b3a4fe41a3d4ea8d56059fe",
   "source_sha256": "9250a4982eb7ac38ba6343c313990778de439dbfffa8bfacf0789d1ff2683381",
   "canonical_title": "Raman Spectrum of Graphene and Graphene Layers",
   "canonical_year": 2006,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T22:37:27.608061+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 0.9999,
-  "fwci": 82.73
+  "fwci": 82.73,
+  "experimental_model": "physical_or_computational_experiment"
 }

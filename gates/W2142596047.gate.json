@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2142596047",
   "md_path": "streams/engineering/solved/1999-a-finite-element-method-for-crack-growth-without-remeshing-w2142596047.md",
-  "md_sha256": "78a5d045ca9dedc174f4d97d35ca993e6ff513172ce17419d63531b4dfb1aeaa",
+  "md_sha256": "b37c6989301f71e0820c2f26eca98b709f3032828015d0a5a5e19800c1c9496c",
   "source_sha256": "ed80f9ba89a03dab44d6a7e6c391ea3a6a41777981b2ce37805f96158bd3f059",
   "canonical_title": "A finite element method for crack growth without remeshing",
   "canonical_year": 1999,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:45:34.380541+00:00"
+  "verified_at": "2026-12-09T07:45:34.380541+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2702483",
   "md_path": "streams/chemistry/solved/2009-nanoscale-live-cell-imaging-using-hopping-probe-ion-conductance-micr-pmc-2702483.md",
-  "md_sha256": "28223ca47ef8b3f80058b00d39ef92562988474e9317ac8d0955a7c7ec130332",
+  "md_sha256": "77bcba2cb04ec5346e916eada9ab2b90871042e91b07c91159a5d83cdd78d793",
   "source_sha256": "1882015fe974d1de98c093b3d0963cbe6fcb81dcd8407d807b48fe4610000078",
   "canonical_title": "Nanoscale live-cell imaging using hopping probe ion conductance microscopy",
   "canonical_year": 2009,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:48:14.490387+00:00"
+  "verified_at": "2026-12-09T03:48:14.490387+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2576536258",
   "md_path": "streams/mathematics/solved/2017-robust-causal-inference-using-directed-acyclic-graphs-the-r-package-w2576536258.md",
-  "md_sha256": "de22da2183e938d51aa7f166b1dfac22e2af42fa72b6228029879b7efe5db95f",
+  "md_sha256": "e8ce5f0fb1f49df08b6a974b47bfe0f773b897a95cc8d30357d09eedb3c8538a",
   "source_sha256": "8ec520b98f65dc6585a5a1ca7efe4b3569094baded2448bb77505406f2eb1b41",
   "canonical_title": "Robust causal inference using directed acyclic graphs: the R package \u2018dagitty\u2019",
   "canonical_year": 2017,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:50:09.625013+00:00"
+  "verified_at": "2026-12-09T07:50:09.625013+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

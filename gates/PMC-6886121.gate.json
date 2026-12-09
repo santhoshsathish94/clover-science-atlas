@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6886121",
   "md_path": "streams/medicine/solved/2016-atezolizumab-versus-docetaxel-in-patients-with-previously-treated-no-pmc-6886121.md",
-  "md_sha256": "2b35d3d5f4d397d9fa3911467d0e8d27796e625b43f31b009b30f263ac118f15",
+  "md_sha256": "bda30d38d863543632b4cd5a2d9b6fdf9bd25dfdb43e418cdf31c54a6faee527",
   "source_sha256": "ed6a384e5a989c89e262adb20b8d165aaa30a957303ec92c86b9553579345a75",
   "canonical_title": "Atezolizumab versus docetaxel in patients with previously treated non-small-cell lung cancer (OAK): a phase 3, open-label, multicentre randomised controlled trial",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:53:26.074166+00:00"
+  "verified_at": "2026-12-09T05:53:26.074166+00:00",
+  "experimental_model": "human_clinical"
 }

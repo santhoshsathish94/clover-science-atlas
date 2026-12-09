@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1912.06831",
   "md_path": "streams/economics/solved/2019-periodic-attractor-in-the-discrete-time-best-response-dynamics-of-th-arxiv-1912.06831.md",
-  "md_sha256": "f55b0cf62b9d529a83436bae7a0e307769ac19bbf9d52e10516f8ceb8437b4ed",
+  "md_sha256": "6b54259ecff0eac7ae27fbe774cbe0e2ecc1338023d9cdcaf4881eb423d338d9",
   "source_sha256": "d5af1d567d1ec5935e453f974ae07b7a9fe433e499d39218532a3ec58f629307",
   "canonical_title": "Periodic attractor in the discrete time best-response dynamics of the Rock-Paper-Scissors game",
   "canonical_year": 2019,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T23:16:27.578636+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

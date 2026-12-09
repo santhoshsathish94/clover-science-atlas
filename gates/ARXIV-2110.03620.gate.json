@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2110.03620",
   "md_path": "streams/computer-science/solved/2021-hyperparameter-tuning-with-renyi-differential-privacy-arxiv-2110.03620.md",
-  "md_sha256": "76d5859fba1e29b43118c9f029bb9e2ee71d6c8ea6b77a02d9d8a8791a113851",
+  "md_sha256": "224373664d4fe81ca55bf0b0d3a25a485c202a1c81f18d6bd52a7d70b29e6e7b",
   "source_sha256": "496212172ad3d9931bf144d53eb1a0c30bb3a2a75a6ee4890ab5ebbddfa83e4b",
   "canonical_title": "Hyperparameter Tuning with Renyi Differential Privacy",
   "canonical_year": 2021,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-09T00:53:47.826307+00:00",
   "selection_tier": "exploratory_valid",
   "field_normalized_percentile": 0.0,
-  "fwci": 0.0
+  "fwci": 0.0,
+  "experimental_model": "physical_or_computational_experiment"
 }

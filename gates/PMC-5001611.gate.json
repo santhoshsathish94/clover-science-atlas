@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5001611",
   "md_path": "streams/biology-genetics/solved/2016-ncbi-prokaryotic-genome-annotation-pipeline-pmc-5001611.md",
-  "md_sha256": "7b111f872b6cda2ec8c7e52afd869c6b5d009d9ac50b6f438e35e1eaab389933",
+  "md_sha256": "301bd704571e8d10a0e1020a3af54f9c7c94c2bc9280d16166341259bd58ac4f",
   "source_sha256": "94891486956d31074605a443a904e7020b6c9de713606fe25f0a9c10b4e3744b",
   "canonical_title": "NCBI prokaryotic genome annotation pipeline",
   "canonical_year": 2016,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:41:15.892751+00:00"
+  "verified_at": "2026-12-09T06:41:15.892751+00:00",
+  "experimental_model": "observational_or_computational"
 }

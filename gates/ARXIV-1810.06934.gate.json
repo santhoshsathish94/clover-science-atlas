@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1810.06934",
   "md_path": "streams/engineering/solved/2019-reconfigurable-intelligent-surfaces-for-energy-efficiency-in-wireles-arxiv-1810.06934.md",
-  "md_sha256": "8b7706dbbcbc936accf82028ce5aa1e529f510ac79eea062b8ec21c9e0a0781d",
+  "md_sha256": "d538b8574297b93af1466b81c7561da8b343591d657010b311829f1e440d6067",
   "source_sha256": "887d79b012d104fbceda62bb73b1c1fb54d1ee7c4afdbe21ab77ed0aaf463678",
   "canonical_title": "Reconfigurable Intelligent Surfaces for Energy Efficiency in Wireless Communication",
   "canonical_year": 2019,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T05:37:52.457212+00:00"
+  "verified_at": "2026-12-09T05:37:52.457212+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

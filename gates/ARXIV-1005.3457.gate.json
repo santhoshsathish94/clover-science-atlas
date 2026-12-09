@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1005.3457",
   "md_path": "streams/physics/solved/2010-tuning-monte-carlo-generators-the-perugia-tunes-arxiv-1005.3457.md",
-  "md_sha256": "2f15d2e31943e36e2dc3a346c816a61106360279579edba193c5284f4c518991",
+  "md_sha256": "10f92657fe9074af01b7d6b19e1924080a2e2d89f6af3b3767621fe0fd670e4e",
   "source_sha256": "130cd7dc51548554d6a7722578951a645a5ee2e3e95ea3125abe20d9eb05d002",
   "canonical_title": "Tuning Monte Carlo generators: The Perugia tunes",
   "canonical_year": 2010,
@@ -18,5 +18,6 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:19:38.117232+00:00"
+  "verified_at": "2026-12-09T07:19:38.117232+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1105.1186",
   "md_path": "streams/engineering/solved/2011-sampling-based-algorithms-for-optimal-motion-planning-arxiv-1105.1186.md",
-  "md_sha256": "067f57bc141c90f2f6d982cea4046798608d179d418b1fa10ec48ef03ba6f5bb",
+  "md_sha256": "4514942eca568ae920c2767d3d417fa035bfdb67638554fef1fb69a098f2145d",
   "source_sha256": "bea89cc1b4dc05fc0ea8682b241eea25b325e26a0963d224e0e2a7d6dee06d11",
   "canonical_title": "Sampling-based algorithms for optimal motion planning",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:01:21.155153+00:00"
+  "verified_at": "2026-12-09T02:01:21.155153+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

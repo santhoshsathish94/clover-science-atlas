@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2103.04286",
   "md_path": "streams/engineering/solved/2021-rfn-nest-an-end-to-end-residual-fusion-network-for-infrared-and-visi-arxiv-2103.04286.md",
-  "md_sha256": "f6959f48ca95c1a229866510d19750a70c74b84c24542375362e0c7996c26693",
+  "md_sha256": "2c6ed802a21c2344d2b94112b53c1b456eaecc8fba6ea2702e92c5f5040dd9d2",
   "source_sha256": "0c1203d8609e42e26bf3e0e91963e92e1dd0e86ae50c33c475d5665cb1f597c9",
   "canonical_title": "RFN-Nest: An end-to-end residual fusion network for infrared and visible images",
   "canonical_year": 2021,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:22:41.862857+00:00"
+  "verified_at": "2026-12-09T02:22:41.862857+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

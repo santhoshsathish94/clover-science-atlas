@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3023478445",
   "md_path": "streams/physics/solved/1997-polynomial-time-algorithms-for-prime-factorization-and-discrete-loga-w3023478445.md",
-  "md_sha256": "df2132bb2b1c10ecbf9019f8846587fc0a29d085cc2df8ff31a397ef64a835ac",
+  "md_sha256": "4a8d9d1fd9b94fcfa4f89f097b4aa7372e4f89bc915ffff91612e221b26f3a99",
   "source_sha256": "a8a329da1f1e49f2b82521510d63874d261985efcb3ead8766bcc5a57e483dcb",
   "canonical_title": "Polynomial-Time Algorithms for Prime Factorization and Discrete Logarithms on a Quantum Computer",
   "canonical_year": 1997,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:00:13.219749+00:00"
+  "verified_at": "2026-12-09T07:00:13.219749+00:00",
+  "experimental_model": "physical_or_computational_experiment"
 }

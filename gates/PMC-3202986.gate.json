@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3202986",
   "md_path": "streams/medicine/solved/2011-expanded-ggggcc-hexanucleotide-repeat-in-noncoding-region-of-c9orf72-pmc-3202986.md",
-  "md_sha256": "e097ccf7daa40763609cad70c2c639505806039f940a56184389cf947fdc5fbe",
+  "md_sha256": "9d9cca543693b88e3ec78ff75f44b65e290c957580c46f73c48b52f8a0bb77d4",
   "source_sha256": "d23a74328d085b5618c608ff90611f57d116df45ac786e99a23915c135f3af75",
   "canonical_title": "Expanded GGGGCC Hexanucleotide Repeat in Noncoding Region of C9ORF72 Causes Chromosome 9p-Linked FTD and ALS",
   "canonical_year": 2011,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:05:11.472904+00:00"
+  "verified_at": "2026-12-09T02:05:11.472904+00:00",
+  "experimental_model": "animal_in_vivo"
 }

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1996268356",
   "md_path": "streams/mathematics/solved/1999-risk-bounds-for-model-selection-via-penalization-w1996268356.md",
-  "md_sha256": "abfea73311005b9f82bd79c169c8fddf4006d1fa9d8d2fc88f1a7018a27c97c5",
+  "md_sha256": "dc322f566bb2c80a7939b631576699f76168710ec4f511a698f35ccc442856a5",
   "source_sha256": "dd248c3744fc3186a3b118f404ca0ed8b893011dfcb2434c77737a58868d0b52",
   "canonical_title": "Risk bounds for model selection via penalization",
   "canonical_year": 1999,
@@ -18,5 +18,6 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:47:46.234752+00:00"
+  "verified_at": "2026-12-09T07:47:46.234752+00:00",
+  "experimental_model": "mathematical_proof_or_derivation"
 }

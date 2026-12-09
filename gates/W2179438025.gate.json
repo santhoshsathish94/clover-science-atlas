@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2179438025",
   "md_path": "streams/biology-genetics/solved/2014-moderated-estimation-of-fold-change-and-dispersion-for-rna-seq-data-w2179438025.md",
-  "md_sha256": "83f65ea348353bd16fcad7ff473ab0dc2b43a533eab69fce3a68e6d95d034ae3",
+  "md_sha256": "a319c88328d23d3f07ef51d069164f171f243163a5b65f6bd418bbdab2ce065e",
   "source_sha256": "e12d2ca255dedf558ec2ca8addc474dd61f9d277322a91c7bc59e5d0a8b708f1",
   "canonical_title": "Moderated estimation of fold change and dispersion for RNA-seq data with DESeq2",
   "canonical_year": 2014,
@@ -21,5 +21,6 @@
   "verified_at": "2026-12-08T20:30:03.715642+00:00",
   "selection_tier": "horizon1_field_top2pct",
   "field_normalized_percentile": 1.0,
-  "fwci": 373.44
+  "fwci": 373.44,
+  "experimental_model": "animal_in_vivo"
 }
