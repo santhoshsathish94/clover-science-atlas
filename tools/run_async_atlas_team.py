@@ -740,7 +740,8 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
     op_obj["_verified_depends_on"] = ver_deps[:4]
     op_obj["_verified_combines_with"] = ver_comb[:4]
 
-    shm_sha = hashlib.sha256(MEM.SHM_DB.read_bytes()).hexdigest()[:12] if MEM.SHM_DB.is_file() else "none"
+    _mf = GRAPH_DIR / "manifest.build.json"
+    shm_sha = json.loads(_mf.read_text(encoding="utf-8")).get("graph_gate_sha256", "pg16")[:12] if _mf.is_file() else "pg16"
     prov = {
         "memory_snapshot_sha": shm_sha,
         "domain_engineer": {"role": dom_eid, "exec_on": m_dom["exec_eid"], "box": m_dom["gpu_box"], "port": m_dom["gpu_port"], "tok_s": m_dom["decode_tok_s"]},
