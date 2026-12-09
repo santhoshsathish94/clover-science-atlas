@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5157836",
+  "md_path": "streams/biology-genetics/solved/2016-next-generation-genotype-imputation-service-and-methods-pmc-5157836.md",
+  "md_sha256": "d615fba499ef1374ead03496716d6a433ed9983f889de3aabf236ad775e514dd",
+  "source_sha256": "8e5d5f7cbe971c6ed9daf78af93d16b5d53c2aa57c71f05cb1898283238274cd",
+  "canonical_title": "Next-generation genotype imputation service and methods",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:28:22.568145+00:00"
+}
