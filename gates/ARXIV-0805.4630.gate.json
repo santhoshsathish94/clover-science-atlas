@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0805.4630",
   "md_path": "streams/materials/solved/2008-superconductivity-at-38-k-in-the-iron-arsenide-ba1-xkx-fe2as2-arxiv-0805.4630.md",
-  "md_sha256": "9f1098d2da251e22480d8c4753af35a7836545e27a72cbf95c71a159fe3c1955",
+  "md_sha256": "01e90c96a8ad120f552771762bebfecedcb707075b0c244ffe3bd934e966ed22",
   "source_sha256": "ff61fd8b1d7d4c6bef954e350f737d8f860a288051dd176de78f8121683e2f39",
   "canonical_title": "Superconductivity at 38 K in the Iron Arsenide (Ba1\u2212xKx)Fe2As2",
   "canonical_year": 2008,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
+  "auditor_score": 4,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:50:02.360983+00:00"
+  "verified_at": "2026-12-09T04:34:57.903113+00:00"
 }
