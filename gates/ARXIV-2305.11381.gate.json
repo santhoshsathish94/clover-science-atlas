@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2305.11381",
+  "md_path": "streams/economics/solved/2023-online-learning-in-a-creator-economy-arxiv-2305.11381.md",
+  "md_sha256": "f671419b4e913c4240fe5e59f18982d9466524c9b71d89f19fe8e52cd197574d",
+  "source_sha256": "51c15a9e7f3b482c994bc3256ce44f5adadaf52f813f1156676a766b2ba86e6a",
+  "canonical_title": "Online Learning in a Creator Economy",
+  "canonical_year": 2023,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:39:17.836087+00:00"
+}
