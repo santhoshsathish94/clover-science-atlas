@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3908895",
+  "md_path": "streams/medicine/solved/2013-forecasting-the-impact-of-heart-failure-in-the-united-states-a-polic-pmc-3908895.md",
+  "md_sha256": "4c7b0e44292a80e45af960726c60572626627b98102274ac02f33dca2f9c6395",
+  "source_sha256": "581c5aba37b425d295ab4ac6758283ade96ace69cad58afba43b505b436c3942",
+  "canonical_title": "Forecasting the Impact of Heart Failure in the United States: A Policy Statement From the American Heart Association",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:11:50.147610+00:00"
+}
