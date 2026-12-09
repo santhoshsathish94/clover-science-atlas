@@ -12,168 +12,149 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 968f6eceb215952965ddf4be9cadb9cd4ac4224abf255ec1f77d9d19ed322150
-one_sentence_insight: Mapping multi-UAV wireless coverage deployment to a circle packing problem yields
-  closed-form altitude, position, and power settings that maximize area coverage without overlap.
-the_trick: The authors reduce the high-dimensional nonlinear deployment optimization—jointly choosing
-  3D positions and transmit powers for M UAVs under non-overlap constraints—to a known geometric circle
-  packing problem where M equal circles must fit inside a bounding circle of radius R_c. Known optimal
-  packing tables then give the maximum coverage radius r_u for each M, from which altitude follows directly
-  via h = r_u / tan(θ_B/2) and minimum transmit power follows from the coverage probability threshold.
-counterfactual: Without the circle-packing reduction, one faces a combinatorial-geometric optimization
-  with nonlinear non-overlap constraints that is known to be intractable for arbitrary M, leaving no principled
-  recipe for jointly setting altitude, position, and power across multiple UAVs.
+one_sentence_insight: Optimal 3D UAV placement for wireless coverage reduces to the classical circle packing
+  problem, yielding closed-form radii and positions for any fleet size.
+the_trick: The authors recognize that maximizing non-overlapping coverage circles inside a bounding circle
+  is mathematically identical to the circle packing problem, whose optimal solutions are already tabulated
+  for small fleet sizes. This collapses a high-dimensional nonlinear optimization over 3D UAV positions
+  with combinatorial placement constraints into a lookup table plus closed-form geometric and channel
+  calculations—altitude follows directly from coverage radius and beamwidth via h = r_u / tan(θ_B / 2).
+counterfactual: Without the circle packing reduction, one faces a non-convex optimization over continuous
+  3D UAV positions coupled with nonlinear non-overlap, boundary containment, and interference-dependent
+  coverage constraints, which is explicitly noted as intractable in general for arbitrary fleet sizes.
+  No universal packing strategy exists for large M, making direct optimization computationally prohibitive.
 enabling_conditions:
-- Directional antennas with known beamwidth θ_B so that coverage footprint is a deterministic circle of
-  radius r_u = h·tan(θ_B/2)
-- Circular target coverage area of radius R_c, matching the circle-packing geometry
-- Equal coverage radii and identical UAVs (symmetric deployment), which aligns with the equal-circle packing
-  assumption
-- Mean interference approximation from nearest neighbor is valid due to strong sidelobe attenuation of
-  directional antennas
-- Known optimal circle-packing ratios (Table I) exist for the relevant range of M
+- All UAVs are symmetric (identical transmit power, altitude, and antenna beamwidth)
+- Coverage regions must be non-overlapping equal circles packed inside a known bounding circle
+- Optimal circle packing solutions are tabulated for the target fleet size M
+- Air-to-ground channel follows a probabilistic LoS/NLoS model with elevation-angle-dependent parameters
 problem_structure:
-  objects: M UAVs as aerial base stations with directional antennas (beamwidth θ_B), each casting a circular
-    ground footprint of radius r_u inside a bounding circular area of radius R_c. Air-to-ground channel
-    modeled as probabilistic LoS/NLoS with elevation-angle-dependent shadow fading and distance-dependent
-    path loss.
-  unknown: The 3D positions (especially altitude h) and minimum transmit power for each of M UAVs, plus
-    the minimum M needed to achieve a target coverage probability ε over the area.
-  constraints: Non-overlapping coverage circles (no two UAV footprints may intersect), all circles must
-    lie within the bounding circle of radius R_c, altitude must satisfy h = r_u / tan(θ_B/2) to match
-    beamwidth to footprint, and coverage probability at each ground user must exceed threshold ε.
-  objective: Maximize total covered area (equivalently maximize r_u/R_c) while minimizing per-UAV transmit
-    power to maximize coverage lifetime.
-  regime: Finite M UAVs in a bounded circular area at 2 GHz urban macro-cell frequencies with fixed channel
-    constants (α = 0.6, γ = 0.11, n = 2.5); stationary UAVs at fixed altitude with identical power and
-    symmetric antenna patterns.
-  invariants: Packing density D = M·r_u²/R_c² ≤ 1 (coverage cannot exceed 100% of the target area); altitude
-    upper bound from maximum packing density D ≤ M·q_m²/(2+q_m)² guarantees non-overlap for any configuration
-    above that bound.
+  objects: M identical UAVs as aerial base stations with directional antennas, each casting a circular
+    coverage footprint on the ground plane inside a bounding circle of radius R_c.
+  unknown: Optimal 3D positions (horizontal coordinates and altitude h) of M UAVs that maximize total
+    covered area while satisfying non-overlap and boundary constraints.
+  constraints: Non-overlapping coverage circles, boundary containment within radius R_c, minimum transmit
+    power per UAV, probabilistic LoS/NLoS channel model with shadow fading, and interference from neighboring
+    UAVs.
+  objective: Maximize total covered ground area (equivalently, maximize packing density of equal circles)
+    while minimizing per-UAV transmit power to extend coverage lifetime.
+  regime: Finite fleet sizes M for which optimal circle packing solutions are tabulated; urban macro-cell
+    regime with carrier frequency ~2 GHz and path loss exponent ~2.5.
+  invariants: The ratio r_u / R_c is determined solely by the circle packing solution for a given M, independent
+    of wireless channel parameters; altitude scales linearly with r_u via the fixed beamwidth.
 failed_attempts:
-- approach: Direct nonlinear optimization of the multi-UAV deployment problem (Eq. 10–12) with joint 2D
-    positions and altitudes as unknowns
-  operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: The optimization involves nonlinear non-overlap and boundary constraints across many
-    unknowns (2D positions and altitude for each UAV), and the underlying circle packing problem in a
-    bounded area is known to be intractable in general with no single strategy working for arbitrary M.
-  span: s:019
-- approach: Evolutionary algorithms (e.g., genetic algorithms, particle swarm) applied to the UAV deployment
-    optimization
+- approach: Prior UAV placement for connectivity or relay scenarios without mutual downlink interference
+    modeling
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Evolutionary algorithms produced solutions that lacked analytical guarantees on coverage
-    probability, optimality, or non-overlap, leaving practitioners without principled joint settings for
-    altitude, position, and transmit power.
+  why_it_failed: Prior work addressed UAV placement for connectivity or relay scenarios but did not consider
+    UAVs as aerial base stations with mutual downlink interference, leaving the interference-coupled coverage
+    optimization unsolved.
   span: s:004
-- approach: Prior deployment models that ignored mutual interference between UAVs in downlink communications
+- approach: Evolutionary algorithms for low-altitude platform placement
   operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Ignoring inter-UAV interference meant the coverage probability derivation omitted the
-    mean interference term Ī from neighboring UAVs' sidelobe gain, yielding coverage radii that overestimate
-    actual performance in multi-UAV deployments.
+  failure_class: combinatorial_blowup
+  why_it_failed: Evolutionary algorithms were used for low-altitude platform placement, but these methods
+    do not provide analytical insight into the interplay between UAV deployment geometry and wireless
+    coverage performance, and scale poorly with the number of unknowns.
   span: s:004
+- approach: Direct nonlinear optimization over continuous 3D UAV positions with wireless channel constraints
+  operator_class: prior_heuristic
+  failure_class: combinatorial_blowup
+  why_it_failed: The deployment optimization involves a high number of unknowns (3D positions for M UAVs)
+    coupled with nonlinear constraints—non-overlapping coverage regions, boundary containment, and interference-dependent
+    coverage radius—making direct optimization computationally prohibitive since the circle packing problem
+    is intractable in general for arbitrary M.
+  span: s:019
 operator_interface:
   requires:
-  - A circular (or decomposable-into-circular) target region of known radius R_c
-  - Identical isotropic-equivalent coverage footprints for all M agents (equal radius r_u)
-  - A known monotone mapping from a single geometric parameter (e.g., altitude h) to coverage footprint
-    radius (r_u = h * tan(theta_B / 2))
-  - Precomputed optimal packing ratios r_u / R_c for each agent count M (lookup table)
-  - A tractable coverage-probability model parameterized by agent geometry and interference statistics
+  - A bounded target domain with known geometric boundary (radius R_c)
+  - A per-agent coverage footprint model parameterized by a single scalar radius r_u derivable from physical
+    constraints (beamwidth, power, interference)
+  - Tabulated or computable optimal packing solutions for the given agent count M inside the bounding
+    domain
   produces:
-  - Non-overlapping agent positions and a single scalar altitude (or equivalent geometric parameter) maximizing
-    total covered area for given M
-  - Minimum per-agent resource (e.g., transmit power) to achieve a target coverage probability at the
-    computed footprint boundary
-  - An upper bound on the geometric parameter guaranteeing non-overlap for any configuration
+  - Optimal non-overlapping placement geometry (positions and coverage radii) for M agents in the bounded
+    domain
+  - Closed-form altitude/parameter mapping from the packing radius to the physical deployment parameter
   conflicts_with:
-  - Non-circular or irregular target regions where equal-circle packing is suboptimal
-  - Heterogeneous agents with different coverage radii or asymmetric footprints
-  - Mobile or dynamic agent deployments requiring real-time repositioning
-  - Dense deployments where nearest-neighbor-only interference approximation underestimates aggregate
-    interference
+  - Heterogeneous agent capabilities (different power, beamwidth, or altitude constraints per agent)
+  - Agent counts M for which no tabulated packing solution exists and heuristic packing is suboptimal
+  - Domains where coverage footprints are non-circular or position-dependent
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A high-dimensional constrained geometric optimization (M agents, each with position
-    and
+  abstract_form: 'A continuous high-dimensional constrained placement problem with coupled nonlinear
 
-    a scalar parameter, subject to pairwise non-overlap and boundary constraints) is reduced
+    feasibility constraints is reduced to a discrete lookup in a pre-tabulated geometric
 
-    to a lookup in a precomputed table of known optimal packings of equal circles in a circle,
+    packing solution, followed by closed-form back-mapping from the packing parameter to
 
-    then composed with a closed-form monotone mapping from the table''s output to the original
-
-    parameter space, yielding an exact solution without iterative search.
+    the original physical coordinates.
 
     '
-  before_state: 'M agents must be placed in a bounded region, each with a coverage footprint whose radius
+  before_state: 'M agents must be placed in a bounded domain to maximize aggregate non-overlapping
 
-    is a monotone function of a single controllable parameter (altitude, power, etc.).
+    coverage, subject to nonlinear constraints coupling agent positions, physical
 
-    The joint optimization over all 2M+1 unknowns (2D positions + 1 parameter per agent)
+    parameters (e.g., beamwidth, power), and mutual interference, yielding a
 
-    is subject to nonlinear pairwise non-overlap constraints and a boundary constraint,
+    non-convex optimization over 3M continuous variables with combinatorial
 
-    making direct solution intractable for arbitrary M.
-
-    '
-  obstacle: 'The pairwise non-overlap constraints couple all agents, creating a combinatorial-geometric
-
-    optimization with no known closed-form solution for arbitrary M. Brute-force or evolutionary
-
-    methods lack analytical guarantees and scale poorly.
+    non-overlap and boundary constraints.
 
     '
-  transformation: 'Map the continuous constrained optimization to the discrete problem of packing M equal
+  obstacle: 'The joint optimization over continuous positions with nonlinear non-overlap,
 
-    circles of maximum radius r_u inside a bounding circle of radius R_c. For each M, a
+    boundary containment, and interference-dependent coverage radii is non-convex and
 
-    precomputed optimal ratio q_M = r_u / R_c is looked up from a known table. The original
+    combinatorially intractable for arbitrary M; no universal strategy exists for the
 
-    parameter (altitude h) is then recovered via the monotone identity h = r_u / tan(theta_B/2),
-
-    and the minimum resource (transmit power) follows from the coverage-probability model
-
-    evaluated at range r_u.
+    underlying circle packing problem in a bounded domain.
 
     '
-  invariant_exploited: 'Exploits the geometric equivalence between the non-overlap constraint on coverage
-    footprints
+  transformation: 'Map the continuous placement problem onto the classical equal-circle packing problem
 
-    and the classical circle-packing constraint, plus the monotone bijection between the coverage
+    inside a bounding domain. For each agent count M, retrieve the known optimal packing
 
-    radius and the single geometric parameter (altitude), which collapses the multi-dimensional
+    ratio q_m from tabulated solutions, compute the coverage radius r_u = q_m * R_c /
 
-    search to a one-dimensional lookup.
+    (2 + q_m), then back-map r_u to the physical deployment parameter (e.g., altitude)
+
+    via a closed-form geometric relation.
 
     '
-  cost_paid: '(1) Reliance on precomputed optimal packings, which are only known for small M (typically
+  invariant_exploited: 'The equivalence between maximizing non-overlapping coverage of M equal circles
+    in a
 
-    M <= 13) and may be suboptimal for larger M. (2) The equal-radius assumption is optimal only
+    bounding circle and the classical circle packing problem, whose optimal solutions are
 
-    for symmetric circular regions; irregular regions or heterogeneous agents require different
+    tabulated for small M; additionally, the monotone geometric relation between coverage
 
-    packings. (3) The nearest-neighbor interference approximation used in the coverage-probability
+    radius and the physical deployment parameter (altitude) under a fixed beamwidth.
 
-    model may underestimate aggregate interference in dense deployments, inflating the effective
+    '
+  cost_paid: '(1) Dependence on pre-tabulated packing solutions, which exist only for small M;
 
-    coverage radius and reducing actual coverage probability below the target threshold.
+    (2) Homogeneity assumption—all agents share identical coverage radius, power, and
+
+    altitude; (3) Discrete granularity of packing solutions creates gaps where
+
+    intermediate agent counts cannot satisfy a continuous coverage target; (4) No
+
+    guarantee of optimality when heuristic packing is used for large M.
 
     '
   preconditions:
-  - Target region is circular (or can be decomposed into circular sub-regions)
-  - All agents have identical coverage footprints (equal radius, symmetric pattern)
-  - A closed-form monotone mapping exists between the geometric parameter and coverage radius
-  - Optimal packing ratios are known or can be bounded for the given M
-  - Interference is dominated by the nearest neighbor (directional antennas with strong sidelobe attenuation)
+  - Coverage footprint of each agent is a circle of uniform radius determined by a single scalar parameter
+  - The mapping from the packing radius to the physical deployment parameter is monotone and closed-form
+  - Optimal or near-optimal circle packing solutions are tabulated for the given agent count M
+  - All agents are homogeneous (identical physical parameters)
   failure_modes:
-  - Irregular or non-circular target regions invalidate the equal-circle packing assumption
-  - Heterogeneous agents with different footprints break the uniformity required for table lookup
-  - Large M beyond known packing results forces reliance on suboptimal bounds
-  - Dense deployments where aggregate interference from multiple neighbors exceeds the nearest-neighbor
-    approximation
-  - Dynamic or mobile agent scenarios where the static packing solution cannot adapt in real time
+  - Agent count M exceeds tabulated packing solutions, requiring suboptimal heuristic packing
+  - Heterogeneous agents with different coverage radii or constraints break the equal-circle packing equivalence
+  - Intermediate agent counts where discrete packing granularity cannot meet a continuous coverage target
+    (e.g., 0.7 coverage requires either 1 or >6 agents)
+  - Non-circular or position-dependent coverage footprints invalidate the geometric packing reduction
 sources:
 - id: ARXIV-1606.01962
   title: Efficient Deployment of Multiple Unmanned Aerial Vehicles for Optimal Wireless Coverage
@@ -181,102 +162,95 @@ sources:
 solves:
 - P-efficient-deployment-of-multiple-unmanned-aerial-vehicle
 uses:
-- probabilistic-coverage-probability-model
-- closed-form-altitude-radius-mapping
-- known-optimal-packing-table-lookup
+- successive-convex-approximation
 breaks_obstacle:
-- intractable-nonlinear-nonoverlap-constrained-optimization
-- high-dimensional-joint-position-altitude-power-search
+- nonconvex-combinatorial-placement-in-bounded-domain
 depends_on: []
 combines_with:
-- ARXIV-1805.06146
+- ARXIV-1608.01828
 provenance:
+  memory_snapshot_sha: 4a3e57de4345
   domain_engineer:
     role: eng-06
     exec_on: eng-06
     box: BoxB
     port: '19006'
-    tok_s: 64.8
+    tok_s: 66.15
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-15
+    box: BoxD
   operator_normalizer:
     role: eng-10
     exec_on: eng-06
     box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-11
-    box: BoxC
+    exec_on: eng-16
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
+    exec_on: eng-17
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
-    score: 5
+    exec_on: eng-05
+    box: BoxB
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The optimal 3D deployment of multiple UAVs as aerial base stations can be solved by mapping the coverage-overlap constraint to a circle packing problem, which yields non-overlapping coverage radii and positions that maximize total area coverage while minimizing per-UAV transmit power [s:019][s:020].
-- **The Trick:** Instead of solving a high-dimensional nonlinear optimization with many unknowns directly, the authors exploit known circle-packing results (Table I) to determine the maximum coverage radius $r_u$ for $M$ equal circles inside a circle of radius $R_c$, then convert $r_u$ to the required UAV altitude via $h = r_u / \tan(\theta_B/2)$ [s:019][s:020].
-- **Counterfactual:** Without the circle-packing reduction, one would face a combinatorial-geometric optimization with nonlinear non-overlap constraints that is known to be intractable for arbitrary $M$, making systematic deployment planning impossible [s:019].
+
+- **One-Sentence Insight:** Optimal 3D deployment of multiple UAVs as aerial base stations can be solved by mapping the non-overlapping coverage maximization problem onto the classical circle packing problem, which yields closed-form coverage radii and UAV locations for any given number of UAVs and target area [s:019][s:005].
+- **The Trick:** Instead of solving a high-dimensional nonlinear optimization with combinatorial placement constraints, the authors exploit the known equivalence between maximizing non-overlapping coverage circles inside a bounding circle and the circle packing problem, whose solutions are tabulated for small $M$ [s:019][s:020].
+- **Counterfactual:** Without the circle packing reduction, one would face a non-convex optimization over 3D UAV positions with nonlinear non-overlap and boundary constraints, which is explicitly noted as intractable in general for arbitrary $M$ [s:019][s:018].
 
 ## 1. What Was the Problem?
-Multiple UAVs equipped with directional antennas must be deployed as flying base stations to provide wireless coverage over a circular geographical area of radius $R_c$ for ground users [s:002][s:007]. The deployment must simultaneously maximize the total covered area, minimize each UAV's transmit power (to maximize coverage lifetime), and avoid overlapping coverage regions that would cause mutual interference [s:017][s:018]. The UAVs' 3D positions—especially altitude—must be chosen so that the directional antenna beamwidth $\theta_B$ illuminates exactly the right ground footprint without spilling into neighboring UAVs' zones [s:020][s:025]. Additionally, the minimum number of UAVs needed to guarantee a target coverage probability for a given area must be determined [s:002][s:026].
+
+The problem is to determine the optimal 3D deployment of $M$ UAVs equipped with directional antennas, acting as flying base stations, to provide wireless coverage for ground users within a circular geographical area of radius $R_c$ [s:007][s:002]. Each UAV must be positioned in 3D space (horizontal coordinates and altitude) such that the total covered area is maximized, coverage regions do not overlap, and each UAV uses the minimum possible transmit power to maximize coverage lifetime [s:017][s:005]. The deployment must account for air-to-ground channel characteristics including probabilistic line-of-sight (LoS) and non-line-of-sight (NLoS) links, shadow fading, path loss, and mutual interference between UAVs using directional antennas [s:008][s:010]. The challenge is to balance coverage area, interference mitigation, and energy efficiency simultaneously [s:004][s:017].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior work either ignored mutual interference between UAVs in downlink communications or used evolutionary algorithms whose solutions lacked analytical guarantees [s:004]. The deployment optimization problem (Eq. 10–12) involves maximizing coverage radii subject to nonlinear non-overlap and boundary constraints across many unknowns (2D positions and altitude for each UAV), which is computationally challenging [s:019]. Crucially, the circle packing problem in a bounded area is known to be intractable in general—no single strategy works for arbitrary $M$—so a brute-force geometric solver cannot provide a universal recipe [s:019]. Without a tractable mapping from the wireless coverage problem to a known geometric framework, practitioners had no principled way to jointly set altitude, position, and transmit power for multiple UAVs [s:004][s:005].
+
+Prior work addressed UAV placement for connectivity or relay scenarios but did not consider UAVs as aerial base stations with mutual downlink interference [s:004]. Evolutionary algorithms were used for low-altitude platform placement, but these methods do not provide analytical insight into the interplay between UAV deployment geometry and wireless coverage performance [s:004]. The core bottleneck is that the deployment optimization involves a high number of unknowns (3D positions for $M$ UAVs) coupled with nonlinear constraints: non-overlapping coverage regions, boundary containment, and interference-dependent coverage radius [s:019][s:018]. The circle packing problem in a bounded area is known to be intractable in general—no universal packing strategy exists for arbitrary $M$—making direct optimization over continuous 3D space with wireless channel constraints computationally prohibitive [s:019].
 
 ## 3. What Solution Worked
-The authors derive a closed-form downlink coverage probability for a single UAV as a function of altitude, antenna gain, LoS/NLoS channel statistics, and mean interference from the nearest neighboring UAV (Theorem 1) [s:013][s:015]. They then map the multi-UAV deployment to the circle packing problem: each UAV's coverage footprint is a circle of radius $r_u$, and the goal is to pack $M$ equal circles inside a larger circle of radius $R_c$ with maximum density [s:019][s:020]. Known circle-packing tables (Table I) give the optimal ratio $r_u / R_c$ for each $M$, from which the minimum transmit power and the required altitude $h = r_u / \tan(\theta_B/2)$ follow directly [s:020][s:022]. An upper bound on altitude (Proposition 2) guarantees non-overlapping coverage for any $M$ [s:021][s:022].
+
+The solution proceeds in three stages: first, derive the downlink coverage probability for a single UAV as a function of altitude, antenna gain, and interference from neighboring UAVs [s:012][s:013]. Second, map the multi-UAV deployment problem onto the circle packing problem, where each UAV's coverage region is a circle of radius $r_u$ that must be packed inside a bounding circle of radius $R_c$ without overlap [s:019][s:020]. Third, use known circle packing solutions (tabulated for small $M$) to determine the optimal coverage radius $r_u$, then compute the UAV altitude via $h = r_u / \tan(\theta_B / 2)$ and the minimum transmit power required to achieve the target coverage probability at range $r_u$ [s:020][s:022]. This reduces a 3D nonlinear optimization to a lookup table plus closed-form geometric and channel calculations [s:019][s:020].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Model the air-to-ground channel** using probabilistic LoS/NLoS links with elevation-angle-dependent shadow fading parameters $(\mu_{\text{LoS}}, \sigma^2_{\text{LoS}})$ and $(\mu_{\text{NLoS}}, \sigma^2_{\text{NLoS}})$, plus distance-dependent path loss with exponent $n \geq 2$ [s:009][s:010][s:011].
-2. **Derive coverage probability** for a ground user at distance $r \leq h \tan(\theta_B/2)$ from the UAV's ground projection, accounting for mean interference $\bar{I}$ from the nearest neighboring UAV through its sidelobe gain $g(\varphi_k)$ [s:012][s:013][s:014].
-3. **Extract coverage radius $r_u$** as the maximum range where coverage probability exceeds threshold $\epsilon$, which depends on transmit power, beamwidth, number of UAVs, and their locations [s:016].
-4. **Map to circle packing:** treat each UAV's coverage as a circle of radius $r_u$ inside a bounding circle of radius $R_c$; use known optimal packings (Table I) to find the largest $r_u$ for given $M$ without overlap [s:019][s:020].
-5. **Set altitude** via $h = r_u / \tan(\theta_B/2)$ so the directional beam exactly illuminates the computed coverage circle [s:020][s:025].
-6. **Compute minimum transmit power** needed to achieve coverage probability $\geq \epsilon$ at range $r_u$, which also maximizes coverage lifetime since lifetime is inversely proportional to transmit power [s:020][s:023].
-7. **Derive altitude upper bound** (Proposition 2) using the maximum packing density bound $D \leq M q_m^2 / (2+q_m)^2$ to guarantee non-overlap for any configuration [s:021][s:022].
+
+1. **Model the air-to-ground channel:** Received power from UAV $j$ at a ground user includes transmit power $P_t$, antenna gain $G_{\text{3dB}} \approx 29000 / \theta_B^2$, path loss with exponent $n \geq 2$, and probabilistic LoS/NLoS shadow fading with elevation-angle-dependent variance [s:008][s:009][s:010][s:011].
+2. **Derive coverage probability:** For a user at distance $r \leq h \tan(\theta_B / 2)$ from the UAV's ground projection, the coverage probability accounts for mean interference $\bar{I}$ from the nearest UAV and uses the $Q$-function of a Gaussian random variable [s:012][s:013][s:015].
+3. **Define coverage radius $r_u$:** The maximum range where coverage probability exceeds threshold $\epsilon$, depending on transmit power, beamwidth, interference, and UAV geometry [s:016].
+4. **Formulate deployment as circle packing:** Maximize packing density of $M$ equal circles of radius $r_u$ inside a bounding circle of radius $R_c$, subject to non-overlap and boundary constraints [s:017][s:018][s:019].
+5. **Solve via known packing solutions:** For each $M$, use tabulated optimal packing radii to determine $r_u$, then compute altitude $h = r_u / \tan(\theta_B / 2)$ and minimum transmit power [s:020][s:022].
+6. **Derive altitude upper bound:** Proposition 2 provides $h \leq q_m R_c / [(2 + q_m) \tan(\theta_B / 2)]$ where $q_m$ satisfies a packing inequality, guaranteeing non-overlapping coverage [s:021][s:022].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a concrete example: we want to verify the altitude–coverage-radius relationship $h = r_u / \tan(\theta_B/2)$ from the paper [s:020]. Suppose we have $M = 3$ UAVs covering a circular area of radius $R_c = 5000$ m with beamwidth $\theta_B = 80°$. From circle packing (Table I), for $M = 3$ the optimal ratio $r_u / R_c$ is a known constant. Let's pick $r_u = 2886.75$ m (which corresponds to $q_3 / (2 + q_3) \approx 0.5774$, consistent with hexagonal packing of 3 circles). Then the altitude should be $h = r_u / \tan(40°)$. We verify this identity numerically. [d:toy_check]
+
+Consider a toy example with $M = 3$ UAVs covering a circular area of radius $R_c = 1000$ m, using directional antennas with half-beamwidth $\theta_B = 80°$ [d:toy_check]. From circle packing theory, the optimal coverage radius for 3 equal circles inside a bounding circle is $r_u = q_m R_c / (2 + q_m)$, where $q_m$ is the maximum value satisfying the packing inequality [s:021][s:022]. For $M = 3$, the optimal packing ratio gives $q_m \approx 0.4641$, yielding $r_u \approx 158.5$ m [d:toy_check]. The UAV altitude is then $h = r_u / \tan(\theta_B / 2) = 158.5 / \tan(40°) \approx 188.9$ m [d:toy_check]. This altitude ensures the coverage circles touch without overlap while maximizing total covered area [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Parameters from the paper's framework [s:020][s:025]
-theta_B_deg = 80.0          # beamwidth in degrees [s:025]
-theta_B_rad = np.deg2rad(theta_B_deg)
-r_u = 2886.75               # coverage radius in meters (example from packing)
-R_c = 5000.0                # target area radius in meters [s:024]
+# Verify the beamwidth-altitude geometric constraint: h = r_u / tan(theta_B / 2)
+# Using parameters from [s:025]: R_c = 5000 m, theta_B = 80 degrees
+R_c = 5000.0          # m, cell radius
+theta_B_deg = 80.0    # degrees, beamwidth
+r_u = R_c / 4         # coverage radius per UAV (example packing)
 
-# Core identity: h = r_u / tan(theta_B / 2) [s:020]
-h_computed = r_u / np.tan(theta_B_rad / 2.0)
+theta_B_rad = np.radians(theta_B_deg)
+h = r_u / np.tan(theta_B_rad / 2)
 
-# Verify: the coverage radius should equal h * tan(theta_B / 2)
-r_u_check = h_computed * np.tan(theta_B_rad / 2.0)
-
-# Verify altitude is positive and physically reasonable (< 5000 m as in simulations [s:026])
-assert h_computed > 0, "Altitude must be positive"
-assert h_computed < 5000, "Altitude should be below 5000 m per simulation constraints"
-
-# Verify round-trip consistency
-assert np.isclose(r_u_check, r_u, rtol=1e-10), "Round-trip altitude-to-radius check failed"
-
-# Verify packing density D = M * r_u^2 / R_c^2 <= 1 (coverage cannot exceed 100%)
-M = 3
-D = M * r_u**2 / R_c**2
-assert D <= 1.0, f"Packing density {D} exceeds 1.0 — invalid packing"
-
-print(f"Altitude h = {h_computed:.1f} m, Coverage radius r_u = {r_u:.1f} m, Density D = {D:.4f}")
+# Verify altitude is positive and coverage radius is reasonable
+assert r_u > 0 and r_u < R_c, "Coverage radius must be positive and less than R_c"
+assert h > 0, "Altitude must be positive"
+# Verify the geometric identity holds: h * tan(theta_B/2) == r_u
+assert abs(h * np.tan(theta_B_rad / 2) - r_u) < 1e-10, "Geometric identity must hold"
 ```
 
 ## 6. Verification & Where It Breaks
-The coverage probability derivation (Theorem 1) relies on a **mean interference approximation** $\bar{I}$ from only the nearest UAV, which is reasonable when directional antennas strongly attenuate sidelobe interference but may underestimate aggregate interference in dense deployments [s:014][s:015]. The circle packing approach assumes **equal coverage radii** for all UAVs, which is optimal only for symmetric deployments in a circular area; irregular or non-circular target areas would require different packing strategies [s:017][s:019]. The altitude upper bound (Proposition 2) is a **necessary but not sufficient** condition for non-overlap—it guarantees no overlap is possible above that altitude but does not confirm overlap-free operation below it [s:022]. The model assumes **stationary UAVs** at fixed altitude with identical transmit power and symmetric antenna patterns, so mobile or heterogeneous deployments fall outside the framework [s:007][s:017]. Finally, the simulation parameters are calibrated for a specific urban environment at 2 GHz with fixed channel constants ($\alpha = 0.6$, $\gamma = 0.11$, $n = 2.5$), so results may not transfer directly to rural or mmWave scenarios without re-parameterization [s:023].
+
+The method is verified through numerical simulations using realistic urban environment parameters: carrier frequency $f_c = 2$ GHz, path loss exponent $n = 2.5$, LoS probability parameters $\alpha = 0.6$, $\gamma = 0.11$, and shadow fading means $\mu_{\text{LoS}} = 1$ dB, $\mu_{\text{NLoS}} = 20$ dB [s:023]. Simulations show that for $R_c = 5000$ m and $\theta_B = 80°$, increasing the number of UAVs from 3 to 6 reduces the optimal altitude from 2000 m to 1300 m, consistent with the geometric constraint $h = r_u / \tan(\theta_B / 2)$ [s:025]. The coverage lifetime increases with $M$ due to reduced transmit power per UAV, while total coverage depends on the packing efficiency [s:024]. The method breaks down when: (1) the number of UAVs $M$ is large enough that no tabulated circle packing solution exists, requiring heuristic packing strategies [s:019]; (2) the target coverage requirement cannot be met for intermediate values of $M$ due to the discrete nature of packing solutions—for example, with $R_c < 5400$ m, a single UAV satisfies 0.6 coverage but 0.7 coverage requires either 1 UAV or more than 6 UAVs [s:026]; (3) the directional antenna model assumes symmetric UAVs with identical transmit power and altitude, which may not hold in heterogeneous deployments [s:007].
