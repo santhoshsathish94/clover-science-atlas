@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12960932",
+  "md_path": "streams/earth-climate/solved/2026-dynamic-stretching-beyond-electron-transfer-in-a-homointerpenetrated-pmc-12960932.md",
+  "md_sha256": "09ecc8103572697c2fd98bc355ed50a761fce8388b845c46b92297a392b34883",
+  "source_sha256": "b3652d7d9f1b482aabd2a63eb5e50e29709877f0017ff13581e4179cd3dbe9be",
+  "canonical_title": "Dynamic stretching beyond electron transfer in a homointerpenetrated metal\u2012organic framework for enhanced Fenton-like reactions",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:26:06.647898+00:00"
+}
