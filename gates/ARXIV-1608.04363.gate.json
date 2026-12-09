@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1608.04363",
+  "md_path": "streams/computer-science/solved/2017-deep-convolutional-neural-networks-and-data-augmentation-for-environ-arxiv-1608.04363.md",
+  "md_sha256": "3f504a05e5a9162ae420bde4ad59f2d2da36dd7e4109d41b599f9735fa57353c",
+  "source_sha256": "c877942a9674c07347d1cf17b52f521fe2f8bb94fdf065cf89999a3562049cf7",
+  "canonical_title": "Deep Convolutional Neural Networks and Data Augmentation for Environmental Sound Classification",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:54:57.887393+00:00"
+}
