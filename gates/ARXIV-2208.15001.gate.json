@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2208.15001",
+  "md_path": "streams/computer-science/solved/2024-motiondiffuse-text-driven-human-motion-generation-with-diffusion-mod-arxiv-2208.15001.md",
+  "md_sha256": "cdc21e6e0b861e45a19ebeeb82384651ef42cfd1a87b6fb2e0c62fe68d39839c",
+  "source_sha256": "58255fb8f06eb1bcb78e81a9e8058c095a304c2afad4ff4100a86d1b3cd58319",
+  "canonical_title": "MotionDiffuse: Text-Driven Human Motion Generation With Diffusion Model",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:28.491729+00:00"
+}
