@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0706.1062",
+  "md_path": "streams/economics/solved/2009-power-law-distributions-in-empirical-data-arxiv-0706.1062.md",
+  "md_sha256": "9b3d167d8c3f4e5e42295505e6222f99ba00180f8a3d17c54f7c55f4516f7504",
+  "source_sha256": "e3540e9cbdf8720a1db9d4ec05386ea197fd93765ca004653287d2c127dfb197",
+  "canonical_title": "Power-Law Distributions in Empirical Data",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:27:02.437081+00:00"
+}
