@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3265081",
+  "md_path": "streams/medicine/solved/2011-adenovirus-associated-virus-vector-mediated-gene-transfer-in-hemophi-pmc-3265081.md",
+  "md_sha256": "47f1e1d1418ed4dcf3ea46d967c29c070c90a7730ba444d7b7e2f73a28d65eef",
+  "source_sha256": "6bfc376a2a305f63ff0cf85f6b9d821dd09b187993e7627b51af95d84ffd444b",
+  "canonical_title": "Adenovirus-Associated Virus Vector\u2013Mediated Gene Transfer in Hemophilia B",
+  "canonical_year": 2011,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:15:45.484619+00:00"
+}
