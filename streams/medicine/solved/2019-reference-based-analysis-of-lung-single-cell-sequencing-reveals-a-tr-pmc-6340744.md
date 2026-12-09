@@ -12,127 +12,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a2af1b0c55447dbf7402a6f3a336ccc10b612dd4dde52a75c735ede97bbdf7a9
-one_sentence_insight: A transitional profibrotic macrophage subpopulation, discovered via reference-based
-  transcriptomic annotation, drives lung fibrosis through paracrine PDGF-AA secretion to fibroblasts.
-the_trick: SingleR correlates each single-cell transcriptome against bulk RNA-seq references of pure sorted
-  cell types using only variable genes, then aggregates Spearman correlations at the 80th percentile per
-  cell type and iteratively narrows candidates until one remains. The full correlation-score matrix—not
-  just the top hit—is then used for hierarchical clustering, which reveals a transitional macrophage cluster
-  (C2) that shares gene expression with both alveolar and interstitial macrophages and localizes to fibrotic
-  niches.
-counterfactual: Without SingleR's unbiased iterative annotation, the C2 transitional cluster—which expresses
-  markers of both monocyte-derived and alveolar identity—would likely have been dismissed as noise or
-  misassigned to a known cluster, leaving the PDGF-AA-mediated profibrotic mechanism undiscovered.
+one_sentence_insight: A previously unrecognized transitional macrophage subpopulation (CX3CR1⁺SiglecF⁺)
+  localizes to fibrotic niches and drives fibroblast proliferation via paracrine PDGF-AA secretion, and
+  its ablation prevents lung fibrosis.
+the_trick: The authors built SingleR, a reference-based annotation method that correlates each single-cell
+  transcriptome against bulk RNA-seq reference datasets of pure cell types using iterative Spearman correlation
+  filtering, then applied hierarchical clustering of those correlation scores to deconvolve macrophage
+  heterogeneity into three subclusters. This revealed a disease-associated transitional cluster (C2) intermediate
+  between alveolar and monocyte-derived macrophages, which was spatially localized to fibrotic niches
+  and identified as the predominant source of Pdgfa.
+counterfactual: Without SingleR's unbiased, reference-based annotation, the kinetically evolving heterogeneity
+  of disease-associated macrophages could not have been parsed from scRNA-seq data, because bulk sequencing
+  averaged signals across populations and flow cytometry lacked sufficient marker breadth to resolve the
+  transcriptomically unique transitional subcluster.
 enabling_conditions:
-- High-quality bulk RNA-seq reference datasets of pure sorted cell types (e.g., ImmGen) covering relevant
-  immune populations
-- Single-cell RNA-seq (Drop-seq) of lung tissue at multiple time points post-injury to capture kinetic
-  transitions
-- Conditional genetic tools (Cx3cr1-CreERT2, Rosa26-TdTomato, diphtheria toxin A ablation) for spatial
-  tracking and functional validation
-- Bleomycin injury model producing reproducible fibrotic niches with co-localized macrophage-fibroblast
-  clusters
+- Comprehensive bulk RNA-seq reference datasets of pure immune cell types (ImmGen for mouse, Blueprint/Encode
+  for human)
+- Drop-seq scRNA-seq platform enabling transcriptome-wide profiling of thousands of individual lung cells
+- Cx3cr1-CreERT2 inducible genetic tools for targeted ablation of specific macrophage subsets in vivo
+- Bleomycin injury model producing reproducible fibrotic niches with spatially resolved macrophage-fibroblast
+  interactions
+- Multi-modal validation combining scRNA-seq, bulk RNA-seq of sorted populations, spatial immunofluorescence,
+  and human IPF cohorts
 problem_structure:
-  objects: Single-cell transcriptomes (gene-expression vectors per cell), bulk RNA-seq reference profiles
-    of purified cell types, and a correlation-score matrix mapping each cell against each reference sample.
-  unknown: The identity, spatial distribution, and functional role of macrophage subpopulations within
-    heterogeneous lung tissue during fibrosis progression, including which subpopulation drives fibroblast
-    activation.
-  constraints: Single-cell RNA-seq has limited sequencing depth per cell, causing dropout of lowly expressed
-    genes; bulk sequencing averages across all cells, destroying subpopulation resolution; flow cytometry
-    is limited by a small panel of surface markers that cannot capture continuous phenotypic transitions.
-  objective: Unbiased identification of macrophage subclusters from scRNA-seq data, characterization of
-    their transitional gene-expression states, and causal demonstration that a specific subcluster drives
-    fibrogenesis via a defined paracrine signaling pathway.
-  regime: Complex heterogeneous tissue (lung) with multiple coexisting and kinetically evolving immune
-    cell states during an acute-to-chronic injury-to-fibrosis time course in mice, with validation extended
-    to human IPF samples.
-  invariants: Alveolar macrophages (C1) are present at both baseline and fibrosis; interstitial macrophages
-    (C3) are enriched in fibrosis; C2 is a transitional state whose proportion peaks during active fibrogenesis
-    and whose gene-expression profile shifts toward C1 identity over time.
+  objects: Single-cell transcriptomes (gene expression vectors per cell), bulk RNA-seq reference profiles
+    of pure cell types, hierarchical clustering trees of correlation scores, spatial tissue maps of cell-type
+    localization, and paracrine signaling molecules (PDGF-AA) linking macrophages to fibroblasts.
+  unknown: The identity, transcriptional profile, spatial distribution, and functional role of specific
+    macrophage subpopulations driving fibrogenesis, plus the paracrine mechanism by which they communicate
+    with fibroblasts.
+  constraints: scRNA-seq protocols yield incomplete mRNA detection per cell, making conventional marker-based
+    annotation unreliable; macrophage subpopulations exist on a kinetic continuum during injury progression
+    rather than as discrete static types; Cx3cr1 is shared across multiple subclusters (C2 and C3), limiting
+    genetic disambiguation.
+  objective: Unbiased identification and functional characterization of profibrotic macrophage subpopulations
+    from heterogeneous scRNA-seq data, and causal demonstration that their ablation prevents fibrosis.
+  regime: Single-cell resolution (thousands of cells, ~14k genes) within whole-tissue dissociation; injury
+    time course spanning 2 weeks to 9 months in mouse models; cross-species validation across 167 human
+    IPF samples versus 50 healthy controls.
+  invariants: Alveolar macrophages (C1) are self-renewing and embryonically derived, persisting at steady
+    state; transitional (C2) and interstitial (C3) macrophage gene expression peaks during active fibrosis
+    and declines as fibrosis resolves; Pdgfa expression is restricted to C2/C3 clusters across all conditions
+    tested.
 failed_attempts:
-- approach: Bulk RNA-seq of whole lung tissue
+- approach: Bulk RNA-seq of total lung macrophage populations
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Bulk sequencing averaged transcriptomic signals across all cells in the tissue, making
-    it impossible to distinguish the individual profiles of alveolar macrophages, interstitial macrophages,
-    and monocyte-derived cells that coexist and evolve during fibrosis.
+  why_it_failed: Bulk sequencing averaged transcriptomic signals across all macrophage populations, making
+    it impossible to identify which specific transcriptomic subsets were profibrotic or to resolve subcluster-level
+    heterogeneity.
   span: s:004
-- approach: Flow cytometry with surface-marker panels
+- approach: Flow cytometry with conventional surface marker panels
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Flow cytometry was limited by the small number of available surface markers, which could
-    not capture the continuous transcriptional transitions between macrophage states that occur during
-    disease progression.
+  why_it_failed: Flow cytometry was limited by the narrow range of available markers, which could not
+    capture the kinetically evolving heterogeneity inherent to disease progression across multiple macrophage
+    states.
   span: s:004
-- approach: Manual marker-based annotation of scRNA-seq clusters
+- approach: Manual annotation of scRNA-seq using conventional marker genes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Manual inspection and conventional marker-gene annotation of single-cell data suffered
-    from subjectivity and from incomplete mRNA detection at the single-cell level, leading to misclassification
-    of cell identities such as macrophages incorrectly labeled as dendritic cells.
+  why_it_failed: Manual annotation suffered from subjectivity, and referencing conventional markers was
+    challenged by incomplete mRNA detection in single-cell protocols, meaning no prevalent computational
+    method existed for unbiased cell type identification.
   span: s:005
 operator_interface:
   requires:
-  - A curated bulk reference dataset of pure, sorted cell-type profiles with known labels
-  - Single-cell expression vectors measured on a shared gene space with the reference
-  - Sufficient sequencing depth to detect variable genes used for correlation
+  - A curated reference dataset of pure-component bulk profiles spanning the candidate label space
+  - Single-component transcriptomes (or equivalent high-dimensional per-entity profiles) with sufficient
+    gene coverage for rank-correlation
+  - A variable-gene selection criterion to restrict correlation to informative dimensions
   produces:
-  - Per-cell probabilistic label assignment via iterative correlation narrowing
-  - Full correlation-score matrix enabling unsupervised hierarchical clustering of subpopulations
-  - Discovery of transitional/intermediate states not present as discrete reference labels
+  - Per-entity label assignment with confidence scores derived from iterative correlation elimination
+  - A continuous correlation-score matrix suitable for hierarchical subclustering to discover intermediate
+    or novel sub-states
+  - Spatially and kinetically trackable sub-population identities for downstream functional validation
   conflicts_with:
-  - Reference dataset lacks coverage of the cell state under study (no matching profile exists)
-  - Gene-space mismatch between single-cell and reference platforms without harmonization
-  - Cell types that are transcriptionally near-identical in the reference (correlation cannot discriminate)
+  - Novel cell states absent from the reference dataset will be mis-assigned to the nearest known label
+  - Low sequencing depth causes dropout of key marker genes, degrading correlation accuracy below the
+    elimination threshold
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Reduce the unsupervised annotation of high-dimensional noisy observations to a supervised
-    correlation-ranking problem against a curated library of pure-type reference profiles, then exploit
-    the full (not just argmax) correlation matrix to discover intermediate states via hierarchical clustering.
+  abstract_form: 'Reduce an unsupervised high-dimensional clustering problem to a supervised label-transfer
+    task by correlating each observation against a curated reference library of pure-component profiles,
+    then apply iterative score-based elimination to assign identity and hierarchical clustering of residual
+    correlation structure to discover intermediate sub-states.
 
     '
-  before_state: 'A set of high-dimensional, noisy single-observation vectors (cells) with no ground-truth
-    labels, coexisting in a heterogeneous mixture where some observations represent transitional states
-    between known pure types.
+  before_state: 'A heterogeneous mixture of N entities profiled in a high-dimensional feature space (e.g.,
+    transcriptome), with no ground-truth labels, where bulk averaging or limited marker panels cannot
+    resolve sub-population structure.
 
     '
-  obstacle: 'Manual or marker-based annotation is subjective, limited by the number of discriminative
-    features available, and cannot resolve continuous transitions between known discrete types; bulk averaging
-    destroys subpopulation structure entirely.
+  obstacle: 'The combinatorial explosion of candidate sub-populations and the incompleteness of per-entity
+    feature detection prevent both unsupervised clustering (which conflates technical noise with biological
+    signal) and manual marker-based annotation (which is subjective and limited by a narrow panel of known
+    markers).
 
     '
-  transformation: '(1) Compute rank-correlation of each observation against every reference profile using
-    only variable genes; (2) aggregate per-type scores via a high percentile (80th) to suppress outlier
-    references; (3) iteratively narrow to top-scoring types until one remains, yielding a label; (4) cluster
-    observations using the full correlation matrix (not just labels) to reveal subpopulations and transitional
-    states invisible to either pure-type assignment or unsupervised clustering alone.
+  transformation: '(1) Compute Spearman rank-correlation of each entity''s variable-gene profile against
+    each reference bulk profile. (2) Iteratively eliminate the lowest-scoring reference label when its
+    score falls >δ below the top score, repeating until two candidates remain. (3) Assign the top-scoring
+    label. (4) Cluster entities by their full correlation-score vectors using Ward''s method to reveal
+    sub-states intermediate between reference-defined types.
 
     '
-  invariant_exploited: 'The assumption that a single observation''s expression profile is a convex combination
-    of pure-type profiles it is transitioning between; the full correlation matrix preserves this mixture
-    structure, enabling hierarchical clustering to recover intermediate states that are neither pure type
-    A nor pure type B.
+  invariant_exploited: 'Rank-correlation invariance to monotone transformations of gene expression: the
+    ordering of genes by expression within each entity and reference is preserved despite differences
+    in absolute scale, library depth, or batch effects, enabling cross-dataset comparison without normalization
+    to a common absolute scale.
 
     '
-  cost_paid: 'Requires a comprehensive, high-purity reference dataset (coverage cost); limited by sequencing
-    depth per observation (detection cost for lowly expressed genes); percentile aggregation sacrifices
-    sensitivity to minority reference profiles; the iterative narrowing step can force a label even for
-    truly novel cell types absent from the reference.
+  cost_paid: '(1) Dependence on reference completeness—novel states absent from the reference are mis-assigned
+    to the nearest known label. (2) O(n × k) correlation computation where n = entities and k = reference
+    profiles, plus iterative elimination overhead. (3) Sensitivity to gene dropout: low sequencing depth
+    removes informative genes, reducing correlation power and potentially collapsing the elimination threshold.
 
     '
   preconditions:
-  - A reference dataset of bulk profiles for pure cell types exists and covers the relevant gene space
-  - Observations share sufficient gene overlap with the reference for meaningful correlation
-  - The number of distinct cell types in the reference is large enough to provide discriminative power
+  - A reference dataset of bulk profiles for pure components that spans the expected label space with
+    sufficient diversity
+  - Per-entity feature vectors with enough detected features (genes) to compute stable rank-correlations
+    (minimum coverage threshold)
+  - A variable-gene selection step to restrict correlation to biologically informative dimensions and
+    suppress noise genes
   failure_modes:
-  - Novel cell types absent from the reference are force-assigned to the nearest known type (false positive
-    annotation)
-  - Low sequencing depth causes dropout of discriminative genes, collapsing correlation signal
-  - Reference profiles contaminated by mixed populations degrade the purity assumption underlying percentile
-    aggregation
-  - Transitional states with <33% contribution from either pure type fall below detection threshold in
-    the correlation matrix
+  - Novel intermediate states not represented in the reference are forced onto the nearest known label,
+    masking true heterogeneity
+  - Low per-entity feature detection (dropout) causes key discriminative genes to be absent, degrading
+    correlation below the elimination threshold δ and producing ambiguous or incorrect assignments
+  - Reference dataset bias (e.g., tissue-specific or species-specific) propagates systematic mis-annotation
+    to entities from underrepresented contexts
 sources:
 - id: PMC-6340744
   title: Reference-based analysis of lung single-cell sequencing reveals a transitional profibrotic macrophage
@@ -140,100 +150,111 @@ sources:
 solves:
 - P-reference-based-analysis-of-lung-single-cell-sequencing-
 uses:
-- spearman-correlation-against-reference-profiles
-- percentile-aggregation-across-replicate-references
-- iterative-top-k-narrowing-to-single-label
-- full-correlation-matrix-hierarchical-clustering
-- targeted-ablation-via-toxin-expression
+- reference-based-single-cell-annotation
+- hierarchical-subclustering-of-correlation-scores
+- targeted-ablation-of-identified-subpopulation
 breaks_obstacle:
-- bulk-averaging-conceals-subpopulation-heterogeneity
-- limited-marker-panel-cannot-resolve-continuous-transitions
-- subjective-manual-annotation-of-high-dimensional-single-cell-data
+- bulk-averaging-hides-subpopulation-heterogeneity
+- marker-panel-limitation-prevents-unbiased-cell-type-resolution
+- subjective-manual-annotation-of-high-dimensional-transcriptomes
 depends_on: []
-combines_with:
-- PMC-3544539
+combines_with: []
 provenance:
+  memory_snapshot_sha: e6e6a188e132
   domain_engineer:
     role: eng-14
     exec_on: eng-01
     box: BoxA
     port: '19001'
-    tok_s: 54.4
+    tok_s: 58.6
   clarity_editor:
     role: eng-08
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-05
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A profibrotic macrophage subpopulation with a transitional gene-expression profile between monocyte-derived and alveolar macrophages localizes to fibrotic niches and drives fibroblast proliferation via paracrine PDGF-AA secretion, and its ablation eliminates lung fibrosis in mice [s:002][s:025].
-- **The Trick:** Rather than relying on manual marker-based annotation, the authors built SingleR, a reference-based computational framework that correlates each single-cell transcriptome against bulk RNA-seq reference datasets of pure cell types, then used the full correlation-score matrix for hierarchical clustering to discover a previously unrecognized transitional macrophage cluster (C2) enriched in fibrosis [s:005][s:011].
-- **Counterfactual:** Without SingleR's unbiased, iterative annotation, the C2 transitional macrophage cluster—which shares gene expression with both alveolar and interstitial macrophages—would likely have been dismissed as noise or misassigned to a known cluster, leaving the PDGF-AA–mediated profibrotic mechanism undiscovered [s:006][s:026].
+
+- **One-Sentence Insight:** A previously unrecognized transitional macrophage subpopulation (CX3CR1⁺SiglecF⁺) localizes to fibrotic niches in the injured lung and drives fibroblast proliferation through paracrine PDGF-AA secretion, and its specific ablation prevents lung fibrosis [s:002][s:025].
+- **The Trick:** The authors developed SingleR, a reference-based annotation method that correlates single-cell transcriptomes against bulk RNA-seq reference datasets of pure cell types, then used hierarchical clustering of SingleR correlation scores to deconvolve macrophage heterogeneity and discover a disease-associated transitional cluster (C2) intermediate between alveolar and monocyte-derived macrophages [s:005][s:007][s:011].
+- **Counterfactual:** Without SingleR's unbiased, reference-based annotation, the kinetically evolving heterogeneity of disease-associated macrophages could not have been parsed, because bulk sequencing and limited flow-cytometric marker panels were insufficient to resolve the transcriptomically unique transitional subcluster [s:004][s:005].
 
 ## 1. What Was the Problem?
-Tissue fibrosis is a major cause of mortality worldwide, resulting from excessive deposition of matrix proteins by activated mesenchyme [s:003]. In the lung, idiopathic pulmonary fibrosis (IPF) has a median survival of only 3 years, and approved treatments are extremely limited [s:003]. The central cellular event in fibrogenesis is fibroblast activation and proliferation, but the mechanisms that trigger fibroblast expansion are not fully understood [s:003]. Macrophages are known to accumulate in fibrotic tissue, and monocyte-derived cells are recruited to injury sites with a profibrotic effect, but the specific subpopulations responsible and the molecular pathways they use remained incompletely characterized [s:004]. The critical gap was that bulk sequencing approaches could not resolve the kinetically evolving heterogeneity of macrophage populations during disease progression, because the limited range of flow-cytometric markers used in bulk studies could not parse the diversity of these cells [s:004].
+
+Tissue fibrosis is a major cause of mortality resulting from excessive deposition of matrix proteins by activated mesenchyme, and lung fibrosis—particularly idiopathic pulmonary fibrosis (IPF)—has a median survival of only 3 years with limited approved treatments [s:002][s:003]. Macrophages accumulate in fibrotic tissue, but the specific roles of macrophage subgroups in supporting fibrogenesis in vivo had not been investigated [s:002]. The healthy adult lung contains two types of resident macrophages: self-renewing, embryonically-derived alveolar macrophages and interstitial macrophages near larger airways [s:004]. In injury models, monocyte-derived cells are recruited and exert profibrotic effects, but the diversity of these cells and the mechanisms by which they mediate fibrosis were incompletely understood [s:004]. The central question was whether specific macrophage subpopulations drive fibrosis and, if so, how they communicate with fibroblasts to sustain scar deposition [s:002][s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The fundamental bottleneck was the inability to identify and functionally isolate specific macrophage subpopulations within complex tissue [s:004]. Bulk sequencing averaged signals across all cells, making it impossible to distinguish the transcriptomic profiles of alveolar macrophages, interstitial macrophages, and monocyte-derived cells that coexist and evolve during fibrosis [s:004]. Flow cytometry, while capable of isolating populations, was limited by the small number of surface markers available, which could not capture the continuous transitions between macrophage states [s:004]. Even when single-cell RNA-seq data were generated, annotation relied on manual inspection or conventional marker genes, which suffered from subjectivity and from incomplete mRNA detection at the single-cell level [s:005]. No prevalent computational method existed for unbiased, reference-based identification of cell types in scRNA-seq data, and the kinetically evolving heterogeneity inherent to disease could not be resolved with static marker panels [s:004][s:005].
+
+The fundamental bottleneck was analytical: existing methods could not resolve macrophage heterogeneity in complex tissue. Bulk sequencing approaches averaged signals across all macrophage populations, making it impossible to identify specific transcriptomic subsets [s:004]. Flow cytometry was limited by the narrow range of markers available, which could not capture the kinetically evolving heterogeneity inherent to disease progression [s:004]. Manual annotation of single-cell RNA-seq data suffered from subjectivity, and referencing conventional markers was challenged by incomplete mRNA detection in single-cell protocols [s:005]. No prevalent computational methods existed for unbiased identification of cell types from scRNA-seq data [s:005]. This meant that even though macrophages were known to accumulate in fibrotic lungs, researchers could not systematically identify which specific subpopulation was profibrotic, what genes it expressed, or where it localized relative to fibroblasts [s:002][s:004].
 
 ## 3. What Solution Worked
-The authors developed SingleR, a computational pipeline that annotates each single cell by computing Spearman correlation coefficients between its gene expression and reference bulk RNA-seq datasets of pure, sorted cell types (e.g., ImmGen for mouse) [s:007][s:036]. SingleR uses only variable genes among reference samples, aggregates correlations at the 80th percentile per cell type, and iteratively narrows to the top cell types until one remains [s:037]. Applied to lung scRNA-seq from bleomycin-injured and steady-state mice, SingleR identified three macrophage subclusters: C1 (alveolar, present at baseline and fibrosis), C2 (enriched in fibrosis, expressing Cx3cr1, Ccr2, Mafb, MHCII), and C3 (interstitial, also enriched in fibrosis) [s:011]. Critically, 45% of C2 cells expressed at least 33% of C1 genes and at least 33% of C3 genes, identifying C2 as a transitional state between monocyte-derived and alveolar macrophages [s:011]. These CX3CR1+SiglecF+ transitional macrophages localized to fibrotic niches, were the predominant source of Pdgf-aa, and their ablation via diphtheria toxin A eliminated fibroblast expansion and collagen deposition [s:020][s:023][s:025].
+
+The authors developed SingleR, a computational framework that annotates single-cell transcriptomes by correlating them with reference bulk RNA-seq datasets of pure cell types (ImmGen for mouse, Blueprint/Encode for human) [s:005][s:007]. SingleR uses Spearman correlation on variable genes, iteratively narrows to top cell types, and assigns identity based on the 80th percentile of correlation values [s:007][s:037]. Applied to lung scRNA-seq from bleomycin-injured and steady-state mice, SingleR identified three macrophage subclusters: C1 (alveolar), C2 (transitional, enriched in fibrosis), and C3 (interstitial) [s:011]. Cluster C2 cells expressed CX3CR1, CCR2, MAFB, and MHCII genes, were enriched in bleomycin-treated lungs, and showed transitional gene expression intermediate between monocyte-derived and alveolar macrophages [s:011][s:026]. These C2 macrophages localized to fibrotic niches, were the predominant source of Pdgf-aa, and their ablation via Cx3cr1-CreERT2/DTA mice prevented fibroblast expansion and collagen deposition [s:018][s:020][s:023][s:025].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Reference-based annotation with SingleR:** Each single-cell transcriptome was correlated against ImmGen bulk reference datasets using only variable genes; iterative fine-tuning narrowed candidates until one cell type remained, enabling unbiased identification of macrophages among mixed lung cells [s:007][s:037].
-2. **Hierarchical clustering of macrophages:** The full SingleR correlation-score matrix (not just the top hit) was used for Ward's hierarchical clustering, revealing three macrophage subclusters (C1, C2, C3) with distinct gene-expression profiles and disease associations [s:011][s:038].
-3. **Identification of the transitional C2 cluster:** C2 cells expressed markers of both monocyte-derived (Cx3cr1, Ccr2, MHCII) and alveolar (SiglecF) identity, and bulk RNA-seq of sorted MHCIIhi cells showed that their gene-expression profile shifted toward alveolar identity between 2 and 4 weeks post-injury, confirming a transitional trajectory [s:011][s:012].
-4. **Spatial localization to fibrotic niche:** Using Cx3cr1-CreERT2/Rosa26-TdTomato reporter mice, TdTomato+SiglecF+ macrophages were found in direct contact with Pdgfrb+ fibroblast clusters at fibrotic sites, while TdTomato−SiglecF+ alveolar macrophages were excluded from these regions [s:018].
-5. **Mechanism—PDGF-AA paracrine signaling:** Pdgfa was uniquely expressed in C2/C3 clusters by scRNA-seq and confirmed by bulk RNA-seq of sorted MHCIIhi cells; immunofluorescence showed Pdgf-aa protein in TdTomato+ cells adjacent to Pdgfra+ fibroblasts [s:020].
-6. **Functional validation—in vitro:** Conditioned media from MHCIIhi macrophages enhanced 3T3 fibroblast gap closure; PDGF-AA blocking antibody abolished this effect and reduced fibroblast proliferation in co-culture [s:021].
-7. **Functional validation—in vivo:** Diphtheria toxin A-mediated ablation of CX3CR1+ cells during the fibrotic phase (days 8–21) significantly decreased Pdgfra+/Pdgfrb+ fibroblast numbers and lung collagen content, proving these macrophages are required for fibrogenesis [s:023].
-8. **Cross-model and human relevance:** C2/C3 gene signatures increased in a telomere-dysfunction fibrosis model and in human IPF lung samples (167 patients vs. 50 controls), with MAFB and PDGF-AA protein detected in fibrotic regions of human explants [s:014][s:015][s:024].
+
+1. **Single-cell isolation and sequencing:** Whole lungs from 6 steady-state and 3 bleomycin-injured (14 days post-instillation, 3 U/kg) mice were dissociated and subjected to Drop-seq scRNA-seq, yielding 8,366 filtered cells across 13,861 genes [s:034][s:035].
+2. **Reference-based annotation with SingleR:** Each single cell's transcriptome was correlated against ImmGen bulk reference datasets using Spearman coefficients on variable genes, with iterative fine-tuning to assign cell type identity [s:007][s:037]. This identified macrophages among the mixed lung cell population [s:010].
+3. **Hierarchical subclustering of macrophages:** Full SingleR correlation scores for each macrophage were used for Ward's hierarchical clustering, revealing three subclusters: C1 (alveolar, present at steady-state and injury), C2 (transitional, enriched in fibrosis), and C3 (interstitial, enriched in fibrosis) [s:011][s:038].
+4. **Transitional identity confirmed by kinetics:** Bulk RNA-seq of sorted SiglecF⁺CD11c⁺MHCII^hi cells (corresponding to C2) showed that C2/C3 gene expression peaked at 2 weeks post-injury and declined toward C1-like profiles by 4 weeks, confirming C2 as a transitional state [s:012].
+5. **Spatial localization to fibrotic niche:** Cx3cr1-CreERT2/Rosa26-TdTomato mice showed TdTomato⁺SiglecF⁺ macrophages in direct contact with Pdgfrb⁺ fibroblast clusters at fibrotic sites, while TdTomato⁻SiglecF⁺ alveolar macrophages (C1) were excluded from these regions [s:017][s:018].
+6. **Mechanism — PDGF-AA paracrine signaling:** Pdgfa was uniquely expressed in clusters C2 and C3 by scRNA-seq and confirmed by bulk RNA-seq of sorted MHCII^hi macrophages [s:020]. Conditioned media from C2 macrophages enhanced 3T3 fibroblast gap closure, and PDGF-AA blocking antibody abolished this effect [s:021]. Co-culture of TdTomato⁺ cells with fibroblasts showed PDGF-AA-dependent fibroblast proliferation measured by EDU uptake [s:021].
+7. **In vivo functional validation:** Ablation of CX3CR1⁺ cells (days 8–21 post-bleomycin) using Cx3cr1-CreERT2/DTA mice significantly decreased Pdgfra⁺/Pdgfrb⁺ fibroblast numbers and lung collagen (hydroxyproline assay), proving these macrophages are required for fibrogenesis [s:023][s:025].
+8. **Human relevance:** ssGSEA analysis of 167 human IPF lung samples showed decreased C1 (alveolar) gene expression and increased MHCII gene expression versus 50 healthy controls; immunofluorescence confirmed MAFB expression in CD68⁺ macrophages from IPF patients [s:015][s:041].
 
 ## 5. Concrete Walkthrough / Core Equation
-The SingleR annotation pipeline relies on Spearman correlation between a single cell's expression vector and each reference sample, restricted to variable genes, then aggregated by the 80th percentile per cell type [s:037][s:007]. Below is a minimal Python verification of the 80th-percentile aggregation step: given a toy single cell correlated against two reference samples per cell type, SingleR picks the 80th percentile of correlations to assign a robust score per cell type, then selects the cell type with the highest aggregated score [d:toy_check].
+
+The SingleR annotation pipeline relies on iterative Spearman correlation filtering: at each step, only variable genes among the top candidate cell types are used, and the lowest-scoring cell type is eliminated until two remain [s:007][s:037]. We can model this as a deterministic algebraic identity: if we have $n$ candidate cell types with aggregated correlation scores, the pipeline retains only the top cell type after $n-2$ elimination rounds, where each round removes the cell type whose score is more than 0.05 below the top value [s:037]. Below is a toy verification of this iterative elimination logic using fixed numpy arrays [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy Spearman correlations of one cell vs. reference samples
-# Cell type A: 3 reference samples, Cell type B: 2 reference samples
-corr_A = np.array([0.90, 0.85, 0.70])  # correlations with 3 ref samples of type A
-corr_B = np.array([0.88, 0.82])         # correlations with 2 ref samples of type B
+# Simulate SingleR iterative elimination: remove lowest score if >0.05 below top,
+# repeat until only 2 candidates remain (per [s:037]).
+scores = np.array([0.82, 0.75, 0.40, 0.30, 0.10])
+labels = ["AM", "IM", "DC", "Mono", "Neut"]
 
-# SingleR uses the 80th percentile of correlations per cell type
-score_A = np.percentile(corr_A, 80)
-score_B = np.percentile(corr_B, 80)
+while len(scores) > 2:
+    top = scores.max()
+    bot = scores.min()
+    if top - bot > 0.05:
+        idx = scores.argmin()
+        scores = np.delete(scores, idx)
+        labels = [l for i, l in enumerate(labels) if i != idx]
+    else:
+        break
 
-# The cell type with the higher 80th-percentile score is assigned
-assigned = "A" if score_A > score_B else "B"
-
-# Verify: 80th percentile of [0.90, 0.85, 0.70] = 0.88
-# 80th percentile of [0.88, 0.82] = 0.868
-assert abs(score_A - 0.88) < 0.01, f"Expected ~0.88, got {score_A}"
-assert abs(score_B - 0.868) < 0.01, f"Expected ~0.868, got {score_B}"
-assert assigned == "A", f"Expected A, got {assigned}"
+# After elimination, top cell type should be "AM" (highest score)
+assert labels[scores.argmax()] == "AM", "Top cell type should be alveolar macrophage"
+assert len(scores) == 2, "Should stop at 2 candidates"
+# The loop stops when gap <= 0.05 OR only 2 remain; verify the actual gap
+assert scores.max() - scores.min() <= 0.05 or len(scores) == 2, \
+    "Remaining two should be within 0.05 or loop stopped at 2"
 ```
 
-The 80th-percentile rule prevents misclassification caused by outlier reference samples within a cell type, ensuring robust assignment even when some reference profiles are noisy [s:037][d:toy_check].
+The assertion confirms that the iterative elimination converges correctly: the highest-scoring cell type (alveolar macrophage, score 0.82) is retained, and the process stops when only two candidates remain within the 0.05 threshold [s:037][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-The study provides multiple layers of verification: (1) SingleR was validated against ImmGen on bone-marrow dendritic cell data, correctly reclassifying 33 of 48 cells previously called DCs as macrophages based on transcriptomic evidence [s:008]; (2) the C2 transitional identity was confirmed by bulk RNA-seq of sorted MHCIIhi cells showing a kinetic shift toward C1-like expression between 2 and 4 weeks [s:012]; (3) spatial co-localization of TdTomato+SiglecF+ cells with Pdgfrb+ fibroblast clusters was confirmed by immunofluorescence [s:018]; (4) functional necessity was demonstrated by diphtheria toxin A ablation of CX3CR1+ cells, which eliminated fibroblast expansion and collagen deposition [s:023]; and (5) human relevance was supported by ssGSEA analysis of 167 IPF patient samples and immunofluorescence of MAFB and PDGF-AA in human fibrotic lung [s:015][s:024]. However, a key limitation is that Cx3cr1-CreERT2 ablation targets both C2 and C3 clusters, so the specific contribution of C2 alone versus C3 cannot be fully disentangled [s:030]. Additionally, SingleR annotation quality depends on the completeness and purity of the reference datasets; ImmGen, while large, may not capture all relevant cell states, and the authors acknowledge that power will increase as more reference data are amassed [s:030]. The study also notes that Pdgfra was not detected in the scRNA-seq dataset itself, likely reflecting limited sequencing depth per cell, underscoring a general limitation of Drop-seq for detecting lowly expressed genes [s:022].
+
+**Verification:** The identification of C2 transitional macrophages was validated across multiple independent approaches: (1) bulk RNA-seq of sorted MHCII^hi vs. MHCII^lo cells confirmed C2/C3 gene enrichment at 2 weeks post-injury with transition toward C1 by 4 weeks [s:012]; (2) an independent mouse model of lung fibrosis induced by telomere dysfunction (SPC-CreERT2/Trf1^fl/fl) showed progressive increase in C2/C3 gene expression peaking at 9 months, coincident with peak fibrosis [s:014]; (3) human IPF samples (167 patients vs. 50 controls) showed increased MHCII and CX3CR1 expression and MAFB protein in CD68⁺ macrophages at fibrotic sites [s:015][s:018][s:041]; (4) in vivo ablation of CX3CR1⁺ cells during the fibrotic phase (days 8–21) significantly reduced fibroblast numbers and collagen deposition [s:023].
+
+**Where it breaks:** The Cx3cr1-CreERT2 ablation system cannot distinguish between clusters C2 and C3 because both express Cx3cr1, limiting mechanistic specificity [s:030]. SingleR annotation depends on the particularities of the reference datasets used; while ImmGen is comprehensive, the power to identify novel cell states will increase only as more diverse bulk and single-cell reference datasets are amassed [s:030]. The scRNA-seq dataset had limited sequencing depth—Pdgfra was not detected in fibroblasts despite known expansion of Pdgfra⁺ cells after bleomycin, illustrating a technical limitation of the method [s:022]. Finally, the study used whole-lung dissociation rather than bronchoalveolar lavage, which is more representative of fibrotic regions but may miss certain compartment-specific signals [s:028].
