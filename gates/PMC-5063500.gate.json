@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5063500",
+  "md_path": "streams/neuroscience/solved/2016-a-shared-neural-ensemble-links-distinct-contextual-memories-encoded-pmc-5063500.md",
+  "md_sha256": "109d82d7d958eba5c8d43a3c507a5f8efbd729ca6436fe8c4b88d51e2c85676d",
+  "source_sha256": "69588c76f3dfd4dafb71415b56a6707826c07e233bb618ab3f01ea5a71ba571f",
+  "canonical_title": "A shared neural ensemble links distinct contextual memories encoded close in time",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:11:17.665430+00:00"
+}
