@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1807.08816",
+  "md_path": "streams/physics/solved/2018-multimessenger-observations-of-a-flaring-blazar-coincident-with-high-arxiv-1807.08816.md",
+  "md_sha256": "7b8a33b7a01ae21458f7040ecc12c7106b529df20bcc33e61dcb1cdf9f23629b",
+  "source_sha256": "7ea91be8667dbadc37784ac8892be1d6b9d43841580f949bc1227835e4ae41a4",
+  "canonical_title": "Multimessenger observations of a flaring blazar coincident with high-energy neutrino IceCube-170922A",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:14:49.554774+00:00"
+}
