@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:38 UTC] `PMC-2914251` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports group-level differences in functional connectivity strength, diversity, and graph-theoretic topology (clustering, small-wo
 - [2026-12-09 02:41 UTC] `PMC-2478705` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 02:43 UTC] `PMC-261882` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:46 UTC] `PMC-4461038` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:08 UTC] `ARXIV-1707.03321` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:11 UTC] `PMC-5063500` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:18 UTC] `PMC-4210354` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 03:23 UTC] `PMC-3729586` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
