@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8027013",
+  "md_path": "streams/chemistry/solved/2021-thermochemical-electronegativities-of-the-elements-pmc-8027013.md",
+  "md_sha256": "1773d8a58235b79bcd0165dc4c6aad4d99e419ae02d4cf99e92bf5e1f4d13466",
+  "source_sha256": "4a0466937e26835d91fbdb23e1df6408bcefdce3b70881ae77104797ca6e1a85",
+  "canonical_title": "Thermochemical electronegativities of the elements",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:05:16.426988+00:00"
+}
