@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3665844",
+  "md_path": "streams/earth-climate/solved/2013-rare-species-support-vulnerable-functions-in-high-diversity-ecosyste-pmc-3665844.md",
+  "md_sha256": "a991e2b6f3e5bb3cebf7793ea063eca14ffb433ffdf611bed87bdf1a1ea27428",
+  "source_sha256": "263237683957f55d5921a47aa40627c61422d3beb113f8104c368adbc875ce51",
+  "canonical_title": "Rare Species Support Vulnerable Functions in High-Diversity Ecosystems",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:38:42.386049+00:00"
+}
