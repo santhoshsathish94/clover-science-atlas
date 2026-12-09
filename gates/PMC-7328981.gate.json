@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7328981",
+  "md_path": "streams/medicine/solved/2020-structural-basis-of-receptor-recognition-by-sars-cov-2-pmc-7328981.md",
+  "md_sha256": "32c6027fc59cc06aeb96479692391c3da94f8abfcec6180afbfd39826ebeaf0c",
+  "source_sha256": "e1b504015699d180885a0481d173e26fc7ffb5dafd07ddf476d4d4289d312334",
+  "canonical_title": "Structural basis of receptor recognition by SARS-CoV-2",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:19:34.931953+00:00"
+}
