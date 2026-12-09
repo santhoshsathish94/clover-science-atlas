@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2162703778",
+  "md_path": "streams/earth-climate/solved/2015-the-earthcare-satellite-the-next-step-forward-in-global-measurements-w2162703778.md",
+  "md_sha256": "ae66673ff54fed1ad9387cbca6a16facc0cc33732a3d50b13b0501561d21c097",
+  "source_sha256": "8d095e32e17d7bec097f9b3383671da118082f894066d5f8f94c8bac5d1a34c3",
+  "canonical_title": "The EarthCARE Satellite: The Next Step Forward in Global Measurements of Clouds, Aerosols, Precipitation, and Radiation",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:04:41.082366+00:00"
+}
