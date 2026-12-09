@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2110612849",
+  "md_path": "streams/mathematics/solved/1987-twisted-textit-su-2-group-an-example-of-a-non-commutative-differenti-w2110612849.md",
+  "md_sha256": "82639fe4ba1e789e72db5a547fb2b9e42181d9ed75df034170708ffebcb2e23a",
+  "source_sha256": "89bcaf3680e91c9b1e55a4883e65af95e5dd73ea45d5cde612bf5926545f4ed7",
+  "canonical_title": "Twisted $\\textit{SU}(2)$ Group. An Example of a Non-Commutative Differential Calculus",
+  "canonical_year": 1987,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:36.182257+00:00"
+}
