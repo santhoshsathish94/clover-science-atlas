@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3935878",
   "md_path": "streams/earth-climate/solved/2014-automatic-detection-of-key-innovations-rate-shifts-and-diversity-dep-pmc-3935878.md",
-  "md_sha256": "24756fb7d27c9e274aa55126f9593b98d3f06657c7bad00123c85915ef736e66",
+  "md_sha256": "f71c34a8c6aa7ce2b05c858c9306ebb252b52a69e20577ed00e2f82b3284d293",
   "source_sha256": "000d24f2bf984da58ff8e1f7f81135c187ff26acc2ffb73cf58bff395a6e9ac1",
   "canonical_title": "Automatic Detection of Key Innovations, Rate Shifts, and Diversity-Dependence on Phylogenetic Trees",
   "canonical_year": 2014,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:15:25.603280+00:00"
+  "verified_at": "2026-12-09T02:18:53.055965+00:00"
 }
