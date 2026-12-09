@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1984022436",
+  "md_path": "streams/computer-science/solved/2011-conducting-behavioral-research-on-amazon-s-mechanical-turk-w1984022436.md",
+  "md_sha256": "76890db8ae95750c6bec72e7e61b20f3e168e56484aca28741db49d8cd6fa27f",
+  "source_sha256": "4eb7734a86631a687cd009ab37c74294d0700ed094c1b5ee36f5c419c0a10c60",
+  "canonical_title": "Conducting behavioral research on Amazon\u2019s Mechanical Turk",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:25:45.021407+00:00"
+}
