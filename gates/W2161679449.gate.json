@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2161679449",
+  "md_path": "streams/earth-climate/solved/2008-a-60-000-year-greenland-stratigraphic-ice-core-chronology-w2161679449.md",
+  "md_sha256": "fe2c451dcb5a56214131df40e4c04cb21761580c2a6866d3890fc1d4dfbad9e7",
+  "source_sha256": "7b4848a0c9d98c798646136fe51631c591aaf53a24d15b9c71db1b6f01679963",
+  "canonical_title": "A 60 000 year Greenland stratigraphic ice core chronology",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:17:23.213619+00:00"
+}
