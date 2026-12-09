@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2511.14593",
+  "md_path": "streams/physics/solved/2026-measurement-of-reactor-neutrino-oscillation-with-the-first-juno-data-arxiv-2511.14593.md",
+  "md_sha256": "6faf8bb7724e60ea4da61e8aaccbc8906f1e3b3f531f0d9087e3717d64a87c21",
+  "source_sha256": "dc315f0026add3136580ff3bd1769b49dc91564b19f0df934535efcb1eae87bd",
+  "canonical_title": "Measurement of reactor neutrino oscillation with the first JUNO data",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:57:13.436108+00:00"
+}

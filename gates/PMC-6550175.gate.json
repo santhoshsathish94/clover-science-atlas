@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6550175",
+  "md_path": "streams/ai-solved-science/solved/2018-scalable-and-accurate-deep-learning-with-electronic-health-records-pmc-6550175.md",
+  "md_sha256": "36957ee4d64faf2f387197d832862acf456f341a78231f9c475071aa17fa1e04",
+  "source_sha256": "b728cea4168975e92b8908b75da0e62927ec496869539a4daa199772e8b719eb",
+  "canonical_title": "Scalable and accurate deep learning with electronic health records",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:43:34.468778+00:00"
+}

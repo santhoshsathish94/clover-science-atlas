@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3980735",
+  "md_path": "streams/chemistry/solved/2014-conformation-induced-remote-meta-c-h-activation-of-amines-pmc-3980735.md",
+  "md_sha256": "5ae292c06a95e2a064212c3b9f3cdc4928b68e0d1188462373bf56c5e8c7873c",
+  "source_sha256": "bb9d3068e3e4336ac44d538cc709287d288e402d13fd08d451abc8f8ca674b7e",
+  "canonical_title": "Conformation-induced remote meta-C\u2013H activation of amines",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:31:20.524819+00:00"
+}

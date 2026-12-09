@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1904.06759",
+  "md_path": "streams/physics/solved/2019-relativistic-shapiro-delay-measurements-of-an-extremely-massive-mill-arxiv-1904.06759.md",
+  "md_sha256": "fbaaf0b0ad0c7f2232ff949804095c9e333e46ec634928bd94f762c2819dabb3",
+  "source_sha256": "e2dca33e88bf45943db7e024ab313a7a2694a4ab264ff033140982f8e51c2c5d",
+  "canonical_title": "Relativistic Shapiro delay measurements of an extremely massive millisecond pulsar",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:27:47.246457+00:00"
+}

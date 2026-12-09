@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7023851",
+  "md_path": "streams/chemistry/solved/2020-reductive-electrophotocatalysis-merging-electricity-and-light-to-ach-pmc-7023851.md",
+  "md_sha256": "14a35d13c39533f6f49a668956b1018caac26e6deb9a5023c29d2e8147876ea6",
+  "source_sha256": "e59f7a144cbb9f1118fcfa4f500aeb3a15756dc035cc125f8c99056b21094107",
+  "canonical_title": "Reductive Electrophotocatalysis: Merging Electricity and Light To Achieve Extreme Reduction Potentials",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:30:17.502915+00:00"
+}

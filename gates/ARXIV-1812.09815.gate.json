@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1812.09815",
+  "md_path": "streams/materials/solved/2019-observation-of-moir-excitons-in-wse2-ws2-heterostructure-superlattic-arxiv-1812.09815.md",
+  "md_sha256": "b57f5cf7364bb330426a520b1b78747e44b11b1cf17a35b3da974e1734d73417",
+  "source_sha256": "7d3650a206b32fb479959fecbb28176e96610a1d1a29f5e35fc4825d70af178c",
+  "canonical_title": "Observation of moir\u00e9 excitons in WSe2/WS2 heterostructure superlattices",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:07:59.969141+00:00"
+}

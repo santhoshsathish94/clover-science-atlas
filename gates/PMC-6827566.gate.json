@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6827566",
+  "md_path": "streams/medicine/solved/2019-2019-european-league-against-rheumatism-american-college-of-rheumato-pmc-6827566.md",
+  "md_sha256": "5636029db06fa8fa622b4c993d7dcf4cadb97bf25aba3fb706afb02d12381437",
+  "source_sha256": "0b37f177aba7839edb5536cfe888ef942c39b556f5f6ff86fb4c55b2f743b4b6",
+  "canonical_title": "2019 European League Against Rheumatism/American College of Rheumatology Classification Criteria for Systemic Lupus Erythematosus",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:42:06.995686+00:00"
+}

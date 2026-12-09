@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9525700",
+  "md_path": "streams/chemistry/solved/2022-chiral-molecular-imprinting-based-sers-detection-strategy-for-absolu-pmc-9525700.md",
+  "md_sha256": "d1e889ad48718ca75e23c5761b323c68b8aefc1c5749dee12a9f72141e56d249",
+  "source_sha256": "3ce28bb2c08ce3eb394b7d4399c38c8b8f6025aa1382adc1e1c63876d1c9dcd4",
+  "canonical_title": "Chiral molecular imprinting-based SERS detection strategy for absolute enantiomeric discrimination",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:10:36.277794+00:00"
+}

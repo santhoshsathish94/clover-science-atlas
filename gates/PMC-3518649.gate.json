@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3518649",
+  "md_path": "streams/chemistry/solved/2012-practical-and-innate-carbon-hydrogen-functionalization-of-heterocycl-pmc-3518649.md",
+  "md_sha256": "7cfadcbfa4d500ffec0b721e0a5bba8861555efa31a63ab6718205bbb1769d6b",
+  "source_sha256": "6857093d10350acb9da41c4eeb69b6aef72c2f0779e233de2375ee6026e6ef82",
+  "canonical_title": "Practical and innate carbon\u2013hydrogen functionalization of heterocycles",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:36:00.852807+00:00"
+}

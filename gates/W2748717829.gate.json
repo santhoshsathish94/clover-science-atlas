@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2748717829",
+  "md_path": "streams/materials/solved/2017-guidelines-for-synthesis-and-processing-of-two-dimensional-titanium-w2748717829.md",
+  "md_sha256": "8529e9e6a295561410217b962d4af9a997ceb28c2369d64e40ec67a6e811f930",
+  "source_sha256": "9d4c18e10580983755856eaa9d972498ce05a8e47c1a8e027ee104f864e3eade",
+  "canonical_title": "Guidelines for Synthesis and Processing of Two-Dimensional Titanium Carbide (Ti 3 C 2 T x MXene)",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:42:24.022355+00:00"
+}

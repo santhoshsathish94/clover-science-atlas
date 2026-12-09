@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2990499",
+  "md_path": "streams/biology-genetics/solved/2010-mammalian-micrornas-predominantly-act-to-decrease-target-mrna-levels-pmc-2990499.md",
+  "md_sha256": "005b4a8e5ef60af45dd835de0e442283b131f6e556294596a47257112b802df9",
+  "source_sha256": "1f8d53879f1824f2921947bab27203f8462f70faf5282cf295b7b75de4abb91a",
+  "canonical_title": "Mammalian microRNAs predominantly act to decrease target mRNA levels",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:19:03.923908+00:00"
+}

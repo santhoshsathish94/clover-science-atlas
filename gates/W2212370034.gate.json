@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2212370034",
+  "md_path": "streams/engineering/solved/2015-the-fenics-project-version-1-5-w2212370034.md",
+  "md_sha256": "61fa87a7a7bf92c6a8f6dfc57de09da8e771fceb2e8627299f0a62bfa0062638",
+  "source_sha256": "15a115794b4ed465aa08062d103a2abd8533327353f7091870e5f5ccc8693208",
+  "canonical_title": "The FEniCS Project Version 1.5",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:53:21.169002+00:00"
+}

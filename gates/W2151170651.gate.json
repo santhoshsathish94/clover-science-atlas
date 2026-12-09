@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2151170651",
+  "md_path": "streams/ai-solved-science/solved/2002-automatic-labeling-of-semantic-roles-w2151170651.md",
+  "md_sha256": "c85c0195a1bf682ae2fc4d86f94378f805ed189807ff4672d4018d11e08570c8",
+  "source_sha256": "2e32bc7a714c8deddc91a78555a0a8555c4f1d0553d4bdd3e670d1d1928c545e",
+  "canonical_title": "Automatic Labeling of Semantic Roles",
+  "canonical_year": 2002,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:15:25.960384+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3651910",
+  "md_path": "streams/chemistry/solved/2013-direct-evidence-of-a-dinuclear-copper-intermediate-in-cu-i-catalyzed-pmc-3651910.md",
+  "md_sha256": "7743dd674d4ef1cb9db925ed6365ecd745c0241ac6be905fb49f4e79819ffbed",
+  "source_sha256": "0c76ae5e7beb01054bde12c86fcf8f674b2188c14da0a6449183d82a5bd8dd9a",
+  "canonical_title": "Direct Evidence of a Dinuclear Copper Intermediate in Cu(I)-Catalyzed Azide-Alkyne Cycloadditions",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:55:36.049380+00:00"
+}

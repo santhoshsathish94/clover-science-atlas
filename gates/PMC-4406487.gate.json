@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4406487",
+  "md_path": "streams/chemistry/solved/2014-single-electron-transmetalation-in-organoboron-cross-coupling-by-pho-pmc-4406487.md",
+  "md_sha256": "59c23aa7a0904ff52b90d6d83c752f2c48b21c341c27e5877ed1bde567fd3e63",
+  "source_sha256": "da188e67460759523209a556cd9a34304665c7f27b02809f7b766b50762a77b6",
+  "canonical_title": "Single-electron transmetalation in organoboron cross-coupling by photoredox/nickel dual catalysis",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:37:45.688577+00:00"
+}

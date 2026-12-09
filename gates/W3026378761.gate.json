@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3026378761",
+  "md_path": "streams/earth-climate/solved/2020-industry-4-0-based-sustainable-circular-economy-approach-for-smart-w-w3026378761.md",
+  "md_sha256": "fae51f46db2c764c1fb133b44342ca5637df2781a46cf3e899088295728e4b39",
+  "source_sha256": "fa37318d709d5a41ba2c1b013bd13ab11c0b5782cab41005ca1f549729174c51",
+  "canonical_title": "Industry 4.0 based sustainable circular economy approach for smart waste management system to achieve sustainable development goals: A case study of Indonesia",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:11:31.154314+00:00"
+}

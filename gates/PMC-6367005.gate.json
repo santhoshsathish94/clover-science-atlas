@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6367005",
+  "md_path": "streams/neuroscience/solved/2019-serum-neurofilament-dynamics-predicts-neurodegeneration-and-clinical-pmc-6367005.md",
+  "md_sha256": "5b3b3af4fd30cffb86d27ce842df096a233c0389c20eb0218b1c026328992292",
+  "source_sha256": "c06a81391650d1e20666f462c8be379fdcfdf5c6a8ad79413d060f962fd984c6",
+  "canonical_title": "Serum neurofilament dynamics predicts neurodegeneration and clinical progression in presymptomatic Alzheimer\u2019s disease",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:38:05.466955+00:00"
+}

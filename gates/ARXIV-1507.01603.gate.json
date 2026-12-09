@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1507.01603",
+  "md_path": "streams/physics/solved/2015-type-ii-weyl-semimetals-arxiv-1507.01603.md",
+  "md_sha256": "76dbdf50ce42f76bc22ca769dbe011e515a098abd48b08f6c4495a77b6c3c71a",
+  "source_sha256": "bcf2e6229f2df452c8cf007ea3523445023bcb995994cc32856141e6a10c3455",
+  "canonical_title": "Type-II Weyl semimetals",
+  "canonical_year": 2015,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:19:10.849579+00:00"
+}

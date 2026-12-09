@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3159489",
+  "md_path": "streams/chemistry/solved/2011-a-broadly-applicable-copper-reagent-for-trifluoromethylations-and-pe-pmc-3159489.md",
+  "md_sha256": "7deaa0463a6de262469b457bfb1f295937386f9e78fab1a3c87957f3af6e65f8",
+  "source_sha256": "107457db74e812436a27188f6fe4d45800b9249b921e889a8e92910c0e77b342",
+  "canonical_title": "A Broadly Applicable Copper Reagent for Trifluoromethylations and Perfluoroalkylations of Aryl Iodides and Bromides",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:20:29.212102+00:00"
+}

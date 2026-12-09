@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1502.04759",
+  "md_path": "streams/ai-solved-science/solved/2015-coordinate-descent-algorithms-arxiv-1502.04759.md",
+  "md_sha256": "161615bf004745b68f33584bd330d6b852650947c1b9f0ec60a2de8d134e65fd",
+  "source_sha256": "4ca20cd37fbb59f7218311ab6c0517b518ff1628161fb3ec2ad93cfd0c6845a3",
+  "canonical_title": "Coordinate descent algorithms",
+  "canonical_year": 2015,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:08:10.255200+00:00"
+}

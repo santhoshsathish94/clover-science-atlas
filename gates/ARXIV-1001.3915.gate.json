@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1001.3915",
+  "md_path": "streams/materials/solved/2010-graphene-field-effect-transistors-with-high-on-off-current-ratio-and-arxiv-1001.3915.md",
+  "md_sha256": "c39c2a1728afc99a905b5fd2741464f13e66926a79af280511c41d69873d4e18",
+  "source_sha256": "59b9e5d2a3f7d60ca4fde0389cf2a7b9f77742846259d1863274e774328c5005",
+  "canonical_title": "Graphene Field-Effect Transistors with High On/Off Current Ratio and Large Transport Band Gap at Room Temperature",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:34:01.433807+00:00"
+}

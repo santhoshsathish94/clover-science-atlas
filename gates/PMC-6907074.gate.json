@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6907074",
+  "md_path": "streams/biology-genetics/solved/2019-search-and-replace-genome-editing-without-double-strand-breaks-or-do-pmc-6907074.md",
+  "md_sha256": "32e1c8bf0dcfdd9bd895ec1a53b83e530ef691aead35c42fdbe573c9666e6722",
+  "source_sha256": "16dceeeab24c3c450bd0a444e59c81390b524087be7f8b62c95397b35a3889be",
+  "canonical_title": "Search-and-replace genome editing without double-strand breaks or donor DNA",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:03:42.972333+00:00"
+}

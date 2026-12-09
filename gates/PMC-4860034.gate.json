@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4860034",
+  "md_path": "streams/chemistry/solved/2016-scalable-and-sustainable-electrochemical-allylic-c-h-oxidation-pmc-4860034.md",
+  "md_sha256": "0175a3f9e169c9f5f6c4640641aebbd413e83e0be8ddb81a08de0277f942eb3c",
+  "source_sha256": "68e2869ca75a8b7e0e4353f0aa807f83c7b3555f7aa7af47dc2c9d3b3e8ce0dd",
+  "canonical_title": "Scalable and sustainable electrochemical allylic C\u2013H oxidation",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:04:18.578482+00:00"
+}

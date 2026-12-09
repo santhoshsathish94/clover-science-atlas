@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6255778",
+  "md_path": "streams/engineering/solved/2018-high-entropy-high-hardness-metal-carbides-discovered-by-entropy-desc-pmc-6255778.md",
+  "md_sha256": "e19a0324bc2c063ec960e316471eea413d2bc282fd09557936eebe45518f2a5e",
+  "source_sha256": "0f2f0d2a2ea24f98c5b77c4d4b7c9323814a32f0860a19366ec92b4603223f6b",
+  "canonical_title": "High-entropy high-hardness metal carbides discovered by entropy descriptors",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:30:31.616408+00:00"
+}

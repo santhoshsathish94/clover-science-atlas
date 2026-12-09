@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3471674",
+  "md_path": "streams/chemistry/solved/2012-a-cross-platform-toolkit-for-mass-spectrometry-and-proteomics-pmc-3471674.md",
+  "md_sha256": "40b2c6537711778745d5fce2814f1966adc5075810f4c4d2529b448fd9fc944b",
+  "source_sha256": "3e8cde09ec0131736312251a7da7366884874526d7191f92a8eddda907637bdd",
+  "canonical_title": "A cross-platform toolkit for mass spectrometry and proteomics",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:35:05.189165+00:00"
+}

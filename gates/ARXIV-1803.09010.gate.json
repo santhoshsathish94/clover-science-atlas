@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1803.09010",
+  "md_path": "streams/computer-science/solved/2021-datasheets-for-datasets-arxiv-1803.09010.md",
+  "md_sha256": "0fc4d7d10c7bd263aa3c37174894f696f46b2fa852bd9a12d3a979cf8df6ddfc",
+  "source_sha256": "a8db7ff4f2a215e581673e4e2a9b1b0438b2b23f114166970dc45311182ac65e",
+  "canonical_title": "Datasheets for datasets",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:39:27.151590+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1112.3144",
+  "md_path": "streams/materials/solved/2012-coupled-spin-and-valley-physics-in-monolayers-of-mos-2-and-other-gro-arxiv-1112.3144.md",
+  "md_sha256": "4fc44ac42a3f244896a5311143ae640ff5e4aac6a9605b4c5fd223c6e6e7d220",
+  "source_sha256": "1b57cc87dc189fa21555c7853947bb4ab335029ad80c2752024882093fed812f",
+  "canonical_title": "Coupled Spin and Valley Physics in Monolayers of MoS 2 and Other Group-VI Dichalcogenides",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:00:28.447576+00:00"
+}

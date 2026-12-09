@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2063623478",
+  "md_path": "streams/earth-climate/solved/1979-red-and-photographic-infrared-linear-combinations-for-monitoring-veg-w2063623478.md",
+  "md_sha256": "f6b29372a4031c9fde04f89236bf394facd4e1bf418673db74f31d5cfce2cc20",
+  "source_sha256": "cecf25ca92cbc143f7842505bc5aee158a7855839462df8f0a1f567c8247e434",
+  "canonical_title": "Red and photographic infrared linear combinations for monitoring vegetation",
+  "canonical_year": 1979,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:32:37.454769+00:00"
+}

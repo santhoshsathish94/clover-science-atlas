@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2158662288",
+  "md_path": "streams/earth-climate/solved/2007-uncertainty-in-the-environmental-modelling-process-a-framework-and-g-w2158662288.md",
+  "md_sha256": "f12d2e6a03a8964cfeda651c0340a8a80eda37b029ec24a974348d403d405185",
+  "source_sha256": "95605d557d99b8e00369dacc711e0e59a11422be8892e6f6549654573080073a",
+  "canonical_title": "Uncertainty in the environmental modelling process \u2013 A framework and guidance",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:45:50.871403+00:00"
+}

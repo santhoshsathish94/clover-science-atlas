@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1998830482",
+  "md_path": "streams/engineering/solved/1983-high-resolution-schemes-for-hyperbolic-conservation-laws-w1998830482.md",
+  "md_sha256": "83fae12d6e433b89a9ab196bc184d12539dab572cd72e334c52582e0ffc9f82a",
+  "source_sha256": "1739275eca668c2c89825f5e5b1b104fd13b196e183eaa42f1efd598ec80ce83",
+  "canonical_title": "High resolution schemes for hyperbolic conservation laws",
+  "canonical_year": 1983,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:27:59.717872+00:00"
+}

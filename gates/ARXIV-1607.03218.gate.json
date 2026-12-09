@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1607.03218",
+  "md_path": "streams/engineering/solved/2017-achieving-geometric-convergence-for-distributed-optimization-over-ti-arxiv-1607.03218.md",
+  "md_sha256": "45a8d63dfbce69f99ea8e8143e4f181a1d03e0a4819aa45b71670d67efff1d15",
+  "source_sha256": "f6402cce9e39ccdc23d3d54c8b68536dedb41b717cc12557ea41c94eaecd0b06",
+  "canonical_title": "Achieving Geometric Convergence for Distributed Optimization Over Time-Varying Graphs",
+  "canonical_year": 2017,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:39:15.545390+00:00"
+}

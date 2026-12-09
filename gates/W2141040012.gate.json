@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2141040012",
+  "md_path": "streams/computer-science/solved/1982-factoring-polynomials-with-rational-coefficients-w2141040012.md",
+  "md_sha256": "ff637397adbae805a7fc5afc61e7d8ba5aec3a0b4c50fe85d654b8140ce6ab5d",
+  "source_sha256": "683c0f3370e810bdad7aaaf65ac1de74740094c0f4444248a641157ac6836d20",
+  "canonical_title": "Factoring polynomials with rational coefficients",
+  "canonical_year": 1982,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:51:02.038058+00:00"
+}

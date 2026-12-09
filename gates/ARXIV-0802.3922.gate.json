@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0802.3922",
+  "md_path": "streams/engineering/solved/2010-constrained-consensus-and-optimization-in-multi-agent-networks-arxiv-0802.3922.md",
+  "md_sha256": "40240a8739c611372c531ac4fd31d15f8b8962cc3a4c7e12f359d0b9f3ece8dd",
+  "source_sha256": "c097a7a915369d4b56f5b5bdea1a138d447c29eb8ead9d7fbb84e9875e6ba7df",
+  "canonical_title": "Constrained Consensus and Optimization in Multi-Agent Networks",
+  "canonical_year": 2010,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:01:40.305025+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2501.02595",
+  "md_path": "streams/engineering/solved/2026-rotatable-antenna-enabled-wireless-communication-modeling-and-optimi-arxiv-2501.02595.md",
+  "md_sha256": "a0b713c6b3f9fe648f7de25636822e9584e50d64f2bc1a4cf30f3fa6a4927d6f",
+  "source_sha256": "4891da2bf5f3801ceaad626af98c309b73168c1a9f89b280c6d4bfdf1379e9aa",
+  "canonical_title": "Rotatable Antenna-Enabled Wireless Communication: Modeling and Optimization",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:55:49.423782+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7418463",
+  "md_path": "streams/ai-solved-science/solved/2019-clinical-grade-computational-pathology-using-weakly-supervised-deep-pmc-7418463.md",
+  "md_sha256": "c719e39ae9a881cf9e8a9f48dd14a19dca3f67a798bebdc2cabf69b49c6188a3",
+  "source_sha256": "62efcaf3dae1e5e7790b8b8c14af08daa50c383d03dc86a0962b7c7623b605d0",
+  "canonical_title": "Clinical-grade computational pathology using weakly supervised deep learning on whole slide images",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:24:53.605911+00:00"
+}

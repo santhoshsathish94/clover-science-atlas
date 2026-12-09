@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1403.0565",
+  "md_path": "streams/materials/solved/2014-fast-and-broadband-photoresponse-of-few-layer-black-phosphorus-field-arxiv-1403.0565.md",
+  "md_sha256": "da735cd5b837076733c53a0944e05af40077d80ae5e5eb10cc3b4614b1971c38",
+  "source_sha256": "11092ea1d71787b4b62c550585f20a96f9b4cdaee2da9a2bffa1d1bd13dad084",
+  "canonical_title": "Fast and Broadband Photoresponse of Few-Layer Black Phosphorus Field-Effect Transistors",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:21:02.107402+00:00"
+}

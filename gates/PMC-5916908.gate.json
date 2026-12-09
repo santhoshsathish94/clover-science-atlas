@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5916908",
+  "md_path": "streams/engineering/solved/2018-aqueous-rechargeable-zinc-sodium-vanadate-batteries-with-enhanced-pe-pmc-5916908.md",
+  "md_sha256": "43a823a4c449e27285dc060559775def467b13d36dfd913ebfa9bdd86e9a81e2",
+  "source_sha256": "e59a7984e8c793c87f6e1a388987678eda9c3bcd07ef85ca50d89d57ff4a98bb",
+  "canonical_title": "Aqueous rechargeable zinc/sodium vanadate batteries with enhanced performance from simultaneous insertion of dual carriers",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:18:27.837691+00:00"
+}

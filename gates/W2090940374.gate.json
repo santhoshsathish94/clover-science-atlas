@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2090940374",
+  "md_path": "streams/physics/solved/2010-the-atlas-simulation-infrastructure-w2090940374.md",
+  "md_sha256": "3eb310f4374eeeebf3be23dc6fc87898f9e3a67a9b0decc2d1c6b2df9ab88c2d",
+  "source_sha256": "ef95bc93549f4a274a71fc3444d2e18cadbea95a8a4cf5a7c14b80f634c19500",
+  "canonical_title": "The ATLAS Simulation Infrastructure",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:12:49.943430+00:00"
+}

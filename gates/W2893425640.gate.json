@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2893425640",
+  "md_path": "streams/ai-solved-science/solved/2017-semantics-derived-automatically-from-language-corpora-contain-human-w2893425640.md",
+  "md_sha256": "e40493c03f33020eb4b8100206bbfcd31345e7a009c2a6973c79f45adb454c37",
+  "source_sha256": "b28ed90893737f2954ed6c6254d5f6da3c9462857de52498ad738f3d56053801",
+  "canonical_title": "Semantics derived automatically from language corpora contain human-like biases",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:36:20.178146+00:00"
+}

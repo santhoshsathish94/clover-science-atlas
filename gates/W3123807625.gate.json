@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3123807625",
+  "md_path": "streams/economics/solved/2010-social-preferences-beliefs-and-the-dynamics-of-free-riding-in-public-w3123807625.md",
+  "md_sha256": "8744c34dade52d4a11de5edd9e6c006d2c77d940377e9d68abc32a21a2ece95c",
+  "source_sha256": "7c26773224a12882f1a1489c2212855e6267d57f4154047a18d0328db12090bf",
+  "canonical_title": "Social Preferences, Beliefs, and the Dynamics of Free Riding in Public Goods Experiments",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:59:06.419759+00:00"
+}

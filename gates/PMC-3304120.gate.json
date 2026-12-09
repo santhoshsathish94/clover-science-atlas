@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3304120",
+  "md_path": "streams/computer-science/solved/2012-accuracy-and-resolution-of-kinect-depth-data-for-indoor-mapping-appl-pmc-3304120.md",
+  "md_sha256": "a8d47f337c75920cd56428548cd788ca7a2ef631b06eab2156b9aa15e441e778",
+  "source_sha256": "21f1bd9982759c2d05ac0b2bf789796f3da29c0d7270a27495805c2fbd72cd3b",
+  "canonical_title": "Accuracy and Resolution of Kinect Depth Data for Indoor Mapping Applications",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:15:05.905908+00:00"
+}

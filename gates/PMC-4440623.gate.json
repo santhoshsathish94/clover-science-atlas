@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4440623",
+  "md_path": "streams/chemistry/solved/2015-amine-functionalization-via-oxidative-photoredox-catalysis-methodolo-pmc-4440623.md",
+  "md_sha256": "cb7a7b3a94c34c8d0793123f7c8dd0b77f278f52a7f7a063aa3a420cfe540b92",
+  "source_sha256": "c97ea9b34c65755629190fc5947283b6493f50cb4a832040bc2ab8846d2cbe78",
+  "canonical_title": "Amine Functionalization via Oxidative Photoredox Catalysis: Methodology Development and Complex Molecule Synthesis",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:37:22.597338+00:00"
+}

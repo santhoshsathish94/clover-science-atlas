@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3322371",
+  "md_path": "streams/medicine/solved/2012-colonoscopic-polypectomy-and-long-term-prevention-of-colorectal-canc-pmc-3322371.md",
+  "md_sha256": "8cd5a872110da880f44aee9ae2e08e66bd5acb3dfaa750a4757bb7c8763da2e6",
+  "source_sha256": "41c7eb854c34e34715f39e88fc08ddd68e2b46e410ce16f7ba1bfda9c34c3f35",
+  "canonical_title": "Colonoscopic Polypectomy and Long-Term Prevention of Colorectal-Cancer Deaths",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:12:15.490865+00:00"
+}

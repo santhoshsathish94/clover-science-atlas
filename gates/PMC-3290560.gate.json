@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3290560",
+  "md_path": "streams/earth-climate/solved/2012-global-monthly-water-scarcity-blue-water-footprints-versus-blue-wate-pmc-3290560.md",
+  "md_sha256": "bff56d00a89146ba7da2860536de72839706c9956d228fd4e2b2801863eb0d7d",
+  "source_sha256": "945ba647a75278584be2a8c4e09548066a98b16e5cd9ed6f6bf0108c62574b5e",
+  "canonical_title": "Global Monthly Water Scarcity: Blue Water Footprints versus Blue Water Availability",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:44:47.480519+00:00"
+}

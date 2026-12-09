@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1908.09790",
+  "md_path": "streams/materials/solved/2020-subwavelength-dielectric-resonators-for-nonlinear-nanophotonics-arxiv-1908.09790.md",
+  "md_sha256": "5c9e2e844795db9d3d61c62c74fb5c9362548155765d716214bd90fb969c8318",
+  "source_sha256": "65ea9dbc294b06bf07bd899402f924d50ea8b6d4f3f14cb7a4b4e5502b6879cc",
+  "canonical_title": "Subwavelength dielectric resonators for nonlinear nanophotonics",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:58:27.005367+00:00"
+}

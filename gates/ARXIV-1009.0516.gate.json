@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1009.0516",
+  "md_path": "streams/engineering/solved/2011-a-tractable-approach-to-coverage-and-rate-in-cellular-networks-arxiv-1009.0516.md",
+  "md_sha256": "68e4c0681c1d7214247484aa2026a401754ee081756f7194fedecff72941fb7f",
+  "source_sha256": "f94c77104cbdc211c46be8d3ad473816a3089db51dfcc3c61d0a08e5e48ff240",
+  "canonical_title": "A Tractable Approach to Coverage and Rate in Cellular Networks",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:11:01.052474+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4741409",
+  "md_path": "streams/mathematics/solved/2016-introduction-to-the-analysis-of-survival-data-in-the-presence-of-com-pmc-4741409.md",
+  "md_sha256": "05344fe91c8269b48760e9ae3a9a3a8287b0d6a793984d459d96168c4d0d7fbc",
+  "source_sha256": "674d7262089ee4bae4a6f88ad1bcc06d5ba1d5bc4d03a6b65ad4a053f4d1b76b",
+  "canonical_title": "Introduction to the Analysis of Survival Data in the Presence of Competing Risks",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:13:25.172439+00:00"
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11407280",
+  "md_path": "streams/ai-solved-science/solved/2024-cultural-bias-and-cultural-alignment-of-large-language-models-pmc-11407280.md",
+  "md_sha256": "f53d6c08acca828c1476e961ab3ddebc7b96fa01bc5cc98905f922d2191c1a86",
+  "source_sha256": "7861600cd9e2aa894abd0badde8e27908033c40955659595ff87e604d1d7a360",
+  "canonical_title": "Cultural bias and cultural alignment of large language models",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:19:23.818044+00:00"
+}

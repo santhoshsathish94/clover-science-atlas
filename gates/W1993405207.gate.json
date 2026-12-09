@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1993405207",
+  "md_path": "streams/mathematics/solved/2000-shape-fluctuations-and-random-matrices-w1993405207.md",
+  "md_sha256": "929c156cc25f9791797d410485cc32ac43995e1bdc6affa5bf0ede77f4f20b03",
+  "source_sha256": "e477ca6c469511a6c5fd2f163a9dd040aa6d4e7f4af6e7e6d2daa371bf58acd8",
+  "canonical_title": "Shape Fluctuations and Random Matrices",
+  "canonical_year": 2000,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:50:25.480627+00:00"
+}

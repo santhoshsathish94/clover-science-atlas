@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4498753",
+  "md_path": "streams/ai-solved-science/solved/2015-on-pixel-wise-explanations-for-non-linear-classifier-decisions-by-la-pmc-4498753.md",
+  "md_sha256": "2f0fc5bc084e5cfcc14ade990f1de97deef293425786a3aed7bf19d4a90cc4bb",
+  "source_sha256": "463790cf8a41d03895281dcc9635f188fc88463034d8dfeba526d5c9adf0f528",
+  "canonical_title": "On Pixel-Wise Explanations for Non-Linear Classifier Decisions by Layer-Wise Relevance Propagation",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:16:59.638373+00:00"
+}

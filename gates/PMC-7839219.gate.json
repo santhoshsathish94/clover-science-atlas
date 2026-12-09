@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7839219",
+  "md_path": "streams/chemistry/solved/2021-single-cell-proteomic-and-transcriptomic-analysis-of-macrophage-hete-pmc-7839219.md",
+  "md_sha256": "6a3acac8eb797557e8de3fe15333ff863108b2f4d8130120d2a4d0022bd0cc7e",
+  "source_sha256": "70cb73341511ddb3249c7582fc734519c1739650d1e9e5cc9ac9eb5de32a0f40",
+  "canonical_title": "Single-cell proteomic and transcriptomic analysis of macrophage heterogeneity using SCoPE2",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:17:10.950056+00:00"
+}

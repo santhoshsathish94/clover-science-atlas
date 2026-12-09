@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8728291",
+  "md_path": "streams/chemistry/solved/2021-iprox-in-2021-connecting-proteomics-data-sharing-with-big-data-pmc-8728291.md",
+  "md_sha256": "dd51986c09eb46ec23730f110af9caa4a7e74ddde238f0a0ced859d0cfc4515e",
+  "source_sha256": "27a54589f4781e3354a997975abbef66dc7b69336b958a42863be45ac92bdd6d",
+  "canonical_title": "iProX in 2021: connecting proteomics data sharing with big data",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:59:00.005025+00:00"
+}

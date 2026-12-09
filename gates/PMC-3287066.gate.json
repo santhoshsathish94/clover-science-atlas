@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3287066",
+  "md_path": "streams/materials/solved/2011-the-targeted-delivery-of-multicomponent-cargos-to-cancer-cells-by-na-pmc-3287066.md",
+  "md_sha256": "9372847085d8b43c24525382710b1b485e2f9cd8e1cdb1067e89387758308353",
+  "source_sha256": "31169d1abf3c66c190488105c00f56bebe852c7ae5dd11507d77667a5b1fd179",
+  "canonical_title": "The targeted delivery of multicomponent cargos to cancer cells by nanoporous particle-supported lipid bilayers",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:12:20.913061+00:00"
+}

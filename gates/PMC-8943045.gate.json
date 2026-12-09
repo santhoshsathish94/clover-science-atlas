@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8943045",
+  "md_path": "streams/earth-climate/solved/2022-assessment-of-global-health-risk-of-antibiotic-resistance-genes-pmc-8943045.md",
+  "md_sha256": "2c8f7f8ddf131374535387c39013f609cc103a6d5c7725dd2b7fa9857dd031fa",
+  "source_sha256": "ad34c6c08f814ea21e2e2699893d56d680b47a9678cf383199b633722e9771f7",
+  "canonical_title": "Assessment of global health risk of antibiotic resistance genes",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:05:28.482437+00:00"
+}
