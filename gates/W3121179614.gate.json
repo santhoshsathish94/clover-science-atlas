@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121179614",
+  "md_path": "streams/economics/solved/2009-does-corporate-governance-matter-in-competitive-industries-w3121179614.md",
+  "md_sha256": "bf142d9e1d73c85cbd5815fdb1049c844a3b076efce7e22c055b93a1e299a017",
+  "source_sha256": "25ae2df11a6730b89cf2e562cff64a2043570a8d5f20809ed3f74d4d7287f77d",
+  "canonical_title": "Does corporate governance matter in competitive industries?",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:27:40.056221+00:00"
+}
