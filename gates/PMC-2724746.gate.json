@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2724746",
+  "md_path": "streams/biology-genetics/solved/2009-metabolomic-profiles-delineate-potential-role-for-sarcosine-in-prost-pmc-2724746.md",
+  "md_sha256": "32ab1116340e4a8050e97ab68344362ea948cf3eda4e5279aa44134177060332",
+  "source_sha256": "0a31fa38dd33392c71b0a99b0e3641041e4159a9ae3c95ce3f87d71fecee1932",
+  "canonical_title": "Metabolomic profiles delineate potential role for sarcosine in prostate cancer progression",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:35:47.300979+00:00"
+}
