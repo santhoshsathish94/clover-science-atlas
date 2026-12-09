@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5383908",
+  "md_path": "streams/mathematics/solved/2017-repeated-measures-correlation-pmc-5383908.md",
+  "md_sha256": "771aead607b3c22b3beaeba82619468c2117d37e25832ec6cbf69ccc72f12d50",
+  "source_sha256": "5321c0b09ac0aaddf71d745d50a2070627c7210682b2dc758a3826796686b57e",
+  "canonical_title": "Repeated Measures Correlation",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:27:49.192382+00:00"
+}
