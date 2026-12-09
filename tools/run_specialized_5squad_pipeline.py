@@ -143,6 +143,8 @@ class FleetManager:
             ok = False
         info["cached_healthy"] = ok
         info["health_ts"] = time.time()
+        if not ok:
+            info["circuit_open_until"] = time.time() + 180.0
         return ok
 
     def healthy_engineers(self) -> list[str]:

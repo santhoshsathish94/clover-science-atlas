@@ -166,14 +166,14 @@ def call_role(
     """Execute role with live grown CONTEXT.md, picking an idle GPU in pool_candidates when available."""
     sys_prompt = load_live_role_prompt(role_eid, stream=stream)
     candidates = pool_candidates or [role_eid]
-    healthy_cands = [e for e in candidates if state.fleet.is_healthy(e)]
     exec_eid = None
-    for cand in healthy_cands:
-        if not state.fleet.eng_locks[cand].locked():
+    for cand in candidates:
+        if not state.fleet.eng_locks[cand].locked() and state.fleet.is_healthy(cand):
             exec_eid = cand
             break
     if not exec_eid:
-        exec_eid = healthy_cands[0] if healthy_cands else state.fleet.pick_specialist([], state.fleet.healthy_engineers())
+        healthy_cands = [e for e in candidates if state.fleet.is_healthy(e)]
+        exec_eid = healthy_cands[0] if healthy_cands else "eng-00"
 
     info = state.fleet.eng_info[exec_eid]
     if not info.get("gw_key"):
@@ -966,13 +966,22 @@ def discovery_scout_loop(state: TeamState) -> None:
                     """).fetchall()
                     macro_txt = " ".join(r[0] for r in cur.execute("SELECT attempted_mechanism FROM macro_pattern_outcomes WHERE epistemic_rung IN ('structurally_verified','sandbox_consistent')").fetchall()).lower()
                     fam_ranked = sorted(fam_rows, key=lambda x: (macro_txt.count(str(x[0]).lower()), -x[2], -x[1]))
-                    focus_op = fam_ranked[(cur_t // 6) % max(1, min(6, len(fam_ranked)))][0] if fam_ranked else "convex_or_lagrangian_duality"
-                    rows = cur.execute("""
-                        SELECT id, title, streams_json, one_sentence_insight, operator_json
-                        FROM nodes WHERE kind='solved_problem' AND (operator_json::jsonb)->>'operator_class' = %s
-                        ORDER BY id DESC LIMIT 20
-                    """, (focus_op,)).fetchall()
-                    hyps = cur.execute("SELECT id, title, slot_match_score, status FROM hypotheses WHERE operator_class = %s AND status != 'pruned_low_signal' ORDER BY slot_match_score DESC LIMIT 10", (focus_op,)).fetchall()
+                    unboxed_mode = ((cur_t // 6) % 2 == 0)
+                    if unboxed_mode:
+                        focus_op = "UNBOXED_GOLDEN_RULE_OBSERVATION (ALL OPERATOR LABELS HIDDEN — LOOK BEFORE YOU NAME!)"
+                        rows = cur.execute("""
+                            SELECT id, title, streams_json, one_sentence_insight, '{}'
+                            FROM nodes WHERE kind='solved_problem' ORDER BY random() LIMIT 18
+                        """).fetchall()
+                        hyps = []
+                    else:
+                        focus_op = fam_ranked[(cur_t // 6) % max(1, min(6, len(fam_ranked)))][0] if fam_ranked else "convex_or_lagrangian_duality"
+                        rows = cur.execute("""
+                            SELECT id, title, streams_json, one_sentence_insight, operator_json
+                            FROM nodes WHERE kind='solved_problem' AND (operator_json::jsonb)->>'operator_class' = %s
+                            ORDER BY id DESC LIMIT 20
+                        """, (focus_op,)).fetchall()
+                        hyps = cur.execute("SELECT id, title, slot_match_score, status FROM hypotheses WHERE operator_class = %s AND status != 'pruned_low_signal' ORDER BY slot_match_score DESC LIMIT 10", (focus_op,)).fetchall()
                 cards_summary = "\n".join(
                     f"- {r[0]} {r[2]}: {r[3]} | op={json.loads(r[4] or '{}').get('operator_class')} | inv={str(json.loads(r[4] or '{}').get('invariant_exploited'))[:120]}"
                     for r in rows
