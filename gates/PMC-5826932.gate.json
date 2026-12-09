@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5826932",
+  "md_path": "streams/materials/solved/2018-the-influence-of-the-molecular-packing-on-the-room-temperature-phosp-pmc-5826932.md",
+  "md_sha256": "39cf1fda6a648e1dd2a46d726dc32812eb99fbaed74dbda60497c8034b12f604",
+  "source_sha256": "2df4a4f6381a5af2c10c870a2782fba91cc21722f5bb9ac255e20af30c976694",
+  "canonical_title": "The influence of the molecular packing on the room temperature phosphorescence of purely organic luminogens",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:43:46.833764+00:00"
+}
