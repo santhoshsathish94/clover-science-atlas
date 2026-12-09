@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2087045446",
+  "md_path": "streams/mathematics/solved/2006-global-well-posedness-scattering-and-blow-up-for-the-energy-critical-w2087045446.md",
+  "md_sha256": "532165c11988a58b704b9f4cdd17fe61224cfade8d767a93113b1782dc541ea1",
+  "source_sha256": "bb69ff7b076a50065e47360c540d004c048b05c4dbcce56ca12ac4097f501c22",
+  "canonical_title": "Global well-posedness, scattering and blow-up for the energy-critical, focusing, non-linear Schr\u00f6dinger equation in the radial case",
+  "canonical_year": 2006,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:43.357811+00:00"
+}
