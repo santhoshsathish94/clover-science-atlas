@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0904.3602",
   "md_path": "streams/materials/solved/2009-an-optical-cloak-made-of-dielectrics-arxiv-0904.3602.md",
-  "md_sha256": "b8e92117a1b06bdc8dee19a3f4c197279f3eb10e440fb52a25e50feb12ad4c45",
+  "md_sha256": "40e1243fbb4bb4bb29eded3377b9bceb5f5395b5b6c6c8da64330eb5d22c1f18",
   "source_sha256": "c3bc94f3f261fed7537278dd80238a9ba4739cec3943a417c2d5ef68a8595bef",
   "canonical_title": "An optical cloak made of dielectrics",
   "canonical_year": 2009,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:02:38.807826+00:00"
+  "verified_at": "2026-12-09T05:40:42.985125+00:00"
 }
