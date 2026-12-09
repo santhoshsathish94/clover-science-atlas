@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7431030",
+  "md_path": "streams/medicine/solved/2020-a-sars-cov-2-protein-interaction-map-reveals-targets-for-drug-repurp-pmc-7431030.md",
+  "md_sha256": "83420e4586c74b61675839d7851e0dd292c57366e66b2acb3ba5cbb130b8945c",
+  "source_sha256": "174ed9afd33981b59e2d9731c04e5a03a933fb530d77fdfcbd167d12b0d98650",
+  "canonical_title": "A SARS-CoV-2 protein interaction map reveals targets for drug repurposing",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:11:12.425673+00:00"
+}
