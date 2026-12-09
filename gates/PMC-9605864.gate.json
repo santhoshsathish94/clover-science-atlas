@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9605864",
+  "md_path": "streams/economics/solved/2022-comprehensive-evidence-implies-a-higher-social-cost-of-co2-pmc-9605864.md",
+  "md_sha256": "803e843f22b142a2198623538da235b67f12bebb46b78640cad43f94aee3636a",
+  "source_sha256": "31ddf5ebe7120feab78675a5e53a11179379718cc0045a962cc4735efd461a3a",
+  "canonical_title": "Comprehensive evidence implies a higher social cost of CO2",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:34:07.295908+00:00"
+}

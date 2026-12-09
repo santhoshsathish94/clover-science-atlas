@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:21 UTC] `W2180885055` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:4'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:22 UTC] `ARXIV-1611.08097` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly self-identifies as an overview/survey: s:003 states "The purpose of this paper is to overview different examples of geo
 - [2026-12-09 02:22 UTC] `ARXIV-2107.07511` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:25 UTC] `PMC-11186750` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 02:31 UTC] `ARXIV-2310.06387` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:33 UTC] `ARXIV-1706.00712` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:33 UTC] `ARXIV-2412.09315` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a randomised controlled experimental study comparing four support conditions (ChatGPT, human expert, writing analytics, no sup
+- [2026-12-09 02:34 UTC] `W2165897980` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
