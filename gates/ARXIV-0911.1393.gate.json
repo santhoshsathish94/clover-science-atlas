@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0911.1393",
   "md_path": "streams/mathematics/solved/2013-most-tensor-problems-are-np-hard-arxiv-0911.1393.md",
-  "md_sha256": "393e4d2362962fdd7f4d93884d7a96fa61adf8fc0a48795667b54f1a7af08b37",
+  "md_sha256": "9de025503d72fcb86669d30185f84b35f99f63e0046933cceb09ca435de11495",
   "source_sha256": "d5fe75ced25533e0117ba29480ab10d91092ce00933fa3a5728cdc0b0bbf4f0c",
   "canonical_title": "Most Tensor Problems Are NP-Hard",
   "canonical_year": 2013,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:59:23.685279+00:00"
+  "verified_at": "2026-12-09T02:09:31.047994+00:00"
 }
