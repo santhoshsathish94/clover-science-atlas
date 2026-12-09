@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4267531",
+  "md_path": "streams/medicine/solved/2014-chimeric-antigen-receptor-t-cells-for-sustained-remissions-in-leukem-pmc-4267531.md",
+  "md_sha256": "b55871586b66a20569806b78a839bcb74ed49b8e09a237b2f1cd252bdebad425",
+  "source_sha256": "162263b33290f23bbe4a9ccf45e91f02c1dce889c5a5642163a2a91d98e4e3d2",
+  "canonical_title": "Chimeric Antigen Receptor T Cells for Sustained Remissions in Leukemia",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:18:57.821423+00:00"
+}
