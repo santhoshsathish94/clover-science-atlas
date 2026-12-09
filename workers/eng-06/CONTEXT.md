@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:05 UTC] `ARXIV-2410.22313` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:06 UTC] `ARXIV-2507.05331` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:06 UTC] `ARXIV-2305.00179` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("we provide a comprehensive review of the recent advances in ISAC systems") covering foundat
 - [2026-12-09 02:09 UTC] `ARXIV-2412.04802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 02:21 UTC] `ARXIV-1410.7809` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:22 UTC] `ARXIV-2103.04286` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 02:24 UTC] `PMC-4996079` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:29 UTC] `ARXIV-1602.03602` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an overview/survey article. Span s:002 states "we provide an overview of UAV-aided wireless communications, by intro
