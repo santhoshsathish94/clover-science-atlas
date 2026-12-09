@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3346787",
+  "md_path": "streams/earth-climate/solved/2012-estimated-global-mortality-attributable-to-smoke-from-landscape-fire-pmc-3346787.md",
+  "md_sha256": "84d595ac1072759fb7fa42aaa7a50d6b464d26e7d9a470eef08ab26947fb5460",
+  "source_sha256": "27e4b68de2b57081b5445dee3d74b5c4dfd5432fa4027408948b300b4a00012c",
+  "canonical_title": "Estimated Global Mortality Attributable to Smoke from Landscape Fires",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:50:49.895911+00:00"
+}
