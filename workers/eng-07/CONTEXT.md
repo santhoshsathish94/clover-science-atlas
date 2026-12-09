@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:45 UTC] `W2158662288` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:48 UTC] `PMC-5437046` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 02:48 UTC] `W2485420366` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:49 UTC] `PMC-9368568` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of grey literature (reports, policy documents, news) examining the impacts of the Russia-Ukraine war on glo
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 02:53 UTC] `PMC-6693909` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive survey/cohort study: it samples snow across multiple sites (Arctic, Alps, European cities), characterizes micropl
 - [2026-12-09 02:53 UTC] `PMC-8092386` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper combines existing global datasets (historical human population reconstructions, land-use maps, biodiversity records) to produce a
 - [2026-12-09 02:54 UTC] `W2883478268` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:57 UTC] `PMC-6329973` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
