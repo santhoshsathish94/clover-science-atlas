@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2864295",
+  "md_path": "streams/chemistry/solved/2010-a-glucose-biofuel-cell-implanted-in-rats-pmc-2864295.md",
+  "md_sha256": "af9d2e9ff82b806b8d8d192630256d0ab78cb1a2753f8adb9708e09aaea39568",
+  "source_sha256": "2b2b5e75251eb941c10604a2187419862b69c2534f2fe904f46af165fe3e1c33",
+  "canonical_title": "A Glucose BioFuel Cell Implanted in Rats",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:15.062645+00:00"
+}
