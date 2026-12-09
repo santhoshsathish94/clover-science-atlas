@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2719288",
+  "md_path": "streams/biology-genetics/solved/2007-genome-wide-association-study-of-14-000-cases-of-seven-common-diseas-pmc-2719288.md",
+  "md_sha256": "340f237f317fe2944e668bd5b32fe50731365e0999214b56696349c6f571a9e8",
+  "source_sha256": "13c50f169207ec8574afbda86996054494bc8a30584dea3f45639c65b80b31ba",
+  "canonical_title": "Genome-wide association study of 14,000 cases of seven common diseases and 3,000 shared controls",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:50:37.794705+00:00"
+}
