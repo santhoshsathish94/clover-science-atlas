@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13061609",
+  "md_path": "streams/ai-solved-science/solved/2026-a-generalizable-foundation-model-for-analysis-of-human-brain-mri-pmc-13061609.md",
+  "md_sha256": "60ddc8f0a512aa1c3f7cf2db13c80ec1f39b09b3b313584355e12aaa5156d27b",
+  "source_sha256": "49a73c0113c4c4342548a8f94490edfa116975aa96a47347bcddc68b00737269",
+  "canonical_title": "A generalizable foundation model for analysis of human brain MRI",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:57:58.184692+00:00"
+}
