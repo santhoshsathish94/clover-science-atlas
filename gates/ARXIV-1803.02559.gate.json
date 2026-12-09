@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1803.02559",
+  "md_path": "streams/materials/solved/2018-two-dimensional-itinerant-ferromagnetism-in-atomically-thin-fe3gete2-arxiv-1803.02559.md",
+  "md_sha256": "47c7873e61ee6fcc5564ece3ca4391214af4f4fcfc99bef753ba8a98f8e666cd",
+  "source_sha256": "176bc0407cb1ed0356915434cfe0aec93f955206f18b3e4620af286f9d3ad310",
+  "canonical_title": "Two-dimensional itinerant ferromagnetism in atomically thin Fe3GeTe2",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:28:12.579912+00:00"
+}
