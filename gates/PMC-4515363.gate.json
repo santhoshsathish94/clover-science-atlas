@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4515363",
+  "md_path": "streams/biology-genetics/solved/2015-chromatin-architecture-reorganization-during-stem-cell-differentiati-pmc-4515363.md",
+  "md_sha256": "0e7e3c84637822d7df9407a83dd1d8e49ceb9d51014a230b5893f1891e0737e0",
+  "source_sha256": "894f51fb9c592c01b6ef752a8e75f3e22254031bd177639c90f82b8b16b7a2a1",
+  "canonical_title": "Chromatin architecture reorganization during stem cell differentiation",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:18:44.777147+00:00"
+}
