@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1905.10770",
+  "md_path": "streams/engineering/solved/2019-secure-wireless-communication-via-intelligent-reflecting-surface-arxiv-1905.10770.md",
+  "md_sha256": "decc713ea0b92e20047788ccba4c3d068092ae546e2365c8471a058560926a8d",
+  "source_sha256": "f9106ead81f30050e838e687b3dbaa0c2d632d83fc3cbfd81c6e999a96c887ef",
+  "canonical_title": "Secure Wireless Communication via Intelligent Reflecting Surface",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:26:15.312517+00:00"
+}
