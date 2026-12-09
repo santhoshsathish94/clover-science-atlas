@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3597245",
   "md_path": "streams/earth-climate/solved/2012-a-global-assessment-of-invasive-plant-impacts-on-resident-species-co-pmc-3597245.md",
-  "md_sha256": "4e47c7ec076ae594bf943b6bff8ca5737bea8f0c2f4b78b111bb99ba6c8bb9a0",
+  "md_sha256": "5ce8649e870f03b6ece222595607003f9a33575f2af16636d65882f445dc5e65",
   "source_sha256": "483c771874cf1037c34f77fbee38ceae574da6957e7a0e3d9b23b9051284a4a2",
   "canonical_title": "A global assessment of invasive plant impacts on resident species, communities and ecosystems: the interaction of impact measures, invading species' traits and environment",
   "canonical_year": 2012,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:05:15.716917+00:00"
+  "verified_at": "2026-12-09T05:42:13.421828+00:00"
 }
