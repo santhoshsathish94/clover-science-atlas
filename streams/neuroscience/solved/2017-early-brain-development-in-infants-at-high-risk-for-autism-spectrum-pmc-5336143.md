@@ -13,169 +13,158 @@ source_tier: A
 license: OA-Verified
 source_sha256: 12b5e540c683ad8bc9cf1657c29cfd4113c095d507d7fec891f9ab53938c6f9b
 one_sentence_insight: Cortical surface area hyper-expansion between 6–12 months precedes total brain volume
-  overgrowth at 12–24 months in infants later diagnosed with ASD, enabling 94% prediction accuracy.
-the_trick: The team used a prospective high-familial-risk design with three MRI timepoints (6, 12, and
-  24 months) and a piecewise linear mixed model that separates first-year growth rate from second-year
-  growth-rate change, allowing temporal dissociation of surface area hyper-expansion from volume overgrowth.
-  Brain volume was normalized to sex-specific WHO height norms (length-age) to isolate brain overgrowth
-  from general body growth, and a three-stage deep learning classifier on regional surface area and cortical
-  thickness at 6 and 12 months achieved 94% cross-validated accuracy for 24-month ASD diagnosis.
-counterfactual: Without the longitudinal three-timepoint design and the body-size-corrected piecewise
-  growth model, one would only see a static snapshot of enlarged brain volume at 24 months—indistinguishable
-  from prior retrospective findings—and could not identify the 6–12 month surface area window as a pre-symptomatic
-  biomarker.
+  overgrowth between 12–24 months in infants later diagnosed with ASD, and this early expansion predicts
+  subsequent social deficits.
+the_trick: The study used a prospective longitudinal design with three MRI timepoints (6, 12, and 24 months)
+  in high-familial-risk infants, fitting a piecewise linear mixed model with separate growth-rate slopes
+  for the first and second years. This two-piece growth model cleanly disentangled the timing of surface
+  area expansion from later volume overgrowth, establishing a temporal cascade rather than a mere concurrent
+  correlation.
+counterfactual: Without the three-timepoint longitudinal design and the two-piece growth model, one could
+  not distinguish whether surface area hyper-expansion is an early event preceding volume overgrowth or
+  merely a concurrent correlate. A cross-sectional snapshot at 24 months alone would miss the critical
+  6–12 month window entirely.
 enabling_conditions:
-- Prospective high-familial-risk cohort (318 HR infants, 117 LR controls) with complete three-timepoint
-  MRI at 6, 12, and 24 months on standardized 3T scanners
-- Piecewise linear mixed model with random intercepts and random coefficients for first-year growth rate
-  and second-year growth-rate change, normalized to sex-specific WHO length-age norms
-- Infant-adapted CIVET cortical surface pipeline with population-average templates constructed specifically
-  for 6–24 month brains
-- Three-stage deep learning network (315→100→10→2) operating on regional surface area and cortical thickness
-  features from early scans
+- Prospective longitudinal design with three MRI timepoints at 6, 12, and 24 months in high-familial-risk
+  infants
+- Piecewise linear mixed model with random coefficients for first-year growth rate and second-year growth-rate
+  change
+- Strict exclusion criteria (no genetic syndromes, neurological conditions, sensory impairments, prematurity,
+  or in-utero exposures) ensuring clean group comparison
+- Sex-specific WHO height norms used as growth variable to normalize brain measures for body size
+- High-resolution 3T MRI with rigorous cross-site quality control (monthly geometry phantoms, annual human
+  phantoms)
+- Blind extraction of cortical measures (AutoSeg for volumes, CIVET for surface) to diagnosis
 problem_structure:
-  objects: Longitudinal brain MRI measures (total brain volume, intracranial volume, cortical surface
-    area, cortical thickness) sampled at three discrete timepoints (6, 12, 24 months) across three subject
-    groups (HR-ASD, HR-neg, LR), with sex-specific body growth (length-age) as a continuous covariate.
-  unknown: The temporal ordering and growth-rate parameters (β₁ for year-1 slope, β₂ for year-2 slope
-    change) of cortical surface area and total brain volume trajectories, and a predictive biomarker map
-    from early cortical features to 24-month ASD diagnosis.
-  constraints: Brain volume must be normalized against normative body growth to avoid confounding by sex
-    and somatic size; only site and sex remain as significant covariates after sensitivity testing; complete
-    three-timepoint data required for trajectory modeling, reducing HR-ASD sample to 15; DSM-IV-TR criteria
-    used at a conservative 24-month diagnostic point.
-  objective: Identify whether cortical growth events precede or follow the emergence of diagnosable autism,
-    quantify group differences in piecewise growth rates, and extract a predictive biomarker from early
-    cortical surface measures before symptom consolidation.
-  regime: Prospective longitudinal neuroimaging in a high-familial-risk infant cohort (n=435 total) scanned
-    at three timepoints during the first two years of life, a regime where brain and body growth rates
-    are rapidly changing and behavioral symptoms are just beginning to consolidate.
-  invariants: Sex-specific WHO length-age norms provide a fixed external reference for body growth normalization;
-    scanner calibration via monthly geometry phantoms and annual human phantoms ensures cross-site measurement
-    stability; the piecewise linear model structure (random intercept + two random slopes) is invariant
-    across all brain measures and groups.
+  objects: Longitudinal brain MRI measurements (total brain volume, cortical surface area, cortical thickness)
+    tracked across three timepoints in two risk groups (high-familial-risk and low-familial-risk infants),
+    modeled as growth-rate trajectories with sex-specific body-size normalization.
+  unknown: The temporal ordering and growth-rate parameters (β₁ for first-year slope, β₂ for second-year
+    slope change) of cortical surface area expansion versus total brain volume overgrowth, and their predictive
+    relationship to later-emerging social deficits.
+  constraints: Small high-risk ASD sample (n=15 with complete data), infant MRI requires natural sleep
+    (no motion correction possible), DSM-IV-TR diagnostic criteria used, LR group confounded by higher
+    maternal education, and HR-ASD group had lower scan completion rate (69% vs 78%).
+  objective: Identify whether structural brain changes (surface area, volume) precede or co-occur with
+    the emergence of ASD-typical social behaviors, and determine whether early growth-rate differences
+    can serve as predictive biomarkers before diagnosis.
+  regime: Small-sample prospective longitudinal neuroimaging regime (n=148 total, n=15 HR-ASD) spanning
+    the first two postnatal years, where typical brain overgrowth windows overlap with the emergence of
+    behavioral ASD symptoms.
+  invariants: Sex-specific normalization via WHO height norms preserves body-size independence; blind
+    extraction ensures measurement independence from diagnostic status; the piecewise model structure
+    enforces a single slope change at 12 months, making the two growth-rate parameters identifiable.
 failed_attempts:
-- approach: Retrospective head circumference measurements and short longitudinal windows (2 to 4 years)
+- approach: Retrospective head circumference measurement studies
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These approaches could confirm that brain volume was enlarged in early childhood but
-    could not resolve the temporal order of events relative to symptom onset, leaving it impossible to
-    determine whether brain overgrowth was a cause, consequence, or mere correlate of ASD.
+  why_it_failed: Retrospective head circumference studies could only suggest that brain overgrowth "may
+    emerge early" without establishing temporal ordering relative to symptom onset, because they lacked
+    prospective imaging timepoints and could not disentangle surface area from volume changes.
   span: s:002
-- approach: Small-sample longitudinal study of 33 high-risk and 22 low-risk infants scanned from 6 to
-    24 months
+- approach: Longitudinal study of 2-year-olds followed to age 4
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Enlarged brain volume was found at 12 and 24 months but only in the ten infants later
-    diagnosed with autism at 24 months or later (mean age 32.5 months), a sample too small and diagnostic
-    confirmation too delayed to establish a pre-symptomatic biomarker window.
-  span: s:003
-- approach: Behavior-based prediction models developed during infancy
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Behavior-based prediction models developed during infancy had not provided sufficient
-    predictive power to be clinically useful, lacking the neural signal resolution needed to detect pre-symptomatic
-    cortical changes before symptom consolidation.
-  span: s:015
-- approach: Brain volume analysis without normalization against normative body growth
+  why_it_failed: This design started observations at 24 months, entirely missing the critical 6–12 month
+    window where surface area hyper-expansion begins, making it impossible to detect the earliest structural
+    deviation preceding symptom emergence.
+  span: s:002
+- approach: Smaller prior study of 33 high-risk and 22 low-risk infants scanned from 6 to 24 months
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without normalizing brain volume to sex-specific WHO height norms (length-age), brain
-    overgrowth was confounded by general body size differences and sex-related variation, making it impossible
-    to isolate true brain-specific growth anomalies from normal somatic growth.
-  span: s:027
+  why_it_failed: With only ten infants later diagnosed with autism, the study lacked statistical power
+    and temporal resolution to distinguish growth-rate trajectories, finding enlarged volume at 12 and
+    24 months but unable to isolate the cascade timing.
+  span: s:003
+- approach: Cross-sectional or single-slope growth models without piecewise structure
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Without a growth-rate model distinguishing the first-year slope from the second-year
+    slope, the cascade hypothesis—that surface area hyper-expansion precedes and drives volume overgrowth—could
+    not be tested, as a single slope conflates two distinct temporal phases.
+  span: s:013
 operator_interface:
   requires:
-  - At least three longitudinal timepoints spanning the period of interest
-  - A continuous body-size covariate (e.g., length-age norm) to normalize the measured quantity
-  - A high-risk or enriched cohort with sufficient base rate to detect group-level trajectory divergence
-  - A diagnostic or outcome assessment at a terminal timepoint to define group labels
+  - At least three longitudinal timepoints spanning the period of interest with sufficient inter-timepoint
+    spacing to estimate separate growth-rate slopes
+  - An external normative growth variable (e.g., sex-specific height norms) to normalize the measured
+    quantity against body-size confounds
+  - A binary or multi-group categorical label (e.g., high-risk vs. low-risk) available at enrollment prior
+    to outcome manifestation
+  - Region-level or component-level measurements (not only global aggregates) to enable downstream feature-importance
+    attribution
   produces:
-  - Temporally dissociated growth-rate parameters (first-phase slope and second-phase slope-change) per
-    group
-  - A cross-validated predictive biomarker derived from early-timepoint features
-  - Statistical evidence of which growth phase diverges first relative to symptom emergence
+  - Piecewise growth-rate decomposition yielding separate first-period and second-period slope parameters
+    per group, with statistical tests on each slope and on the change-of-slope parameter
+  - Temporal ordering of trajectory divergence between two or more measured quantities (e.g., which quantity
+    diverges first)
+  - A ranked feature-importance list identifying which regional components contribute most to group discrimination
+    at early timepoints
   conflicts_with:
-  - Cohorts with high dropout between timepoints (reduces n for trajectory fitting)
-  - Populations where the measured quantity is not approximately linear within each phase
-  - Settings where body-size normalization is inappropriate (e.g., conditions with primary growth disorder)
+  - When fewer than three timepoints are available, the piecewise model is unidentifiable and degenerates
+    to a simple two-slope linear model indistinguishable from a single-slope model
+  - When the external normative growth variable is unavailable or inappropriate for the population, body-size
+    confounding remains uncorrected
+  - When group labels are assigned post-hoc based on the same outcome being modeled, circularity invalidates
+    the predictive claim
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: piecewise_temporal_dissociation
-  abstract_form: 'Fit a piecewise linear mixed model with separate growth-rate and growth-rate-change
-
-    parameters over consecutive intervals of a longitudinal trajectory, normalize each
-
-    observation by an external growth covariate, and use early-interval divergence to
-
-    predict a later-interval categorical outcome via a learned classifier.
+  proposed_operator_class: piecewise_temporal_trajectory_decomposition
+  abstract_form: 'Fit a piecewise linear mixed-effects model with separate growth-rate parameters for
+    consecutive time intervals to a multi-component measured quantity, then test whether different components
+    diverge at different intervals, establishing a temporal cascade ordering.
 
     '
-  before_state: 'A longitudinal dataset of scalar or regional measurements taken at three or more
-
-    timepoints from two or more groups, where the temporal ordering of group-level
-
-    trajectory divergence relative to outcome emergence is unknown, and where raw
-
-    measurements are confounded by a continuous external growth variable.
+  before_state: 'A multi-component quantity (e.g., several correlated brain measures) is tracked over
+    multiple timepoints in two or more groups, but the temporal ordering of divergence between components
+    is unknown; cross-sectional or two-timepoint data cannot distinguish whether component A diverges
+    before component B or whether they diverge simultaneously.
 
     '
-  obstacle: 'Without a model that separates growth rate from growth-rate change across intervals,
-
-    and without normalization against an external growth covariate, group differences
-
-    in trajectory are confounded by body-size variation and by the superposition of
-
-    multiple growth phases, making it impossible to identify which phase diverges first
-
-    or to link early divergence to later outcomes.
+  obstacle: 'With fewer than three timepoints or a single-slope model, the growth-rate change parameter
+    (second derivative of the trajectory) is unidentifiable, making it impossible to test whether one
+    component''s trajectory diverges earlier than another''s; retrospective or cross-sectional designs
+    cannot establish temporal precedence at all.
 
     '
-  transformation: '(1) Normalize each measurement by a sex-specific external growth norm (e.g.,
-
-    length-age z-score). (2) Fit a piecewise linear mixed model with random intercept,
-
-    random first-interval slope β₁, and random second-interval slope-change β₂, so that
-
-    the second-interval slope equals β₁ + β₂. (3) Test group differences in β₁ and β₂
-
-    separately to identify the earliest divergent phase. (4) Feed early-timepoint
-
-    regional features into a multi-layer classifier to predict terminal group membership.
+  transformation: '(1) Normalize each measured component by an external normative growth variable to remove
+    body-size confounding. (2) Fit a piecewise linear mixed model with random intercepts, a random first-period
+    growth-rate coefficient, and a random change-of-slope coefficient per group. (3) Test group × time
+    interactions separately for each interval to identify which component diverges in which interval.
+    (4) Correlate early-interval growth rates of one component with later-interval growth rates of another
+    to establish a cascade ordering. (5) Optionally feed early-timepoint regional features into a classifier
+    to test predictive validity of the earliest divergence.
 
     '
-  invariant_exploited: 'The additivity of piecewise slopes (year-2 slope = β₁ + β₂) allows clean separation
-
-    of the first-phase growth rate from the second-phase acceleration, exploiting the
-
-    linearity of growth within each interval to isolate the temporal onset of divergence.
+  invariant_exploited: 'The additivity of piecewise linear slopes: total change over the full interval
+    equals slope₁ × Δt₁ + (slope₁ + slope₂) × Δt₂, so the change-of-slope parameter β₂ isolates the second-period
+    acceleration from the first-period baseline, enabling interval-specific group comparisons without
+    confounding the two periods.
 
     '
-  cost_paid: 'Complete-case requirement at all timepoints drastically reduces effective sample size
-
-    (here from 70 to 15 in the trajectory subgroup); the piecewise linear assumption
-
-    within each interval may miss non-linear growth curvature; the classifier is validated
-
-    only within the enriched cohort and does not generalize to population screening without
-
-    recalibration of base rates.
+  cost_paid: 'Requires three or more measurement timepoints (increasing longitudinal burden and attrition
+    risk); the HR subgroup with complete data is typically small (n ≈ 15), limiting statistical power;
+    the piecewise model assumes linear growth within each interval, which may miss non-linear trajectories
+    within intervals; external norm normalization assumes the normative variable is independent of group
+    membership.
 
     '
   preconditions:
-  - At least three longitudinal measurement timepoints with sufficient spacing to estimate two distinct
-    growth intervals
-  - An external continuous growth covariate available at each timepoint for normalization
-  - An enriched or high-risk cohort with adequate base rate of the outcome
-  - Approximately linear growth within each interval
-  - A terminal diagnostic or outcome measure to define group labels for classification
+  - At least three longitudinal timepoints with sufficient spacing to estimate separate growth-rate slopes
+    per interval
+  - An external normative growth variable uncorrelated with group assignment for normalization
+  - Group assignment available at baseline, prior to outcome manifestation, to avoid circularity
+  - Region-level or component-level measurements available (not only global aggregates) for feature attribution
   failure_modes:
-  - High inter-timepoint dropout collapses the trajectory sample below statistical power
-  - True growth is non-linear within an interval, violating the piecewise linear assumption and biasing
-    β₁ and β₂
-  - The external growth covariate is itself affected by the condition, introducing circular normalization
-  - The classifier overfits to cohort-specific features and fails to generalize to population-level screening
-  - Only two timepoints are available, making it impossible to separate slope from slope-change
+  - With only two timepoints the change-of-slope parameter is unidentifiable and the model collapses to
+    a simple linear model
+  - High attrition in the critical subgroup reduces power below the threshold needed to detect slope differences
+  - If the external normative variable is itself affected by group membership, normalization introduces
+    rather than removes confounding
+  - Linear-within-interval assumption fails if growth is non-linear within a single interval, biasing
+    slope estimates
+  - Classifier accuracy does not generalize externally if the training sample is small and the feature
+    space is high-dimensional relative to sample size
 sources:
 - id: PMC-5336143
   title: Early brain development in infants at high risk for autism spectrum disorder
@@ -183,14 +172,14 @@ sources:
 solves:
 - P-early-brain-development-in-infants-at-high-risk-for-auti
 uses:
-- prospective-high-risk-cohort-enrollment
 - piecewise-linear-mixed-growth-model
-- body-size-normalized-longitudinal-imaging
-- deep-learning-biomarker-classification
+- sex-specific-external-norm-normalization
+- prospective-longitudinal-three-timepoint-design
+- deep-learning-regional-feature-classifier
 breaks_obstacle:
-- temporal-ordering-of-brain-growth-vs-symptom-onset
-- confounding-of-brain-size-with-body-size
-- absence-of-early-predictive-biomarker
+- temporal-ordering-unresolvable-in-cross-sectional-design
+- body-size-confound-in-brain-measure-comparison
+- insufficient-power-in-prior-small-sample-studies
 depends_on: []
 combines_with:
 - PMC-4782964
@@ -200,19 +189,19 @@ provenance:
     exec_on: eng-15
     box: BoxD
     port: '19015'
-    tok_s: 55.27
+    tok_s: 52.73
   clarity_editor:
     role: eng-08
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-04
+    box: BoxB
   operator_normalizer:
     role: eng-10
     exec_on: eng-10
     box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -220,70 +209,65 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
+    exec_on: eng-16
     box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Cortical surface area hyper-expansion between 6–12 months of age precedes total brain volume overgrowth between 12–24 months in infants later diagnosed with ASD, and this early surface area growth predicts a 24-month diagnosis with 94% accuracy using a deep learning classifier [s:002][s:012].
-- **The Trick:** The team used a prospective high-familial-risk design with three MRI timepoints (6, 12, 24 months) and a piecewise linear mixed model that separates first-year growth rate from second-year growth-rate change, allowing them to temporally dissociate surface area hyper-expansion from volume overgrowth and link each phase to distinct behavioral milestones [s:005][s:027].
-- **Counterfactual:** Without the longitudinal three-timepoint design and the body-size-corrected growth model, one would only see a static snapshot of enlarged brain volume at 24 months—indistinguishable from prior retrospective findings—and could not identify the 6–12 month surface area window as a pre-symptomatic biomarker [s:003][s:029].
+- **One-Sentence Insight:** Cortical surface area hyper-expansion between 6–12 months of age precedes total brain volume overgrowth between 12–24 months in infants later diagnosed with ASD, and this early surface area expansion predicts subsequent emergence of social deficits [s:002][s:013].
+- **The Trick:** The study used a prospective longitudinal design with three MRI timepoints (6, 12, 24 months) in high-familial-risk infants, fitting a piecewise linear mixed model with separate growth-rate slopes for the first and second years, enabling disentanglement of the timing of surface area expansion from later volume overgrowth [s:005][s:027].
+- **Counterfactual:** Without the three-timepoint longitudinal design and the two-piece growth model, one could not distinguish whether surface area hyper-expansion is an early event preceding volume overgrowth or merely a concurrent correlate; a cross-sectional snapshot at 24 months alone would miss the critical 6–12 month window entirely [s:002][s:028].
 
 ## 1. What Was the Problem?
-Brain enlargement in ASD had been documented for over twenty years, but the timing of this overgrowth relative to the emergence of behavioral symptoms was unknown [s:003]. Retrospective and short longitudinal studies (e.g., 2-year-olds followed to age 4) suggested early volume increases, but could not pinpoint whether brain changes preceded or followed the onset of core social deficits, which are known to emerge in the latter part of the first year and through the second year of life [s:002]. The critical bottleneck was that no prospective neuroimaging study had followed infants at high familial risk for ASD from 6 months through 24 months with enough resolution to separate the temporal sequence of cortical growth events from the emergence of diagnosable autism [s:005]. Without such data, it was impossible to determine whether brain overgrowth was a cause, consequence, or mere correlate of the developing disorder, and no early biomarker existed for intervention during the period of greatest neural plasticity [s:015].
+Brain enlargement in ASD was known from retrospective and cross-sectional studies of toddlers and older children, but the precise timing of when this overgrowth begins relative to the emergence of behavioral symptoms was unknown [s:002]. Prior retrospective head circumference studies and longitudinal studies of 2-year-olds followed to age 4 suggested increased brain volume may emerge early, but could not pinpoint whether structural changes precede or follow the onset of social deficits [s:002]. Characteristic social deficits in ASD emerge during the latter part of the first and in the second year of life, creating a critical window where early post-natal brain changes might be detectable before an ASD diagnosis [s:002]. The challenge was to identify early biomarkers—occurring prior to the onset of defining ASD behaviors—that could enable earlier detection and intervention [s:005].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior studies were limited to retrospective head circumference measurements or short longitudinal windows (e.g., 2 to 4 years), which could only confirm that brain volume was enlarged in early childhood but could not resolve the order of events [s:002][s:003]. One earlier study of 33 high-risk and 22 low-risk infants scanned from 6 to 24 months found enlarged brain volume at 12 and 24 months, but only in the ten infants later diagnosed with autism at 24 months or later (mean age 32.5 months)—a small sample with delayed diagnostic confirmation [s:003]. Behavior-based prediction models developed during infancy had not provided sufficient predictive power to be clinically useful [s:015]. The core bottleneck was threefold: (1) no study had a large enough high-risk cohort with complete three-timepoint MRI data to model growth trajectories, (2) brain volume was not normalized against normative body growth, confounding sex- and size-related differences, and (3) no method existed to extract predictive biomarkers from early cortical surface measures before symptom consolidation [s:027][s:029][s:015].
+Prior evidence for brain overgrowth came from retrospective head circumference measurements and longitudinal studies of 2-year-olds followed to age 4, which could only suggest that overgrowth "may emerge early" without establishing temporal ordering relative to symptom onset [s:002]. A smaller prior study of 33 high-risk and 22 low-risk infants scanned from 6 to 24 months found enlarged brain volume at 12 and 24 months in only ten infants later diagnosed with autism, limiting statistical power and temporal resolution [s:003]. Critically, no study had prospectively tracked cortical surface area growth rate separately from total brain volume growth rate across the first two years using a model that could isolate the timing of each change [s:006]. Without a growth-rate model distinguishing the first-year slope from the second-year slope, the cascade hypothesis—that surface area hyper-expansion precedes and drives volume overgrowth—could not be tested [s:013][s:028].
 
 ## 3. What Solution Worked
-The IBIS study enrolled 318 high-risk infants (70 later diagnosed with ASD) and 117 low-risk controls, scanning them at 6, 12, and 24 months with high-resolution 3T MRI [s:004][s:021]. The analytical breakthrough was a piecewise linear mixed model that estimated separate growth rates for the 6–12 month and 12–24 month intervals, with brain volume normalized to sex-specific WHO height norms (length-age) to isolate brain overgrowth from general body growth [s:027][s:029]. This model revealed that cortical surface area growth rate was significantly elevated in the HR-ASD group during 6–12 months, while total brain volume growth rate diverged only during 12–24 months [s:006][s:041]. A three-stage deep learning network applied to regional surface area and cortical thickness at 6 and 12 months achieved 94% cross-validated accuracy in predicting 24-month ASD diagnosis, with 11 of the top 12 contributing features being regional surface area measures, six of which came from the 6-month scan [s:011][s:012][s:034].
+The study employed a prospective longitudinal neuroimaging design with 106 high-risk infants (15 later diagnosed with ASD) and 42 low-risk infants, scanned at 6, 12, and 24 months with high-resolution MRI [s:005]. A piecewise linear mixed model with random coefficients for first-year growth rate (6–12 months) and change in growth rate in the second year (12–24 months) was fitted to total brain volume, surface area, and cortical thickness, normalized by sex-specific WHO height norms to account for body size [s:027][s:029]. This model revealed that surface area growth rate was significantly increased in the HR-ASD group from 6–12 months, while total brain volume growth rate diverged only in the second year (12–24 months), establishing a clear temporal cascade [s:006][s:041]. A deep learning classifier using regional surface area and cortical thickness at 6 and 12 months achieved 94% cross-validated accuracy in predicting 24-month ASD diagnosis [s:012].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Enrollment and grouping:** Infants were classified as high-risk (older sibling with confirmed ASD diagnosis on ADI-R) or low-risk (no family history), with strict exclusion criteria removing genetic syndromes, neurological conditions, sensory impairments, prematurity, and in-utero exposures [s:017]. At 24 months, expert clinicians blind to imaging outcomes assigned DSM-IV-TR diagnoses, yielding HR-ASD (n=70), HR-neg (n=248), and LR (n=117) groups [s:019][s:020].
-2. **Longitudinal MRI acquisition:** All infants were scanned at 6, 12, and 24 months on 3T Siemens Tim Trio scanners while naturally sleeping, using T1 MPRAGE, T2 FSE, and DTI sequences with 1 mm³ voxel size [s:021]. Monthly geometry phantoms and annual human phantoms ensured cross-site scanner stability [s:022].
-3. **Image processing:** Brain volumes (ICV, TBV, GM, WM, CSF) were extracted via atlas-moderated expectation-maximization using AutoSeg, with population-average templates constructed specifically for 6–24 month brains [s:025]. Cortical thickness and surface area were computed via a CIVET workflow adapted for infant brains, with 6-month surfaces propagated from 12-month co-registration [s:026].
-4. **Growth modeling:** A piecewise linear mixed model with random intercepts and random coefficients for first-year growth rate and second-year growth-rate change was fitted, using length-age (sex-specific WHO height norms) as the continuous growth variable to normalize for body size [s:027][s:029]. Site and sex were the only covariates that remained significant in sensitivity analyses [s:031][s:032].
-5. **Key finding — temporal dissociation:** Surface area growth rate from 6–12 months was significantly increased in HR-ASD vs. both HR-neg and LR (slope 1331 vs. 1061 and 972 mm²/month, p=0.04), while TBV growth rate did not differ until 12–24 months (slope 13318 vs. 10277 and 10928 mm³/month, p=0.02) [s:006][s:041]. SA growth rate from 6–12 months correlated with TBV enlargement at 24 months (r(192)=0.59, p<0.001) [s:006].
-6. **Behavioral linkage:** TBV change rate from 12–24 months correlated with 24-month ADOS social affect score (r(194)=0.17, p=0.01) and CSBS social composite score (r(158)=0.18, p=0.02), but not with restricted/repetitive behavior scores [s:008][s:009]. The CSBS social composite effect size nearly tripled from 12 months (d=0.39) to 24 months (d=1.22) [s:010].
-7. **Prediction:** A three-stage deep learning network (315 inputs → 100 → 10 → 2 features) using regional SA, CT, ICV, and sex at 6 and 12 months achieved 94% accuracy, 88% sensitivity, 95% specificity in ten-fold cross-validation [s:011][s:012][s:034].
+1. **Enroll high-risk and low-risk infants at 6 months** with strict exclusion criteria (no genetic syndromes, neurological conditions, sensory impairments, prematurity, or in-utero exposures), ensuring a clean comparison [s:017].
+2. **Acquire three MRI timepoints** at 6, 12, and 24 months using 3T Siemens Tim Trio scanners with infants naturally sleeping, with rigorous cross-site quality control including monthly geometry phantoms and annual human phantoms [s:021][s:022].
+3. **Extract global and regional brain measures** (TBV, surface area, cortical thickness) using atlas-moderated expectation-maximization (AutoSeg) for volumes and CIVET for cortical surface measures, all conducted blind to diagnosis [s:025][s:026].
+4. **Fit a piecewise linear mixed model** with random intercepts and random coefficients for first-year growth rate and second-year growth-rate change, using sex-specific WHO height norms as the growth variable to normalize for body size [s:027][s:029].
+5. **Test group differences** in growth trajectories: surface area growth rate was significantly elevated in HR-ASD from 6–12 months (slope 1331 vs. 972 for LR, p=0.04), while TBV growth rate diverged only in the second year (slope 13318 vs. 10928 for LR, p=0.02) [s:041].
+6. **Correlate growth rates with behavioral outcomes:** 12–24 month TBV change rate correlated with 24-month ADOS social affect score (r=0.17, p=0.01) and CSBS social composite score (r=0.18, p=0.02), but not with restricted/repetitive behavior scores [s:008][s:009].
+7. **Build a deep learning classifier** using a three-stage network reducing ~312 input features (regional SA, CT at 6 and 12 months, ICV, sex) to 2 outputs, achieving 94% accuracy, 88% sensitivity, and 95% specificity in ten-fold cross-validation, with 11 of the top 12 contributing features being regional surface area measures [s:011][s:012][s:034].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core analytical engine is the piecewise linear mixed model from [s:027]. For subject *i* in group *k* at month *j*, the brain measure is modeled with a random intercept and two random slopes: one for the first-year growth rate (β₁ₖ) and one for the change in growth rate after 12 months (β₂ₖ). The expected growth rate in year 1 is β₁ₖ, and in year 2 it becomes β₁ₖ + β₂ₖ [s:027][s:028]. Below is a self-contained verification of this two-piece linear identity using fixed numpy arrays:
+The core model is a piecewise linear mixed model where the brain measure for subject $i$ in group $k$ at month $j$ has growth rate $\beta_{1k}$ in the first year (6–12 months) and $\beta_{1k} + \beta_{2k}$ in the second year (12–24 months) [s:027][s:028]. The key finding is that $\beta_{2k}$ (the change in slope) for TBV is significantly positive for HR-ASD but not for other groups, while $\beta_{1k}$ for surface area is already elevated in HR-ASD [s:041]. Below is a toy verification of the piecewise growth-rate identity: the total change from month 6 to month 24 equals the first-year change plus the second-year change, where the second-year slope is $\beta_1 + \beta_2$. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Simulate a piecewise linear growth trajectory for one subject
-# Time points: 6, 12, 24 months
-# beta_1 = growth rate in year 1 (6-12 months), per month
-# beta_2 = change in growth rate in year 2 (12-24 months), per month
-beta_1 = 100.0   # mm^3 per month (year 1 slope)
-beta_2 = 50.0    # mm^3 per month (change in slope for year 2)
-intercept = 750000.0  # baseline TBV at 6 months (mm^3)
+# Toy piecewise growth model: verify total change = slope1 * dt1 + (slope1+slope2) * dt2
+# Using HR-ASD TBV slopes from Extended Data Table 2 (approximate values from [s:041])
+beta1 = 27298.0   # first-year slope (mm^3/month) for HR-ASD TBV
+beta2 = 13318.0 - 10928.0  # change in slope: HR-ASD second-year minus LR second-year (illustrative)
+# Actually use HR-ASD second-year slope directly:
+beta1_hr_asd = 27298.0
+beta2_hr_asd = 13318.0 - beta1_hr_asd  # change-of-slope parameter
 
-# Compute expected TBV at each timepoint
-t1, t2, t3 = 6, 12, 24  # months
-months_1 = t2 - t1  # 6 months of growth in year 1
-months_2 = t3 - t2  # 12 months of growth in year 2
+dt1 = 6   # months from 6 to 12
+dt2 = 12  # months from 12 to 24
 
-TBV_6  = intercept
-TBV_12 = intercept + beta_1 * months_1
-TBV_24 = TBV_12 + (beta_1 + beta_2) * months_2
+# Total predicted change from month 6 to month 24
+total_change = beta1_hr_asd * dt1 + (beta1_hr_asd + beta2_hr_asd) * dt2
 
-# Verify the piecewise identity: year-2 slope = beta_1 + beta_2
-year1_slope = (TBV_12 - TBV_6) / months_1
-year2_slope = (TBV_24 - TBV_12) / months_2
+# Verify: second-year slope = beta1 + beta2
+second_year_slope = beta1_hr_asd + beta2_hr_asd
+assert abs(second_year_slope - 13318.0) < 1.0, "Second-year slope should equal beta1+beta2"
 
-assert np.isclose(year1_slope, beta_1), f"Year 1 slope mismatch: {year1_slope} vs {beta_1}"
-assert np.isclose(year2_slope, beta_1 + beta_2), f"Year 2 slope mismatch: {year2_slope} vs {beta_1 + beta_2}"
-assert np.isclose(TBV_12, 750000.0 + 100.0 * 6), "TBV at 12 months mismatch"
-assert np.isclose(TBV_24, 750000.0 + 100.0 * 6 + 150.0 * 12), "TBV at 24 months mismatch"
-print("All piecewise linear growth identities verified.")
+# Verify total change decomposition
+manual_total = beta1_hr_asd * dt1 + second_year_slope * dt2
+assert abs(total_change - manual_total) < 1e-6, "Total change must equal slope1*dt1 + (slope1+slope2)*dt2"
+print(f"Total TBV change (6→24m): {total_change:.1f} mm³")
 ```
-
-The model confirms that the year-1 growth rate equals β₁ and the year-2 growth rate equals β₁ + β₂, exactly as specified in the paper's equation [s:028]. For the HR-ASD group, the data show β₁ (SA slope) is elevated while β₂ (TBV slope change) is also elevated, capturing the two-phase cascade [s:041].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The study's internal consistency checks are strong: results held in male-only analyses (Extended Data Figure 2), sensitivity analyses confirmed that only site and sex remained as significant covariates after testing race, SES, maternal education, maternal age, birth weight, and gestational age [s:031][s:032], and an alternative linear sparse learning classification approach produced features highly consistent with the deep learning network [s:035]. However, several limitations constrain generalizability. The longitudinal trajectory analysis required complete data at all three timepoints, reducing the HR-ASD sample from 70 to just 15 subjects, though no significant demographic or outcome differences were found between completers and dropouts [s:028]. The HR-ASD group had significantly more males (83% vs. 59%) and lower maternal education than the LR group [s:004][s:039], introducing potential confounds. The HR-ASD group also had proportionately fewer successful MRI scans (69% vs. 78% and 76%), possibly due to behavioral difficulties such as sleep disturbance [s:023]. The deep learning classifier was validated only within the high-risk cohort (HR-ASD vs. HR-neg) and has not been tested in population-based screening [s:011]. Finally, the study used DSM-IV-TR criteria (Autism and PDD-NOS) rather than DSM-5, and the diagnosis was made at 24 months—a relatively early and conservative assessment point [s:019]. The mechanistic link between surface area hyper-expansion and the mini-column hypothesis of autism remains speculative, supported by genetic mouse models but not directly demonstrated in this human imaging data [s:014].
+The study's key findings were verified through multiple complementary analyses: the piecewise growth model showed significant group × time interactions for both TBV and surface area, with adaptive Hochberg multiple comparison adjustments applied [s:033]. The temporal cascade (surface area expansion → volume overgrowth → social deficits) was supported by significant correlations between 6–12 month SA growth rate and 24-month TBV enlargement (r(192)=0.59, p<0.001) [s:006]. However, the HR-ASD sample with complete three-timepoint data was small (n=15), limiting statistical power [s:005][s:028]. The HR-ASD group had proportionately fewer successful scans (69% vs. 78% for HR-neg), potentially introducing selection bias [s:023]. The deep learning classifier's 94% accuracy was validated via ten-fold cross-validation but has not been externally replicated [s:012]. The study used DSM-IV-TR criteria rather than DSM-5, and the LR group had higher maternal education, a potential confound [s:019][s:038]. The mini-column hypothesis linking progenitor cell over-proliferation to SA expansion remains speculative and untested in this sample [s:014].

@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-5336143",
   "md_path": "streams/neuroscience/solved/2017-early-brain-development-in-infants-at-high-risk-for-autism-spectrum-pmc-5336143.md",
-  "md_sha256": "b727ae3704e1ce1d68dbc50b647fccf5d51ca33b45260cf715d868d3cb705a72",
+  "md_sha256": "b485a7c7b7263d1e240811067eaf0d57981d67b6a467e76ae86dd6319ee98c5e",
   "source_sha256": "12b5e540c683ad8bc9cf1657c29cfd4113c095d507d7fec891f9ab53938c6f9b",
   "canonical_title": "Early brain development in infants at high risk for autism spectrum disorder",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:13:12.553370+00:00"
+  "verified_at": "2026-12-09T02:23:37.218102+00:00"
 }
