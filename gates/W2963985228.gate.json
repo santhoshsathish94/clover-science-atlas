@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2963985228",
+  "md_path": "streams/mathematics/solved/2003-generators-and-representability-of-functors-in-commutative-and-nonco-w2963985228.md",
+  "md_sha256": "04c5e38635fdbe7f1a0d4ae576e6595d2164d0bc14fbda42d9347efeafe33c78",
+  "source_sha256": "21eaedfec483ecea56d515012fed74bf6b500e456fc78e9f33345d2c9aa74916",
+  "canonical_title": "Generators and Representability of Functors in Commutative and Noncommutative Geometry",
+  "canonical_year": 2003,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:43:03.522932+00:00"
+}
