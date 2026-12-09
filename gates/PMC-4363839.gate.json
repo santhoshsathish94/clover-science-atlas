@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-4363839",
   "md_path": "streams/materials/solved/2015-exciton-binding-energy-of-monolayer-ws2-pmc-4363839.md",
-  "md_sha256": "2d6e30fa0975c73bd7cb6ea9c5e887ce978b73b545e8774d4c1b02e37bf8f414",
+  "md_sha256": "74ef1368e7a0ec52aa5dcf5904e09c5d62a424eef9197227070624cf932cd229",
   "source_sha256": "e3be0f04bf4280d6e71ab457ce87778da340df1367e13074c3535e98996196be",
   "canonical_title": "Exciton Binding Energy of Monolayer WS2",
   "canonical_year": 2015,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:09:39.088088+00:00"
+  "verified_at": "2026-12-09T08:35:38.426807+00:00"
 }
