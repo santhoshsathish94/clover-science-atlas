@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2750906",
+  "md_path": "streams/neuroscience/solved/2008-the-impact-of-global-signal-regression-on-resting-state-correlations-pmc-2750906.md",
+  "md_sha256": "6bfb605be77a49c8ecdd54a764956c924be2034da3063286306aa830e6e2ca33",
+  "source_sha256": "dc6e4975b6cc728412312c7148557533be1ac74b7195066f11bbba3489c0863f",
+  "canonical_title": "The impact of global signal regression on resting state correlations: Are anti-correlated networks introduced?",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:55:06.480124+00:00"
+}
