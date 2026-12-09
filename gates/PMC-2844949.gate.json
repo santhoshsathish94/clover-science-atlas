@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2844949",
+  "md_path": "streams/medicine/solved/2010-the-impact-of-advance-care-planning-on-end-of-life-care-in-elderly-p-pmc-2844949.md",
+  "md_sha256": "d99e7341c1ff73a97c31e057d8b738e285a43db48a2e8dbe555c059bd9bfcdac",
+  "source_sha256": "e39ebdda47191f7cd3f11c1114d4302a6caaea940d185fffb9c4f340544f0e70",
+  "canonical_title": "The impact of advance care planning on end of life care in elderly patients: randomised controlled trial",
+  "canonical_year": 2010,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:24:00.515636+00:00"
+}
