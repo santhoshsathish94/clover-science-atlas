@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0902.1968",
+  "md_path": "streams/physics/solved/2009-skyrmion-lattice-in-a-chiral-magnet-arxiv-0902.1968.md",
+  "md_sha256": "052e09d0b39895395f2d36fdf78af30466cd10d2ba1f6bb061707bcc8ed9e8dd",
+  "source_sha256": "859cd051c55f1138719e45091c310b028d47b063b99d193cd3769959ac11b0c7",
+  "canonical_title": "Skyrmion Lattice in a Chiral Magnet",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:05:26.369033+00:00"
+}
