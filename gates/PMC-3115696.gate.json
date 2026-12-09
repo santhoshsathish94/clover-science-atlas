@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3115696",
   "md_path": "streams/neuroscience/solved/2011-exome-sequencing-in-sporadic-autism-spectrum-disorders-identifies-se-pmc-3115696.md",
-  "md_sha256": "087cc18c4d92fb18f7df79b5381b823d1b0e1ec835efab4e9ee89c06c8129d2b",
+  "md_sha256": "23546da4ec86ce2275c273b220baa3f73acd08cb0ce61a69687b0c62d5185e17",
   "source_sha256": "be9d1113f77383882fa4cc302c14adf68bf03f29e217e358629606bb9b863a8e",
   "canonical_title": "Exome sequencing in sporadic autism spectrum disorders identifies severe de novo mutations",
   "canonical_year": 2011,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
+  "auditor_score": 4,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:57:43.984042+00:00"
+  "verified_at": "2026-12-09T02:15:47.859457+00:00"
 }

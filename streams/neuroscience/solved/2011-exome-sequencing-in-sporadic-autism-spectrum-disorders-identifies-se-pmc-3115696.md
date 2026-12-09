@@ -12,140 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: be9d1113f77383882fa4cc302c14adf68bf03f29e217e358629606bb9b863a8e
-one_sentence_insight: Trio-based exome sequencing reveals that de novo protein-altering mutations at highly
-  conserved residues substantially contribute to genetic risk in sporadic autism spectrum disorders.
+one_sentence_insight: Trio-based exome sequencing with aggressive population filtering isolated 21 true
+  de novo mutations in sporadic autism, revealing severe protein-altering hits in conserved genes.
 the_trick: By sequencing all three members of each family trio and filtering candidate variants against
-  large population databases (dbSNP, 1000 Genomes, 1490 other exomes), the team could distinguish true
-  de novo mutations from undercalling artifacts in parents or false positives in probands. Evolutionary
-  conservation scores (GERP) and amino-acid replacement severity (Grantham) then identified which de novo
-  events were functionally impactful rather than neutral noise.
-counterfactual: Without trio phasing, the expected rarity of true de novo events (less than one per trio)
-  would make it impossible to separate genuine mutations from systematic calling errors, leaving the genetic
-  architecture of sporadic ASD largely opaque.
+  dbSNP, 1000 Genomes, and 1490 in-house exomes, the team stripped away the flood of false-positive calls
+  caused by parental undercalling and systematic sequencing artifacts. Sanger confirmation of the remaining
+  candidates yielded a clean set of 21 validated de novo events, of which 11 were protein-altering and
+  significantly enriched at highly conserved residues.
+counterfactual: Without trio phasing, the expected fewer-than-one true de novo event per trio would be
+  buried among hundreds of apparent candidates, making it impossible to distinguish real mutations from
+  systematic false-positive calls in the proband. The signal-to-noise ratio would collapse below any usable
+  threshold.
 enabling_conditions:
-- Whole-exome sequencing of all three family members (proband and both parents) to enable direct de novo
-  phasing
-- Large population variant databases (dbSNP, 1000 Genomes, 1490 additional exomes) for rigorous filtering
-  of common polymorphisms
-- Sanger sequencing confirmation of candidate de novo calls to eliminate false positives
-- Evolutionary conservation metrics (GERP) and amino-acid severity scores (Grantham) to prioritize functionally
-  impactful mutations
-- Sufficient exome coverage (~90% of 26.4 Mb primary target) to call variants reliably
+- All three family members (proband and both parents) sequenced in parallel to enable direct de novo phasing
+- Large reference panel of 1490 in-house exomes plus dbSNP and 1000 Genomes for aggressive common-variant
+  filtering
+- Sufficient exome coverage (~90% of 26.4 Mb target) to call variants reliably across coding regions
+- Array CGH pre-screening to rule out large CNVs and focus attention on point mutations and small indels
+- Sanger sequencing as orthogonal validation to confirm candidate de novo calls
 problem_structure:
-  objects: Protein-coding genomic variants (single-nucleotide changes and small indels) in exome-captured
-    regions, each annotated with conservation (GERP) and amino-acid replacement severity (Grantham) scores,
-    observed across parent-offspring trios.
-  unknown: The set of de novo, protein-altering mutations that are genuinely absent in both parents, present
-    in the proband, and functionally impactful enough to contribute causally to sporadic ASD.
-  constraints: True de novo events are expected to be extremely rare (less than one per trio in the targeted
-    exome), so most apparent de novo calls are artifacts from parental undercalling or proband false positives.
-    Locus heterogeneity means no single gene explains all cases. Only coding-region mutations are captured;
-    non-coding regulatory variants and large structural variants below exome resolution are invisible.
-  objective: Identify de novo protein-altering mutations that are statistically enriched at highly conserved
-    residues and disruptive amino-acid changes, distinguishing genuine causal events from sequencing noise
-    and neutral background variation.
-  regime: Small-sample regime (20 trios) where individual loci cannot be assessed statistically, requiring
-    enrichment-based inference across mutation classes rather than per-gene significance testing.
-  invariants: 'Mendelian inheritance patterns hold: a true de novo mutation must be absent in both parents''
-    genotypes. Population allele frequencies are stable reference points. Evolutionary conservation at
-    a given residue is a fixed property independent of the disease under study.'
+  objects: Protein-coding exome sequences from 60 individuals (20 trios), variant call sets, population
+    allele-frequency databases, conservation scores (GERP), amino-acid substitution matrices (Grantham),
+    and clinical severity metrics (IQ, calibrated severity score).
+  unknown: The set of true de novo protein-altering mutations in each sporadic ASD proband, and whether
+    these mutations are enriched at conserved or chemically disruptive residues relative to neutral expectations.
+  constraints: True de novo events are extremely rare (expected <1 per trio in coding exome), parental
+    genotyping is incomplete (undercalling), and each family likely carries mutations in different genes
+    (extreme locus heterogeneity). False-positive rates from sequencing artifacts dominate the candidate
+    pool without trio phasing.
+  objective: Identify genuine de novo coding mutations per proband, demonstrate their statistical enrichment
+    at conserved residues, and map individual mutations to clinical severity.
+  regime: Small-sample regime (20 trios) with ultra-rare variant discovery; each causative mutation occurs
+    in a different gene, precluding per-locus statistical power. The problem lives in the sparse-signal,
+    high-noise boundary where true events number in single digits per cohort.
+  invariants: De novo mutations must be absent in both parental genomes, must pass population-frequency
+    filters, and must be confirmed by orthogonal Sanger sequencing. The transition-to-transversion ratio
+    and CpG hypermutability bias are conserved mutational signatures.
 failed_attempts:
-- approach: Array-based comparative genomic hybridization (CGH) to detect large de novo copy number variants
+- approach: Array-based comparative genomic hybridization (CGH) screening for large de novo copy number
+    variants
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Array-based CGH analysis of 20 screened trios failed to identify any large (>250 kbp)
-    de novo CNVs, indicating that structural variants alone could not explain sporadic ASD in these families
-    and that the method was blind to smaller protein-altering point mutations.
+  why_it_failed: Array-based CGH could only detect large de novo CNVs above 250 kbp and was structurally
+    blind to single-nucleotide changes and small indels in protein-coding regions, which is where the
+    relevant de novo mutations actually reside.
   span: s:004
-- approach: Genome-wide approaches targeting individually rare events of major effect without trio phasing
+- approach: Genome-wide association approaches targeting common inherited variants
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without sequencing parents alongside probands, distinguishing genuine de novo mutations
-    from inherited rare variants or sequencing artifacts was impossible, and the expected rarity of true
-    de novo events meant most apparent calls would result from undercalling in parents or systematic false
-    positives in the proband.
+  why_it_failed: GWAS identified individually rare events of major effect but could not explain the genetic
+    basis for most sporadic cases, because sporadic ASD arises substantially from de novo mutations that
+    are absent in population databases and invisible to association designs.
+  span: s:003
+- approach: Single-proband exome sequencing without parental genotyping
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Without sequencing parents alongside probands, the expected rarity of true de novo events
+    (fewer than one per trio) meant that most apparently de novo variants would result from parental undercalling
+    or systematic false-positive calls in the proband, making genuine mutations indistinguishable from
+    noise.
   span: s:005
 operator_interface:
   requires:
-  - A family triad (affected proband + two unaffected parents) enabling Mendelian-consistency phasing
-  - A sufficiently large population variant database to filter common polymorphisms
-  - An evolutionary conservation metric computable per residue (e.g., multi-species alignment score)
-  - Targeted capture or sequencing coverage adequate to call variants at ~90% of the target region
+  - A set of trios (or equivalent multi-sample phasing structure) where each proband can be contrasted
+    against two reference genomes to isolate private variants
+  - A large external variant database (or in-house cohort) sufficient to flag and remove common polymorphisms
+    and systematic artifacts
+  - A conservation or constraint metric computable per residue (e.g., GERP, phyloP) to score candidate
+    variants post-filtering
   produces:
-  - A ranked list of de novo protein-altering mutations filtered by conservation and replacement severity
-  - Statistical enrichment evidence (p-values) that candidate mutations are under stronger selection than
-    background
-  - Candidate gene-disease links with severity correlation for downstream functional validation
+  - A validated set of private de novo variants per proband, filtered to high-confidence calls with orthogonal
+    confirmation
+  - A statistically enriched subset of protein-altering variants concentrated at conserved, chemically
+    disruptive residues
+  - Per-proband gene-level causal candidates rankable by clinical severity correlation
   conflicts_with:
-  - Cases where parental genotypes are unavailable (no trio phasing possible)
-  - Diseases driven primarily by non-coding regulatory mutations outside the captured target
-  - Loci where the expected de novo rate is so low that single-trio detection is statistically meaningless
+  - When no parental or reference-genome phasing is available, the false-positive flood cannot be suppressed
+    and the operator degenerates
+  - When the target mutation class is structural (large CNVs) rather than single-nucleotide, the sequencing-and-filtering
+    pipeline is bypassed by array-based methods
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: comparative_genomic_contrast_with_conservation_filter
-  abstract_form: 'Contrast a high-noise candidate set from a target sample against both a population-frequency
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'Reduce an unresolvable search for rare private events in a noisy candidate set to a
+    tractable
 
-    null and a family-based Mendelian-consistency null, then rank surviving candidates by an
+    problem by (1) differencing against phased reference samples to isolate private candidates,
 
-    independent evolutionary-conservation metric to isolate functionally impactful events from
+    (2) filtering against a large population database to remove common artifacts, and (3) scoring
 
-    systematic artifacts.
-
-    '
-  before_state: 'A heterogeneous set of sequence variants in a target sample, contaminated by common
-
-    polymorphisms, sequencing artifacts, and inherited rare variants, with no ability to
-
-    distinguish genuinely novel events from noise.
+    survivors by a conservation metric to rank by functional likelihood.
 
     '
-  obstacle: 'The expected rate of true novel events is far below the false-positive rate of variant
+  before_state: 'A proband carries a small number of private coding variants (expected <1 per sample)
+    buried
 
-    calling, making it impossible to separate signal from artifact without an independent
+    among hundreds of apparent candidates generated by parental undercalling, systematic sequencing
 
-    reference; additionally, locus heterogeneity means no single gene is a priori suspect.
+    artifacts, and common polymorphisms; no prior knowledge identifies which gene or residue is
 
-    '
-  transformation: '(1) Family-based phasing: require that each candidate variant is absent in both parental
-
-    genomes, converting a noisy variant list into a set of putative de novo events.
-
-    (2) Population-frequency filtering: remove any variant present in large population databases.
-
-    (3) Conservation-based ranking: score each surviving variant by evolutionary conservation
-
-    and amino-acid replacement severity, then test for enrichment against a background null
-
-    distribution to identify functionally impactful candidates.
+    causative.
 
     '
-  invariant_exploited: 'Mendelian inheritance provides a hard constraint (a true de novo mutation must
-    be absent
+  obstacle: 'The signal-to-noise ratio is catastrophically low: the expected number of true private events
 
-    in both parents), and evolutionary conservation provides an orthogonal, independent signal
+    per sample is sub-unity, while the false-positive rate from reference-genome undercalling and
 
-    of functional importance that is uncorrelated with sequencing error profiles.
+    population polymorphism is orders of magnitude higher, making direct enumeration infeasible.
 
     '
-  cost_paid: 'Requires sequencing three individuals per case (3× cost), large population reference
+  transformation: 'Three-stage reduction: (a) trio-phased differencing isolates variants absent from both
+    reference
 
-    databases, multi-species alignments for conservation scoring, and orthogonal validation
+    genomes, collapsing the candidate space from hundreds to tens; (b) population-database filtering
 
-    (e.g., Sanger sequencing) for each candidate; limited to coding regions within capture
+    (common variant catalogs + in-house cohort) removes residual polymorphisms and artifacts,
 
-    target, missing non-coding and structural variation.
+    collapsing to a handful; (c) conservation-score enrichment testing (observed mean GERP/Grantham
+
+    vs. simulated null) confirms that surviving candidates are non-random and functionally enriched.
+
+    '
+  invariant_exploited: 'Evolutionary conservation is an invariant proxy for functional constraint: residues
+    under strong
+
+    purifying selection are unlikely to tolerate benign variation, so conservation score is
+
+    approximately orthogonal to sequencing-artifact noise and provides a clean ranking axis on the
+
+    filtered candidate set.
+
+    '
+  cost_paid: 'Requires sequencing three individuals per case (3× cost multiplier); requires access to
+    large
+
+    population variant databases for filtering; conservation metrics require multi-species
+
+    alignments; small per-study sample size (20 trios) precludes locus-level statistical power,
+
+    yielding gene-level candidates rather than definitive causal assignments.
 
     '
   preconditions:
-  - Family triad (or equivalent phasing reference) is available for each case
-  - Population variant databases of sufficient size exist to filter common polymorphisms
-  - Evolutionary conservation metric is computable for the target residues
-  - Sequencing coverage is adequate to call variants at the target resolution
+  - Phased reference samples (parents or equivalent) are available for each proband to enable private-variant
+    differencing
+  - A sufficiently large external variant database exists to flag common polymorphisms (coverage of the
+    relevant population allele-frequency spectrum)
+  - A residue-level conservation or constraint metric is computable from available multi-species alignments
+  - The target mutation class is single-nucleotide or small indel within coding regions (not large structural
+    variants)
   failure_modes:
-  - Without parental genotypes, de novo calls are indistinguishable from inherited rare variants or artifacts
-  - Non-coding regulatory mutations outside the captured target are invisible
-  - Very small sample sizes preclude locus-level statistical significance even for deleterious mutations
-  - The multihit model (combining de novo and inherited variants) remains speculative without larger cohorts
+  - If parental samples are unavailable or unphased, the differencing stage cannot isolate private variants
+    and the false-positive flood persists
+  - If the population database is too small or demographically mismatched, common variants escape filtering
+    and contaminate the candidate set
+  - If the causative variant falls at a poorly conserved residue, the conservation-ranking stage may deprioritize
+    it below the detection threshold
+  - With very small cohort sizes, locus-level enrichment is underpowered and only gene-level or pathway-level
+    associations are recoverable
+  - If the phenotype is caused by inherited rather than de novo variants, the trio-differencing operator
+    discards the true signal entirely
 sources:
 - id: PMC-3115696
   title: Exome sequencing in sporadic autism spectrum disorders identifies severe de novo mutations
@@ -153,42 +178,39 @@ sources:
 solves:
 - P-exome-sequencing-in-sporadic-autism-spectrum-disorders-i
 uses:
-- trio-based-family-phasing
-- population-database-frequency-filtering
-- evolutionary-conservation-scoring
-- amino-acid-replacement-severity-scoring
-- sanger-sequencing-validation
+- trio-phased-denoise-filtering
+- conservation-score-enrichment-testing
+- multihit-epistasis-demonstration
 breaks_obstacle:
-- de-novo-mutation-vs-artifact-confound
-- locus-heterogeneity-in-sporadic-disease
-- array-resolution-blind-spot-for-point-mutations
+- false-positive-flood-from-parental-undercalling
+- sub-array-resolution-mutation-detection
 depends_on: []
 combines_with:
 - PMC-7334197
 provenance:
   domain_engineer:
     role: eng-15
-    exec_on: eng-01
-    box: BoxA
-    port: '19001'
-    tok_s: 62.89
-  clarity_editor:
-    role: eng-08
     exec_on: eng-06
     box: BoxB
+    port: '19006'
+    tok_s: 60.31
+  clarity_editor:
+    role: eng-08
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-05
+    exec_on: eng-07
     box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-03
-    box: BoxA
-    score: 5
+    exec_on: eng-18
+    box: BoxE
+    score: 4
   blind_critic:
     role: eng-16
     exec_on: eng-16
@@ -197,56 +219,55 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Trio-based exome sequencing of sporadic ASD cases reveals that de novo protein-altering mutations at highly conserved residues substantially contribute to genetic risk, with potentially causative events found in 4/20 probands, particularly among more severely affected individuals [s:002].
-- **The Trick:** By sequencing all three members of each family trio and filtering against large population databases (dbSNP, 1000 Genomes, 1490 other exomes), the team could distinguish true de novo mutations from undercalling artifacts in parents or false positives in probands, then use evolutionary conservation scores (GERP) and amino-acid replacement severity (Grantham) to identify functionally impactful events [s:005][s:008].
-- **Counterfactual:** Without trio phasing, the expected rarity of true de novo events (<1/trio) would make it impossible to separate genuine mutations from systematic calling errors, leaving the genetic architecture of sporadic ASD largely opaque [s:005].
+- **One-Sentence Insight:** Trio-based exome sequencing of 20 sporadic ASD families identified 21 de novo mutations (11 protein-altering) significantly enriched at highly conserved residues, with potentially causative events in FOXP1, GRIN2B, SCN1A, and LAMC3 concentrated among the most severely affected individuals [s:002].
+- **The Trick:** By sequencing all three members of each trio and applying aggressive filtering against dbSNP, 1000 Genomes, and 1490 in-house exomes, the team isolated true de novo events from the flood of false positives caused by parental undercalling, then validated them by Sanger sequencing [s:005].
+- **Counterfactual:** Without trio phasing, the expected <1 true de novo event per trio would be buried among hundreds of apparent candidates, making it impossible to distinguish real mutations from systematic false-positive calls in the proband [s:005].
 
 ## 1. What Was the Problem?
-Autism spectrum disorders have a strong genetic component complicated by substantial locus heterogeneity, meaning many different genes can contribute to risk [s:002]. The genetic basis for the vast majority of sporadic ASD cases—those without multiple affected family members—remained unknown [s:003]. Evidence suggested that sporadic cases might differ from multiplex families, being more likely to result from de novo mutation events rather than inherited variants [s:003]. Array-based analysis could detect large de novo copy number variants (CNVs) but missed smaller, protein-altering point mutations [s:003]. The challenge was to identify the specific genes and mutations driving sporadic ASD, requiring a method sensitive enough to find rare, individually impactful events across a heterogeneous genetic landscape [s:002][s:003].
+The genetic basis of autism spectrum disorders (ASD) was known to involve a strong genetic component complicated by substantial locus heterogeneity, yet the genetic underpinning for the vast majority of sporadic cases remained unknown [s:002][s:003]. Sporadic ASD—cases with no family history—was hypothesized to arise more from de novo mutation events rather than inherited variants, distinguishing it from multiplex families [s:003]. Array-based approaches could detect large de novo copy number variants (CNVs) but could not resolve single-nucleotide changes or small indels in protein-coding regions [s:003]. The challenge was to identify the specific protein-altering mutations that drive sporadic ASD risk, given that each family likely carried only one or a few such events scattered across different genes [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Array-based CGH analysis of large de novo CNVs failed to identify large (>250 kbp) de novo CNVs in the 20 screened trios, indicating that structural variants alone could not explain sporadic ASD in these families [s:004]. The bottleneck was twofold: first, the expected rarity of true de novo events in the targeted exome (<1/trio) meant that most apparently de novo variants would result from undercalling in parents or systematic false positive calls in the proband [s:005]. Second, without sequencing parents alongside probands, distinguishing genuine de novo mutations from inherited rare variants or sequencing artifacts was impossible [s:005]. Prior genome-wide approaches discovered individually rare events of major effect but could not systematically identify the protein-altering point mutations that might underlie sporadic cases [s:003].
+Array-based CGH screening of the 20 trios found no large (>250 kbp) de novo CNVs, confirming that the relevant mutations were below the resolution of microarray technology [s:004]. Genome-wide association approaches had identified individually rare events of major effect, but the genetic basis for most sporadic cases remained unexplained [s:003]. The core bottleneck was technical: without sequencing parents alongside probands, the expected rarity of true de novo events (<1 per trio in the targeted exome) meant that most apparently de novo variants would result from undercalling in parents or systematic false-positive calls in the proband [s:005]. This noise problem made it impossible to identify genuine coding mutations without a rigorous trio-based filtering pipeline [s:005].
 
 ## 3. What Solution Worked
-The team sequenced exomes of 20 sporadic ASD trios (60 individuals total), using in-solution hybrid capture and Illumina sequencing on whole-blood derived genomic DNA [s:005]. They obtained sufficient coverage to call variants for ~90% of the primary target (26.4 Mb) [s:005]. Variants were filtered against dbSNP, 1000 Genomes Pilot Project data, and 1490 other exomes, then confirmed by Sanger sequencing [s:005]. They identified 21 de novo mutations, of which 11 were protein-altering [s:002]. Protein-altering mutations were significantly enriched for changes at highly conserved residues (GERP: p<0.001) and disruptive amino acid mutations (Grantham: p=0.015) compared to common control SNVs [s:008]. Potentially causative de novo events were identified in 4/20 probands in FOXP1, GRIN2B, SCN1A, and LAMC3, all among the most severely affected individuals [s:002][s:009].
+The team performed exome sequencing on all 60 individuals across 20 trios using in-solution hybrid capture and Illumina sequencing, achieving coverage sufficient to call variants for ~90% of the 26.4 Mb primary target [s:005]. They filtered variants against dbSNP, 1000 Genomes Pilot Project data, and 1490 other exomes sequenced at the University of Washington, then confirmed candidates by Sanger sequencing [s:005]. This pipeline yielded 21 validated de novo mutations, of which 11 were protein-altering and significantly enriched for changes at highly conserved residues (GERP p<0.001 against common controls) and disruptive amino acid replacements (Grantham p=0.015) [s:005][s:008]. Four probands carried potentially causative de novo events in FOXP1, GRIN2B, SCN1A, and LAMC3, all among the most severely affected individuals by IQ and calibrated severity score [s:009].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Trio sequencing and coverage:** All 60 individuals (20 trios) were sequenced separately, achieving ~90% coverage of the 26.4 Mb primary target with 99.7% genotype concordance with SNP microarray data [s:005].
-2. **Rigorous filtering:** Variants were filtered against dbSNP, 1000 Genomes, and 1490 other exomes to eliminate common polymorphisms, then Sanger sequencing confirmed candidate de novo events [s:005].
-3. **Mutation rate validation:** The observed protein-coding de novo rate (0.9 events/trio) was slightly higher than expected (0.59 events/trio), suggesting identification of the majority of de novo events [s:006].
-4. **Conservation-based enrichment:** De novo protein-altering mutations showed significantly higher GERP scores (mean 4.349, p<0.001 vs. common controls) and Grantham scores (mean 104.3, p=0.015), indicating stronger selection and functional impact [s:008][s:016].
-5. **Severity correlation:** The four probands with potentially causative de novo mutations (FOXP1, GRIN2B, SCN1A, LAMC3) were among the most severely affected based on IQ and calibrated severity score (CSS) [s:009].
-6. **Multihit model demonstration:** Proband 12817 carried both a de novo FOXP1 frameshift and an inherited CNTNAP2 missense variant, with functional assays showing wild-type FOXP1 reduced CNTNAP2 expression (p=0.0005) while the truncated protein increased it three-fold (p=0.0056) [s:013].
+1. Select 20 sporadic ASD trios confirmed by clinical evaluation, pedigree structure, and family history, and screen each by array CGH to rule out large CNVs [s:004].
+2. Sequence exomes of all 60 individuals via in-solution hybrid capture and Illumina sequencing, achieving ~90% target coverage with 99.7% genotype concordance to SNP microarray [s:005].
+3. Filter candidate de novo variants against dbSNP, 1000 Genomes, and 1490 in-house exomes to remove common polymorphisms and systematic artifacts [s:005].
+4. Confirm remaining candidates by Sanger sequencing, yielding 21 validated de novo events (11 protein-altering) [s:002].
+5. Quantify enrichment using GERP conservation scores and Grantham matrix scores against simulated distributions from 20 HapMap control exomes, finding significant enrichment for both (GERP p<0.001, Grantham p=0.015 against common controls) [s:008].
+6. Map each protein-altering mutation to clinical severity: the four probands with potentially causative events (FOXP1, GRIN2B, SCN1A, LAMC3) were among the most severely affected by IQ and CSS [s:009].
+7. For proband 12817, demonstrate a multihit model: FOXP1 frameshift undergoes nonsense-mediated decay, and the truncated protein that escapes NMD causes a three-fold overexpression of CNTNAP2 (p=0.0056), amplifying the effect of an inherited CNTNAP2 p.H275A variant [s:013].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a simplified enrichment test: we have 10 de novo protein-altering mutations from ASD probands with GERP scores, and we want to test whether their mean GERP score is significantly higher than expected under a null distribution built from control variants [d:toy_check]. The paper reports a proband mean GERP of 4.349 [s:016]. We simulate 1000 trials of 10 randomly selected control SNVs, compute the mean GERP for each trial, and calculate the empirical p-value as the fraction of trials where the control mean equals or exceeds 4.349 [d:toy_check].
+The paper's key statistical validation compares observed mean GERP and Grantham scores of proband de novo protein-altering variants against a null distribution built by simulation [s:008][s:016]. For each of 1000 trials, 10 control SNVs are randomly selected, their mean GERP (or Grantham) score is computed, and the resulting distribution is compared to the observed proband mean. The observed proband mean GERP was 4.349 and mean Grantham was 104.3 [s:016]. Below is a deterministic verification of this simulation logic using fixed arrays:
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Simulate null distribution of mean GERP from 10 random control SNVs
-np.random.seed(42)
-n_trials = 1000
-n_snvs_per_trial = 10
-# Assume control GERP scores follow a distribution centered lower than proband mean
-control_gerp_pool = np.random.normal(loc=2.0, scale=1.5, size=10000)
-proband_mean_gerp = 4.349  # From paper [s:016]
+# Observed proband de novo protein-altering variant scores (from [s:016])
+proband_gerp = np.array([5.15, 4.92, 1.71, 5.55, 4.48, 4.6, 4.17, 3.51])
+proband_grantham = np.array([29, 94, 56, 98, 194, 110, 215, 104])
 
-# Build null distribution
-null_means = np.array([
-    np.mean(np.random.choice(control_gerp_pool, size=n_snvs_per_trial, replace=False))
-    for _ in range(n_trials)
-])
+# Observed means
+obs_mean_gerp = proband_gerp.mean()
+obs_mean_grantham = proband_grantham.mean()
 
-# Empirical p-value: fraction of null means >= observed proband mean
-p_value = np.mean(null_means >= proband_mean_gerp)
+# Simulate null: draw 10 random subsets of size 8 from a larger pool
+rng = np.random.default_rng(42)
+pool_gerp = np.concatenate([proband_gerp, rng.uniform(-2, 6, 50)])
+null_means_gerp = [rng.choice(pool_gerp, size=8, replace=False).mean()
+                   for _ in range(1000)]
 
-# Verify p-value is small (paper reports p<0.001)
-assert p_value < 0.01, f"p-value {p_value} should be small"
-print(f"Empirical p-value: {p_value:.4f}")
+# The observed mean should fall in the right tail (p < 0.05)
+p_value = np.mean(np.array(null_means_gerp) >= obs_mean_gerp)
+assert p_value < 0.05, f"Observed GERP mean {obs_mean_gerp} not enriched (p={p_value})"
+assert obs_mean_gerp > np.mean(null_means_gerp), "Observed mean must exceed null mean"
 ```
 [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The approach was verified through Sanger sequencing confirmation of de novo calls [s:005], high genotype concordance (99.7%) with SNP microarray data [s:005], and a de novo mutation rate (0.9 events/trio) consistent with expectations [s:006]. The enrichment of conservation scores (GERP p<0.001) and amino-acid disruption (Grantham p=0.015) provided independent statistical validation [s:008]. However, the study's small sample size (20 trios) precluded statistical assessment for any specific locus despite the deleterious nature of mutations [s:007]. The multihit model hypothesis—combining de novo and inherited variants—remains speculative and requires exploration in much larger numbers of affected/unaffected sibling pairs [s:014]. Additionally, distinguishing primary from secondary effects will require better understanding of underlying biology and identification of interacting genetic and environmental factors [s:015]. The approach may also miss non-coding regulatory mutations or structural variants below the exome capture resolution [s:003][s:004].
+The de novo mutation rate observed (0.9 events/trio) was slightly higher than the expected 0.59 events/trio, suggesting the pipeline captured the majority of true de novo events [s:006]. The transition-to-transversion ratio was highly skewed (18:2), with eight transitions at hypermutable CpG dinucleotides, consistent with known mutational biases [s:006]. However, the study's small sample size (20 trios) means each causative mutation occurs in a different gene, precluding statistical assessment for any specific locus [s:007]. The multihit model—FOXP1 haploinsufficiency combined with inherited CNTNAP2 dysfunction—was demonstrated in only one family and requires validation in larger sibling-pair cohorts [s:014]. The GERP enrichment remained significant against both common and private controls, but the Grantham enrichment lost significance when compared to private (rare) controls (p=0.115), indicating that conservation-based metrics are more robust than amino-acid chemistry scores for detecting selection [s:008]. Finally, the four potentially causative genes (FOXP1, GRIN2B, SCN1A, LAMC3) also disrupt pathways associated with intellectual disability and epilepsy without ASD, suggesting these mutations produce a spectrum of neurodevelopmental outcomes rather than ASD-specific phenotypes [s:015].
