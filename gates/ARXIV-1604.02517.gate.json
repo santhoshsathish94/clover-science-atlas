@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1604.02517",
+  "md_path": "streams/engineering/solved/2016-throughput-maximization-for-uav-enabled-mobile-relaying-systems-arxiv-1604.02517.md",
+  "md_sha256": "60e0d2c4a5cc098ab967b179624000007cdab320837990496dead30dcc7bd7f7",
+  "source_sha256": "fc0152c13eb2a7c76acab3cdbca16c249ac452511fcc42deb78c061161f800e9",
+  "canonical_title": "Throughput Maximization for UAV-Enabled Mobile Relaying Systems",
+  "canonical_year": 2016,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:01:34.202156+00:00"
+}

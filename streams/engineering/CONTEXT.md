@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:55 UTC] `ARXIV-2007.03435` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive overview/survey of RIS technology. Span s:002 states "we provide a comprehensive overview of the sta
-- [2026-12-09 02:56 UTC] `W2912589244` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:56 UTC] `W3048081097` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a holistic top-down vision and survey of 6G wireless systems. Span s:001 states "This article aims to provide a holi
 - [2026-12-09 02:57 UTC] `W2976566279` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey/tutorial that catalogs 6G applications, requirements, candidate technologies, challenges, and research d
 - [2026-12-09 02:57 UTC] `W2014366918` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of advanced control techniques for microgrids, covering decentralized, distributed, and hierarchical contro
@@ -19,3 +17,5 @@
 - [2026-12-09 03:01 UTC] `PMC-6555805` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:01 UTC] `W2999340876` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is explicitly self-identified as a "Perspective" (s:002: "In this Perspective, we discuss several important design considerations…
 - [2026-12-09 03:01 UTC] `W2158893758` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
+- [2026-12-09 03:01 UTC] `W2120225005` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review and classification article. The abstract (s:003) states the authors "describe a variety of platforms, as we
+- [2026-12-09 03:01 UTC] `ARXIV-1604.02517` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
