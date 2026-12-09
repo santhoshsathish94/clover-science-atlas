@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1109.1473",
+  "md_path": "streams/physics/solved/2012-measurement-device-independent-quantum-key-distribution-arxiv-1109.1473.md",
+  "md_sha256": "e197b4fe608c9c575cd837884acc4afc41b8a0d48bf9a9ec9a0b9d86ae115b61",
+  "source_sha256": "ebec4ca996416cd372229764bc8486a2174a2829f6e307e08152c967e49bac0a",
+  "canonical_title": "Measurement-Device-Independent Quantum Key Distribution",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:09:34.672043+00:00"
+}
