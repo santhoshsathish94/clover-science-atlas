@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-1262556",
+  "md_path": "streams/medicine/solved/2005-randomized-controlled-intervention-trial-of-male-circumcision-for-re-pmc-1262556.md",
+  "md_sha256": "b3e1c6857d8cc79d50b997b2511f08e0170086b886190dd4c3a197cf4ea12ff1",
+  "source_sha256": "d1474a03b9a4460e006bf921c984b44e0c625d221675a78660ce86ecff388c95",
+  "canonical_title": "Randomized, Controlled Intervention Trial of Male Circumcision for Reduction of HIV Infection Risk: The ANRS 1265 Trial",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:27:44.551912+00:00"
+}
