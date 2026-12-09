@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7611104",
+  "md_path": "streams/earth-climate/solved/2021-the-burden-of-heat-related-mortality-attributable-to-recent-human-in-pmc-7611104.md",
+  "md_sha256": "99c8e2b4a4949dd3756d22c68e4f4efbbb9bc26fd1a430506816958c78815e4a",
+  "source_sha256": "d07ef7553decbabd72d7f08c2f2cd453ae2bba453aadc537a878e8d7f1bcc4fe",
+  "canonical_title": "The burden of heat-related mortality attributable to recent human-induced climate change",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:01:29.369661+00:00"
+}
