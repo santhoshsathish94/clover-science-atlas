@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2101.08158",
+  "md_path": "streams/computer-science/solved/2022-focal-and-efficient-iou-loss-for-accurate-bounding-box-regression-arxiv-2101.08158.md",
+  "md_sha256": "c9a823435705f8d70fa99ebfc78884d0c8c35f5899ab7e3c8a68ec2b1ebfa14f",
+  "source_sha256": "ecf2bb5f36cda4125b6088daca7a159230205a45635456eba71501c32b1ed7af",
+  "canonical_title": "Focal and efficient IOU loss for accurate bounding box regression",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:34:27.628403+00:00"
+}
