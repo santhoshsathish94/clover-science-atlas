@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3916822",
+  "md_path": "streams/chemistry/solved/2013-proteomic-mapping-of-mitochondria-in-living-cells-via-spatially-rest-pmc-3916822.md",
+  "md_sha256": "e8744dad9331f6a870e21e4043e883aad2c1ec78c745cfc83c74d8726c438a53",
+  "source_sha256": "d4f3af50177fde031f9843de2bd58d7a1e26055fee000955a4b8db9b27fdfe85",
+  "canonical_title": "Proteomic Mapping of Mitochondria in Living Cells via Spatially Restricted Enzymatic Tagging",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:13:14.307969+00:00"
+}
