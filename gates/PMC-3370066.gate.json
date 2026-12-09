@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3370066",
+  "md_path": "streams/materials/solved/2012-normalization-of-tumour-blood-vessels-improves-the-delivery-of-nanom-pmc-3370066.md",
+  "md_sha256": "8b6ac770957973f0e6192f43551606e86f01fb8f32a64a1cc3624f661cc34070",
+  "source_sha256": "4723616bf1d2d87008c3c7d08950c867ff5bb4e1bee7e35111c83f8482517ed3",
+  "canonical_title": "Normalization of tumour blood vessels improves the delivery of nanomedicines in a size-dependent manner",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:20:51.853238+00:00"
+}
