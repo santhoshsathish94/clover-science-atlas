@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12909847",
+  "md_path": "streams/earth-climate/solved/2026-remote-sensing-assessment-of-vegetation-and-moisture-dynamics-in-sem-pmc-12909847.md",
+  "md_sha256": "ea1de4a1b31555c2ab287b558843dfc8047c7ed5dec090ad4d84566c492f4e7a",
+  "source_sha256": "219391c6d650d9543b4c2432257e5714148ae8a1d9838aa80c177a9181e896a8",
+  "canonical_title": "Remote sensing assessment of vegetation and moisture dynamics in semi-arid regions",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:11:25.948383+00:00"
+}
