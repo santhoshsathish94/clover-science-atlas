@@ -737,6 +737,9 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         cid = str(c_it.get("id") if isinstance(c_it, dict) else c_it).strip()
         if cid in recalled_valid_ids and cid not in ver_comb:
             ver_comb.append(cid)
+    _op_slug_ban = {s.replace("_", "-") for s in V0.SCHEMA["operator_classes"]} | set(V0.SCHEMA["operator_classes"])
+    if isinstance(op_obj.get("uses"), list):
+        op_obj["uses"] = [u for u in op_obj["uses"] if str(u).strip().lower().replace("_", "-") not in _op_slug_ban]
     op_obj["_verified_depends_on"] = ver_deps[:4]
     op_obj["_verified_combines_with"] = ver_comb[:4]
 
@@ -950,8 +953,24 @@ def discovery_scout_loop(state: TeamState) -> None:
                 DE.run_builtin_hypothesis_tests()
                 with PG.ro_conn() as conn:
                     cur = conn.cursor()
-                    rows = cur.execute("SELECT id, title, streams_json, one_sentence_insight, operator_json FROM nodes WHERE kind='solved_problem' ORDER BY id DESC LIMIT 24").fetchall()
-                    hyps = cur.execute("SELECT id, title, slot_match_score, status FROM hypotheses WHERE status != 'pruned_low_signal' ORDER BY slot_match_score DESC LIMIT 12").fetchall()
+                    fam_rows = cur.execute("""
+                        SELECT (operator_json::jsonb)->>'operator_class' AS op_cls,
+                               COUNT(*) AS n_p,
+                               COUNT(DISTINCT (streams_json::jsonb)->>0) AS n_st
+                        FROM nodes
+                        WHERE kind='solved_problem'
+                          AND (operator_json::jsonb)->>'operator_class' NOT IN ('unclassified_novel', 'problem_reduction_or_unified_interface', 'change_of_representation')
+                        GROUP BY op_cls HAVING COUNT(*) >= 8 AND COUNT(DISTINCT (streams_json::jsonb)->>0) >= 3
+                    """).fetchall()
+                    macro_txt = " ".join(r[0] for r in cur.execute("SELECT attempted_mechanism FROM macro_pattern_outcomes WHERE epistemic_rung IN ('structurally_verified','sandbox_consistent')").fetchall()).lower()
+                    fam_ranked = sorted(fam_rows, key=lambda x: (macro_txt.count(str(x[0]).lower()), -x[2], -x[1]))
+                    focus_op = fam_ranked[(cur_t // 6) % max(1, min(6, len(fam_ranked)))][0] if fam_ranked else "convex_or_lagrangian_duality"
+                    rows = cur.execute("""
+                        SELECT id, title, streams_json, one_sentence_insight, operator_json
+                        FROM nodes WHERE kind='solved_problem' AND (operator_json::jsonb)->>'operator_class' = %s
+                        ORDER BY id DESC LIMIT 20
+                    """, (focus_op,)).fetchall()
+                    hyps = cur.execute("SELECT id, title, slot_match_score, status FROM hypotheses WHERE operator_class = %s AND status != 'pruned_low_signal' ORDER BY slot_match_score DESC LIMIT 10", (focus_op,)).fetchall()
                 cards_summary = "\n".join(
                     f"- {r[0]} {r[2]}: {r[3]} | op={json.loads(r[4] or '{}').get('operator_class')} | inv={str(json.loads(r[4] or '{}').get('invariant_exploited'))[:120]}"
                     for r in rows
@@ -959,7 +978,7 @@ def discovery_scout_loop(state: TeamState) -> None:
                 macro_ctx = MACRO.format_scout_macro_context()
                 prompt = (
                     (f"{macro_ctx}\n\n" if macro_ctx else "") +
-                    f"Trusted Atlas Snapshot ({cur_t} verified solved breakthroughs):\n{cards_summary}\n\n"
+                    f"Focused Under-Explored Operator Family for This Cycle: `{focus_op}` (compare ONLY pairs from >=2 DISTINCT scientific streams; do NOT re-propose saturated H1 nuisance-orthogonalization!):\n{cards_summary}\n\n"
                     f"Current Candidate/Tested Hypotheses:\n{json.dumps(hyps, indent=2)}\n\n"
                     "Propose up to 2 rigorous cross-stream `candidate_analogy` hypotheses ONLY where all 5 operator slots align (explicitly reject false surface analogies and NEVER repeat any `[math_falsified]` analogy listed above!). "
                     "For EACH hypothesis, include ONE self-contained ```python\n# [d:xstream_test]\nimport numpy as np\n...\nassert ...\n``` falsification script using ONLY `numpy`/`sympy`/stdlib (NO `scipy`!) that tests both the invariant AND where it breaks."

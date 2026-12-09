@@ -12,6 +12,7 @@ import pg_atlas as PG
 import clover_outcome_memory as OUTCOME
 
 REPO_ROOT = Path("/opt/clover-atlas/repo")
+_OP_CLASS_SLUGS = {s.replace("_", "-") for s in json.loads((REPO_ROOT / "schema.json").read_text())["operator_classes"]}
 
 
 def recall(query: str, exclude_id: str = "", top_k: int = 5) -> dict[str, Any]:
@@ -92,7 +93,7 @@ def build_shared_engineer_pack(query: str, stream: str, source_kind: str, exclud
             WHERE e.rel = 'USES' AND n.streams_json LIKE %s
             GROUP BY e.dst HAVING COUNT(*) >= 2 ORDER BY cnt DESC LIMIT 8
         """, (f'%"{stream}"%',))
-        canon_uses = [r[0][2:] for r in cur.fetchall()]
+        canon_uses = [r[0][2:] for r in cur.fetchall() if r[0][2:] not in _OP_CLASS_SLUGS]
 
         cur.execute("""
             SELECT e.dst, COUNT(*) AS cnt FROM edges e
