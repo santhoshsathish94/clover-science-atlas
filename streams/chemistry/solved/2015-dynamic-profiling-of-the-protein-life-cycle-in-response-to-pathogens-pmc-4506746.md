@@ -12,149 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8fa54eddd74b69da48b94a037444f8cc5a8c7d096c18ef2d61ab8989d7763054
-one_sentence_insight: mRNA abundance changes dominate relative protein fold changes during immune responses,
-  but protein synthesis and degradation rate changes dominate absolute protein molecule counts.
-the_trick: A modified pulsed-SILAC scheme culturing cells in medium-heavy labeled medium then switching
-  to heavy labeled medium at stimulation simultaneously tags newly synthesized proteins (H/L ratio) and
-  pre-existing proteins (M/L ratio), enabling concurrent tracking of production and decay. These dual
-  signals are fed into an ODE model with empirical Bayes shrinkage that deconvolves per-mRNA translation
-  rates and protein degradation rates from noisy proteomics data, separating contributions that raw ratios
-  confound.
-counterfactual: Without separating production from degradation via dual SILAC labeling and ODE fitting,
-  one cannot distinguish whether a protein's fold change is driven by transcriptional induction or by
-  altered protein turnover, leaving the dominant regulatory strategy invisible. Raw H/L and M/L ratios
-  alone confound mRNA degradation with protein synthesis and recycled labeled amino acids with pre-existing
-  protein decay.
+one_sentence_insight: mRNA abundance changes dominate most dynamic protein fold changes, while preexisting
+  proteome remodeling through synthesis and degradation accounts for over half of absolute protein molecule
+  changes.
+the_trick: The authors combine a modified pulsed-SILAC labeling scheme with RNA-Seq to simultaneously
+  measure mRNA dynamics, newly synthesized protein (heavy label), and preexisting protein (medium-heavy
+  label) over time in LPS-stimulated dendritic cells. They fit an ODE model (dP/dt = T·R − D·P) per gene
+  using an empirical Bayes strategy that shares information across genes to prevent overfitting of noisy
+  mass-spectrometry data, thereby deconvolving per-mRNA translation rates from protein degradation rates
+  at each time point.
+counterfactual: Without deconvolving interdependencies of the data and comprehensively accounting for
+  experimental measurement errors, prior studies could not determine how changes in each individual process—mRNA
+  abundance, translation rate, and protein degradation—contribute to differential protein expression during
+  dynamic responses.
 enabling_conditions:
-- Post-mitotic cell system (bone marrow-derived dendritic cells) that synchronizes upon stimulation, eliminating
-  confounding proliferation-driven dilution
-- Dual SILAC labeling (medium-heavy then heavy) enabling simultaneous measurement of synthesis and degradation
-  in one experiment
-- Empirical Bayes shrinkage across genes to control noise in mass spectrometry parameter estimates
-- ODE model with explicit label-recycling term to deconvolve confounded SILAC signals
-- Sequential variance decomposition exploring all parameter orderings for additive contribution assignment
+- Modified pulsed-SILAC with three labeling states (medium-heavy, heavy) enabling simultaneous tracking
+  of newly synthesized and preexisting protein pools over time
+- Empirical Bayes shrinkage strategy that shares information across genes to regularize noisy MS-based
+  rate estimates and prevent overfitting
+- Temporal resolution via multiple time points post-LPS stimulation allowing ODE fitting of time-varying
+  translation and degradation rates
+- High-quality RNA-Seq data providing mRNA abundance trajectories as a known input to the ODE model
 problem_structure:
-  objects: Per-gene time-varying mRNA abundance R(t), per-mRNA translation rate T(t), protein degradation
-    rate D(t), global label recycling rate γ(t), and two isotopically labeled protein pools (medium-heavy
-    Mi and heavy Hi) measured over time by mass spectrometry.
-  unknown: The additive contributions of mRNA abundance changes, translation rate changes, and protein
-    degradation rate changes to both steady-state protein levels and dynamic fold changes during an immune
-    stimulus.
-  constraints: Raw SILAC ratios confound production and degradation because mRNA degradation contributes
-    to the H/L signal and recycled labeled amino acids contribute to the M/L signal. Mass spectrometry
-    data are noisy, requiring information sharing across genes to avoid overfitting. Translation and degradation
-    rates are assumed linear in time, a simplifying assumption.
-  objective: Quantitatively decompose the variance in protein abundance changes into additive contributions
-    from each regulatory step (mRNA, translation, degradation) and identify which step dominates under
-    different conditions (fold change vs. absolute molecule count).
-  regime: Dynamic (non-steady-state) regime in a post-mitotic mammalian cell system over approximately
-    24 hours following immune stimulation, measured at discrete time points by mass spectrometry across
-    ~3,147 genes.
-  invariants: At steady state, protein level P* = R·T/D holds algebraically. The total protein pool is
-    conserved as production minus degradation. The empirical Bayes framework preserves a low false-positive
-    rate by shrinking noisy estimates toward the pan-genome median.
+  objects: Per-gene protein abundance trajectories P(t), mRNA abundance trajectories R(t), per-mRNA translation
+    rates T(t), and protein degradation rates D(t) for ~3,147 genes in mouse bone-marrow-derived dendritic
+    cells, measured via pulsed-SILAC mass spectrometry and RNA-Seq.
+  unknown: The relative and absolute contributions of mRNA abundance changes, per-mRNA translation rate
+    changes, and protein degradation rate changes to observed protein expression fold changes at each
+    time point during an immune stimulation response.
+  constraints: Mass-spectrometry measurements are noisy and subject to false positives/negatives; the
+    ODE model assumes linear changes in translation and degradation rates over the observation window;
+    empirical Bayes shrinkage introduces conservative bias (low false positives but potential false negatives);
+    data are from post-mitotic cells so dilution by cell division is absent.
+  objective: Quantitatively decompose the variance in protein expression levels and fold changes into
+    additive contributions from mRNA abundance, translation rate, and degradation rate, and identify which
+    proteins and functional categories are regulated primarily through each process.
+  regime: Dynamic (non-steady-state) response regime in post-mitotic mammalian cells (dendritic cells)
+    over approximately 24 hours following TLR stimulation, with proteome-wide scale (~3,000+ genes).
+  invariants: The steady-state identity P_ss = T·R / D holds at equilibrium; total protein pool is partitioned
+    into newly synthesized (heavy-labeled) and preexisting (medium-heavy-labeled) fractions whose decay
+    kinetics reflect degradation rates; mRNA and protein measurements are linked through the same per-gene
+    ODE structure.
 failed_attempts:
-- approach: Steady-state comparison of mRNA and protein abundances across conditions
+- approach: Steady-state comparison of mRNA and protein abundances across species or conditions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Steady-state snapshots cannot resolve the dynamic contributions of each regulatory step
-    during a response, and considerable discrepancies between mRNA and protein abundances at steady state
-    suggested unquantified roles for the protein life cycle but could not isolate them.
+  why_it_failed: Comparing steady-state mRNA and protein abundances revealed considerable discrepancy
+    but could not disentangle the specific contributions of translation rate changes versus protein degradation
+    rate changes, because at steady state the three variables are confounded in the single ratio P = T·R/D.
   span: s:003
-- approach: Metabolic pulse labeling in asynchronously proliferating cell lines to estimate synthesis
-    rate contributions
+- approach: Metabolic pulse labeling in asynchronously proliferating mammalian cell lines (e.g., NIH3T3
+    fibroblasts)
   operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: That study examined steady-state levels in dividing cells rather than dynamic fold changes
-    during a stimulus, and cell proliferation introduced confounding dilution effects that obscured the
-    regulatory contributions of translation and degradation during an immune response.
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: That study was conducted in proliferating cells rather than post-mitotic cells like dendritic
+    cells and did not address dynamic responses, so its conclusions about the relative contributions of
+    synthesis versus degradation could not be extrapolated to immune-stimulation contexts where protein
+    turnover is the primary regulatory lever.
   span: s:003
-- approach: Raw H/L and M/L SILAC ratios used directly as proxies for synthesis and degradation
+- approach: Model-free analysis of raw H/L and M/L ratios from dynamic pulsed-SILAC data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Raw SILAC ratios confound protein production and degradation because mRNA degradation
-    contributes to the H/L signal and recycled labeled amino acids from degraded M-labeled proteins contribute
-    to the M/L signal, making it impossible to attribute changes to specific regulatory steps without
-    an explicit ODE model.
+  why_it_failed: Raw H/L and M/L ratios from pulsed-SILAC experiments confound per-mRNA protein production
+    rates and protein degradation rates, making it impossible to separately identify each process without
+    fitting a proper ODE model that accounts for mRNA dynamics and temporal decay.
   span: s:027
+- approach: Prior studies that did not comprehensively account for experimental measurement errors or
+    deconvolve interdependencies of the data
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: None of the prior studies comprehensively accounted for experimental measurement errors,
+    nor had they de-convolved interdependencies of the data, leaving the quantitative contributions of
+    mRNA abundance, translation, and degradation to dynamic protein expression changes undetermined.
+  span: s:004
 operator_interface:
   requires:
-  - A two-channel labeling scheme that independently tags pre-existing vs newly synthesized molecular
-    units
-  - Time-series measurements of at least one upstream abundance variable (e.g., transcript level) and
-    downstream abundance in each label channel
-  - A parametric ODE model linking upstream abundance, production rate, and degradation rate to downstream
-    abundance
-  - Sufficient replicate measurements to estimate per-unit noise for shrinkage calibration
+  - Time-resolved observations of at least two labeled pools (newly synthesized vs. pre-existing) plus
+    an independent driver signal, sampled at multiple time points
+  - A parametric ODE model linking observed driver to labeled-pool dynamics with identifiable production
+    and decay rate parameters
+  - Sufficient replicate measurements to enable cross-unit information sharing for shrinkage estimation
   produces:
-  - Per-unit deconvolved production-rate and degradation-rate trajectories from confounded ratio signals
-  - Additive variance decomposition attributing downstream change to each regulatory parameter
-  - Shrinkage-calibrated confidence that suppresses false-positive rate changes for poorly measured units
+  - Per-unit time-varyed production and decay rate estimates with quantified variance contributions to
+    observed fold changes
+  - A variance-decomposition attributing observed output changes to driver-level vs. rate-level regulation
   conflicts_with:
-  - Systems where the upstream abundance variable is unavailable or uninformative (ODE model underdetermined)
-  - Systems where production and degradation are not separable by any labeling or temporal scheme (e.g.,
-    no distinguishable pre-existing pool)
-  - Regimes where regulatory parameters change non-monotonically (sigmoidal or oscillatory) beyond the
-    linear-in-time assumption of the ODE
+  - Systems where production and decay rates are strongly collinear across units, making them jointly
+    unidentifiable without shrinkage
+  - Systems where the driver signal is absent or constant, collapsing the production term and leaving
+    only degradation identifiable
 operator_card:
   operator_class: empirical_bayes_shrinkage
-  abstract_form: 'Fit a parametric dynamic model to noisy two-channel ratio measurements by sharing statistical
-    strength across units via hierarchical shrinkage, then decompose observed output changes additively
-    into contributions from each independently estimated regulatory parameter.
+  abstract_form: 'Fit a per-unit ODE model to noisy multi-timepoint observations of two labeled pools
+    driven by an independent signal, using hierarchical shrinkage to regularize per-unit rate parameters
+    by borrowing information across units, then decompose observed output changes into contributions from
+    the driver and from each rate parameter.
 
     '
-  before_state: 'A set of N units, each observed through two confounded ratio signals (pre-existing-pool
-    decay and new-pool synthesis) plus one upstream abundance trajectory, with no ability to distinguish
-    whether output-level changes are driven by upstream abundance shifts, altered production rates, or
-    altered degradation rates.
+  before_state: 'A set of N units, each observed at multiple time points, yielding noisy measurements
+    of two labeled pools (new vs. pre-existing) and an independent driver signal. Per-unit production
+    and decay rates are confounded in raw pool ratios and cannot be individually identified from noisy
+    data without regularization.
 
     '
-  obstacle: 'The two ratio channels are algebraically coupled through the ODE: upstream-abundance changes
-    leak into the synthesis channel, and recycled label from degradation leaks into the pre-existing-pool
-    channel, so raw ratios cannot be read as independent estimates of production and degradation. Additionally,
-    per-unit parameter estimation from noisy measurements is severely underdetermined without regularization.
+  obstacle: 'Raw pool-ratio measurements conflate production and decay into a single observable, and per-unit
+    noise is high enough that unregularized fitting overfits, making it impossible to disentangle the
+    individual contributions of the driver signal, production rate, and decay rate to observed output
+    changes.
 
     '
-  transformation: '(1) Write an ODE system whose state variables are the two labeled pools and whose parameters
-    are per-unit production rate, degradation rate, and a global label-recycling rate. (2) Fit all parameters
-    simultaneously by empirical Bayes: each unit''s parameters are drawn from a shared prior whose hyperparameters
-    are estimated from the full ensemble, shrinking noisy estimates toward the population mean. (3) Perform
-    sequential variance decomposition by substituting each fitted parameter with its population median
-    one at a time (exploring all orderings) to assign additive contributions of each regulatory parameter
-    to observed output changes.
+  transformation: '(1) Specify a per-unit ODE with a production term (driver × per-unit production rate)
+    and a decay term (per-unit decay rate × pool abundance). (2) Fit all rate parameters simultaneously
+    via an empirical Bayes strategy that shrinks noisy per-unit estimates toward a shared prior, borrowing
+    strength across units. (3) Decompose the variance of observed output fold changes into additive contributions
+    from the driver, production rates, and decay rates using the fitted parameters.
 
     '
-  invariant_exploited: 'The algebraic identity at steady state (output = production / degradation) is
-    linear in each parameter multiplicatively, so varying one parameter while holding others fixed yields
-    an exact additive decomposition of the log-fold-change; the empirical Bayes prior exploits the assumption
-    that most units share similar regulatory kinetics, so cross-unit information sharing reduces variance
-    without introducing systematic bias for well-measured units.
+  invariant_exploited: 'The steady-state algebraic identity P_ss = T·R / D (production-to-degradation
+    ratio) provides a closed-form anchor that links the ODE parameters to observable pool ratios, enabling
+    identifiability of T and D separately when combined with temporal dynamics of the driver R(t) and
+    two labeled pools.
 
     '
-  cost_paid: 'Empirical Bayes shrinkage introduces a bias-variance trade-off: well-measured units retain
-    accurate estimates, but genuinely extreme units are pulled toward the population mean, producing false
-    negatives (underestimated regulatory changes). The linear-in-time parameterization of production and
-    degradation rates is an approximation that breaks for sigmoidal or oscillatory dynamics. Sequential
-    variance decomposition is order-dependent; averaging over all orderings mitigates but does not eliminate
-    interaction effects between parameters.
+  cost_paid: 'Empirical Bayes shrinkage introduces a bias-variance tradeoff: it suppresses false positives
+    but inflates false negatives, systematically underestimating the contribution of rate changes for
+    units whose true rates deviate strongly from the population mean. The ODE fitting also assumes linear
+    (or piecewise-linear) time dependence of rates, which is an approximation to potentially sigmoidal
+    kinetics.
 
     '
   preconditions:
-  - Two distinguishable isotopic or chemical labels must tag pre-existing vs newly synthesized molecular
-    pools independently
-  - An upstream abundance variable (e.g., transcript level) must be measurable over the same time course
-  - The ODE model must be identifiable given the two-channel ratio data and upstream abundance (i.e.,
-    the number of independent observations per unit must exceed the number of free parameters per unit)
-  - The population of units must be large enough to estimate a meaningful shared prior for shrinkage
+  - Two distinguishable labeled pools (e.g., isotopically distinct) must be measurable at each time point
+    so that newly synthesized vs. pre-existing molecules can be tracked independently
+  - The independent driver signal (e.g., mRNA abundance) must vary sufficiently over the observation window
+    to provide leverage for separating production from decay
+  - A population of units (genes, species, etc.) must exist with shared statistical structure to enable
+    cross-unit shrinkage; a single unit provides no borrowing strength
   failure_modes:
-  - If production and degradation rates change non-monotonically (e.g., sigmoidal or oscillatory), the
-    linear-in-time ODE parameterization produces biased estimates
-  - If the upstream abundance variable is flat or unmeasured, the ODE becomes underdetermined and production
-    vs degradation cannot be separated
-  - If the population is highly heterogeneous (bimodal regulatory kinetics), the single shared prior is
-    inappropriate and shrinkage introduces large bias
-  - If label recycling is not accounted for, the pre-existing-pool decay signal is contaminated, inflating
-    apparent degradation rates
+  - If production and decay rates are highly correlated across units, shrinkage cannot break the collinearity
+    and both rates remain jointly unidentifiable
+  - If the driver signal is constant or near-constant over the observation window, the production term
+    is unresolvable from the decay term
+  - If the true rate dynamics are strongly nonlinear (e.g., sigmoidal switches), the linear-rate ODE assumption
+    introduces systematic bias in estimated contributions
+  - If the number of units is too small, empirical Bayes shrinkage has insufficient data to estimate the
+    shared prior, degrading to unregularized (overfit) estimation
 sources:
 - id: PMC-4506746
   title: Dynamic profiling of the protein life cycle in response to pathogens
@@ -162,117 +164,94 @@ sources:
 solves:
 - P-dynamic-profiling-of-the-protein-life-cycle-in-response-
 uses:
-- dual-channel-isotopic-labeling
-- ode-constrained-parameter-deconvolution
-- empirical-bayes-cross-unit-shrinkage
-- sequential-variance-decomposition
+- ode-parameter-inference
 breaks_obstacle:
-- confounded-production-and-degradation-signals
-- noisy-per-unit-parameter-estimation
-- interdependent-regulatory-step-attribution
+- confounded-rate-identification
+- noisy-observation-overfitting
 depends_on: []
-combines_with:
-- PMC-5210571
+combines_with: []
 provenance:
+  memory_snapshot_sha: f9b8bd7b1073
   domain_engineer:
     role: eng-12
-    exec_on: eng-12
-    box: BoxD
-    port: '19012'
-    tok_s: 59.66
+    exec_on: eng-07
+    box: BoxB
+    port: '19007'
+    tok_s: 64.48
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-15
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-14
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-19
+    exec_on: eng-17
     box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-02
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** mRNA abundance changes dominate relative (fold) changes in protein levels during an immune response, but changes in protein synthesis and degradation rates dominate absolute changes in protein molecule counts, especially for abundant housekeeping proteins like mitochondrial and ribosomal proteins [s:002][s:024].
-- **The Trick:** A modified pulsed-SILAC scheme—culturing cells in medium-heavy (M) labeled medium, then switching to heavy (H) labeled medium at stimulation—simultaneously tracks newly synthesized proteins (H/L ratio) and pre-existing protein decay (M/L ratio), which are then fed into an ODE model with empirical Bayes shrinkage to deconvolve per-mRNA translation rates and protein degradation rates from noisy proteomics data [s:005][s:007][s:008].
-- **Counterfactual:** Without separating production from degradation via dual SILAC labeling and ODE fitting, one cannot distinguish whether a protein's fold change is driven by transcriptional induction or by altered protein turnover, leaving the dominant regulatory strategy invisible [s:004][s:027].
+- **One-Sentence Insight:** Changes in mRNA abundance play a dominant role in determining most dynamic fold changes in protein levels, while the preexisting proteome of proteins performing basic cellular functions is remodeled primarily through changes in protein production or degradation, accounting for over half of the absolute change in protein molecules in the cell [s:002].
+- **The Trick:** The authors combine measurements of protein production and degradation and mRNA dynamics to build a quantitative genomic model of the differential regulation of gene expression in LPS-stimulated mouse dendritic cells, using a modified pulsed-SILAC approach to track newly synthesized and previously labeled proteins over time [s:005].
+- **Counterfactual:** Without deconvolving interdependencies of the data and comprehensively accounting for experimental measurement errors, prior studies could not determine how changes in each of the processes determine differential protein expression during dynamic responses [s:004].
 
 ## 1. What Was the Problem?
-
-Mammalian gene expression is controlled at multiple stages—mRNA transcription, mRNA degradation, protein translation, and protein degradation—but the quantitative contribution of each stage to dynamic changes in protein levels during a cellular response remained unknown and much debated [s:003]. Steady-state comparisons between mRNA and protein abundances showed considerable discrepancies, and protein expression was more conserved across species than mRNA expression, suggesting a substantial but unquantified role for the protein life cycle [s:003]. Prior studies had not comprehensively accounted for experimental measurement errors or deconvolved interdependencies among the regulatory steps [s:004]. Understanding these contributions on a systems scale is essential for deciphering how cells deploy regulatory processes to accomplish physiological changes and for discovering key molecular regulators controlling each process [s:004].
+Mammalian gene expression is tightly controlled through the interplay between the RNA and protein life cycles, but the quantitative contribution of each process to changes in protein expression levels remains largely unknown and much debated [s:003]. Protein expression is regulated by production and degradation of mRNAs and proteins, but their specific relationships remain unknown [s:002]. Many studies have attempted to address this question in the context of steady state protein levels, and comparing steady state mRNA and protein abundances has indicated a considerable discrepancy between mRNA and protein levels [s:003]. Furthermore, protein expression is more conserved across species than mRNA expression, both suggesting a substantial contribution of the protein life cycle [s:003]. Understanding the contributions of each step of gene expression to a dynamic response on a systems scale is essential for both deciphering how cells deploy regulatory processes to accomplish physiological changes, and for discovering key molecular regulators controlling each process [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-Previous studies comparing steady-state mRNA and protein levels could not resolve the dynamic contributions of each regulatory step during a response [s:003]. A recent study using metabolic pulse labeling in an asynchronously proliferating cell line concluded that gene-to-gene differences in protein synthesis rates contributed most to final protein levels (~55%), followed by mRNA abundance (40%), with mRNA and protein degradation playing only minor roles [s:003]. However, that study examined steady-state levels in dividing cells, not dynamic fold changes during a stimulus [s:003]. Crucially, no prior study had comprehensively accounted for experimental measurement errors or deconvolved interdependencies among mRNA levels, translation rates, and degradation rates from dynamic data [s:004]. Raw H/L and M/L ratios from pulsed-SILAC data confound protein production and degradation because mRNA degradation contributes to the H/L signal and recycled labeled amino acids contribute to the M/L signal [s:027].
+Only a few studies had attempted to shed light on how changes in each of these processes determine differential protein expression—either relative (ratios) or absolute (differences)—during dynamic responses, and only one recent report had attempted to quantitate each process [s:004]. None of these prior studies comprehensively accounted for experimental measurement errors, nor had they de-convolved interdependencies of the data [s:004]. A recent study using metabolic pulse labeling of proteins and mRNA in an asynchronously proliferating mammalian cell line concluded that gene-to-gene differences in protein synthesis rates contributed most to final protein levels (~55%), followed by mRNA abundance (40%), whereas mRNA and protein degradation played only minor roles [s:003]. However, that study was in proliferating cells, not post-mitotic cells like dendritic cells, and did not address dynamic responses [s:003]. The analytical model also needed to distinguish per-mRNA protein production and protein degradation rates that were confounded in previous, model-free analyses of raw H/L and M/L ratios from dynamic pulsed-SILAC data [s:027].
 
 ## 3. What Solution Worked
-
-The authors combined measurements of protein production and degradation with mRNA dynamics in LPS-stimulated mouse bone marrow-derived dendritic cells (DCs)—a post-mitotic system that synchronizes upon stimulation—to build a quantitative genomic model of differential gene expression regulation [s:002][s:005]. They used a modified pulsed-SILAC approach: DCs were cultured for 9 days in medium-heavy (M) SILAC medium, then switched to heavy (H) SILAC medium at the moment of LPS or MOCK stimulation, with a light (L) reference sample spiked in [s:005]. An ODE model described changes in M-labeled and H-labeled protein pools as a function of mRNA abundance R(t), per-mRNA translation rate T(t), protein degradation rate D(t), and a global M-label recycling rate γ(t) [s:007]. Parameters were fitted using an empirical Bayes strategy that shares information across genes to prevent overfitting of noisy MS data [s:008]. This model was applied to 3,147 genes passing filtering criteria, with reproducibility validated across replicates (Pearson r = 0.68 for translation rate changes, r = 0.62 for degradation rate changes) [s:009].
+The authors devised a computational strategy to infer per-mRNA translation rates T(t) and protein degradation rates D(t) at each time point from temporal transcriptional profiles R(t) and H/L and M/L protein ratios H(t) and M(t) [s:007]. They used an ordinary differential equations model describing, for each gene i, the changes in Mi(t) and Hi(t) as a function of a production term governed by mRNA abundance Ri(t) and a per-mRNA molecule translation rate constant Ti(t), and a degradation term modeled as an exponential decay function governed by a protein degradation rate constant Di(t) [s:007]. They fitted the parameters using an empirical Bayes strategy, which prevents over-fitting of noisy MS data by sharing information across genes [s:008]. This approach ensures a low rate of false positives but may result in false negatives, hence in some underestimation of the contribution of protein synthesis and degradation [s:008].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Dual SILAC labeling captures two independent signals simultaneously.** Newly synthesized proteins carry heavy (H) labels (proxy for synthesis), while pre-existing medium-heavy (M) labeled proteins decay over time (proxy for degradation), enabling concurrent measurement of both processes in the same experiment [s:005].
-2. **An ODE model deconvolves confounded signals.** The model describes dMi(t)/dt and dHi(t)/dt as functions of mRNA abundance, translation rate, degradation rate, and label recycling, separating contributions that raw H/L and M/L ratios confound [s:007][s:027].
-3. **Empirical Bayes shrinkage controls noise.** Information is shared across genes so that well-quantified genes yield reliable parameter estimates while poorly measured proteins are not falsely assigned changes, ensuring a low false-positive rate [s:008].
-4. **Sequential variance decomposition assigns additive contributions.** By setting one regulatory parameter to its per-gene value and others to pan-genome medians, then exploring every possible ordering, the authors assigned additive contributions of mRNA, translation, and degradation to both steady-state protein levels and dynamic fold changes [s:011].
-5. **Two distinct regulatory strategies emerge.** For relative fold changes, mRNA levels explain ~87–92% of protein changes at 12 hours post-LPS, contributing at least eight times as much as the protein life cycle combined [s:014]. For absolute changes in protein molecule numbers, the protein life cycle's contribution increases substantially, particularly for abundant housekeeping proteins like mitochondrial and ribosomal proteins [s:018][s:024].
-6. **Mitophagy is identified as a concrete mechanism.** Increased degradation rates of mitochondrial proteins post-LPS are accompanied by a ~25% reduction in mitochondrial-to-nuclear DNA ratio at 24 hours, consistent with global loss of mitochondria through mitophagy rather than selective enzyme degradation alone [s:020][s:021].
+1. DCs were cultured for 9 days in medium-heavy labeled (M) SILAC medium, then substituted with heavy-labeled (H) SILAC medium and immediately stimulated with LPS or medium (MOCK), so newly-synthesized proteins were labeled with heavy (H) amino acids as a proxy for protein synthesis, while proteins with medium-heavy (M) amino acids decayed over time, reflecting cellular half-lives [s:005].
+2. An ODE model was fitted to RNA-Seq and mass spectrometry data for 3,147 genes that passed filtering criteria, separately for each replicate, finding good reproducibility of LPS/MOCK ratios of key fitted values, with Pearson r = 0.68 for relative differences in per-mRNA translation rates and r = 0.62 for degradation rates [s:009].
+3. For steady-state protein levels in unstimulated DCs, considering all 3 variables together accounted for nearly 79% of the variance of independently measured protein levels, of which mRNA levels explained 59–68%, per-mRNA translation rates 18–26%, and degradation rates 8–22% [s:012].
+4. For protein fold changes at 12 hours post-stimulation, mRNA levels explained ~87–92%, per-mRNA translation rates ~4–7%, and degradation rates ~3–6% of protein fold changes, with mRNA fold changes contributing at least eight times as much as the protein life cycle combined [s:014].
+5. Protein synthesis and degradation rates changed significantly for 357 proteins (~11% of consistently detected proteins), in particular for proteins performing essential cellular functions including cytoskeletal, metabolic, ribosomal and mitochondrial proteins [s:018].
+6. Upon LPS stimulation, a substantial decrease in the level of mitochondrial proteins was associated with increased degradation rates, accompanied by a significant decrease in mRNA levels and per-mRNA translation rates, with a significant ~25% reduction in mitochondrial-to-nuclear DNA ratio at 24h post stimulation (P=0.016, t-test), consistent with mitophagy [s:021].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-Consider a toy gene with mRNA level R, per-mRNA translation rate T, and protein degradation rate D. The ODE model states that the rate of change of protein mass P(t) equals production minus degradation: dP/dt = R·T − D·P [s:007]. At steady state (dP/dt = 0), the protein level is P* = R·T / D. We can verify this algebraic identity with a simple numerical check. [d:toy_check]
+Consider a toy example where we model the ODE for protein dynamics: dP/dt = T·R − D·P, where T is the per-mRNA translation rate, R is mRNA abundance, and D is the protein degradation rate [s:007]. At steady state, dP/dt = 0, so P_ss = T·R / D [d:toy_check]. We can verify this algebraic identity with sympy:
 
 ```python
 # [d:toy_check]
-import numpy as np
+import sympy as sp
 
-# Toy parameters for a single gene
-R = 50.0    # mRNA abundance (arbitrary units)
-T = 0.3     # per-mRNA translation rate constant (1/h)
-D = 0.1     # protein degradation rate constant (1/h)
+# Define symbols
+T, R, D, P = sp.symbols('T R D P', positive=True)
 
-# Steady-state protein level from ODE: dP/dt = R*T - D*P = 0 => P* = R*T/D
-P_steady = R * T / D
+# Steady-state ODE: dP/dt = T*R - D*P = 0
+# Solve for P_ss
+P_ss = sp.solve(T*R - D*P, P)[0]
 
-# Verify by simulating ODE to steady state using Euler method
-dt = 0.01
-P = 0.0
-for _ in range(100000):
-    dP = R * T - D * P
-    P += dP * dt
+# Verify: P_ss should equal T*R/D
+assert P_ss == T*R/D, f"Expected T*R/D, got {P_ss}"
 
-# Check convergence to analytical steady state
-assert np.isclose(P, P_steady, rtol=1e-4), f"ODE did not converge: {P} vs {P_steady}"
+# Numerical check with fixed values
+T_val, R_val, D_val = 2.0, 5.0, 1.0
+P_ss_val = T_val * R_val / D_val
+assert abs(P_ss_val - 10.0) < 1e-10, f"Expected 10.0, got {P_ss_val}"
 
-# Verify fold-change decomposition: if R doubles, fold change in P* = 2
-R2 = 2 * R
-P_steady_2 = R2 * T / D
-fold_change = P_steady_2 / P_steady
-assert np.isclose(fold_change, 2.0), f"Fold change should be 2.0, got {fold_change}"
-
-# Verify that if D doubles, P* halves
-D2 = 2 * D
-P_steady_D2 = R * T / D2
-assert np.isclose(P_steady_D2, P_steady / 2.0), "Doubling D should halve P*"
-
-print("All assertions passed. Steady-state identity P* = R*T/D confirmed.")
+# Verify ODE derivative is zero at steady state
+dP_dt = T_val * R_val - D_val * P_ss_val
+assert abs(dP_dt) < 1e-10, f"Expected 0, got {dP_dt}"
 ```
 
-This identity underpins the entire variance decomposition: by independently varying each parameter and measuring the resulting change in predicted protein levels, the authors could assign additive contributions of mRNA, translation, and degradation to observed protein changes [s:011][s:012].
+This confirms that at steady state, the protein level is determined by the ratio of production (T·R) to degradation (D), which is the core relationship the paper's ODE model uses to infer per-mRNA translation rates and protein degradation rates from experimental data [s:007][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-
-The model's parameter estimates were validated through multiple independent checks: translation rates correlated with ribosome profiling translation efficiency measurements (Pearson r = 0.5), and baseline estimates correlated with prior measurements in mouse fibroblasts (r(Ti(0)) = 0.35, r(Di(0)) = 0.58) [s:009]. Reproducibility across biological replicates was confirmed with Pearson r = 0.68 for translation rate changes and r = 0.62 for degradation rate changes [s:009]. The authors also corrected for RNA-Seq reproducibility, intra-library protein expression reproducibility, and library-dependent biases, noting that raw data without correction attributed only 27% of gene-to-gene protein variation to mRNA levels, whereas the corrected model attributed nearly two-thirds [s:026]. However, the model makes simplifying assumptions—linear changes in translation and degradation rates over time—that may need refinement with sigmoidal functions and finer-resolution data such as ribosome profiling or puromycin-associated nascent chain proteomics [s:027]. The empirical Bayes approach ensures low false positives but may produce false negatives, potentially underestimating the contribution of protein synthesis and degradation [s:008]. The study's conclusions about the dominance of mRNA for fold changes may not extend to longer time scales where protein life cycle changes could become more important for turning over key regulatory and signaling proteins [s:023].
+The robustness of the results was supported by fair correlation of translation and protein degradation rate estimates in resting cells with previous estimates in mouse fibroblasts (NIH3T3) based on a similar pulsed-SILAC approach (r(Ti(0))= 0.35; r(Di(0)) = 0.58) or on estimates of translation rate efficiency values based on ribosome profiling (r(Ti(0)) = 0.37) [s:009]. There was also a good correlation between per-mRNA translation rates and independent measurement of TE values in DCs using ribosome profiling at t=0h (r = 0.5) [s:009]. The authors make some simplifying assumptions in their model, such as linear changes in per-mRNA translation rates and degradation rates, that may be refined in the future with sigmoidal functions, which would require finer-resolution data such as from ribosome profiling, puromycin-associated nascent chain proteomics, or combining pulsed-SILAC labeling with pulse-labeling using the methionine analogue azidohomoalanine [s:027]. The empirical Bayes strategy ensures a low rate of false positives but may result in false negatives, and hence in some underestimation of the contribution of protein synthesis and degradation [s:008]. The extent to which the two-part regulatory strategy applies in other dynamic settings remains to be determined [s:025].
