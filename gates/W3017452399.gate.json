@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3017452399",
+  "md_path": "streams/economics/solved/2020-refined-measures-of-dynamic-connectedness-based-on-time-varying-para-w3017452399.md",
+  "md_sha256": "dc9884beadb288505896122456923e2fed9ee5b5d6b54030e5cc36e1d8957459",
+  "source_sha256": "f89cb032982b36ef3f4fdbbe2c737f63eb68ed6238200204a3eadc794de6ca76",
+  "canonical_title": "Refined Measures of Dynamic Connectedness based on Time-Varying Parameter Vector Autoregressions",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:10:41.144565+00:00"
+}
