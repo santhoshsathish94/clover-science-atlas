@@ -10,3 +10,4 @@
 - [2026-12-09 03:37 UTC] `ARXIV-1912.07794` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a literature review on recent applications and design aspects of the intelligent reflecting surfa
 - [2026-12-09 03:37 UTC] `W2800190939` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.40', 'ungrounded_number_in_claim:0.14'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:38 UTC] `ARXIV-1504.07025` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:38 UTC] `PMC-4722848` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
