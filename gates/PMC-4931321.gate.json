@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4931321",
+  "md_path": "streams/engineering/solved/2016-array-of-nanosheets-render-ultrafast-and-high-capacity-na-ion-storag-pmc-4931321.md",
+  "md_sha256": "6ada6b7e3cd96fbb23572b7b3f62e4ff996cfaf5949052d5ebce8403d91e51b4",
+  "source_sha256": "b27c640a74fb36538ac62ff65131b24384aa4e37a06a8961a4e8ad2463a9ec3d",
+  "canonical_title": "Array of nanosheets render ultrafast and high-capacity Na-ion storage by tunable pseudocapacitance",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:31:40.601344+00:00"
+}
