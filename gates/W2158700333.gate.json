@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2158700333",
+  "md_path": "streams/earth-climate/solved/2013-framing-sustainability-in-a-telecoupled-world-w2158700333.md",
+  "md_sha256": "e9b7fc4499b6795e5a180cc40330c9dccead4a1555c0531ee06f255ea76f194f",
+  "source_sha256": "622af1b6a2fd5ecd19d09fd1253629a432b8f814296af23fa31c2c3a5f7bb08e",
+  "canonical_title": "Framing Sustainability in a Telecoupled World",
+  "canonical_year": 2013,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:11:25.756126+00:00"
+}
