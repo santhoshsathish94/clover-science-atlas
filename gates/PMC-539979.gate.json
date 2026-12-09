@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-539979",
+  "md_path": "streams/biology-genetics/solved/2004-ncbi-reference-sequence-refseq-a-curated-non-redundant-sequence-data-pmc-539979.md",
+  "md_sha256": "755bc13cb569adc1c39c1e55a1b1ba41e9cfd18dfd52054c0cebd3eccc16fcaa",
+  "source_sha256": "668bb5140ece8e8299162588c4f10dd4fc806cecd2c0fd8adb0f8182d9a9b501",
+  "canonical_title": "NCBI Reference Sequence (RefSeq): a curated non-redundant sequence database of genomes, transcripts and proteins",
+  "canonical_year": 2004,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:39:26.468621+00:00"
+}
