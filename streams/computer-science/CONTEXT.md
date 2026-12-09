@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:20 UTC] `ARXIV-2203.03604` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 00:26 UTC] `ARXIV-2202.06105` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 00:34 UTC] `ARXIV-2204.05809` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:12345', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 46, in <module>\nAssertionError: K3 is 1-extendable'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:34 UTC] `ARXIV-1012.3697` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:19 UTC] `ARXIV-2109.12909` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:1.3'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:19 UTC] `ARXIV-1911.12296` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an overview/survey article. Span s:003 states "we provide an overview of HMIMOS communications by introducing the av
 - [2026-12-09 01:25 UTC] `ARXIV-1912.10140` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 01:29 UTC] `ARXIV-1910.03751` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)

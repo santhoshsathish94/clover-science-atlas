@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:24 UTC] `ARXIV-2610.18653` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 26, in <module>\nAssertionError: Hill relation failed: tau(L)=11.305274, 1/J=1
 - [2026-12-09 00:24 UTC] `ARXIV-1806.11292` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 00:28 UTC] `ARXIV-1909.09180` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of theoretical and computational approaches to nonequilibrium free energy transduction in molecular machine
 - [2026-12-09 00:40 UTC] `ARXIV-2008.03184` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 58, in <module>\nAssertionError: Small-k residual too large at K=1000: 0.5938749057833101'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 01:19 UTC] `ARXIV-1706.07534` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:19 UTC] `ARXIV-1105.2263` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("We review the differences…" [s:002], "This paper describes the differences…" [s:003]). It summarises know
 - [2026-12-09 01:28 UTC] `ARXIV-2311.05886` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
+- [2026-12-09 01:29 UTC] `ARXIV-1201.1563` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: beta at long times = 1.0541, expected ~1.0'] — avoid ungrounded glosses/untagged lines!
