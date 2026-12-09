@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2053463056",
+  "md_path": "streams/ai-solved-science/solved/2000-boostexter-a-boosting-based-system-for-text-categorization-w2053463056.md",
+  "md_sha256": "42f22ea6beb14feca66d734cdc834fbb0d0e0e6e14b1a7923767865d923e12e7",
+  "source_sha256": "bdafce2cdae2d2c3cc223304b45c203fdb6f719f3c931171a059ca3c67fa4eb4",
+  "canonical_title": "BoosTexter: A Boosting-based System for Text Categorization",
+  "canonical_year": 2000,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:19:55.129930+00:00"
+}
