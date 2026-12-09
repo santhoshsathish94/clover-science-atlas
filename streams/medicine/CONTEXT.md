@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:59 UTC] `PMC-11922739` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:59 UTC] `PMC-5210516` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper describes the expansion and model-centric curation of CARD, a manually curated database resource for antimicrobial resistance refe
 - [2026-12-09 01:59 UTC] `PMC-12936402` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a periodic nomenclature update report from the WHO Nomenclature Committee for Factors of the HLA System. It documents additions
 - [2026-12-09 02:00 UTC] `PMC-5635424` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.307', 'ungrounded_number_in_claim:0.439'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 02:00 UTC] `PMC-3495232` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports a comparative clinical observation of declining artemisinin efficacy on the Thai–Cambodian border. It documents a resistan
 - [2026-12-09 02:02 UTC] `PMC-4820050` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=causal_identification_or_iv)
 - [2026-12-09 02:02 UTC] `PMC-11256708` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a national cancer registry report that compiles and estimates incidence and mortality statistics for China in 2022 using popul
+- [2026-12-09 02:02 UTC] `PMC-5451258` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)

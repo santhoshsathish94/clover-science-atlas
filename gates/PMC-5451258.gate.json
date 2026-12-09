@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5451258",
+  "md_path": "streams/medicine/solved/2017-bariatric-surgery-versus-intensive-medical-therapy-for-diabetes-5-ye-pmc-5451258.md",
+  "md_sha256": "c70123b5f537465f0cdd9a07d0d5e0a5c5805a6fe3c4e7d947c7fffb22426d9b",
+  "source_sha256": "b0cad8ec3baf2f3249be579919910d87d00d3c0a09edbc47fadf6dcfb218c7b9",
+  "canonical_title": "Bariatric Surgery versus Intensive Medical Therapy for Diabetes \u2014 5-Year Outcomes",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:02:43.878664+00:00"
+}
