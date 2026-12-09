@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0803.3295",
+  "md_path": "streams/physics/solved/2008-building-a-holographic-superconductor-arxiv-0803.3295.md",
+  "md_sha256": "6f59296d933313b80dcb82320cb9e234f256b24a7066bf537e96de6bbdca7ea5",
+  "source_sha256": "e245002e4de997a4683b3400e8e1850e29261d602f6bd6083f5c51c3cd911291",
+  "canonical_title": "Building a Holographic Superconductor",
+  "canonical_year": 2008,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:53:03.503265+00:00"
+}
