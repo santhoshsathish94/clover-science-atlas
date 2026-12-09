@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1210.0462",
+  "md_path": "streams/materials/solved/2012-metallic-clusters-on-a-model-surface-quantum-versus-geometric-effect-arxiv-1210.0462.md",
+  "md_sha256": "61044a1a340867300f710afee22f18f4ab4e8d626f3ff45b41ad49767849086b",
+  "source_sha256": "b39420510c7fd093d2d92fa0ff7d48e6c7ef1c0479aad88ce1edcca40e395a4e",
+  "canonical_title": "Metallic clusters on a model surface: quantum versus geometric effects",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:37:06.852174+00:00"
+}
