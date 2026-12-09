@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3074610",
+  "md_path": "streams/biology-genetics/solved/2011-micrornas-are-transported-in-plasma-and-delivered-to-recipient-cells-pmc-3074610.md",
+  "md_sha256": "5bcbe81123f1ed40d2d9ab16b464c6652e0a9e96cf0e0ecb327078de169dce1f",
+  "source_sha256": "f4e4b0d15c059046d746aa147bd2276ab6a9c84fc5482691919dc7ad6c86887d",
+  "canonical_title": "MicroRNAs are transported in plasma and delivered to recipient cells by high-density lipoproteins",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:21:14.332333+00:00"
+}
