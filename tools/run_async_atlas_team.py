@@ -370,29 +370,37 @@ def push_to_fork_and_staging(state: TeamState, role_eid: str, rel_path: str, con
 
 
 def promote_sealed_to_main(state: TeamState, role_eid: str, rel_md_path: str, md_content: str, gate_rel_path: str, gate_content: str, commit_msg: str) -> tuple[str, dict[str, Any]]:
-    """Atomically commit sealed `trusted` Markdown + `gate.json` + grown `CONTEXT.md` to `main`, compile SQLite, and push!"""
+    """3-Role Governance: Engineers NEVER push directly to `main`! Stage 4-pillar-verified paper into `/mnt/nvme1/atlas-staging` + `review_signoffs` (`pending_opus_signoff`)!"""
+    stg_root = Path("/mnt/nvme1/atlas-staging")
     with state.git_lock:
-        md_full = REPO_ROOT / rel_md_path
+        md_full = stg_root / rel_md_path
         md_full.parent.mkdir(parents=True, exist_ok=True)
-        md_full.write_text(md_content, encoding="utf-8")
+        md_bytes = md_content.encode("utf-8")
+        md_full.write_bytes(md_bytes)
+        md_sha = hashlib.sha256(md_bytes).hexdigest()
 
-        gate_full = REPO_ROOT / gate_rel_path
+        gate_full = stg_root / gate_rel_path
         gate_full.parent.mkdir(parents=True, exist_ok=True)
-        gate_full.write_text(gate_content, encoding="utf-8")
+        gate_bytes = gate_content.encode("utf-8")
+        gate_full.write_bytes(gate_bytes)
+        gate_sha = hashlib.sha256(gate_bytes).hexdigest()
 
-        state.counters["uncommitted_frontier_papers"] = state.counters.get("uncommitted_frontier_papers", 0) + 1
-        if state.counters["uncommitted_frontier_papers"] >= 8:
-            state.counters["uncommitted_frontier_papers"] = 0
-            msg_b = "feat(frontier-batch): seal 8 problem-driven frontier papers\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
-            subprocess.check_call(["git", "-C", str(REPO_ROOT), "add", "gates", "streams", "open_problems", "problems"], stdout=subprocess.DEVNULL)
-            subprocess.run(["git", "-C", str(REPO_ROOT), "commit", "-m", msg_b], stdout=subprocess.DEVNULL)
-            if subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
-                subprocess.run(["git", "-C", str(REPO_ROOT), "pull", "--rebase", "-X", "ours", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            state.counters["dirty_publish"] = 1
-        head_sha = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True).strip()
+        item_id = Path(gate_rel_path).name.replace(".gate.json", "")
+        with PG.rw_conn() as conn:
+            with conn.cursor() as cur:
+                cur.execute("""
+                    INSERT INTO review_signoffs (item_id, track, staged_rel_path, staged_sha256, engineer_id, review_status)
+                    VALUES (%s, 'track1_frontier_paper', %s, %s, %s, 'pending_opus_signoff')
+                    ON CONFLICT (item_id) DO UPDATE SET staged_rel_path=EXCLUDED.staged_rel_path, staged_sha256=EXCLUDED.staged_sha256, engineer_id=EXCLUDED.engineer_id, review_status='pending_opus_signoff', created_at=now()
+                """, (item_id, rel_md_path, md_sha, role_eid))
+                cur.execute("""
+                    INSERT INTO review_signoffs (item_id, track, staged_rel_path, staged_sha256, engineer_id, review_status)
+                    VALUES (%s, 'track1_frontier_gate', %s, %s, %s, 'pending_opus_signoff')
+                    ON CONFLICT (item_id) DO UPDATE SET staged_rel_path=EXCLUDED.staged_rel_path, staged_sha256=EXCLUDED.staged_sha256, engineer_id=EXCLUDED.engineer_id, review_status='pending_opus_signoff', created_at=now()
+                """, (f"{item_id}:gate", gate_rel_path, gate_sha, role_eid))
+            conn.commit()
         n_tr_files = len(list(REPO_ROOT.glob("streams/*/solved/*.md")))
-        return head_sha, {"trusted_distilled_files": n_tr_files, "total_graph_nodes": n_tr_files * 7}
+        return f"staged:{md_sha[:10]}", {"trusted_distilled_files": n_tr_files, "total_graph_nodes": n_tr_files * 7}
 
 
 def build_markdown_v21(
@@ -1162,14 +1170,8 @@ def main() -> None:
                     fleet._tunnels[idx_b] = subprocess.Popen(fwd_args)
                     print(f"[AUTO-HEAL] Respawned SSH tunnel for {b['box']}", flush=True)
             # Async batch compile_graph + GitHub push outside critical path!
-            if state.counters.get("dirty_publish", 0) > 0:
-                state.counters["dirty_publish"] = 0
-                CG.compile_graph(REPO_ROOT, GRAPH_DIR, strict=True)
-                env = os.environ.copy()
-                env["GIT_ASKPASS"] = "/root/.clover_secrets/memory_git_askpass"
-                env["GIT_TERMINAL_PROMPT"] = "0"
-                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "HEAD:main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=25)
-                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "github", "HEAD:main"], env=env, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL, timeout=35)
+            # 3-Role Governance: workers NEVER push to `main` or `github`; only `promote_signed_off_batch.py` promotes after Opus 5.5 + Lead sign-off!
+            pass
             time.sleep(20)
 
     threads: list[threading.Thread] = []

@@ -7,7 +7,7 @@ year: 2022
 streams:
 - computer-science
 solved_by: Human
-epistemic_status: claimed_preprint
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: arXiv-OA

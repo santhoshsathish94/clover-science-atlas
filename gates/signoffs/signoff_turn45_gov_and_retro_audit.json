@@ -1,0 +1,27 @@
+{
+  "batch_id": "turn45_gov_and_retro_audit",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "Turn-45",
+  "review_scope": "Excerpts & full diff verification of 3 retroactive frontier papers (ARXIV-2212.01175, ARXIV-1111.5003, ARXIV-2611.14433), 3 open-problem dossiers, and SHA-256-enforced staging isolation",
+  "items_reviewed_in_full": [
+    "ARXIV-2212.01175",
+    "ARXIV-1111.5003",
+    "ARXIV-2611.14433",
+    "OPEN-ERDOS-10-GS-ODD-K3.md",
+    "OPEN-CAPSET-F3-8.md",
+    "NEED-DIAG-POOL-2DISJUNCT-64.md"
+  ],
+  "opus_summary": "Conditionally approved & fixed: relabelled ISSAC-2023 ARXIV-2212.01175 to replicated, restored log N factor in ARXIV-1111.5003, clarified NEED-DIAG-POOL-2DISJUNCT-64 trivial 64 baseline & engineering scope, and enforced per-file SHA-256 pre-receive hook.",
+  "lead_summary": "Verified both negative pre-receive tests (missing signoff & mismatched SHA-256) fail closed.",
+  "approved_files": {
+    "tools/promote_signed_off_batch.py": "7de4d38d2b4d5fa9d5dbbe5bcb2f97e30b343fa707486a600a52fe0f521f9913",
+    "tools/run_open_problems_engine.py": "06752ec5b97b8309869a23ea00211fe912fd81dd71aba0355f6a58c6a7d90205",
+    "tools/run_async_atlas_team.py": "1b1374e226c0f805e645129b2d7cef1f200620a51cd6723e0a0eea4b95f26ba0",
+    "tools/open_problem_verifiers.py": "8c603fa46609dbaa3da33525fb6350a8075b236b296376d09c537c12681e4809",
+    "streams/computer-science/solved/2022-flip-graphs-for-matrix-multiplication-arxiv-2212.01175.md": "095603ca647be2b1fd6c4ce9edeae23136c9e8f4ebff1adfb05ca9665c1354c2",
+    "streams/computer-science/solved/2011-construction-of-almost-disjunct-matrices-for-group-testing-arxiv-1111.5003.md": "3be7b995ef9b9655338f78a461485a6d90c23b27cbba5f4df4906d152271c425",
+    "problems/open/NEED-DIAG-POOL-2DISJUNCT-64.md": "2032a7b0837fd107fa2eec2bd4342e32ef94877d540ae22128e8a22d473aa660"
+  },
+  "promoted_at_utc": "2026-12-09T13:23:00.547886+00:00"
+}

@@ -33,8 +33,9 @@ import atlas_shm_memory as MEM
 import open_problem_verifiers as V
 
 REPO_ROOT = Path("/opt/clover-atlas/repo")
-WITNESS_DIR = REPO_ROOT / "open_problems" / "witnesses"
-LEDGER_MD = REPO_ROOT / "open_problems" / "OPEN_PROBLEMS_LEDGER.md"
+STAGING_ROOT = Path("/mnt/nvme1/atlas-staging")
+WITNESS_DIR = STAGING_ROOT / "open_problems" / "witnesses"
+LEDGER_MD = STAGING_ROOT / "open_problems" / "OPEN_PROBLEMS_LEDGER.md"
 TELEM_JSONL = Path("/mnt/nvme1/atlas-graph/open_problems_telemetry.jsonl")
 STATUS_JSON = Path("/mnt/nvme1/atlas-graph/open_problems_status.json")
 SSH_KEY = "/opt/clover-atlas/gpu_fleet_ed25519"
@@ -472,8 +473,11 @@ def build_cycle_prompt(prob: dict[str, Any], recent_attempts: list[tuple[Any, ..
     )
 
     hist_lines = []
-    for (cyc, eid, sc, v_ok, obs, wsha) in recent_attempts[:5]:
-        hist_lines.append(f"  - Cycle {cyc} ({eid}, valid={v_ok}, score={sc}, sha={wsha[:8]}): {obs}")
+    for row_h in recent_attempts[:5]:
+        cyc, eid, sc, v_ok, obs, wsha = row_h[:6]
+        app_h = str(row_h[6] or "") if len(row_h) > 6 else ""
+        app_tag = f" | tried=`{app_h[:65]}`" if app_h else ""
+        hist_lines.append(f"  - Cycle {cyc} ({eid}, valid={v_ok}, score={sc}, sha={wsha[:8]}{app_tag}): {obs}")
     hist_txt = "\n".join(hist_lines) if hist_lines else "  (Cycle 1 — no prior attempts yet. Run a clean baseline construction or CP-SAT/local search and observe what actually collides!)"
 
     if kind == "lean4":
@@ -518,8 +522,12 @@ def build_cycle_prompt(prob: dict[str, Any], recent_attempts: list[tuple[Any, ..
         f"Exact Output Format: Write a CONCISE (<110 lines!), self-contained Python 3 script (`<= 10.5s` runtime!) using `numpy`, `ortools.sat.python.cp_model`, `pysat`, `z3`, `sympy`, or `g++ -O3` that writes `witness.json` in the current directory.\n"
         f"- {io_spec}\n"
         "- CRITICAL: ALWAYS write your best candidate to `witness.json` in the current directory BEFORE exiting (even if partial/imperfect!), NEVER put self-aborting `assert` statements, and if compiling C++ ALWAYS compile to `./solver` in the current working directory (NEVER `/tmp/...` which collides across parallel workers!).\n"
-        "- Do NOT generate duplicate constructions already listed in Recent Verification History.\n"
-        "Output ONLY a single ```python ... ``` code block."
+        "- Do NOT repeat failed or duplicate approaches already listed in Recent Verification History.\n"
+        "CLOVER CYCLE FORMAT (MANDATORY — Look before you code!):\n"
+        "First write TWO plain lines (no buzzwords):\n"
+        "OBSERVATION: <what physically/mathematically stayed invariant or got in the way in the previous attempts>\n"
+        "APPROACH: <exact concrete method/change you are testing in this cycle>\n"
+        "Followed by ONE ```python ... ``` code block."
     )
 
 
@@ -579,8 +587,8 @@ def export_open_problems_ledger() -> None:
 
     LEDGER_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
 
-    # Export individual living investigation dossiers `problems/open/<PROBLEM-ID>.md` for every genuinely open target!
-    open_dossiers_dir = REPO_ROOT / "problems" / "open"
+    # Export individual living investigation dossiers to STAGING (`STAGING_ROOT/problems/open/<PROBLEM-ID>.md`) — promoted to `main` ONLY after Opus 5.5 sign-off!
+    open_dossiers_dir = STAGING_ROOT / "problems" / "open"
     open_dossiers_dir.mkdir(parents=True, exist_ok=True)
     with PG.ro_conn() as conn_d:
         cur_d = conn_d.cursor()
@@ -671,11 +679,13 @@ def sample_elite_witness(pid: str, fallback_best_path: str | None) -> tuple[Any 
                     return picked["witness"], False
             except Exception:
                 pass
-    if fallback_best_path and (REPO_ROOT / fallback_best_path).is_file():
-        try:
-            return json.loads((REPO_ROOT / fallback_best_path).read_text(encoding="utf-8")), False
-        except Exception:
-            pass
+    if fallback_best_path:
+        for base_r in (STAGING_ROOT, REPO_ROOT):
+            if (base_r / fallback_best_path).is_file():
+                try:
+                    return json.loads((base_r / fallback_best_path).read_text(encoding="utf-8")), False
+                except Exception:
+                    pass
     return None, False
 
 
@@ -727,7 +737,7 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
 
             with PG.ro_conn() as conn:
                 recent = conn.cursor().execute("""
-                    SELECT cycle_num, engineer_id, score, (verifier_a_ok AND verifier_b_ok), residual_obstruction, witness_sha256
+                    SELECT cycle_num, engineer_id, score, (verifier_a_ok AND verifier_b_ok), residual_obstruction, witness_sha256, attempted_approach
                     FROM open_problem_attempts WHERE problem_id = %s ORDER BY attempt_id DESC LIMIT 6
                 """, (pid,)).fetchall()
 
@@ -750,6 +760,11 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
             t0 = time.perf_counter()
             prompt = build_cycle_prompt(prob, recent, best_witness, atlas_block)
             reply, eid, box, tok_s = fleet.call_engineer(arena, prompt, session_id=f"open_{pid}_c{prob['cycles_run']+1}_{slot_idx}", max_tokens=4400)
+
+            m_obs = re.search(r"(?im)^OBSERVATION:\s*(.+)$", reply)
+            m_app = re.search(r"(?im)^APPROACH:\s*(.+)$", reply)
+            plain_obs_txt = (m_obs.group(1).strip() if m_obs else "")[:260]
+            approach_txt = (m_app.group(1).strip() if m_app else "")[:220]
 
             if is_lean:
                 m_l = LEAN_BLOCK_RE.search(reply)
@@ -816,9 +831,16 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
                         improved = True
                         ext = "lean" if is_lean else "json"
                         rel_w_path = f"open_problems/witnesses/{pid}_{w_sha[:10]}.{ext}"
-                        wf_full = REPO_ROOT / rel_w_path
+                        wf_full = STAGING_ROOT / rel_w_path
                         wf_full.parent.mkdir(parents=True, exist_ok=True)
-                        wf_full.write_text(witness_payload if is_lean else json.dumps(witness_payload, indent=2), encoding="utf-8")
+                        w_bytes = (witness_payload if is_lean else json.dumps(witness_payload, indent=2)).encode("utf-8")
+                        wf_full.write_bytes(w_bytes)
+                        file_sha = hashlib.sha256(w_bytes).hexdigest()
+                        cur.execute("""
+                            INSERT INTO review_signoffs (item_id, track, staged_rel_path, staged_sha256, engineer_id, review_status)
+                            VALUES (%s, 'track2_open_witness', %s, %s, %s, 'pending_opus_signoff')
+                            ON CONFLICT (item_id) DO UPDATE SET staged_rel_path=EXCLUDED.staged_rel_path, staged_sha256=EXCLUDED.staged_sha256, engineer_id=EXCLUDED.engineer_id, review_status='pending_opus_signoff', created_at=now()
+                        """, (f"{pid}:{w_sha[:10]}", rel_w_path, file_sha, eid))
 
                     if prob["gate_stage"] == "gate1_calibration":
                         if (prob["sense"] == "max" and best_val >= prob["target_goal_bound"]) or (prob["sense"] == "min" and best_val <= prob["target_goal_bound"]):
@@ -835,11 +857,11 @@ def arena_worker_loop(fleet: OpenFleet, arena: str, slot_idx: int, stop_ev: thre
                 out_st = new_status if new_status != "active" else ("improved_best" if improved else ("valid_suboptimal" if valid_both else "invalid_or_error"))
                 cur.execute("""
                     INSERT INTO open_problem_attempts
-                    (problem_id, arena, gate_stage, cycle_num, engineer_id, gpu_box, decode_tok_s, cpu_solver_used, atlas_recalled_ids, witness_sha256, verifier_a_ok, verifier_b_ok, score, residual_obstruction, outcome_status, wall_ms)
-                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s,%s,%s,%s,%s)
+                    (problem_id, arena, gate_stage, cycle_num, engineer_id, gpu_box, decode_tok_s, cpu_solver_used, atlas_recalled_ids, witness_sha256, verifier_a_ok, verifier_b_ok, score, residual_obstruction, outcome_status, wall_ms, attempted_approach, plain_observation)
+                    VALUES (%s,%s,%s,%s,%s,%s,%s,%s,%s::jsonb,%s,%s,%s,%s,%s,%s,%s,%s,%s)
                 """, (
                     pid, arena, prob["gate_stage"], cur_cyc, eid, box, tok_s, tool_used,
-                    json.dumps(recalled_ids), w_sha, ok_a, ok_b, score, obs[:600], out_st, wall_ms,
+                    json.dumps(recalled_ids), w_sha, ok_a, ok_b, score, obs[:600], out_st, wall_ms, approach_txt, plain_obs_txt,
                 ))
                 cur.execute("""
                     UPDATE open_problems SET best_achieved=%s, best_witness_sha256=COALESCE(%s, best_witness_sha256), best_witness_path=%s, status=%s, cycles_run=%s, updated_at=now()

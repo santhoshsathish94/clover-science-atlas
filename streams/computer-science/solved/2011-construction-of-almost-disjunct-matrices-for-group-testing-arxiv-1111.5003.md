@@ -20,7 +20,7 @@ raw_observation:
     a (1−ε) fraction of them, and shifted the analysis from the minimum pairwise distance of the code
     to its average distance [s:008][s:009].
   what_moved: By using the average distance and a probabilistic martingale analysis, they reduced the
-    number of required tests from proportional to t² down to proportional to t^(3/2) for explicit constructions
+    number of required tests from proportional to t² down to proportional to t^(3/2) log N (preserving the log N factor) for explicit constructions
     [s:010][s:038].
 one_sentence_insight: Relaxing the strict combinatorial requirement of a fully disjunct matrix to a statistical
   relaxation allows the use of average distance properties of codes, bypassing the bottleneck of minimum

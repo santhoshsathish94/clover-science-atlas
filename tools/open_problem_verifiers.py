@@ -177,7 +177,7 @@ def verify_disjunct_pooling(M_rows: list[list[int]], N: int, d: int = 2) -> tupl
             ma = col_masks[a]
             if ma == 0:
                 viols.append(f"patient {a} is in 0 pools")
-                if len(viols) >= 5: break
+                if len(viols) >= 400: break
                 continue
             for b in range(N):
                 if b == a: continue
@@ -188,15 +188,15 @@ def verify_disjunct_pooling(M_rows: list[list[int]], N: int, d: int = 2) -> tupl
                     if (ma & ~union_bc) == 0:
                         viols.append(f"patient {a} masked by positive pair ({b},{c})")
                         break
-                if len(viols) >= 5:
+                if len(viols) >= 400:
                     break
-            if len(viols) >= 5:
+            if len(viols) >= 400:
                 break
     else:
         return False, False, float(T), w_sha, "Only d=2 supported in exact fast verifier"
 
     if viols:
-        return False, False, float(T), w_sha, f"[min_viol={len(viols)}+] {T}x{N} pooling matrix is NOT {d}-disjunct: {'; '.join(viols[:3])}"
+        return False, False, float(T), w_sha, f"[min_viol={len(viols)}] {T}x{N} pooling matrix is NOT {d}-disjunct: {'; '.join(viols[:3])}"
 
     # Verifier B: Independent row-support set check (every col i has at least one row r where M[r,i]==1 and M[r,b]==0 and M[r,c]==0)
     col_sets = [{r for r in range(T) if M_rows[r][col] == 1} for col in range(N)]
@@ -575,13 +575,13 @@ def verify_erdos10_counterexample(cand_obj: Any, parity: str, k_max: int) -> tup
             if is_p_a:
                 exps = [x.bit_length() - 1 for x in comb]
                 prime_reps.append(f"{n} = {rem}(prime) + " + (" + ".join(f"2^{e}" for e in exps) or "0"))
-                if len(prime_reps) >= 4:
+                if len(prime_reps) >= 250:
                     break
-        if len(prime_reps) >= 4:
+        if len(prime_reps) >= 250:
             break
 
     if prime_reps:
-        return False, False, -float(len(prime_reps)), w_sha, f"[min_viol={len(prime_reps)}+] n={n} IS representable (not a counterexample): {'; '.join(prime_reps[:3])}"
+        return False, False, -float(len(prime_reps)), w_sha, f"[min_viol={len(prime_reps)}] n={n} has {len(prime_reps)}{'+' if len(prime_reps)>=250 else ''} prime representations (e.g. {'; '.join(prime_reps[:3])})"
     return True, True, 1.0, w_sha, f"EXACT COUNTEREXAMPLE VERIFIED: {parity} n={n} has ZERO representations as prime + <={k_max} powers of 2 across all {checked} shifts!"
 
 
