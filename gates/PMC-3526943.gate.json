@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3526943",
+  "md_path": "streams/neuroscience/solved/2008-the-nad-dependent-deacetylase-sirt1-modulates-clock-mediated-chromat-pmc-3526943.md",
+  "md_sha256": "6ab7f94ff858081384a5bb84c11d38f8bb09e8580a4ddd8797de21c7720ad08c",
+  "source_sha256": "bcf3b025201e5db73f3a9793ae434825c0be2d6a81280680a5565eeb14f2f9b4",
+  "canonical_title": "The NAD+-Dependent Deacetylase SIRT1 Modulates CLOCK-Mediated Chromatin Remodeling and Circadian Control",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:47:30.334728+00:00"
+}
