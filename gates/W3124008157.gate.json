@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3124008157",
+  "md_path": "streams/economics/solved/2002-innovation-and-spillovers-in-regions-evidence-from-european-patent-d-w3124008157.md",
+  "md_sha256": "fc7bd3518b55edcf284447a62a29bdf369e93485fdae3d60c6e53ec781d94c55",
+  "source_sha256": "edd41ef038761a93f57e4cf573c2a64a03048bf4abab3d8625eeb0b8ae19e2e5",
+  "canonical_title": "Innovation and spillovers in regions: Evidence from European patent data",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:15:56.995907+00:00"
+}
