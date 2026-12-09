@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4838877",
+  "md_path": "streams/materials/solved/2016-structural-control-of-mixed-ionic-and-electronic-transport-in-conduc-pmc-4838877.md",
+  "md_sha256": "c7527cafdc148637a646ffee42aca793a835d0537f835474a57e0101129a80c5",
+  "source_sha256": "c090160bb74acde7cf3160cde24316bd21f575d28b83da95cc69fde9908f5fd8",
+  "canonical_title": "Structural control of mixed ionic and electronic transport in conducting polymers",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:48:04.711282+00:00"
+}
