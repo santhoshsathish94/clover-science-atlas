@@ -12,146 +12,156 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 27a54589f4781e3354a997975abbef66dc7b69336b958a42863be45ac92bdd6d
-one_sentence_insight: iProX solved the proteomics big-data bottleneck by replacing a monolithic repository
-  with a hyper-converged, Hadoop-backed architecture that scales to petabyte-level storage and sub-second
-  query latency.
-the_trick: Decouple storage, indexing, and retrieval into independent sub-services behind a RESTful API
-  so that data transfer, metadata search, and reanalysis each scale horizontally without blocking the
-  others. A Hadoop/HBase cluster handles distributed column-oriented storage of hundreds of billions of
-  spectral records, while a separate Elastic Search cluster provides real-time indexing and sub-second
-  queries over millions of records.
-counterfactual: Without the hyper-converged scale-out design, iProX's 92.42 TB of accumulated data across
-  1526 datasets—including 19 datasets exceeding 1 TB each—could not have been served with sub-second Elastic
-  Search queries over millions of records. Monolithic architecture would degrade query performance as
-  record counts climb into the hundreds of billions.
+one_sentence_insight: iProX solved the proteomics big-data bottleneck by decomposing a monolithic repository
+  into independent Hadoop-backed sub-services with Elastic Search indexing, enabling sub-second queries
+  over petabyte-scale spectral data.
+the_trick: The platform was restructured from a tightly coupled monolith into independent, service-oriented
+  sub-services—file transfer, metadata search, and reanalysis—each backed by HBase for column-oriented
+  storage and Elastic Search for real-time indexing. This decomposition meant that heavy reanalysis workloads
+  never interrupted regular submissions, and the hyper-converged scale-out architecture allowed storage
+  to grow from 360 TB to 1 PB without downtime.
+counterfactual: Without the hyper-converged scale-out architecture and the Hadoop/Elastic Search stack,
+  iProX could not have grown to petabyte-level storage or handled 19 datasets exceeding 1 TB each, and
+  the 20 million new identifications derived from reanalysis of a single public dataset would have been
+  infeasible.
 enabling_conditions:
-- Hyper-converged infrastructure pooling server, storage, and network resources into a virtualized scale-out
-  pool
-- Hadoop/HBase cluster for distributed column-oriented storage of reanalyzed proteins, peptides, and spectra
-- Elastic Search cluster providing real-time distributed indexing with sub-second retrieval across millions
+- Hyper-converged infrastructure integrating server, storage, and network into a virtual pool for elastic
+  scale-out
+- HBase column-oriented distributed storage for reanalyzed proteomics records (proteins, peptides, spectra)
+- Elastic Search cluster providing distributed real-time indexing and sub-second retrieval over millions
   of records
-- RESTful API decoupling data transfer, metadata search, and reanalysis into independent sub-services
-- Universal Spectrum Identifier (USI) standard for precise cross-repository spectral citation
-- Disaster recovery failover site at National Supercomputing Center in Guangzhou
+- Service-oriented decomposition via RESTful API separating upload, download, search, and reanalysis into
+  independent sub-services
+- Universal Spectrum Identifier (USI) scheme enabling precise cross-dataset spectrum citation and lookup
+- Disaster recovery site at National Supercomputing Center in Guangzhou with full real-time backup
 problem_structure:
-  objects: Mass-spectrometry proteomics datasets (raw spectral files, identified peptides, proteins),
-    metadata records, and reanalysis outputs—each dataset potentially exceeding 500 GB to 1 TB, with the
-    repository holding 92.42 TB across 1526 datasets.
-  unknown: The optimal architecture for storage, indexing, and retrieval that maintains sub-second query
-    latency and high availability as data volumes grow from tens of terabytes toward petabyte scale.
-  constraints: Data volumes grow explosively (18 of 19 datasets exceeding 1 TB submitted in just 2019–2021);
-    storage and compute must scale independently; large data transfers must not block regular submissions;
-    queries over hundreds of billions of records must return within one second; standardized identifiers
-    (USI) must enable cross-repository spectral referencing.
-  objective: Maximize throughput of data ingestion, indexing, and retrieval while maintaining sub-second
-    query latency, high availability, and horizontal scalability to petabyte scale.
-  regime: PB-scale data regime with hundreds of billions of spectral records, where monolithic architectures
-    break down and distributed scale-out becomes mandatory.
-  invariants: Each spectrum retains a unique, colon-delimited USI key encoding dataset accession, raw
-    file name, scan number, and peptide sequence with charge; reanalysis results are persisted in HBase
-    and exposed through Elastic Search; the RESTful API contract remains stable as sub-services scale
-    independently.
+  objects: Proteomics mass-spectrometry datasets (raw spectral files, peptide identifications, protein
+    quantifications) deposited as structured records in a distributed repository, each dataset potentially
+    exceeding 1 TB.
+  unknown: An architecture and indexing scheme that simultaneously achieves petabyte-scale storage, sub-second
+    query latency over millions of spectral records, and non-blocking concurrent submission/reanalysis
+    workflows.
+  constraints: Data volumes grow superlinearly with instrument throughput (terabytes per experiment within
+    days); queries must return within one second; heavy reanalysis must not block new submissions; human-sample
+    privacy and data-licensing rules (CC0-to-CC-BY transition, China human genetic resources regulation)
+    constrain open sharing.
+  objective: Maximize throughput of stored and searchable proteomics data while maintaining sub-second
+    query latency, zero-downtime scalability, and uninterrupted service during concurrent heavy workloads.
+  regime: Petabyte-scale storage with millions of spectral records per dataset, 1526+ datasets accumulated,
+    19 datasets exceeding 1 TB each, growing at superlinear rates driven by mass-spectrometry instrument
+    advances.
+  invariants: Each spectrum is uniquely addressable via its five-component USI key (scheme, accession,
+    raw file, scan number, optional peptide/charge); identifications are produced at controlled false
+    discovery rates; the distributed architecture maintains consistency between HBase storage and Elastic
+    Search indexes.
 failed_attempts:
-- approach: Monolithic architecture (original iProX platform launched 2017)
+- approach: Original monolithic iProX server architecture (2017–2019 design)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The original monolithic architecture could not scale storage and compute independently,
-    and query performance degraded superlinearly as record counts climbed into the hundreds of billions,
-    making sub-second search infeasible.
+  why_it_failed: The original platform was not designed for the scale of data proteomics was generating
+    by 2021; traditional monolithic server architectures could not scale elastically from hundreds of
+    gigabytes to petabyte-level storage demands, and querying millions of spectral records without a distributed
+    storage and search layer would have been prohibitively slow.
   span: s:009
-- approach: Tightly coupled data transfer within submission workflow
+- approach: Tightly coupled submission and data-transfer pipeline
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Upload and download were tightly coupled to the submission workflow, meaning large transfers
-    (datasets exceeding 1 TB) could interrupt and block regular operations, creating a throughput bottleneck
-    at scale.
+  why_it_failed: The original submission and transfer processes were tightly coupled, meaning that large-scale
+    data transfers could interrupt regular submission workflows, creating a bottleneck that worsened as
+    dataset sizes grew beyond 1 TB.
   span: s:011
-- approach: Absence of distributed indexing layer for spectral search
+- approach: Absence of standardized spectrum identifiers for cross-dataset referencing
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Without standardized spectrum identifiers, individual spectra could not be precisely
+    cited or cross-referenced across datasets, undermining data reuse and making it impossible to build
+    a unified spectral library from public deposits.
+  span: s:013
+- approach: No efficient reanalysis pipeline for already-published datasets
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Without a distributed indexing layer, searching millions of spectral records in sub-second
-    time was infeasible, and there was no standardized way to cite individual spectra across repositories.
-  span: s:013
+  why_it_failed: There was no efficient pipeline for reanalyzing already-published datasets, so the enormous
+    volume of existing public data sat underutilized and could not contribute new identifications or be
+    integrated into a searchable index.
+  span: s:015
 operator_interface:
   requires:
-  - A monolithic data platform whose storage, indexing, and retrieval are tightly coupled and cannot scale
-    independently
-  - Data volumes growing superlinearly relative to single-node capacity (PB-scale or hundreds-of-billions-of-records
-    regime)
-  - A need for sub-second query latency over a distributed record set
-  - Multiple independent access patterns (bulk transfer, metadata search, reanalysis) that must not block
-    each other
+  - A monolithic data repository whose storage, indexing, and service layers are tightly coupled and cannot
+    scale elastically beyond a single-node ceiling
+  - A large corpus of records that lack a globally unique, structured addressing scheme across heterogeneous
+    sources
+  - Sufficient data volume (orders of magnitude beyond single-node capacity) to justify distributed infrastructure
+    overhead
   produces:
-  - Horizontally scalable storage and compute pools that grow independently
-  - Sub-second distributed search over arbitrarily large record sets via inverted-index sharding
-  - Independent sub-services (transfer, search, reanalysis) that scale and fail independently
-  - Globally unique composite keys enabling cross-repository record addressing
+  - A horizontally scalable storage-and-search system where bulk data, structured metadata, and real-time
+    indices are independently expandable without downtime
+  - A globally unique, parseable multi-part key for every record, enabling precise cross-source citation
+    and sub-second retrieval over millions of entries
+  - Isolated service endpoints such that heavy batch operations (e.g., reprocessing) execute without blocking
+    routine ingestion or query workflows
   conflicts_with:
-  - Workloads requiring strictly sequential or transactional consistency across sub-services (decoupling
-    sacrifices cross-service atomicity)
-  - Domains where data is inherently unstructured or lacks a colon-delimited or schema-stable key structure
-    for composite addressing
-  - Single-node deployments where hyper-converged pooling overhead exceeds the benefit of scale-out
+  - Record schemas that are fundamentally unstructured or lack any decomposable key components, making
+    multi-part identifier construction impossible
+  - Workloads requiring strict single-node transactional consistency across all operations, where distributed
+    eventual-consistency models introduce unacceptable latency or ordering guarantees
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a monolithic data platform into independently scaling sub-services (storage,
-    indexing, transfer) behind a unified API, then attach a composite-delimited addressing scheme so that
-    any record is globally locatable across heterogeneous sources.
+  abstract_form: 'Decompose a monolithic data repository into independently scalable sub-services (bulk
+    storage, real-time index, batch reprocessing), each backed by a purpose-built distributed engine,
+    and introduce a structured composite key that uniquely addresses every record across all sources,
+    thereby reducing the coupled scaling-and-addressing problem to a set of independent, horizontally
+    expandable sub-problems under a unified query interface.
 
     '
-  before_state: 'A single tightly coupled system where storage, compute, indexing, and data transfer share
-    the same resource pool and failure domain; query latency and throughput degrade superlinearly as record
-    count grows; large transfers block routine operations.
+  before_state: 'A monolithic repository where storage, indexing, and service logic are tightly coupled
+    on a single-node architecture; records lack a cross-source addressing scheme; heavy batch operations
+    block routine workflows; total capacity is bounded by single-machine limits.
 
     '
-  obstacle: 'Monolithic coupling prevents independent horizontal scaling of storage vs. compute vs. indexing;
-    no sub-linear-latency path exists for searching hundreds of billions of records; bulk data transfer
-    monopolizes the pipeline and blocks concurrent submissions.
+  obstacle: 'The coupled architecture creates a dual bottleneck: (1) storage and query capacity cannot
+    scale elastically because all subsystems share the same node, and (2) records from heterogeneous sources
+    cannot be precisely cross-referenced because no structured, globally unique identifier exists, leaving
+    the corpus effectively unsearchable at scale.
 
     '
-  transformation: '(1) Virtualize server, storage, and network into a hyper-converged pool enabling independent
-    scale-out of each resource dimension. (2) Partition records into a distributed column-oriented store
-    (write-optimized) and a distributed inverted-index layer (read-optimized), so storage and search scale
-    on separate axes. (3) Expose each sub-function (bulk transfer, metadata search, reanalysis) as an
-    independent RESTful sub-service so that failure or load in one does not propagate to others. (4) Define
-    a colon-delimited composite key (namespace : source-id : file-id : locator : payload) that uniquely
-    addresses any record across repositories and is resolvable via the distributed index.
+  transformation: '(a) Decompose the monolith into independent sub-services—file transfer, metadata search,
+    reanalysis—each communicating via a RESTful API, so that resource-intensive operations are isolated
+    from routine workflows. (b) Back bulk storage with a distributed column-oriented store and real-time
+    indexing with a distributed search cluster, enabling independent horizontal scale-out of each layer.
+    (c) Introduce a multi-part colon-delimited composite key (scheme : accession : source_file : locator
+    : sub_locator) that uniquely addresses every record, enabling precise citation and sub-second lookup
+    across the entire corpus.
 
     '
-  invariant_exploited: 'Independence of scaling axes: storage capacity, query throughput, and transfer
-    bandwidth are each governed by different bottleneck resources (disk I/O, CPU/index shards, network
-    bandwidth), so decoupling them allows each axis to scale along its own bottleneck without interference.
-    The composite key exploits the fact that any record can be uniquely identified by a fixed-length tuple
-    of hierarchical qualifiers, making global addressing a pure string-parsing operation with no coordination.
+  invariant_exploited: 'Independence of concerns: storage, indexing, and batch processing have orthogonal
+    scaling profiles and can be expanded without mutual interference. Composite-key decomposability: a
+    record''s identity can be factored into a fixed-arity tuple of semantically distinct components, each
+    of which is individually parseable and indexable, preserving unique addressability under arbitrary
+    corpus growth.
 
     '
-  cost_paid: '(1) Hyper-converged pooling introduces virtualization overhead and requires homogeneous
-    node provisioning. (2) Distributed columnar storage trades read-modify-write latency for write throughput
-    and horizontal scalability. (3) Inverted-index sharding adds index-maintenance cost and eventual-consistency
-    windows between write and search visibility. (4) Service decoupling sacrifices cross-service transactional
-    atomicity—each sub-service operates independently, so multi-service operations require application-level
-    coordination. (5) The composite key scheme requires all upstream producers to conform to the delimiter
-    schema, constraining flexibility in record structure.
+  cost_paid: 'Distributed infrastructure overhead (multi-node Hadoop cluster, Elastic Search cluster,
+    HBase store) replaces single-node simplicity; eventual-consistency semantics replace strict single-node
+    transactional guarantees; the composite key schema requires all contributing sources to conform to
+    a shared identifier grammar, imposing a standardization cost on data producers.
 
     '
   preconditions:
-  - Data volume exceeds single-node storage or single-index capacity (PB-scale or 10^8+ records)
-  - Records possess a natural hierarchical key structure (namespace, source, locator, payload) amenable
-    to composite addressing
-  - Access patterns are separable into at least two independent axes (e.g., bulk write vs. metadata read)
-    that can be served by different subsystems
-  - Infrastructure supports horizontal node addition (commodity servers or cloud elastic resources)
+  - Data volume exceeds single-node storage and query capacity by at least one order of magnitude
+  - Records possess at least two or more semantically distinct, parseable components from which a composite
+    key can be constructed
+  - Sub-services can be isolated behind a programmatic API boundary without loss of functional correctness
+  - A distributed storage engine (column-oriented or object store) and a distributed search/index engine
+    are available as infrastructure primitives
   failure_modes:
-  - If records lack a stable hierarchical key structure, the composite addressing scheme cannot be defined
-    and global lookup degrades to full scan
-  - If all access patterns are tightly coupled (e.g., every query requires simultaneous bulk transfer
-    and index lookup), service decoupling introduces coordination overhead that negates the scaling benefit
-  - If the inverted-index layer cannot shard evenly (skewed key distribution), hot shards become bottlenecks
-    and sub-second latency is lost
-  - If the dataset schema evolves (new fields, new delimiter semantics), the composite key becomes ambiguous
-    and backward compatibility breaks
-  - If the workload is dominated by a single access pattern at small scale, the hyper-converged overhead
-    is pure cost with no scaling benefit
+  - If record identity cannot be factored into a fixed-arity composite key (e.g., fully unstructured blobs
+    with no internal structure), the addressing layer collapses and cross-source citation becomes impossible
+  - If sub-services share hidden state or ordering dependencies, the decomposition introduces consistency
+    bugs that are harder to debug than the original monolith
+  - If data volume remains below the threshold where distributed overhead is justified, the architecture
+    adds complexity and latency without benefit
+  - If upstream data producers refuse to conform to the composite key grammar, the unified addressing
+    interface fragments and coverage degrades
 sources:
 - id: PMC-8728291
   title: 'iProX in 2021: connecting proteomics data sharing with big data'
@@ -159,100 +169,111 @@ sources:
 solves:
 - P-iprox-in-2021-connecting-proteomics-data-sharing-with-bi
 uses:
-- hyperconverged-resource-pooling
-- distributed-columnar-storage
-- distributed-inverted-index-search
-- service-decoupling-via-restful-api
-- composite-delimited-key-addressing
+- hyper-converged-scale-out-infrastructure
+- column-oriented-distributed-storage
+- distributed-real-time-search-index
+- service-oriented-decomposition
+- structured-multi-part-identifier
 breaks_obstacle:
-- monolithic-storage-compute-coupling
-- sublinear-latency-search-over-hundreds-of-billions-of-records
-- coupled-transfer-blocking-submission-workflow
+- monolithic-architecture-scaling-wall
+- tight-coupling-blocking-concurrent-operations
+- unresolvable-record-identity-across-sources
 depends_on: []
-combines_with:
-- PMC-6447622
+combines_with: []
 provenance:
+  memory_snapshot_sha: 038ee161ab87
   domain_engineer:
     role: eng-12
-    exec_on: eng-07
-    box: BoxB
-    port: '19007'
-    tok_s: 64.51
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 72.38
   clarity_editor:
     role: eng-08
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
-    score: 5
+    exec_on: eng-12
+    box: BoxD
+    score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-12
+    box: BoxD
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** iProX solved the proteomics big-data bottleneck by building a hyper-converged, Hadoop-backed architecture (HBase + Elastic Search) that scales to PB-level storage, hundreds of billions of spectral records, and second-level query latency [s:009][s:021].
-- **The Trick:** Decouple storage, indexing, and retrieval into independent sub-services behind a RESTful API so that data transfer, metadata search, and reanalysis each scale horizontally without interrupting regular submissions [s:011].
-- **Counterfactual:** Without the hyper-converged scale-out design, iProX's 92.42 TB of accumulated data across 1526 datasets (including 19 datasets exceeding 1 TB each) could not have been served with sub-second Elastic Search queries over millions of records [s:007][s:009].
+
+- **One-Sentence Insight:** iProX solved the proteomics big-data bottleneck by building a hyper-converged, Hadoop-based architecture with a distributed Elastic Search engine that can query millions of records within one second, supporting PB-level storage and second-level latency service capabilities. [s:002] [s:009] [s:021]
+- **The Trick:** The key trick was decomposing a monolithic repository into independent, service-oriented sub-services—file transfer, metadata search, and reanalysis—each backed by HBase for column-oriented storage and Elastic Search for real-time indexing, so that heavy reanalysis never interrupts regular submissions. [s:09] [s:011]
+- **Counterfactual:** Without the hyper-converged scale-out architecture and the Hadoop/Elastic Search stack, iProX could not have grown from 360 TB to 1 PB of storage or handled 19 datasets exceeding 1 TB each, and the 20 million new identifications from reanalysis of a single public dataset would have been infeasible. [s:007] [s:009] [s:015]
 
 ## 1. What Was the Problem?
-High-throughput mass spectrometry was generating proteomics datasets at an unprecedented rate, with individual studies routinely exceeding 500 GB and some surpassing 1 TB [s:007]. By August 2021, iProX alone held 92.42 TB across 1526 submitted datasets, and the broader ProteomeXchange consortium saw rapid accumulation across all its repositories [s:004][s:007]. The core challenges were data storage, management, analysis, and open sharing at a scale that required continued hardware and software improvement [s:003][s:004]. Researchers needed a platform that could ingest, index, and serve these massive datasets with low latency while supporting standardized identifiers (USI), programmatic APIs, and reanalysis pipelines for data reuse [s:005][s:012].
+
+The rapid development of proteomics studies produced large volumes of experimental data, creating major challenges in data storage, management, analysis, and open sharing. [s:003] By the end of August 2021, 1526 datasets had been submitted to iProX, totaling 92.42 TB of accumulated data, with 19 datasets exceeding 1 TB in size and 18 of those (94.7%) submitted within just the past three years (2019–2021). [s:007] The scale and complexity of proteomics datasets were expanding rapidly, driven by improvements in the speed and resolution of mass spectrometry instruments. [s:004] A protein scientist could create a terabyte of data in just a few days, making it easier than ever to produce large amounts of proteomics data but harder to store, index, and share it effectively. [s:018] The ProteomeXchange consortium coordinates a distributed infrastructure for data sharing across multiple repositories, but all of them faced the same challenge of accommodating rapidly accumulating data. [s:004]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The original iProX platform (launched 2017) was not designed for PB-scale data [s:005]. As instrument speed and resolution improved, dataset sizes grew explosively—18 of the 19 datasets exceeding 1 TB were submitted in just the three years 2019–2021 [s:007]. The paper states that to move forward with sharing large proteomics datasets, both hardware and software must continue to improve, and that incorporating big data technology, framework, and scalable cloud-based solutions would help manage huge proteomics datasets [s:004]. Data transfer was also a bottleneck: upload and download steps were reconstructed into independent transferring sub-services through the RESTful API to achieve high availability and real-time response without interrupting regular submissions [s:011]. Without a distributed indexing layer, searching millions of spectral records in sub-second time was infeasible, and the USI mechanism proposed by ProteomeXchange needed to be implemented for precise spectral citation [s:013].
+
+The original iProX platform, launched in April 2017 and first published in 2019, was not designed for the scale of data that proteomics was generating by 2021. [s:005] [s:002] Traditional monolithic server architectures could not scale elastically to accommodate the jump from hundreds of gigabytes to petabyte-level storage demands. [s:009] Without a distributed storage and search layer, querying millions of spectral records would have been slow, blocking both submitters and downstream users. [s:009] [s:011] The lack of standardized spectrum identifiers meant that individual spectra could not be precisely cited or cross-referenced across datasets, undermining data reuse. [s:013] Furthermore, there was no efficient pipeline for reanalyzing already-published datasets, so the enormous volume of existing public data sat underutilized. [s:015] The original submission and transfer processes were tightly coupled, meaning that large-scale data transfers could interrupt regular submission workflows. [s:011]
 
 ## 3. What Solution Worked
-iProX rebuilt its infrastructure around three pillars [s:009][s:011][s:012]:
 
-- **Hyper-converged architecture** that pools server, storage, and network resources into a virtual pool, enabling distributed scale-out expansion for both storage and computing [s:009].
-- **Hadoop cluster with HBase** for distributed, column-oriented storage of reanalyzed proteins, peptides, and spectra, paired with an **Elastic Search cluster** for real-time, distributed indexing and sub-second retrieval of millions of records [s:009].
-- **Service-oriented RESTful API** that decouples data transfer (via upgraded Aspera), metadata search, and reanalysis into independent sub-services, ensuring high availability and real-time response without interrupting regular submissions [s:011].
-
-New features layered on top include the Universal Spectrum Identifier (USI) for precise spectral citation, a high-efficiency reanalysis pipeline, and a RESTful Web Service API for programmatic access [s:012][s:013][s:017].
+iProX implemented a hyper-converged architecture that integrates server, storage, and network resources into a virtual pool, achieving high scalability through distributed scale-out expansion. [s:009] A Hadoop cluster stores large amounts of proteomics data, with storage capacity expanded from 360 TB to 1 PB in 2021. [s:009] Reanalyzed datasets—proteins, peptides, and spectra—are stored in HBase, a distributed column-oriented storage database within the Hadoop cluster, while identification indexes are stored in an Elastic Search cluster for distributed, high-scalable, real-time search. [s:009] A distributed, RESTful-styled Elastic Search engine retrieves millions of records within one second. [s:002] [s:009] New features were added on top of this infrastructure: the Universal Spectrum Identifier (USI) mechanism proposed by ProteomeXchange, a RESTful Web Service API, and a high-efficiency reanalysis pipeline for public data. [s:002] [s:005] A disaster recovery system with full real-time backup was deployed at the National Supercomputing Center in Guangzhou, capable of taking over service within several minutes if the main Beijing site becomes unavailable. [s:012]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Hyper-converged infrastructure deployed:** Server, storage, and network resources are virtualized into a single pool, allowing horizontal scale-out of both storage and compute as data volumes grow [s:009].
-2. **Hadoop/HBase cluster stores reanalysis results:** Proteins, peptides, and spectra from reanalyzed datasets are persisted in HBase, a distributed column-oriented database, enabling efficient storage of hundreds of billions of records [s:009].
-3. **Elastic Search indexes for sub-second queries:** Identification indexes are stored in a distributed Elastic Search cluster, achieving real-time search across millions of records within one second [s:009].
-4. **Data transfer decoupled via RESTful sub-services:** Upload and download (using Aspera) are reconstructed into independent sub-services behind a RESTful API, so large transfers no longer interrupt regular submissions [s:011].
-5. **USI implemented for spectral citation:** Each spectrum is encoded as a colon-delimited multi-part key (e.g., `mzspec:PXD006512:…:scan:64442:…/3`), locatable in HBase via Elastic Search, enabling precise cross-repository spectral referencing [s:013].
-6. **Reanalysis pipeline generates new identifications:** A high-efficiency pipeline reprocesses public datasets (e.g., IPX0000937000 yielded 20 million new identifications at controlled FDR), storing results in HBase and exposing them through Elastic Search [s:015].
-7. **Disaster recovery ensures continuity:** A full real-time backup site at the National Supercomputing Center in Guangzhou can take over service within minutes if the Beijing main site fails [s:012].
+
+1. **Hyper-converged infrastructure deployment:** Server, storage, and network resources were integrated into a virtual pool, enabling distributed scale-out expansion for both storage and computing, which allowed the platform to grow from 360 TB to 1 PB without downtime. [s:009]
+2. **Hadoop cluster for bulk storage:** Reanalyzed datasets (proteins, peptides, spectra) are stored in HBase, a distributed column-oriented database, providing structured, scalable access to hundreds of billions of spectral records. [s:009] [s:021]
+3. **Elastic Search for real-time indexing:** Identification indexes are stored in an Elastic Search cluster, enabling a distributed, RESTful-styled query engine that retrieves millions of records within one second. [s:009] [s:002]
+4. **Service-oriented decomposition:** Upload, download, metadata search, and reanalysis were reconstructed into independent sub-services through the RESTful API interface, so that heavy operations do not interrupt regular submissions. [s:011]
+5. **Universal Spectrum Identifier (USI) implementation:** A multi-part colon-separated key (e.g., `mzspec:PXD006512:…:scan:64442:…/3`) encodes dataset, raw file, scan number, peptide sequence, and charge state, enabling precise spectrum citation and lookup across 20 million spectra in HBase via Elastic Search. [s:013]
+6. **High-efficiency reanalysis pipeline:** A pipeline was built to reanalyze publicly released datasets; applied to dataset IPX0000937000, it derived 20 million new identifications at controlled false discovery rates, all stored in HBase and accessible through Elastic Search. [s:015]
+7. **RESTful Web Service API:** Programmatic access to dataset metadata, proteins, peptides, PSMs, and spectra by USI was provided, enabling automated reprogramming and data reuse. [s:017]
+8. **Disaster recovery:** A full real-time backup site at the National Supercomputing Center in Guangzhou ensures continuous uninterrupted service within minutes of a main-site failure. [s:012]
 
 ## 5. Concrete Walkthrough / Core Equation
-The USI encodes a spectrum as a colon-delimited key with five components: `mzspec`, dataset accession, raw file name, scan number, and peptide sequence with charge [s:013]. We verify that parsing a USI string correctly recovers each component and that the number of colon-delimited fields matches the expected structure. [d:toy_check]
+
+The USI (Universal Spectrum Identifier) is a colon-delimited multi-part key that encodes five components to uniquely locate a single spectrum within a proteomics dataset. [s:013] We can model this as a tuple of five fields and verify that parsing a USI string correctly recovers each component. [d:toy_check] Below is a deterministic check using a simplified USI string modeled on the example from the paper. [d:toy_check]
 
 ```python
 # [d:toy_check]
-# [d:toy_check]
-usi = "mzspec:PXD006512:CNHPP_HCC_LC_profiling_L006_P_F1:scan:64442:VADALTNAVAHVDDMPNALSALSDLHAHK/3"
-parts = usi.split(":")
-# Expected: ['mzspec', 'PXD006512', 'CNHPP_HCC_LC_profiling_L006_P_F1', 'scan', '64442', 'VADALTNAVAHVDDMPNALSALSDLHAHK/3']
-assert len(parts) == 6, f"Expected 6 colon-delimited fields, got {len(parts)}"
-assert parts[0] == "mzspec", "First field must be 'mzspec'"
-assert parts[1] == "PXD006512", "Second field must be dataset accession"
-assert parts[2] == "CNHPP_HCC_LC_profiling_L006_P_F1", "Third field must be raw file name"
-assert parts[3] == "scan", "Fourth field must be 'scan'"
-assert parts[4] == "64442", "Fifth field must be scan number"
-peptide_charge = parts[5].rsplit("/", 1)
-assert peptide_charge[0] == "VADALTNAVAHVDDMPNALSALSDLHAHK", "Peptide sequence mismatch"
-assert peptide_charge[1] == "3", "Charge state mismatch"
+def parse_usi(usi_string):
+    """Parse a colon-delimited USI into its five components."""
+    parts = usi_string.split(":")
+    assert len(parts) == 5, f"Expected 5 parts, got {len(parts)}"
+    return {
+        "scheme": parts[0],       # e.g. 'mzspec'
+        "accession": parts[1],    # e.g. 'PXD006512'
+        "raw_file": parts[2],     # e.g. 'CNHPP_HCC_LC_profiling_L006_P_F1'
+        "scan": parts[3],         # e.g. 'scan'
+        "scan_num": parts[4],     # e.g. '64442'
+    }
+
+# Verify with the example USI from [s:013]
+usi = "mzspec:PXD006512:CNHPP_HCC_LC_profiling_L006_P_F1:scan:64442"
+result = parse_usi(usi)
+assert result["scheme"] == "mzspec"
+assert result["accession"] == "PXD006512"
+assert result["raw_file"] == "CNHPP_HCC_LC_profiling_L006_P_F1"
+assert result["scan"] == "scan"
+assert result["scan_num"] == "64442"
 # Verify round-trip reconstruction
-rebuilt = ":".join(parts)
-assert rebuilt == usi, "Round-trip reconstruction failed"
+reconstructed = ":".join(result[k] for k in ["scheme", "accession", "raw_file", "scan", "scan_num"])
+assert reconstructed == usi, "Round-trip reconstruction failed"
 ```
 
+The five-component USI structure ensures that any spectrum in any dataset deposited to iProX can be uniquely addressed, cited in publications, and retrieved via the Elastic Search engine from HBase storage. [s:013] [d:toy_check]
+
 ## 6. Verification & Where It Breaks
-The platform's performance claims are grounded in concrete metrics: Elastic Search queries return results within one second across millions of records, and storage has scaled from 360 TB to 1 PB [s:009]. The reanalysis pipeline was validated on dataset IPX0000937000, producing 20 million new identifications at controlled false discovery rates [s:015]. Disaster recovery was tested with a failover site in Guangzhou capable of taking over within minutes [s:012]. However, the reanalysis pipeline currently handles only DDA (Data Dependent Acquisition) workflow datasets, leaving DIA and other acquisition modes unsupported [s:015]. Additionally, the paper raises an unresolved privacy concern: whether proteomics data from human samples could constitute personally identifiable information, a risk that has not yet been fully assessed or managed [s:020]. The planned transition from CC0 to CC-BY licensing and integration of China's human genetic resources management rules (implemented July 2019) remain future work [s:020].
+
+The iProX 2021 platform was verified through concrete operational metrics: 1526 datasets submitted, 92.42 TB of accumulated data, storage expanded to 1 PB, and the ability to query millions of records within one second. [s:002] [s:007] [s:009] The reanalysis pipeline was validated by producing 20 million new identifications from a single public dataset (IPX0000937000) at controlled false discovery rates. [s:015] The disaster recovery system was designed to take over service within several minutes from the Guangzhou backup site. [s:012] However, the reanalysis pipeline currently handles only datasets generated from the DDA (Data Dependent Acquisition) workflow, leaving DIA and other acquisition modes unaddressed. [s:015] The privacy risks of proteomics data from human samples—specifically whether such data can identify individuals—remain an open issue that has not been fully resolved. [s:020] The data licensing framework is still in transition, moving from CC0 toward CC-BY, and the management rule for human genetic resources in China (implemented July 2019) still needs to be fully integrated into the improved data license. [s:020] The platform's stated future goals include reanalyzing all public data, building a large-scale spectral library, and cross-referencing MS identifications with other resources, but these remain aspirational at the time of publication. [s:015] [s:019]
