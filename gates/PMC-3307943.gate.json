@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3307943",
   "md_path": "streams/chemistry/solved/2011-rhodium-catalyzed-chelation-assisted-c-h-bond-functionalization-reac-pmc-3307943.md",
-  "md_sha256": "f9f3f20aec8e98deedbfcea74ae25d76358a6684bd28d742f2ae3d29f313a9a2",
+  "md_sha256": "4ec29a243037b369fde554fd38b99f22ecdfb7e5acf12ca0f4aed8ddf5b11131",
   "source_sha256": "c623e490e0c5db9c68239484f9346df5898ad0fe45b3f527759978c8ea8af0ee",
   "canonical_title": "Rhodium Catalyzed Chelation-Assisted C\u2013H Bond Functionalization Reactions",
   "canonical_year": 2011,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:46:24.644830+00:00"
+  "verified_at": "2026-12-09T05:31:04.658910+00:00"
 }
