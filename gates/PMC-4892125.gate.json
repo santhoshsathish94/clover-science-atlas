@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4892125",
+  "md_path": "streams/medicine/solved/2009-identification-of-selective-inhibitors-of-cancer-stem-cells-by-high-pmc-4892125.md",
+  "md_sha256": "10fbe2156a60c04afd730a0705b22bf27d828966d9fb575e11479e5743707ddc",
+  "source_sha256": "2ec0ad1a1707674db3132f3e7b005dc30dbf66d26345c244e72409f974497b7b",
+  "canonical_title": "Identification of Selective Inhibitors of Cancer Stem Cells by High-Throughput Screening",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:48:13.600776+00:00"
+}
