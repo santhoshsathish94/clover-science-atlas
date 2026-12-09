@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1205.0310",
+  "md_path": "streams/mathematics/solved/2013-bayesian-inference-for-logistic-models-using-p-lya-gamma-latent-vari-arxiv-1205.0310.md",
+  "md_sha256": "2960becf49dd43a578bce613c91b74e244cd20152f4c78dea66f5c9627b4cfd7",
+  "source_sha256": "30e25e125785f4bad974428c7319bf963a9ca02185dcea4450c8a95c78b428c8",
+  "canonical_title": "Bayesian Inference for Logistic Models Using P\u00f3lya\u2013Gamma Latent Variables",
+  "canonical_year": 2013,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:47:16.601804+00:00"
+}
