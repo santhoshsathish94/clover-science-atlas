@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4692283",
+  "md_path": "streams/economics/solved/2009-the-environment-and-directed-technical-change-pmc-4692283.md",
+  "md_sha256": "b13dc3bb6e30fb23407e8c1f88b258a628d21a11d2c3b8eacb24e310e90d9474",
+  "source_sha256": "9f7f7a68c3aec5d83556d7b8628714b4bff7ac5db0b2d55021e69a65d35c39fe",
+  "canonical_title": "The Environment and Directed Technical Change",
+  "canonical_year": 2009,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:17:20.186327+00:00"
+}
