@@ -13,135 +13,143 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: fa37318d709d5a41ba2c1b013bd13ab11c0b5782cab41005ca1f549729174c51
-one_sentence_insight: A five-dimension additive maturity scorecard (governance, economy, social, environmental,
-  technological) mapped to five named stages lets policymakers quantitatively compare waste-management
-  readiness across cities and pinpoint exact intervention gaps.
-the_trick: The authors decomposed waste-management maturity into five dimensions, each with specific sub-features
-  scored on a simple 1–3 scale, producing a composite score (30–102) that maps to five named stages from
-  "traditional" to "smart." This additive scoring makes heterogeneous cities directly comparable on a
-  single axis and exposes which dimension is weakest, turning a vague qualitative assessment into an actionable
-  gap map.
-counterfactual: Without the multi-dimensional scoring, Jakarta's 10 million tons/year and Magelang's 236,000
-  tons/year would continue being landfilled or openly burned with no data-driven prioritisation of which
-  dimension—governance, technology, or community participation—to fix first. Policymakers would lack a
-  common yardstick to compare cities or track progress over time.
+one_sentence_insight: Indonesia's urban waste systems failed because no integrated, technology-enabled
+  framework connected governance, economy, social factors, environment, and technology into a single diagnostic
+  and upgrade pathway.
+the_trick: The authors designed a five-dimension maturity scoring rubric—Governance, Economy, Social,
+  Environmental, Technological—each with specific sub-dimension features scored on a five-stage scale
+  from Traditional (30–42) to Smart (86–102), yielding a total maximum of 102. They then applied this
+  rubric via structured field assessment across four cities, producing per-dimension gap profiles that
+  pinpointed exactly which sub-dimensions (e.g., ICT adoption, community participation) were dragging
+  overall performance down and prescribed targeted IoT/ICT upgrade paths accordingly.
+counterfactual: Without the multi-dimensional maturity framework, city officials would lack a diagnostic
+  baseline to identify which specific sub-dimensions are underperforming, leaving waste systems stuck
+  at Traditional or Common maturity indefinitely with no actionable upgrade roadmap.
 enabling_conditions:
-- Direct field observation and semi-structured questionnaires across four cities yielding 78 stakeholder
-  responses
-- Systematic literature review grounding each dimension's sub-features in Industry 4.0 and circular-economy
-  frameworks
-- Fixed additive scoring thresholds (30–42 traditional through 86–102 smart) enabling stage classification
-- ICT/IoT technology stack (sensors, GPS, mobile apps, cloud) available as prescriptive solution components
+- Direct field observation and semi-structured questionnaires across four Indonesian cities with 78 respondents
+  including government personnel, scavengers, and recycling industries
+- Two years of sustained field research providing longitudinal grounding for maturity scores
+- Pre-existing smart city program participation in the studied cities enabling ICT/IoT infrastructure
+  readiness
+- Defined sub-dimension features per dimension with fixed additive scoring ranges enabling quantitative
+  gap identification
 problem_structure:
-  objects: A set of urban waste-management systems, each characterised by five dimensions (governance,
-    economy, social, environmental, technological) with discrete sub-feature scores on a 1–3 ordinal scale.
-  unknown: The maturity stage and per-dimension gap profile for each city, plus the optimal intervention
-    sequence to reach "smart" stage.
-  constraints: Each sub-feature is scored 1–3 (ordinal, not continuous); dimensions are assumed additive
-    and equally weighted; total score range is fixed at 30–102; stage thresholds are author-defined, not
-    empirically calibrated.
-  objective: Maximise the composite maturity score by identifying and closing the weakest dimension gaps,
-    ultimately reaching the "smart" stage (86–102).
-  regime: Small-sample, multi-city case-study regime (4 cities, 78 respondents) in a developing-country
-    context with heterogeneous waste volumes (19,000 to 10,000,000 tons/year).
-  invariants: The five-dimension structure and sub-feature decomposition remain constant across cities;
-    the additive scoring formula and stage thresholds are fixed; waste generation grows 2–4% annually
-    regardless of management stage.
+  objects: A multi-dimensional waste management system decomposed into five scored dimensions (Governance,
+    Economy, Social, Environmental, Technological), each containing sub-dimension features such as ICT
+    use, community participation channels, cost affordability, job opportunities, treatment technology,
+    and automation level.
+  unknown: The maturity stage (Traditional, Common, Organised, Integrated, or Smart) of each city's waste
+    management system and the specific sub-dimension gaps preventing advancement to the next stage.
+  constraints: Fixed dimension maximum scores (Governance 15, Economic 21, Social 30, Environmental 21,
+    Technological 15) summing to 102; maturity bands are contiguous and non-overlapping; waste composition
+    is approximately 74% organic; annual waste growth rate is 2–4%; landfill capacity is finite and city-specific;
+    informal scavenger labour is a structural feature of the studied cities.
+  objective: Classify each city's waste management maturity level and identify the minimum set of sub-dimension
+    upgrades (via ICT/IoT integration) needed to advance to the next maturity stage.
+  regime: Municipal-level urban waste management in developing-country cities with mixed formal/informal
+    labour, high organic waste fractions, and limited existing digital infrastructure; assessed through
+    structured field surveys rather than continuous sensor data.
+  invariants: The five-dimension decomposition and their relative weightings remain fixed across all assessed
+    cities; the additive scoring structure and maturity band boundaries are invariant; waste composition
+    profile (dominated by organic fraction) and the presence of informal waste workers are consistent
+    structural features across the studied urban contexts.
 failed_attempts:
-- approach: Manual sorting at temporary collection points (TPS) with basic composting and sanitary landfilling
+- approach: Fragmented individual city waste management without cross-dimensional integration
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Manual operations at TPS cannot identify specific characteristics, types, or amounts
-    of municipal waste at final collection centres, nor provide sufficient, accessible, reliable, accurate,
-    or timely information for applying appropriate treatment technologies.
-  span: s:005
-- approach: Top-down regulatory enforcement (national regulation 18/2008 and local decrees)
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Regulations exist but compliance is weak and enforcement is inconsistent, making it impossible
-    to determine which governance failures are causal bottlenecks versus symptoms of deeper systemic fragmentation.
-  span: s:014
-- approach: Importing developed-country solutions (engineered landfills, incineration, mechanical biological
-    treatment, anaerobic digestion)
+  failure_class: missing_observable
+  why_it_failed: Each city managed collection, transportation, processing, and landfill independently
+    without any unified diagnostic connecting governance, economy, social factors, environment, and technology,
+    making it impossible to identify which specific sub-dimensions were the binding constraints on system
+    performance.
+  span: s:027
+- approach: Landfill-dependent waste disposal without capacity monitoring or treatment diversification
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These solutions assume infrastructure and governance maturity that Indonesian cities
-    lack, creating a regime mismatch where the prerequisites for the technology to function are absent.
-  span: s:021
-- approach: Uncoordinated independent management of collection, transportation, processing, and landfill
-    operations
+  why_it_failed: Semarang's TPA at Jatibarang had only 9 years of remaining capacity across 46.44 ha with
+    just 23.22 ha usable, and Magelang City had no waste disposal centre at all, meaning the landfill-only
+    approach was approaching a hard capacity ceiling with no alternative treatment pathway in place.
+  span: s:014
+- approach: Manual waste management without ICT/IoT sensing, data integration, or real-time tracking
   operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: Each stage is independently managed with no coordination, no data flow, and no smart
-    technology, so the number of unmanaged interfaces between stages grows combinatorially, making holistic
-    diagnosis or improvement impossible without an integrated scoring framework.
-  span: s:003
+  failure_class: missing_observable
+  why_it_failed: The existing waste management system could not identify specific characteristics, types,
+    and amounts of municipal waste at final collection centres, nor provide sufficient, accessible, reliable,
+    accurate, or timely information for applying appropriate treatment technologies, leaving operators
+    blind to waste stream composition in real time.
+  span: s:005
+- approach: Community-based waste efforts without structured awareness or participation channels
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Yogyakarta employed about 430 labourers plus 500 scavengers at its final disposal centre
+    but suffered from lack of community awareness, meaning the social dimension confounded overall system
+    performance—high labour input did not translate to effective waste management because community participation
+    mechanisms were absent.
+  span: s:018
 operator_interface:
   requires:
-  - A complex system decomposable into ≥3 conceptually distinct dimensions, each further decomposable
-    into scored sub-features
-  - A bounded ordinal scoring scale (e.g., 1–3) applicable uniformly to every sub-feature across all instances
-    being compared
-  - A fixed set of threshold boundaries mapping composite scores to named maturity stages
+  - A multi-dimensional system decomposable into ≥3 independent sub-dimensions with measurable sub-indicators
+  - A bounded ordinal scale per sub-dimension with pre-calibrated stage thresholds
+  - Field-accessible assessment targets (respondents, observable infrastructure) for scoring
   produces:
-  - A single comparable scalar maturity score per instance, enabling cross-instance ranking and gap identification
-    at both dimension and sub-feature granularity
-  - A named maturity stage label per instance derived from threshold mapping of the composite score
+  - A scalar total score mapping to a discrete maturity stage per assessed entity
+  - Per-dimension gap profiles identifying which sub-dimensions are below stage thresholds
+  - A ranked upgrade pathway from current stage to next target stage
   conflicts_with:
-  - Systems where dimensions interact non-additively (e.g., multiplicative or gating dependencies) such
-    that equal weighting and simple summation misrepresent true capability
-  - Contexts where sub-feature scoring lacks inter-rater reliability or where the ordinal scale cannot
-    distinguish meaningful gradations
+  - Systems where sub-dimensions are strongly coupled and cannot be scored independently without double-counting
+  - Contexts where fixed dimension weights are inappropriate (e.g., governance-dominated vs. technology-dominated
+    regimes)
+  - Dynamic systems where sub-dimension scores change faster than the assessment cadence
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: multi_dimensional_maturity_scorecard
-  abstract_form: 'Decompose a heterogeneous system into K conceptually distinct dimensions, score each
-    sub-feature on a bounded ordinal scale, sum to a composite scalar, and map that scalar through fixed
-    thresholds to a named maturity stage, enabling cross-instance comparison and gap identification.
+  proposed_operator_class: multi_axis_maturity_rubric_diagnosis
+  abstract_form: 'Decompose a complex system state into K independent scored axes, map each axis onto
+    a bounded ordinal scale, sum to a total score, and classify the system into a discrete maturity stage
+    whose boundaries reveal which axes are the binding constraints for advancement.
 
     '
-  before_state: 'A complex system whose performance across multiple heterogeneous dimensions is assessed
-    qualitatively, incomparably, or not at all, with no unified metric for cross-instance ranking or targeted
-    intervention.
+  before_state: 'A complex system with multiple interacting sub-components whose overall performance is
+    assessed only qualitatively or through a single aggregate metric, making it impossible to identify
+    which specific sub-components are bottlenecks.
 
     '
-  obstacle: 'Multiple dimensions of system capability are assessed in isolation with no shared scoring
-    scale, making it impossible to compare instances, identify precise gaps, or prioritise interventions
-    across dimensions.
+  obstacle: 'Fragmented, siloed assessment across dimensions prevents identification of the specific sub-dimensions
+    dragging overall performance, leaving the system stuck at a low maturity stage with no actionable
+    upgrade path.
 
     '
-  transformation: 'Define K dimensions with M total sub-features; assign each sub-feature an integer score
-    in {1, …, S}; sum all sub-feature scores to obtain a composite scalar T ∈ [M, M·S]; partition [M,
-    M·S] into K+1 contiguous threshold bands, each mapped to a named maturity stage.
+  transformation: '(1) Partition the system into K orthogonal sub-dimensions with pre-defined sub-indicators.
+    (2) Assign each sub-indicator a bounded integer score. (3) Sum sub-indicator scores within each dimension,
+    then across dimensions to yield a total scalar score. (4) Map the total score onto N ordered maturity
+    stages via fixed thresholds. (5) Report per-dimension scores to produce a gap profile highlighting
+    the lowest-scoring axes relative to the next stage boundary.
 
     '
-  invariant_exploited: 'Additive separability of sub-feature contributions and ordinal comparability of
-    scores within a fixed scale—no algebraic symmetry or group structure is exploited; the power lies
-    in the structured decomposition itself.
+  invariant_exploited: 'Additive separability of sub-dimension scores: the total score is a simple sum,
+    so each dimension''s contribution is independently visible and the gap profile is obtained by marginal
+    inspection without recomputation.
 
     '
-  cost_paid: 'Equal-weight assumption across all sub-features and dimensions (no differential importance
-    weighting); threshold boundaries are author-set without empirical calibration against downstream outcomes;
-    small-sample scoring introduces high variance in sub-feature estimates; the framework is diagnostic
-    (identifies gaps) but not predictive (cannot model causal improvement from closing a gap).
+  cost_paid: 'Fixed dimension weights (max scores per axis) must be chosen a priori and may not generalize
+    across contexts; the additive assumption ignores cross-dimension interactions and coupling effects;
+    assessment requires field data collection (respondents, observation) whose cost scales with the number
+    of assessed entities and sub-indicators.
 
     '
   preconditions:
-  - The system under study can be meaningfully partitioned into ≥3 conceptually distinct and non-overlapping
-    dimensions
-  - Each sub-feature admits a defensible ordinal score on a bounded scale with consistent interpretation
-    across instances
-  - Instances being compared share sufficient structural similarity for the same sub-feature set to be
-    applicable
+  - The system can be meaningfully partitioned into ≥3 sub-dimensions that are approximately independent
+    for scoring purposes
+  - Each sub-dimension admits a bounded ordinal scale with interpretable stage thresholds
+  - Field-accessible assessment targets exist for collecting sub-indicator scores
+  - The system's performance is expected to improve monotonically with higher maturity stage scores
   failure_modes:
-  - Non-additive or multiplicative interactions between dimensions cause the composite score to misrepresent
-    true system capability
-  - Threshold bands are arbitrary and uncalibrated, so stage labels carry no predictive validity for actual
-    outcomes
-  - Equal weighting masks critical single-dimension failures (e.g., perfect governance but zero technology
-    may score deceptively high)
-  - Small sample sizes per instance produce unreliable sub-feature scores, especially when instances differ
-    by orders of magnitude in scale
+  - Fixed dimension weights do not generalize to contexts where a different dimension should dominate
+    (e.g., governance-heavy vs. technology-heavy regimes)
+  - Additive scoring masks strong cross-dimension couplings where improvement in one axis is blocked by
+    a deficiency in another
+  - Static thresholds fail to track dynamic systems where sub-dimension scores drift faster than the assessment
+    cadence
+  - Context-specific assumptions (e.g., waste composition profiles, informal labour structures) limit
+    transferability to structurally different domains
 sources:
 - id: W3026378761
   title: 'Industry 4.0 based sustainable circular economy approach for smart waste management system to
@@ -150,110 +158,110 @@ sources:
 solves:
 - P-industry-4-0-based-sustainable-circular-economy-approach
 uses:
-- multi-dimensional-maturity-scorecard
-- additive-sub-feature-scoring
-- threshold-stage-mapping
+- multi-dimensional-maturity-scoring
+- additive-dimension-gap-diagnosis
+- ict-iot-integration-pathway
 breaks_obstacle:
-- fragmented-multi-stakeholder-systems-without-comparable-metrics
-- absence-of-integrated-diagnostic-framework
+- fragmented-siloed-assessment
+- missing-diagnostic-baseline
 depends_on: []
 combines_with:
-- W3080319602
+- ARXIV-2305.11381
 provenance:
+  memory_snapshot_sha: 038ee161ab87
   domain_engineer:
     role: eng-07
-    exec_on: eng-07
+    exec_on: eng-05
     box: BoxB
-    port: '19007'
-    tok_s: 55.38
+    port: '19005'
+    tok_s: 57.22
   clarity_editor:
     role: eng-08
-    exec_on: eng-19
+    exec_on: eng-17
     box: BoxE
   operator_normalizer:
     role: eng-10
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
     box: BoxE
-    score: 4
+    score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Indonesia's waste crisis across four major cities stems from fragmented, manually operated systems with no real-time data, no integrated technology, and no community participation, and the paper's core insight is that a five-dimension maturity scoring framework (governance, economy, social, environmental, technological) combined with Industry 4.0 ICT/IoT integration can diagnose exactly where each city fails and prescribe a path forward [s:003][s:033].
-- **The Trick:** The authors built a structured maturity scorecard with five dimensions, each scored across sub-features on a 1–3 scale, producing a total score from 30 to 102 that maps to five named stages (traditional, common, organised, integrated, smart), allowing direct quantitative comparison across cities and identification of precise gaps [s:034][s:042].
-- **Counterfactual:** Without this multi-dimensional scoring, Jakarta's 10 million tons/year of waste and Magelang's 236,000 tons/year would continue being landfilled or openly burned with no data-driven prioritisation of interventions [s:004][s:016][s:020].
+
+- **One-Sentence Insight:** Indonesia's waste management across four urban cities was failing because no integrated, technology-enabled, multi-dimensional framework existed to connect governance, economy, social factors, environment, and technology into a single smart circular system [s:003][s:027].
+- **The Trick:** The authors designed a five-dimension maturity scoring rubric (Governance, Economy, Social, Environmental, Technological) with five ranked stages—Traditional (30–42), Common (43–57), Organised (58–72), Integrated (73–85), and Smart (86–102)—and applied it via structured field assessment to diagnose each city's gap and prescribe a targeted ICT/IoT-enabled upgrade path [s:033][s:034].
+- **Counterfactual:** Without this multi-dimensional maturity framework, city officials would lack a diagnostic baseline to identify which specific sub-dimensions (e.g., ICT adoption, community participation, technology investment) are dragging overall performance down, leaving waste systems stuck at Traditional or Common maturity indefinitely [s:040][s:042].
 
 ## 1. What Was the Problem?
 
-Indonesia's waste management system is failing on multiple fronts simultaneously. Jakarta produces nearly more than 10 million tons of waste annually, growing 2–4% per year, and is expected to exceed management capacity [s:020]. Landfills are overburdened, forcing open burning and waterway dumping that increase disease, pollution, and hazardous emissions [s:004]. The existing system cannot identify specific characteristics, types, or amounts of municipal waste at final collection centres, nor provide sufficient, accessible, reliable, accurate, or timely information for applying appropriate treatment technologies [s:005]. Across four studied cities—Jakarta, Semarang, Yogyakarta, and Magelang—waste management is manually operated with limited technology, poor regulation compliance, minimal community participation, and no ICT integration [s:040][s:042]. The problem is not a single failure but a systemic one: collection, transportation, processing, and landfill operations are independently managed with no coordination, no data flow, and no smart technology [s:003].
+Indonesia's waste management system faces independently managed challenges across collection, transportation, processing (composting, recycling), and landfill dependence, creating a critical threat to the nation's economy, society, and environment [s:003][s:004]. Jakarta alone produces nearly more than 10 million tons of waste annually, increasing 2–4% per year, with organic waste comprising about 74% of the total [s:020]. When landfills become overburdened, excess waste is burned in open and uncontrolled ways or spilled into waterways, increasing disease, pollution, and hazardous emissions risks for citizens [s:004]. The existing system cannot identify specific characteristics, types, and amounts of municipal waste at final collection centres, nor provide sufficient, accessible, reliable, accurate, or timely information for applying appropriate treatment technologies [s:005]. Across four studied cities—Jakarta, Semarang, Yogyakarta, and Magelang—governance, technology adoption, community participation, and economic investment all showed critical gaps requiring a comprehensive system intervention [s:040][s:042].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-The bottleneck is not the absence of individual technologies but the absence of an integrated framework connecting them. Existing waste management in Indonesian cities relies on manual sorting at temporary collection points (TPS), basic composting, and sanitary landfilling with minimal automation [s:014][s:016][s:018]. Regulations exist—such as national regulation 18/2008 on waste management and local decrees—but compliance is weak and enforcement is inconsistent [s:014][s:018]. Community participation is minimal, and there is no system for collecting community voices or enabling transparent investment [s:040][s:041]. Developed countries have adopted modern engineered landfills, recycling technology, incineration, mechanical biological treatment, and anaerobic digestion, but these solutions assume infrastructure and governance maturity that Indonesian cities lack [s:021]. The real bottleneck is that no prior framework simultaneously assessed governance, economic viability, social equity, environmental impact, and technological readiness in a single comparable scoring system, making it impossible for policymakers to see where to invest first [s:031][s:033].
+The fundamental bottleneck was the absence of an integrated framework connecting all dimensions of waste management—governance, economy, social factors, environment, and technology—into a unified diagnostic and improvement system [s:027]. Individual city efforts remained fragmented: Semarang's TPA at Jatibarang, built in 1993, had only 9 years of remaining capacity across 46.44 ha with just 23.22 ha usable [s:014]. Magelang City had no waste disposal centre due to limited area and relied on Regency facilities, generating 19,000 tons per year with 74% organic content [s:016]. Yogyakarta employed about 430 labourers plus 500 scavengers at its final disposal centre but suffered from lack of community awareness [s:018]. The current waste management system was not able to identify specific waste characteristics or provide timely information for appropriate treatment technologies [s:005]. Without ICT and IoT integration—local sensing, data integration, analytics, and cognitive action—waste activity could not be real-time tracked or transformed into valuable resources [s:005].
 
 ## 3. What Solution Worked
 
-The authors developed a multi-dimensional sustainable and smart waste management framework built on five dimensions—governance, economy, social, environmental, and technological—each with specific sub-features scored on a 1–3 maturity scale [s:028][s:029][s:030]. The total score ranges from 30 to 102, mapping to five stages: traditional (30–42), common (43–57), organised (58–72), integrated (73–85), and smart (86–102) [s:033][s:034]. The framework integrates ICT and IoT as the core of the waste management system, connecting collection, sorting, transportation, treatment, and disposal through sensors, GPS, mobile applications, and cloud systems [s:027][s:030]. Applied to four Indonesian cities, the assessment revealed that Jakarta scored highest on governance (15) but all cities scored poorly on ICT use, community participation, and funding transparency [s:042]. The proposed system design includes mixed-collecting, sorting, transporting, varied-treatment, and chained-disposal business processes redesigned around Industry 4.0 technologies [s:003].
+The authors developed a multi-dimensional Sustainable and Smart Waste Management framework built on ICT and IoT as the core system architecture, integrated through appropriate infrastructure with automatic technologies to improve productivity and efficiency [s:027]. The framework spans five dimensions—Governance, Economy, Social, Environmental, and Technological—each with specific sub-dimensions scored on a maturity scale [s:028][s:029][s:030]. Five maturity stages were defined: Traditional (total score 30–42), Common (43–57), Organised (58–72), Integrated (73–85), and Smart (86–102) [s:033][s:034]. The system design incorporates waste business processes consisting of mixed-collecting, sorting, transporting, varied-treatment, and chained-disposal, all connected through IoT infrastructure including sensors, GPS, mobile applications, and cloud systems [s:003][s:030]. The framework was validated through direct observation, semi-structured questionnaires to 78 respondents, and two years of field research across four Indonesian cities [s:009][s:011].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Case study selection and data collection:** Four urban cities (Jakarta, Magelang, Semarang, Yogyakarta) were selected based on their smart city program participation and willingness to cooperate; direct observation and semi-structured questionnaires were administered to 78 respondents including government personnel, collection centre agents, scavengers, recycling industries, and the general community [s:006][s:009].
-2. **Literature-grounded framework construction:** A systematic literature review on Industry 4.0, IoT for waste management, smart waste collection, and circular economy informed the five-dimension framework with specific sub-features under governance, ICT/IoT, economy, social, and environmental categories [s:010][s:028][s:029][s:030].
-3. **Maturity scoring system design:** Each sub-feature was scored 1–3, dimension totals were computed, and a composite score mapped to five named maturity stages with defined thresholds (30–42 traditional through 86–102 smart) [s:033][s:034].
-4. **Gap analysis via direct assessment:** The scoring was applied to each city's actual performance, revealing that governance scores ranged from 6 (Semarang, Yogyakarta) to 15 (Jakarta), with all cities failing on ICT adoption, community participation, and funding transparency [s:040][s:041][s:042].
-5. **System design proposal:** Based on identified gaps, a new waste management system was designed integrating ICT/IoT infrastructure across the full waste chain, with automatic technologies, real-time monitoring, and multi-stakeholder coordination [s:027][s:038].
+1. **Case study selection and field data collection:** Four urban cities (Jakarta, Magelang, Semarang, Yogyakarta) were selected based on their smart city program participation, and direct observation plus semi-structured questionnaires were administered to 78 respondents including government personnel, collection centre agents, scavengers, recycling industries, and the general community [s:006][s:009].
+2. **Multi-dimensional framework construction:** Five dimensions (Governance, Economy, Social, Environmental, Technological) were defined with specific sub-dimension features—e.g., ICT use for waste data, community participation channels, affordable cost, job opportunities, appropriate treatment technology, and automatic systems [s:028][s:029][s:030].
+3. **Maturity scoring rubric design:** Each dimension was assigned score ranges across five stages, with total scores mapping to Traditional (30–42), Common (43–57), Organised (58–72), Integrated (73–85), and Smart (86–102) [s:033][s:034].
+4. **Gap analysis through direct assessment:** Table 4 scored each city's performance on every sub-dimension, revealing that Jakarta scored highest in Governance (15) and Economy dimensions but still fell short of Smart-level thresholds, while Magelang, Semarang, and Yogyakarta scored 6–9 in Governance [s:040][s:042].
+5. **ICT/IoT integration pathway:** The framework prescribes IoT sensors, GPS tracking, mobile applications, cloud systems, and automatic conveyor/robotic systems from collection through treatment, aligned with social, economic, and environmental aspects to maximize system benefits [s:027][s:030].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The core scoring formula from the paper is a simple additive maturity score across five dimensions, where each dimension's score is the sum of its sub-feature scores (each scored 1–3), and the total determines the maturity stage [s:034][d:toy_check].
+The maturity scoring system uses additive dimension scores to classify a city's waste management stage. Each dimension has a maximum score, and the total determines the maturity level. Below is a toy instantiation using the exact score ranges from Table 2 [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Sub-feature counts per dimension from Table 2 [s:034]
-# Governance: 5 features, Economic: 7, Social: 6, Environmental: 7, Technological: 5
-# Each feature scored 1-3, so max per dimension = count * 3
-# Max total = (5+7+6+7+5) * 3 = 30 * 3 = 90... but paper says max is 102
-# Actually Table 2 shows max scores: Gov=15, Econ=21, Soc=30, Env=21, Tech=15 => total=102
+# Dimension max scores from Table 2 [s:034]
+# Governance: 15, Economic: 21, Social: 30, Environmental: 21, Technological: 15
+# Total max = 102
 
-# Reproduce Jakarta governance scores from Table 4 [s:042]
-jakarta_gov = np.array([3, 3, 3, 3, 3])  # 5 features, all scored 3
-assert jakarta_gov.sum() == 15, "Jakarta governance total should be 15"
+# Example: Jakarta scores from Table 4 (partial) [s:042]
+# Governance total = 15, Economy partial shown
+# Simulate a city scoring: Gov=15, Econ=14, Soc=18, Env=14, Tech=10
+scores = np.array([15, 14, 18, 14, 10])
+total = scores.sum()  # = 71
 
-# Reproduce Magelang governance scores from Table 4 [s:042]
-magelang_gov = np.array([2, 2, 1, 2, 2])  # scores: 2,2,1,2,2
-assert magelang_gov.sum() == 9, "Magelang governance total should be 9"
+# Maturity thresholds from Table 2 [s:034]
+thresholds = [(30, 42, "Traditional"), (43, 57, "Common"),
+              (58, 72, "Organised"), (73, 85, "Integrated"),
+              (86, 102, "Smart")]
 
-# Verify maturity stage mapping from Table 2 [s:034]
-def maturity_stage(total):
-    if 30 <= total <= 42: return "traditional"
-    elif 43 <= total <= 57: return "common"
-    elif 58 <= total <= 72: return "organised"
-    elif 73 <= total <= 85: return "integrated"
-    elif 86 <= total <= 102: return "smart"
-    else: return "out_of_range"
+def classify(t):
+    for lo, hi, label in thresholds:
+        if lo <= t <= hi:
+            return label
+    return "Out of range"
 
-# A hypothetical city scoring 15+19+25+19+14 = 92 => smart
-assert maturity_stage(92) == "smart"
-# A city scoring 15+9+6+7+6 = 43 => common (Jakarta governance only)
-assert maturity_stage(43) == "common"
+assert total == 71
+assert classify(total) == "Organised"
+assert classify(86) == "Smart"
+assert classify(42) == "Traditional"
 ```
 
-The formula is straightforward: sum all sub-feature scores across all five dimensions, then map the total to a stage using the fixed thresholds from Table 2 [s:034]. The power is in comparability—two cities with very different waste profiles can be scored on the same scale and their gaps identified dimension by dimension [s:042].
+The total score of 71 falls in the Organised band (58–72), meaning the city has an efficient, streamlined waste process with average skilled workers and established communication channels but has not yet reached the Integrated or Smart stages requiring IoT and big data integration [s:034][s:036][d:toy_check].
 
 ## 6. Verification & Where It Breaks
 
-The maturity framework's primary strength is its structured comparability across cities, but several limitations are evident from the data itself. First, the scoring relies on 78 respondents across four cities [s:009], which is a small sample for national generalisation—Jakarta alone produces 10 million tons/year while Magelang City produces 19,000 tons/year, yet both receive the same scoring granularity [s:016][s:020]. Second, the framework is prescriptive rather than predictive: it identifies gaps but does not model how investing in one dimension (e.g., ICT) causally improves another (e.g., economic productivity) [s:031][s:033]. Third, the maturity thresholds (30–42, 43–57, etc.) are set by the authors without empirical validation against actual outcomes—there is no evidence that cities scoring "organised" actually perform better environmentally or economically [s:034]. Fourth, the framework assumes all five dimensions are equally important and additive, but in practice, a city with perfect governance but zero technology may be no better than one with perfect technology but no governance [s:028][s:030]. The framework breaks down when applied to contexts where waste composition, regulatory environments, or community structures differ fundamentally from the four Indonesian cities studied, and it cannot predict whether Industry 4.0 interventions will actually close the identified gaps without empirical implementation data [s:027][s:038].
+The maturity framework was validated through direct field assessment across four Indonesian cities with 78 respondents, yielding concrete scores in Table 4 that mapped each city to specific maturity stages [s:009][s:042]. Jakarta's Governance score of 15 reached the maximum threshold, while Magelang, Semarang, and Yogyakarta scored 6–9, all falling in the Traditional-to-Common range [s:042]. The framework's strength lies in its multi-dimensional granularity—identifying that job opportunities scored 3/3 across all cities while ICT adoption scored only 1–3, pinpointing technology as the critical gap [s:042]. However, the framework breaks down when applied outside urban Indonesian contexts because it assumes municipal-level governance structures, specific waste composition profiles (e.g., 74% organic in Jakarta and Magelang City), and the presence of informal scavenger labour forces that characterize the studied cities [s:016][s:018][s:020]. The scoring rubric's fixed dimension weights (e.g., Social max 30 vs. Governance max 15) may not generalize to regions where governance or technology should dominate the assessment [s:034]. Additionally, the framework does not account for dynamic waste composition changes driven by seasonal events or population growth at the 2–4% annual increase rate observed in Jakarta [s:020].
