@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1519348320",
+  "md_path": "streams/economics/solved/2010-clusters-and-entrepreneurship-w1519348320.md",
+  "md_sha256": "57c3b325a51137ea679b2c1602930f11002f9c2874e77ca85825591b00ec640b",
+  "source_sha256": "b9be27aee29bc5a0423685064cebe0e0b3e6634235473fbcf8674aea62b665ca",
+  "canonical_title": "Clusters and entrepreneurship",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:15:44.492975+00:00"
+}
