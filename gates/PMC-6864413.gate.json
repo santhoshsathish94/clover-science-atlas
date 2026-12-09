@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6864413",
+  "md_path": "streams/neuroscience/solved/2008-a-specialized-vascular-niche-for-adult-neural-stem-cells-pmc-6864413.md",
+  "md_sha256": "30282b8553a45d35120142573d92a1095e59f5911e445cbee1cb1b13b0ab5cec",
+  "source_sha256": "cbdb3db96a530dda65b288476d1c925645198473424feb57907c5c7d4e211e64",
+  "canonical_title": "A Specialized Vascular Niche for Adult Neural Stem Cells",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:58:44.248203+00:00"
+}
