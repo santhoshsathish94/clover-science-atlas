@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:05 UTC] `PMC-7169883` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive survey of observed environmental changes (air quality, noise, waste, beaches) during early 2020 lockdowns. It rep
 - [2026-12-09 03:06 UTC] `PMC-3627314` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents TRY, a global data-infrastructure initiative that aggregates existing plant trait data from 93 contributed databases into
 - [2026-12-09 03:07 UTC] `W2112148277` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is explicitly a synthesis and global assessment that compiles and reviews existing evidence across biomes on nitrogen deposition e
 - [2026-12-09 03:07 UTC] `W7163539672` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale observational/descriptive study that uses satellite remote sensing to document a reversal in global mangrove exte
@@ -19,3 +18,4 @@
 - [2026-12-09 03:11 UTC] `W3026378761` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:13 UTC] `PMC-5584675` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:15 UTC] `PMC-11064087` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a comprehensive review" (s:001, s:005). It surveys existing adsorption technologies, historical d
+- [2026-12-09 03:17 UTC] `W2906683991` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "holistic assessment" (s:002) of existing decarbonisation options for international shipping — evaluating fuels (L
