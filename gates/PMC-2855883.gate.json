@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2855883",
+  "md_path": "streams/chemistry/solved/2009-multi-site-assessment-of-the-precision-and-reproducibility-of-multip-pmc-2855883.md",
+  "md_sha256": "e1bfbb32350123f0a31dc78a29aba308bdaf30e4e6b4d67467cb636f513339f7",
+  "source_sha256": "befe144e09485b934250df9ec71e1623be9f0fc7698a52d0185d4d8ee79d3421",
+  "canonical_title": "Multi-site assessment of the precision and reproducibility of multiple reaction monitoring\u2013based measurements of proteins in plasma",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:52.660101+00:00"
+}
