@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:12 UTC] `ARXIV-1605.08829` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:12 UTC] `W2037246595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:13 UTC] `PMC-7219083` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=amortized_neural_inference)
 - [2026-12-09 02:14 UTC] `PMC-3429598` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:18 UTC] `W2037246595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:23 UTC] `ARXIV-1605.08829` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:25 UTC] `PMC-11864966` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
+- [2026-12-09 02:26 UTC] `PMC-7219083` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=amortized_neural_inference)
