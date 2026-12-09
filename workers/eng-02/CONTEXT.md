@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:23 UTC] `ARXIV-2401.14665` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=equivariant_message_passing)
 - [2026-12-09 01:27 UTC] `ARXIV-2401.06676` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:31 UTC] `ARXIV-2401.14426` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 01:36 UTC] `ARXIV-2104.09864` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 01:56 UTC] `ARXIV-2106.07447` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:00 UTC] `ARXIV-1908.07873` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a broad overview and future-directions article. Span s:001 states "we discuss the unique characteristics and challen
 - [2026-12-09 02:02 UTC] `ARXIV-1708.02709` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("we review significant deep learning related models and methods", s:001; "We review major deep lea
+- [2026-12-09 02:02 UTC] `PMC-9281254` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/review article. The title itself declares "state of the art, current trends and challenges," and spans s:00
