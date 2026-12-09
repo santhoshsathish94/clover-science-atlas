@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1989120577",
+  "md_path": "streams/earth-climate/solved/2015-the-jra-55-reanalysis-general-specifications-and-basic-characteristi-w1989120577.md",
+  "md_sha256": "9f934f2c41b48b1a0c302e0f1885ec13ff000c4bffcb1aac09ab32c0b0dcdd29",
+  "source_sha256": "fd26b8eb3c58f9592bd9d1142bb3ae76e4f919f328674041ac7d00065bd2173b",
+  "canonical_title": "The JRA-55 Reanalysis: General Specifications and Basic Characteristics",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:33:53.170583+00:00"
+}
