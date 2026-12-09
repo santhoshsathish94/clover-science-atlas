@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6650473",
+  "md_path": "streams/ai-solved-science/solved/2019-estimating-the-success-of-re-identifications-in-incomplete-datasets-pmc-6650473.md",
+  "md_sha256": "1ea164543bb1b52b4022604a4bba99841ca21e5462408d8e05241af8ea96bc08",
+  "source_sha256": "44ee14e33f3220a3795d4adf89f2e78703a8845ed75c63ba60c7cfbe3318b090",
+  "canonical_title": "Estimating the success of re-identifications in incomplete datasets using generative models",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:25.784452+00:00"
+}
