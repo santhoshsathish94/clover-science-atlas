@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2136000097",
+  "md_path": "streams/computer-science/solved/1989-the-cn2-induction-algorithm-w2136000097.md",
+  "md_sha256": "ba60622c161f7c7131eb41211e2781abdeac4e60b6c5c7d8919a0b09bcdd34fc",
+  "source_sha256": "dee8167accc017f9e118c7ee6e540790fbc6b4b1d171ab78cbd0380de0ffd8c5",
+  "canonical_title": "The CN2 Induction Algorithm",
+  "canonical_year": 1989,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:16:38.433760+00:00"
+}
