@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3367514",
+  "md_path": "streams/neuroscience/solved/2012-regulation-of-circadian-behaviour-and-metabolism-by-rev-erb-and-rev-pmc-3367514.md",
+  "md_sha256": "a8a583b1bca361c5fec189f6903c814f99dfc02f6fda6d07542608e6b7a2562b",
+  "source_sha256": "ad633ebc38ec48bf042a8efb155191666a7c5a1155991bc9c818093d13fd5034",
+  "canonical_title": "Regulation of circadian behaviour and metabolism by REV-ERB-\u03b1 and REV-ERB-\u03b2",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:02:26.682069+00:00"
+}
