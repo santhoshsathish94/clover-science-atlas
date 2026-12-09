@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:13 UTC] `PMC-7227524` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper applies an existing wavelet-based methodology (coherence wavelet, wavelet-based Granger causality) to a specific dataset (US daily
 - [2026-12-09 03:13 UTC] `W2111697693` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a diagnostic and policy-perspective piece, not a solved problem with a reproducible mechanism or method.
 Span s:001 frames the
 - [2026-12-09 03:18 UTC] `W1981936924` (`trusted`): passed 4-Pillar Gate (rev=2, faith=4/5, clar=4/5, op=convex_or_lagrangian_duality)
@@ -19,3 +18,4 @@ Span s:001 frames the question "Wh
 - [2026-12-09 03:25 UTC] `W2118248224` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:27 UTC] `PMC-6697221` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:27 UTC] `W2509016426` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a policy-analysis and interpretive essay examining the political logic and diplomatic significance of the 2015 Paris Agreement.
+- [2026-12-09 03:28 UTC] `PMC-7245292` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper applies an existing DCC-GARCH methodology to a new dataset (Chinese and G7 financial vs. nonfinancial firms during the 2020 pandem
