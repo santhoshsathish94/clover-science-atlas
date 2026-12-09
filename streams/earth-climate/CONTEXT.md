@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:55 UTC] `ARXIV-2105.06389` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive cohort analysis of near-surface air temperature records for Poland (1781–2016) and Tbilisi (1881–2016). It applie
 - [2026-12-08 23:59 UTC] `ARXIV-1812.04258` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 63, in <module>\nAssertionError: No sign change found. c_ga range: [0.2507, 0.2507]'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:00 UTC] `ARXIV-0707.3234` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is an explicitly speculative macro-engineering proposal, not a solved problem or demonstrated mechanism. The authors themselves la
 - [2026-12-09 00:15 UTC] `ARXIV-1306.6215` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\nAssertionError: Downdraft should carry negative potential temperature flux'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 00:52 UTC] `ARXIV-1902.01307` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical observational study that computes long-term trends and variances of sea-level atmospheric pressure across nine wor
 - [2026-12-09 00:59 UTC] `ARXIV-1810.05932` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:09 UTC] `ARXIV-1910.12125` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Smagorinsky correlation should be ~0.2, got 0.9961494125800295'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:10 UTC] `ARXIV-2401.09078` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an explicit review/survey chapter ("Below, we list and briefly describe the main geophysical methods used when studying offshor

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2106.07202",
+  "md_path": "streams/computer-science/solved/2021-optimal-transport-in-multilayer-networks-for-traffic-flow-optimizati-arxiv-2106.07202.md",
+  "md_sha256": "3aea6dd7cd35ac69af435a120650bf0b76a54f416f1b2b487c01802fe569885f",
+  "source_sha256": "b63145aa43ef90caff8518baece380bfd67621ad1ec31b8f7ff9ddafed67fa0d",
+  "canonical_title": "Optimal transport in multilayer networks for traffic flow optimization",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:10:53.461602+00:00"
+}
