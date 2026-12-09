@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2111.01886",
+  "md_path": "streams/materials/solved/2021-optical-dipole-orientation-of-interlayer-excitons-in-mose-2-wse-2-he-arxiv-2111.01886.md",
+  "md_sha256": "086137b818db8e22d7364bb3adee7bdaaf6dc48b24bd567348f5ae86c2e2d792",
+  "source_sha256": "361e6c4c595d5208a4fc8cf2d2890a65da1fceb658f9bced00a04885c690a513",
+  "canonical_title": "Optical dipole orientation of interlayer excitons in MoSe$_{2}$-WSe$_{2}$ heterostacks",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:44:44.783592+00:00"
+}

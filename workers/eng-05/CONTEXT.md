@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:33 UTC] `ARXIV-2305.13670` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 22, in <module>\nAssertionError: K gap closes at eps=0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:37 UTC] `ARXIV-2203.02869` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:38 UTC] `ARXIV-2204.06400` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 23:43 UTC] `ARXIV-2202.10652` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 00:33 UTC] `ARXIV-1203.2447` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 36, in <module>\nAssertionError: Asymptotic magnitude check failed: ratio=5108.710477080146'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:37 UTC] `ARXIV-1210.0462` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-09 00:39 UTC] `ARXIV-1208.6110` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 00:44 UTC] `ARXIV-2111.01886` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
