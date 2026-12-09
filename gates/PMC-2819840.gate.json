@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2819840",
+  "md_path": "streams/medicine/solved/2009-hypothetical-model-of-dynamic-biomarkers-of-the-alzheimer-s-patholog-pmc-2819840.md",
+  "md_sha256": "93a7b6ad25d4786522c8af4db3203641088a9abf7473eea522363b2654d82ca6",
+  "source_sha256": "f757e93427c0b4e2ea2e82d2a0a7dc4b6ebae0573aaf72d5172ed34583a07f23",
+  "canonical_title": "Hypothetical model of dynamic biomarkers of the Alzheimer's pathological cascade",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:40:10.645552+00:00"
+}
