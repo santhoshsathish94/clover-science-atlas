@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3203800336",
+  "md_path": "streams/ai-solved-science/solved/2021-adaptive-e-learning-environment-based-on-learning-styles-and-its-imp-w3203800336.md",
+  "md_sha256": "c71fdcaaadcfbe633a0f2326d78db07a0a4765d29b21e99872c9f80d1d557727",
+  "source_sha256": "583fa60f0b176c7e31f58f7f8f4c7819204ea406c840d46cceb9ee4abf259c19",
+  "canonical_title": "Adaptive e-learning environment based on learning styles and its impact on development students' engagement",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:09:34.449394+00:00"
+}
