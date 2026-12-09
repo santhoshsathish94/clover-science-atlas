@@ -12,158 +12,183 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 16dceeeab24c3c450bd0a444e59c81390b524087be7f8b62c95397b35a3889be
-one_sentence_insight: Prime editing fuses a reverse transcriptase to a Cas9 nickase and uses a guide RNA
-  that both targets the genome and encodes the edit, enabling all base-to-base conversions, insertions,
-  and deletions without double-strand breaks.
-the_trick: A catalytically dead or nickase Cas9 is fused to an engineered reverse transcriptase and programmed
-  with a prime editing guide RNA (pegRNA) whose 3' extension carries an RT template encoding the desired
-  edit alongside a primer binding site. The nickase exposes a 3'-hydroxyl on the target strand that primes
-  reverse transcription directly from the pegRNA template, copying new genetic information into the genome
+one_sentence_insight: Prime editing fuses a reverse transcriptase to a Cas9 nickase
+  and uses a guide RNA that both targets the genome and encodes the edit, enabling
+  all base-to-base conversions, insertions, and deletions without double-strand breaks.
+the_trick: A catalytically dead or nickase Cas9 is fused to an engineered reverse
+  transcriptase and programmed with a prime editing guide RNA (pegRNA) whose 3' extension
+  carries an RT template encoding the desired edit alongside a primer binding site.
+  The nickase exposes a 3'-hydroxyl on the target strand that primes reverse transcription
+  directly from the pegRNA template, copying new genetic information into the genome
   without requiring a double-strand break or an exogenous donor DNA molecule.
-counterfactual: Without the pegRNA's 3' RT template extension, the nicked 3'-hydroxyl would have no template
-  to prime reverse transcription, leaving the nick unrepaired or resolved by error-prone pathways. Without
-  the reverse transcriptase fused to Cas9, no DNA synthesis from an RNA template could occur at the target
-  site, reverting to the pre-existing limitation of transition-only base editing or indel-generating nucleases.
+counterfactual: Without the pegRNA's 3' RT template extension, the nicked 3'-hydroxyl
+  would have no template to prime reverse transcription, leaving the nick unrepaired
+  or resolved by error-prone pathways. Without the reverse transcriptase fused to
+  Cas9, no DNA synthesis from an RNA template could occur at the target site, reverting
+  to the pre-existing limitation of transition-only base editing or indel-generating
+  nucleases.
 enabling_conditions:
-- Catalytically impaired Cas9 (nickase H840A) that nicks only one strand, avoiding double-strand breaks
-  and the associated indel and translocation landscape
-- Engineered reverse transcriptase (pentamutant M-MLV RT with D200N+L603W+T330P+T306K+W313F) with increased
-  thermostability, processivity, and DNA:RNA substrate affinity while lacking RNaseH activity
-- pegRNA architecture combining a spacer for target recognition, a primer binding site (8–15 nt), and
-  an RT template (7–22 nt) encoding the desired edit in a single RNA molecule
-- Cellular structure-specific endonuclease machinery (e.g., FEN1) that preferentially excises 5' flaps,
-  biasing repair toward incorporation of the edited 3' flap
-- PE3 strategy of nicking the non-edited strand with a second sgRNA to direct DNA repair toward using
-  the edited strand as a template, boosting efficiency 1.5- to 4.2-fold
+- Catalytically impaired Cas9 (nickase H840A) that nicks only one strand, avoiding
+  double-strand breaks and the associated indel and translocation landscape
+- Engineered reverse transcriptase (pentamutant M-MLV RT with D200N+L603W+T330P+T306K+W313F)
+  with increased thermostability, processivity, and DNA:RNA substrate affinity while
+  lacking RNaseH activity
+- pegRNA architecture combining a spacer for target recognition, a primer binding
+  site (8–15 nt), and an RT template (7–22 nt) encoding the desired edit in a single
+  RNA molecule
+- Cellular structure-specific endonuclease machinery (e.g., FEN1) that preferentially
+  excises 5' flaps, biasing repair toward incorporation of the edited 3' flap
+- PE3 strategy of nicking the non-edited strand with a second sgRNA to direct DNA
+  repair toward using the edited strand as a template, boosting efficiency 1.5- to
+  4.2-fold
 problem_structure:
-  objects: Genomic DNA double helix at a specified locus, a Cas9-nickase–reverse transcriptase fusion
-    protein, and a prime editing guide RNA (pegRNA) encoding both target complementarity and the desired
-    sequence edit in its 3' extension.
-  unknown: The precise nucleotide-level sequence of the edited genomic locus after repair, specifically
-    whether the desired insertion, deletion, or base substitution has been installed with minimal bystander
-    or indel byproducts.
-  constraints: No double-strand breaks are permitted at the target site. No exogenous donor DNA template
-    is available. The edit must be encoded entirely within the pegRNA's RT template. The PAM sequence
-    must be positioned approximately 15±2 nucleotides from the target nucleotide. The primer binding site
-    must be complementary to the nicked strand to initiate reverse transcription.
-  objective: Maximize the fraction of target alleles carrying the precise desired edit while minimizing
-    indel byproducts, bystander edits, scaffold insertions, and off-target editing across all 12 possible
-    base-to-base conversions, targeted insertions, and targeted deletions.
-  regime: Mammalian somatic cells including rapidly dividing lines (HEK293T) and primary post-mitotic
-    cells (mouse cortical neurons); editing outcomes are stochastic per-cell events measured as population-level
-    fractions of edited, indel, and unedited products.
-  invariants: The pegRNA spacer sequence determines target site specificity. The RT template sequence
-    determines the edit identity. The 5'-to-3' flap resolution by structure-specific endonucleases biases
-    incorporation toward the edited strand. The PAM-proximal nick position relative to the edit site is
-    fixed by pegRNA design.
+  objects: Genomic DNA double helix at a specified locus, a Cas9-nickase–reverse transcriptase
+    fusion protein, and a prime editing guide RNA (pegRNA) encoding both target complementarity
+    and the desired sequence edit in its 3' extension.
+  unknown: The precise nucleotide-level sequence of the edited genomic locus after
+    repair, specifically whether the desired insertion, deletion, or base substitution
+    has been installed with minimal bystander or indel byproducts.
+  constraints: No double-strand breaks are permitted at the target site. No exogenous
+    donor DNA template is available. The edit must be encoded entirely within the
+    pegRNA's RT template. The PAM sequence must be positioned approximately 15±2 nucleotides
+    from the target nucleotide. The primer binding site must be complementary to the
+    nicked strand to initiate reverse transcription.
+  objective: Maximize the fraction of target alleles carrying the precise desired
+    edit while minimizing indel byproducts, bystander edits, scaffold insertions,
+    and off-target editing across all 12 possible base-to-base conversions, targeted
+    insertions, and targeted deletions.
+  regime: Mammalian somatic cells including rapidly dividing lines (HEK293T) and primary
+    post-mitotic cells (mouse cortical neurons); editing outcomes are stochastic per-cell
+    events measured as population-level fractions of edited, indel, and unedited products.
+  invariants: The pegRNA spacer sequence determines target site specificity. The RT
+    template sequence determines the edit identity. The 5'-to-3' flap resolution by
+    structure-specific endonucleases biases incorporation toward the edited strand.
+    The PAM-proximal nick position relative to the edit site is fixed by pegRNA design.
 failed_attempts:
-- approach: Homology-directed repair (HDR) stimulated by CRISPR-Cas9 double-strand breaks with exogenous
-    donor DNA templates
+- approach: Homology-directed repair (HDR) stimulated by CRISPR-Cas9 double-strand
+    breaks with exogenous donor DNA templates
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: HDR relies on exogenous donor DNA repair templates, typically generates an excess of
-    indels at the break site, and is inefficient in many therapeutically relevant cell types, making it
-    unreliable for installing precise edits across diverse tissues.
+  why_it_failed: HDR relies on exogenous donor DNA repair templates, typically generates
+    an excess of indels at the break site, and is inefficient in many therapeutically
+    relevant cell types, making it unreliable for installing precise edits across
+    diverse tissues.
   span: s:003
 - approach: Base editing (CBE and ABE) using deaminase enzymes fused to Cas9 nickase
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Base editing is limited to the four transition mutations (C→T, G→A, A→G, T→C) and cannot
-    perform the eight transversion mutations, targeted insertions, or targeted deletions, leaving the
-    majority of pathogenic alleles uncorrectable.
+  why_it_failed: Base editing is limited to the four transition mutations (C→T, G→A,
+    A→G, T→C) and cannot perform the eight transversion mutations, targeted insertions,
+    or targeted deletions, leaving the majority of pathogenic alleles uncorrectable.
   span: s:004
 - approach: Base editing with bystander edit constraints
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The presence of multiple cytidine or adenine bases within the base editing activity window
-    causes unwanted bystander edits, and the absence of a suitably positioned PAM (~15±2 nt from the target
-    nucleotide) can make the target inaccessible, limiting applicability.
+  why_it_failed: The presence of multiple cytidine or adenine bases within the base
+    editing activity window causes unwanted bystander edits, and the absence of a
+    suitably positioned PAM (~15±2 nt from the target nucleotide) can make the target
+    inaccessible, limiting applicability.
   span: s:029
 - approach: CRISPR-Cas9 nuclease generating double-strand breaks for gene disruption
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Double-strand breaks induce complex mixtures of insertions and deletions, chromosomal
-    translocations, and p53 activation, producing unpredictable and often destructive outcomes rather
-    than precise edits.
+  why_it_failed: Double-strand breaks induce complex mixtures of insertions and deletions,
+    chromosomal translocations, and p53 activation, producing unpredictable and often
+    destructive outcomes rather than precise edits.
   span: s:003
 operator_interface:
   requires:
-  - A programmable guide RNA scaffold capable of sequence-specific hybridization to a target locus
+  - A programmable guide RNA scaffold capable of sequence-specific hybridization to
+    a target locus
   - A nickase-capable DNA-binding domain fused to a reverse transcriptase enzyme
-  - A guide RNA with a 3' extension encoding both a primer-binding site and a template carrying the desired
-    edit
-  - Access to the cell's endogenous flap-processing and mismatch-repair machinery for heteroduplex resolution
+  - A guide RNA with a 3' extension encoding both a primer-binding site and a template
+    carrying the desired edit
+  - Access to the cell's endogenous flap-processing and mismatch-repair machinery
+    for heteroduplex resolution
   produces:
-  - Site-specific installation of arbitrary base substitutions (all 12 types), small insertions, small
-    deletions, or combinations thereof at a programmable genomic locus
-  - A heteroduplex intermediate with one edited strand and one unedited strand, resolvable to a homozygous
-    edit by second-strand nicking or endogenous repair
-  - Editing-to-indel ratios exceeding 4:1 without double-strand breaks or exogenous donor templates
+  - Site-specific installation of arbitrary base substitutions (all 12 types), small
+    insertions, small deletions, or combinations thereof at a programmable genomic
+    locus
+  - A heteroduplex intermediate with one edited strand and one unedited strand, resolvable
+    to a homozygous edit by second-strand nicking or endogenous repair
+  - Editing-to-indel ratios exceeding 4:1 without double-strand breaks or exogenous
+    donor templates
   conflicts_with:
-  - Target loci lacking a suitable PAM within the required spacing window (~15 ± 2 nt of the target nucleotide)
-  - Edit types requiring large insertions (>~50 nt) beyond the practical RT template length
-  - Cell types with deficient mismatch repair or flap-processing machinery, which prevent heteroduplex
-    resolution
-  - Targets where bystander bases within the RT template editing window would be co-edited undesirably
+  - Target loci lacking a suitable PAM within the required spacing window (~15 ± 2
+    nt of the target nucleotide)
+  - Edit types requiring large insertions (>~50 nt) beyond the practical RT template
+    length
+  - Cell types with deficient mismatch repair or flap-processing machinery, which
+    prevent heteroduplex resolution
+  - Targets where bystander bases within the RT template editing window would be co-edited
+    undesirably
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A programmable guide molecule simultaneously specifies a target locus and encodes a
-    desired modification in its own 3'' extension; a fused catalytic domain nicks one strand to expose
-    a reactive terminus that primes local synthesis from the guide''s embedded template, copying new information
-    directly into the target without a double-strand break or external template.
+  abstract_form: 'A programmable guide molecule simultaneously specifies a target
+    locus and encodes a desired modification in its own 3'' extension; a fused catalytic
+    domain nicks one strand to expose a reactive terminus that primes local synthesis
+    from the guide''s embedded template, copying new information directly into the
+    target without a double-strand break or external template.
 
     '
-  before_state: 'A target locus in a duplex polymer with a known sequence, flanked by a recognition motif,
-    and a guide molecule whose spacer region is complementary to one strand at the target site but whose
-    3'' extension carries a template encoding a sequence change not yet present in the target.
+  before_state: 'A target locus in a duplex polymer with a known sequence, flanked
+    by a recognition motif, and a guide molecule whose spacer region is complementary
+    to one strand at the target site but whose 3'' extension carries a template encoding
+    a sequence change not yet present in the target.
 
     '
-  obstacle: 'Prior precise-editing methods require either a double-strand break (triggering error-prone
-    repair pathways that produce heterogeneous byproducts) or an exogenous donor template (inefficient
-    in many contexts). Existing template-free methods are restricted to a subset of possible substitutions
-    and cannot perform transversions, insertions, or deletions.
+  obstacle: 'Prior precise-editing methods require either a double-strand break (triggering
+    error-prone repair pathways that produce heterogeneous byproducts) or an exogenous
+    donor template (inefficient in many contexts). Existing template-free methods
+    are restricted to a subset of possible substitutions and cannot perform transversions,
+    insertions, or deletions.
 
     '
-  transformation: 'Fuse a catalytically impaired nickase to a reverse transcriptase; program a guide RNA
-    with a 3'' extension containing a primer-binding site and an RT template encoding the desired edit;
-    nick the target strand to expose a 3''-hydroxyl; prime reverse transcription from the guide''s template
-    to synthesize a 3'' flap carrying the edit; exploit structure-specific endonuclease preference for
-    5''-flap excision to bias incorporation of the edited strand; optionally nick the complementary strand
-    to bias repair toward the edited strand as template.
+  transformation: 'Fuse a catalytically impaired nickase to a reverse transcriptase;
+    program a guide RNA with a 3'' extension containing a primer-binding site and
+    an RT template encoding the desired edit; nick the target strand to expose a 3''-hydroxyl;
+    prime reverse transcription from the guide''s template to synthesize a 3'' flap
+    carrying the edit; exploit structure-specific endonuclease preference for 5''-flap
+    excision to bias incorporation of the edited strand; optionally nick the complementary
+    strand to bias repair toward the edited strand as template.
 
     '
-  invariant_exploited: 'The cell''s endogenous structure-specific flap-processing machinery preferentially
-    excises 5'' flaps over 3'' flaps, creating a directional bias that channels repair toward the edited
-    strand; additionally, the 3''-hydroxyl generated by nicking is a natural primer terminus for reverse
-    transcriptase, exploiting an existing biochemical compatibility without requiring new enzymatic machinery.
+  invariant_exploited: 'The cell''s endogenous structure-specific flap-processing
+    machinery preferentially excises 5'' flaps over 3'' flaps, creating a directional
+    bias that channels repair toward the edited strand; additionally, the 3''-hydroxyl
+    generated by nicking is a natural primer terminus for reverse transcriptase, exploiting
+    an existing biochemical compatibility without requiring new enzymatic machinery.
 
     '
-  cost_paid: 'A second nick of the non-edited strand (PE3) increases the risk of stochastic double-strand
-    breaks when both nicks occur in close proximity, though at lower frequency than nuclease-induced DSBs;
-    scaffold sequence insertion contributes ~1.7% unintended insertions; editing efficiency varies substantially
-    across cell types (lower in post-mitotic cells); the RT template length is practically limited to
-    ~80 nt, constraining maximum edit size.
+  cost_paid: 'A second nick of the non-edited strand (PE3) increases the risk of stochastic
+    double-strand breaks when both nicks occur in close proximity, though at lower
+    frequency than nuclease-induced DSBs; scaffold sequence insertion contributes
+    ~1.7% unintended insertions; editing efficiency varies substantially across cell
+    types (lower in post-mitotic cells); the RT template length is practically limited
+    to ~80 nt, constraining maximum edit size.
 
     '
   preconditions:
-  - A PAM recognition motif must be present at the correct spacing (~15 ± 2 nt) relative to the target
-    nucleotide to enable nickase positioning
-  - The guide RNA spacer must achieve sufficient hybridization specificity to the target locus to minimize
-    off-target nicking
-  - The reverse transcriptase must retain catalytic activity in the target cellular environment (temperature,
-    cofactor availability)
-  - The cell must possess functional flap endonuclease and mismatch repair machinery to resolve the heteroduplex
-    intermediate
+  - A PAM recognition motif must be present at the correct spacing (~15 ± 2 nt) relative
+    to the target nucleotide to enable nickase positioning
+  - The guide RNA spacer must achieve sufficient hybridization specificity to the
+    target locus to minimize off-target nicking
+  - The reverse transcriptase must retain catalytic activity in the target cellular
+    environment (temperature, cofactor availability)
+  - The cell must possess functional flap endonuclease and mismatch repair machinery
+    to resolve the heteroduplex intermediate
   failure_modes:
-  - Absence of a suitably positioned PAM prevents nickase engagement and thus primes no reverse transcription
-  - Multiple bystander bases within the RT template editing window are co-edited, producing unintended
-    secondary mutations
-  - In cell types with low expression of flap-processing or mismatch-repair factors, the heteroduplex
-    is resolved in favor of the unedited strand, reducing net editing efficiency
-  - Large desired edits exceeding the practical RT template length cannot be fully encoded in the guide's
-    3' extension
-  - Both strands nicked simultaneously (PE3 stochastic DSB) can trigger error-prone repair, producing
-    indels despite the DSB-free design intent
+  - Absence of a suitably positioned PAM prevents nickase engagement and thus primes
+    no reverse transcription
+  - Multiple bystander bases within the RT template editing window are co-edited,
+    producing unintended secondary mutations
+  - In cell types with low expression of flap-processing or mismatch-repair factors,
+    the heteroduplex is resolved in favor of the unedited strand, reducing net editing
+    efficiency
+  - Large desired edits exceeding the practical RT template length cannot be fully
+    encoded in the guide's 3' extension
+  - Both strands nicked simultaneously (PE3 stochastic DSB) can trigger error-prone
+    repair, producing indels despite the DSB-free design intent
 sources:
 - id: PMC-6907074
   title: Search-and-replace genome editing without double-strand breaks or donor DNA
@@ -174,16 +199,7 @@ uses:
 - rna-programmable-target-recognition
 breaks_obstacle:
 - dsb-dependent-precision-editing-bottleneck
-depends_on:
-- id: PMC-3795411
-  span: s:003
-  reason: CRISPR-Cas9 DSB-based editing is the prior method whose indel byproducts, translocations, and
-    p53 activation motivate the DSB-free prime editing approach.
-- id: PMC-3712628
-  span: s:004
-  reason: Cas9-based base editing (transition mutations only) is the closest prior precise-editing method;
-    prime editing extends its programmable targeting to all 12 base substitutions plus indels without
-    DSBs.
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 72adba7359ff

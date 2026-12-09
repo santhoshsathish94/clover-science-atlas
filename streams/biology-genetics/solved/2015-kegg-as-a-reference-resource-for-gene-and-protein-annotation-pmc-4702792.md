@@ -191,19 +191,7 @@ uses:
 breaks_obstacle:
 - organism-specific-functional-siloing
 - manual-pathway-reconstruction-scaling
-depends_on:
-- id: PMC-2719288
-  span: s:003
-- id: ARXIV-1011.0765
-  span: s:003
-- id: ARXIV-1111.2998
-  span: s:003
-- id: PMC-3795411
-  span: s:003
-- id: PMC-4481139
-  span: s:003
-- id: PMC-3712628
-  span: s:003
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: dc74d54bd727

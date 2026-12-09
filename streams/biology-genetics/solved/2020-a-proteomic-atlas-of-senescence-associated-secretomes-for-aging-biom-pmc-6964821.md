@@ -198,17 +198,7 @@ breaks_obstacle:
 - a-priori-target-selection-bias
 - single-condition-generalization-assumption
 depends_on:
-- id: PMC-4423787
-  span: s:012
 - id: PMC-2719288
-  span: s:012
-- id: ARXIV-1011.0765
-  span: s:012
-- id: PMC-3087801
-  span: s:012
-- id: PMC-3471149
-  span: s:012
-- id: PMC-4383874
   span: s:012
 combines_with: []
 provenance:

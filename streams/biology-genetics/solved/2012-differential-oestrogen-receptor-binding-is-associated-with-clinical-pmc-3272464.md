@@ -191,15 +191,7 @@ uses:
 breaks_obstacle:
 - cell-line-cistrome-representativeness-bias
 - downstream-expression-proxy-blindness
-depends_on:
-- id: PMC-2719288
-  span: s:016
-- id: PMC-2723002
-  span: s:016
-- id: PMC-2852113
-  span: s:016
-- id: W2168909179
-  span: s:016
+depends_on: []
 combines_with:
 - PMC-3471149
 provenance:

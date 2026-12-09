@@ -172,15 +172,7 @@ uses:
 - problem_reduction_or_unified_interface
 breaks_obstacle:
 - fragmented-per-instance-knowledge-blocking-generalization
-depends_on:
-- id: PMC-6964821
-  span: s:016
-- id: PMC-4160307
-  span: s:016
-- id: PMC-2687075
-  span: s:016
-- id: PMC-2669898
-  span: s:016
+depends_on: []
 combines_with:
 - PMC-4702792
 provenance:

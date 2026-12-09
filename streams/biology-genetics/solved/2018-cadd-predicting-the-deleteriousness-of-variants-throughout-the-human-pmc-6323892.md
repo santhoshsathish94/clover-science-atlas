@@ -178,16 +178,6 @@ breaks_obstacle:
 - ascertainment-bias-in-curated-label-sets
 - limited-labeled-training-data-for-genome-wide-scoring
 depends_on:
-- id: PMC-2719288
-  span: s:002
-- id: PMC-3795411
-  span: s:002
-- id: PMC-4481139
-  span: s:002
-- id: PMC-3712628
-  span: s:002
-- id: PMC-2857523
-  span: s:002
 - id: PMC-6128408
   span: s:002
 combines_with: []

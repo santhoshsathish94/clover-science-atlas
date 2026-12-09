@@ -177,19 +177,7 @@ uses:
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 - culture-based-identification-latency
-depends_on:
-- id: PMC-6907074
-  span: s:001
-- id: PMC-7779016
-  span: s:001
-- id: ARXIV-0812.3910
-  span: s:001
-- id: PMC-2852113
-  span: s:001
-- id: W2168909179
-  span: s:001
-- id: PMC-4927377
-  span: s:001
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

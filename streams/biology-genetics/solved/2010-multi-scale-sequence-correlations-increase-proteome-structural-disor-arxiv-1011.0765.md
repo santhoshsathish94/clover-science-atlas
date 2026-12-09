@@ -163,16 +163,6 @@ breaks_obstacle:
 - composition_bias_masks_correlation_signal
 - missing_link_between_sequence_pattern_and_binding_thermodynamics
 depends_on:
-- id: PMC-2719288
-  span: s:034
-- id: PMC-2723002
-  span: s:034
-- id: ARXIV-1004.5048
-  span: s:034
-- id: W2168909179
-  span: s:034
-- id: PMC-3218662
-  span: s:034
 - id: W2612812586
   span: s:034
 combines_with:

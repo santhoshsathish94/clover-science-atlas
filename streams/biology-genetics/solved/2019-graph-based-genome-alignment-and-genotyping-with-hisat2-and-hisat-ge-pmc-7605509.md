@@ -167,19 +167,7 @@ uses:
 breaks_obstacle:
 - variant-blind-linear-reference-alignment
 - graph-index-memory-explosion
-depends_on:
-- id: PMC-2719288
-  span: s:051
-- id: ARXIV-1011.0765
-  span: s:051
-- id: ARXIV-1111.2998
-  span: s:051
-- id: PMC-3322381
-  span: s:051
-- id: PMC-3795411
-  span: s:051
-- id: PMC-4481139
-  span: s:051
+depends_on: []
 combines_with:
 - PMC-2723002
 provenance:

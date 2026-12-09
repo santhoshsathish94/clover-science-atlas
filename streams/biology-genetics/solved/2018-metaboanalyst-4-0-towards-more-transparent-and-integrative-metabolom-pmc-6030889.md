@@ -209,10 +209,6 @@ breaks_obstacle:
 - untargeted-spectral-annotation-false-positives
 - single-study-biomarker-fragility
 depends_on:
-- id: PMC-2852113
-  span: s:001
-- id: PMC-4160307
-  span: s:001
 - id: PMC-3463245
   span: s:001
 combines_with: []

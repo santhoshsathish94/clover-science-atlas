@@ -194,18 +194,8 @@ breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
 - low-resolution-genome-wide-profiling
 depends_on:
-- id: PMC-2719288
-  span: s:024
-- id: PMC-2672624
-  span: s:028
-- id: ARXIV-0812.3910
-  span: s:037
 - id: W2168909179
   span: s:028
-- id: PMC-2687075
-  span: s:024
-- id: PMC-126239
-  span: s:024
 combines_with:
 - PMC-3757088
 provenance:

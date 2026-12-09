@@ -188,19 +188,7 @@ uses:
 breaks_obstacle:
 - heterogeneous-multi-platform-data-integration-barrier
 - non-computationalist-access-to-genomics-analytics
-depends_on:
-- id: PMC-2719288
-  span: s:039
-- id: PMC-3087801
-  span: s:039
-- id: PMC-3013737
-  span: s:039
-- id: PMC-3965110
-  span: s:039
-- id: ARXIV-1204.4046
-  span: s:039
-- id: PMC-2723002
-  span: s:039
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

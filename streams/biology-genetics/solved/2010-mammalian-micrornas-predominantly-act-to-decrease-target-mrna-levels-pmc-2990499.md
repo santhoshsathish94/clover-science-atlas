@@ -179,11 +179,7 @@ uses:
 - rna-programmable-target-recognition
 breaks_obstacle:
 - noisy-per-unit-variance-from-few-replicates
-depends_on:
-- id: PMC-2719288
-  span: s:034
-- id: W2168909179
-  span: s:034
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: e6e6a188e132

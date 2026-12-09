@@ -172,19 +172,7 @@ uses:
 breaks_obstacle:
 - closed-reference-exclusion-of-unmatched-sequences
 - stale-reference-database-coverage-gap
-depends_on:
-- id: PMC-2719288
-  span: s:010
-- id: PMC-2990499
-  span: s:010
-- id: ARXIV-1011.0765
-  span: s:010
-- id: ARXIV-1111.2998
-  span: s:010
-- id: PMC-3329765
-  span: s:022
-- id: PMC-3795411
-  span: s:010
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 5267dabc9a63

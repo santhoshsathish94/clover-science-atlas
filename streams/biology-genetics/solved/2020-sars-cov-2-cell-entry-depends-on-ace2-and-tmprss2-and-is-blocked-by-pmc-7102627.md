@@ -179,19 +179,7 @@ uses:
 breaks_obstacle:
 - unknown-entry-pathway-of-novel-pathogen
 - no-approved-antiviral-available
-depends_on:
-- id: PMC-6964821
-  span: s:003
-- id: W2128551987
-  span: s:003
-- id: PMC-3463245
-  span: s:003
-- id: PMC-7092803
-  span: s:003
-- id: PMC-2687075
-  span: s:003
-- id: PMC-2669898
-  span: s:003
+depends_on: []
 combines_with: []
 provenance:
   domain_engineer:

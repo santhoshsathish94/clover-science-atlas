@@ -204,19 +204,7 @@ breaks_obstacle:
 - binary-mutation-vs-polymorphism-ambiguity
 - inconsistent-laboratory-interpretation-standards
 - false-quantitative-precision-of-point-systems
-depends_on:
-- id: PMC-2719288
-  span: s:011
-- id: ARXIV-1011.0765
-  span: s:011
-- id: ARXIV-1111.2998
-  span: s:011
-- id: PMC-3795411
-  span: s:011
-- id: PMC-4271533
-  span: s:011
-- id: PMC-4383874
-  span: s:011
+depends_on: []
 combines_with:
 - PMC-3329765
 provenance:

@@ -184,17 +184,7 @@ breaks_obstacle:
 - cross-modalities-lack-common-feature-space
 - erroneous-correspondences-under-technical-variation
 depends_on:
-- id: PMC-4271533
-  span: s:028
-- id: PMC-4383874
-  span: s:028
 - id: PMC-4481139
-  span: s:028
-- id: PMC-4402510
-  span: s:028
-- id: PMC-5210571
-  span: s:028
-- id: PMC-3965110
   span: s:028
 combines_with: []
 provenance:

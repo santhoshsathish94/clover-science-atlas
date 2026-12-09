@@ -179,13 +179,7 @@ breaks_obstacle:
 - protein-engineering-retargeting-bottleneck
 - cross-kingdom-machinery-incompatibility
 - multi-component-processing-requires-foreign-enzymes
-depends_on:
-- id: PMC-2719288
-  span: s:001
-- id: PMC-3795411
-  span: s:001
-- id: W2168909179
-  span: s:001
+depends_on: []
 combines_with:
 - W2168909179
 provenance:
