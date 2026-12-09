@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0704.1793",
+  "md_path": "streams/materials/solved/2007-intrinsic-ripples-in-graphene-arxiv-0704.1793.md",
+  "md_sha256": "afd0b559e33ec5c2185cac6f8a0d5b4ee79c08aad2815b73a3d614a780993962",
+  "source_sha256": "599521e7b3f62521ec82eb492dc06e2b4b62a232b3cd467294676aac52d8fd7b",
+  "canonical_title": "Intrinsic ripples in graphene",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:19:31.487124+00:00"
+}
