@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2204.08897",
+  "md_path": "streams/earth-climate/solved/2022-flow-electrode-capacitive-deionization-enables-continuous-and-energy-arxiv-2204.08897.md",
+  "md_sha256": "f65239774a9fb75c4b3af3d6df74904ca46bd89c1868b2cce0541839469722aa",
+  "source_sha256": "a20d2cd56bfe88bad0b3d98eb2d7f35cb8c0f13664e07103db3111ce94ea0f75",
+  "canonical_title": "Flow-electrode capacitive deionization enables continuous and energy-efficient brine concentration",
+  "canonical_year": 2022,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:45:48.520283+00:00"
+}
