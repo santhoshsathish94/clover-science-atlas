@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3183374",
+  "md_path": "streams/neuroscience/solved/2011-medial-prefrontal-cortex-as-an-action-outcome-predictor-pmc-3183374.md",
+  "md_sha256": "f5fcc3ebf41ee14b298b09a43b8135d4b1ea5a74b8f10e1838cbcdfb656d8089",
+  "source_sha256": "dd967d2d71cbd02291bf2039301f38c31086fe5bd989c4e65b9af924a9ac13d7",
+  "canonical_title": "Medial prefrontal cortex as an action-outcome predictor",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:54:32.875527+00:00"
+}
