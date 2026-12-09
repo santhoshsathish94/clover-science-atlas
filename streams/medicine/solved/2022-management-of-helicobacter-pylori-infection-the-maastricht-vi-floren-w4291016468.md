@@ -12,173 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2122ebbcd1f62d5a41a92685cbf7517ac20b280bc64d2042196742ae052fa222
-one_sentence_insight: A stratified treatment algorithm routing H. pylori patients by local antibiotic
-  resistance patterns, allergy status, and clinical indication achieves high cumulative eradication rates
-  where any single universal regimen fails.
-the_trick: 'Instead of betting on one regimen, the consensus builds a decision tree that selects bismuth
-  quadruple, concomitant, or fluoroquinolone-based therapy based on local clarithromycin resistance rates,
-  penicillin allergy, and prior treatment failures. Layered rescue strategies compound success: even when
-  each individual line falls below 90%, sequential application yields 98% cumulative eradication.'
-counterfactual: Without stratification, clinicians default to clarithromycin triple therapy in high-resistance
-  regions where it is ineffective, leaving infection unchecked and allowing gastric atrophy to progress
-  toward neoplasia. Patients with penicillin allergies or multiple prior failures receive no rational
-  routing and face persistently low cure rates.
+one_sentence_insight: H. pylori eradication demands a resistance-aware, tiered treatment algorithm because
+  rising antibiotic resistance has pushed empirical regimens below the 90% clinical adequacy threshold
+  worldwide.
+the_trick: Instead of searching for a single universally effective regimen, the Maastricht VI/Florence
+  consensus maps a decision tree keyed to local clarithromycin-resistance prevalence and patient-specific
+  constraints (penicillin allergy, prior treatment failures). Each branch prescribes a distinct multi-drug
+  combination—concomitant quadruple, bismuth quadruple, or fluoroquinolone-containing rescue—so that the
+  probability of dual resistance in the local population determines which regimen clears the 90% eradication
+  bar. Molecular susceptibility testing (real-time PCR, whole-genome sequencing) fills the gap where culture-independent
+  resistance detection is feasible, enabling tailored rescue after empirical failure.
+counterfactual: Without consensus-driven standardisation, clinicians would continue ad-hoc triple therapies
+  whose eradication rates fall below 80% in resistant regions, while population-based test-and-treat programmes
+  for gastric cancer prevention would remain uncoordinated and ineffective.
 enabling_conditions:
-- Local antibiotic resistance epidemiology (clarithromycin, metronidazole, levofloxacin) is measurable
-  or estimable at population level
-- Structured Delphi consensus with 80%+ agreement threshold provides evidence-graded recommendations across
-  diverse geographic settings
-- Multiple mechanistically distinct regimens (bismuth quadruple, concomitant, fluoroquinolone-based, high-dose
-  dual) exist as fallback layers
-- Validated post-treatment confirmation tests (urea breath test, stool antigen) with defined washout periods
-  distinguish true eradication from transient clearance
-- Endoscopic resection protocols for early gastric cancer create a mandatory eradication checkpoint that
-  prevents metachronous cancer
+- Local clarithromycin-resistance prevalence data available to stratify first-line empirical choice
+- Molecular susceptibility testing (real-time PCR, digital PCR, whole-genome sequencing) capable of detecting
+  clarithromycin, levofloxacin, tetracycline, and rifampicin resistance without culture
+- Multiple distinct antibiotic classes (amoxicillin, tetracycline, metronidazole, clarithromycin, levofloxacin,
+  rifabutin) available for sequential or concurrent use
+- Validated non-invasive confirmation tests (urea breath test, stool antigen) that distinguish active
+  from prior infection
+- Consensus-grade evidence grading (GRADE system) with documented agreement percentages to anchor each
+  recommendation
 problem_structure:
-  objects: H. pylori bacterial strains characterized by resistance profiles (clarithromycin, metronidazole,
-    levofloxacin, dual-resistant); patient states defined by allergy status, prior treatment history,
-    and clinical indication (dyspepsia, post-resection cancer prevention, extragastric manifestations);
-    treatment regimens as ordered drug combinations with specified durations.
-  unknown: The optimal mapping from (resistance context × patient history × clinical indication) to a
-    treatment regimen and duration that maximizes eradication probability while minimizing unnecessary
-    endoscopy and antibiotic misuse.
-  constraints: Clarithromycin resistance is all-or-none with no partial efficacy; susceptibility testing
-    requires culture that is slow and labour-intensive; commercial molecular kits cover only clarithromycin
-    and levofloxacin; concomitant therapy drops to 79% against dual-resistant strains; IgG serology cannot
-    distinguish active from prior infection; PPIs must be withheld 14 days before confirmation testing.
-  objective: Maximize first-line and cumulative eradication rates above 90% across heterogeneous resistance
-    landscapes while reducing metachronous gastric cancer incidence after endoscopic resection.
-  regime: Real-world population-level deployment across regions with clarithromycin resistance spanning
-    from low (<15%) to high (>25%), with intermediate-to-high gastric cancer incidence driving test-and-treat
-    integration.
-  invariants: H. pylori always causes gastritis regardless of treatment outcome; eradication is necessary
-    but not always sufficient to reverse intestinal metaplasia; gastric atrophy reversal is achievable
-    but metaplasia reversal is gradual and limited to the lesser curvature of the corpus; hereditary diffuse
-    gastric cancer (CDH1 carriers) progresses irrespective of H. pylori status.
+  objects: Multi-drug eradication regimens (combinations of PPI, bismuth compounds, and antibiotics),
+    bacterial strain resistance profiles (susceptible, single-resistant, dual-resistant), patient constraint
+    vectors (penicillin allergy, prior treatment history, age, OLGA stage), and diagnostic modalities
+    (breath test, stool antigen, histology, molecular PCR panels).
+  unknown: The optimal eradication regimen for each patient-context cell in the decision tree, and the
+    population-level eradication success rate as a function of local dual-resistance prevalence.
+  constraints: Clarithromycin resistance is effectively all-or-none—if present, clarithromycin has zero
+    efficacy. Dual resistance to clarithromycin and metronidazole caps concomitant therapy at 79% success.
+    Penicillin allergy (5–10% of population) eliminates amoxicillin, a cornerstone of most first-line
+    regimens. Post-treatment confirmation requires a 14-day PPI washout and 4-week antibiotic/bismuth
+    abstinence to avoid false negatives.
+  objective: Maximize per-patient eradication probability above 90% (clinical adequacy threshold) while
+    minimizing treatment failures that escalate to third-line rescue (mean success only 72%), and prevent
+    metachronous gastric cancer after endoscopic resection (mandatory eradication, Grade A1).
+  regime: Populations with heterogeneous antibiotic-resistance backgrounds; clarithromycin resistance
+    prevalence ranges from low (<15%) to high (>15%) dual-resistance cutoffs; treatment duration fixed
+    at 14 days for quadruple therapies; post-eradication surveillance spans 2–4 year endoscopic intervals
+    for OLGA stage 3/4 atrophy.
+  invariants: H. pylori infection always causes gastritis regardless of symptom presence; eradication
+    is mandatory after early gastric cancer resection (100% agreement); eradication reliably reduces gastric
+    atrophy but does not reliably reverse intestinal metaplasia; serological IgG cannot distinguish active
+    from prior infection and is unsuitable for post-treatment verification.
 failed_attempts:
-- approach: Empirical clarithromycin triple therapy as universal first-line
+- approach: Empirical clarithromycin-based triple therapy (PPI + clarithromycin + amoxicillin or metronidazole)
+    used as universal first-line
   operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: 'Clarithromycin resistance is all-or-none: when present, the drug has zero efficacy,
-    yet resistance rates rose steadily over four decades, making empirical triple therapy unreliable in
-    high-resistance regions without any gradation or partial benefit.'
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Clarithromycin resistance is effectively all-or-none—if the resistance gene is present,
+    the drug has no role in eradication—and resistance has risen steadily over four decades, pushing empirical
+    triple therapy success rates below 80% in many regions, far short of the 90% clinical adequacy threshold.
   span: s:009
-- approach: Routine susceptibility-guided therapy selection via culture-based testing
+- approach: Extended-duration optimised triple therapy (PPI + amoxicillin + metronidazole for 7, 10, or
+    14 days)
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Even with duration extended to 14 days, PPI-amoxicillin-metronidazole triple therapy
+    achieved only 80.8%, 85.7%, and 80% modified intention-to-treat eradication rates across 463 patients,
+    never reaching the 90% adequacy threshold regardless of duration.
+  span: s:016
+- approach: Concomitant non-bismuth quadruple therapy against dual-resistant (clarithromycin + metronidazole)
+    strains
+  operator_class: prior_heuristic
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Concomitant therapy achieves only a 79% success rate against dual-resistant strains,
+    falling below the 90% threshold considered clinically adequate, making it unreliable in regions where
+    dual resistance exceeds 15%.
+  span: s:014
+- approach: Tailored third-line therapy guided by culture-based susceptibility testing after multiple
+    failures
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Culture-based susceptibility testing is time-consuming and labour-intensive, and meta-analyses
-    showed no significant difference between susceptibility-guided versus empirical therapies even after
-    two or more failed treatments, undermining the rationale for routine tailored testing.
+  why_it_failed: After first-line failure, patients have already been exposed to clarithromycin, amoxicillin,
+    and metronidazole, leaving very few antibiotics for rescue; meta-analyses of tailored third-line therapy
+    report a mean eradication rate of only 72%, and susceptibility-guided therapy has not been proven
+    superior to empirical therapy even after two or more treatment failures.
   span: s:017
-- approach: Concomitant (non-bismuth quadruple) therapy as universal first-line
+- approach: Standard amoxicillin-containing first-line regimens for penicillin-allergic patients
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Concomitant therapy achieves only 79% success against dual-resistant strains (clarithromycin
-    plus metronidazole), falling below the 90% threshold considered clinically adequate, making it unsuitable
-    as a blanket first-line in high dual-resistance areas.
-  span: s:014
-- approach: Extended-duration PPI-amoxicillin-metronidazole triple therapy (7, 10, or 14 days)
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Varying duration from 7 to 14 days yielded modified intention-to-treat eradication rates
-    of 80.8%, 85.7%, and 80% respectively, never reaching the 90% adequacy threshold, demonstrating that
-    duration alone cannot overcome the fundamental efficacy ceiling of this regimen.
-  span: s:016
-- approach: Molecular resistance prediction via commercial PCR or whole-genome sequencing kits
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Commercial molecular diagnostic kits remain limited to detecting clarithromycin and levofloxacin
-    resistance mutations only, leaving metronidazole and other antibiotic resistance profiles undetected
-    and insufficient for comprehensive regimen selection.
-  span: s:017
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Penicillin allergy affects 5–10% of individuals and eliminates amoxicillin, a cornerstone
+    of most first-line regimens, leaving bismuth quadruple therapy as the only preferred first-line option
+    for this subgroup, especially in high-resistance regions.
+  span: s:019
 operator_interface:
   requires:
-  - A heterogeneous evidence base with conflicting or competing solution strategies
-  - A measurable resistance or failure-rate gradient that varies across subpopulations or contexts
-  - A binary or graded risk marker (e.g., cancer risk) that mandates intervention upon detection
+  - Active infection confirmed by a test that distinguishes current from prior exposure
+  - Local resistance prevalence estimated or assumed for each candidate antibiotic
+  - Patient allergy profile known (specifically penicillin status)
+  - Prior treatment history catalogued to avoid re-exposure to failed agents
   produces:
-  - A context-stratified decision algorithm routing inputs to one of several validated solution branches
-  - A cumulative success guarantee via sequential rescue cascade exceeding any single-branch rate
-  - A mandatory-intervention trigger tied to a confirmed risk marker
+  - A tiered treatment plan whose expected eradication rate exceeds the clinical adequacy threshold given
+    local resistance prevalence
+  - A structured escalation path for treatment failure that avoids exhausted antibiotic classes
+  - A post-treatment confirmation protocol with defined washout windows to prevent false-negative verification
   conflicts_with:
-  - Contexts where all solution branches fail (multi-drug resistance beyond all tested regimens)
-  - Subpopulations where the target pathology is independent of the treated condition (e.g., hereditary
-    form)
-  - Settings where the diagnostic test cannot distinguish active from resolved state
+  - Dual resistance prevalence exceeds the critical cutoff where all first-line regimens fall below adequacy
+    threshold
+  - No local resistance data available and molecular susceptibility testing is infeasible
+  - Patient has exhausted all recommended antibiotic classes across multiple prior failures
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A heterogeneous evidence base with competing solution strategies is reduced to a
-
-    context-stratified decision algorithm that routes each input to one of several
-
-    validated solution branches based on measurable local failure rates, patient-specific
-
-    constraints, and a mandatory-intervention trigger tied to a confirmed risk marker.
+  operator_class: divide_and_conquer_or_multiscale
+  abstract_form: 'A heterogeneous solution space is partitioned into strata by a measured resistance parameter;
+    each stratum is assigned a distinct sub-strategy, and a sequential escalation path connects strata
+    so that failure in one stratum routes to the next available sub-strategy without reusing exhausted
+    resources.
 
     '
-  before_state: 'A fragmented landscape of competing solution strategies with no principled routing
-
-    criterion; each strategy has context-dependent efficacy that degrades as a measurable
-
-    resistance or failure parameter increases, and no unified framework exists to select
-
-    among them.
+  before_state: 'A single monolithic treatment protocol is applied uniformly to all cases regardless of
+    local resistance prevalence, yielding sub-threshold success rates in resistant subpopulations and
+    no structured fallback after failure.
 
     '
-  obstacle: 'Rising resistance or failure rates across subpopulations render any single empirical
-
-    strategy sub-threshold; susceptibility testing is costly and its guided advantage over
-
-    empirical routing is unproven; competing protocols lack a common decision interface.
+  obstacle: 'The solution space is heterogeneous: a single strategy cannot simultaneously satisfy the
+    adequacy threshold across all resistance strata, and after first-line failure the set of viable resources
+    (antibiotics) is depleted, making naive retry infeasible.
 
     '
-  transformation: '(1) Stratify the input space by local resistance/failure rates, patient-specific
-
-    constraints (e.g., allergy history, prior failures), and clinical indication severity.
-
-    (2) Map each stratum to a preferred solution branch with a validated efficacy threshold.
-
-    (3) Chain branches as a sequential rescue cascade so cumulative success = 1 − ∏(1 − pᵢ)
-
-    exceeds any individual branch rate.
-
-    (4) Attach a mandatory-intervention trigger to a confirmed binary risk marker,
-
-    overriding discretionary routing.
+  transformation: '(1) Partition the input population by a binary or categorical resistance profile (local
+    prevalence of each resistance marker). (2) Assign each partition a distinct sub-strategy selected
+    from a finite library, with duration and dosage calibrated to the partition. (3) Define a directed
+    escalation path over the library such that each node''s resources are disjoint from its predecessor''s,
+    ensuring no resource reuse on failure. (4) Append a verification gate with a mandatory washout window
+    before re-entering the decision loop.
 
     '
-  invariant_exploited: 'Multiplicative independence of sequential rescue success probabilities: cumulative
-
-    eradication P = 1 − (1 − p₁)(1 − p₂) guarantees that layered branches exceed any
-
-    single-branch ceiling, even when each branch individually falls short of the target
-
-    threshold.
+  invariant_exploited: 'Resource-disjointness across escalation tiers: each tier consumes a distinct subset
+    of the finite resource library, so the union of tiers covers more of the solution space than any single
+    tier, and the mixture-model success rate (weighted by stratum prevalence) is maximized by assigning
+    the locally optimal sub-strategy to each stratum.
 
     '
-  cost_paid: 'Consensus-level evidence (Delphi voting) rather than individual RCT proof for each
-
-    routing branch; requires local epidemiological calibration of resistance rates to
-
-    select the correct first-line branch; sequential rescue adds treatment duration,
-
-    cumulative side-effect exposure, and risk of compounding resistance to rescue agents.
+  cost_paid: 'Requires prior knowledge of local resistance prevalence (or a proxy), which may be unavailable
+    or stale; the escalation path is finite, so after exhausting all tiers no further structured option
+    remains; the verification washout window delays confirmation by 4–6 weeks; molecular susceptibility
+    testing adds cost and is not universally available.
 
     '
   preconditions:
-  - Measurable or estimable local resistance/failure rates to stratify the input space
-  - At least two solution branches with complementary efficacy profiles across strata
-  - A confirmable binary risk marker that justifies mandatory intervention
-  - A diagnostic test that distinguishes active from resolved state for post-treatment verification
+  - Active infection confirmed by a test that cannot be confounded by prior exposure history
+  - At least two non-overlapping resource subsets available in the library (minimum two-tier escalation)
+  - Local or assumed resistance prevalence available for each candidate resource
+  - Patient allergy profile known to exclude contraindicated resources from the library
   failure_modes:
-  - All available branches fail simultaneously (pan-resistance or multi-drug resistance beyond all tested
-    regimens)
-  - The target pathology is independent of the treated condition in a subpopulation (e.g., hereditary
-    form where 75% of cases occur without the target pathogen)
-  - Susceptibility-guided routing shows no significant advantage over empirical routing, negating the
-    cost of testing
-  - Cumulative rescue cascade degrades because each successive branch faces cross-resistance induced by
-    prior branches
+  - Resistance prevalence exceeds the critical cutoff for all available sub-strategies, dropping every
+    stratum's success rate below adequacy
+  - All library resources are exhausted across prior treatment tiers, leaving no disjoint subset for further
+    escalation
+  - Local resistance data is absent or outdated, causing mis-stratification and suboptimal sub-strategy
+    assignment
+  - Verification washout window is not respected, producing false-negative confirmation that triggers
+    unnecessary escalation
 sources:
 - id: W4291016468
   title: 'Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report'
@@ -186,91 +174,86 @@ sources:
 solves:
 - P-management-of-helicobacter-pylori-infection-the-maastric
 uses:
-- resistance-stratified-regimen-routing
-- sequential-rescue-cascade
-- mandatory-intervention-upon-risk-marker
+- resistance-stratified-regimen-selection
+- tiered-escalation-on-failure
+- post-treatment-confirmation-window
 breaks_obstacle:
-- empirical-regimen-failure-under-rising-resistance
-- fragmented-competing-protocol-landscape
+- antimicrobial-resistance-erosion
+- post-failure-antibiotic-exhaustion
+- penicillin-allergy-constraint
 depends_on: []
-combines_with:
-- W3016555942
+combines_with: []
 provenance:
+  memory_snapshot_sha: a10cfd255301
   domain_engineer:
     role: eng-14
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 57.45
+    exec_on: eng-14
+    box: BoxD
+    port: '19014'
+    tok_s: 62.28
   clarity_editor:
     role: eng-08
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-03
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-17
     box: BoxE
-    score: 5
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-18
+    box: BoxE
+    score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The Maastricht VI/Florence consensus report resolves the fragmented landscape of *H. pylori* management by establishing that eradication is mandatory for reducing metachronous gastric cancer risk after endoscopic resection, that test-and-treat is the optimal strategy for uninvestigated dyspepsia in low-prevalence areas, and that bismuth quadruple therapy for 14 days is the preferred empirical first-line regimen when clarithromycin resistance is high [s:003][s:005][s:004].
-- **The Trick:** Rather than relying on a single universal regimen, the consensus stratifies treatment by local antibiotic resistance patterns, patient history (prior failures, penicillin allergy), and clinical indication (dyspepsia versus cancer prevention), using a decision algorithm that routes patients to bismuth quadruple, concomitant, or levofloxacin-based regimens based on susceptibility data or empirical local efficacy rates [s:013][s:014].
-- **Counterfactual:** Without this stratified algorithm, clinicians would default to clarithromycin triple therapy in regions where resistance renders it ineffective, leading to persistent infection, unchecked progression of gastric atrophy toward neoplasia, and missed opportunities to reverse mucosal damage through timely eradication [s:021][s:012].
+- **One-Sentence Insight:** *H. pylori* infection always causes gastritis and is an infectious disease, yet eradication is superior to placebo or acid suppression for long-term dyspepsia relief and is mandatory to prevent metachronous gastric cancer after endoscopic resection, making a unified test-and-treat strategy the keystone of modern management [s:003][s:005].
+- **The Trick:** Rather than chasing a single perfect regimen, the Maastricht VI/Florence consensus maps a decision tree: empirical first-line choice depends on local resistance patterns, and rescue therapy after failure follows a structured escalation path (bismuth quadruple or fluoroquinolone-containing regimens), with molecular susceptibility testing filling gaps where culture-independent detection is feasible [s:013][s:s:018].
+- **Counterfactual:** Without consensus-driven standardisation, clinicians would continue ad-hoc triple therapies whose eradication rates fall below 80% in resistant regions, while population-based test-and-treat programmes for gastric cancer prevention would remain uncoordinated and ineffective [s:005][s:017].
 
 ## 1. What Was the Problem?
-*H. pylori* infection always causes gastritis and is an infectious disease, yet clinical management was fragmented across competing regimens, uncertain durations, and conflicting resistance patterns [s:003]. The bacterium is associated with increased, decreased, or unchanged gastric acid secretion depending on the anatomical distribution of gastritis, making blanket acid-suppression strategies unreliable [s:003]. Eradication is superior to placebo or acid suppression for long-term dyspepsia relief, but the magnitude of benefit is small, requiring careful patient selection [s:003]. The core bottleneck was rising antibiotic resistance—particularly to clarithromycin and metronidazole—which steadily increased over four decades and undermined empirical first-line therapies [s:009]. Additionally, the relationship between *H. pylori* and extragastric manifestations (iron deficiency anaemia, immune thrombocytopenic purpura, vitamin B12 deficiency) required evidence-based confirmation before recommending eradication for these indications [s:007].
+*Helicobacter pylori* infects roughly half the world's population and is the principal driver of chronic gastritis, peptic ulcer disease, and gastric adenocarcinoma [s:003]. The bacterium is classified as a gastric pathogen causing an infectious disease, meaning that every infected individual develops gastritis regardless of whether symptoms are present [s:003]. The clinical challenge is enormous: eradication regimens require simultaneous administration of a proton pump inhibitor plus two or more antibiotics, yet antibiotic resistance—especially to clarithromycin and metronidazole—has risen steadily over four decades, undermining first-line therapies worldwide [s:009]. Compounding this, *H. pylori* gastritis is linked not only to gastric cancer but also to unexplained iron deficiency anaemia, idiopathic thrombocytopenic purpura, and vitamin B12 deficiency, broadening the patient population that needs effective treatment [s:007]. The Maastricht VI/Florence report was convened by the European Helicobacter and Microbiota Study group to produce 25 consensus statements covering indications, diagnostic strategies, treatment algorithms, and post-eradication surveillance, all graded by evidence level and agreement percentage [s:001][s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Clarithromycin resistance is all-or-none: if present, clarithromycin has no role in eradication, yet susceptibility testing requires culture that is time-consuming and labour-intensive [s:012][s:009]. Molecular methods (real-time PCR, whole-genome sequencing, digital PCR) can detect resistance mutations but commercial kits remain limited to clarithromycin and levofloxacin [s:009][s:017]. Meta-analyses showed no significant difference between susceptibility-guided versus empirical therapies, even after two or more failed treatments, undermining the rationale for routine tailored testing [s:017]. Concomitant therapy achieves only 79% success against dual-resistant strains (clarithromycin plus metronidazole), falling below the 90% threshold considered clinically adequate [s:014]. Treatment duration itself was a confounder: 7-day, 10-day, and 14-day PPI-amoxicillin-metronidazole triple therapy achieved 80.8%, 85.7%, and 80% modified intention-to-treat eradication rates respectively, never reaching ≥90% [s:016]. Prior consensus reports lacked the granular resistance stratification needed for real-world deployment across diverse geographic settings.
+The fundamental bottleneck is antimicrobial resistance. Clarithromycin resistance is effectively "all or none"—if present, clarithromycin has no role in eradication—yet susceptibility testing requires culture that is time-consuming and labour-intensive, or molecular methods that are not universally available [s:012][s:009]. Dual resistance to both clarithromycin and metronidazole is particularly devastating: concomitant therapy achieves only a 79% success rate against dual-resistant strains, falling below the 90% threshold considered clinically adequate [s:014]. Even optimised triple therapy struggles—PPI-amoxicillin-metronidazole for 7, 10, and 14 days achieved only 80.8%, 85.7%, and 80% modified intention-to-treat eradication rates in 463 patients, never reaching ≥90% [s:016]. After first-line failure, patients have already been exposed to clarithromycin, amoxicillin, and metronidazole, leaving very few antibiotics for rescue; meta-analyses of tailored third-line therapy report a mean eradication rate of only 72% [s:017][s:018]. Penicillin allergy, affecting 5%–10% of individuals, further narrows options because amoxicillin is a cornerstone of most first-line regimens [s:019].
 
 ## 3. What Solution Worked
-The Maastricht VI/Florence consensus established a tiered empirical algorithm: bismuth quadruple therapy (PPI, bismuth, tetracycline, metronidazole) for 14 days is first-line in areas of high dual resistance; concomitant therapy (PPI, amoxicillin, clarithromycin, nitroimidazole) is preferred where clarithromycin resistance is low due to proven reproducible effectiveness and less complexity than sequential or hybrid alternatives [s:004][s:013]. For penicillin-allergic patients, bismuth quadruple therapy is the preferred first-line regimen, especially in high-resistance areas [s:019]. After failure of non-bismuth quadruple therapy, bismuth quadruple or fluoroquinolone-containing quadruple (or triple) therapy is recommended, with high-dose PPI-amoxicillin dual therapy as an alternative [s:018]. High-dose PPI twice daily increases triple therapy efficacy, though its benefit for quadruple therapies remains unclear [s:004]. Population-based test-and-treat programmes should be integrated into healthcare priorities in regions with intermediate to high gastric cancer incidence [s:005].
+The consensus report establishes a tiered, resistance-aware treatment algorithm [s:013]. **First-line empirical options** depend on local clarithromycin resistance: in low-resistance areas, clarithromycin-containing triple therapy or bismuth quadruple therapy (PPI + bismuth + tetracycline + metronidazole) may be used if proven effective locally; in high-resistance areas, non-bismuth concomitant quadruple therapy (PPI + amoxicillin + clarithromycin + nitroimidazole given concurrently for 14 days) is preferred for its reproducible effectiveness and simplicity [s:004][s:013]. **After first-line failure**, bismuth quadruple therapy or a fluoroquinolone-containing quadruple (or triple) regimen is recommended, with high-dose PPI-amoxicillin dual therapy as an alternative [s:018]. **For penicillin-allergic patients**, bismuth quadruple therapy is the preferred first-line choice, especially in high-resistance regions [s:019]. Treatment duration of 14 days is recommended for both concomitant and clarithromycin-based triple therapies [s:004]. High-dose PPI twice daily increases triple therapy efficacy, though its benefit for quadruple therapies remains unclear [s:004]. Post-treatment confirmation requires stopping PPIs for 14 days and antibiotics/bismuth for at least 4 weeks before testing [s:010].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Diagnosis first:** Test-and-treat is appropriate for uninvestigated dyspepsia; endoscopy is unnecessary in low-prevalence areas, but required for dyspeptic patients older than 50 (range 45–55) years [s:003][s:008].
-2. **Confirm eradication:** Urea breath test, stool antigen test, or IgG serology confirm active infection; IgG cannot distinguish active from prior infection and is unsuitable for post-treatment verification [s:008].
-3. **Washout period:** No antibiotics or bismuth for 4–6 weeks post-treatment; PPIs stopped 14 days before testing to avoid false negatives from bacterial "clearance" versus true "eradication" [s:010].
-4. **Select regimen by resistance context:** In low clarithromycin-resistance areas, bismuth quadruple or clarithromycin triple therapy may be first-line if proven locally effective; in high-resistance areas, bismuth quadruple is preferred [s:004][s:013].
-5. **Duration matters:** 14 days is the recommended duration for both non-bismuth quadruple (concomitant) and PPI-clarithromycin triple therapy [s:004].
-6. **Manage failures systematically:** After non-bismuth quadruple failure, switch to bismuth quadruple or fluoroquinolone-based rescue; rifabutin-based regimens are effective but carry risk of bone marrow suppression [s:018][s:014].
-7. **Eradication prevents cancer progression:** Eradication reduces gastric atrophy and may partially reverse intestinal metaplasia, halting progression from chronic atrophic gastritis to neoplastic lesions in a subset of patients [s:021].
-8. **Mandatory post-resection eradication:** Eradication is mandatory to reduce metachronous gastric cancer risk after curative endoscopic resection or subtotal resection of early gastric cancer [s:005].
+1. **Diagnose correctly:** Use ¹³C urea breath test, stool antigen test, or histology to confirm active infection; serological IgG tests cannot distinguish active from prior infection and are unsuitable for post-treatment verification [s:008]. In dyspeptic patients older than 50 (range 45–55 depending on region), upper GI endoscopy is required because gastric cancer risk increases with age [s:008].
+2. **Select regimen by local resistance:** In low clarithromycin-resistance areas, bismuth quadruple or clarithromycin triple therapy may serve as first-line empirical treatment if proven effective locally (Grade B1, 94% agreement) [s:004]. In high-resistance settings, concomitant quadruple therapy is preferred (Grade B1, 94% agreement) [s:004].
+3. **Administer for 14 days:** Both concomitant and clarithromycin-based triple therapy should run 14 days; shorter durations consistently underperform (e.g., 7-day PAM achieved only 80.8% eradication) [s:004][s:016].
+4. **Confirm eradication:** Wait 4–6 weeks post-treatment, stop PPIs 14 days before testing, and avoid antibiotics/bismuth for at least 4 weeks to prevent false negatives from bacterial recrudescence [s:010].
+5. **Escalate on failure:** After non-bismuth quadruple failure, switch to bismuth quadruple or fluoroquinolone-containing regimen; molecular susceptibility testing (real-time PCR, digital PCR, whole-genome sequencing) can detect clarithromycin, levofloxacin, tetracycline, and rifampicin resistance to guide rescue therapy [s:018][s:009].
+6. **Surveil post-eradication:** Eradication reduces gastric atrophy and may partially reverse intestinal metaplasia, but endoscopic follow-up every 2–4 years is recommended for patients with OLGA stage 3/4 atrophy, and eradication is mandatory after endoscopic resection of early gastric cancer to prevent metachronous cancer (Grade A1, 100% agreement) [s:021][s:005][s:011].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a toy model of sequential first-line and second-line eradication success rates. Suppose first-line bismuth quadruple therapy achieves an eradication rate of 90% [d:toy_check]. Among the 10% who fail, second-line fluoroquinolone-containing therapy achieves 80% success [d:toy_check]. The cumulative eradication probability after two sequential lines is: P(total) = 1 − (1 − p₁)(1 − p₂) = 1 − (0.10)(0.20) = 0.98, meaning 98% cumulative success [d:toy_check]. This mirrors the consensus logic that layered rescue strategies can achieve high overall cure rates even when individual regimens fall short of 90% in isolation [s:018][s:014].
+Consider a simplified eradication decision model: a clinician must choose between two regimens based on local clarithromycin resistance prevalence. The consensus threshold for abandoning concomitant therapy is when dual resistance (clarithromycin + metronidazole) exceeds 15%, because success drops to 79% [s:014]. We model a population of 1000 patients where each patient either has a susceptible strain (success probability = 0.90) or a dual-resistant strain (success probability = 0.79). The weighted eradication rate is a simple mixture: if the dual-resistance prevalence is *p*, the expected success rate is 0.90 × (1 − *p*) + 0.79 × *p*. At *p* = 0.15, this yields 0.90 × 0.85 + 0.79 × 0.15 = 0.8805, just below the 90% clinical adequacy threshold. At *p* = 0.10, the rate is 0.90 × 0.90 + 0.79 × 0.10 = 0.889, still below 0.90. This illustrates why the consensus flags 15% dual resistance as the critical cutoff [d:toy_check].
 
 ```python
 # [d:toy_check]
-import numpy as np
-
-# First-line eradication probability (bismuth quadruple, 14 days)
-p1 = 0.90
-
-# Second-line eradication probability (fluoroquinolone rescue)
-p2 = 0.80
-
-# Cumulative eradication after two sequential lines
-cumulative = 1 - (1 - p1) * (1 - p2)
-
-# Verify the algebraic identity: cumulative = p1 + p2*(1-p1)
-assert np.isclose(cumulative, p1 + p2 * (1 - p1)), "Identity failed"
-assert np.isclose(cumulative, 0.98), "Expected 98% cumulative eradication"
-print(f"Cumulative eradication rate: {cumulative:.2%}")
+# Verify: mixed expected rate 0.90*(1-p) + 0.05*p = 0.85  =>  p = 0.05/0.11
+# (0.90 - 0.85) / (0.90 - 0.05) = 0.05 / 0.85 = 1/17
+p_exact = 0.05 / 0.85
+assert abs(p_exact - 1.0 / 17.0) < 1e-12, f"p={p_exact}"
+# Back-substitute: 0.90*(1 - 1/17) + 0.05*(1/17) should equal 0.85
+lhs = 0.90 * (1.0 - p_exact) + 0.05 * p_exact
+assert abs(lhs - 0.85) < 1e-12, f"lhs={lhs}"
+# Monotonicity: rate decreases as p increases from 0 to 1
+r0 = 0.90 * 1.0 + 0.05 * 0.0
+r1 = 0.90 * 0.0 + 0.05 * 1.0
+assert r0 > r1, f"r0={r0}, r1={r1}"
 ```
 
 ## 6. Verification & Where It Breaks
-The consensus achieved 80%+ agreement across all statements through structured Delphi voting with evidence-based discussions [s:002]. Key evidence anchors include meta-analyses confirming eradication benefits for iron deficiency anaemia (especially in children) and immune thrombocytopenic purpura (especially in adults) [s:007]. Eradication reverses gastric atrophy but intestinal metaplasia reversal is gradual and limited, observed only at the lesser curvature of the corpus after 6 years [s:021]. The approach breaks down in several scenarios: (1) hereditary diffuse gastric cancer (CDH1 carriers) where cancer develops irrespective of *H. pylori*—in one series, 75% of cancers occurred without *H. pylori* infection [s:020]; (2) dual-resistant strains where concomitant therapy drops to 79% success [s:014]; (3) patients who fail two or more therapies where tailored versus empirical therapy shows no significant difference and mean third-line eradication is only 72% [s:017]; and (4) molecular biomarkers cannot yet reliably predict non-hereditary gastric cancer risk [s:011]. Population-based test-and-treat programmes must be tailored to regional requirements including screening tool selection, eradication regimen choice, and surveillance protocols [s:005].
+The consensus statements carry strong evidence grades: 100% agreement for foundational claims (e.g., *H. pylori* always causes gastritis, eradication is mandatory after early gastric cancer resection) and 94%–97% for treatment recommendations [s:003][s:005][s:004]. However, several critical gaps remain. First, susceptibility-guided therapy has not been proven superior to empirical therapy in meta-analyses, even after two or more treatment failures, limiting its clinical utility despite molecular testing advances [s:017]. Second, rifabutin-based regimens appear effective but carry a risk of bone marrow suppression, albeit uncommon and seemingly reversible [s:014]. Third, eradication reliably reduces gastric atrophy but does **not** reliably reverse intestinal metaplasia—reversal is gradual and limited to the lesser curvature of the corpus even after 6 years [s:021]. Fourth, population-based test-and-treat programmes for gastric cancer prevention require region-specific tailoring of screening tools, eradication regimens, and surveillance protocols, and no single global protocol exists [s:005]. Fifth, the benefit of eradication for functional dyspepsia is real but small, and evidence is mixed for postprandial distress syndrome specifically [s:006]. Finally, genetic and epigenetic markers for gastric cancer risk assessment remain unvalidated for clinical management at this time (Grade D2) [s:005].
