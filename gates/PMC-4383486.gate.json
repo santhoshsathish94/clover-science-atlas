@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4383486",
+  "md_path": "streams/mathematics/solved/2015-cocor-a-comprehensive-solution-for-the-statistical-comparison-of-cor-pmc-4383486.md",
+  "md_sha256": "fd3143e4e9235bef22ed267f207c22e41a3ff9f4f24a4c5ca0accf1b8400abb0",
+  "source_sha256": "70b684652ae2dc74c3a2759ff23b7ce078cbc603c5b8c4b56422817e05521b86",
+  "canonical_title": "cocor: A Comprehensive Solution for the Statistical Comparison of Correlations",
+  "canonical_year": 2015,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:22:04.381376+00:00"
+}
