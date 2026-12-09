@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3045710579",
+  "md_path": "streams/physics/solved/2022-the-itensor-software-library-for-tensor-network-calculations-w3045710579.md",
+  "md_sha256": "eb23c3473ce39d9372a1fb39350d942bf7d1f170e668773cf2c32e2c536c06d4",
+  "source_sha256": "ae7894832a6efe3ca2adeb9005878ed5d5eb5b98d56e1b08078e8f374964ff8f",
+  "canonical_title": "The ITensor Software Library for Tensor Network Calculations",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:47:52.539072+00:00"
+}
