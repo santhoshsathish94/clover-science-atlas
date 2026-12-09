@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2740489",
+  "md_path": "streams/chemistry/solved/2008-a-general-method-for-copper-catalyzed-arylation-of-arene-c-h-bonds-pmc-2740489.md",
+  "md_sha256": "adf5a0a05a0d01dd6aeaf9ca668642362266c140fc9971744c6ea75aa9105f74",
+  "source_sha256": "b44c6b854d6f51d0f6ef21ce3026f4bc35f05efa8cb39f56544d08feb1d0cc06",
+  "canonical_title": "A General Method for Copper-Catalyzed Arylation of Arene C\u2212H Bonds",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:47:13.070546+00:00"
+}
