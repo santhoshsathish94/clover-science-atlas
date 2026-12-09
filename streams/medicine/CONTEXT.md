@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:16 UTC] `PMC-3660619` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale population-based data-linkage cohort study that estimates cancer incidence rates following CT scan exposure. It
 - [2026-12-09 02:17 UTC] `PMC-7026233` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a consensus-based clinical practice guidance update (IOF/ESCEO 2018). It synthesizes and reviews existing evidence across diag
 - [2026-12-09 02:18 UTC] `PMC-4416404` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 02:20 UTC] `PMC-6010183` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:28 UTC] `PMC-2859951` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:29 UTC] `PMC-5881572` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:30 UTC] `PMC-5515236` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:31 UTC] `PMC-5436627` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale descriptive epidemiological report that compiles burden-of-disease estimates (YLLs, YLDs, DALYs, HALE) for the U

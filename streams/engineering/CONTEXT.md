@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:12 UTC] `ARXIV-1410.7809` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:14 UTC] `ARXIV-2103.04286` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 02:15 UTC] `PMC-4996079` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:16 UTC] `ARXIV-2409.12514` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:29 UTC] `W2020438216` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of microfluidic physics (s:001 "a review of the physics of small volumes"), surveying dimensionless numbers
 - [2026-12-09 02:30 UTC] `W2049176600` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("This review is intended to serve both, experts and newcomers in the field" [s:005]) surveyi
 - [2026-12-09 02:30 UTC] `W2982936646` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a categorical review of Digital Twin technology. Span s:002 states "the methodology for producing the categorical re
+- [2026-12-09 02:31 UTC] `ARXIV-1112.3488` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
