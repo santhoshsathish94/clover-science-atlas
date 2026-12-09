@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1212.5415",
+  "md_path": "streams/materials/solved/2012-evolution-of-electronic-structure-in-atomically-thin-sheets-of-ws-2-arxiv-1212.5415.md",
+  "md_sha256": "8a51c6bdb8be3ce734efb68a315f683b77019ac63c55eeb1804b6ad73a8e9a2c",
+  "source_sha256": "2eebeb4d892fabd91628bb56efe1eeafd18564ee9380d8fcd406780c76dbaabc",
+  "canonical_title": "Evolution of Electronic Structure in Atomically Thin Sheets of WS 2 and WSe 2",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:49:02.033397+00:00"
+}
