@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1009.4714",
+  "md_path": "streams/materials/solved/2011-grains-and-grain-boundaries-in-single-layer-graphene-atomic-patchwor-arxiv-1009.4714.md",
+  "md_sha256": "a5075528738c12a74b58b5e075da5c716728e15e7163494aa90a31753e52263b",
+  "source_sha256": "6525654a931611ab77310a4fd3e2c807a9c907da3ea78a480f3b99954d2b431e",
+  "canonical_title": "Grains and grain boundaries in single-layer graphene atomic patchwork quilts",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:33:31.340671+00:00"
+}
