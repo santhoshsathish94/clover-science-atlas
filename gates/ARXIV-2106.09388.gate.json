@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2106.09388",
+  "md_path": "streams/ai-solved-science/solved/2020-deep-subdomain-adaptation-network-for-image-classification-arxiv-2106.09388.md",
+  "md_sha256": "0375a78aaeb2c49e5a8528cafd731aec14d5d10fb1e5dda77b55a32f3e770e86",
+  "source_sha256": "1959d10717e6d211b9fe07c8a2977d1376c43b80c8caa47aae1c6acd27262f39",
+  "canonical_title": "Deep Subdomain Adaptation Network for Image Classification",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:19:25.382322+00:00"
+}
