@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1990728339",
+  "md_path": "streams/materials/solved/2007-circuits-with-light-at-nanoscales-optical-nanocircuits-inspired-by-m-w1990728339.md",
+  "md_sha256": "874701e54be0c403118cbcd244428b36af1e4c99cb87063c39b3b86de64de282",
+  "source_sha256": "7a6eb4b7f2bc70bac3c1f7b1ba2a092811a0b4b17b066193cc85f41ee8895018",
+  "canonical_title": "Circuits with Light at Nanoscales: Optical Nanocircuits Inspired by Metamaterials",
+  "canonical_year": 2007,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:05:19.985909+00:00"
+}
