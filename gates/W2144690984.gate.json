@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2144690984",
+  "md_path": "streams/physics/solved/2011-determination-of-jet-energy-calibration-and-transverse-momentum-reso-w2144690984.md",
+  "md_sha256": "e45429b628239f887ba7ddfa9eba15cbac6e0fa28afd7e5704d2d97b90611adb",
+  "source_sha256": "02e52b332143707baf4da9d3387440d812d6ba0d58c1f04cffa7ad54f2d7ed39",
+  "canonical_title": "Determination of jet energy calibration and transverse momentum resolution in CMS",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:46:27.611895+00:00"
+}
