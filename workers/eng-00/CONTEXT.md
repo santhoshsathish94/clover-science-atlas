@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:54 UTC] `PMC-3590441` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:58 UTC] `W1968781546` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 02:58 UTC] `PMC-5970551` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:3'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:00 UTC] `W2029959275` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 13, in <module>\nAssertionError: coth(z)*coth(-z)=-1 failed at z=(0.3+0.7j): got (0.5486457024106418+1.2167726750234027j)'] — avoid ungrounded glosses/unta
@@ -27,3 +26,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-09 03:13 UTC] `PMC-4741409` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:14 UTC] `ARXIV-1507.07356` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:15 UTC] `W2163848058` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
+- [2026-12-09 03:17 UTC] `ARXIV-2306.14243` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_lifting)
