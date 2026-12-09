@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4421818",
+  "md_path": "streams/materials/solved/2015-highly-compressible-3d-periodic-graphene-aerogel-microlattices-pmc-4421818.md",
+  "md_sha256": "1feb5062b480174d42f70b0954f96404a2224f159472a532a1c73a4f1582996f",
+  "source_sha256": "f2f0eff5a748a2ceb300270868827925bf561611d2e91e127ee14c5b000fbabf",
+  "canonical_title": "Highly compressible 3D periodic graphene aerogel microlattices",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:44:11.746866+00:00"
+}
