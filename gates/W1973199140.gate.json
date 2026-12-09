@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1973199140",
+  "md_path": "streams/computer-science/solved/2006-the-strong-perfect-graph-theorem-w1973199140.md",
+  "md_sha256": "ebea66b32aa2784a00b8bbf39f1e458c88237091ebb2b41cfae5d3853c548e10",
+  "source_sha256": "121aabedba8ab5ea88b5aeb08285558b195d70472a548d07004259f8361de071",
+  "canonical_title": "The strong perfect graph theorem",
+  "canonical_year": 2006,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:57:27.687223+00:00"
+}
