@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2110239765",
+  "md_path": "streams/mathematics/solved/2005-cuba-a-library-for-multidimensional-numerical-integration-w2110239765.md",
+  "md_sha256": "312b2c9a53ab33e775b56c095f7348bd13fa2cbebf57792e9d4e23bc6bc7df2e",
+  "source_sha256": "fbbc47fef6c213fef8c3c3dce818c8959ef9e7401cb1d144fece828a90165af6",
+  "canonical_title": "Cuba\u2014a library for multidimensional numerical integration",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:22:16.340170+00:00"
+}
