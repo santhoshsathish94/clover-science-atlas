@@ -153,33 +153,33 @@ breaks_obstacle:
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 92ad42a17581
+  memory_snapshot_sha: 821552eccc54
   domain_engineer:
     role: eng-04
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 72.42
+    exec_on: eng-03
+    box: BoxA
+    port: '19003'
+    tok_s: 72.13
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-03
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-10
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-05
-    box: BoxB
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-17
     box: BoxE
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-08
+    box: BoxC
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
     score: 5
 ---
