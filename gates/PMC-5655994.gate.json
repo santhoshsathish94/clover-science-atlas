@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5655994",
+  "md_path": "streams/chemistry/solved/2017-selective-sp3-c-h-alkylation-via-polarity-match-based-cross-coupling-pmc-5655994.md",
+  "md_sha256": "057d1b8526b041624545fb064edc201855cd9d1ce1c84d289a8c3726b81d5260",
+  "source_sha256": "3485e2f73661951ea4fc37aa0583bd7b64d1bc3db2b06bf924fb3415f049d317",
+  "canonical_title": "Selective sp3 C\u2013H alkylation via polarity-match-based cross-coupling",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:08:46.693373+00:00"
+}
