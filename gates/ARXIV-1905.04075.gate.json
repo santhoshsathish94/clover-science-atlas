@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1905.04075",
+  "md_path": "streams/ai-solved-science/solved/2020-region-attention-networks-for-pose-and-occlusion-robust-facial-expre-arxiv-1905.04075.md",
+  "md_sha256": "db0177f849f826eb30734bd1fbf518ebd2a65792ea94d348d26ba7f66d88cd15",
+  "source_sha256": "023b482c637c8bac01068b311d9b77d8c0a9a4a6daacfb752d259ba5aca712dc",
+  "canonical_title": "Region Attention Networks for Pose and Occlusion Robust Facial Expression Recognition",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:09:49.905392+00:00"
+}
