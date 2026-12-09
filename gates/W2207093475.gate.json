@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2207093475",
+  "md_path": "streams/economics/solved/2014-trade-liberalization-and-labor-market-dynamics-w2207093475.md",
+  "md_sha256": "e00f39e5a7e23f076cc397af881900c5f68ef5028eccff586eca5aee38104d7f",
+  "source_sha256": "48d21aee4b7e178e8578aa152efa7ced4dad5046b2131667685603ec0fba38d2",
+  "canonical_title": "Trade Liberalization and Labor Market Dynamics",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:33:05.520745+00:00"
+}
