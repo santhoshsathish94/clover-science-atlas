@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2084046180",
   "md_path": "streams/ai-solved-science/solved/2011-lexicon-based-methods-for-sentiment-analysis-w2084046180.md",
-  "md_sha256": "4c74fb68fda1899929e9397d7dc426fd9b2ee10d695d72ef7e0e4298dba3c708",
+  "md_sha256": "db8d096a020519f8d50553fce7e48cd7085d53fab4a1a30f5907c81ecf389280",
   "source_sha256": "282d6683f6c4794ff612552f50beda8f94efb2121a9d57581dae03535050a87e",
   "canonical_title": "Lexicon-Based Methods for Sentiment Analysis",
   "canonical_year": 2011,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
+  "auditor_score": 4,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:36:51.174390+00:00"
+  "verified_at": "2026-12-09T04:04:27.525347+00:00"
 }
