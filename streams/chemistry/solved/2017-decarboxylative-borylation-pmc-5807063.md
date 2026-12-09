@@ -102,78 +102,80 @@ failed_attempts:
   span: s:010
 operator_interface:
   requires:
-  - A substrate bearing a carboxyl group convertible to a redox-active ester (NHPI or equivalent)
-  - A transition-metal catalyst capable of single-electron reduction of the activated ester and subsequent
-    radical capture
+  - A substrate bearing a carboxyl group convertible to a redox-active ester (NHPI ester) that undergoes
+    single-electron reduction and decarboxylation to release a carbon-centered radical
+  - A transition-metal catalyst system (Ni/bipyridine) capable of intercepting the generated radical and
+    undergoing reductive elimination with a boron ligand
   - A diboron reagent that can be pre-activated by a strong nucleophile/base to form a milder transfer
-    complex
-  - A Lewis-acidic co-additive compatible with the catalytic cycle
+    complex before exposure to the substrate
   produces:
-  - A boronate ester (C–B bond) from a carboxylic acid precursor with retention of broad functional-group
-    tolerance
-  - Stereochemical control tunable by steric bulk and temperature for α-branched substrates
+  - A carbon–boron bond formed directly from a carboxylic acid derivative with retention of broad functional-group
+    tolerance (ethers, esters, carbamates, ketones, olefins, alcohols, halides, Fmoc)
+  - Boronate esters elaboratable to boronic acids, carbamates, alcohols, or cross-coupling partners
   conflicts_with:
-  - Substrates lacking a carboxyl handle or any convertible redox-active ester precursor
-  - Substrates with extremely small steric bulk at the reactive center where diastereoselectivity collapses
-    to ~1:1
-  - Conditions where DMF co-solvent is incompatible with downstream processing or substrate stability
+  - Substrates lacking a carboxyl handle cannot be activated as redox-active esters
+  - Stereochemical control at α-centers of small-residue dipeptides is poor without increased steric bulk
+    or subambient temperature
+  - TCNHPI esters are less effective than NHPI esters; alternative NHPI variants may fail
+  - Solvent composition is critical—absence of DMF co-solvent reduces yield
 operator_card:
   operator_class: catalytic_or_intermediate_relay
-  abstract_form: 'A ubiquitous, stable feedstock molecule is converted into a redox-active ester that
-    serves as a radical precursor; a transition-metal catalyst performs single-electron reduction to generate
-    a free radical intermediate, which is captured by the metal and coupled to a heteroatom via reductive
-    elimination, while a pre-formed nucleophile–reagent complex sequesters excess base away from sensitive
-    functionality.
+  abstract_form: 'A stable, ubiquitous feedstock molecule is converted into a redox-active ester that
+    serves as a radical precursor; a transition-metal catalyst intercepts the generated radical via single-electron
+    reduction and decarboxylation, then couples it to a heteroatom ligand through reductive elimination,
+    while a pre-formed nucleophile–reagent complex sequesters the strong base away from sensitive functionality.
 
     '
-  before_state: 'A library of structurally diverse molecules each bearing a carboxyl group, but lacking
-    the organohalide or organometallic precursor required by existing C–heteroatom bond-forming reactions;
-    sensitive functional groups (carbamates, free alcohols, olefins, ketones) are present and would be
-    destroyed by the strongly basic/nucleophilic reagents traditionally needed.
+  before_state: 'A diverse set of carbon-skeleton molecules each bearing a carboxyl group, but lacking
+    the organohalide or organometallic handle required by existing C–heteroatom bond-forming reactions.
+    The feedstock is abundant and commercially available; the target C–B bond cannot be forged directly.
 
     '
   obstacle: 'The only established routes to C–B bonds require organohalide or organolithium precursors
-    that are often not commercially available, demand multistep synthesis from alcohols, or are intrinsically
-    unstable (e.g., α-amino halides), creating a hard retrosynthetic dead end for converting abundant
-    carboxylic-acid-derived building blocks into boron-containing products.
+    that are often unavailable, unstable (e.g., α-amino halides), or demand multistep harsh synthesis.
+    Additionally, the strong organolithium base needed to activate the diboron reagent destroys base-sensitive
+    functional groups on complex substrates.
 
     '
-  transformation: '(1) Convert the carboxylic acid to a redox-active ester (NHPI ester), transforming
-    a stable, abundant functional group into a thermodynamically activated radical precursor. (2) A nickel
-    catalyst mediates single-electron reduction of the RAE, triggering decarboxylation to release an alkyl
-    radical. (3) The radical is captured by the nickel center and undergoes reductive elimination with
-    a boron ligand to forge the C–B bond. (4) The strongly basic organolithium activator is pre-complexed
-    with the diboron reagent to form a milder boron-transfer species that activates the diboron toward
-    transmetallation without attacking sensitive substrate functional groups.
+  transformation: '(1) Convert the carboxyl group to a redox-active ester (NHPI ester), transforming a
+    non-radical precursor into a single-electron-reduction substrate. (2) Use a Ni/bipyridine catalyst
+    to promote SET reduction of the RAE, triggering decarboxylation and radical generation, then capture
+    the alkyl radical at the Ni center and effect reductive elimination with a boron ligand to forge the
+    C–B bond. (3) Pre-mix the strong nucleophile (MeLi) with the diboron reagent (B₂pin₂) to form a [B₂pin₂–Me]Li
+    complex, converting a highly basic/nucleophilic species into a milder boron-transfer reagent that
+    is compatible with sensitive functional groups.
 
     '
-  invariant_exploited: 'The one-electron reduction potential of the NHPI ester is matched to the nickel(I/II)
-    redox couple, enabling controlled radical generation; the pre-formed [B₂pin₂–Me]Li complex exploits
-    Lewis acid–base complementarity to buffer the effective basicity of the organolithium, decoupling
-    diboron activation from substrate compatibility.
+  invariant_exploited: 'The carboxyl group is a universal, robust, and easily installed handle present
+    in an enormous supply of molecules; its conversion to a redox-active ester creates a predictable one-electron
+    reduction potential that reliably generates a carbon radical under mild conditions. The Ni-catalyzed
+    radical-capture/reductive-elimination cycle is invariant across primary, secondary, tertiary, and
+    sterically encumbered radical intermediates. Pre-complexation of the strong base with the diboron
+    reagent exploits the thermodynamic stability of the B–C bond in the [B₂pin₂Me]Li adduct to kinetically
+    shield the substrate from the base.
 
     '
-  cost_paid: 'Two extra steps relative to a direct halide borylation: (a) synthesis and isolation (or
-    in-situ generation) of the NHPI ester from the free acid, and (b) pre-complexation of MeLi with B₂pin₂
-    before substrate introduction. Excess MeLi (3 equiv) and B₂pin₂ (3.3 equiv) are consumed stoichiometrically.
-    DMF co-solvent is required for optimal yield. Reaction is exothermic at scale, requiring thermal management.
+  cost_paid: 'Two extra steps relative to a hypothetical direct C–B coupling: (1) activation of the carboxylic
+    acid to the NHPI ester (or in situ generation), and (2) pre-complexation of MeLi with B₂pin₂ before
+    substrate introduction. Stoichiometric excess of diboron reagent (3.3 equiv) and MeLi (3.0 equiv)
+    plus MgBr₂·OEt₂ (1.5 equiv) is required. The reaction is exothermic on scale and requires cooling.
+    Stereocontrol at small-residue α-centers is poor without additional steric or thermal tuning.
 
     '
   preconditions:
-  - Substrate must contain a carboxylic acid (or derivative) convertible to an NHPI or equivalent redox-active
-    ester
-  - A nickel catalyst system with a compatible bipyridine-type ligand must be available
-  - The diboron reagent must be activatable by a strong organolithium or organomagnesium base to form
-    a transfer-competent complex
-  - A Lewis-acidic co-additive (e.g., MgBr₂·OEt₂) must be compatible with the substrate and catalytic
-    cycle
+  - Substrate must contain a carboxyl group convertible to an NHPI ester
+  - A Ni(II) precatalyst with a bipyridine ligand must be available and form an active complex under inert
+    atmosphere
+  - The diboron reagent (B₂pin₂) must be pre-activated with MeLi to form the [B₂pin₂Me]Li complex before
+    addition to the reaction mixture
+  - A binary THF/DMF solvent system is required; DMF co-solvent is essential for adequate yield
   failure_modes:
-  - Substrates lacking a carboxyl group or any convertible RAE handle cannot enter the catalytic cycle
-  - Very small steric bulk at the α-carbon of dipeptide substrates yields near-racemic products (dr ~1:1)
-  - TCNHPI esters (electron-poor NHPI variants) give lower yields than standard NHPI esters
-  - Absence of DMF co-solvent reduces yield, indicating a mechanistic dependence on polar aprotic solvent
-    for catalyst turnover
-  - Exothermicity on gram scale requires active cooling to prevent decomposition or runaway
+  - Substrates lacking a carboxyl group cannot enter the catalytic cycle
+  - TCNHPI esters give lower yields than NHPI esters; alternative RAE types may not be compatible
+  - Absence of DMF in the solvent system reduces yield significantly
+  - Stereochemical control at α-centers of small N-terminal amino acid residues is poor (near 1:1 dr)
+    without increased steric bulk or subambient temperature
+  - Exothermicity on gram scale requires active cooling to prevent decomposition
 sources:
 - id: PMC-5807063
   title: Decarboxylative borylation
@@ -191,25 +193,25 @@ breaks_obstacle:
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: b73710700fd5
+  memory_snapshot_sha: c23059944d7c
   domain_engineer:
     role: eng-12
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 62.98
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 62.75
   clarity_editor:
     role: eng-08
     exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-14
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-19
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
