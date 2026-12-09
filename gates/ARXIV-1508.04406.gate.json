@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1508.04406",
+  "md_path": "streams/mathematics/solved/2015-counterexamples-covering-systems-and-zero-one-laws-for-inhomogeneous-arxiv-1508.04406.md",
+  "md_sha256": "6039ff7217e1381fda10847ba961c40e66c955d8588d71c50797f51cf505d935",
+  "source_sha256": "2e42b1638d6a56bd422249bd2ad63f1ed5526cfb4c62457a429cba3626eace5b",
+  "canonical_title": "Counterexamples, covering systems, and zero-one laws for inhomogeneous approximation",
+  "canonical_year": 2015,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:45:31.107275+00:00"
+}
