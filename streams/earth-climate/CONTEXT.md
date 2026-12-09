@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:11 UTC] `W3026378761` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:13 UTC] `PMC-5584675` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:15 UTC] `PMC-11064087` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a comprehensive review" (s:001, s:005). It surveys existing adsorption technologies, historical d
 - [2026-12-09 03:17 UTC] `W2906683991` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a "holistic assessment" (s:002) of existing decarbonisation options for international shipping — evaluating fuels (L
@@ -19,3 +18,4 @@
 - [2026-12-09 03:29 UTC] `PMC-12240805` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:1.4', 'untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:29 UTC] `PMC-13077791` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:30 UTC] `W1983156380` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an explicit survey/review of existing reactive transport codes and their mathematical formulations (continuum-scale flow, trans
+- [2026-12-09 03:30 UTC] `PMC-2199288` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports population-level urinary concentration measurements of BPA and tOP from NHANES 2003–2004, presenting demographic prevalenc

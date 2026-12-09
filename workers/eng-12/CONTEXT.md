@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:20 UTC] `PMC-2819174` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:20 UTC] `PMC-3159489` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:20 UTC] `W3186755990` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:22 UTC] `PMC-4506746` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 03:29 UTC] `PMC-6733524` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:30 UTC] `PMC-7023851` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:30 UTC] `W1983899252` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-09 03:31 UTC] `PMC-3980735` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
