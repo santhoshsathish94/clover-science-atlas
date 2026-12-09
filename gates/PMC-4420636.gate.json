@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4420636",
+  "md_path": "streams/biology-genetics/solved/2014-genome-scale-transcriptional-activation-by-an-engineered-crispr-cas9-pmc-4420636.md",
+  "md_sha256": "74045872dbeb4a34fadd700edf8c5cc3ec2306bdf0ad2f1454938c404468d1cc",
+  "source_sha256": "9799629f1ee8764c690e7fe8b2931164100c898992c524ca1a39b3a8c9bfcfa3",
+  "canonical_title": "Genome-scale transcriptional activation by an engineered CRISPR-Cas9 complex",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:47.462305+00:00"
+}
