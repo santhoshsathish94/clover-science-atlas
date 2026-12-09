@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:32 UTC] `PMC-7295176` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:33 UTC] `W2093196076` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:10.59', 'ungrounded_number_in_claim:32.20', 'ungrounded_number_in_claim:32.20'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:34 UTC] `PMC-5600021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:34 UTC] `PMC-3310175` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 02:41 UTC] `PMC-13275300` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:42 UTC] `PMC-4877035` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this review, these four moieties … are presented" [s:002]; "In this review, several key scaffolds … ar
 - [2026-12-09 02:44 UTC] `PMC-11723507` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:46 UTC] `PMC-3307943` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
