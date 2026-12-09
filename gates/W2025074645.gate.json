@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2025074645",
+  "md_path": "streams/physics/solved/1996-weak-decays-beyond-leading-logarithms-w2025074645.md",
+  "md_sha256": "7726995acbc9a33f829b86e47ec565b164515f825e1a8e25beff5d45ff504cff",
+  "source_sha256": "5efa12631981232ee84491eb10ac1cff8024ddb739226e23a0691e14becee5a3",
+  "canonical_title": "Weak decays beyond leading logarithms",
+  "canonical_year": 1996,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:56.671959+00:00"
+}
