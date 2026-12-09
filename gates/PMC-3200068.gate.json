@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3200068",
+  "md_path": "streams/medicine/solved/2011-prevention-of-hiv-1-infection-with-early-antiretroviral-therapy-pmc-3200068.md",
+  "md_sha256": "efac61d2bc032cdb59c030766bb75e5b1a8be328f18c0a237eb2c7df9359f420",
+  "source_sha256": "d6400dc8cf7e6caec7bc8f97602aafe643c32249e3b01b268b621623b41a94f4",
+  "canonical_title": "Prevention of HIV-1 Infection with Early Antiretroviral Therapy",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:49:16.066997+00:00"
+}

@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:47 UTC] `PMC-4481136` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 01:47 UTC] `PMC-4734157` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:47 UTC] `PMC-10396962` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:47 UTC] `PMC-3084507` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:47 UTC] `PMC-7095448` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper's core contribution is a taxonomic classification and naming decision by the ICTV Coronaviridae Study Group: placing 2019-nCoV as
@@ -19,3 +17,5 @@
 - [2026-12-09 01:48 UTC] `W4402064302` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is a comprehensive clinical practice guideline (2024 ESC Guidelines) that synthesizes existing evidence into consensus recommen
 - [2026-12-09 01:48 UTC] `PMC-3704730` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale multi-platform genomic characterization of 373 endometrial carcinomas (TCGA). Its primary contribution is a desc
 - [2026-12-09 01:48 UTC] `PMC-13036842` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is the AHA's annual "Statistics Update" — a comprehensive compilation of nationally representative descriptive statistics on hear
+- [2026-12-09 01:49 UTC] `PMC-5386840` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): This paper is a consensus-based classification and terminology framework (NAMING_CONVENTION), not a solved problem, discovery, mechanism, or
+- [2026-12-09 01:49 UTC] `PMC-3200068` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
