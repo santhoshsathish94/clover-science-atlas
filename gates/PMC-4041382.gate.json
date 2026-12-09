@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4041382",
+  "md_path": "streams/neuroscience/solved/2014-a-cortical-circuit-for-gain-control-by-behavioral-state-pmc-4041382.md",
+  "md_sha256": "5ccb20cda6b6e994f78719b9ea75ae761a7387f88b6b75fe6acdbdd1747a9f4b",
+  "source_sha256": "3ba4e4092f1620df657f6d225dbc84a14c75f6d8e772129be9b7802742b14fda",
+  "canonical_title": "A Cortical Circuit for Gain Control by Behavioral State",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:35:19.372161+00:00"
+}
