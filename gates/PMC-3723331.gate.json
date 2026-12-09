@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3723331",
+  "md_path": "streams/chemistry/solved/2013-photoredox-activation-for-the-direct-arylation-of-ketones-and-aldehy-pmc-3723331.md",
+  "md_sha256": "a593234757cf918cbd7611265d6dadc45358877a14bec041c0d2a3f8df061be4",
+  "source_sha256": "a1fc376977ebd4ec8f30c19634e082016efb2afc0ed27a76962304123963daca",
+  "canonical_title": "Photoredox Activation for the Direct \u03b2-Arylation of Ketones and Aldehydes",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:43:43.800991+00:00"
+}
