@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2107.02637",
   "md_path": "streams/mathematics/solved/2026-difference-in-differences-with-a-continuous-treatment-arxiv-2107.02637.md",
-  "md_sha256": "dabbbefa22918558496ebc8994469c37264e2d070fcc9b562177b419d1edab34",
+  "md_sha256": "5d30c81dfaffc087871b9698c2e1575a20f353e76f1c4301230071da1e440ce2",
   "source_sha256": "c21d38ed933da16688e7cb40c6924645953973870e160e12124d993af66f1ebe",
   "canonical_title": "Difference-in-Differences with a Continuous Treatment",
   "canonical_year": 2026,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:18:39.851642+00:00"
+  "verified_at": "2026-12-09T06:56:03.792395+00:00"
 }
