@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3769938",
+  "md_path": "streams/neuroscience/solved/2013-injectable-cellular-scale-optoelectronics-with-applications-for-wire-pmc-3769938.md",
+  "md_sha256": "9849b0c187d58ea0a25ea7d87f819264fff5d9662ec750225d0b81f070375238",
+  "source_sha256": "3193a0dd5821ffc973dd7eaeed3d61cc1748693dbce2f04acfa524dbcb744732",
+  "canonical_title": "Injectable, Cellular-Scale Optoelectronics with Applications for Wireless Optogenetics",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:00:40.739349+00:00"
+}
