@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3899722",
+  "md_path": "streams/materials/solved/2010-engineered-design-of-mesoporous-silica-nanoparticles-to-deliver-doxo-pmc-3899722.md",
+  "md_sha256": "888ad145bf363d0dcd16a0d76fdf33cc3e29bf06163fa4e68ca4bcf41d446c2e",
+  "source_sha256": "d72ba21f4caead58f4785ccceeb57ce9586c96a9d18c6e1f2eafac027c5dd02b",
+  "canonical_title": "Engineered Design of Mesoporous Silica Nanoparticles to Deliver Doxorubicin and P-Glycoprotein siRNA to Overcome Drug Resistance in a Cancer Cell Line",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:42:06.769606+00:00"
+}
