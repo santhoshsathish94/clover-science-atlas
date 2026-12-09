@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3125773",
+  "md_path": "streams/biology-genetics/solved/2011-hmmer-web-server-interactive-sequence-similarity-searching-pmc-3125773.md",
+  "md_sha256": "969da6bf8024c311b5d68fe00deb0816f6ffe85b30de41631d04b2a0c51ea369",
+  "source_sha256": "b98f62da8b94e28f4ce6e8ca8969dc9b641a5c520174113c567b8cb72b441338",
+  "canonical_title": "HMMER web server: interactive sequence similarity searching",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:33:27.188012+00:00"
+}
