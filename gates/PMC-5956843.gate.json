@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5956843",
+  "md_path": "streams/biology-genetics/solved/2018-optimizing-taxonomic-classification-of-marker-gene-amplicon-sequence-pmc-5956843.md",
+  "md_sha256": "218fb9d12e1c8383f63793192940f6cf776ce8fa4be5951bd3bfc8c8619973cb",
+  "source_sha256": "25c1ffc8904f0194a811d7243a8ee52a35078fb62da3599cf7fa2509fabadbd7",
+  "canonical_title": "Optimizing taxonomic classification of marker-gene amplicon sequences with QIIME 2\u2019s q2-feature-classifier plugin",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:15:22.311927+00:00"
+}
