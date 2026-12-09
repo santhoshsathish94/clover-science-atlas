@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3410042",
+  "md_path": "streams/neuroscience/solved/2012-distinct-roles-for-direct-and-indirect-pathway-striatal-neurons-in-r-pmc-3410042.md",
+  "md_sha256": "69a464c0acd2aefc797273bf0a6d6eaa0c86fedb714cb628d76f90e1ad61e844",
+  "source_sha256": "6b4395a2480238c0fab0b7e92ea6d63796ff0ffbca06f849d4357c33cd3972c9",
+  "canonical_title": "Distinct roles for direct and indirect pathway striatal neurons in reinforcement",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:24:50.413296+00:00"
+}
