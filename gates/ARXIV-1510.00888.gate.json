@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1510.00888",
   "md_path": "streams/computer-science/solved/2015-efficient-multi-user-computation-offloading-for-mobile-edge-cloud-co-arxiv-1510.00888.md",
-  "md_sha256": "18d9742aee85ae21a97c3f071ef52e9e9463789e772f4cefc46a25f100bec4ea",
+  "md_sha256": "8cd3c84383897ef154c957cd5940daf2108f93348d8c151176c68b3cda98a801",
   "source_sha256": "206d351be24c21cf11a8a1e6ed5eda55f02a6a2249470a7690935705939e89a9",
   "canonical_title": "Efficient Multi-User Computation Offloading for Mobile-Edge Cloud Computing",
   "canonical_year": 2015,
@@ -18,6 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:39:19.609024+00:00",
-  "experimental_model": "physical_or_computational_experiment"
+  "verified_at": "2026-12-09T08:35:48.583942+00:00"
 }
