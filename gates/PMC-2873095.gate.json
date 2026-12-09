@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2873095",
+  "md_path": "streams/neuroscience/solved/2010-evidence-for-topographic-organization-in-the-cerebellum-of-motor-con-pmc-2873095.md",
+  "md_sha256": "36b1b7a67aa041931121b3c31a40604b2fde1bdbbead38b2652d2e5b09028e59",
+  "source_sha256": "2cd6b4f8f1524f84bb0df9c0384eae0f5a274f095922c2d515e850017be16687",
+  "canonical_title": "Evidence for topographic organization in the cerebellum of motor control versus cognitive and affective processing",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:39:21.516312+00:00"
+}
