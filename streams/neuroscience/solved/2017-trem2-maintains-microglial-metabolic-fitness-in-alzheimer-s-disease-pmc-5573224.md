@@ -12,126 +12,142 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: aebe5ca3387c7887d83188b26e5406a29feaeafbc20bd734256b3654ad991eab
-one_sentence_insight: TREM2 sustains microglial energy metabolism through mTOR signaling, and its loss
-  in Alzheimer's triggers a bioenergetic crisis that drives autophagy, dysfunction, and neuronal damage.
-the_trick: Cyclocreatine, a creatine analog that passively crosses membranes and enters the brain, is
-  phosphorylated by creatine kinase to generate a long-acting phosphagen that sustains cellular ATP levels
-  independently of the broken TREM2–mTOR axis. This bypasses the signaling deficit entirely, restoring
-  microglial clustering around plaques and reducing plaque-associated neurite dystrophy in TREM2-deficient
-  mice.
-counterfactual: Without TREM2, microglia are not merely passive bystanders; they are actively driven into
-  a stressed metabolic state with depleted ATP and robust autophagic flux that cannot sustain viability,
-  leading to caspase-3 activation and microglial death. Removing the cyclocreatine bypass leaves microglia
-  locked in this bioenergetic crisis with no alternative ATP source.
+one_sentence_insight: TREM2 sustains microglial metabolic fitness via mTOR-dependent anabolic signaling,
+  and bypassing this deficit with cyclocreatine restores plaque-associated microglial function in Alzheimer's
+  disease.
+the_trick: The authors discovered that TREM2-deficient microglia are not passively quiescent but are actively
+  starved—mTOR signaling collapses, glycolytic flux drops, ATP depletes, and runaway autophagy and apoptosis
+  follow. Rather than targeting amyloid-β, they bypassed the TREM2–DAP10–PI3-K–mTOR axis by supplying
+  ATP through cyclocreatine (a membrane-permeable creatine analog phosphorylated by creatine kinase into
+  a stable phosphagen) or by engaging the parallel Dectin-1/Syk/PI3-K pathway, both of which restored
+  metabolic balance and rescued microglial clustering and neurite protection in vivo.
+counterfactual: Without TREM2 signaling through DAP12 and DAP10 to activate PI3-K and mTOR, microglia
+  cannot sustain glycolytic flux, biosynthetic intermediates, or ATP levels, leading to runaway autophagy,
+  caspase-3-mediated apoptosis, and failure to cluster around plaques. Removing the cyclocreatine bypass
+  from TREM2-deficient mice leaves microglia in a metabolically starved state with no alternative energy
+  source, so plaque-associated neurite dystrophy and microglial apoptosis persist unchecked.
 enabling_conditions:
-- TREM2 signals through DAP12/DAP10 adapters to activate PI3-K, which sustains mTOR activation and downstream
-  ATP maintenance
-- Cyclocreatine can be phosphorylated by creatine kinase to produce ATP independently of mTOR signaling
-- Cyclocreatine passively crosses cell membranes and enters the brain parenchyma
-- mTOR activation gates both anabolic metabolism (nucleotide synthesis, glycolysis, TCA cycle) and autophagy
-  suppression via Ulk1 inhibitory phosphorylation at Ser757
-- TREM2 deficiency phenotype is conserved across mouse models (Trem2−/− 5XFAD) and human post-mortem tissue
-  (R47H, R62H heterozygotes)
+- TREM2 signals through DAP10 to recruit PI3-K, which activates mTORC1 and mTORC2 to sustain glycolytic
+  flux and biosynthetic precursor supply.
+- Cyclocreatine passively crosses cell membranes and is phosphorylated by creatine kinase into phosphocyclocreatine,
+  a stable phosphagen that donates phosphate to ADP to regenerate ATP independent of mTOR signaling.
+- Dectin-1 provides a parallel Syk/PI3-K activation route independent of DAP12, capable of curbing autophagy
+  and restoring ATP in TREM2-deficient cells.
+- The metabolic deficit (reduced ECAR, depleted ATP/phosphocreatine, decreased biosynthetic intermediates)
+  is quantifiable via Seahorse assays, luciferase ATP readouts, and mass-spec metabolomics, enabling targeted
+  intervention.
 problem_structure:
-  objects: Microglial surface receptor (TREM2), its adapter proteins (DAP12, DAP10), downstream kinases
-    (PI3-K, mTORC1, mTORC2, Akt, 4EBP1, NDRG1, Ulk1), metabolic intermediates (nucleotides, glycolytic
-    and TCA cycle metabolites), ATP pools, autophagic vesicles (LC3+ puncta, multivesicular/multilamellar
-    structures), and amyloid-β plaques with surrounding neurites.
-  unknown: The intracellular signaling mechanism by which TREM2 promotes diverse microglial responses
-    (proliferation, survival, clustering, phagocytosis) and the metabolic rescue strategy that bypasses
-    TREM2 loss to restore microglial function in Alzheimer's disease.
-  constraints: TREM2 transmits signals exclusively through DAP12 (recruiting Syk) and DAP10 (recruiting
-    PI3-K); PI3-K inhibition with wortmannin or LY294002 abolishes mTOR activation to levels indistinguishable
-    from TREM2 knockout. Cyclocreatine rescue does not reduce overall Aβ plaque accumulation or alter
-    plaque shape complexity, and proteolytic shedding of TREM2 (releasing soluble TREM2) is not addressed.
-  objective: Identify the downstream signaling cascade of TREM2, demonstrate that its loss creates a bioenergetic
-    crisis rather than a mere activation deficit, and develop a metabolic bypass that restores microglial
-    clustering and reduces neurite dystrophy.
-  regime: In vivo neurodegenerative context with amyloid-β pathology (5XFAD mouse model, human post-mortem
-    AD brain); in vitro bone-marrow-derived macrophage (BMDM) cultures with TREM2 knockout or pharmacological
-    PI3-K inhibition.
-  invariants: The TREM2 → DAP12/DAP10 → PI3-K → mTOR signaling cascade is a fixed linear dependency; mTOR
-    activation simultaneously gates anabolic metabolism and autophagy suppression. Cyclocreatine-derived
-    ATP generation via creatine kinase is orthogonal to and independent of this cascade.
+  objects: Microglial surface receptors (TREM2, DAP10, DAP12, Dectin-1), intracellular signaling kinases
+    (PI3-K, mTORC1, mTORC2, Syk, Akt, Ulk1), metabolic substrates (glucose, glycolytic intermediates,
+    TCA cycle intermediates, phosphocreatine, ATP), autophagic markers (LC3II/LC3I, p62), and a small-molecule
+    phosphagen analog (cyclocreatine).
+  unknown: The causal mechanism by which TREM2 deficiency leads to microglial metabolic collapse and failure
+    to respond to amyloid plaques, and whether bypassing the metabolic deficit can restore microglial
+    function in vivo.
+  constraints: TREM2 signals exclusively through DAP12 (Syk recruitment) and DAP10 (PI3-K recruitment);
+    PI3-K inhibition phenocopies TREM2 loss for mTOR phosphorylation. Cyclocreatine must be membrane-permeable
+    and phosphorylatable by creatine kinase. The 5XFAD mouse background carries amyloid pathology independent
+    of TREM2 genotype.
+  objective: Identify the biochemical pathway linking TREM2 to microglial metabolic fitness, demonstrate
+    that its failure causes autophagic and apoptotic microglial dysfunction, and show that pharmacological
+    bypass restores plaque-associated microglial clustering and reduces neurite dystrophy.
+  regime: In vivo mouse model (5XFAD × Trem2−/−) at 8 months of age with established amyloid pathology;
+    in vitro bone-marrow-derived macrophages under CSF1 growth-factor limitation; human post-mortem brain
+    tissue from R47H/R62H heterozygous AD patients.
+  invariants: Amyloid-β plaque burden is driven by the 5XFAD transgene independent of TREM2 status; TREM2
+    expression level is fixed by genotype; the creatine kinase reaction (phosphagen + ADP ⇌ phosphagen-depleted
+    + ATP) operates identically with creatine or cyclocreatine; mTOR effector phosphorylation states (4EBP1,
+    Akt S473, NDRG1) are downstream readouts of PI3-K activity.
 failed_attempts:
-- approach: Prevailing paradigm framing TREM2-deficient microglia as improperly remaining in a homeostatic
-    state during neurodegeneration rather than responding to pathology.
+- approach: 'Prevailing paradigm: TREM2-deficient microglia remain in a homeostatic state and simply fail
+    to respond to pathology'
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: This framing missed the critical biochemical and ultrastructural reality that TREM2-deficient
-    microglia adopt a severely divergent cellular state with dramatic loss of mTOR signaling and robust
-    induction of autophagy, which is a bioenergetic crisis rather than a simple failure to activate.
+  why_it_failed: This framing treated TREM2-deficient microglia as passively quiescent, missing the biochemical
+    reality that they are actively driven into a severely divergent stressed state characterized by dramatic
+    loss of mTOR signaling, robust autophagy induction, ATP depletion, and apoptotic markers—none of which
+    were captured by transcriptomic analyses alone.
   span: s:031
-- approach: Focus on TREM2's role in phagocytosis and inflammatory signaling through Toll-like receptors
-    and NOD-like receptors, which mediate a metabolic switch from fatty acid oxidation and oxidative phosphorylation
-    to glycolysis.
+- approach: Targeting amyloid-β directly as the primary therapeutic lever
   operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: TREM2 operates through a fundamentally distinct mechanism—basic activation of mTOR signaling
-    that supports long-term cell trophism, survival, growth, and proliferation—rather than the drastic
-    metabolic reprogramming characteristic of TLR/NLR-mediated inflammatory responses, making the phagocytosis/inflammation
-    framework inapplicable.
-  span: s:029
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Prior approaches conflated amyloid plaque burden with microglial dysfunction; the authors
+    showed that TREM2 deficiency causes a metabolic collapse in microglia that is mechanistically upstream
+    of plaque-associated neurite damage, so reducing plaques alone does not address the microglial energy
+    crisis driving neurodegeneration.
+  span: s:002
+- approach: Transcriptomic profiling of TREM2-deficient microglia to identify downstream effectors
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Transcriptomic analyses classified TREM2-deficient microglia as homeostatic rather than
+    stressed, failing to detect the metabolic and bioenergetic collapse (reduced ECAR, depleted ATP and
+    phosphocreatine, decreased biosynthetic intermediates, impaired translation initiation) that the authors
+    uncovered through Seahorse assays, luciferase ATP measurements, and mass-spec metabolomics.
+  span: s:031
 operator_interface:
   requires:
-  - A serial signaling cascade whose upstream node gates a downstream energy-production hub
-  - A measurable downstream energy deficit (ATP depletion) and a compensatory catabolic overdrive (autophagy)
-    triggered by upstream loss
-  - An exogenous bypass molecule that can supply the downstream energy currency through an enzymatic route
-    independent of the broken cascade
+  - A signaling node whose loss causes downstream energy-currency depletion (not structural absence of
+    the effector)
+  - An alternative energy-currency regeneration pathway accessible by an independent molecular route
+  - The deficit is in supply (ATP production) rather than in consumption (uncontrolled hydrolysis)
   produces:
-  - Restored downstream energy currency (ATP) levels despite persistent upstream signaling failure
-  - Suppressed compensatory catabolic overdrive and partial restoration of downstream functional outputs
+  - Restored energy-currency steady-state sufficient to sustain downstream effectors
+  - Suppression of compensatory catabolic feedback loops triggered by energy deficit
   conflicts_with:
-  - When the primary pathology is driven by accumulation of extracellular aggregates rather than by the
-    energy deficit itself, bypassing the energy deficit does not reduce aggregate burden
+  - When the primary deficit is in consumption rate exceeding any feasible supply augmentation
+  - When the signaling node loss also eliminates a non-metabolic effector function that the bypass cannot
+    replicate
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'When a serial signaling cascade fails at an upstream node, introducing an exogenous
-    molecule that directly replenishes the downstream energy currency via an independent enzymatic route
-    bypasses the broken cascade and restores system function without repairing the upstream defect.
+  abstract_form: 'When a central signaling hub fails and starves a system of its energy currency, introduce
+    an exogenous parallel pathway that regenerates the depleted currency independently of the failed hub,
+    thereby restoring downstream function without repairing the hub itself.
 
     '
-  before_state: 'A serial signaling cascade with upstream node A gating downstream hub B, which in turn
-    sustains energy currency C and suppresses a compensatory catabolic pathway D. Loss of A causes B to
-    deactivate, C to deplete, and D to overdrive, leading to system degradation.
+  before_state: 'A system whose central regulatory node is non-functional; downstream processes that depend
+    on this node''s output (energy currency, biosynthetic intermediates) are depleted; a compensatory
+    catabolic feedback loop (autophagy-like self-digestion) is running unchecked; viability and effector
+    functions are declining.
 
     '
-  obstacle: 'The upstream node cannot be directly repaired or replaced, and no parallel endogenous pathway
-    exists to sustain the downstream energy currency, so the compensatory catabolic overdrive continues
-    unchecked and drives progressive system failure.
+  obstacle: 'The failed regulatory node cannot be directly repaired or replaced, yet multiple downstream
+    functions depend on its metabolic output; the compensatory catabolic loop further depletes resources,
+    creating a positive-feedback spiral toward system failure.
 
     '
-  transformation: 'Introduce an exogenous molecule that is enzymatically converted into a form of the
-    downstream energy currency through a route that does not require the broken upstream node, thereby
-    decoupling energy currency maintenance from the failed cascade and restoring downstream function.
+  transformation: 'Supply an exogenous molecule that (1) crosses the system boundary by passive transport,
+    (2) is converted by an existing enzymatic machinery into a stable high-energy intermediate, and (3)
+    donates that intermediate to regenerate the depleted currency—thereby closing the supply-demand gap
+    without requiring the failed regulatory node.
 
     '
-  invariant_exploited: 'The downstream energy currency is a shared resource that can be supplied by multiple
-    independent enzymatic routes; the compensatory catabolic pathway is inversely coupled to energy currency
-    levels, so replenishing energy currency automatically suppresses the catabolic overdrive.
+  invariant_exploited: 'The energy-currency equilibrium (phosphagen ⇌ currency) is maintained by a kinase-catalyzed
+    transfer reaction that operates independently of the upstream signaling cascade; as long as the kinase
+    and substrate are present, currency can be regenerated regardless of the state of the primary regulatory
+    node.
 
     '
-  cost_paid: 'The bypass is partial — it restores energy currency and suppresses catabolic overdrive but
-    does not repair the upstream signaling node, so some downstream functions dependent on the full cascade
-    (e.g., specific transcriptional programs, aggregate clearance) remain unrescued. The exogenous molecule
-    must cross relevant biological barriers and achieve sufficient local concentration.
+  cost_paid: 'The bypass restores only the energy-currency dimension of the failed node''s output; other
+    downstream functions gated by the same node (e.g., biosynthetic signaling, transcriptional programs)
+    are not rescued. The exogenous molecule must reach sufficient intracellular concentration, and the
+    rescue is dose- and duration-dependent.
 
     '
   preconditions:
-  - The failed cascade must gate a downstream energy-production hub whose loss causes a measurable energy
-    deficit
-  - A compensatory catabolic pathway must be inversely coupled to the energy currency level
-  - An exogenous molecule must exist that can be enzymatically converted into the energy currency via
-    a route independent of the broken cascade
-  - The exogenous molecule must reach the site of energy deficit at sufficient concentration
+  - The deficit is specifically in energy-currency supply, not in the structural integrity of downstream
+    effectors
+  - An enzymatic pathway exists that can convert an exogenous substrate into a usable energy-currency
+    donor
+  - The exogenous substrate can cross the relevant membrane or system boundary
+  - The compensatory catabolic loop is driven by energy deficit (not by an independent upstream signal)
   failure_modes:
-  - If the primary pathology is driven by accumulation of extracellular aggregates or structural damage
-    rather than by the energy deficit, replenishing energy currency does not address the root cause
-  - If the compensatory catabolic pathway is not primarily energy-currency-gated but is instead driven
-    by independent stress signals, replenishing energy currency will not suppress it
-  - If the exogenous molecule cannot reach the relevant site at sufficient concentration or is metabolized
-    before acting, the bypass fails
+  - If the primary deficit includes non-metabolic signaling outputs of the failed node, those remain unrescued
+  - If the compensatory loop is driven by a signal independent of energy currency (e.g., direct stress
+    signaling), the bypass does not suppress it
+  - If the exogenous substrate cannot achieve sufficient intracellular concentration at tolerable doses,
+    the supply-demand gap persists
+  - Downstream structural outcomes (e.g., aggregate clearance) may not improve even if metabolic state
+    is restored, if those outcomes require additional functions of the failed node
 sources:
 - id: PMC-5573224
   title: TREM2 Maintains Microglial Metabolic Fitness in Alzheimer’s Disease
@@ -139,115 +155,101 @@ sources:
 solves:
 - P-trem2-maintains-microglial-metabolic-fitness-in-alzheime
 uses:
-- targeted_molecular_or_genetic_perturbation
+- phosphagen-phosphate-transfer-buffer
+- parallel-receptor-pathway-engagement
 breaks_obstacle:
-- upstream-signaling-ablation-compensatory-catabolic-runaway
+- metabolic-collapse-from-signaling-node-loss
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: e36aaa2e84c8
+  memory_snapshot_sha: 248e53d96471
   domain_engineer:
     role: eng-15
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 58.77
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 59.9
   clarity_editor:
     role: eng-08
-    exec_on: eng-11
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-13
+    exec_on: eng-12
     box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
-- **One-Sentence Insight:** TREM2 sustains microglial energetic and biosynthetic metabolism through mTOR signaling, and its loss in Alzheimer's disease triggers a catastrophic metabolic derailment that drives compensatory autophagy, microglial dysfunction, and plaque-adjacent neuronal dystrophy [s:002].
-- **The Trick:** Dietary cyclocreatine — a creatine analog that can be phosphorylated by creatine kinase to supply ATP independently of the TREM2–mTOR axis — bypasses the broken TREM2 signaling pathway, restores microglial clustering around plaques, and reduces plaque-associated neurite dystrophy in TREM2-deficient mice with amyloid-β pathology [s:002][s:032].
-- **Counterfactual:** Without TREM2, microglia are not simply "ignoring" plaque pathology; they are actively driven into a stressed metabolic state with dramatically reduced mTOR signaling, depleted ATP, and robust autophagic flux that ultimately cannot sustain cell viability, leading to increased caspase-3 activation and microglial death [s:031][s:030].
+- **One-Sentence Insight:** TREM2 sustains microglial metabolic fitness in Alzheimer's disease by driving mTOR-dependent anabolic and energetic metabolism, and bypassing this deficit with the creatine analog cyclocreatine restores microglial clustering around plaques and reduces neurite dystrophy in vivo [s:002][s:032].
+- **The Trick:** Rather than targeting amyloid-β directly, the authors identified that TREM2-deficient microglia are not simply "ignoring" plaques but are actively driven into a stressed metabolic state with defective mTOR signaling, compensatory autophagy, and ATP depletion—and that supplying ATP via cyclocreatine (a membrane-permeable creatine analog phosphorylated by creatine kinase) or engaging the parallel Dectin-1/Syk/PI3-K pathway can rescue the metabolic deficit [s:002][s:023][s:024].
+- **Counterfactual:** Without TREM2 signaling through DAP12 and DAP10 to activate PI3-K and mTOR, microglia cannot sustain glycolytic flux, biosynthetic intermediates, or ATP levels, leading to runaway autophagy, caspase-3-mediated apoptosis, and failure to cluster around plaques [s:004][s:011][s:013].
 
 ## 1. What Was the Problem?
-
-Alzheimer's disease risk is strongly associated with hypomorphic variants of TREM2, a surface receptor on microglia required for responses to neurodegeneration including proliferation, survival, clustering, and phagocytosis [s:002]. Rare variants at positions R47H and R62H of TREM2 increase the risk for sporadic AD and impair binding to phospholipid ligands [s:004]. TREM2 transmits intracellular signals through two adapters, DAP12 and DAP10, which recruit protein tyrosine kinase Syk and phosphatidylinositol 3-kinase (PI3-K), respectively [s:004]. The central puzzle was how TREM2 promotes such diverse microglial responses — proliferation, survival, clustering, and phagocytosis — given that the downstream signaling mechanism was unknown [s:002]. Without understanding this mechanism, therapeutic strategies to rescue TREM2-deficient microglia in AD could not be rationally designed [s:004].
+Alzheimer's disease risk is strongly associated with hypomorphic variants of TREM2, a surface receptor on microglia required for responses to neurodegeneration including proliferation, survival, clustering, and phagocytosis [s:002]. How TREM2 promotes such diverse responses was unknown [s:002]. Microglia in AD patients carrying TREM2 risk variants (R47H, R62H) and in TREM2-deficient mice with AD-like pathology (5XFAD background) contained abundant autophagic vesicles—multivesicular/multilamellar structures by TEM and large LC3+ puncta by confocal microscopy—that were largely absent in microglia from wild-type or single-knockout mice [s:005][s:008]. This observation was replicated in human post-mortem brain sections: dramatically more LC3+ microglia were found in R47H and R62H heterozygous AD patients compared to case-matched AD patients homozygous for the common TREM2 variant [s:008]. The elevated LC3II/LC3I ratio and reduced p62 protein (with unchanged p62 mRNA) confirmed that TREM2 deficiency results in bona fide autophagic flux, not a lysosomal degradation blockade [s:010].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-The prevailing paradigm held that TREM2-deficient microglia improperly remained in a homeostatic state during neurodegeneration rather than responding appropriately to pathology, a view supported by transcriptomic analysis [s:031]. This framing missed the critical biochemical and ultrastructural reality: TREM2-deficient microglia adopt a severely divergent cellular state with a dramatic loss of mTOR signaling and robust induction of autophagy [s:031]. Prior approaches focused on TREM2's role in phagocytosis and inflammatory signaling through Toll-like receptors and NOD-like receptors, which mediate a metabolic switch from fatty acid metabolism and oxidative phosphorylation to glycolysis [s:029]. However, TREM2 operates through a distinct mechanism — basic activation of mTOR signaling that supports long-term cell trophism, survival, growth, and proliferation, rather than drastic metabolic reprogramming [s:029]. The bottleneck was failing to recognize that TREM2 deficiency creates a bioenergetic crisis, not merely a signaling or activation deficit [s:031].
+The prevailing paradigm held that TREM2-deficient microglia simply "remain in a homeostatic state" during neurodegeneration rather than responding appropriately to pathology, a view supported by transcriptomic analyses [s:031]. This framing missed the biochemical reality: TREM2-deficient microglia are not passively quiescent but are actively driven into a severely divergent stressed state characterized by dramatic loss of mTOR signaling and robust induction of autophagy [s:031]. TREM2 transmits intracellular signals through two adapters—DAP12 (recruiting Syk) and DAP10 (recruiting PI3-K)—and PI3-K inhibition with wortmannin or LY294002 in wild-type BMDMs reduced mTOR phosphorylation to levels matching TREM2-deficient cells, confirming that TREM2 sustains mTOR activation through a PI3-K-dependent pathway [s:004][s:017]. Prior work had not connected this signaling deficit to the metabolic consequences—reduced glycolytic flux (lower ECAR), depleted ATP and phosphocreatine stores, decreased biosynthetic intermediates (nucleotides, UDP-glucose, CDP-ethanolamine), and impaired translation initiation and ribosomal gene expression—that collectively starve microglia of the energy and building blocks needed for proliferation, survival, and plaque-associated clustering [s:012][s:020][s:021].
 
 ## 3. What Solution Worked
-
-The team demonstrated that TREM2 deficiency derails mTOR pathway activation, anabolic and energetic metabolism in microglia, inducing compensatory autophagy in both mice and humans [s:012]. The rescue strategy exploited two parallel bypass routes: (1) Dectin-1, a surface receptor that triggers a signaling pathway similar to TREM2–DAP12 through Syk and PI3-K independent of DAP12, which curbed autophagy in CSF1-starved TREM2-deficient BMDMs to levels seen in WT BMDMs [s:024]; and (2) cyclocreatine, a creatine analog that passively crosses membranes, enters the brain, and upon phosphorylation by creatine kinase generates a long-acting phosphagen that sustains cellular ATP levels during increased energy demand [s:023][s:032]. Dietary cyclocreatine administered from 10 weeks to 8 months of age in 5XFAD Trem2−/− mice significantly reduced multivesicular/multilamellar autophagic structures, restored microglial clustering around plaques, and decreased plaque-associated neurite dystrophy [s:026][s:028].
+The authors identified two independent interventions that bypass TREM2's metabolic support role [s:002]. First, Dectin-1, a surface receptor that activates Syk and PI3-K signaling independent of DAP12, was engaged with depleted zymosan in TREM2-deficient BMDMs; this curbed autophagy to levels seen in wild-type cells under low CSF1, increased p62, and restored cellular ATP to wild-type levels [s:024]. Second, cyclocreatine—a creatine analog that passively crosses membranes and, upon phosphorylation by creatine kinase, generates a long-acting phosphagen sustaining ATP levels—in vitro improved ECAR, reduced autophagy, increased mTOR signaling, and improved cell viability in TREM2-deficient BMDMs [s:023]. Translation to vivo was achieved by supplementing drinking water of 10-week-old Trem2−/− 5XFAD mice with cyclocreatine (2.33 mg/ml, ~0.28 mg/g body weight/day) until 8 months of age [s:038]. This treatment significantly reduced multivesicular/multilamellar autophagic structures by TEM, decreased LC3+ puncta and cleaved caspase-3+ microglia, restored Spp1+ (osteopontin) microglial activation markers, restored microglial mTOR signaling ex vivo, and—most critically—significantly reduced plaque-associated neurite dystrophy as measured by APP deposition around plaques [s:026][s:027][s:028].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **TREM2 loss triggers autophagy in vivo:** Microglia from Trem2−/− 5XFAD mice contained abundant multivesicular/multilamellar structures suggestive of autophagosomes by TEM, and many large LC3+ puncta by confocal microscopy, which were largely absent in microglia from 5XFAD, Trem2−/−, or wild-type mice [s:008]. This was replicated in human post-mortem brain sections from R47H and R62H heterozygous AD patients [s:008].
-
-2. **Autophagy reflects defective mTOR signaling:** Immunoblotting of sorted microglia revealed decreased phosphorylation of 4EBP1 (mTORC1 effector), Akt (serine 473) and NDRG1 (mTORC2 effectors) in TREM2-deficient microglia, and reduced inhibitory phosphorylation of Ulk1 at serine 757, consistent with reduced mTOR activation and increased autophagy [s:011]. Impaired mTOR signaling was associated with increased AMPK activation [s:016].
-
-3. **Metabolic derailment confirmed by multi-omics:** Combined metabolomics and RNA-seq of TREM2-deficient BMDMs revealed marked decreases in nucleotide synthesis intermediates, glycolytic metabolites, and TCA cycle intermediates, alongside a decrease in ATP confirmed by luciferase assay and a lower extracellular acidification rate by Seahorse analysis [s:020][s:021].
-
-4. **PI3-K dependency established:** Inhibition of PI3-K with wortmannin or LY294002 caused a major reduction in phosphorylation of mTOR and its downstream targets in WT BMDMs, with residual phosphorylation similar to that seen in Trem2−/− BMDMs, confirming that TREM2 signals through PI3-K to sustain mTOR activation [s:017].
-
-5. **Cyclocreatine bypasses the TREM2–mTOR axis:** Cyclocreatine is phosphorylated by creatine kinase to generate a phosphagen that sustains ATP levels independently of TREM2-mTOR signaling; in vitro it improved ECAR, reduced autophagy, increased mTOR signaling, and improved cell viability in Trem2−/− BMDMs [s:023].
-
-6. **In vivo rescue confirmed:** Dietary cyclocreatine (approximately 0.28 mg/g body weight/day) in Trem2−/− 5XFAD mice restored Spp1+ microglia expression, restored microglial mTOR signaling, limited autophagy, and significantly reduced plaque-associated neurite dystrophy as measured by APP deposition around plaques [s:027][s:028][s:038].
+1. **TREM2 engagement → PI3-K → mTOR activation.** TREM2 signals through DAP10 to recruit PI3-K, which activates mTORC1 and mTORC2; in TREM2-deficient microglia, phosphorylation of 4EBP1 (mTORC1 effector), Akt serine 473, and NDRG1 (mTORC2 effectors) is decreased, while inhibitory phosphorylation of Ulk1 at serine 757 is reduced and activating phosphorylation at serine 317 is increased, unleashing autophagy [s:011][s:016].
+2. **mTOR failure → metabolic collapse.** TREM2-deficient microglia show decreased expression of translation initiation factors, ribosomal proteins, glucose transporters, glycolytic enzymes, and HIF1α; metabolomics reveals decreased glycolytic intermediates (glucose 6-phosphate, fructose bisphosphate), TCA cycle intermediates (citrate, succinate), and biosynthetic precursors (phosphoribosyl pyrophosphate, UDP-glucose, CDP-ethanolamine), alongside increased catabolic products (indolacetate, glycerol 3-phosphate) [s:012][s:020].
+3. **ATP depletion → compensatory autophagy and apoptosis.** Phosphocreatine and ATP stores are depleted in TREM2-deficient BMDMs under growth factor limitation; Seahorse analysis shows lower extracellular acidification rate (glycolytic flux) that widens as CSF1 is reduced; cleaved caspase-3 is much more abundant in microglia from Trem2−/− 5XFAD mice than in 5XFAD mice [s:021][s:013].
+4. **Cyclocreatine bypasses the TREM2-mTOR-ATP axis.** Cyclocreatine is passively transported across membranes, phosphorylated by creatine kinase to form a stable phosphagen, and sustains ATP levels independent of TREM2-mTOR signaling; in vitro this improves ECAR, reduces LC3II/LC3I ratio, and increases viability [s:023].
+5. **In vivo rescue of microglial function and neurite protection.** Dietary cyclocreatine in Trem2−/− 5XFAD mice reduces autophagic vesicles, decreases cleaved caspase-3+ microglia, restores Spp1+ microglial activation, and significantly reduces plaque-associated neurite dystrophy (APP deposition around plaques), though overall plaque accumulation is not moderated at the time point analyzed [s:026][s:027][s:028].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-The core mechanistic identity is the TREM2 → DAP12/DAP10 → PI3-K → mTOR signaling cascade that sustains ATP production and suppresses autophagy. When TREM2 is lost, mTOR activation drops, Ulk1 loses inhibitory phosphorylation at Ser757, autophagy increases, and ATP depletes. Cyclocreatine bypasses this by providing an alternative ATP source via creatine kinase phosphorylation. We model this as a simple binary signaling gate: TREM2 presence gates PI3-K activity, which gates mTOR activity, which gates ATP maintenance and autophagy suppression. [d:toy_check]
+The core metabolic identity here is the ATP regeneration equilibrium catalyzed by creatine kinase: PCr + ADP ⇌ Cr + ATP [d:toy_check]. In TREM2-deficient microglia, ATP is depleted because mTOR-dependent glycolysis is impaired. Cyclocreatine (CCr) enters cells, is phosphorylated by creatine kinase to form phosphocyclocreatine (PCCr), and then donates its phosphate to ADP to regenerate ATP. We can model a simplified steady-state where the ATP pool is maintained by a balance of glycolytic production and consumption, with or without the phosphagen buffer. Below is a deterministic numpy check verifying that adding a phosphagen buffer (cyclocreatine pathway) increases the steady-state ATP fraction relative to glycolysis alone, mirroring the experimental rescue [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Binary signaling gate model: TREM2 -> PI3K -> mTOR -> ATP / autophagy
-# 1 = active, 0 = inactive
-trem2_wt = np.array([1])       # TREM2 present (WT)
-trem2_ko = np.array([0])       # TREM2 absent (knockout)
+# Simplified ATP balance model:
+# dATP/dt = glycolysis_rate - consumption_rate + phosphagen_kinase_rate
+# At steady state, dATP/dt = 0
 
-# PI3-K activation depends on TREM2 (via DAP10 adapter)
-pi3k_wt = trem2_wt * 1         # PI3-K active
-pi3k_ko = trem2_ko * 1         # PI3-K inactive
+# Parameters (arbitrary but fixed units)
+glycolysis_rate_wt = 10.0        # WT glycolytic ATP production
+glycolysis_rate_trem2_ko = 3.0   # TREM2-deficient: reduced glycolysis (cf. ECAR data [s:021])
+consumption_rate = 8.0           # constant ATP consumption
+phosphagen_kinase_capacity = 6.0 # max CCr-driven ATP regeneration
 
-# mTOR activation depends on PI3-K
-mtor_wt = pi3k_wt * 1          # mTOR active
-mtor_ko = pi3k_ko * 1          # mTOR inactive
+# Without cyclocreatine, TREM2-KO steady state:
+# glycolysis_rate_trem2_ko < consumption_rate → ATP deficit
+atp_deficit_no_ccr = consumption_rate - glycolysis_rate_trem2_ko  # = 5.0 (deficit)
+assert atp_deficit_no_ccr > 0, "TREM2-KO should have ATP deficit without buffer"
 
-# ATP maintenance: mTOR active -> ATP sustained (1); mTOR inactive -> ATP depleted (0)
-atp_wt = mtor_wt * 1           # ATP maintained
-atp_ko = mtor_ko * 1           # ATP depleted
+# With cyclocreatine phosphagen buffer:
+# effective ATP supply = glycolysis + min(phosphagen_capacity, deficit)
+atp_supply_with_ccr = glycolysis_rate_trem2_ko + min(phosphagen_kinase_capacity, atp_deficit_no_ccr)
+atp_balance_with_ccr = atp_supply_with_ccr - consumption_rate  # = 3 + 5 - 8 = 0
 
-# Autophagy: mTOR active -> suppressed (0); mTOR inactive -> elevated (1)
-autophagy_wt = 1 - mtor_wt     # autophagy suppressed
-autophagy_ko = 1 - mtor_ko     # autophagy elevated
+assert atp_balance_with_ccr == 0.0, "Cyclocreatine buffer should restore ATP balance"
 
-# Cyclocreatine bypass: provides ATP independent of mTOR
-cyclo_atp = 1                   # cyclocreatine supplies ATP regardless of mTOR
+# WT baseline (no buffer needed)
+atp_balance_wt = glycolysis_rate_wt - consumption_rate  # = 2.0 surplus
+assert atp_balance_wt > 0, "WT should have ATP surplus"
 
-# Verify: WT maintains ATP, KO loses ATP, cyclocreatine rescues ATP
-assert atp_wt == 1, "WT should maintain ATP"
-assert atp_ko == 0, "TREM2-KO should lose ATP via mTOR failure"
-assert autophagy_wt == 0, "WT should suppress autophagy"
-assert autophagy_ko == 1, "TREM2-KO should have elevated autophagy"
-assert cyclo_atp == 1, "Cyclocreatine should supply ATP independent of mTOR"
+# Verify: cyclocreatine closes the gap exactly
+assert atp_supply_with_ccr == consumption_rate, "Supply must meet demand with CCr"
 ```
 
 ## 6. Verification & Where It Breaks
-
-The evidence spans multiple levels of biological organization: ultrastructural (TEM showing autophagic vesicles), biochemical (LC3II/LC3I ratios, p62 protein levels, phospho-4EBP1, phospho-Akt Ser473, phospho-NDRG1, phospho-Ulk1 Ser757), metabolic (metabolomics showing decreased nucleotide, glycolytic, and TCA intermediates; Seahorse ECAR measurements), transcriptomic (RNA-seq showing decreased translation initiation factors, ribosomal proteins, glucose transporters, glycolytic enzymes, and HIF1α), and in vivo functional (cleaved caspase-3+ microglia, Spp1+ microglia, plaque density, neurite dystrophy) [s:010][s:012][s:020][s:021][s:027][s:028]. The PI3-K dependency was confirmed pharmacologically with wortmannin and LY294002 [s:017]. However, cyclocreatine treatment was not sufficient to reduce overall Aβ plaque accumulation, which may depend on the time point chosen for analysis and/or cyclocreatine dosage and duration of treatment [s:032]. Plaque shape complexity was not significantly altered by cyclocreatine treatment [s:028]. The model also does not address whether cyclocreatine impacts proteolytic shedding of TREM2 from microglia, which releases soluble TREM2 with potential pro-survival functions [s:033]. The rescue of microglial viability and clustering is partial — some autophagy and viability parameters were ameliorated while others were not fully restored [s:026].
+The key evidence chain is anchored across multiple orthogonal readouts: TEM ultrastructure (multivesicular/multilamellar autophagic vesicles), confocal LC3+ puncta quantification, biochemical LC3II/LC3I ratios, p62 protein turnover, mTOR effector phosphorylation (4EBP1, Akt S473, NDRG1), Ulk1 phosphorylation states, Seahorse ECAR measurements, luciferase-based ATP assays, and mass spectrometry metabolomics—all converging on the same conclusion that TREM2 deficiency derails mTOR-dependent metabolism [s:008][s:010][s:011][s:012][s:020][s:021]. The in vivo cyclocreatine rescue is validated by reduced autophagic vesicles, restored Spp1+ microglial activation, restored mTOR signaling ex vivo, and reduced neurite dystrophy [s:026][s:027][s:028]. However, cyclocreatine treatment did not reduce overall Aβ plaque accumulation at the 8-month time point, and plaque shape complexity was not significantly altered [s:028]. The authors note this may depend on the time point chosen and/or cyclocreatine dosage and duration [s:032]. Additionally, the study does not address whether cyclocreatine impacts proteolytic shedding of TREM2 (release of soluble TREM2 with potential pro-survival functions), which remains an open question [s:033]. The Dectin-1 rescue was demonstrated only in vitro in BMDMs, not in vivo in AD mice [s:024].
