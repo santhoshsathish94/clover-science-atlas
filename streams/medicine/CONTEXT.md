@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:04 UTC] `PMC-7095418` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:04 UTC] `PMC-6227754` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is a large-scale systematic estimation exercise (GBD 2017) that compiles incidence, prevalence, and YLD estimates for 354 disease
 - [2026-12-08 22:08 UTC] `PMC-5062054` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 22:09 UTC] `PMC-6323986` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:41 UTC] `PMC-6322506` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): This paper is a consensus/position statement that revises the definition, diagnostic criteria, and clinical algorithm for sarcopenia. It doe
 - [2026-12-09 01:42 UTC] `PMC-3312024` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a consensus diagnostic-guidelines revision (NINCDS-ADRDA → NIA-AA 2011 criteria). It does not solve a specific scientific probl
 - [2026-12-09 01:42 UTC] `PMC-7719906` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a consensus-based public-health guideline document, not a solved problem, discovery, mechanism, or method. Spans s:001–s:007 de
+- [2026-12-09 01:43 UTC] `PMC-4968574` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
