@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2035607724",
+  "md_path": "streams/physics/solved/2004-high-quality-electron-beams-from-a-laser-wakefield-accelerator-using-w2035607724.md",
+  "md_sha256": "fedf6ef5c36560c9aa3dfa8295dace4d80b18f51ba53f2d4c6eaf854bb21905e",
+  "source_sha256": "6693a037a3a55e41f32cf9980aa5db6457e80642aefee1ec61186f7ea90a9421",
+  "canonical_title": "High-quality electron beams from a laser wakefield accelerator using plasma-channel guiding",
+  "canonical_year": 2004,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:45:43.008125+00:00"
+}
