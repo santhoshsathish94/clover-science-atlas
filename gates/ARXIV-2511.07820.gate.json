@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2511.07820",
   "md_path": "streams/computer-science/solved/2026-sonic-supersizing-motion-tracking-for-natural-humanoid-whole-body-co-arxiv-2511.07820.md",
-  "md_sha256": "a5f8eef6c903f4e1eaccfff9e34b965e13b7f5306da4db0629caa8bd772e761a",
+  "md_sha256": "421e8cdcec6470914e0ce9e58ec2846ffdfa7dd00cbb2a722fb5f441df2c61fb",
   "source_sha256": "1d0d04428693536c2155b8f0659bfe411e5a4539dfea2d04f7b14e00e76c853a",
   "canonical_title": "SONIC: Supersizing motion tracking for natural humanoid whole-body control",
   "canonical_year": 2026,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:28:57.871657+00:00"
+  "verified_at": "2026-12-09T06:13:19.809524+00:00"
 }
