@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1005.2908",
+  "md_path": "streams/ai-solved-science/solved/2010-engineering-optimisation-by-cuckoo-search-arxiv-1005.2908.md",
+  "md_sha256": "9e193970309ba7ccb4ae99b9437f29c4bc29cbe5542356168ee950c38e753425",
+  "source_sha256": "2b6afd1378377c1f55f9cc6774e873a8ed3470e31b1726f2b81ad6db8a267a09",
+  "canonical_title": "Engineering optimisation by cuckoo search",
+  "canonical_year": 2010,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:56:56.854843+00:00"
+}
