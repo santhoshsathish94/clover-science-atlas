@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2149196700",
+  "md_path": "streams/mathematics/solved/1996-smoothness-semi-stability-and-alterations-w2149196700.md",
+  "md_sha256": "c149f1602bf5195f793870a35b2bb5c4194d2f7b933c8b3fd89518e323bb18e5",
+  "source_sha256": "7aee8a03317b5655d34bbea061c8bd0bb7c522a85414433cb0bee684bcec9283",
+  "canonical_title": "Smoothness, semi-stability and alterations",
+  "canonical_year": 1996,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:42:00.558085+00:00"
+}
