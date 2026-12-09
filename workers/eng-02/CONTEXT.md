@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:53 UTC] `ARXIV-1708.05866` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("A Brief Survey of Deep Reinforcement Learning").
 It reviews and synthesises existing DRL methods (DQN, TR
 - [2026-12-09 02:53 UTC] `W2936503027` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("The purpose of this study is to examine existing deep learning techniques for addressing class imbalanced
 - [2026-12-09 02:53 UTC] `ARXIV-1710.05381` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a systematic empirical comparison (benchmark study) of existing class-imbalance methods (oversampling, undersampling, two-phase
@@ -27,3 +26,4 @@ It reviews and synthesises existing DRL methods (DQN, TR
 - [2026-12-09 02:59 UTC] `PMC-8287113` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey of text data augmentation techniques, not a presentation of a single solved problem, novel mechanism, or im
 - [2026-12-09 02:59 UTC] `PMC-11485232` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:01 UTC] `ARXIV-1804.05271` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:01 UTC] `W2150102617` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper introduces RCV1, a new benchmark dataset of over 800,000 manually categorized newswire stories for text categorization research. S
