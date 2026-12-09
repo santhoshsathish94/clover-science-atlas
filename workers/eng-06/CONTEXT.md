@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:01 UTC] `ARXIV-1512.03007` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an overview/survey of signal processing techniques for mmWave MIMO systems. Span s:002 states "This article provides
 - [2026-12-09 03:04 UTC] `PMC-3760275` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:04 UTC] `ARXIV-2507.17294` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:04 UTC] `ARXIV-2504.19091` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly titled "A Tutorial on MIMO-OFDM ISAC" and its spans confirm it is a survey/tutorial. Span s:003 introduces ISAC as a
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 03:09 UTC] `ARXIV-1409.7395` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:09 UTC] `ARXIV-1903.05289` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a tutorial overview of the recent advances in UAV communications" (s:002). The opening spans cove
 - [2026-12-09 03:10 UTC] `ARXIV-1301.3592` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:10 UTC] `W2069957152` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an overview and analysis of existing environmental building assessment methods (BREEAM, etc.), examining their characteristics

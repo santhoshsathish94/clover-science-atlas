@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:04 UTC] `PMC-5532074` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a meta-analytic synthesis that estimates effect sizes (OR, d) for gender differences in depression across nations and the lifes
 - [2026-12-09 03:04 UTC] `PMC-2944770` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports null results from a randomized controlled trial (PLCO) on prostate-cancer screening mortality. It does not introduce a new
 - [2026-12-09 03:04 UTC] `PMC-5687509` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive genomic characterization of 412 muscle-invasive bladder cancers using multiple TCGA platforms. It rep
 - [2026-12-09 03:04 UTC] `PMC-7477893` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a consensus-based clinical practice guideline update (AASLD). It synthesizes existing evidence into risk-factor screening reco
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:09 UTC] `PMC-6112576` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is an international consensus guideline (166 recommendations and practice points) compiled from systematic reviews, expert panels
 - [2026-12-09 03:10 UTC] `PMC-4424520` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper applies a simple proportional assumption (50% female-only, 20–30% male-only, 20–30% combined) to estimate regional male-infertilit
 - [2026-12-09 03:10 UTC] `PMC-3182531` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
+- [2026-12-09 03:10 UTC] `PMC-3525527` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale systematic analysis / prevalence estimation study. It applies a Bayesian hierarchical model to 277 surveys to pro

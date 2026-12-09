@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1908.07919",
+  "md_path": "streams/computer-science/solved/2020-deep-high-resolution-representation-learning-for-visual-recognition-arxiv-1908.07919.md",
+  "md_sha256": "95a6f49eedf04edf33cf4dd83cd6dff7f73e0aaf520938d3a5d6983a500efb01",
+  "source_sha256": "de15b193bcb5c533f47fa705450609b2e55f59bc7844f94eef629741ef9c1138",
+  "canonical_title": "Deep High-Resolution Representation Learning for Visual Recognition",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:10:55.972593+00:00"
+}
