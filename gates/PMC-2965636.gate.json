@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2965636",
+  "md_path": "streams/materials/solved/2010-high-speed-graphene-transistors-with-a-self-aligned-nanowire-gate-pmc-2965636.md",
+  "md_sha256": "29de986cb04280b1130a31bc6b4d4c8fc3377b93254b991b52f566963631029f",
+  "source_sha256": "edbee1551649222c44834c1916788953225061025c1d8dfbee19f7c215b81613",
+  "canonical_title": "High-speed graphene transistors with a self-aligned nanowire gate",
+  "canonical_year": 2010,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:48:28.358588+00:00"
+}
