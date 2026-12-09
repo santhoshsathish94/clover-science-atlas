@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7357299",
+  "md_path": "streams/computer-science/solved/2019-unet-redesigning-skip-connections-to-exploit-multiscale-features-in-pmc-7357299.md",
+  "md_sha256": "5d6e04f264700812d2eb9bd5d04c4a7df76c229062a06f661467a31804cea334",
+  "source_sha256": "55539b5706486524068da44725d2653ccbc11c9362869a6402137c57fee03453",
+  "canonical_title": "UNet++: Redesigning Skip Connections to Exploit Multiscale Features in Image Segmentation",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:20:32.909357+00:00"
+}
