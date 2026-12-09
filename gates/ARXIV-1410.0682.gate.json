@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1410.0682",
+  "md_path": "streams/physics/solved/2014-observation-of-majorana-fermions-in-ferromagnetic-atomic-chains-on-a-arxiv-1410.0682.md",
+  "md_sha256": "08df038607e93689faad9bc29ec2e52d5abc6dbe54fb47de31a795bd472fc355",
+  "source_sha256": "2f7478f7b1dc0786c5a63d6712394ba75c52948aaeb3fff1e4bf2baec2a3d389",
+  "canonical_title": "Observation of Majorana fermions in ferromagnetic atomic chains on a superconductor",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:02:54.702930+00:00"
+}
