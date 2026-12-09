@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5996391",
+  "md_path": "streams/medicine/solved/2018-tisagenlecleucel-in-children-and-young-adults-with-b-cell-lymphoblas-pmc-5996391.md",
+  "md_sha256": "5621484d9099a29a266133e9cfaa338484f9becf504b0033a75aeec1dec23870",
+  "source_sha256": "ad213f999f2f76bb371d9ecfa0492758020026cf871e94eb43f997b090b8bb6b",
+  "canonical_title": "Tisagenlecleucel in Children and Young Adults with B-Cell Lymphoblastic Leukemia",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:52:29.815859+00:00"
+}

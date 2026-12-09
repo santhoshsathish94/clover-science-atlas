@@ -5,9 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:33 UTC] `ARXIV-2006.11161` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 40, in <module>\nAssertionError: Back-projection should reduce MSE: refined=4.25, naive=4.25'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 00:40 UTC] `ARXIV-2011.08671` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 00:42 UTC] `ARXIV-2011.05007` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 00:47 UTC] `ARXIV-2012.07279` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 00:52 UTC] `ARXIV-1910.09260` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:57 UTC] `ARXIV-1911.08362` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
@@ -19,3 +16,6 @@
 - [2026-12-09 01:36 UTC] `ARXIV-2104.09864` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 01:50 UTC] `W2118020653` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This survey discusses the main approaches to text categorization that fall within the machine learning pa
 - [2026-12-09 01:51 UTC] `W2152761983` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an empirical comparison of existing voting classification algorithms (Bagging, AdaBoost, Arc-x4, Arcing-Consensus) applied to d
+- [2026-12-09 01:52 UTC] `ARXIV-1606.03490` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a critical survey and position piece that taxonomizes the diverse and often discordant motivations for model interpretability a
+- [2026-12-09 01:52 UTC] `ARXIV-1503.04069` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale empirical comparison of eight existing LSTM variants against the vanilla LSTM across three benchmark tasks, using
+- [2026-12-09 01:52 UTC] `W1662133657` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This paper surveys the use of VSMs for semantic processing of text" [s:001]; "our goal in writing this pa
