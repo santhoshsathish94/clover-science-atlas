@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:19 UTC] `ARXIV-1507.01603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:19 UTC] `ARXIV-2507.06286` (`rejected_triage`): eng-11 rejected (SURVEY): The document is explicitly a review paper ("We introduce and review a new complexity measure…", s:002; "In this review we give a unified per
 - [2026-12-09 03:20 UTC] `ARXIV-1007.0016` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:21 UTC] `W1994671833` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:32 UTC] `ARXIV-1505.01385` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a colloquium/review article surveying existing proposals for defining and quantifying non-Markovianity in open quant
 - [2026-12-09 03:32 UTC] `W2073732631` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("the author provides a unified description of the properties of the superconductor-ferromagnet het
 - [2026-12-09 03:34 UTC] `ARXIV-2001.04536` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
+- [2026-12-09 03:35 UTC] `ARXIV-1308.6253` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("This review outlines the main theoretical and experimental aspects of quantum simulation", s:001). It sur
