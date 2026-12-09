@@ -87,21 +87,24 @@ def build_shared_engineer_pack(query: str, stream: str, source_kind: str, exclud
     canon_uses, canon_obs, gold_py, macro_refuted_warn = [], [], "", ""
     with PG.ro_conn() as conn:
         cur = conn.cursor()
-        cur.execute("""
-            SELECT e.dst, COUNT(*) AS cnt FROM edges e
-            JOIN nodes n ON n.id = e.src
-            WHERE e.rel = 'USES' AND n.streams_json LIKE %s
-            GROUP BY e.dst HAVING COUNT(*) >= 2 ORDER BY cnt DESC LIMIT 8
-        """, (f'%"{stream}"%',))
-        canon_uses = [r[0][2:] for r in cur.fetchall() if r[0][2:] not in _OP_CLASS_SLUGS]
-
-        cur.execute("""
-            SELECT e.dst, COUNT(*) AS cnt FROM edges e
-            JOIN nodes n ON n.id = e.src
-            WHERE e.rel = 'BREAKS_OBSTACLE' AND n.streams_json LIKE %s
-            GROUP BY e.dst HAVING COUNT(*) >= 2 ORDER BY cnt DESC LIMIT 6
-        """, (f'%"{stream}"%',))
-        canon_obs = [r[0][2:] for r in cur.fetchall()]
+        hit_ids = [str(h["id"]) for h in (rec.get("hits") or [])]
+        q_toks = {w for w in re.findall(r"[a-z]{5,}", (query or "").lower())}
+        if hit_ids:
+            cur.execute("""
+                SELECT e.dst, COUNT(*) AS cnt FROM edges e
+                WHERE e.rel = 'USES' AND e.src = ANY(%s)
+                GROUP BY e.dst ORDER BY cnt DESC LIMIT 8
+            """, (hit_ids,))
+            canon_uses = [
+                r[0][2:] for r in cur.fetchall()
+                if r[0][2:] not in _OP_CLASS_SLUGS and (set(r[0][2:].split("-")) & q_toks)
+            ]
+            cur.execute("""
+                SELECT e.dst, COUNT(*) AS cnt FROM edges e
+                WHERE e.rel = 'BREAKS_OBSTACLE' AND e.src = ANY(%s)
+                GROUP BY e.dst ORDER BY cnt DESC LIMIT 6
+            """, (hit_ids,))
+            canon_obs = [r[0][2:] for r in cur.fetchall() if (set(r[0][2:].split("-")) & q_toks)]
 
         # Macro refuted conflation warning (prevents surface-keyword operator conflation!)
         cur.execute("""
