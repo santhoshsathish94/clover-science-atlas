@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4560617",
+  "md_path": "streams/chemistry/solved/2015-alcohols-as-alkylating-agents-in-heteroarene-c-h-functionalization-pmc-4560617.md",
+  "md_sha256": "4c2b9f705236da2a8a87e99b0751156edbf393706018b2b775161b8094b85559",
+  "source_sha256": "c0b104da25a06a8de5db8026e7113718482195d7299cbf75ef506df08e6f45c7",
+  "canonical_title": "Alcohols as alkylating agents in heteroarene C\u2013H functionalization",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:21:36.022296+00:00"
+}
