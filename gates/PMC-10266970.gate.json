@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10266970",
+  "md_path": "streams/physics/solved/2023-evidence-for-the-utility-of-quantum-computing-before-fault-tolerance-pmc-10266970.md",
+  "md_sha256": "f2dffeaecce99b5ec0bf3e6f5c36d3f09133f924ea30e2358c9d769327ee4bf7",
+  "source_sha256": "42327ef77ded32c9042ecee9d1a89e5b2e8de92b89d71796ef642f52e77c0e43",
+  "canonical_title": "Evidence for the utility of quantum computing before fault tolerance",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:16:41.784897+00:00"
+}
