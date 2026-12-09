@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4632578",
+  "md_path": "streams/earth-climate/solved/2015-mifish-a-set-of-universal-pcr-primers-for-metabarcoding-environmenta-pmc-4632578.md",
+  "md_sha256": "3cce0eee29b7d210032903f551e86d9ffdae5d3f9159162ce76aab54468132df",
+  "source_sha256": "53d4c02db3b35cb1bb80a1e5fe9ddd6552bf4cc8cd94ab4224991c524e4bc1a2",
+  "canonical_title": "MiFish, a set of universal PCR primers for metabarcoding environmental DNA from fishes: detection of more than 230 subtropical marine species",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:30:40.972372+00:00"
+}
