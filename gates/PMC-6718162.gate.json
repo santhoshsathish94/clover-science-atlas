@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6718162",
+  "md_path": "streams/medicine/solved/2018-pan-tumor-genomic-biomarkers-for-pd-1-checkpoint-blockade-based-immu-pmc-6718162.md",
+  "md_sha256": "eeae59f96738355c55eedc574e9125bff0b3ce56c0912ff24fe17492f28c433c",
+  "source_sha256": "766d8d0dbc61faf386be0301f6f8527f07cd3ee7c37fb37c31dfe52d38099eb1",
+  "canonical_title": "Pan-tumor genomic biomarkers for PD-1 checkpoint blockade\u2013based immunotherapy",
+  "canonical_year": 2018,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:51:16.450593+00:00"
+}
