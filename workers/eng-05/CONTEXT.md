@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:22 UTC] `PMC-5988827` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:22 UTC] `PMC-3338005` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.30'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:26 UTC] `ARXIV-0912.5485` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:26 UTC] `W2119882629` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=dimensional_confinement)
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 02:39 UTC] `ARXIV-1901.03520` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:40 UTC] `W4310135808` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=equivariant_message_passing)
 - [2026-12-09 02:42 UTC] `W2748717829` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
+- [2026-12-09 02:44 UTC] `PMC-4109013` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 13, in <module>\nAssertionError: Mismatch: 0.1550 vs 11759.2593'] — avoid ungrounded glosses/untagged lines!

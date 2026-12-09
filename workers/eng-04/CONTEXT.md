@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:18 UTC] `PMC-6315036` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
-- [2026-12-09 02:18 UTC] `PMC-3429598` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:18 UTC] `W2037246595` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:23 UTC] `ARXIV-1605.08829` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:25 UTC] `PMC-11864966` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
@@ -27,3 +25,5 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 02:41 UTC] `W2039609754` (`trusted`): passed 4-Pillar Gate (rev=1, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:43 UTC] `ARXIV-1010.5788` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:43 UTC] `W2131279590` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("In this paper we review in detail a number of approaches…", s:001). The table of contents (s:002,
+- [2026-12-09 02:43 UTC] `W2131939969` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly titled "an experimental survey" and its abstract states "We present an experimental review of the nature of the pseu
+- [2026-12-09 02:44 UTC] `ARXIV-1207.2929` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this review we summarize theoretical progress…", s:001) that integrates and contrasts existing approac
