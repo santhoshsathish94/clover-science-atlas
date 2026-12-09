@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1212.4783",
+  "md_path": "streams/physics/solved/2013-hofstadter-s-butterfly-and-the-fractal-quantum-hall-effect-in-moir-s-arxiv-1212.4783.md",
+  "md_sha256": "7b77c18d930a1093675834f19b655b4d977e60dc58ff93150306b3dd0c3a89bd",
+  "source_sha256": "4063094431586ebeb5a2afbd1e605099ed88c87a827fdc0002908fce0456d5f8",
+  "canonical_title": "Hofstadter\u2019s butterfly and the fractal quantum Hall effect in moir\u00e9 superlattices",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:13:03.100766+00:00"
+}
