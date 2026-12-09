@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2848443",
+  "md_path": "streams/neuroscience/solved/2010-functional-anatomic-fractionation-of-the-brain-s-default-network-pmc-2848443.md",
+  "md_sha256": "e3af2b2a5ebcedd59895d94169ce8b3d81de5744d0d1e385607ad6358a9b0c37",
+  "source_sha256": "b749c6af599a6334fe9307cad6493991e634bb321174456324d0ea8c64e415f1",
+  "canonical_title": "Functional-Anatomic Fractionation of the Brain's Default Network",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:09:53.112531+00:00"
+}
