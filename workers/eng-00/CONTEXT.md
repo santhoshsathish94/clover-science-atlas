@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract exact mathematical problem, why prior proof methods hit a wall, the key proof/construction trick, a tiny numeric/toy walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:38 UTC] `ARXIV-2203.13902` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:43 UTC] `ARXIV-1103.2877` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:54 UTC] `ARXIV-1107.5428` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:55 UTC] `ARXIV-1112.4015` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 33, in <module>\nAssertionError: E_2(tau) should have nonzero imaginary part for generic tau'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - [2026-12-09 00:41 UTC] `ARXIV-2107.05292` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 00:46 UTC] `ARXIV-2106.03319` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
 - [2026-12-09 00:51 UTC] `ARXIV-1904.08287` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
+- [2026-12-09 00:57 UTC] `ARXIV-1909.08568` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
