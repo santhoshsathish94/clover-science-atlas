@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1491619236",
+  "md_path": "streams/earth-climate/solved/1968-a-practical-hand-book-of-seawater-analysis-w1491619236.md",
+  "md_sha256": "6a25c13252fb64970af5b887d5876139d963f08a7b213c85d25f7967585c3eec",
+  "source_sha256": "9bdc98a2c06f072f62018e84d4abcd8735323d3d7bfefd36ff80eeac3dc3b70d",
+  "canonical_title": "A practical hand-book of seawater analysis",
+  "canonical_year": 1968,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:55:20.612829+00:00"
+}
