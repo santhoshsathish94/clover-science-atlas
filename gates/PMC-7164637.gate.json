@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7164637",
+  "md_path": "streams/medicine/solved/2020-cryo-em-structure-of-the-2019-ncov-spike-in-the-prefusion-conformati-pmc-7164637.md",
+  "md_sha256": "20338cf94291be7166be6e8d490bc1c91447e7772d34e236cb6a71044ea4d01f",
+  "source_sha256": "36b23ecdde1f3697e9270cf207e3664f784d7441843130b3ae7f2118fcb11182",
+  "canonical_title": "Cryo-EM structure of the 2019-nCoV spike in the prefusion conformation",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:02:15.593439+00:00"
+}
