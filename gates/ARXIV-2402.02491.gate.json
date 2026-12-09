@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2402.02491",
+  "md_path": "streams/computer-science/solved/2025-vm-unet-vision-mamba-unet-for-medical-image-segmentation-arxiv-2402.02491.md",
+  "md_sha256": "10d4f8cc3225e18354f0bd117ea1fd5b73424bb3fcc4450440b4d8bf33f9b022",
+  "source_sha256": "e787b4493b5f4a33b48df9a243defe5e8b2caf87b62d4a3b3f33e9a462404231",
+  "canonical_title": "VM-UNet: Vision Mamba UNet for Medical Image Segmentation",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:56:42.480661+00:00"
+}
