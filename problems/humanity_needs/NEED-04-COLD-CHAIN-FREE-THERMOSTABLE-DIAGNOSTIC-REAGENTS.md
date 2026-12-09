@@ -6,7 +6,7 @@ epistemic_status: computationally_screened
 epistemic_ladder: open_investigation -> computationally_screened -> experimentally_supported -> solved
 streams: ["medicine", "chemistry", "biology-genetics", "materials"]
 exact_verifier_bridge: "Arrhenius / Williams-Landel-Ferry Tg glass-transition kinetics screen"
-updated_utc: "2026-12-09T12:46:41Z"
+updated_utc: "2026-12-09T12:49:45Z"
 ---
 
 # Ambient-Stable (40 °C) Lyophilized / Sugar-Glass Reagents Eliminating -20 °C Cold Chains
