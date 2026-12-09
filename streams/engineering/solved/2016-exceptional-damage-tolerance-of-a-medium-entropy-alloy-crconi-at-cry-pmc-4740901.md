@@ -12,149 +12,122 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 785bfb97e836521f699ea3c7358f24d9910cb00d181042408639dbb275a404f2
-one_sentence_insight: Removing manganese from a five-component high-entropy alloy to form ternary CrCoNi
-  enables nano-twinning that boosts strength, ductility, and toughness simultaneously at cryogenic temperatures.
-the_trick: Eliminating Mn and Fe from the five-component CrMnFeCoNi alloy removes Mn-rich oxide inclusions
-  that act as void-initiation sites during fracture, dramatically reducing the number of crack-nucleation
-  points. The simpler ternary composition also lowers the stacking-fault energy barrier enough that deformation
-  nano-twinning activates at cryogenic temperatures, providing a sustained source of strain hardening
-  (n ≈ 0.4) that delays necking and allows failure strains up to 90% even as strength rises above 1.3
-  GPa.
-counterfactual: Without progressive nano-twinning activation at low temperatures, the alloy would rely
-  solely on dislocation slip and solid-solution hardening, causing plastic instability (necking) to set
-  in much earlier and collapsing both ductility and fracture toughness. Reintroducing Mn would restore
-  the dense oxide-inclusion population, re-opening void-nucleation pathways that cut work of fracture
-  by roughly 30–50%.
+one_sentence_insight: Removing manganese from the Cantor alloy to form equiatomic CrCoNi triggers nano-twinning
+  that sustains strain hardening, enabling 275 MPa·m^½ toughness at 77 K.
+the_trick: Drop manganese from the five-component Cantor alloy to eliminate Mn-rich oxide inclusions that
+  act as void-initiation sites during fracture. The resulting equiatomic ternary CrCoNi alloy deforms
+  by nano-twinning at cryogenic temperatures, which provides a continuous strain-hardening reservoir (exponent
+  n ≈ 0.4) that postpones necking and allows failure strains up to 90%.
+counterfactual: Without the steady strain hardening supplied by nano-twinning, the alloy would undergo
+  plastic instability (necking) at much lower strains, capping ductility and fracture toughness far below
+  the observed values. Retaining manganese would reintroduce brittle oxide inclusions that nucleate microvoids,
+  prematurely limiting the work of fracture.
 enabling_conditions:
-- Equiatomic ternary composition (CrCoNi) that crystallizes as a single-phase fcc solid solution confirmed
-  by XRD, BSE, and EBSD
-- Absence of Mn, which eliminates Mn-rich oxide inclusions that nucleate voids during fracture
-- Cryogenic temperatures low enough to activate deformation nano-twinning alongside dislocation glide
-  on {111} planes
-- Arc-melting under argon with >99.9% pure elements to minimize residual oxide chemistry
-- Annealing at 800 °C for 1 h to achieve fully recrystallized equiaxed grain microstructure
+- Equiatomic CrCoNi composition forming a stable single-phase face-centred cubic solid solution
+- Cryogenic temperature (77 K) low enough to activate deformation nano-twinning as a secondary mechanism
+  alongside dislocation slip
+- Removal of manganese to suppress Mn-rich and Cr-rich oxide inclusion formation
+- Arc-melting, drop-casting, and cold-forging processing to produce equiaxed-grain sheets
 problem_structure:
-  objects: Equiatomic multi-component alloy systems (CrMnFeCoNi five-component vs. CrCoNi three-component),
-    their grain-scale microstructures (equiaxed fcc grains 5–50 μm), dislocation substructures, nano-twin
-    lamellae, oxide inclusion populations, and compact-tension C(T) fracture specimens tested across 293–77
-    K.
-  unknown: The optimal elemental composition and resulting microstructure that simultaneously maximizes
-    yield strength, uniform elongation (strain to failure), strain-hardening exponent n, and plane-strain
-    fracture toughness K_JIc at cryogenic temperatures while maintaining a single-phase fcc solid solution.
-  constraints: Single-phase fcc crystal structure must be preserved (no intermetallic precipitation).
-    Configurational entropy alone does not guarantee single-phase solidification—equiatomic composition
-    maximizes entropy but does not necessarily minimize total Gibbs free energy. Grain size non-uniformity
-    (5–50 μm) from the processing route limits achievable yield strength. ASTM E1820 validity requires
-    B, b₀ > 10 J_Q / σ₀ for J-field dominance and plane-strain conditions.
-  objective: Maximize the simultaneous product of strength (σ_UTS), ductility (ε_f), and fracture toughness
-    (K_JIc) at 77 K, subject to single-phase fcc stability and ductile (microvoid-coalescence) fracture
-    mode.
-  regime: Cryogenic-to-room-temperature regime (77–293 K) for face-centered-cubic polycrystalline metals;
-    strain-hardening exponent n ≈ 0.4 places the material in a high-work-hardening regime well above typical
-    austenitic steels (n ≈ 0.2–0.3).
-  invariants: fcc crystal structure is maintained across all tested temperatures (293, 198, 77 K). Dislocation
-    glide on {111} planes with ½⟨110⟩ Burgers vectors is the baseline deformation mechanism at all temperatures.
-    Fracture mode remains fully ductile (dimpled microvoid coalescence) at all temperatures. Young's modulus
-    varies only mildly (229–241 GPa) and Poisson's ratio is nearly constant (0.30–0.31) across the temperature
-    range.
+  objects: Equiatomic ternary alloy system (Cr, Co, Ni) crystallizing as a single-phase face-centred cubic
+    solid solution, characterized by grain morphology, dislocation density, and nano-twin lamellae within
+    the microstructure.
+  unknown: The combination of fracture toughness (K_JIc), uniform elongation (failure strain), and strain-hardening
+    exponent n as functions of temperature and deformation mechanism.
+  constraints: Single-phase fcc crystal symmetry must be maintained; no brittle intermetallic or oxide
+    secondary phases may form; J-field dominance validity requires specimen dimensions B and b₀ to exceed
+    10·J_Q/σ₀ per ASTM E1820.
+  objective: Maximize fracture toughness and failure strain simultaneously at cryogenic temperature (77
+    K) by identifying a deformation mechanism that sustains strain hardening and delays plastic instability.
+  regime: Cryogenic (77 K) to room-temperature regime for a polycrystalline fcc medium-entropy alloy with
+    grain sizes spanning 5–50 μm, tested under monotonic and fracture-mechanics loading.
+  invariants: The fcc single-phase crystal structure is conserved throughout deformation; the equiatomic
+    stoichiometry of Cr, Co, and Ni remains fixed; the total configurational entropy of the ternary system
+    is constant.
 failed_attempts:
-- approach: Five-component CrMnFeCoNi (Cantor) high-entropy alloy with Mn and Fe retained
+- approach: Maximizing configurational entropy by including five or more elements (e.g., the Cantor alloy
+    CrMnFeCoNi) to stabilize single-phase solid solutions
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Manganese in the five-component alloy increases the number of Mn-rich oxide inclusions
-    in the melt, which act as void-initiation sites during fracture and limit ductility and work of fracture;
-    at cryogenic temperatures CrCoNi outperformed the five-component alloy by approximately 25% in K_JIc,
-    27% in tensile ductility, and 31% in work of fracture.
-  span: s:012
-- approach: Relying solely on dislocation slip for strain hardening (no nano-twinning regime)
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The five-component alloy deformed solely by dislocation slip at room temperature with
-    no nano-twinning, providing insufficient strain-hardening rate to sustain large uniform elongation;
-    without the additional hardening mechanism of nano-twinning, the strain-hardening exponent could not
-    reach the n ≈ 0.4 needed to postpone necking to 90% strain.
-  span: s:015
-- approach: Equiatomic composition as a universal design rule for single-phase high-entropy alloys
+  why_it_failed: High configurational entropy alone could not suppress intermetallic phase formation,
+    and increasing the element count introduced additional elements like manganese that formed brittle
+    Mn-rich oxide inclusions, which acted as void-initiation sites and limited ductility.
+  span: s:004
+- approach: Relying on element count as the primary design criterion for high-entropy alloy stability
+    and performance
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Equiatomic composition maximizes configurational entropy but does not necessarily minimize
-    total Gibbs free energy, so many reported multi-element high-entropy alloys form brittle multi-phase
-    microstructures rather than single-phase solid solutions, making it impossible to identify which elemental
-    combinations actually yield the desired ductile fcc phase.
+  why_it_failed: The belief that more constituent elements necessarily improved properties conflated entropy-driven
+    phase stability with actual mechanical performance, masking the fact that specific elemental drawbacks
+    (such as inclusion formation from Mn) dominated the failure behaviour.
   span: s:006
 operator_interface:
   requires:
-  - A multi-component system where selective removal of one or more constituents eliminates a specific
-    defect-nucleating species without destroying the single-phase host structure
-  - A host lattice whose stacking-fault energy or deformation temperature window permits progressive activation
-    of a secondary deformation mode at the operating condition
-  - A constitutive regime where the strain-hardening exponent n remains sufficiently high to delay diffuse
-    necking throughout the working strain range
+  - A multi-component system where at least one constituent generates brittle secondary-phase inclusions
+    acting as failure-initiation sites
+  - A base crystal structure whose symmetry permits a secondary deformation mode (e.g., twinning) to activate
+    at low temperatures
+  - Sufficient compositional freedom to remove a harmful constituent without destabilizing the primary
+    phase
   produces:
-  - Simultaneous high strength and high ductility/toughness via sustained strain hardening from a progressively
-    activating secondary deformation mechanism
-  - A damage-tolerant material whose toughness increases with decreasing temperature rather than exhibiting
-    a ductile-to-brittle transition
+  - A single-phase system with suppressed void-nucleation sites and sustained strain-hardening capacity
+    at low temperatures
+  - A continuous hardening rate that delays diffuse necking instability to large strains
   conflicts_with:
-  - Operating conditions or compositions that suppress the secondary deformation mode, reverting to single-mode
-    slip and losing the strain-hardening reservoir
-  - Compositions where reintroducing the eliminated constituent re-establishes defect-nucleating inclusions,
-    collapsing ductility and fracture work
+  - Systems where the removed constituent is essential for primary-phase thermodynamic stability
+  - Conditions where the secondary deformation mode (e.g., twinning) is suppressed by grain refinement
+    or stacking-fault-energy changes
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: selective_decomposition_with_progressive_hardening
-  abstract_form: 'Remove specific constituents from a multi-component system to eliminate a defect-nucleating
-    species, then exploit a temperature-activated secondary energy-dissipation channel that provides sustained
-    resistance to instability throughout the working regime.
+  proposed_operator_class: defect_site_elimination_with_hardening_activation
+  abstract_form: 'Remove a component that generates localized failure-initiation defects while simultaneously
+    activating a secondary deformation mode that provides continuous strain-hardening, thereby suppressing
+    both brittle nucleation and ductile localization instabilities.
 
     '
-  before_state: 'A multi-component system containing a constituent that generates a high density of defect-nucleating
-    inclusions, limiting ductility and damage tolerance; the system deforms via a single mechanism whose
-    hardening capacity saturates, permitting premature instability.
+  before_state: 'A multi-component system where one constituent forms brittle secondary-phase inclusions
+    that serve as void-nucleation sites, and where the dominant deformation mode provides insufficient
+    hardening to delay plastic instability (necking) at low temperatures.
 
     '
-  obstacle: 'A specific constituent in the multi-component system acts as a nucleation site for defects
-    that initiate failure, and the single available deformation channel cannot sustain hardening at the
-    rate needed to postpone instability, creating a coupled strength-toughness trade-off that worsens
-    under extreme conditions.
+  obstacle: 'Brittle inclusions nucleate microvoids at low strain, capping ductility; simultaneously,
+    the absence of sustained strain-hardening allows plastic localization (necking) once a critical strain
+    is reached, creating a dual failure pathway (brittle fracture and ductile instability).
 
     '
-  transformation: 'Selectively eliminate the defect-generating constituent(s) from the multi-component
-    system, reducing to a simpler sub-system that has fewer defect-nucleation sites and admits a secondary
-    deformation channel that activates progressively under the target operating condition, providing a
-    continuously replenishing source of hardening that delays instability onset.
+  transformation: 'Eliminate the inclusion-forming constituent from the composition to remove void-nucleation
+    sites, and tune the remaining composition so that a secondary deformation mode (e.g., deformation
+    twinning) activates at low temperatures, providing a continuous source of strain-hardening (n ≈ 0.4)
+    that postpones the onset of diffuse necking instability to very large strains.
 
     '
-  invariant_exploited: 'The Considere instability criterion states that diffuse necking is postponed as
-    long as the strain-hardening rate d(sigma)/d(epsilon) exceeds the true stress sigma. A secondary deformation
-    mode that activates progressively with increasing strain maintains d(sigma)/d(epsilon) at a high value,
-    effectively raising the strain-hardening exponent n and pushing the instability point to larger strains.
-    The elimination of the defect-generating constituent is orthogonal to this hardening mechanism, so
-    the two improvements are independent and additive.
+  invariant_exploited: 'The constitutive power-law hardening relation σ = κ ε^n with n > 0 ensures that
+    the Considère criterion for necking (dσ/dε = σ) is satisfied only at large strains, so sustained hardening
+    from an activated secondary mode shifts the instability point far beyond the strain at which void
+    nucleation would otherwise occur.
 
     '
-  cost_paid: 'Reduction in configurational entropy from five to three principal components, which may
-    limit the compositional design space and preclude properties that specifically require the eliminated
-    constituents; the secondary deformation mode is condition-dependent and may not activate outside a
-    specific operating window, reverting to single-mode behavior.
+  cost_paid: 'The removed constituent may have contributed to primary-phase thermodynamic stability, requiring
+    verification that the reduced system remains single-phase; the secondary deformation mode is temperature-activated
+    and may not operate at all temperatures; grain-size non-uniformity in processing can lower yield strength
+    relative to an idealized uniform fine-grained structure.
 
     '
   preconditions:
-  - The eliminated constituent must be identifiable as the dominant source of defect nucleation
-  - The reduced sub-system must still form a single-phase structure with no intermetallic precipitation
-    upon simplification
-  - A secondary deformation or dissipation channel must exist in the reduced system that activates progressively
-    under the target condition and contributes to sustained hardening
-  - The operating condition must be within the window where the secondary channel is active
+  - The harmful constituent's primary detrimental effect is inclusion/secondary-phase formation rather
+    than essential contribution to matrix stability
+  - The remaining composition supports a single-phase structure with a crystal symmetry that permits activation
+    of a secondary deformation mode at the target temperature
+  - The secondary deformation mode provides a measurable and sustained strain-hardening rate over a wide
+    strain range
   failure_modes:
-  - Reintroduction of the eliminated constituent re-establishes defect nucleation, collapsing ductility
-    and fracture work
-  - Operating conditions outside the activation window of the secondary channel cause a return to single-mode
-    deformation, premature instability, and loss of the toughness advantage
-  - Processing routes that induce intermetallic phase formation in the reduced system destroy the single-phase
-    host and its deformation mechanisms
-  - The secondary channel saturates at very large strains, eventually permitting instability if the working
-    regime exceeds the saturation strain
+  - If the removed constituent is critical for single-phase stability, its elimination triggers formation
+    of brittle intermetallic or ordered phases
+  - If the secondary deformation mode is not activated (e.g., temperature too high, stacking-fault energy
+    too high), the system reverts to slip-dominated deformation with insufficient hardening, and necking
+    instability occurs at moderate strains
+  - If inclusion elimination is incomplete (residual inclusions remain), void nucleation still occurs
+    at reduced but finite strain, capping toughness below the theoretical maximum
 sources:
 - id: PMC-4740901
   title: Exceptional damage-tolerance of a medium-entropy alloy CrCoNi at cryogenic temperatures
@@ -162,95 +135,92 @@ sources:
 solves:
 - P-exceptional-damage-tolerance-of-a-medium-entropy-alloy-c
 uses:
-- selective-component-elimination
-- progressive-activation-of-secondary-deformation-mode
-- sustained-strain-hardening-suppresses-instability
+- continuous-hardening-instability-suppression
+- defect-site-elimination
 breaks_obstacle:
-- strength-toughness-tradeoff
-- premature-plastic-instability-necking
-- inclusion-nucleated-void-initiation
+- brittle-inclusion-void-nucleation
+- plastic-instability-necking-localization
 depends_on: []
-combines_with:
-- PMC-5988827
+combines_with: []
 provenance:
+  memory_snapshot_sha: 8dabaf4a6a80
   domain_engineer:
     role: eng-06
-    exec_on: eng-15
-    box: BoxD
-    port: '19015'
-    tok_s: 59.12
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 54.63
   clarity_editor:
     role: eng-08
     exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
-    score: 5
+    exec_on: eng-02
+    box: BoxA
+    score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-00
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The equiatomic medium-entropy alloy CrCoNi achieves strength, ductility, and fracture toughness that improve simultaneously at cryogenic temperatures—reaching above 1.3 GPa strength, up to 90% failure strain, and $K_{JIc}$ values of 275 MPa m$^{1/2}$ at 77 K—because continuous steady strain hardening suppresses plastic instability through pronounced dislocation activity and deformation-induced nano-twinning [s:002].
-- **The Trick:** Removing two elements (Mn, Fe) from the five-component CrMnFeCoNi high-entropy alloy to form a three-component medium-entropy alloy eliminates Mn-rich oxide inclusions that nucleate voids, reduces inclusion volume fraction, and earlier onset of deformation nano-twinning at low temperatures, which together provide a steady source of strain hardening that delays necking and adds a deformation mode beyond dislocation slip [s:012][s:015][s:016].
-- **Counterfactual:** Without the progressive activation of nano-twinning at cryogenic temperatures, the alloy would lose its primary mechanism for sustaining strain-hardening exponents on the order of 0.4, and plastic instability (necking) would set in earlier, collapsing both ductility and fracture toughness despite solid-solution hardening alone [s:015][s:016].
+- **One-Sentence Insight:** The equiatomic ternary CrCoNi medium-entropy alloy achieves fracture toughness of 275 MPa m$^{1/2}$ and failure strains up to 90% at 77 K because continuous strain hardening suppresses plastic instability via deformation nano-twinning [s:002]. [s:016]
+- **The Trick:** Remove Manganese (Mn) from the five-component Cantor alloy to eliminate brittle oxide inclusions and trigger earlier onset of nano-twinning at cryogenic temperatures [s:012]. [s:015]
+- **Counterfactual:** Without the steady strain hardening provided by nano-twinning, the alloy would succumb to plastic instability (necking) at lower strains, failing to achieve the observed damage tolerance [s:009]. [s:015]
 
 ## 1. What Was the Problem?
-Structural materials must combine high strength with high damage tolerance (fracture toughness), but these properties are invariably in conflict—high strength is often associated with lower toughness and vice versa [s:015]. At cryogenic temperatures this trade-off becomes especially severe. The five-component Cantor alloy CrMnFeCoNi already showed remarkable cryogenic properties, with $K_{JIc}$ values well above 200 MPa m$^{1/2}$ between room temperature and 77 K, but its tensile ductility and work of fracture lagged behind what was achievable [s:005][s:013]. The broader question was whether high configurational entropy was essential for useful properties, or whether simpler multi-component systems could outperform five-element alloys [s:006][s:018]. Additionally, many reported multi-element high-entropy alloys form brittle multi-phase microstructures rather than single-phase solid solutions, because equiatomic composition maximizes configurational entropy but does not necessarily minimize total Gibbs free energy [s:006]. The problem was to identify a composition that maintains a single-phase fcc structure while delivering superior strength, ductility, and fracture toughness at cryogenic temperatures [s:007][s:017].
+Historically, high-entropy alloys (HEAs) were believed to derive superior properties from high configurational entropy of five or more elements [s:004]. However, it remained unclear why specific combinations formed single-phase solid solutions while others formed brittle intermetallic phases [s:006]. The five-component Cantor alloy (CrMnFeCoNi) showed excellent cryogenic properties but contained Manganese, which increases the number of inclusions [s:005]. [s:012] The challenge was to identify if a simpler medium-entropy alloy could match or exceed these properties while avoiding specific elemental drawbacks like inclusion formation [s:007]. [s:018]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The five-component CrMnFeCoNi alloy contained Mn, which is known to increase the number of oxide inclusions in the melt [s:012]. These inclusions act as void-initiation sites during fracture, limiting ductility and work of fracture. At room temperature, the CrCoNi three-component alloy already showed tensile strengths, tensile ductility, and work of fracture higher by approximately 15%, 30%, and 50% respectively compared to the five-component alloy [s:013]. At cryogenic temperatures, $K_{JIc}$ fracture toughness, tensile ductility, and work of fracture were again markedly higher in CrCoNi, by approximately 25%, 27%, and 31% respectively [s:013]. The five-component alloy also did not exhibit deformation nano-twinning at room temperature, where deformation was solely carried by dislocation slip [s:015]. The earlier onset of nano-twinning in the three-component alloy was identified as key to its exceptional damage tolerance [s:015]. Furthermore, the non-uniform grain size (5–50 μm) in the processed CrCoNi sheets may have suppressed yield strength relative to what a uniform fine grain structure could achieve [s:013][s:008].
+Prior approaches relied on the belief that maximizing the number of constituent elements was necessary for stability [s:004]. It was found that high configurational entropy alone cannot suppress intermetallic phases, and increasing element count could lead to undesirable phases [s:006]. Furthermore, in the five-component HEA, the presence of Manganese led to the formation of Mn-rich oxide particles [s:012]. These particles acted as void-initiating sites during fracture, limiting the ductility and work of fracture compared to what was theoretically possible [s:012]. [s:013]
 
 ## 3. What Solution Worked
-The solution was to use the equiatomic ternary CrCoNi medium-entropy alloy, which crystallizes as a single-phase fcc solid solution [s:002][s:007]. The alloy was produced by arc-melting high-purity elements (>99.9% pure) under argon, drop-casting into copper moulds, cold-forging and cross-rolling at room temperature to approximately 10 mm thickness, then annealing at 800 °C for 1 h in air to achieve a fully recrystallized equiaxed grain microstructure [s:008][s:019]. At 77 K, the alloy achieved yield strength $\sigma_y = 657$ MPa, ultimate tensile strength $\sigma_{UTS} = 1{,}311$ MPa, strain to failure $\varepsilon_f \sim 0.9$, and strain-hardening exponent $n$ of 0.4 [s:009]. Fracture toughness measured by J-integral analysis on compact-tension C(T) specimens reached $K_{JIc}$ values of 208, 265, and 273 MPa m$^{1/2}$ at 293, 198, and 77 K respectively [s:034]. The J-integral at crack initiation exceeded 200 kJ m$^{-2}$ at room temperature and 350 kJ m$^{-2}$ at 77 K, rising to almost 950 kJ m$^{-2}$ at full crack extension at 77 K [s:011].
+The solution was the CrCoNi medium-entropy alloy, an equiatomic ternary system (Cr, Co, Ni) [s:007]. This alloy crystallizes as a single-phase face-centred cubic (fcc) solid solution [s:002]. By removing Mn, the volume fraction of void-initiating inclusions was reduced [s:012]. The material was processed by arc-melting, drop-casting, and cold-forging to create sheets with equiaxed grains [s:008]. [s:019] This specific composition and processing resulted in a material where strength, ductility, and toughness are enhanced significantly at cryogenic temperatures (77 K) [s:002]. [s:017]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Composition design:** Removing Mn and Fe from CrMnFeCoNi to form equiatomic CrCoNi eliminates Mn-rich oxide inclusions, reducing void-initiation sites and improving ductility and fracture work [s:012].
-2. **Single-phase solid solution:** The ternary equiatomic composition crystallizes as a single-phase fcc structure, confirmed by XRD, BSE imaging, and EBSD, consistent with ternary phase diagrams indicating single-phase solid solution at elevated temperatures [s:007][s:008].
-3. **Dislocation plasticity at all temperatures:** EBSD scans show grain misorientations within individual grains indicative of significant dislocation plasticity at 293 K, 198 K, and 77 K, with dislocation motion associated with glide of $\frac{1}{2}\langle110\rangle$ dislocations on {111} planes, a typical fcc deformation mechanism [s:014].
-4. **Progressive nano-twinning at cryogenic temperatures:** At 77 K, pronounced deformation nano-twinning appears alongside dislocation cells, providing an additional deformation mode and a steady source of strain hardening [s:014][s:015][s:016].
-5. **Strain hardening suppresses necking:** The high strain-hardening exponent $n \approx 0.4$ satisfies Considère's criterion—higher work-hardening ability promotes ductility by postponing plastic (geometric) instability—allowing failure strains up to 90% at 77 K [s:009][s:015].
-6. **Fracture by microvoid coalescence with fewer inclusions:** Fracture surfaces show fully ductile dimpled fracture with Cr-rich (not Mn-rich) particles as void-initiation sites, and the volume fraction of void-initiating inclusions is lower than in the five-component alloy [s:012].
-7. **Toughness increases with decreasing temperature:** Both $J$-integral values and $K_{JIc}$ increase from 293 K to 77 K despite higher strength, because the increasing role of nano-twinning progressively enhances damage tolerance [s:011][s:016][s:034].
+1.  **Phase Stability:** The equiatomic CrCoNi composition forms a stable single-phase fcc structure, confirmed by X-ray diffraction and EBSD [s:007]. [s:008]
+2.  **Deformation Mechanism:** At room temperature, deformation is carried by dislocation slip [s:015]. At 77 K, the mechanism shifts to include pronounced deformation nano-twinning [s:002]. [s:016]
+3.  **Strain Hardening:** The onset of nano-twinning provides a steady source of strain hardening (exponent $n \approx 0.4$) [s:009]. [s:016] This hardening postpones plastic instability (necking), allowing for failure strains up to 90% [s:002]. [s:009]
+4.  **Fracture Resistance:** The combination of high strength and high ductility results in fracture toughness ($K_{JIc}$) values reaching 275 MPa m$^{1/2}$ at 77 K [s:002]. [s:034]
+5.  **Inclusion Control:** The removal of Mn reduces Cr-rich and Mn-rich oxide inclusions, which are the sites for microvoid coalescence [s:012]. [s:034]
 
 ## 5. Concrete Walkthrough / Core Equation
-The strain-hardening exponent $n$ is extracted from the constitutive power law $\sigma = \kappa \varepsilon^n$, where $\sigma$ is true stress, $\varepsilon$ is true plastic strain, and $\kappa$ is a scaling constant [s:022]. Taking logarithms gives $\ln\sigma = \ln\kappa + n\ln\varepsilon$, so $n$ is the slope of $\ln\sigma$ versus $\ln\varepsilon$. We construct a toy example: suppose at two plastic strain levels the true stress is $\sigma_1 = 800$ MPa at $\varepsilon_1 = 0.10$ and $\sigma_2 = 1100$ MPa at $\varepsilon_2 = 0.30$. Then $n = \frac{\ln\sigma_2 - \ln\sigma_1}{\ln\varepsilon_2 - \ln\varepsilon_1}$ [d:toy_check].
+We verify the strain-hardening exponent $n$ derived from the constitutive law $\sigma = \kappa \epsilon^n$ [s:022]. The paper reports a strain-hardening exponent of $n=0.4$ at 77 K [s:009]. We calculate the stress ratio for a strain increase from $\epsilon_1 = 0.1$ to $\epsilon_2 = 0.2$ using this exponent. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy true stress-strain data points (MPa, true plastic strain)
-eps1, sigma1 = 0.10, 800.0   # [d:toy_check]
-eps2, sigma2 = 0.30, 1100.0  # [d:toy_check]
+# Parameters from [s:009] and [s:022]
+n = 0.4
+epsilon_1 = 0.1
+epsilon_2 = 0.2
 
-# Compute strain-hardening exponent from power law sigma = kappa * eps^n
-n = (np.log(sigma2) - np.log(sigma1)) / (np.log(eps2) - np.log(eps1))
+# Constitutive law: sigma = kappa * epsilon^n
+# We verify the ratio of stresses which eliminates kappa
+# sigma_2 / sigma_1 = (epsilon_2 / epsilon_1)^n
 
-# Verify: reconstruct sigma1 from sigma2 and n
-kappa = sigma2 / eps2**n
-sigma1_reconstructed = kappa * eps1**n
+stress_ratio_calc = (epsilon_2 / epsilon_1)**n
 
-# Assert the identity holds (power law is self-consistent)
-assert np.isclose(sigma1_reconstructed, sigma1, rtol=1e-12), \
-    f"Power law check failed: {sigma1_reconstructed} != {sigma1}"
-assert np.isclose(n, (np.log(1100) - np.log(800)) / (np.log(0.30) - np.log(0.10)), rtol=1e-12)
-print(f"Strain-hardening exponent n = {n:.4f}")
-```
-[d:toy_check]
+# Analytical check: 2^0.4
+# 2^0.4 is approx 1.3195
+expected_ratio = 1.31950791
+
+# Verify the calculation matches the theoretical value for n=0.4
+assert abs(stress_ratio_calc - expected_ratio) < 1e-6, "Hardening exponent calculation mismatch"
+print(f"Stress ratio for strain 0.1->0.2 with n=0.4: {stress_ratio_calc:.6f}")
+``` [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The fracture toughness measurements were validated by meeting ASTM E1820 validity requirements for J-field dominance and plane-strain conditions, specifically $B, b_0 > 10\, J_Q / \sigma_0$, where $b_0$ is the initial ligament length [s:028]. Crack lengths were tracked by elastic unloading compliance during testing and verified post-test by optical measurements [s:024][s:025]. Young's moduli and Poisson's ratios at each temperature were determined independently by resonance ultrasound spectroscopy (E = 229, 235, 241 GPa and $\nu$ = 0.31, 0.30, 0.30 at 293, 198, 77 K respectively) [s:028]. The alloy's properties are sensitive to grain size: the non-uniform 5–50 μm grain structure from the processing route may have suppressed yield strength, and with a uniformly fine grain size the authors note it is "eminently feasible" that strength, ductility, and toughness may further improve [s:013][s:017]. The approach breaks down if the alloy is processed to form intermetallic phases—equiatomic composition does not guarantee single-phase solidification, and adding more elements can actually promote undesirable intermetallic formation [s:006]. The advantage over the five-component alloy also depends on the absence of Mn; reintroducing Mn would increase oxide inclusion density and reduce ductility and fracture work [s:012][s:013].
+The properties were verified using compact-tension C(T) specimens tested according to ASTM standard E1820 [s:023]. Fracture toughness was determined using J-integral R-curve analysis [s:011]. Valid fracture toughness $J_{Ic}$ was confirmed when J-field dominance requirements ($B, b_0 > 10 J_Q / \sigma_0$) were met [s:028]. The alloy's performance exceeds all other medium- and high-entropy alloys reported to date [s:017]. However, the grain size in the tested material was non-uniform (5–50 $\mu$m), which may have slightly lowered the yield strength compared to a uniform fine-grained structure [s:008]. [s:013] [s:019]
