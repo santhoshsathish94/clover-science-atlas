@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2098258814",
+  "md_path": "streams/engineering/solved/2000-arbitrary-branched-and-intersecting-cracks-with-the-extended-finite-w2098258814.md",
+  "md_sha256": "fa95756daa1a1dbbe60ecf4ae4587443bc2b3bf9ebe40cfae43cddf715201c34",
+  "source_sha256": "fc1b4f35164f04c0b449a3e23425e74aa967da3e9917a5b15a310f792781db60",
+  "canonical_title": "Arbitrary branched and intersecting cracks with the extended finite element method",
+  "canonical_year": 2000,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:07:08.635856+00:00"
+}
