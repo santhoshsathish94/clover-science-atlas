@@ -12,149 +12,150 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: fa78320d9d5416ee2326d8bdc69b670dfde059b94547f348cc07c308e9f30946
-one_sentence_insight: ESUR 2012 standardised prostate MRI by combining T2-weighted, diffusion-weighted,
-  and contrast-enhanced sequences into a structured PI-RADS five-point scoring system.
-the_trick: Rather than relying on any single MRI contrast, the working group layered complementary functional
-  sequences—DWI for cellularity, DCE for vascularity, MRSI for metabolism—onto a high-resolution T2-weighted
-  anatomical baseline, so that each technique's blind spots are covered by another's strengths. They then
-  decomposed the examination into three distinct clinical protocols (detection, staging, node-and-bone)
-  and wrapped everything in a five-point PI-RADS score that maps each sequence's findings to a single
-  structured lesion-level prediction.
-counterfactual: Without structured multi-parametric imaging and PI-RADS scoring, clinicians would continue
-  relying on TRUS-guided biopsy where the tumour target is mostly invisible on ultrasound, and PSA testing
-  alone with only 36% specificity would fail to distinguish cancer from benign elevation.
+one_sentence_insight: ESUR 2012 standardized prostate MRI by combining complementary sequences—T2WI, DWI,
+  DCE-MRI, and MRSI—under a unified PI-RADS scoring framework to overcome single-modality blind spots.
+the_trick: No single MRI sequence can simultaneously deliver anatomical detail, functional aggressiveness
+  data, and metabolic confirmation, so the guidelines mandate at least two functional techniques alongside
+  T2WI, exploiting their complementary contrasts. T2WI maps zonal anatomy, DWI quantifies cellularity
+  via ADC, DCE-MRI captures tumour vascularity, and MRSI measures choline-to-citrate ratios—each covering
+  the others' blind spots. A structured PI-RADS five-point score then translates multi-sequence findings
+  into a standardized probability of clinically significant cancer.
+counterfactual: Without multi-parametric fusion, clinicians fall back on TRUS-guided biopsy where the
+  lesion is mostly invisible, PSA with only 36% specificity, and DRE—tools that systematically underestimate
+  tumour extent and grade. Single-sequence MRI leaves transition-zone cancers hidden behind benign prostatic
+  hyperplasia signal mimicry.
 enabling_conditions:
-- High-resolution T2-weighted imaging providing clear zonal anatomy of the prostate in 2–3 planes
-- Diffusion-weighted imaging at high b-values (800–1000 s/mm²) with quantitative ADC mapping
-- Dynamic contrast-enhanced MRI with high temporal resolution (<10 s) after IV gadolinium bolus
-- Pelvic phased array coil with minimum 16 channels available at 1.5 T or 3 T
-- Anti-peristaltic drug administration to reduce motion artefact
-- Minimum 4–6 week waiting period after biopsy to avoid haemorrhage artefacts
+- High-resolution T2-weighted imaging (4 mm at 1.5T, 3 mm at 3T) covering the entire prostate and seminal
+  vesicles in 2–3 planes
+- Diffusion-weighted imaging with at least three b-values (0, 100, 800–1000 s/mm²) enabling ADC quantification
+  correlated with Gleason score
+- Dynamic contrast-enhanced MRI with temporal resolution ≤15 s after gadolinium injection at 2–4 mL/s
+- An 8- to 16-channel pelvic phased array coil at 1.5T or above
+- A structured PI-RADS five-point scoring system applied per sequence and per lesion with a defined overall
+  aggregation rule
 problem_structure:
-  objects: Multi-parametric MRI signal maps (T2-weighted intensity, diffusion-weighted signal and ADC
-    values, DCE time-intensity curves, MRSI metabolite ratios) acquired from a three-dimensionally segmented
-    prostate gland with distinct zonal anatomy (peripheral zone, transition zone, central gland).
-  unknown: A structured PI-RADS score (1–5) per sequence and an overall lesion-level score predicting
-    clinical significance of prostate cancer, plus a separate five-point scale for extra-prostatic extension.
-  constraints: Each sequence has domain-specific artefact profiles—susceptibility distortion in DWI, signal
-    overlap between BPH and cancer in the transition zone, haemorrhage artefacts post-biopsy—and no single
-    sequence achieves sufficient sensitivity and specificity alone.
-  objective: Maximise sensitivity and specificity for clinically significant prostate cancer detection
-    while producing a reproducible, standardised reporting framework applicable across all European imaging
-    centres.
-  regime: Clinical diagnostic imaging at 1.5 T or 3 T field strength in adult male patients with suspected
-    prostate cancer, covering the full prostate volume including seminal vesicles and regional lymph nodes.
-  invariants: Prostate zonal anatomy (peripheral zone, transition zone, central gland) is a fixed structural
-    landmark; cancer in the peripheral zone consistently appears as low T2 signal; ADC values inversely
-    correlate with Gleason grade across all patients; citrate decreases and choline increases in malignant
-    tissue regardless of zone.
+  objects: Multi-sequence MRI volumes (T2WI, DWI, DCE-MRI, MRSI) of the prostate gland, each producing
+    voxel-level signal maps with distinct tissue contrasts; a structured report mapping findings to PI-RADS
+    scores.
+  unknown: The probability that a detected prostate lesion harbors clinically significant cancer, its
+    zonal location, Gleason-equivalent aggressiveness, and extent of extra-prostatic spread (capsular
+    abutment, seminal vesicle invasion, nodal involvement).
+  constraints: T2WI alone cannot distinguish cancer from BPH, prostatitis, haemorrhage, or atrophy; PSA
+    specificity is only 36%; TRUS renders the target mostly invisible; 70% of metastatic lymph nodes are
+    <8 mm and undetectable by conventional MRI; ADC values vary across field strengths and fitting models;
+    MRSI requires endorectal coil expertise at 1.5T.
+  objective: Maximize sensitivity and specificity for clinically significant prostate cancer detection
+    while standardizing localization, aggressiveness grading, and staging into a reproducible multi-sequence
+    scoring protocol.
+  regime: Clinical diagnostic imaging at 1.5T or 3T field strength in symptomatic or screening-detected
+    male patients; sample regime is individual-patient cross-sectional or longitudinal MRI with histopathological
+    (biopsy) ground truth.
+  invariants: Prostate zonal anatomy (peripheral zone, transition zone, central zone) is fixed; cancer
+    consistently shows low T2 signal in peripheral zone and high signal on high b-value DWI with low ADC;
+    malignant tissue consistently shows elevated choline and reduced citrate relative to benign tissue;
+    the PI-RADS score is monotonic in cancer probability.
 failed_attempts:
 - approach: T2-weighted imaging alone for prostate cancer detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: T2WI alone is sensitive but not specific—it cannot reliably distinguish cancer from prostatitis,
-    haemorrhage, atrophy, scars, or post-treatment changes, and in the transition zone the signal characteristics
-    of benign prostatic hyperplasia and cancer overlap almost completely.
+  why_it_failed: T2WI is sensitive but not specific because benign prostatic hyperplasia in the transition
+    zone mimics cancer signal, and prostatitis, haemorrhage, atrophy, and scars all produce confounding
+    low-signal appearances that cannot be reliably distinguished from malignancy on T2WI alone.
   span: s:019
-- approach: DCE-MRI alone for transition zone tumour discrimination
+- approach: Serum PSA screening as a standalone diagnostic marker
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: DCE-MRI alone cannot discriminate among prostatitis, benign prostatic hyperplasia, and
-    prostate cancer in the transition zone, making it unreliable as a standalone technique in that region.
-  span: s:023
-- approach: DWI alone for transition zone cancer detection
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: DWI is affected by magnetic susceptibility effects causing spatial distortion and signal
-    loss, and some normal prostatic tissue—especially in the transition zone—may reveal high signal on
-    DWI and low ADC values, mimicking tumour and producing false positives.
-  span: s:025
-- approach: MRSI as a standalone or universally required technique
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: MRSI requires specialised expertise, an endorectal coil at 1.5 T, and adds significant
-    examination time, making it impractical as a mandatory component for all imaging centres across Europe.
-  span: s:030
-- approach: TRUS-guided biopsy as the primary diagnostic pathway
+  why_it_failed: PSA has only 36% specificity, meaning elevated PSA is not equivalent to tumour and normal
+    PSA does not exclude tumour, making it an unreliable standalone discriminator between cancer and benign
+    conditions.
+  span: s:006
+- approach: TRUS-guided systematic biopsy as the primary diagnostic pathway
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: TRUS biopsy underestimates the extent and grade of prostate cancer because the biopsy
-    target is mostly invisible on ultrasound, and PSA screening has only 36% specificity, meaning elevated
-    PSA is not equivalent to tumour and normal PSA does not exclude tumour.
+  why_it_failed: TRUS biopsy systematically underestimates tumour extent and grade because the target
+    lesion is mostly invisible under ultrasound, leaving clinicians sampling blind rather than targeting
+    confirmed suspicious regions.
   span: s:003
+- approach: Conventional MRI for lymph node staging
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Lymph node staging by conventional MRI is unreliable because 70% of metastatic lymph
+    nodes are smaller than 8 mm, below the spatial resolution threshold at which MRI can reliably distinguish
+    reactive from metastatic nodes.
+  span: s:011
 operator_interface:
   requires:
-  - At least two complementary signal-acquisition modalities probing different physical properties of
-    the same target volume
-  - A structured ordinal scoring rubric (1–5) defined per modality and per sub-region
-  - Consensus-agreed acquisition parameters (field strength, coil geometry, b-values, temporal resolution)
-    to ensure cross-site reproducibility
-  - A waiting period after any prior invasive perturbation to allow artefact-generating haemorrhage to
-    resolve
+  - A target region whose pathological signal is confounded by benign mimics in at least one single imaging
+    contrast
+  - Access to ≥2 complementary acquisition modalities probing distinct physical or metabolic properties
+    of the same region
+  - A standardized structured-reporting schema (ordinal scoring rubric) agreed upon by domain experts
+  - Minimum hardware specifications (field strength, channel count, temporal resolution) sufficient to
+    resolve the target at required spatial scale
   produces:
-  - A structured multi-sequence ordinal score per lesion predicting clinical significance
-  - A decomposed staging assessment (local extension, nodal involvement, distant spread) on separate ordinal
-    scales
-  - Standardised cross-site communication vocabulary replacing unstructured free-text reports
+  - A composite ordinal probability score (1–5) for clinical significance of a detected lesion, integrating
+    complementary contrasts
+  - A standardized cross-site reporting vocabulary enabling reproducible interpretation
+  - Separate staging scores for extra-target disease extent on an independent ordinal scale
   conflicts_with:
-  - When only a single modality is available, the complementary-signal principle collapses and specificity
+  - When only a single imaging modality is available, complementary contrast fusion degenerates and specificity
     reverts to single-modality baseline
-  - When post-intervention artefacts (e.g., haemorrhage) have not resolved, false-positive signal overlap
-    re-emerges
-  - When quantitative thresholds (e.g., ADC cutoffs) are applied across incompatible acquisition parameters
-    without recalibration, inter-site variability invalidates the score
+  - When post-procedural artefacts (e.g., haemorrhage) persist in the target region, mimicking signal
+    overwhelms true contrast differences
+  - When quantitative thresholds (e.g., ADC cutoffs) are not calibrated to the specific acquisition hardware,
+    inter-site variability invalidates the ordinal mapping
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Decompose a single ambiguous detection problem into three task-specific sub-protocols,
-    each combining multiple complementary sensing modalities whose individually non-specific signals are
-    integrated via a structured ordinal scoring rubric into a unified, reproducible assessment.
+  abstract_form: 'Fuse ≥2 complementary noisy signal channels probing distinct physical properties of
+    the same target into a single standardized ordinal probability score via a consensus-defined piecewise
+    scoring rubric, reducing a heterogeneous multi-modal detection problem to a unified interpretable
+    output scale.
 
     '
-  before_state: 'A detection problem where a single sensing modality provides a sensitive but non-specific
-    signal, and no agreed protocol exists for acquisition, evaluation, or reporting across sites.
+  before_state: 'A target region is probed by multiple independent sensing modalities, each with partial
+    sensitivity but high false-positive rates from benign confounders; no agreed protocol exists for combining
+    their outputs, and each modality alone underperforms as a standalone detector.
 
     '
-  obstacle: 'No single modality achieves sufficient specificity; benign and malignant states produce overlapping
-    signal distributions in each modality independently, and unstructured reporting prevents reproducible
-    cross-site interpretation.
+  obstacle: 'Each individual sensing channel is confounded by benign mimics that produce overlapping signal
+    distributions with the target, and the absence of a standardized combination protocol leads to irreproducible,
+    site-dependent interpretations.
 
     '
-  transformation: '(1) Partition the clinical question into distinct sub-protocols (detection, staging,
-    nodal/distant assessment), each with tailored acquisition parameters. (2) Combine at least two complementary
-    modalities probing different physical properties of the same target, so that each modality''s false
-    positives are partially decorrelated from another''s. (3) Map the combined multi-modal signal onto
-    a structured ordinal scale (1–5) per modality and per sub-region, then aggregate into an overall lesion-level
-    score.
+  transformation: '(1) Mandate acquisition of ≥2 complementary channels probing orthogonal physical properties
+    of the target. (2) Apply a consensus-defined piecewise ordinal scoring function to each channel independently,
+    mapping continuous signal features (e.g., standard deviations above baseline) to discrete integer
+    scores. (3) Combine per-channel scores into an overall ordinal probability via a predefined decision
+    rule, producing a single standardized output interpretable across sites.
 
     '
-  invariant_exploited: 'Complementary-signal decorrelation: different physical contrasts (relaxation times,
-    molecular diffusion, perfusion kinetics, metabolic ratios) have partially independent false-positive
-    patterns, so their conjunction narrows the posterior probability of malignancy below what any single
-    modality achieves alone.
+  invariant_exploited: 'Complementary contrast orthogonality: distinct physical or metabolic properties
+    of the target produce partially independent signal perturbations, so the joint likelihood of a true
+    positive across ≥2 channels is multiplicatively higher than any single channel alone, while benign
+    mimics are less likely to simultaneously mimic all channels.
 
     '
-  cost_paid: 'Consensus-based thresholds replace rigorous evidence-based calibration (epistemic cost);
-    multi-sequence acquisition increases examination time; quantitative thresholds (e.g., ADC, CC/C ratio)
-    are sensitive to acquisition-parameter heterogeneity across sites; the ordinal scoring rubric introduces
-    discretisation loss at category boundaries.
+  cost_paid: 'Increased acquisition time (multiple sequences), higher hardware requirements (multi-channel
+    coils, higher field strength), expert-dependent protocol execution, and residual inter-site variability
+    in quantitative thresholds that are not fully hardware-independent.
 
     '
   preconditions:
-  - At least two sensing modalities with partially independent noise/false-positive structures are available
-    on the same hardware
-  - A structured ordinal scoring rubric with agreed thresholds can be defined by expert consensus even
-    in the absence of large-scale trial data
-  - Acquisition parameters are standardised enough to permit cross-site reproducibility of the ordinal
-    scores
-  - A washout period exists after any prior invasive perturbation that would generate confounding artefacts
+  - At least two sensing modalities must probe physically or metabolically distinct properties of the
+    target with partially independent noise structures
+  - A consensus expert panel must define the piecewise ordinal scoring thresholds and the combination
+    rule
+  - Post-procedural waiting periods must be observed to avoid artefact contamination of the target signal
+  - Minimum hardware resolution (spatial, temporal, SNR) must be met for each mandated modality
   failure_modes:
-  - Single-modality fallback collapses the complementary-signal advantage and reverts to baseline specificity
-  - Unresolved post-intervention artefacts (e.g., haemorrhage) create false-positive signal overlap indistinguishable
-    from true positive
-  - Quantitative thresholds calibrated at one set of acquisition parameters become invalid when applied
-    to a different hardware configuration without recalibration
-  - Sub-regions where benign and malignant signal distributions overlap in ALL available modalities simultaneously
-    (e.g., transition zone) remain undetectable regardless of multi-modal combination
+  - When only one modality is available, the fusion degenerates to single-channel detection with no specificity
+    gain
+  - When a benign condition mimics the target across ALL modalities simultaneously (e.g., aggressive inflammation
+    mimicking malignancy on every sequence), the orthogonality assumption fails
+  - When quantitative thresholds are not recalibrated for the specific hardware (field strength, b-values,
+    temporal resolution), the ordinal mapping becomes site-dependent and irreproducible
+  - When the target is below the spatial resolution floor of the mandated modalities, no channel can resolve
+    it regardless of fusion
 sources:
 - id: PMC-3297750
   title: ESUR prostate MR guidelines 2012
@@ -162,109 +163,105 @@ sources:
 solves:
 - P-esur-prostate-mr-guidelines-2012
 uses:
-- multi-contrast-anatomical-imaging
-- diffusion-weighted-imaging
-- dynamic-contrast-enhanced-imaging
-- magnetic-resonance-spectroscopy
+- ordinal-severity-staging
+- multi-sequence-complementary-contrast-fusion
 breaks_obstacle:
-- single-modality-insufficient-specificity
-- unstructured-free-text-reporting
-- invisible-target-blind-intervention
+- single-modality-blindness-to-target
+- definitional-fragmentation-across-sites
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: b133765745c7
+  memory_snapshot_sha: e71dd9a14667
   domain_engineer:
     role: eng-14
     exec_on: eng-14
     box: BoxD
     port: '19014'
-    tok_s: 62.59
+    tok_s: 60.74
   clarity_editor:
     role: eng-08
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-05
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-05
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-09
+    box: BoxC
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** The ESUR 2012 guidelines established a structured, multi-parametric MRI (mp-MRI) protocol—combining T2-weighted imaging, diffusion-weighted imaging, dynamic contrast-enhanced MRI, and optionally MR spectroscopy—paired with a five-point PI-RADS scoring system, to standardise prostate cancer detection, localisation, and staging across Europe [s:001][s:005].
-- **The Trick:** Rather than waiting for large-scale randomised trial evidence, the ESUR working group used a consensus-driven compromise between "minimal" and "optimal" requirements, then decomposed the examination into three distinct clinical protocols—detection, staging, and node-and-bone—each with specific sequence parameters, field-strength guidance, and coil recommendations [s:001][s:009][s:010].
-- **Counterfactual:** Without structured mp-MRI and PI-RADS scoring, clinicians would continue relying on TRUS-guided biopsy where the target is mostly invisible, PSA has only 36% specificity, and biopsy underestimates the extent and grade of prostate cancer [s:003][s:006].
+- **One-Sentence Insight:** The ESUR 2012 guidelines established a structured, multi-parametric MRI (mp-MRI) protocol—combining T2-weighted imaging, diffusion-weighted imaging, dynamic contrast-enhanced MRI, and optionally MR spectroscopic imaging—paired with a five-point PI-RADS scoring system to standardize prostate cancer detection, localization, and staging across Europe [s:001][s:005].
+- **The Trick:** Rather than relying on any single sequence, the guidelines mandate at least two functional techniques alongside T2WI, exploiting complementary contrasts: T2WI for zonal anatomy, DWI for aggressiveness via ADC quantification, DCE-MRI for high-sensitivity detection of tumour vascularity, and MRSI for metabolic choline/citrate ratios [s:005][s:023][s:028].
+- **Counterfactual:** Without mp-MRI, clinicians would continue relying on TRUS-guided biopsy where the target is mostly invisible, PSA with only 36% specificity, and DRE—tools that systematically underestimate tumour extent and grade [s:003][s:006].
 
 ## 1. What Was the Problem?
 
-Approximately 1 in 6 men will be clinically diagnosed with prostate cancer in their lifetime, accounting for 350,000 cases annually—25% of all new male malignancies in Europe [s:003]. The standard diagnostic pathway relied on digital rectal examination (DRE), serum PSA, and TRUS-guided biopsy, but each had critical weaknesses: PSA has low specificity at 36%, meaning elevated PSA is not equivalent to tumour and normal PSA does not exclude tumour [s:006]. TRUS biopsy underestimates the extent and grade of prostate cancer, and the biopsy target is mostly invisible on ultrasound [s:003][s:006]. No agreed optimal acquisition and evaluation protocol for prostate MRI existed at the time, and awaiting conclusions from large-scale imaging and oncological trials was not satisfactory in clinical practice [s:003]. The problem was therefore twofold: improve cancer detection and characterisation beyond what TRUS and PSA alone could offer, and establish a standardised, reproducible MRI protocol that could be adopted across all of Europe [s:001].
+Prostate cancer affects 1 in 6 men in their lifetime, accounting for 350,000 cases annually—25% of all new male malignancies in Europe [s:003]. The standard diagnostic pathway relied on digital rectal examination (DRE), serum PSA (specificity only 36%), and TRUS-guided biopsy where the target lesion is mostly invisible [s:003][s:006]. TRUS biopsy systematically underestimates the extent and grade of prostate cancer [s:006]. No agreed-upon optimal acquisition or evaluation protocol for prostate MRI existed at the time, and waiting for large-scale imaging and oncological trial conclusions was deemed unsatisfactory for clinical practice [s:003]. The European Society of Urogenital Radiology (ESUR) convened a working group of prostate MRI experts—radiologists with at least 3 years of experience performing >50 prostate MRIs per year—who met over a 21/2-year period to produce consensus guidelines [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-The core bottleneck was that no single MRI technique was sufficient on its own. T2-weighted imaging (T2WI) alone is sensitive but not specific for prostate cancer—it cannot reliably distinguish cancer from prostatitis, haemorrhage, atrophy, scars, or post-treatment changes [s:019][s:018]. In the transition zone (TZ), benign prostatic hyperplasia (BPH) looks like cancer, and the signal intensity characteristics of TZ tumours and normal TZ tissue usually overlap, making detection particularly problematic [s:018][s:020]. DCE-MRI alone cannot discriminate among prostatitis, BPH, and prostate cancer in the TZ [s:023]. DWI is affected by magnetic susceptibility effects causing spatial distortion and signal loss, and some normal prostatic tissue—especially in the TZ—may reveal high signal on DWI and low ADC, mimicking tumour [s:025][s:027]. MRSI requires expertise, an endorectal coil at 1.5 T, and adds examination time [s:030]. Furthermore, optimal acquisition parameters, field strength (1.5 T vs. 3 T), and coil choice (endorectal vs. pelvic phased array) had not been agreed upon, and true evidence-based guidelines could not be formulated from the available literature [s:001][s:031].
+Three interlocking bottlenecks prevented progress. First, T2WI alone is sensitive but not specific for prostate cancer; benign prostatic hyperplasia (BPH) in the transition zone mimics cancer signal, and conditions like prostatitis, haemorrhage, atrophy, and scars all produce confounding appearances [s:019][s:018][s:020]. Second, PSA has low specificity at 36%, meaning elevated PSA is not equivalent to tumour, and normal PSA does not exclude tumour [s:006]. Third, TRUS-guided biopsy underestimates tumour extent and grade because the target is mostly invisible under ultrasound [s:003][s:006]. Additionally, lymph node staging by conventional MRI is unreliable because 70% of metastatic lymph nodes are often small (<8 mm) [s:011]. No single MRI sequence could overcome all these limitations, and the field lacked a standardized multi-sequence protocol with structured reporting [s:001][s:003].
 
 ## 3. What Solution Worked
 
-The ESUR working group produced a consensus guideline recommending multi-parametric MRI (mp-MRI) as the standard approach, combining high-resolution T2WI with at least two functional techniques—DWI and DCE-MRI as core components, with MRSI optional depending on local expertise [s:005][s:030]. Three distinct acquisition protocols were defined: a "detection protocol" for initial diagnosis, a "staging protocol" for curative-intent cases, and a "node and bone protocol" for high-risk patients [s:001][s:010]. A PI-RADS five-point scoring system was introduced for structured reporting, with separate scores for T2WI (PZ and TZ), DWI, DCE-MRI, and MRSI, plus an overall lesion score predicting clinical significance [s:033][s:037]. The guidelines specified that a pelvic phased array coil with a minimum of 16 channels is required, an endorectal coil is not an absolute requirement at either 1.5 T or 3 T, and anti-peristaltic drugs should be administered [s:009][s:015]. The guidelines also defined clear clinical indications: mp-MRI for treatment planning in newly diagnosed patients, for guiding active surveillance in low-risk cases, for detecting recurrence after therapy, and for evaluating men with negative prior biopsy but rising PSA [s:008][s:012][s:013][s:014].
+The ESUR guidelines prescribe a multi-parametric MRI (mp-MRI) examination combining high-resolution T2-weighted imaging (T2WI) with at least two functional techniques: diffusion-weighted imaging (DWI), dynamic contrast-enhanced MRI (DCE-MRI), and optionally MR spectroscopic imaging (MRSI) [s:005]. Three distinct acquisition protocols are defined: a "detection protocol" for initial diagnosis, a "staging protocol" for curative-intent cases, and a "node and bone protocol" for high-risk patients [s:001][s:010]. A structured PI-RADS five-point scoring system (scores 1–5) is applied to each sequence and each lesion, with an overall score predicting the probability of clinically significant cancer [s:033][s:037]. Extra-prostatic disease is separately scored on a five-point scale covering extra-capsular extension, seminal vesicle infiltration, distal sphincter, rectal wall, neurovascular bundles, and bladder neck [s:040]. The minimum detection protocol requires T2WI (4 mm at 1.5 T, 3 mm at 3 T), DWI with at least 3 b-values (0, 100, 800–1000 s/mm²), and DCE-MRI with temporal resolution ≤15 s, all achievable at 1.5 T with a good 8- to 16-channel pelvic phased array coil [s:009].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **T2WI establishes anatomical baseline.** T2WI provides the best depiction of the prostate's zonal anatomy and capsule, obtained in 2–3 planes with axial coverage of the entire prostate and seminal vesicles, orthogonal to the rectum, with phase encoding left-to-right to avoid motion artefact overlap [s:015]. Prostate cancer typically appears as a round or ill-defined low-signal-intensity focus in the peripheral zone, while TZ tumours show a lenticular "erased charcoal sign" [s:018].
+1. **T2WI establishes anatomical baseline:** T2WI provides the best depiction of the prostate's zonal anatomy and capsule, obtained in 2–3 planes covering the entire prostate and seminal vesicles, with phase encoding left-to-right to avoid motion artefact overlap [s:015]. Peripheral zone tumours appear as low-signal-intensity foci; transition zone tumours show the "erased charcoal sign"—a lenticular or water-drop shaped homogeneous low-signal mass [s:018].
 
-2. **DWI adds aggressiveness information.** Cancer shows high signal on high b-value DWI (800–1000 s/mm²) and low signal on ADC maps, and ADC values correlate with Gleason scores [s:025][s:023]. The minimum requirement is b-values of 0, 100, and 800–1000 s/mm² in three orthogonal directions, with ADC maps calculated and analysed both qualitatively and quantitatively [s:009][s:024].
+2. **DWI adds aggressiveness quantification:** Cancer demonstrates high signal on high b-value DWI (800–1000 s/mm²) and low ADC values, with ADC correlating with Gleason scores [s:023][s:025]. DWI is essential because it improves specificity compared with T2WI alone and correlates well with tumour volume of index lesions [s:026].
 
-3. **DCE-MRI boosts sensitivity for detection.** DCE-MRI with high temporal resolution (<10 s) following IV gadolinium bolus injection detects clinically important prostate cancer in 93% of cases and is superior to T2WI for localisation [s:021][s:022]. It is essential for detecting post-prostatectomy and post-radiotherapy recurrences [s:022].
+3. **DCE-MRI maximizes detection sensitivity:** DCE-MRI exploits tumour vascularity through high temporal resolution (<10 s) T1-weighted gradient echo sequences after gadolinium injection at 2–4 mL/s [s:021]. Hara et al. showed DCE-MRI detects clinically important prostate cancer in 93% of cases, and it is superior to T2WI for localisation [s:022].
 
-4. **MRSI provides metabolic characterisation.** MRSI shows lower citrate (benign marker) and higher choline (malignant marker) in cancer; quantitative analysis uses the choline-plus-creatine-to-citrate (CC/C) ratio, with cancer requiring at least two adjacent voxels exceeding 2 SD (PZ) or 3 SD (TZ) above the mean [s:028][s:029].
+4. **MRSI provides metabolic confirmation:** MRSI detects lower citrate and higher choline levels in cancer versus benign tissue, quantified via the choline-plus-creatine-to-citrate (CC/C) ratio [s:028][s:029]. Cancer in the peripheral zone should show CC/C ratios exceeding 2 standard deviations above the mean in at least two adjacent voxels; in the transition zone, exceeding 3 standard deviations [s:029].
 
-5. **PI-RADS integrates all sequences into a structured score.** Each sequence is scored 1–5, and each lesion receives an overall score predicting clinical significance, enabling standardised communication to clinical colleagues [s:033][s:037]. Extra-prostatic involvement is separately scored on a five-point scale covering extra-capsular extension, seminal vesicle infiltration, distal sphincter, and bladder neck [s:040][s:039].
+5. **PI-RADS standardizes reporting:** Each sequence is scored 1–5, and each lesion receives an overall PI-RADS score predicting clinical significance [s:037]. Extra-prostatic disease is scored separately on a five-point scale for capsular abutment (score 1), irregularity (score 3), neurovascular bundle thickening (score 4), bulge/loss of capsule (score 4), and measurable extra-capsular disease (score 5) [s:039].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-Consider a quantitative MRSI analysis where we compute the CC/C ratio (choline-plus-creatine to citrate) for a set of voxels and determine whether the ratio exceeds the threshold for a PI-RADS score of 4 or 5 [d:toy_check]. The ESUR guideline specifies that for quantitative analysis at 1.5 T, a CC/C ratio exceeding 4 standard deviations from the mean normal value scores 5 points, 3–4 SD scores 4 points, 2–3 SD scores 3 points, 1–2 SD scores 2 points, and ≤1 SD scores 1 point [s:037][s:038]. Below is a deterministic check verifying the PI-RADS MRSI scoring function against these thresholds [d:toy_check].
+Consider a PI-RADS scoring scenario for a detected lesion using the MRSI quantitative CC/C ratio scoring from the guidelines [d:toy_check]. The ESUR guidelines define a mapping from standard deviations above the mean normal CC/C ratio to PI-RADS MRSI scores: >4 SD → 5 points, >3–4 SD → 4 points, >2–3 SD → 3 points, >1–2 SD → 2 points, ≤1 SD → 1 point [s:037][s:038]. We verify this piecewise scoring function with a fixed array of test values [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-def pirads_mrsi_score(sd_from_mean: float) -> int:
-    """Map standard deviations from mean normal CC/C ratio to PI-RADS MRSI score."""
-    if sd_from_mean > 4:
+def pirads_mrsi_score(sd_above_mean):
+    """Map SD above mean CC/C ratio to PI-RADS MRSI score per ESUR 2012."""
+    if sd_above_mean > 4:
         return 5
-    elif sd_from_mean > 3:
+    elif sd_above_mean > 3:
         return 4
-    elif sd_from_mean > 2:
+    elif sd_above_mean > 2:
         return 3
-    elif sd_from_mean > 1:
+    elif sd_above_mean > 1:
         return 2
     else:
         return 1
 
-# Verify boundary cases from ESUR thresholds [s:037][s:038]
-assert pirads_mrsi_score(4.5) == 5   # >4 SD → score 5
-assert pirads_mrsi_score(3.5) == 4   # >3–4 SD → score 4
-assert pirads_mrsi_score(2.5) == 3   # >2–3 SD → score 3
-assert pirads_mrsi_score(1.5) == 2   # >1–2 SD → score 2
-assert pirads_mrsi_score(0.8) == 1   # ≤1 SD → score 1
-assert pirads_mrsi_score(4.0) == 4   # exactly 4 SD → score 4 (not >4)
-assert pirads_mrsi_score(1.0) == 1   # exactly 1 SD → score 1 (not >1)
+# Test cases: boundary values from ESUR thresholds [s:037][s:038]
+test_inputs  = np.array([0.5, 1.0, 1.5, 2.5, 3.5, 4.5])
+expected     = np.array([1,   1,   2,   3,   4,   5  ])
+computed     = np.array([pirads_mrsi_score(x) for x in test_inputs])
+assert np.array_equal(computed, expected), f"Mismatch: {computed} vs {expected}"
 ```
+
+The function correctly maps each SD value to the ESUR-defined PI-RADS MRSI score: 0.5 SD → 1, 1.0 SD → 1 (≤1 SD boundary), 1.5 SD → 2, 2.5 SD → 3, 3.5 SD → 4, and 4.5 SD → 5 [s:037][s:038][d:toy_check].
 
 ## 6. Verification & Where It Breaks
 
-The ESUR guidelines are consensus-based rather than derived from large-scale randomised trials, and the authors explicitly acknowledge that true evidence-based guidelines could not be formulated [s:001]. The criteria for assigning PI-RADS scores to lesions identified by each technique are not yet generally accepted, with only the quantitative evaluation of 1H-MRSI being the most developed [s:037]. Several technical limitations remain unresolved: DWI is affected by magnetic susceptibility effects causing spatial distortion and signal loss [s:027]; quantitative ADC values show variability across different field strengths, b-values, and fitting models, with considerable inter-patient variability [s:026]; and data on 3 T MRI for prostate cancer are still conflicting, with limitations including shorter T2 and longer T1 relaxation times, susceptibility artefacts, dielectric effects, and specific absorption rate concerns [s:031][s:032]. Lymph node staging using conventional MRI is unreliable because 70% of metastatic lymph nodes are often small (<8 mm), though MRI or CT is recommended when the a priori risk of nodal metastases exceeds 40% [s:011]. Biopsy-related haemorrhage can cause artefacts mimicking cancer, requiring a waiting period of at least 4–6 weeks between biopsy and MRI [s:020]. Despite these limitations, the guidelines argue cogently that mp-MRI should be an integral part of prostate cancer diagnosis and treatment, and the minimal requirements can be met with generally available 1.5- and 3-T MR systems [s:040].
+The ESUR guidelines acknowledge that true evidence-based guidelines could not be formulated; the recommendations represent a compromise between "minimal" and "optimal" requirements based on literature evidence and consensus expert opinion [s:001]. Several limitations are explicitly noted. First, quantitative ADC values suffer from variability across different field strengths, b-values, and fitting models, with considerable inter-patient variability, so absolute values should be used with care [s:026]. Second, DWI has not yet given additional information for staging [s:026]. Third, MRSI requires expertise, use of an endorectal coil at 1.5 T, and adds examination time; its inclusion depends on local experience and availability [s:030]. Fourth, data on 3 T MRI for prostate cancer are still conflicting, though hardware and parallel imaging improvements are solving most technical problems like susceptibility artefacts and dielectric effects [s:031][s:032]. Fifth, lymph node staging by conventional MRI remains unreliable because 70% of metastatic nodes are <8 mm, and MRI or CT is only recommended when a priori nodal metastasis risk exceeds 40% [s:011]. Finally, the criteria for assigning PI-RADS scores to lesions identified by each technique are not yet generally accepted [s:037], and biopsy-related haemorrhage can mimic cancer on T2WI, requiring a 4–6 week waiting period before MRI [s:020].
