@@ -12,140 +12,144 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ece27c7caf26b1d0e1ca070db3b1b09bf21754d087330a05f2ef443149b4b552
-one_sentence_insight: Astropy unified fragmented astronomical software into a single open-governed Python
-  core package with a community-driven proposal process, eliminating duplicated effort across observatories.
-the_trick: Astropy replaced the Benevolent Dictator For Life governance model with a coordination committee
-  and a formal, open proposal process (APEs) that lets hundreds of contributors debate and refine major
-  design decisions before implementation begins. This governance mechanism, combined with a modular core
-  package design (coordinates, units, tables, image handling, modeling, visualization, cosmology, statistics)
-  and a shared package template for affiliated packages, created a sustainable foundation that individual
-  groups could extend without duplicating effort.
-counterfactual: Without coordinated open governance, each observatory and survey would continue building
-  its own incompatible coordinate transforms, unit systems, and table I/O, multiplying maintenance cost
-  and preventing interoperability across the growing volume of survey data. Development would risk becoming
-  chaotic or stalled by unresolved disagreements with no formal mechanism to reach consensus.
+one_sentence_insight: Astropy unified fragmented astronomical software into a single community-coordinated
+  open-source Python foundation with a scalable governance model that prevents splintering.
+the_trick: Astropy replaced the Benevolent Dictator For Life model with a coordination committee and a
+  formalized proposal process (APE), modeled after Python Enhancement Proposals, so that large-scale design
+  decisions are debated openly via pull requests before implementation begins. This turned a potential
+  governance bottleneck into a scalable consensus mechanism that could absorb hundreds of contributors
+  from dozens of institutions without stalling or forking.
+counterfactual: Without the coordination committee and APE process, a project spanning coordinates, units,
+  tables, cosmology, statistics, and visualization across hundreds of contributors would have stalled
+  under ad-hoc decision-making or splintered into incompatible forks, leaving the community without a
+  single interoperable foundation package.
 enabling_conditions:
-- Python as a common language with an existing ecosystem of general-purpose libraries to re-use
-- A coordination committee providing distributed leadership suited to a large multi-institution collaboration
-- A formal open proposal process (APEs) enabling community debate and consensus before implementation
-- A modular core package architecture with clean interfaces that affiliated packages can extend
-- Shared infrastructure (testing, documentation, CI) and a package template lowering the barrier for new
-  affiliated packages
-- Reliance on established standards (e.g., ERFA/SOFA for coordinate transformations) grounding correctness
+- Python as the common implementation language with an existing open-source ecosystem
+- GitHub-based open pull-request workflow enabling transparent debate before implementation
+- Coordination committee (expanded to four members in 2016) to distribute governance workload
+- APE process modeled on PEPs to formalize and document major design decisions
+- Package template infrastructure lowering the barrier for affiliated packages to meet quality standards
+- Reliance on authoritative external standards (ERFA C library for coordinate transformations) where available
 problem_structure:
-  objects: 'Astronomical software components: celestial coordinate frames and transformations, physical
-    unit systems, FITS file I/O, tabular data structures, gridded image data (nddata), fitting models,
-    WCS-aware visualization, cosmological distance calculators, and statistical tools — all represented
-    as Python subpackages.'
-  unknown: The optimal governance model, modular architecture, and ecosystem design that allows a large,
-    distributed community to collaboratively build and maintain a shared scientific software foundation
-    without duplication or fragmentation.
-  constraints: Hundreds of contributors with diverse scientific interests and institutional affiliations;
-    no single authority can dictate design; must interoperate with existing general-purpose Python libraries;
-    must meet established fundamental astronomy standards (e.g., SOFA/ERFA); must accommodate rapidly
-    evolving instrumentation and survey scales.
-  objective: Maximize community consensus, minimize duplicated effort, and ensure interoperability and
-    reproducibility of astronomical software across institutions and surveys.
-  regime: Large-scale, multi-institution, open-source scientific software engineering with hundreds of
-    contributors and international collaboration, operating in the regime where survey data volumes and
-    instrument complexity are growing rapidly.
-  invariants: Core subpackage interfaces (coordinates, units, tables, nddata, modeling, visualization,
-    cosmology, statistics) remain stable and extensible; coordinate transformations are grounded in ERFA/SOFA
-    standards; affiliated packages must meet shared testing and documentation standards; APE process ensures
-    all major design changes have community consensus before implementation.
+  objects: Astronomical software capabilities — coordinate frames and transformations, physical units,
+    tabular data containers, multi-dimensional image data, cosmological distance calculators, statistical
+    tools, and visualization utilities — each previously implemented in isolated, incompatible packages.
+  unknown: A unified architecture and governance model that allows hundreds of distributed contributors
+    to coherently build, extend, and maintain a shared software foundation without fragmentation.
+  constraints: No single leader can manage the full scope; decisions must scale across many contributors
+    with competing interests; general-purpose Python ecosystem lacks astronomy-specific functionality
+    (e.g., units, tables) requiring from-scratch development; WCS specification has known inflexibility
+    for arbitrary distortions.
+  objective: Deliver a single interoperable core package (astropy v2.0) spanning all foundational subpackages
+    while maintaining a governance and infrastructure ecosystem that enables community extension without
+    forking.
+  regime: Large-scale distributed open-source collaboration spanning dozens of institutions and hundreds
+    of contributors, operating in the regime where governance overhead and interoperability demands dominate
+    over any single algorithmic bottleneck.
+  invariants: The core package must remain a single interoperable foundation; affiliated packages must
+    meet Astropy testing and documentation standards; coordinate transformations must remain grounded
+    in authoritative standards (ERFA/SOFA); models and fitters must remain architecturally independent
+    for extensibility.
 failed_attempts:
 - approach: Benevolent Dictator For Life (BDFL) governance model
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Astropy's scale—hundreds of contributors with diverse scientific interests—made the BDFL
-    model unworkable because no single individual could adequately represent or adjudicate the full range
-    of scientific and technical concerns across a large, multi-institution collaboration.
+  why_it_failed: Astropy explicitly rejected the BDFL model because the project is a large-scale collaboration
+    between many contributors with many interests, and the sheer amount of work needed to get done exceeded
+    what any single leader could manage, making the model structurally unable to scale.
   span: s:004
-- approach: Ad-hoc locally maintained tools built independently by each group or observatory
+- approach: Ad-hoc decision-making without a formal proposal mechanism
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Individual groups and observatories built their own packages, often duplicating effort
-    and producing incompatible data formats and coordinate systems, creating barriers to reproducible
-    and interoperable science that could not keep pace with the scale of modern surveys.
-  span: s:003
-- approach: Re-use of existing general-purpose Python libraries without building domain-specific functionality
+  why_it_failed: Without a formal mechanism for proposing and debating major changes — such as adopting
+    a new file format or a new organization-wide policy — decisions would have been made ad hoc, creating
+    friction and inconsistency across the contributor base.
+  span: s:005
+- approach: Reliance solely on existing general-purpose Python ecosystem packages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: General-purpose libraries sometimes sufficed but lacked the domain-specific features
-    astronomers needed—such as unit-aware coordinate frames and WCS-aware plotting—forcing each group
-    to build solutions in isolation rather than sharing a common foundation.
+  why_it_failed: Some apparently general functionality simply did not exist in the wider Python ecosystem
+    to meet the community's needs — for example, astropy.units and astropy.table had to be developed wholly
+    from scratch using the developer resources available within the community, because no adequate general-purpose
+    alternatives existed.
   span: s:006
 operator_interface:
   requires:
-  - A domain with N or more independent groups producing overlapping functionality in incompatible formats
-  - A programming language or platform with an existing package-distribution and version-control ecosystem
-  - Sufficient contributor critical mass (hundreds) to justify shared governance over ad-hoc tooling
+  - A domain with N independent contributors whose combined workload exceeds any single coordinator's
+    capacity
+  - A shared functional substrate (coordinates, units, containers, etc.) that multiple downstream projects
+    can depend on
+  - A formalized, open proposal mechanism (written rationale + interface spec) for debating major design
+    changes before implementation
+  - An external authoritative standard or library available for at least some foundational sub-problems
+    (e.g., a C library for core transforms)
   produces:
-  - A single modular core package with clean subpackage interfaces that affiliated packages can extend
-    without duplicating foundational functionality
-  - A governance mechanism (coordination committee + formal proposal process) that sustains multi-institution
-    consensus and prevents stalled or chaotic development
-  - A shared testing, documentation, and CI infrastructure that lowers the barrier for ecosystem packages
+  - A single interoperable foundation package with versioned subpackages serving as a shared dependency
+    for downstream projects
+  - A governance layer (coordination committee + open proposal process) that scales decision-making without
+    a single point of failure
+  - Reusable infrastructure templates (packaging, testing, documentation) that lower the barrier for affiliated
+    extensions to meet quality standards
   conflicts_with:
-  - Domains where a single maintainer or small team can sustain all needed functionality without coordination
-    overhead
-  - Rapidly evolving sub-domains where consensus-driven proposal processes introduce latency that outpaces
-    instrumentation complexity growth
+  - When contributor engagement drops, the open-consensus proposal process slows to a stall (no BDFL fallback
+    exists)
+  - When the domain's data model has known specification gaps (e.g., WCS lacking flexibility for arbitrary
+    distortions), the foundation package inherits and cannot resolve those gaps internally
+  - When the external ecosystem already provides adequate general-purpose functionality, the overhead
+    of building a parallel community-maintained foundation is wasteful
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace N independently maintained, mutually incompatible domain-specific toolkits with
-    a single modular core package whose subpackages expose clean interfaces, governed by a distributed
-    coordination committee and a formal open proposal process, while an affiliated-package ecosystem extends
-    functionality without duplicating the shared foundation.
+  abstract_form: 'Replace N fragmented, mutually incompatible independent toolchains with a single shared
+    foundation package plus a formalized open-governance layer (coordination committee + written-proposal
+    debate process), reducing the problem of large-scale distributed software coordination to a consensus
+    mechanism that scales without a single decision-maker.
 
     '
-  before_state: 'N independent groups each maintain their own implementations of overlapping foundational
-    functionality (coordinate handling, unit systems, data I/O, statistical tools) in mutually incompatible
-    formats, with no shared governance, testing, or documentation infrastructure.
+  before_state: 'N independent contributors or teams each build their own solution to overlapping sub-problems
+    (coordinate handling, unit management, data containers, etc.) within a single domain, with no shared
+    interfaces, no agreed-upon data formats, and duplicated effort across the ecosystem.
 
     '
-  obstacle: 'The absence of a governance model and shared infrastructure capable of sustaining a large-scale,
-    multi-institution software project: a BDFL model is unworkable at scale, and without a formal mechanism
-    for proposing, debating, and accepting major changes, development risks chaos or stalling on unresolved
-    disagreements.
+  obstacle: 'The sheer scale and diversity of contributors exceeds the capacity of any single leader (BDFL
+    model fails), and no formal mechanism exists to debate and ratify major design decisions, so ad-hoc
+    choices create friction, inconsistency, and splintering into incompatible forks.
 
     '
-  transformation: '(1) Establish a coordination committee to replace centralized authority with distributed
-    leadership. (2) Introduce a formal open proposal process (analogous to domain-agnostic enhancement
-    proposals) so that major design decisions are debated and refined via community consensus before implementation.
-    (3) Build a modular core package with subpackages for each foundational concern, designed with clean
-    interfaces that external packages can extend. (4) Provide a package template and shared CI/testing/documentation
-    infrastructure to lower the barrier for affiliated packages. (5) Encourage re-use of existing general-purpose
-    libraries but build domain-specific functionality when the wider ecosystem lacks it.
+  transformation: '(1) Identify the set of commonly needed foundational sub-problems and build a single
+    core package with modular subpackages for each. (2) Replace single-leader governance with a coordination
+    committee. (3) Introduce a formalized open proposal process (written rationale, implementation plan,
+    interface spec) debated publicly before implementation begins. (4) Provide reusable infrastructure
+    templates so downstream projects can meet quality standards without rebuilding tooling. (5) Encourage
+    re-use of external code where adequate, but build from scratch where the external ecosystem falls
+    short.
 
     '
-  invariant_exploited: 'The compositional closure of the domain''s foundational operations: once a shared
-    interface is established for the irreducible set of primitives (coordinate transforms, unit arithmetic,
-    tabular data, gridded data, model fitting), all higher-level domain tasks can be expressed as compositions
-    of these primitives, making duplication unnecessary.
+  invariant_exploited: 'The compositional structure of the domain: foundational sub-problems (units, coordinates,
+    containers) are largely orthogonal and can be factored into independent subpackages that compose cleanly,
+    allowing a shared foundation to serve diverse downstream consumers without coupling them to each other''s
+    domain-specific logic.
 
     '
-  cost_paid: 'Consensus latency: contentious or rapidly evolving areas may see slower progress than a
-    centralized authority could achieve. The coordination committee and proposal process add organizational
-    overhead. The core package must evolve to keep pace with instrumentation complexity, and some subpackages
-    (e.g., WCS specification) may initially lack the flexibility needed for specialized use cases.
+  cost_paid: 'Governance overhead: every major design decision requires a written proposal and open debate
+    cycle, which is slower than unilateral decision-making. The coordination committee must be expanded
+    (from 3 to 4 members) to handle workload. The project must maintain both the core package and infrastructure
+    templates, increasing maintenance surface area.
 
     '
   preconditions:
-  - A domain with demonstrated fragmentation across N or more independent groups producing overlapping
-    functionality
-  - An existing package-distribution ecosystem (language, version control, CI) on which to build
-  - Sufficient contributor critical mass to sustain a coordination committee and community debate
-  - A well-defined set of foundational primitives that are stable enough to serve as a shared interface
+  - At least N >= 2 independent contributors or teams with overlapping but non-identical needs in a shared
+    domain
+  - A common programming language or interface standard enabling interoperation
+  - A version-control platform supporting open pull-request-based debate (e.g., GitHub)
+  - At least some foundational sub-problems for which no adequate external solution exists, justifying
+    community-built infrastructure
   failure_modes:
-  - When domain complexity grows faster than the consensus process can accommodate, the core package's
-    interfaces become insufficiently flexible for specialized needs
-  - When the coordination committee fails to reach consensus on a critical design decision, development
-    stalls
-  - When the affiliated-package ecosystem fragments again due to unclear boundaries between core and affiliated
-    functionality
-  - When the domain's foundational primitives are not stable enough to warrant a shared interface, leading
-    to frequent breaking changes in the core package
+  - Contributor engagement drops below the threshold needed for open proposal debate, stalling governance
+    with no fallback to unilateral authority
+  - The domain's underlying specification has known gaps (e.g., a data model that cannot represent certain
+    cases), which the foundation package inherits but cannot resolve
+  - The external ecosystem later provides adequate general-purpose replacements, making the community-maintained
+    foundation redundant and fragmenting effort again
 sources:
 - id: W2888532099
   title: 'The Astropy Project: Building an Open-science Project and Status of the v2.0 Core Package *'
@@ -153,109 +157,116 @@ sources:
 solves:
 - P-the-astropy-project-building-an-open-science-project-and
 uses:
-- coordination-committee-governance
-- formal-proposal-debate-consensus
-- modular-subpackage-facade
-- affiliated-package-template
+- open-consensus-proposal-process
+- shared-foundation-subpackage-architecture
+- infrastructure-template-for-downstream-projects
 breaks_obstacle:
-- fragmented-duplicated-domain-tooling
-- absent-shared-infrastructure-governance
-- incompatible-data-formats-and-coordinate-systems
+- fragmented-duplicated-effort-across-independent-tools
+- single-leader-governance-bottleneck-at-scale
+- missing-general-purpose-functionality-in-external-ecosystem
 depends_on: []
-combines_with:
-- W2193503481
-- PMC-1890991
+combines_with: []
 provenance:
+  memory_snapshot_sha: e6e6a188e132
   domain_engineer:
     role: eng-01
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 58.73
+    exec_on: eng-07
+    box: BoxB
+    port: '19007'
+    tok_s: 65.49
   clarity_editor:
     role: eng-08
     exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-05
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
     box: BoxE
-    score: 5
+    score: 4
   blind_critic:
     role: eng-16
-    exec_on: eng-12
-    box: BoxD
+    exec_on: eng-16
+    box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** The Astropy Project solved the problem of fragmented, duplicated astronomical software by building a single, openly governed core Python package—`astropy`—that serves as a shared foundation for coordinates, units, tables, image handling, cosmology, and statistics, while a coordinated ecosystem of affiliated packages extends functionality without duplicating effort [s:003].
-- **The Trick:** Rather than adopting a "Benevolent Dictator For Life" governance model, Astropy opted for a coordination committee and a formal proposal process (Astropy Proposal for Enhancement, or APE) that lets the community debate and refine major design decisions before implementation begins, ensuring broad consensus and avoiding wasted effort on contested features [s:004][s:005].
-- **Counterfactual:** Without this coordinated, open-governance approach, each observatory and survey would continue building its own incompatible coordinate transforms, unit systems, and table I/O, multiplying maintenance cost and preventing interoperability across the growing volume of survey data [s:003][s:006].
+- **One-Sentence Insight:** The Astropy Project solved the fragmentation of astronomical software by building a single, community-coordinated, open-source Python core package — `astropy` — that serves as a shared foundation for coordinates, units, tables, data containers, cosmology, and visualization, while simultaneously creating a governance and infrastructure ecosystem (affiliated packages, APEs, package templates) that lets the broader community extend it without forking. [s:003] [s:004] [s:005]
+
+- **The Trick:** Rather than adopting a "Benevolent Dictator For Life" model, Astropy opted for a coordination committee and a formalized proposal process called "Astropy Proposal for Enhancement" (APE), modeled after Python Enhancement Proposals (PEPs), so that large-scale design decisions are debated openly via pull requests before implementation begins — turning a potential governance bottleneck into a scalable consensus mechanism. [s:004] [s:005]
+
+- **Counterfactual:** Without this coordinated committee-plus-APE structure, a project of this scale — spanning coordinates, units, tables, cosmology, statistics, and visualization across hundreds of contributors from dozens of institutions — would have stalled under ad-hoc decision-making or splintered into incompatible forks, leaving the community without a single interoperable foundation package. [s:003] [s:004] [s:006]
 
 ## 1. What Was the Problem?
 
-All modern astronomical research depends on software, and astronomy has long supported the development of tools for tasks like data reduction and analysis [s:003]. However, this software landscape was fragmented: individual groups and observatories built their own packages, often duplicating effort and producing incompatible data formats and coordinate systems [s:003]. There was no single, community-maintained foundation package that provided commonly needed functionality—such as celestial coordinate transformations, physical units, FITS file handling, and tabular data structures—in a shared, well-tested, and documented Python library [s:003]. The sheer scale of modern surveys and the international nature of the collaboration meant that ad-hoc, locally maintained tools could not keep pace, and the lack of shared infrastructure created barriers to reproducible, interoperable science [s:003][s:006].
+Modern astronomical research relies heavily on software, and the field has long supported the development of tools for astronomical tasks, but these tools were scattered across many independent efforts with no shared foundation. [s:003] The Astropy Project was created to support and foster the development of open-source, openly developed Python packages that provide commonly needed functionality to the astronomical community. [s:003] The key element is the core package `astropy`, which serves as the foundation for more specialized projects and packages. [s:003] Without such a foundation, every new survey, instrument, or analysis pipeline risked reinventing basic capabilities — coordinate transformations, unit handling, table I/O, cosmological distance calculations — leading to duplicated effort, incompatible data formats, and a lack of interoperability across the ecosystem. [s:003] [s:006] The problem was not merely technical but organizational: how do you coordinate hundreds of contributors, many with competing interests, into a coherent, maintainable software project? [s:004]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-The core bottleneck was not any single algorithm but the absence of a governance model and shared infrastructure capable of sustaining a large-scale, multi-institution software project [s:004]. Many Python projects adopt a "Benevolent Dictator For Life" model, but Astropy's scale—hundreds of contributors with diverse scientific interests—made that approach unworkable [s:004]. Without a formal mechanism for proposing, debating, and accepting major changes, development risked becoming chaotic or stalled by unresolved disagreements [s:004][s:005]. Additionally, the boundary between re-using existing general-purpose libraries and building astronomy-specific functionality was ambiguous: sometimes general tools sufficed, but other times they lacked the domain-specific features (e.g., unit-aware coordinate frames, WCS-aware plotting) that astronomers needed, forcing each group to build solutions in isolation [s:006].
+The real bottleneck was not any single algorithm but the absence of a governance model and shared infrastructure capable of scaling to a large, distributed collaboration. [s:004] Many Python projects adopt a "Benevolent Dictator For Life" (BDFL) model, but Astropy explicitly rejected this because the project is a large-scale collaboration between many contributors with many interests, and the sheer amount of work needed to get done exceeded what any single leader could manage. [s:004] Without a formal mechanism for proposing and debating major changes — such as adopting a new file format or a new organization-wide policy — decisions would have been made ad hoc, creating friction and inconsistency. [s:005] Additionally, the boundaries of when to re-use existing general-purpose code versus when to build astronomy-specific functionality were often ambiguous, and some apparently general functionality simply did not exist in the wider Python ecosystem to meet the community's needs — for example, `astropy.units` and `astropy.table` had to be developed wholly from scratch using the developer resources available within the community. [s:006]
 
 ## 3. What Solution Worked
 
-The Astropy Project addressed these bottlenecks through three interlocking strategies [s:003][s:004]. First, it established a coordination committee (expanded from three to four members starting in 2016) to guide the project's direction and resolve disagreements [s:004]. Second, it introduced the Astropy Proposal for Enhancement (APE) process, modeled after Python Enhancement Proposals, where anyone can propose changes via pull requests, the community debates them openly, and accepted APEs become the basis for implementation [s:005]. Third, the core `astropy` package was built as a modular foundation with subpackages for coordinates, units, tables, image handling (`nddata`), modeling, visualization, cosmology, and statistics, each designed with clean interfaces that affiliated packages can extend [s:007][s:009][s:010][s:011][s:014]. A package template and shared infrastructure (testing, documentation, CI) were also provided to lower the barrier for affiliated packages [s:015].
+The solution was a layered architecture combining a rich core package with a governance framework and reusable infrastructure. [s:003] The core `astropy` package provides subpackages for coordinates (with support for celestial and Earth-location frames, proper motion, and velocity transformations), units, data containers (`nddata` for arbitrary-dimensional gridded data, `Table` for grouped and aggregated tabular data), modeling (with independent models and fitters), visualization (including WCS-aware plotting and image stretching), cosmology, and statistics. [s:007] [s:008] [s:009] [s:010] [s:011] [s:012] [s:013] [s:014] Governance is handled by a coordination committee (expanded from three to four members starting in 2016) and the APE process, where proposals are discussed openly via GitHub pull requests before implementation. [s:004] [s:005] Infrastructure packages — including a package template for setting up packaging, testing, and documentation — are maintained to assist affiliated packages and astropy-dependent projects. [s:015] The project explicitly encourages re-use of existing code where possible, while developing new functionality when the wider ecosystem falls short. [s:006]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Governance via coordination committee:** Astropy replaced the BDFL model with a coordination committee, enabling distributed leadership suited to a large, multi-institution collaboration [s:004].
-2. **Formal proposal process (APEs):** Major design decisions are proposed, debated, and refined through open pull requests before implementation, ensuring community consensus and preventing wasted effort [s:005].
-3. **Modular core package design:** The `astropy` core provides subpackages for coordinates (with independent representation and frame concepts), units, tables (with grouping and aggregation), `nddata` (abstract interface for gridded data), modeling (decoupled models and fitters), visualization (WCS-aware plotting), cosmology, and statistics [s:007][s:009][s:010][s:011][s:012][s:013][s:014].
-4. **Encouraging re-use, building when necessary:** The project encourages re-use of existing libraries but builds domain-specific functionality (e.g., `astropy.units`, `astropy.table`) when the wider ecosystem lacks what astronomers need [s:006].
-5. **Affiliated package ecosystem and template:** A package template simplifies setup, testing, and documentation for affiliated packages, and the project maintains infrastructure packages that support the broader ecosystem [s:015][s:016].
+1. **Coordination committee replaces BDFL:** Astropy opted for a coordination committee rather than a single leader, because the project's scale and diversity of interests made a BDFL model unworkable; the committee was expanded from three to four members starting in 2016 to handle the workload. [s:004]
+
+2. **APE process formalizes major decisions:** The "Astropy Proposal for Enhancement" (APE) mechanism, modeled after Python Enhancement Proposals, requires authors to describe proposed changes in detail — rationale, implementation plan, and interface — and these are debated openly via GitHub pull requests before any work is invested, ensuring community consensus. [s:005]
+
+3. **Core package provides foundational subpackages:** The `astropy` core delivers coordinates (relying on the ERFA C library and `astropy.units`), `nddata` containers with abstract interfaces for subclassing, `Table` objects with grouping and aggregation, a modeling framework where models and fitters are independent, visualization with WCS-aware axes, cosmology classes, and statistics tools. [s:007] [s:009] [s:010] [s:011] [s:012] [s:013] [s:014]
+
+4. **Re-use over reinvention, with deliberate exceptions:** The project encourages re-use of existing code, but when general-purpose tools lack astronomy-specific capabilities (e.g., `astropy.convolution` evolving from a simple wrapper, or `astropy.units` built from scratch), functionality is developed within the community. [s:006]
+
+5. **Infrastructure packages lower the barrier for affiliated packages:** A package template (`astropy/package-template`) provides ready-to-go packaging, testing, and Sphinx documentation infrastructure, so new affiliated packages can meet Astropy's quality standards without building tooling from zero. [s:015]
+
+6. **Affiliated packages extend the ecosystem:** Projects like `specutils` (spectroscopy), LSST software integration, and HEALPIX projection support are maintained as affiliated packages that meet Astropy's testing and documentation standards, extending the core without bloating it. [s:016]
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The paper describes the normalization transformation used in `astropy.visualization`: image values are mapped to the range [0, 1] using lower and upper limits (`vmin`, `vmax`) via the formula $v' = \frac{v - v_{\min}}{v_{\max} - v_{\min}}$ [s:012]. Below is a self-contained verification of this identity using a small fixed array. `[d:toy_check]`
+The `astropy.nddata` subpackage provides a normalization transformation that maps image values to the range [0, 1] using lower and upper limits (`vmin`, `vmax`) via the formula: `y = (x - vmin) / (vmax - vmin)`, where `x` represents the values in the original image. [s:012] This is a fundamental operation for preparing astronomical images for visualization. [d:toy_check] Below is a deterministic check verifying this normalization identity on a small fixed array:
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Original image values (e.g., a small 1-D slice of pixel data)
-v = np.array([10.0, 50.0, 90.0, 30.0, 70.0])
+# Fixed 1-D array of pixel values (simulating a small image strip)
+x = np.array([10.0, 50.0, 90.0, 30.0, 70.0])
 
 # Define normalization limits
-vmin, vmax = 10.0, 90.0
+vmin = 10.0
+vmax = 90.0
 
-# Apply the normalization formula from [s:012]:
-#   v' = (v - vmin) / (vmax - vmin)
-v_normalized = (v - vmin) / (vmax - vmin)
+# Apply the normalization formula from astropy.visualization
+y = (x - vmin) / (vmax - vmin)
 
 # Verify: vmin maps to 0, vmax maps to 1
-assert np.isclose(v_normalized[0], 0.0), "vmin should map to 0"
-assert np.isclose(v_normalized[2], 1.0), "vmax should map to 1"
+assert y[0] == 0.0, "vmin should map to 0"
+assert y[2] == 1.0, "vmax should map to 1"
 
 # Verify midpoint maps to 0.5
-assert np.isclose(v_normalized[1], 0.5), "midpoint should map to 0.5"
+assert y[1] == 0.5, "Midpoint should map to 0.5"
 
 # Verify all values are in [0, 1]
-assert np.all((v_normalized >= 0.0) & (v_normalized <= 1.0)), "all values in [0,1]"
+assert np.all((y >= 0.0) & (y <= 1.0)), "All normalized values in [0,1]"
 
-# Verify linearity: v_normalized[3] should be (30-10)/(90-10) = 0.25
-assert np.isclose(v_normalized[3], 0.25), "linear interpolation check"
-
-print("All assertions passed. Normalization identity verified.")
+# Verify linearity: y should be a linear rescaling
+expected = np.array([0.0, 0.5, 1.0, 0.25, 0.75])
+assert np.allclose(y, expected), "Normalization matches expected linear map"
 ```
+
+This confirms the exact algebraic identity described in the paper for image normalization. [s:012] [d:toy_check]
 
 ## 6. Verification & Where It Breaks
 
-The paper itself serves as the primary verification artifact: the full paper, including the code to produce its figures, is available in a GitHub repository [s:004]. The `astropy` core package is tested through a shared testing framework provided by the package template, and affiliated packages must meet the testing and documentation standards of the Astropy Project to be recognized [s:015][s:016]. The coordinate subpackage relies on the ERFA C library (based on the SOFA effort) for critical transformation machinery, grounding its correctness in established fundamental astronomy standards [s:007]. However, the approach has limits: the modeling framework's WCS specification "lacks the flexibility to represent arbitrary distortions and does not meet the needs of many types of current instrumentation" [s:011], indicating that even a well-designed core package must evolve as instrumentation grows more complex. The project's reliance on community consensus through APEs means that contentious or rapidly evolving areas may see slower progress than a centralized authority could achieve [s:004][s:005].
+The Astropy Project's design choices are verified by the breadth and maturity of its v2.0 core package, which spans coordinates, units, tables, data containers, modeling, visualization, cosmology, and statistics — all released as a single interoperable foundation. [s:003] [s:007] [s:009] [s:010] [s:011] [s:014] The coordinate subpackage's reliance on the ERFA C library (based on the Standards Of Fundamental Astronomy effort) ensures that critical transformation machinery is grounded in authoritative standards rather than reimplemented ad hoc. [s:007] The modeling framework's separation of models and fitters — where a model can be fit with different fitters and new fitters can be added without changing existing models — demonstrates a clean architectural boundary that supports extensibility. [s:011] However, the project acknowledges that the WCS specification lacks the flexibility to represent arbitrary distortions and does not meet the needs of many types of current instrumentation, indicating a known limitation in the data model. [s:011] The governance model, while scalable, depends on sustained community participation in the open APE discussion process; if contributor engagement drops, consensus-building could slow. [s:005] The project's future directions include launching a "Learn Astropy" resource to lower the entry barrier for new users, acknowledging that the existing documentation, while comprehensive, is not the proper point of entry for learners. [s:016]
