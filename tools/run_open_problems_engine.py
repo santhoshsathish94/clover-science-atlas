@@ -195,11 +195,25 @@ SEED_PROBLEMS: list[dict[str, Any]] = [
         "spec": {"kind": "ramsey", "n": 36, "s": 4, "t": 6},
     },
     {
-        "problem_id": "OPEN-CAPSET-F3-6", "arena": "extremal_combinatorics", "gate_stage": "gate2_open_world_gap",
-        "title": "Cap-Set in F_3^6 (Potechin Optimal=112; Test Golden-Rule Climb Toward 112 Without Peeking)",
-        "source_table": "OEIS A090245 (d=6)", "source_sha256": "oeis_a090245_exact",
-        "known_best_bound": 112.0, "target_goal_bound": 112.0, "sense": "max",
-        "spec": {"kind": "capset", "d": 6},
+        "problem_id": "OPEN-CAPSET-F3-8", "arena": "extremal_combinatorics", "gate_stage": "gate2_open_world_gap",
+        "title": "OPEN Cap-Set in F_3^8 (Romera-Paredes Nature 2023 FunSearch World Record = 512; Open >= 513)",
+        "source_table": "https://oeis.org/A090245 & Nature doi:10.1038/s41586-023-06924-6 (d=8 best known: 512)", "source_sha256": "pmc_10794145_funsearch",
+        "known_best_bound": 512.0, "target_goal_bound": 513.0, "sense": "max",
+        "spec": {"kind": "capset", "d": 8},
+    },
+    {
+        "problem_id": "OPEN-ERDOS-10-GS-ODD-K3", "arena": "erdos_lean4", "gate_stage": "gate2_open_world_gap",
+        "title": "OPEN Erdos #10 / Granville-Soundararajan (1998) Conjecture: Search for Odd Counterexample n > 1 Not Sum of Prime + <=3 Powers of 2",
+        "source_table": "https://www.erdosproblems.com/10 & FormalConjectures/ErdosProblems/10.lean (@[category research open])", "source_sha256": SHA_ERDOS_YAML,
+        "known_best_bound": 0.0, "target_goal_bound": 1.0, "sense": "max",
+        "spec": {"kind": "erdos10_counterexample", "parity": "odd", "k_max": 3},
+    },
+    {
+        "problem_id": "OPEN-ERDOS-10-GS-EVEN-K4", "arena": "erdos_lean4", "gate_stage": "gate2_open_world_gap",
+        "title": "OPEN Erdos #10 / Granville-Soundararajan (1998) Conjecture: Search for Even Counterexample n > 2 Not Sum of Prime + <=4 Powers of 2",
+        "source_table": "https://www.erdosproblems.com/10 & FormalConjectures/ErdosProblems/10.lean (@[category research open]; Grechuk k=3 was 1117175146)", "source_sha256": SHA_ERDOS_YAML,
+        "known_best_bound": 0.0, "target_goal_bound": 1.0, "sense": "max",
+        "spec": {"kind": "erdos10_counterexample", "parity": "even", "k_max": 4},
     },
 
     # --- ARENA 4: Finite Cases & Covering Sub-Theorems of Open Erdos Problems in Lean 4.16.0 ---
@@ -442,6 +456,8 @@ def evaluate_witness(spec: dict[str, Any], witness: Any) -> tuple[bool, bool, fl
         return V.verify_sidon_set(witness, int(spec["N_max"]))
     if kind == "ramsey":
         return V.verify_ramsey_witness(witness, int(spec["n"]), int(spec["s"]), int(spec["t"]))
+    if kind == "erdos10_counterexample":
+        return V.verify_erdos10_counterexample(witness, str(spec["parity"]), int(spec["k_max"]))
     raise ValueError(f"Unknown spec kind: {kind}")
 
 
@@ -484,6 +500,7 @@ def build_cycle_prompt(prob: dict[str, Any], recent_attempts: list[tuple[Any, ..
         "capset": f"`witness.json` MUST be a JSON list of distinct points in `{{0,1,2}}^{spec.get('d')}` containing NO three distinct collinear points `x + y + z == 0 (mod 3)`, maximizing set size.",
         "sidon": f"`witness.json` MUST be a JSON list of distinct ints in `1..{spec.get('N_max')}` whose pairwise sums `a + b` (`a <= b`, INCLUDING `a + a`!) are ALL distinct, maximizing set size.",
         "ramsey": f"`witness.json` MUST be an `n={spec.get('n')}` by `n={spec.get('n')}` symmetric 0/1 adjacency matrix (zero diagonal) with ZERO `{spec.get('s')}`-cliques (`K_{spec.get('s')}`) AND ZERO `{spec.get('t')}`-independent sets (`I_{spec.get('t')}`). ALWAYS write your lowest-violation n={spec.get('n')} matrix to `witness.json` before exiting so the elite pool checkpoints your progress!",
+        "erdos10_counterexample": f"`witness.json` MUST be `{{'n': <int>, 'sieve_checked_range': '<str>'}}` where `n` is a `{spec.get('parity')}` integer (`3 < n <= 10^18`, e.g. constructed via Chinese Remainder Theorem covering congruences on Fermat/Mersenne primes `3, 5, 7, 13, 17, 31, 127, 241, 257, 65537` + fast C++/wheel sieve!) minimizing the number of prime representations `n - sum_{{i<= {spec.get('k_max')}}} 2^{{a_i}}` toward ZERO!",
     }[kind]
 
     best_note = (
@@ -561,6 +578,57 @@ def export_open_problems_ledger() -> None:
         lines.append(f"| `{pid}` | `{eid}` ({box}) | {tps:.1f} | `{tool}` | `{vok}` | {sc_s} | {obs_clean} |")
 
     LEDGER_MD.write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+    # Export individual living investigation dossiers `problems/open/<PROBLEM-ID>.md` for every genuinely open target!
+    open_dossiers_dir = REPO_ROOT / "problems" / "open"
+    open_dossiers_dir.mkdir(parents=True, exist_ok=True)
+    with PG.ro_conn() as conn_d:
+        cur_d = conn_d.cursor()
+        for pid, ar, gs, title, kb, tg, sense, best, st, cyc, src in probs:
+            if gs != "gate2_open_world_gap" or st.startswith("retired"):
+                continue
+            att_rows = cur_d.execute("""
+                SELECT cycle_num, engineer_id, gpu_box, cpu_solver_used, verifier_a_ok AND verifier_b_ok, score, residual_obstruction, created_at
+                FROM open_problem_attempts WHERE problem_id = %s ORDER BY attempt_id DESC LIMIT 12
+            """, (pid,)).fetchall()
+            w_row = cur_d.execute("SELECT best_witness_path, best_witness_sha256 FROM open_problems WHERE problem_id=%s", (pid,)).fetchone()
+            w_path, w_sha = (w_row[0], w_row[1]) if w_row else (None, None)
+            b_disp = f"{best:g}" if best is not None else "none_yet"
+            honest_st = (
+                "CANDIDATE_NEW_BOUND_PENDING_GATE3" if "CANDIDATE" in str(st) else
+                ("TIES_PUBLISHED_WORLD_BEST" if (best is not None and best == kb and kb > 0) else "OPEN_INVESTIGATION_IN_PROGRESS")
+            )
+            att_md = "\n".join(
+                f"- **Cycle {r[0]}** (`{r[1]}` on `{r[2]}`, tool=`{r[3]}`, valid=`{r[4]}`, score=`{r[5]}`): {str(r[6]).replace(chr(10), ' ')[:200]}"
+                for r in att_rows
+            ) or "- *(First cycles launching now on 20-GPU Open-Problem Fleet)*"
+            dossier = (
+                "---\n"
+                f"id: {pid}\n"
+                "kind: open_standing_problem\n"
+                f"arena: {ar}\n"
+                f"title: \"{title}\"\n"
+                f"open_status_source: \"{src}\"\n"
+                f"published_world_best: {kb:g}\n"
+                f"open_target_bound: {tg:g}\n"
+                f"sense: {sense}\n"
+                f"clover_best_verified: {b_disp}\n"
+                f"cycles_investigated: {cyc}\n"
+                f"investigation_status: {honest_st}\n"
+                f"best_witness_file: \"{w_path or ''}\"\n"
+                f"updated_utc: \"{dt.datetime.now(dt.timezone.utc).strftime('%Y-%m-%dT%H:%M:%SZ')}\"\n"
+                "---\n\n"
+                f"# {title}\n\n"
+                f"- **Canonical Open-Status Source:** `{src}`\n"
+                f"- **Published Best-Known Bound:** `{kb:g}` | **Open Unsolved Target:** `{tg:g}` (`{sense}`)\n"
+                f"- **Clover Best Dual-Verified Result So Far:** **`{b_disp}`** (`{honest_st}`)\n"
+                f"- **Total Solver Cycles Investigated:** `{cyc}`"
+                + (f" | **Verified Witness:** [`{w_path}`](../../{w_path}) (`sha256:{str(w_sha)[:12]}`)" if w_path else "")
+                + "\n\n"
+                "## Recent Solver Attempts & Recorded Deterministic Obstacles\n"
+                f"{att_md}\n"
+            )
+            (open_dossiers_dir / f"{pid}.md").write_text(dossier, encoding="utf-8")
     STATUS_JSON.write_text(json.dumps({
         "updated_utc": dt.datetime.now(dt.timezone.utc).isoformat(),
         "parallel_open_gpus": 20,

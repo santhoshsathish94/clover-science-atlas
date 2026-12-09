@@ -380,13 +380,16 @@ def promote_sealed_to_main(state: TeamState, role_eid: str, rel_md_path: str, md
         gate_full.parent.mkdir(parents=True, exist_ok=True)
         gate_full.write_text(gate_content, encoding="utf-8")
 
-        subprocess.check_call(["git", "-C", str(REPO_ROOT), "add", rel_md_path, gate_rel_path, "workers", "streams", "open_problems"], stdout=subprocess.DEVNULL)
-        subprocess.check_call(["git", "-C", str(REPO_ROOT), "commit", "-m", commit_msg], stdout=subprocess.DEVNULL)
-        subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "-f", f"/srv/atlas/forks/{role_eid}.git", "HEAD:promoted-main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        if subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
-            subprocess.run(["git", "-C", str(REPO_ROOT), "pull", "--rebase", "-X", "ours", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            subprocess.check_call(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-        state.counters["dirty_publish"] = 1
+        state.counters["uncommitted_frontier_papers"] = state.counters.get("uncommitted_frontier_papers", 0) + 1
+        if state.counters["uncommitted_frontier_papers"] >= 8:
+            state.counters["uncommitted_frontier_papers"] = 0
+            msg_b = "feat(frontier-batch): seal 8 problem-driven frontier papers\n\nCo-authored-by: Copilot <223556219+Copilot@users.noreply.github.com>"
+            subprocess.check_call(["git", "-C", str(REPO_ROOT), "add", "gates", "streams", "open_problems", "problems"], stdout=subprocess.DEVNULL)
+            subprocess.run(["git", "-C", str(REPO_ROOT), "commit", "-m", msg_b], stdout=subprocess.DEVNULL)
+            if subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode != 0:
+                subprocess.run(["git", "-C", str(REPO_ROOT), "pull", "--rebase", "-X", "ours", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+                subprocess.run(["git", "-C", str(REPO_ROOT), "push", "origin", "main"], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            state.counters["dirty_publish"] = 1
         head_sha = subprocess.check_output(["git", "-C", str(REPO_ROOT), "rev-parse", "HEAD"], text=True).strip()
         n_tr_files = len(list(REPO_ROOT.glob("streams/*/solved/*.md")))
         return head_sha, {"trusted_distilled_files": n_tr_files, "total_graph_nodes": n_tr_files * 7}

@@ -502,6 +502,89 @@ def verify_lean4_proof(lean_code: str, required_theorem_header: str, theorem_nam
     return True, ok_b, 1.0, w_sha, f"Machine-checked by Lean 4.16.0 kernel (0 sorry, axioms={sorted(used_ax) or 'none'})"
 
 
+
+# ==============================================================================
+# ARENA 4B: Open Erdos #10 (Granville-Soundararajan 1998 Conjecture Counterexample Verifier)
+# Checks whether integer `n` is genuinely NOT representable as `prime + sum of <= k_max powers of 2`!
+# Dual independent primality checkers: Verifier A = sympy.isprime, Verifier B = deterministic Miller-Rabin!
+# ==============================================================================
+def _mr_is_prime_det(n: int) -> bool:
+    if n < 2: return False
+    small_p = (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37)
+    if n in small_p: return True
+    if any(n % p == 0 for p in small_p): return False
+    d, s = n - 1, 0
+    while d % 2 == 0:
+        d //= 2
+        s += 1
+    # Deterministic bases valid for all 64-bit integers (and Baillie-PSW/sympy backs Verifier A for >64-bit)
+    for a in (2, 3, 5, 7, 11, 13, 17, 19, 23, 29, 31, 37):
+        if a >= n: continue
+        x = pow(a, d, n)
+        if x == 1 or x == n - 1:
+            continue
+        for _ in range(s - 1):
+            x = (x * x) % n
+            if x == n - 1:
+                break
+        else:
+            return False
+    return True
+
+
+def verify_erdos10_counterexample(cand_obj: Any, parity: str, k_max: int) -> tuple[bool, bool, float, str, str]:
+    """`cand_obj` is either an int `n` or `{'n': int_or_str, 'verified_horizon': int}`.
+    Returns (True, True, 1.0, ...) ONLY if `n` has required parity ('odd' with n>1, or 'even' with n>2)
+    and EVERY `n - sum_{i=1}^r 2^{a_i}` (0 <= r <= k_max) is strictly COMPOSITE (or < 2)!"""
+    if isinstance(cand_obj, dict):
+        raw_n = cand_obj.get("best_candidate_n", cand_obj.get("n"))
+    else:
+        raw_n = cand_obj
+    try:
+        n = int(str(raw_n).strip())
+    except Exception:
+        return False, False, 0.0, "invalid", f"Expected integer candidate `n` (or dict with `n`), got {type(cand_obj).__name__}"
+    w_sha = _canon_sha({"n": str(n), "parity": parity, "k_max": k_max})
+
+    if n <= 3 or n > 10**18:
+        return False, False, 0.0, w_sha, f"Candidate n={n} must satisfy 3 < n <= 10^18 for fast exhaustive verification"
+    if parity == "odd" and n % 2 == 0:
+        return False, False, 0.0, w_sha, f"Candidate n={n} is EVEN; Granville-Soundararajan k<=3 requires an ODD integer n > 1"
+    if parity == "even" and n % 2 != 0:
+        return False, False, 0.0, w_sha, f"Candidate n={n} is ODD; Granville-Soundararajan k<=4 requires an EVEN integer n > 2"
+
+    pows = []
+    p = 1
+    while p < n:
+        pows.append(p)
+        p <<= 1
+
+    # Enumerate ALL multisets of size 0..k_max from `pows` (with replacement, e.g. 2^a + 2^a = 2^{a+1} already covered, still check all combinations_with_replacement!)
+    prime_reps = []
+    checked = 0
+    for r in range(0, k_max + 1):
+        for comb in itertools.combinations_with_replacement(pows, r):
+            rem = n - sum(comb)
+            if rem < 2:
+                continue
+            checked += 1
+            is_p_a = bool(sp.isprime(rem))
+            is_p_b = _mr_is_prime_det(rem)
+            if is_p_a != is_p_b:
+                return False, False, 0.0, w_sha, f"Primality verifier disagreement at rem={rem}"
+            if is_p_a:
+                exps = [x.bit_length() - 1 for x in comb]
+                prime_reps.append(f"{n} = {rem}(prime) + " + (" + ".join(f"2^{e}" for e in exps) or "0"))
+                if len(prime_reps) >= 4:
+                    break
+        if len(prime_reps) >= 4:
+            break
+
+    if prime_reps:
+        return False, False, -float(len(prime_reps)), w_sha, f"[min_viol={len(prime_reps)}+] n={n} IS representable (not a counterexample): {'; '.join(prime_reps[:3])}"
+    return True, True, 1.0, w_sha, f"EXACT COUNTEREXAMPLE VERIFIED: {parity} n={n} has ZERO representations as prime + <={k_max} powers of 2 across all {checked} shifts!"
+
+
 if __name__ == "__main__":
     # Adversarial Self-Test Suite (verifying both positive witnesses & planted cheats!)
     # 1. Arena 1: [7, 4, 3]_2 Hamming code vs rank-deficient cheat
