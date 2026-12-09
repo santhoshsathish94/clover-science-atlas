@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5948967",
+  "md_path": "streams/materials/solved/2018-characterization-and-engineering-of-a-plastic-degrading-aromatic-pol-pmc-5948967.md",
+  "md_sha256": "e9deb29746de241c560937c3ebefc2f41940ba6c610700604a338d1eb3faf744",
+  "source_sha256": "82d0d2f99eff794f961fc5c711b80292c99b16095f726cf59a636245a5bfcede",
+  "canonical_title": "Characterization and engineering of a plastic-degrading aromatic polyesterase",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:09:58.411186+00:00"
+}
