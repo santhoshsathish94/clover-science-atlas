@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6550188",
   "md_path": "streams/medicine/solved/2018-pivotal-trial-of-an-autonomous-ai-based-diagnostic-system-for-detect-pmc-6550188.md",
-  "md_sha256": "df4304715868a3ef4b92cb659cfadd93591b6c063ede9b0d2d244b6377eb6aa2",
+  "md_sha256": "28eceac826e03831d02550f5c530629b28c1c5e89654d06abe0208357ba654a2",
   "source_sha256": "a5350bb160aadf4820f736d801597f76d239894293fb2450063bd72cb2a742d0",
   "canonical_title": "Pivotal trial of an autonomous AI-based diagnostic system for detection of diabetic retinopathy in primary care offices",
   "canonical_year": 2018,
@@ -15,9 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:40:34.292404+00:00",
-  "experimental_model": "human_clinical"
+  "verified_at": "2026-12-09T08:39:56.326989+00:00"
 }
