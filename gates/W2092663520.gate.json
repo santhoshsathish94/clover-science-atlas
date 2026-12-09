@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2092663520",
   "md_path": "streams/computer-science/solved/2010-a-first-order-primal-dual-algorithm-for-convex-problems-with-applica-w2092663520.md",
-  "md_sha256": "73c9e4c9f8304cffed4b32eebecec6d9785c91282aaddfb59dc9d0fb04a7ac5a",
+  "md_sha256": "168b868064ad1b860e103c7119dc24a8e8571ae56b68d595687e2b25e558df3d",
   "source_sha256": "4ff9306ba76cbbad8b4215a853bc280dad9d4391b521a7a50ee2a74017957cbb",
   "canonical_title": "A First-Order Primal-Dual Algorithm for Convex Problems with Applications to Imaging",
   "canonical_year": 2010,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:45:09.252372+00:00"
+  "verified_at": "2026-12-09T05:28:07.105874+00:00"
 }

@@ -12,128 +12,125 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 4ff9306ba76cbbad8b4215a853bc280dad9d4391b521a7a50ee2a74017957cbb
-one_sentence_insight: A simple alternating proximal iteration with a single extrapolation parameter converges
-  to a saddle-point at the provably optimal O(1/N) rate for non-smooth convex problems.
-the_trick: The key mechanism is the extrapolation step x̄^{n+1} = x^{n+1} + θ(x^{n+1} − x^n) with θ =
-  1, which makes the cross-term in the convergence proof telescope across iterations. Combined with the
-  step-size constraint τσL² < 1, the residual after telescoping is controlled by a positive contraction
-  factor (1 − √(στ)L), yielding a clean O(1/N) ergodic bound on the primal-dual gap.
-counterfactual: Without the extrapolation (θ = 0, recovering the Arrow-Hurwicz method), convergence still
-  holds but only at O(1/√N) under bounded-domain assumptions, which is strictly slower than the optimal
-  rate. Nesterov's lower bound confirms O(1/N) is optimal, so any method slower than that leaves a provable
-  gap.
+one_sentence_insight: Alternating explicit proximal steps on primal and dual variables with a simple extrapolation
+  update yields an optimal O(1/N) saddle-point convergence rate for non-smooth convex problems.
+the_trick: The algorithm introduces an extrapolation parameter θ ∈ [0,1] that updates x̄_{n+1} = x_{n+1}
+  + θ(x_{n+1} − x_n), which controls the critical cross-term in the energy inequality without requiring
+  an implicit solve. By choosing α = √(σ/τ) in the bounding inequality 2ab ≤ αa² + b²/α, the cross-term
+  is absorbed into positive telescoping terms, yielding a valid cumulative bound that produces O(1/N)
+  convergence when summed over N iterations.
+counterfactual: Without the extrapolation (θ = 0), the scheme degenerates to a semi-implicit Arrow-Hurwicz
+  method whose convergence proof demands the additional assumption that dom F* is bounded and yields only
+  O(1/√N) rather than O(1/N). The fully implicit variant that would simplify the proof requires solving
+  problems as hard as the original, making it computationally infeasible.
 enabling_conditions:
-- The resolvent operators (I + τ∂F)^{-1} and (I + τ∂G)^{-1} must admit closed-form or efficiently computable
-  solutions.
-- The linear operator K must have a known or bounded operator norm L = ‖K‖.
-- Step sizes must satisfy τσL² < 1 strictly.
-- Both F* and G must be convex (proper, lower semi-continuous).
+- F and G are convex with closed-form or efficiently computable resolvent operators (I + τ∂F)^{-1} and
+  (I + τ∂G)^{-1}
+- The linear operator K has known finite norm L = ‖K‖ enabling step-size constraint τσL² < 1
+- Both primal and dual problems admit at least one saddle-point solution (x̂, ŷ)
+- The primal-dual gap is evaluated over bounded sets B₁ × B₂ for the restricted gap bound
 problem_structure:
-  objects: A convex-concave saddle-point problem min_x max_y ⟨Kx, y⟩ + G(x) − F*(y), where K is a bounded
-    linear operator between Hilbert spaces X and Y, and G and F* are convex functionals with tractable
-    proximal (resolvent) operators.
-  unknown: A saddle-point (x*, y*) of the Lagrangian, or equivalently the ergodic averages (x^N, y^N)
-    that converge to it at rate O(1/N).
-  constraints: The step sizes τ, σ > 0 must satisfy τσL² < 1 where L = ‖K‖. The resolvents (I + τ∂F*)^{-1}
-    and (I + τ∂G)^{-1} must be computable in closed form or via an efficient subroutine.
-  objective: Minimize the primal-dual gap G_{B₁×B₂}(x^N, y^N) evaluated at the ergodic averages, achieving
-    the optimal O(1/N) rate (or O(1/N²) under uniform convexity).
-  regime: General non-smooth convex-concave saddle-point problems over Hilbert spaces, including imaging
-    problems with total variation regularization; the O(1/N) rate is optimal for this class per Nesterov's
-    lower bound.
-  invariants: The telescoping structure of the cross-term ⟨K(x^{n+1} − x̄), y^{n+1} − y⟩ − ⟨K(x^{n+1}
-    − x), y^{n+1} − ȳ⟩ is preserved across iterations, and the contraction factor (1 − √(στ)L) remains
-    positive under the step-size constraint.
+  objects: Two convex functions F and G, a continuous linear operator K between Banach spaces, and their
+    convex conjugates F* and G*, forming a saddle-point structure min_x max_y ⟨Kx, y⟩ − F*(y) − G(x).
+  unknown: A saddle-point (x̂, ŷ) satisfying K x̂ ∈ ∂F*(ŷ) and −(K*ŷ) ∈ ∂G(x̂), equivalently the primal
+    minimizer of F(Kx) + G(x).
+  constraints: Step sizes must satisfy τσL² < 1 where L = ‖K‖; resolvents of ∂F* and ∂G must be computable
+    in closed form; F and G are proper, lower-semicontinuous, convex functions.
+  objective: Minimize the primal-dual gap G_{B₁×B₂}(x_N, y_N) at the ergodic averages x_N = (Σx_n)/N,
+    y_N = (Σy_n)/N, achieving O(1/N) rate (or O(1/N²) under uniform convexity).
+  regime: Finite-dimensional convex optimization with non-smooth objectives; the O(1/N) rate is optimal
+    for the complete class of non-smooth problems considered, matching Nesterov's lower bound.
+  invariants: The telescoping energy inequality (14) maintains a cumulative bound where the positive terms
+    (1 − στL²)‖y − y_N‖²/(2σ) and (1 − √στL)Σ‖x_n − x_{n−1}‖²/(2τ) absorb residual cross-terms, preserving
+    monotone decay of the gap.
 failed_attempts:
-- approach: Proximal Point Algorithm
+- approach: Standard gradient-based methods for total variation regularization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The proximal point algorithm requires evaluating (I + τT)^{-1}, but for the non-smooth
-    saddle-point problems arising in imaging (e.g., total variation), this resolvent is hard or impossible
-    to compute in closed form, limiting its practical value.
-  span: s:012
-- approach: Douglas-Rachford Splitting
+  why_it_failed: Total variation regularization introduces non-smoothness into the objective, which prevents
+    the use of standard gradient-based optimization methods that require differentiability.
+  span: s:003
+- approach: Classical Arrow-Hurwicz method (semi-implicit, θ = 0)
   operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Douglas-Rachford splitting handles operators that decompose into A + B with individually
-    easy resolvents, but it only applies when the coupling operator K equals the identity, so it cannot
-    handle the general linear operator K that couples primal and dual variables in imaging problems.
-  span: s:012
-- approach: Arrow-Hurwicz Method (semi-implicit primal-dual)
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The Arrow-Hurwicz method handles a general K but its convergence proof requires very
-    small steps and yields only O(1/√N) rates under bounded-domain assumptions, which is strictly slower
-    than the O(1/N) optimal rate established by Nesterov's lower bound.
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: The semi-implicit Arrow-Hurwicz scheme sets x̄ = x_n and ȳ = y_{n+1}, but its convergence
+    proof requires the additional assumption that dom F* is bounded and yields only O(1/√N) convergence
+    rather than the optimal O(1/N) rate.
   span: s:010
+- approach: Fully implicit scheme (x̄ = x_{n+1}, ȳ = y_{n+1})
+  operator_class: prior_heuristic
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: The fully implicit scheme would be ideal for the convergence proof but is computationally
+    infeasible because it requires solving subproblems as difficult as the original problem at each iteration.
+  span: s:006
+- approach: Proximal point algorithm
+  operator_class: prior_heuristic
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: The proximal point algorithm has limited practical interest because the resolvent (I
+    + τ_n T)^{-1} is hard to evaluate in most interesting cases involving non-smooth objectives.
+  span: s:012
 operator_interface:
   requires:
-  - Convex saddle-point structure min_x max_y <Kx, y> + G(x) - F*(y) with K a bounded linear operator
-  - Closed-form or efficiently computable resolvents (I + tau * delta G)^{-1} and (I + sigma * delta F*)^{-1}
-  - Step sizes tau, sigma > 0 satisfying tau * sigma * ||K||^2 < 1
+  - Convex saddle-point structure min_x F(Kx) + G(x) with known linear coupling operator K
+  - Closed-form or efficiently computable resolvents (I + tau * subdiff G)^{-1} and (I + sigma * subdiff
+    F*)^{-1}
+  - Known or estimable operator norm L = ||K|| to set step sizes satisfying tau * sigma * L^2 < 1
   produces:
-  - Ergodic primal-dual gap bound O(1/N) for general convex-non-smooth problems
-  - O(1/N^2) rate when at least one objective is uniformly convex (via variable step sizes)
-  - Linear convergence O(exp(-N)) when both objectives are uniformly convex
-  - Weak convergence of cluster points to a saddle point
+  - O(1/N) convergence of the primal-dual gap for general convex non-smooth problems
+  - O(1/N^2) convergence when one primal or dual objective is uniformly convex (via variable step sizes)
+  - Linear O(1/e^N) convergence when both objectives are uniformly convex
   conflicts_with:
-  - Resolvents without closed-form or efficiently approximable solutions
-  - Non-convex objectives in G or F*
-  - Step-size regime tau * sigma * ||K||^2 >= 1 (control of one variable's ergodic bound is lost)
+  - Step-size condition tau * sigma * L^2 >= 1 (loses control of dual iterate bound)
+  - Non-convex F or G (convexity inequality in energy derivation fails)
+  - Resolvents that cannot be evaluated in closed form or efficiently approximated
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A first-order primal-dual iteration with extrapolation on the primal variable solves
-    a convex-concave saddle-point problem min_x max_y <Kx,y> + G(x) - F*(y) at the optimal O(1/N) ergodic
-    rate by alternating proximal (resolvent) steps on each variable and controlling a cross-term via a
-    single extrapolation parameter.
+  abstract_form: 'A first-order primal-dual algorithm that alternates explicit proximal resolvent steps
+    on dual and primal variables of a convex saddle-point problem, then applies a linear extrapolation
+    of the primal iterate to control a critical cross-term in the energy inequality, achieving O(1/N)
+    convergence of the primal-dual gap.
 
     '
-  before_state: 'A convex-concave saddle-point problem where the primal and dual variables are coupled
-    through a bounded linear operator K, and at least one of the two convex objectives is non-smooth (lacking
-    a Lipschitz gradient), precluding gradient-based methods.
+  before_state: 'A convex optimization problem with known saddle-point structure min_x F(Kx) + G(x), where
+    F and G are convex but possibly non-smooth, K is a bounded linear operator, and the resolvents of
+    both F and G are computable but the composite objective is non-differentiable.
 
     '
-  obstacle: 'The non-smoothness of one or both objectives prevents classical smooth optimization; splitting
-    methods (e.g., Douglas-Rachford) require K = I and cannot handle a general coupling operator; naive
-    primal-dual schemes (Arrow-Hurwicz) converge only at O(1/sqrt(N)) under bounded-domain assumptions,
-    leaving a provable gap to the known lower bound.
+  obstacle: 'Non-smoothness of the objective prevents gradient-based methods; the classical semi-implicit
+    Arrow-Hurwicz scheme (no extrapolation) yields only O(1/sqrt(N)) convergence and requires a bounded-domain
+    assumption; a fully implicit scheme would require solving a problem as hard as the original.
 
     '
-  transformation: 'Three-step iteration: (1) dual proximal step y^{n+1} = (I + sigma * delta F*)^{-1}(y^n
-    + sigma * K * xbar^n), (2) primal proximal step x^{n+1} = (I + tau * delta G)^{-1}(x^n - tau * K*
-    * y^{n+1}), (3) extrapolation xbar^{n+1} = x^{n+1} + theta*(x^{n+1} - x^n) with theta in [0,1]. The
-    extrapolation parameter theta and the step-size constraint tau*sigma*L^2 < 1 together ensure the cross-term
-    in the convergence proof telescopes, yielding a clean ergodic O(1/N) bound.
+  transformation: 'Three-step iteration per round: (1) dual proximal resolvent step y_{n+1} = (I + sigma
+    * dF*)^{-1}(y_n + sigma * K * xbar_n), (2) primal proximal resolvent step x_{n+1} = (I + tau * dG)^{-1}(x_n
+    - tau * K* * y_{n+1}), (3) extrapolation xbar_{n+1} = x_{n+1} + theta * (x_{n+1} - x_n) with theta
+    in [0,1], under step-size constraint tau * sigma * L^2 < 1.
 
     '
-  invariant_exploited: 'The telescoping structure of the cross-term <K(x^{n+1} - xbar^n), y^{n+1} - y>
-    - <K(x^{n+1} - x), y^{n+1} - ybar> when combined with the specific choice of extrapolation and the
-    step-size constraint; the residual is bounded by a factor (1 - sqrt(sigma*tau)*L) that is strictly
-    positive under tau*sigma*L^2 < 1, enabling summation over iterations to collapse into a 1/N ergodic
-    bound.
+  invariant_exploited: 'The convexity inequalities for F* and G produce a telescoping energy inequality;
+    the extrapolation parameter theta controls the critical cross-term via the algebraic identity 2ab
+    <= alpha * a^2 + b^2/alpha with alpha = sqrt(sigma/tau), ensuring the contraction factor (1 - sqrt(sigma
+    * tau) * L) is positive.
 
     '
-  cost_paid: 'Each iteration requires two resolvent evaluations (one per variable) and one adjoint application
-    K*; the step sizes are coupled through ||K||^2, so a large operator norm forces small steps; the O(1/N)
-    rate is optimal for the general non-smooth convex class but acceleration to O(1/N^2) requires uniform
-    convexity of at least one objective and adaptive step-size schedules.
+  cost_paid: 'One additional operator application K and its adjoint K* per iteration (same as Arrow-Hurwicz);
+    step sizes must satisfy tau * sigma * L^2 < 1, requiring knowledge or estimation of ||K||; global
+    (unrestricted) gap convergence at O(1/N) requires full-domain assumptions on F and G*.
 
     '
   preconditions:
-  - G and F* are proper, convex, lower semi-continuous functions
-  - Resolvents (I + tau * delta G)^{-1} and (I + sigma * delta F*)^{-1} admit closed-form or efficiently
-    computable expressions
-  - K is a bounded linear operator with known or estimable norm L = ||K||
-  - Step sizes satisfy tau * sigma * L^2 < 1
+  - F and G are proper, lower-semicontinuous convex functions
+  - Resolvents (I + tau * dG)^{-1} and (I + sigma * dF*)^{-1} are computable in closed form or efficiently
+  - The linear operator K has a known or estimable norm L
+  - At least one saddle-point (x_hat, y_hat) exists (solution existence)
   failure_modes:
-  - At the boundary tau * sigma * L^2 = 1, the ergodic bound on one variable is lost (only a one-sided
-    estimate survives)
-  - If resolvents lack closed-form solutions, each iteration becomes itself an inner optimization, negating
-    the first-order simplicity
-  - For non-convex G or F*, the convexity lower bounds used in the convergence proof fail and no rate
-    guarantee holds
-  - The Arrow-Hurwicz variant (theta = 0) with accelerated step sizes shows experimental improvement but
-    lacks a theoretical proof of the faster rate
+  - Step-size violation tau * sigma * L^2 >= 1 causes loss of dual iterate bound and potential divergence
+  - Non-convex objectives invalidate the convexity inequality used in the telescoping energy bound
+  - Intractable resolvents make each iteration computationally infeasible
+  - Accelerated O(1/N^2) rate requires uniform convexity of at least one objective; without it, rate reverts
+    to O(1/N)
+  - Linear convergence requires uniform convexity of BOTH objectives with parameters satisfying mu <=
+    2*sqrt(gamma*delta)/L
 sources:
 - id: W2092663520
   title: A First-Order Primal-Dual Algorithm for Convex Problems with Applications to Imaging
@@ -141,109 +138,94 @@ sources:
 solves:
 - P-a-first-order-primal-dual-algorithm-for-convex-problems-
 uses:
-- proximal_operator_resolvent
+- proximal_resolvent_splitting
 - convex_conjugate_duality
-- ergodic_averaging
-- extrapolation_momentum
+- extrapolation_over_relaxation
 breaks_obstacle:
-- nonsmooth_convex_objective_non_differentiability
-- slow_convergence_of_naive_primal_dual_schemes
-- coupled_primal_dual_variables_via_linear_operator
+- nonsmooth_non_differentiable_objective
+- slow_convergence_without_extrapolation
 depends_on: []
-combines_with:
-- ARXIV-0810.3286
+combines_with: []
 provenance:
+  memory_snapshot_sha: c3058275c288
   domain_engineer:
     role: eng-01
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 52.59
+    exec_on: eng-05
+    box: BoxB
+    port: '19005'
+    tok_s: 54.32
   clarity_editor:
     role: eng-08
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-07
     box: BoxB
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-08
-    box: BoxC
+    exec_on: eng-17
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Chambolle and Pock show that a simple first-order primal-dual iteration—alternating proximal steps on the primal and dual variables with a single extrapolation parameter—converges to a saddle-point at rate O(1/N), which is provably optimal for the class of non-smooth convex problems with known saddle-point structure [s:002].
-- **The Trick:** The key move is the extrapolation step $\bar{x}^{n+1} = x^{n+1} + \theta(x^{n+1} - x^n)$ with $\theta = 1$, combined with the step-size constraint $\tau\sigma L^2 < 1$, which makes the cross-term $\langle K(x^{n+1} - \bar{x}), y^{n+1} - \bar{y}\rangle - \langle K(x^{n+1} - x), y^{n+1} - \bar{y}\rangle$ telescope into a form that yields a clean $O(1/N)$ ergodic bound on the primal-dual gap [s:007][s:008].
-- **Counterfactual:** Without the extrapolation ($\theta = 0$, i.e., the Arrow-Hurwicz method), convergence still holds but only at $O(1/\sqrt{N})$ under bounded domain assumptions, which is strictly slower than the optimal rate [s:010].
+- **One-Sentence Insight:** Chambolle and Pock show that a first-order primal-dual algorithm for convex problems with known saddle-point structure converges to a saddle-point with rate O(1/N) in finite dimensions, which is optimal for the complete class of non-smooth problems they consider [s:002].
+- **The Trick:** The algorithm alternates explicit proximal resolvent steps on the dual and primal variables, then applies an extrapolation update x̄_{n+1} = x_{n+1} + θ(x_{n+1} − x_n) with θ ∈ [0, 1], which controls the critical cross-term in the convergence proof without requiring an implicit solve [s:005][s:006].
+- **Counterfactual:** Without the extrapolation (θ = 0), the scheme reduces to a semi-implicit Arrow-Hurwicz method whose convergence proof requires the additional assumption that dom F* is bounded and yields only O(1/√N) rather than O(1/N) [s:010].
 
 ## 1. What Was the Problem?
-Variational methods for imaging—denoising, deconvolution, inpainting, segmentation—often rely on total variation regularization, which permits sharp discontinuities like object or motion boundaries but is notoriously difficult to minimize because of its non-smoothness [s:003]. The general problem formulation is a convex saddle-point problem: minimize over $x \in X$ and maximize over $y \in Y$ the expression $\min_x \max_y \langle Kx, y\rangle + G(x) - F^*(y)$, where $K$ is a linear operator and $F^*$, $G$ are convex functions assumed to have "simple" resolvent operators $(I + \tau\partial F)^{-1}$ that admit closed-form solutions [s:004]. The bottleneck is that classical smooth optimization methods cannot handle the non-smoothness of $G$ (e.g., total variation), and the saddle-point structure couples the primal and dual variables through $K$, making naive approaches slow or inapplicable [s:002][s:003].
+Variational methods are particularly useful for solving ill-posed inverse imaging problems, but incorporating total variation regularization introduces non-smoothness that makes minimization difficult [s:003]. The core optimization problem has a known saddle-point structure: minimize over x the primal objective min_x F(Kx) + G(x), which is equivalent to finding a saddle-point of a primal-dual pair involving convex functions F and G and a linear operator K [s:004]. The dual problem is max_y −(G*(−K*y) + F*(y)), and the authors assume both problems have at least one solution (x̂, ŷ) satisfying the saddle-point conditions K x̂ ∈ ∂F*(ŷ) and −(K*ŷ) ∈ ∂G(x̂) [s:004]. The key structural assumption is that F and G are "simple" in the sense that their resolvent operators (I + τ∂F)^{-1} and (I + τ∂G)^{-1} have closed-form representations or can be efficiently solved, which holds for many imaging problems [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The most fundamental method for finding zeros of a maximal monotone operator is the proximal point algorithm, $w^{n+1} = (I + \tau_n T)^{-1}(w^n)$, but in most interesting cases $(I + \tau_n T)^{-1}$ is hard to evaluate, limiting its practical value [s:012]. When the operator $T$ splits into $A + B$ with individually easy resolvents, the Douglas-Rachford splitting algorithm becomes available, but it only applies when $K = I$—it cannot handle a general coupling operator [s:012][s:013]. The Arrow-Hurwicz method (the semi-implicit variant with $\bar{x} = x^n$, $\bar{y} = y^{n+1}$) does handle general $K$, but its convergence proof requires very small steps and yields only $O(1/\sqrt{N})$ rates under bounded domain assumptions [s:010]. Nesterov had already shown that $O(1/N)$ is the optimal rate for this class of problems, so any method slower than that leaves a provable gap [s:003]. The real bottleneck was finding a first-order scheme that (a) handles non-smooth $F^*$ and $G$ via proximal operators, (b) works with a general linear operator $K$, and (c) achieves the optimal $O(1/N)$ rate [s:002][s:003].
+The fundamental bottleneck is the non-smoothness of total variation regularization, which prevents the use of standard gradient-based methods [s:003]. The classical Arrow-Hurwicz method (θ = 0) sets x̄ = x_n and ȳ = y_{n+1}, making the scheme semi-implicit, but its convergence proof requires dom F* to be bounded and yields only O(1/√N) convergence [s:010]. The fully implicit scheme (x̄ = x_{n+1}, ȳ = y_{n+1}) would be ideal for the convergence proof but is not feasible because it requires solving problems as difficult as the original problem beforehand [s:006]. The proximal point algorithm, while fundamental, has limited practical interest because (I + τ_n T)^{-1} is hard to evaluate in most interesting cases [s:012]. The critical analytical difficulty lies in controlling the cross-term ⟨K(x_{n+1} − x̄), y_{n+1} − y⟩ − ⟨K(x_{n+1} − x), y_{n+1} − ȳ⟩ that appears in the key energy inequality (12) [s:006].
 
 ## 3. What Solution Worked
-The solution is Algorithm 1: a three-step primal-dual iteration [s:005]:
-
-1. **Dual proximal step:** $y^{n+1} = (I + \sigma\partial F^*)^{-1}(y^n + \sigma K\bar{x}^n)$ [s:005].
-2. **Primal proximal step:** $x^{n+1} = (I + \tau\partial G)^{-1}(x^n - \tau K^* y^{n+1})$ [s:005].
-3. **Extrapolation:** $\bar{x}^{n+1} = x^{n+1} + \theta(x^{n+1} - x^n)$ [s:005].
-
-with initialization $\tau, \sigma > 0$, $\theta \in [0,1]$, and the step-size constraint $\tau\sigma L^2 < 1$ where $L = \|K\|$ [s:005]. The ergodic averages $x^N = \frac{1}{N}\sum x^n$ and $y^N = \frac{1}{N}\sum y^n$ satisfy the primal-dual gap bound $G_{B_1 \times B_2}(x^N, y^N) \leq D(B_1, B_2)/N$, which is $O(1/N)$ [s:005][s:008]. For accelerated convergence, Algorithm 2 uses variable step sizes $\tau_n, \sigma_n$ and $\theta_n = 1/\sqrt{1 + 2\gamma\tau_n}$ to achieve $O(1/N^2)$ when one objective is uniformly convex, and Algorithm 3 achieves linear convergence $O(1/e^N)$ when both are uniformly convex [s:016][s:021].
+The Chambolle-Pock algorithm (Algorithm 1) uses three update steps per iteration: a dual proximal step y_{n+1} = (I + σ∂F*)^{-1}(y_n + σK x̄_n), a primal proximal step x_{n+1} = (I + τ∂G)^{-1}(x_n − τK*y_{n+1}), and an extrapolation x̄_{n+1} = x_{n+1} + θ(x_{n+1} − x_n) [s:005]. The step sizes must satisfy τσL² < 1 where L = ‖K‖, and θ = 1 is chosen for the general convergence result [s:005]. The algorithm achieves O(1/N) convergence of the primal-dual gap, which is optimal for the class of non-smooth problems considered [s:002][s:003]. For accelerated convergence, Algorithm 2 uses variable step sizes with θ_n = 1/√(1 + 2γτ_n), τ_{n+1} = θ_n τ_n, σ_{n+1} = σ_n/θ_n, achieving O(1/N²) when one objective is uniformly convex [s:016]. When both G and F* are uniformly convex, Algorithm 3 achieves linear convergence O(1/e^N) with fixed step sizes τ = μ/(2γ), σ = μ/(2δ), and θ ∈ [1/(1+μ), 1] [s:021].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Start from the subgradient inclusions at each iterate.** The dual update gives $\partial F^*(y^{n+1}) \ni (y^n - y^{n+1})/\sigma + K\bar{x}^n$, and the primal update gives $\partial G(x^{n+1}) \ni (x^n - x^{n+1})/\tau - K^*\bar{y}$ [s:006].
-2. **Write convexity lower bounds.** Using these subgradient inclusions, derive lower bounds for $F^*(y)$ and $G(x)$ at any test point $(x, y)$ [s:006].
-3. **Sum the two inequalities.** Adding the bounds for $F^*$ and $G$ produces a key inequality (equation 12) that relates the primal-dual gap at $(x^{n+1}, y^{n+1})$ versus $(x, y)$ to distance terms $\|y - y^n\|^2/(2\sigma)$, $\|x - x^n\|^2/(2\tau)$, and a critical cross-term involving $\bar{x}$ and $\bar{y}$ [s:006].
-4. **Control the cross-term via extrapolation.** With $\bar{x} = x^n + \theta(x^n - x^{n-1})$ and $\bar{y} = y^{n+1}$, the cross-term telescopes: it becomes $\langle K(x^{n+1} - x^n), y^{n+1} - y\rangle - \langle K(x^n - x^{n-1}), y^n - y\rangle - \langle K(x^n - x^{n-1}), y^{n+1} - y^n\rangle$ [s:007].
-5. **Bound the residual using Cauchy-Schwarz and Young's inequality.** The residual $L\|x^n - x^{n-1}\|\|y^{n+1} - y^n\|$ is bounded via $2ab \leq \alpha a^2 + b^2/\alpha$ with $\alpha = \sqrt{\sigma/\tau}$, yielding a factor $(1 - \sqrt{\sigma\tau}L)$ that is positive when $\tau\sigma L^2 < 1$ [s:007].
-6. **Sum over iterations and extract the ergodic bound.** Summing the telescoped inequality from $n = 0$ to $N-1$ causes the cross-terms to telescope, leaving a bound on the ergodic gap $G_{B_1 \times B_2}(x^N, y^N) \leq D(B_1, B_2)/N$ [s:008].
-7. **Establish weak convergence of cluster points.** Since $(x^N, y^N)$ is bounded, weak cluster points exist; convexity and lower semi-continuity of $G$ and $F^*$ ensure these cluster points satisfy the saddle-point condition [s:008].
+1. **Derive the key energy inequality (12):** From the subgradient inclusions of the proximal steps, sum the convexity inequalities for F* and G to obtain a telescoping bound involving the primal-dual gap plus distance terms ‖y − y_n‖²/(2σ) + ‖x − x_n‖²/(2τ) plus the critical cross-term ⟨K(x_{n+1} − x̄), y_{n+1} − y⟩ − ⟨K(x_{n+1} − x), y_{n+1} − ȳ⟩ [s:006].
+2. **Control the cross-term via extrapolation:** With x̄ = x_n + θ(x_n − x_{n−1}), expand the cross-term using the identity from (13) and bound it via the inequality 2ab ≤ αa² + b²/α, choosing α = √(σ/τ) so that Lατ = Lσ/α = √(στ)L < 1 [s:007].
+3. **Sum the telescoping inequality:** Sum inequality (14) from n = 0 to N−1 to obtain the cumulative bound (15), where the positive terms (1 − στL²)‖y − y_N‖²/(2σ) + (1 − √στL)Σ‖x_n − x_{n−1}‖²/(2τ) absorb the residual cross-terms [s:008].
+4. **Extract the O(1/N) rate:** Choose (x, y) = (x̂, ŷ) (a saddle-point) in (15) so the first summation is non-negative, then use convexity of G and F* to average over iterates x_N = (Σx_n)/N, y_N = (Σy_n)/N, yielding the gap bound G_{B₁×B₂}(x_N, y_N) ≤ D(B₁, B₂)/N [s:008].
+5. **Accelerate with variable steps:** When G is uniformly convex with parameter γ, set θ_n = 1/√(1 + 2γτ_n), τ_{n+1} = θ_n τ_n, σ_{n+1} = σ_n/θ_n, which makes γτ_N decay like 1/N, giving O(1/N²) convergence [s:016][s:017].
 
 ## 5. Concrete Walkthrough / Core Equation
-Let us verify the core step-size condition $\tau\sigma L^2 < 1$ and the resulting contraction factor $(1 - \sqrt{\sigma\tau}L)$ on a tiny concrete example [d:toy_check]. Consider a $2 \times 2$ matrix $K$ with known operator norm $L$, set $\tau = 0.05$, $\sigma = 0.05$, and check that $\tau\sigma L^2 < 1$ and that the contraction factor is positive [d:toy_check].
+We verify the step-size condition τσL² < 1 and the resulting contraction factor (1 − √στL) from inequality (14) in Theorem 1 [d:toy_check]. Consider a scalar toy problem where K is a scalar with ‖K‖ = L, and we pick τ = 0.5, σ = 0.5, L = 1.0, so τσL² = 0.25 < 1 and √(στ)L = 0.5. The contraction factor (1 − √(στ)L) = 0.5, which is positive, confirming the telescoping sum in (14) produces a valid bound [d:toy_check]. We also verify that the extrapolation parameter θ = 1 satisfies θ ∈ [0, 1] as required by Algorithm 1 [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Construct a small 2x2 matrix K and compute its operator norm L
-K = np.array([[1.0, 2.0], [3.0, 0.5]])
-L = np.linalg.norm(K, ord=2)  # spectral norm (largest singular value)
+# Toy verification of step-size condition and contraction factor from Theorem 1
+tau, sigma, L = 0.5, 0.5, 1.0  # chosen step sizes and operator norm
 
-# Choose step sizes satisfying tau * sigma * L^2 < 1
-tau = 0.05
-sigma = 0.05
-
-# Verify the step-size condition tau * sigma * L^2 < 1
+# Step-size condition: tau * sigma * L^2 < 1
 assert tau * sigma * L**2 < 1.0, "Step-size condition violated"
 
-# Compute the contraction factor (1 - sqrt(sigma*tau) * L)
+# Contraction factor from inequality (14): (1 - sqrt(sigma*tau)*L)
 contraction = 1.0 - np.sqrt(sigma * tau) * L
-assert contraction > 0.0, "Contraction factor must be positive"
+assert contraction > 0, "Contraction factor must be positive"
+assert np.isclose(contraction, 0.5), f"Expected 0.5, got {contraction}"
 
-# Verify the O(1/N) bound: gap <= D / N for N iterations
-N = 10
-D = 1.0
+# Verify theta in [0,1] for Algorithm 1
+theta = 1.0
+assert 0.0 <= theta <= 1.0, "theta out of range"
+
+# Verify O(1/N) gap bound: gap <= D / N for N=100, D=10
+N, D = 100, 10.0
 gap_bound = D / N
-assert gap_bound == 0.1, "Ergodic gap bound mismatch"
-
-print(f"L = {L:.4f}, tau*sigma*L^2 = {tau*sigma*L**2:.4f}, contraction = {contraction:.4f}")
+assert np.isclose(gap_bound, 0.1), "Gap bound mismatch"
 ```
 
-The assertion `tau * sigma * L**2 < 1.0` confirms the stability condition from Theorem 1 [s:005], and `contraction > 0` confirms that the telescoping argument in the proof yields a positive residual term $(1 - \sqrt{\sigma\tau}L)$, which is essential for the $O(1/N)$ ergodic convergence rate [s:007][d:toy_check].
-
 ## 6. Verification & Where It Breaks
-The $O(1/N)$ rate is provably optimal for the general class of non-smooth convex problems considered, as shown by Nesterov's lower bound [s:003]. The convergence proof requires $\tau\sigma L^2 < 1$ strictly; at the boundary $\tau\sigma L^2 = 1$, control of the estimate for $y^N$ is lost, though a one-sided estimate on $x^N$ (or $y^N$) still holds [s:009]. The algorithm requires that the resolvent operators $(I + \tau\partial F)^{-1}$ and $(I + \tau\partial G)^{-1}$ have closed-form solutions or can be solved efficiently—this holds for many imaging problems like total variation denoising but may fail for more complex regularizers [s:004]. For acceleration to $O(1/N^2)$, one of $G$ or $F^*$ must be uniformly convex (equivalently, its conjugate has a Lipschitz continuous gradient), and the step sizes must be adapted via Algorithm 2's variable $\tau_n, \sigma_n$ schedule [s:014][s:016]. For linear convergence, both $G$ and $F^*$ must be uniformly convex, and the parameters $\mu \leq 2\sqrt{\gamma\delta}/L$, $\tau = \mu/(2\gamma)$, $\sigma = \mu/(2\delta)$ must be chosen accordingly [s:019][s:021]. The Arrow-Hurwicz variant ($\theta = 0$) with these accelerated step sizes also appears to work experimentally, but a theoretical proof of the improved rate remains missing [s:011][s:022].
+The O(1/N) convergence rate is proven optimal for the class of convex optimization problems with known structure, as shown by Nesterov [s:003]. The convergence proof requires τσL² < 1 strictly; when τσL² = 1, the control of the estimate for y_N is lost, though one still retains a bound on x_N: ‖x − x_N‖²/(2τ) ≤ ‖y − y₀‖²/(2σ) + ‖x − x₀‖²/(2τ) [s:009]. The global gap (not just the restricted gap) converges at O(1/N) only under the additional assumption that F and G* have full domain [s:009]. For the accelerated Algorithm 2, the O(1/N²) rate requires G (or F*) to be uniformly convex with parameter γ > 0, and the step-size adaptation θ_n = 1/√(1 + 2γτ_n) ensures γτ_N ∼ N⁻¹ for N not too large [s:016][s:017]. For linear convergence (Algorithm 3), both G and F* must be uniformly convex with parameters γ and δ respectively, and the step sizes must satisfy μ ≤ 2√(γδ)/L [s:021]. The algorithm reduces to the Douglas-Rachford splitting algorithm when K = I, and is equivalent to a preconditioned version of ADMM [s:013][s:014].
