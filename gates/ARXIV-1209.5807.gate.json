@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1209.5807",
+  "md_path": "streams/computer-science/solved/2014-fundamental-limits-of-caching-arxiv-1209.5807.md",
+  "md_sha256": "59aec4b686c73f19e93adca92192e4db73b9317294ec8c152b2e502ae5b8cb0f",
+  "source_sha256": "fbb86e960942fb98bfc40c760ae0a39f9d094fb5b300f02830b2b8d7e1485873",
+  "canonical_title": "Fundamental Limits of Caching",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:46:49.600193+00:00"
+}
