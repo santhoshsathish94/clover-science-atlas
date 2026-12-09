@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10949956",
+  "md_path": "streams/biology-genetics/solved/2023-transfer-learning-enables-predictions-in-network-biology-pmc-10949956.md",
+  "md_sha256": "6557df4dad1fe7e591a2dc43faa0c1c70901f0c031518c2921eae34cf2a5e901",
+  "source_sha256": "8854908faed55aaee0c4aff8f9734a0293e8edf6adaf92716a1322628e235bd2",
+  "canonical_title": "Transfer learning enables predictions in network biology",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:48:31.492846+00:00"
+}
