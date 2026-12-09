@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7723445",
+  "md_path": "streams/medicine/solved/2020-safety-and-efficacy-of-the-chadox1-ncov-19-vaccine-azd1222-against-s-pmc-7723445.md",
+  "md_sha256": "1c9f44e00dc42203288a6b2a0a6e079275522afeaa0c15a510b83d40cc1a846c",
+  "source_sha256": "e5333abc9ca7a1dced806dcd005e1cad3634a2678071da26e9b54930713ff87b",
+  "canonical_title": "Safety and efficacy of the ChAdOx1 nCoV-19 vaccine (AZD1222) against SARS-CoV-2: an interim analysis of four randomised controlled trials in Brazil, South Africa, and the UK",
+  "canonical_year": 2020,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:49:51.291891+00:00"
+}
