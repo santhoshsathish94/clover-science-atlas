@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1707.01976",
+  "md_path": "streams/neuroscience/solved/2018-convolutional-neural-networks-for-seizure-prediction-using-intracran-arxiv-1707.01976.md",
+  "md_sha256": "1805e72ea830809be96bca3bec6ea0e37d05015178e713b9d3bd5830716de7f2",
+  "source_sha256": "81b71705a30216890eb09c12a5b009fcbd93ea063790c869b6359a8223735105",
+  "canonical_title": "Convolutional neural networks for seizure prediction using intracranial and scalp electroencephalogram",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:08:33.213352+00:00"
+}
