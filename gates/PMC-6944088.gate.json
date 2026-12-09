@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6944088",
+  "md_path": "streams/chemistry/solved/2020-checkcif-validation-alerts-what-they-mean-and-how-to-respond-pmc-6944088.md",
+  "md_sha256": "c79e9483e2e1dedaaa9b91448dda9ceb63407a0a92dfaacebf696ed594d3dcee",
+  "source_sha256": "e173248dbb8b16453469eefd7e72a4b0d5e084a438358ffc859f629b824a422f",
+  "canonical_title": "checkCIF validation ALERTS: what they mean and how to respond",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:28:07.257454+00:00"
+}
