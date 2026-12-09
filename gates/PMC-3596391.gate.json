@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3596391",
+  "md_path": "streams/computer-science/solved/2013-evaluating-amazon-s-mechanical-turk-as-a-tool-for-experimental-behav-pmc-3596391.md",
+  "md_sha256": "f41910ea9b8fe61afc6c4a799362c517346a1a08d5759ea75574ffe2852b1713",
+  "source_sha256": "050efe22512c1380395a17c72dad42f5ed756660a8c0733e25323dfb239303a1",
+  "canonical_title": "Evaluating Amazon's Mechanical Turk as a Tool for Experimental Behavioral Research",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:19:25.371307+00:00"
+}
