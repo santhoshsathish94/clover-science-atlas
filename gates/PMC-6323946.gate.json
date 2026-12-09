@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6323946",
+  "md_path": "streams/biology-genetics/solved/2018-gencode-reference-annotation-for-the-human-and-mouse-genomes-pmc-6323946.md",
+  "md_sha256": "73a3fc0460d71b08f1a6495fbf8df976ec3b943662a9823345c1c73b9ed4dcf3",
+  "source_sha256": "e8f01751dc0bdccb111cdbf1094e7b165cd17d61bc6673202f11f41967fdb903",
+  "canonical_title": "GENCODE reference annotation for the human and mouse genomes",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:42:35.666550+00:00"
+}
