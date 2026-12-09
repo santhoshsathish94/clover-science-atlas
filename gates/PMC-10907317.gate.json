@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10907317",
+  "md_path": "streams/economics/solved/2024-a-turing-test-of-whether-ai-chatbots-are-behaviorally-similar-to-hum-pmc-10907317.md",
+  "md_sha256": "08075212248bb2e3b4c96c8403028f006e045f86dda903d635467eb4e571b9ff",
+  "source_sha256": "02141a79891adcb5ecb9bc292f1ac5be6e4f11aee13af7cc2858e3e75b177db9",
+  "canonical_title": "A Turing test of whether AI chatbots are behaviorally similar to humans",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:28:45.058238+00:00"
+}
