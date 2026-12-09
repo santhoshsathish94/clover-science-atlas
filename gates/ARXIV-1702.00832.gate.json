@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1702.00832",
   "md_path": "streams/ai-solved-science/solved/2017-an-introduction-to-deep-learning-for-the-physical-layer-arxiv-1702.00832.md",
-  "md_sha256": "7f6a9d9fccead77cd0a76f52962ae161f96c827acd6fa7152be06316241a0a4f",
+  "md_sha256": "e5c09e6791786f0189ca4d7b778ff300e38cd31a102009ded41a12a276a7bad3",
   "source_sha256": "ebb149ec00690c84f9615c2bfc399b8bb60e46e8bc572666d78c853c912c7334",
   "canonical_title": "An Introduction to Deep Learning for the Physical Layer",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:46:02.548795+00:00"
+  "verified_at": "2026-12-09T04:32:19.086327+00:00"
 }
