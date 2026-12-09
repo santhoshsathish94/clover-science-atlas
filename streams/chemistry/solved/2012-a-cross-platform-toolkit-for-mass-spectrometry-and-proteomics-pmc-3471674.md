@@ -12,150 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 3e8cde09ec0131736312251a7da7366884874526d7191f92a8eddda907637bdd
-one_sentence_insight: ProteoWizard eliminated redundant per-vendor reader code across proteomics by wrapping
-  all mass-spectrometry file formats behind a single, modular, open-source C++ API.
-the_trick: The team negotiated direct redistribution licenses from five major instrument vendors, embedding
-  their proprietary reader libraries inside the toolkit so that no instrument-control software was needed.
-  Each vendor format is then reduced to a thin plug-in adapter that translates native data into one unified
-  msData interface, meaning downstream applications never touch format-specific code.
-counterfactual: Without the unified adapter interface, every new proteomics tool would have to independently
-  implement vendor-specific readers, basic mass computations, and file-format parsers, making cross-platform
-  comparison of results nearly impossible and multiplying maintenance burden across the field.
+one_sentence_insight: ProteoWizard eliminated proteomics software fragmentation by building a modular,
+  cross-platform open-source toolkit with a unified data access interface that abstracts all vendor and
+  open mass spectrometry formats behind a single API.
+the_trick: The toolkit distributes vendor-provided reader libraries directly from AB SCIEX, Agilent, Bruker,
+  Thermo Fisher Scientific, and Waters under negotiated licenses, completely independent of instrument
+  control software, so any developer can access raw vendor data without owning instruments. A strict layered
+  dependency hierarchy ensures each library only depends on lower-level libraries, creating a single maintenance
+  point and a plug-in adapter interface for adding new format readers without touching core code.
+counterfactual: Without the unified interface and direct vendor library distribution, each vendor format
+  would require its own dedicated converter dependent on instrument control software, meaning researchers
+  without physical instruments could not access or convert vendor datafiles, and cross-platform comparison
+  of proteomics analyses would remain impossible.
 enabling_conditions:
-- Generous redistribution licenses secured from AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific, and
-  Waters for their vendor reader libraries
-- Strict layered dependency architecture (data → utility → analysis) enforcing interface stability and
-  independent testability at each level
-- Apache 2.0 open-source licensing enabling both academic and commercial reuse without restrictive terms
-- HUPO-PSI open interchange standards (mzML, mzXML, mzIdentML) providing a shared semantic vocabulary
-  that maps directly to C++ data structures
-- Cross-language bindings (CLI, mzR) allowing access from C#, R, IronPython, and Visual Basic beyond C++
+- Negotiated licenses from five major instrument vendors (AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific,
+  Waters) to distribute their reader libraries independently of instrument control software
+- Strict modular dependency hierarchy where each library only depends on libraries at lower levels, enforcing
+  stability and enabling independent development
+- Permissive Apache 2.0 license allowing both academic and commercial use across Linux, Windows, and OSX
+- HUPO-PSI community standards providing a shared vocabulary of data elements translated directly into
+  C++ data structures
+- Plug-in reader adapter architecture allowing new format support without modifying core data structures
 problem_structure:
-  objects: Mass-spectrometry raw data files in heterogeneous vendor-specific and open interchange formats
-    (mzML, mzXML, MGF, pepXML, mzIdentML), each encoding peptide fragmentation spectra, chromatographic
-    traces, and metadata in incompatible binary or XML schemas.
-  unknown: A unified, format-agnostic data-access API and shared computational library that any proteomics
-    application can call to read, convert, and analyze mass-spectrometry data without reimplementing vendor
-    readers or basic proteomics algorithms.
-  constraints: Vendor reader libraries historically depended on instrument-control software, making them
-    inaccessible without physical hardware. Open interchange formats could not capture all vendor-specific
-    metadata. Each library must depend only on lower-level libraries, enforcing strict acyclic dependency
-    ordering. Computational export steps (e.g., centroiding) must not alter results, preserving cross-platform
-    comparability.
-  objective: Eliminate redundant per-vendor reader development and enable reproducible, cross-platform
-    proteomics analysis by providing one modular toolkit whose layered architecture absorbs all format
-    complexity and common computations.
-  regime: Post-2005 high-throughput proteomics where a proliferation of vendor formats and open standards
-    coexists, and the field spans multiple instrument platforms, laboratories, and programming languages.
-  invariants: The peptide monoisotopic mass identity (sum of residue masses plus terminal water equals
-    sum of free amino acid masses minus (n−1) waters) is invariant across all formats. HUPO-PSI data element
-    semantics are stable and map one-to-one to C++ structures. The adapter interface contract remains
-    unchanged when new vendor formats are added.
+  objects: Mass spectrometry datafiles in heterogeneous formats (vendor proprietary and open interchange),
+    peptide sequences, protein digests, mass spectra, chromatographic peaks, and isotope envelopes — all
+    representing proteomics measurements from diverse instrument platforms.
+  unknown: A unified, format-agnostic data access interface and reusable computational modules (mass calculation,
+    in silico digestion, charge state detection, isotope deconvolution) that any proteomics tool can invoke
+    regardless of input file origin.
+  constraints: Vendor formats are proprietary and structurally incompatible; reader libraries must operate
+    without instrument control software; the toolkit must compile natively on three major operating systems;
+    the dependency graph must remain acyclic and layered to prevent cascading breakage.
+  objective: Eliminate format-specific parsing as a barrier to proteomics algorithm development, enabling
+    meaningful cross-platform comparison, sharing, and exchange of data analyses obtained on different
+    instruments or by different laboratories.
+  regime: Post-2005 high-throughput proteomics where mass spectrometers generate vast datasets in fragmented
+    proprietary formats, and the field has numerous analysis methods but no shared computational infrastructure.
+  invariants: The HUPO-PSI data element vocabulary remains stable across formats; monoisotopic masses
+    of amino acids are universal physical constants; the dependency-level ordering of the library hierarchy
+    is preserved; vendor reader libraries maintain backward compatibility with their respective file formats.
 failed_attempts:
-- approach: Standalone per-vendor converters (MassWolf for Waters, ReAdW for Thermo Fisher)
+- approach: Open interchange formats and standalone conversion tools (e.g., MassWolf for Waters, ReAdW
+    for Thermo Fisher)
   operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: Each vendor format required its own separate converter, multiplying the maintenance burden
-    linearly with the number of vendors and formats, and no shared code-base existed for developers to
-    build upon.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Each vendor format required its own dedicated converter, creating maintenance complexity
+    across the field, and no robust code-base existed allowing developers to easily extract data from
+    datafiles for their own applications.
   span: s:004
-- approach: Converters dependent on instrument-control software libraries
+- approach: Early converters dependent upon instrument control software libraries
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Many converters depended on instrument-control software libraries, meaning users without
-    physical instruments could not even access or convert vendor datafiles, blocking analysis on machines
-    that lacked the original hardware.
+  why_it_failed: Users without physical instruments could neither access nor convert vendor datafiles
+    because the converters depended on instrument control software libraries that required the actual
+    hardware to be present.
   span: s:004
-- approach: Computational processing steps during file export (e.g., centroiding)
+- approach: Vendor-specific tools that could not be applied across instrument types
   operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Computational processing steps such as centroiding applied during export could alter
-    numerical results, making cross-platform benchmarking unreliable because the same raw data would yield
-    different outputs depending on the conversion pipeline.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Cross-platform comparison of workflows was hampered when tools developed for particular
+    vendors could not be applied to data from other instrument types, and direct access to raw primary
+    data was needed for experimental platform comparability.
   span: s:005
-- approach: Individual tools maintaining their own vendor readers
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: As vendors changed file formats and public standards evolved, individual tools rapidly
-    became unusable unless significant resources were devoted to continual reader updates, a maintenance
-    cost no single tool could sustain indefinitely.
-  span: s:009
 operator_interface:
   requires:
-  - A heterogeneous set of opaque, format-specific data sources each governed by a different proprietary
-    schema
-  - Negotiated redistribution rights for each proprietary reader library
-  - A stable, community-recognized interchange standard (or a mapping to one) for at least the dominant
-    formats
+  - Multiple heterogeneous input formats sharing a common underlying data schema (e.g., spectra, chromatograms,
+    metadata)
+  - At least one canonical open interchange format to anchor the unified schema
+  - Vendor-provided or reverse-engineered reader libraries distributable under permissive terms
   produces:
-  - A single format-agnostic API surface through which any downstream consumer reads all source formats
-    identically
-  - A shared computation library (mass arithmetic, digestion, isotope handling) callable from any consumer
-    without reimplementation
-  - Strict dependency-level guarantees ensuring upper-layer consumers are insulated from lower-layer format
-    changes
+  - A single programmatic access interface exposing all input formats through one schema-agnostic API
+  - Modular dependency-layered library stack where each layer depends only on lower layers
+  - Reusable utility and analysis modules decoupled from any specific input format
   conflicts_with:
-  - A truly novel or undocumented proprietary format for which no adapter can be written without vendor
-    cooperation
-  - Revocation of negotiated vendor licenses, which would sever the adapter pathway for that format
-  - Downstream consumers requiring strict real-time instrument-control coupling (the toolkit is decoupled
-    from instrument control by design)
+  - Vendor formats that change fundamentally faster than the maintenance cycle can adapt
+  - Domains where the common data schema cannot represent format-specific semantics without lossy compression
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace N heterogeneous, mutually incompatible source-specific reader implementations
-    with a single plug-in adapter layer that funnels all sources through one unified API, reducing the
-    problem of "supporting N formats" to "writing N thin adapters against a stable core interface."
+  abstract_form: 'N heterogeneous input formats are reduced to a single unified access interface by distributing
+    a modular, layered library stack with plug-in adapters, so that downstream consumers interact with
+    one schema-agnostic API rather than N format-specific parsers.
 
     '
-  before_state: 'N distinct opaque data sources, each with its own proprietary schema, each requiring
-    a bespoke reader; M downstream consumers, each independently reimplementing all N readers plus shared
-    computation primitives; no shared code base; results incomparable across consumers.
+  before_state: 'N distinct proprietary and open data formats each require their own dedicated parser,
+    converter, or reader library; developers must own or license the originating system to access its
+    data; common computational primitives (parsing, encoding, domain-specific calculations) are redundantly
+    reimplemented per format and per project.
 
     '
-  obstacle: 'Each source format is governed by a different owner who controls its schema and may change
-    it without notice; downstream consumers cannot share code because each must handle all N formats;
-    common computations (e.g., arithmetic identities, parsing) are redundantly reimplemented with divergent
-    correctness; instrument-control library dependencies prevent access to data without physical hardware.
+  obstacle: 'Format fragmentation creates a multiplicative maintenance and development burden: each new
+    format or platform requires a bespoke converter, and early converters are coupled to the originating
+    system''s runtime, making them inaccessible to users who lack that system. No robust, standalone code-base
+    exists for extracting data across formats.
 
     '
-  transformation: '(1) Negotiate redistribution licenses for each proprietary reader, eliminating the
-    hardware-access dependency. (2) Define a single core data-access interface (the unified API) that
-    maps a community interchange standard directly to native data structures. (3) For each source format,
-    write a thin plug-in adapter that translates native structures into the core interface—adding a new
-    format requires only a new adapter, not changes to any consumer. (4) Enforce strict dependency levels
-    so each library depends only on lower-level libraries, insulating upper layers from format churn.
-    (5) Centralize shared computations (mass arithmetic, digestion, isotope handling) into a reusable
-    analysis layer callable by any consumer.
+  transformation: '(1) Define a canonical data schema that is a direct translation of the domain''s standard
+    data elements into concrete data structures. (2) Build a strict dependency hierarchy of libraries
+    where each layer depends only on lower layers, enforcing stability. (3) Implement plug-in reader adapters
+    that translate each input format into the canonical schema. (4) Distribute vendor-provided reader
+    libraries under negotiated licenses, decoupled from the originating system''s runtime. (5) Provide
+    a utility layer for shared computational primitives and an analysis layer for domain-specific reusable
+    modules.
 
     '
-  invariant_exploited: 'The algebraic identity that any well-defined data source can be losslessly mapped
-    into a common interchange schema (or a canonical in-memory representation), making the adapter a pure
-    translation with no information loss; additionally, the layered dependency DAG guarantees that changes
-    at layer k cannot propagate upward past layer k+1, preserving interface stability.
+  invariant_exploited: 'All N formats encode the same underlying data semantics (spectra, metadata, chromatograms);
+    therefore a single canonical schema can faithfully represent all of them, and a single access interface
+    suffices for all downstream consumers. The dependency-hierarchy invariant (each layer depends only
+    on lower layers) guarantees that changes at any level do not propagate upward.
 
     '
-  cost_paid: 'One-time cost of negotiating and maintaining N vendor licenses; ongoing maintenance cost
-    of updating adapters when vendors change proprietary schemas; a thin-adapter indirection layer adds
-    negligible but nonzero latency per read; the toolkit must adopt and enforce non-restrictive (Apache
-    2.0) licensing for community inclusion, which may exclude some contributors.
+  cost_paid: 'Negotiation and ongoing maintenance of vendor library licenses; a single point of maintenance
+    for the unified interface (if the interface changes, all adapters must update); abstraction overhead
+    of the plug-in adapter pattern; the canonical schema may not capture every format-specific nuance
+    without extension.
 
     '
   preconditions:
-  - At least one community-recognized interchange standard exists (or can be defined) for the dominant
-    data format
-  - Vendor cooperation (license negotiation) is obtainable for proprietary formats
-  - A shared computation domain exists where common primitives (arithmetic, parsing) can be factored into
-    a reusable library
-  - Downstream consumers agree to target a single API rather than maintaining bespoke readers
+  - A shared underlying data schema exists that can represent the essential semantics of all N formats
+  - Vendor reader libraries are obtainable and distributable under permissive-enough licenses
+  - The domain has recognized open interchange formats that can anchor the canonical schema
+  - Sufficient maintainer capacity exists to keep adapters current as formats evolve
   failure_modes:
-  - A genuinely novel or undocumented proprietary format appears with no available adapter and no vendor
-    cooperation, leaving that source inaccessible through the unified interface
-  - A vendor revokes its redistribution license, severing the adapter for that format and forcing consumers
-    back to bespoke readers
-  - The community interchange standard fragments into incompatible variants, undermining the single-API
-    guarantee
-  - The analysis layer's shared computations encode assumptions (e.g., a specific mass model) that are
-    invalid for a subset of consumers, producing silently incorrect results
+  - Vendor fundamentally changes a file format faster than the maintenance cycle adapts, breaking the
+    adapter
+  - A new format introduces semantics that the canonical schema cannot represent without lossy compression
+    or schema extension
+  - The unified interface becomes a bottleneck if one format's requirements force schema changes that
+    degrade performance for all other formats
+  - Vendor licensing terms are revoked or become incompatible with the permissive license of the toolkit
 sources:
 - id: PMC-3471674
   title: A cross-platform toolkit for mass spectrometry and proteomics
@@ -163,104 +147,116 @@ sources:
 solves:
 - P-a-cross-platform-toolkit-for-mass-spectrometry-and-prote
 uses:
-- vendor-negotiated-license-redistribution
-- strict-layered-dependency-architecture
-- plug-in-adapter-interface
-- centralized-shared-computation-library
+- problem_reduction_or_unified_interface
 breaks_obstacle:
-- fragmented-vendor-format-reader-proliferation
-- redundant-reimplementation-of-common-algorithms
-- instrument-control-library-dependency-lock
-- cross-platform-incomparability-of-results
+- format_fragmentation_barrier
+- instrument_dependency_lock
+- redundant_boilerplate_implementation
 depends_on: []
 combines_with:
-- PMC-8728291
-- PMC-9270362
+- PMC-5409104
 provenance:
+  memory_snapshot_sha: 248e53d96471
   domain_engineer:
     role: eng-12
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 67.65
-  clarity_editor:
-    role: eng-08
-    exec_on: eng-13
-    box: BoxD
-  operator_normalizer:
-    role: eng-10
     exec_on: eng-14
     box: BoxD
+    port: '19014'
+    tok_s: 72.06
+  clarity_editor:
+    role: eng-08
+    exec_on: eng-08
+    box: BoxC
+  operator_normalizer:
+    role: eng-10
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-06
-    box: BoxB
-    score: 5
+    exec_on: eng-12
+    box: BoxD
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** ProteoWizard solved the proteomics software bottleneck by building a single, modular, open-source C++ toolkit whose layered architecture (data layer → utility layer → analysis layer) gives every application a unified, format-agnostic API to mass-spectrometry data, eliminating redundant per-vendor reader code across the entire field [s:003][s:006][s:007].
-- **The Trick:** Instead of writing separate converters for each vendor format, ProteoWizard v3.0 distributes vendor-provided reader libraries (AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific, Waters) directly inside the toolkit under negotiated licenses and funnels them through one plug-in adapter interface into a single `msData` API, so developers never touch format-specific details [s:008][s:009].
-- **Counterfactual:** Without this unified interface, every new proteomics tool would have to independently implement vendor readers, basic mass computations, and file-format parsers, slowing development and making cross-platform comparison of results nearly impossible [s:003][s:005].
+
+- **One-Sentence Insight:** ProteoWizard solved the proteomics software bottleneck by building a modular, cross-platform, open-source toolkit with a unified data access interface that bridges all common vendor mass spectrometry formats and field-standard open formats, enabling developers to focus on algorithmic challenges rather than format-specific parsing details [s:002][s:009].
+- **The Trick:** The toolkit distributes vendor-provided reader libraries directly (from AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific, and Waters) under negotiated licenses, completely independent of instrument control software, so developers can access raw vendor data without owning instruments [s:008].
+- **Counterfactual:** Without ProteoWizard's unified interface, each vendor format required its own separate converter (e.g., MassWolf for Waters, ReAdW for Thermo Fisher), creating maintenance complexity and preventing cross-platform comparison of proteomics analyses [s:004].
 
 ## 1. What Was the Problem?
-Mass-spectrometry-based proteomics generates vast datasets, but interpreting them is a persistent challenge [s:002]. Three concrete impediments blocked progress: (1) a proliferation of file formats—vendor-specific raw data formats, open interchange formats like mzML and mzXML, and application-specific result formats—each requiring its own reader; (2) redundant, error-prone reimplementation of common algorithms such as protein digestion, mass computation, peak integration, charge-state detection, and isotope deconvolution; and (3) the inability to meaningfully compare analyses across different instruments or laboratories because tools were locked to particular vendor formats [s:003]. Together these created a significant bottleneck that slowed software development and hampered data sharing across the field [s:003].
+
+Mass-spectrometry-based proteomics generates vast datasets requiring interpretation, but software development was hindered by three critical factors: (1) numerous file formats spanning vendor-specific proprietary formats to application-specific analysis formats, (2) time-consuming and error-prone implementation of common algorithms like protein digestion, mass computation, peak integration, charge state detection, and isotope deconvolution, and (3) complexity of comparing and validating analysis algorithms across platforms [s:003]. These impediments created a significant bottleneck in proteomics software development and interfered with meaningful comparison, sharing, and exchange of data analyses obtained on different platforms or by different laboratories [s:003]. The interpretation of vast proteomics datasets remained a challenge despite numerous methods developed to identify and quantify proteins, identify affected pathways, and characterize protein complexes [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Early efforts produced open interchange formats and standalone converters (e.g., MassWolf for Waters files, ReAdW for Thermo Fisher files), but these had critical limitations [s:004]. Each vendor format required its own separate converter, multiplying maintenance burden [s:004]. Many converters depended on instrument-control software libraries, meaning users without physical instruments could not even access or convert vendor datafiles [s:004]. No robust, shared code-base existed that let developers easily extract data for their own applications [s:004]. Furthermore, computational processing steps during export—such as centroiding—could alter results, making cross-platform benchmarking unreliable [s:005]. As vendors changed file formats and public standards evolved, individual tools rapidly became unusable unless significant resources were devoted to continual reader updates [s:009].
+
+Early efforts to mitigate format fragmentation led to open interchange formats and conversion tools, but these suffered from critical limitations [s:004]. Despite extensive conversion tools, a robust code-base allowing developers to easily extract data from datafiles for their own applications did not exist [s:004]. Early converters depended upon instrument control software libraries, meaning users without physical instruments could neither access nor convert vendor datafiles [s:004]. Each vendor format required its own dedicated converter, complicating software maintenance across the field [s:004]. Direct access to raw primary data critically affects experimental platform comparability because common computational processing steps like centroiding may impact benchmarking results [s:005]. Cross-platform comparison of workflows was hampered when tools developed for particular vendors could not be applied to data from other instrument types [s:005].
 
 ## 3. What Solution Worked
-ProteoWizard v3.0 is an open-source, Apache 2.0-licensed, cross-platform C++ toolkit with two components: a suite of libraries for developing proteomics tools, and a set of end-user applications built on those libraries [s:006]. Its architecture is a modular framework of independent libraries grouped in strict dependency levels—each library depends only on libraries below it [s:007]. The **data layer** provides a unified access interface (`msData` API) that translates HUPO-PSI data elements directly to C++ structures, supporting both open formats (mzML, mzXML, MGF, pepXML, mzIdentML) and proprietary vendor formats via plug-in adapters [s:007][s:008]. Vendor reader libraries are now distributed directly with the toolkit, independent of instrument-control libraries [s:006][s:008]. The **utility layer** handles common computations (XML parsing, encoding, math), and the **analysis layer** provides reusable proteomics modules (peptide mass calculation, in-silico digestion, chemical formulas, isotope envelopes) [s:011][s:012].
+
+ProteoWizard Toolkit version 3.0 provides open-source, permissively licensed, cross-platform software with two components: a suite of libraries facilitating development and comparison of proteomics tools, and a set of tools performing common proteomics analyses [s:006]. The toolkit implements the first-ever non-commercial unified data access interface for proteomics, bridging field-standard open formats and all common vendor formats [s:002]. It employs a single converter and access interface for all formats, creating a singular point of maintenance [s:006]. The toolkit is built upon a modular framework of independent libraries grouped in dependency levels, where each library only depends on libraries in lower levels of the hierarchy [s:007]. The data layer provides unified access to mass spectrometry data independent of format-specific details, directly translating HUPO-PSI data elements to C++ data structures [s:007].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Negotiate vendor licenses.** The ProteoWizard Software Foundation secured generous licenses from AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific, and Waters to redistribute their reader libraries, removing the instrument-access dependency that blocked earlier converters [s:008].
-2. **Build a single plug-in adapter interface.** Each vendor format gets a thin adapter class that translates its native data into the core `msData` structures; adding a new format requires only a new adapter, not changes to downstream code [s:008][s:016].
-3. **Map open standards directly to C++.** The data layer translates HUPO-PSI data elements (mzML, mzIdentML, TraML) into native C++ data structures, giving developers a direct, standards-aligned API [s:007].
-4. **Enforce strict dependency levels.** Libraries are grouped so each depends only on lower-level libraries, enabling independent development and testing at each layer while enforcing interface stability [s:007][s:015].
-5. **Centralize common computations.** The utility and analysis layers absorb redundant tasks (mass computation, in-silico digestion, isotope handling), letting developers focus on novel algorithms [s:011][s:012].
-6. **Provide cross-language bindings.** Common Language Infrastructure bindings allow access from C#, IronPython, and Visual Basic; the `mzR` library enables access from R [s:010].
-7. **Ship end-user applications.** Tools like msConvert, Skyline, and Topograph are built on the same libraries, demonstrating the framework's breadth and encouraging community adoption [s:013][s:014].
+
+1. **Modular architecture with strict dependency levels:** The toolkit groups libraries in dependency levels where each library only depends on libraries in lower levels, allowing extensive development at each level while enforcing stability [s:007][s:015].
+
+2. **Unified data access interface:** The data layer presents a unified access interface to mass spectrometry data, allowing developers to interact only with the primary interface agnostic to input source file details [s:007][s:016].
+
+3. **Plug-in reader adapters for all formats:** Field-standard open formats (mzML, mzXML, MGF, pepXML, mzIdentML) and vendor proprietary formats are handled with a plug-in reader interface, with adapters translating between input files and core msData data structures [s:008].
+
+4. **Direct distribution of vendor libraries:** Through generous licenses, the ProteoWizard Software Foundation distributes vendor-provided libraries from AB SCIEX, Agilent, Bruker, Thermo Fisher Scientific, and Waters, eliminating the requirement for developers to have direct instrument access [s:008].
+
+5. **Utility Layer for common computations:** The Utility Layer contains applications for binary to text encoding, XML parsing, and mathematical calculations common in data analysis, allowing developers to focus on novel algorithms rather than redundant parsing code [s:011].
+
+6. **Analysis Layer for proteomics operations:** The Analysis Layer provides reusable, platform-independent modules for computing peptide mass, performing in silico digest, handling chemical formulas, and isotope envelopes [s:012].
+
+7. **Cross-platform native compilation:** The toolkit supports Linux (GCC), Windows (MSVC), and OSX (XCode) with native compilers under Apache 2.0 license for both academic and commercial use [s:006].
+
+8. **Language bindings for diverse ecosystems:** Common Language Infrastructure bindings allow library access from C#, IronPython, and Visual Basic, while the mzR library enables access within R statistical analysis toolkit [s:010].
 
 ## 5. Concrete Walkthrough / Core Equation
-A core computation in proteomics is **peptide monoisotopic mass**: the sum of the monoisotopic masses of all constituent amino acid residues plus the mass of a water molecule (for the free peptide). Each amino acid residue mass is the free amino acid mass minus one water molecule. Below we verify this identity for the dipeptide "AF" (Alanine + Phenylalanine) using exact monoisotopic masses. [d:toy_check]
+
+Consider a simple proteomics computation: calculating the monoisotopic mass of a peptide sequence. The Analysis Layer provides modules for peptide calculations [s:012]. Let's verify a basic mass calculation identity using standard amino acid monoisotopic masses. [d:toy_check]
 
 ```python
 # [d:toy_check]
-# Monoisotopic masses (Da) of free amino acids
-aa_free = {
-    'A': 89.0476785,   # Alanine
-    'F': 165.0749790,  # Phenylalanine
+import numpy as np
+
+# Standard amino acid monoisotopic masses (Da)
+# Based on common proteomics values
+aa_mass = {
+    'G': 57.02146,   # Glycine
+    'A': 71.03711,   # Alanine
+    'S': 87.03203,   # Serine
+    'P': 97.05276,   # Proline
+    'V': 99.06841    # Valine
 }
-H2O = 18.0105647       # Water monoisotopic mass
 
-# Residue mass = free amino acid mass - H2O
-residue_A = aa_free['A'] - H2O   # 71.0371138
-residue_F = aa_free['F'] - H2O   # 147.0644143
+# Peptide: GASPV
+# Mass = sum of residue masses + H2O (18.01056 Da)
+peptide = 'GASPV'
+water_mass = 18.01056
 
-# Dipeptide mass = sum of residues + H2O (one terminal H + one terminal OH)
-peptide_mass = residue_A + residue_F + H2O
+# Calculate peptide mass
+peptide_mass = sum(aa_mass[aa] for aa in peptide) + water_mass
 
-# Equivalent: sum of free AA masses - (n-1)*H2O for n residues
-n = 2
-peptide_mass_alt = aa_free['A'] + aa_free['F'] - (n - 1) * H2O
+# Expected: G(57.02146) + A(71.03711) + S(87.03203) + P(97.05276) + V(99.06841) + H2O(18.01056)
+expected_mass = 57.02146 + 71.03711 + 87.03203 + 97.05276 + 99.06841 + 18.01056
 
-# Both formulations must agree exactly (algebraic identity)
-assert abs(peptide_mass - peptide_mass_alt) < 1e-9, "Mass identity failed"
-# Expected: ~218.0915281 Da (recomputed from inputs above)
-expected = aa_free['A'] + aa_free['F'] - H2O
-assert abs(peptide_mass - expected) < 1e-9, "Unexpected peptide mass"
+# Verify calculation matches expected sum
+assert abs(peptide_mass - expected_mass) < 0.001, f"Mass calculation error: {peptide_mass} vs {expected_mass}"
+print(f"Peptide GASPV mass: {peptide_mass:.5f} Da")
 ```
 
-The identity `sum(residues) + H₂O = sum(free AAs) − (n−1)·H₂O` is the algebraic core that ProteoWizard's analysis layer encapsulates for every peptide computation [s:012].
-
 ## 6. Verification & Where It Breaks
-ProteoWizard's design was validated through widespread adoption: Skyline became the standard tool for targeted proteomics, and the toolkit is already used beyond proteomics in metabolomics and is expected to find utility in glycomics [s:010][s:014]. The modular dependency architecture enforces interface stability, allowing extensive development at each level without breaking downstream consumers [s:015]. However, the toolkit's coverage depends on continued vendor cooperation—new proprietary formats or revoked licenses could break reader adapters [s:008]. The analysis layer's standard interfaces for peak picking, isotope deconvolution, and precursor estimation were still in development at the time of publication, meaning those modules were not yet stable [s:013]. Additionally, while the toolkit is format-agnostic for dominant formats, truly novel or undocumented vendor formats would require new adapter development [s:016]. The Apache 2.0 license ensures both academic and commercial use, but projects must adopt non-restrictive licensing and maintain continuous integration to be included [s:014].
+
+ProteoWizard's effectiveness is verified through its widespread adoption and the development of projects built on top of it, such as Skyline (the standard tool for targeted proteomics investigation) and Topograph (focused on measuring protein turnover in metabolic labeling time-course experiments) [s:014]. The toolkit's modular framework allows additional readers for diverse file-types to be easily added via plug-in adapter classes [s:016]. However, the toolkit's data layer does not impose restrictions inhibiting use for mass-spectrometry-based problems beyond proteomics; it is already used in metabolomics applications and should find utility in glycomics data analysis [s:010]. The approach could break down if vendors fundamentally change their file formats faster than the ProteoWizard maintenance cycle can adapt, though the toolkit's widespread use and robust upkeep are designed to reduce the investment the public must make in maintaining software longevity [s:009]. Additional analysis modules for peak picking, isotope deconvolution, and precursor estimation are currently in development, indicating the toolkit's architecture anticipates future algorithmic needs [s:013].
