@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4110905",
+  "md_path": "streams/chemistry/solved/2014-multiplexed-ion-beam-imaging-of-human-breast-tumors-pmc-4110905.md",
+  "md_sha256": "0e04aae78a5fa6886c318b0573c253d40db358befb9cbc4d0afff2551b92759a",
+  "source_sha256": "1c24aed11b8f4bd8eee6653bc8b26cbfba102022b871ccda18811231484e9b94",
+  "canonical_title": "Multiplexed ion beam imaging of human breast tumors",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:47:17.907319+00:00"
+}
