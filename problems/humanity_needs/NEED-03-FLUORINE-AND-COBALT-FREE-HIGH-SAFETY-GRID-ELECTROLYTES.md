@@ -6,7 +6,7 @@ epistemic_status: computationally_screened
 epistemic_ladder: open_investigation -> computationally_screened -> experimentally_supported -> solved
 streams: ["materials", "chemistry", "physics", "engineering"]
 exact_verifier_bridge: "Electrochemical stability window + mass/cost floor screen"
-updated_utc: "2026-12-09T12:43:41Z"
+updated_utc: "2026-12-09T12:46:41Z"
 ---
 
 # Non-Flammable, PFAS-Free & Scarce-Metal-Free Electrolytes for Safe Stationary & Clinic Backup Storage
