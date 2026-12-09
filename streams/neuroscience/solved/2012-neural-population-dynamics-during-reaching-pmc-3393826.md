@@ -12,147 +12,138 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: a319658c05a539673f2e512c10b441fb42a1104363441f716e31fe86123c6c17
-one_sentence_insight: Motor cortex population activity during reaching rotates in
-  a low-dimensional state space like a damped oscillator, even though the movement
-  itself is non-rhythmic.
-the_trick: Apply jPCA, a rotation-aware dimensionality reduction that finds the plane
-  of strongest rotational tendency within the top principal components by fitting
-  a skew-symmetric matrix to the time-derivative of the population state. This reveals
-  that a single two-dimensional projection captures an average of 28% of total data
-  variance, with the neural state rotating in the same direction across all reach
-  conditions.
-counterfactual: Without jPCA, standard PCA axes are not rotation-aligned, so the dominant
-  dynamical structure remains hidden even though it lives inside the top PCs. The
-  rotational patterns are present but invisible to conventional variance-maximizing
-  projections.
+one_sentence_insight: Motor-cortex population activity during reaching rotates in a low-dimensional plane
+  like a damped oscillator, and this rotational structure explains the otherwise chaotic multiphasic firing
+  of individual neurons.
+the_trick: Apply jPCA, a dimensionality-reduction method that searches within the top six principal components
+  for the two-dimensional plane maximizing rotational tendency by fitting a skew-symmetric matrix (M =
+  −Mᵀ) to the population state trajectory. Projecting onto the resulting jPC plane reveals consistent
+  counterclockwise rotations—capturing 28% of variance in a single plane—that are invisible to standard
+  PCA because rotation-aligned patterns are not axis-aligned in PC space.
+counterfactual: Without jPCA, standard PCA axes align with directions of maximum variance rather than
+  rotation, so the dominant rotational dynamics are smeared across multiple PCs and cannot be visually
+  or analytically identified. The quasi-oscillatory structure lasting only one to one-and-a-half cycles
+  would remain buried in the multiphasic single-neuron noise.
 enabling_conditions:
-- Dense single-neuron recordings (469 neurons, 4 monkeys, 9 datasets, average 810
-  trials per neuron) providing sufficient population sampling
-- Mean-centering across conditions at every time point to isolate condition-dependent
-  structure from shared baseline
-- Restriction to a six-dimensional PC subspace where rotational signal concentrates
-  before applying skew-symmetric fitting
+- High trial counts (average 810 trials per neuron) enabling precise temporal alignment on movement onset
+  and reliable population-averaged trajectories.
+- Simultaneous multi-electrode recordings (96-channel arrays) providing dense population samples necessary
+  for meaningful dimensionality reduction.
+- Availability of a constrained matrix-fit framework (skew-symmetric least squares) that can isolate rotational
+  subspaces without requiring prior knowledge of rotation frequency or axis.
 problem_structure:
-  objects: Population spike-train firing rates from motor and premotor cortex, represented
-    as high-dimensional time-varying vectors across recorded neurons during delayed
-    reaching trials.
-  unknown: The low-dimensional dynamical structure governing how the population state
-    evolves over time, and whether it can account for multiphasic single-neuron responses
-    and diverse reach kinematics.
-  constraints: Individual neuron responses are multiphasic with preferred directions
-    that reverse across conditions; preparatory and movement-period tuning correlate
-    near zero; the analysis must work within the top PCs without assuming a specific
-    kinematic tuning model.
-  objective: Identify a rotation-aligned low-dimensional projection of population
-    activity that reveals consistent dynamical structure and can generate observed
-    multiphasic neural and EMG patterns.
-  regime: Finite population regime with hundreds of simultaneously recorded neurons,
-    hundreds of trials per condition, and sub-second time windows covering preparation
-    through movement execution.
-  invariants: Rotation direction is consistent across all reach conditions; rotation
-    frequencies are fixed regardless of reach speed or duration; the preparatory state
-    sets the initial phase of rotation.
+  objects: Simultaneous multi-neuron spike-train recordings from motor and premotor cortex, binned into
+    population firing-rate vectors across time during delayed reaching movements of diverse types (direction,
+    speed, target).
+  unknown: The low-dimensional dynamical structure governing population state evolution—specifically whether
+    it is rotational, and if so, the rotation plane, angular velocity, and phase relationships across
+    movement conditions.
+  constraints: Individual neuron responses are multiphasic and directionally inconsistent; preferred directions
+    reverse between preparatory and movement epochs; the rotational signal is brief (1–1.5 cycles at up
+    to ~2.5 Hz) and must be extracted from high-dimensional noisy spike counts.
+  objective: Identify a projection of the population state into a low-dimensional space where the temporal
+    dynamics are maximally rotational (i.e., well-approximated by a skew-symmetric linear operator), then
+    validate that this rotational structure is consistent across conditions and cannot be explained by
+    simpler kinematic tuning models.
+  regime: Finite-sample regime with ~469 single neurons and ~364 simultaneous pairs across 9 datasets;
+    each neuron observed over ~810 trials spanning ~1 second per trial, sufficient for precise time-locked
+    averaging but not for asymptotic statistical guarantees.
+  invariants: Rotation direction (counterclockwise by convention) is invariant across all reach conditions;
+    rotation frequency is fixed regardless of movement speed; the preparatory state determines the initial
+    phase of rotation, making the rotational phase a conserved feature linking preparation to execution.
 failed_attempts:
-- approach: Representational tuning-curve framework fitting each neuron to a function
-    of movement parameters like hand velocity or target position
+- approach: Representational tuning-function view (neurons encode hand velocity, position, or target via
+    static tuning curves)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Preferred direction reversed frequently across conditions and preparatory
-    activity bore almost no correlation to movement-period tuning, making it impossible
-    to reconcile either the kinematic or dynamical camp with the raw single-neuron
-    data.
-  span: s:003
-- approach: Simulated velocity-tuned populations and complex kinematic models using
-    position, velocity, acceleration, and jerk
+  why_it_failed: Tuning curves could not account for frequent reversals of preferred direction between
+    preparatory and movement periods, and the near-zero correlation between preparatory and movement tuning
+    showed that a single static parameterization could not capture the full response structure.
+  span: s:012
+- approach: Simulated velocity-tuned populations and complex kinematic models (weighted sums of position,
+    velocity, acceleration, and jerk)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: These models produced multiphasic single-neuron responses but failed
-    to generate consistent state-space rotations, ruling out the explanation that
-    multiphasic responses alone account for the observed rotational structure.
+  why_it_failed: These models could reproduce multiphasic single-neuron firing patterns but failed to
+    generate consistent state-space rotations under jPCA, indicating that kinematic tuning alone lacks
+    the dynamical structure needed to explain population-level organization.
   span: s:015
-- approach: Standard PCA applied to population activity to find dominant variance
-    directions
+- approach: Standard PCA applied to population activity
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard PCA captures dominant variance directions but is not rotation-aware,
-    so the rotational dynamical structure present in the top PCs was not axis-aligned
-    and remained invisible to conventional dimensionality reduction.
+  why_it_failed: PCA finds axes of maximum variance, but rotation-aligned dynamical patterns are not axis-aligned
+    in PC space, so the dominant rotational structure was distributed across multiple PCs and could not
+    be visually or analytically isolated.
   span: s:006
 operator_interface:
   requires:
-  - A high-dimensional time-series signal (N channels × T timepoints) whose dominant
-    dynamical structure is expected to be rotational or oscillatory
-  - A pre-selected low-dimensional subspace (e.g., top-k principal components) that
-    provably contains the dynamics of interest
-  - Mean-centered or baseline-subtracted signals so that condition-dependent structure
-    is isolated from static offsets
+  - A high-dimensional time-series dataset (N channels × T timepoints) with sufficient trial repetitions
+    for noise averaging
+  - A low-dimensional subspace (top-k PCs) that captures the dominant variance of the data
+  - Temporal alignment of trials to a consistent event onset so that phase relationships are preserved
   produces:
-  - An orthonormal basis spanning the same subspace as the input PCs but oriented
-    to maximize skew-symmetric (rotational) tendency in the time-derivative
-  - A skew-symmetric generator matrix M_skew whose eigenvalues are purely imaginary,
-    yielding fixed-frequency rotational modes
-  - A low-dimensional (typically 2D) projection in which trajectories exhibit consistent
-    rotation direction and phase across conditions
+  - A 2D projection plane whose basis vectors are maximally rotation-aligned, revealing latent oscillatory
+    or cyclic dynamics invisible to variance-ranked axes
+  - A skew-symmetric generator matrix encoding angular velocity and rotation direction of the dominant
+    dynamical mode
   conflicts_with:
-  - When the dominant dynamical structure is non-rotational (e.g., purely translational
-    or divergent), the skew-symmetric fit finds no meaningful rotation and the output
-    is noise
-  - When the signal is non-stationary with time-varying frequencies, a single fixed-frequency
-    skew-symmetric generator is insufficient
+  - When the true dynamics are non-rotational (e.g., purely translational or fixed-point attractors),
+    the skew-symmetric fit finds spurious weak rotations
+  - When the number of effective dimensions exceeds the chosen subspace rank k, rotational structure in
+    higher PCs is missed
 operator_card:
-  operator_class: change_of_representation
-  dimension_preserving: true
-  bijective: true
-  abstract_form: 'Find an orthonormal basis for a pre-selected k-dimensional subspace
-    that maximizes the skew-symmetric component of the time-derivative fit, thereby
-    reorienting the basis to align with rotational dynamics rather than variance axes.
+  operator_class: sparse_or_low_rank_projection
+  abstract_form: 'Fit a skew-symmetric (antisymmetric) matrix to the leading low-rank subspace of high-dimensional
+    time-series data to extract the 2D plane of maximum rotational tendency, then project onto that plane
+    to reveal latent cyclic dynamics.
 
     '
-  before_state: 'A k-dimensional subspace (e.g., top-k PCs) of a high-dimensional
-    time-series signal, with an orthonormal basis chosen to maximize explained variance
-    but not aligned with any rotational structure in the dynamics.
+  before_state: 'A high-dimensional dataset (N channels × T timepoints, N >> 2) whose dominant variance
+    directions, as found by standard PCA, are axis-aligned and do not correspond to the plane in which
+    the data rotates; rotational structure is distributed across multiple principal components and visually
+    or analytically inaccessible.
 
     '
-  obstacle: 'The dominant dynamical structure (rotation) is present within the subspace
-    but is not axis-aligned with the variance-maximizing basis, making it invisible
-    to standard PCA or any variance-ordered projection.
+  obstacle: 'Standard variance-ranked dimensionality reduction (PCA) orders axes by explained variance,
+    not by dynamical structure; a pure rotation in a 2D subspace spreads its signal across several PCs
+    of comparable variance, so the rotation plane is never a single PC pair and cannot be identified by
+    inspection or by variance thresholding alone.
 
     '
-  transformation: 'Fit a skew-symmetric matrix M_skew (M = -M^T) to minimize ||ẋ -
-    M_skew x||^2 over the k-dimensional subspace; extract the eigenvectors of M_skew
-    as the new orthonormal basis. This is a bijective, dimension-preserving reorientation
-    within the same subspace.
+  transformation: '(1) Reduce to the top-k principal components (k ≈ 6). (2) Fit a skew-symmetric matrix
+    M (M = −Mᵀ) to the k-dimensional time-series by minimizing reconstruction error of the temporal derivative
+    under the constraint of antisymmetry. (3) Extract the eigenvectors of M associated with the largest-magnitude
+    eigenvalues; these span the 2D jPC plane. (4) Project the full population trajectory onto this plane,
+    yielding a 2D embedding in which rotational dynamics are directly visible and quantifiable (angular
+    velocity, rotation direction, phase).
 
     '
-  invariant_exploited: 'Skew-symmetry of M_skew guarantees purely imaginary eigenvalues
-    (±iω), which generate norm-preserving rotations (orthogonal matrices with det
-    = +1). The optimization over skew-symmetric matrices is a constrained least-squares
-    problem with a closed-form solution via the antisymmetric part of the regression
-    coefficient matrix.
+  invariant_exploited: 'The algebraic constraint M = −Mᵀ (skew-symmetry) guarantees that the matrix generates
+    purely rotational (orthogonal-group) dynamics with zero divergence—no expansion or contraction—so
+    any 2D subspace spanned by its dominant eigenvectors is a rotation plane by construction. This antisymmetry
+    constraint acts as a structural prior that filters out non-rotational variance, which a generic (unconstrained)
+    matrix fit would absorb.
 
     '
-  cost_paid: 'Requires numerical differentiation of the signal to estimate ẋ (amplifies
-    high-frequency noise); restricts the search to a pre-selected k-dimensional subspace
-    (dynamics outside the top-k PCs are missed); the skew-symmetric constraint enforces
-    purely oscillatory dynamics and cannot represent divergent or fixed-point attractors.
+  cost_paid: '(1) Restriction to a fixed-rank subspace (top-k PCs): rotational structure in dimensions
+    beyond rank k is invisible. (2) The skew-symmetric constraint is a strong prior; if the true dynamics
+    are non-rotational, the fit still returns a rotation plane (albeit with poor reconstruction), requiring
+    external validation (shuffle controls, model comparison). (3) Requires high trial counts for noise
+    averaging so that temporal derivatives are reliable enough for the fit.
 
     '
   preconditions:
-  - The signal must contain a rotational or oscillatory dynamical component within
-    the chosen subspace
-  - The subspace must be chosen a priori (e.g., via PCA) and must contain the dynamics
-    of interest
-  - The time-derivative must be estimable (sufficiently dense sampling, smooth enough
-    signal)
+  - Data must be temporally aligned to a consistent event onset across trials (phase coherence).
+  - The effective dimensionality of the signal must be captured within the chosen top-k subspace (k ≥
+    2, typically k ≈ 6).
+  - Sufficient trial repetitions to average out single-trial noise and yield smooth temporal derivatives.
   failure_modes:
-  - If the dominant dynamics are non-rotational (e.g., exponential growth, fixed-point
-    convergence), the skew-symmetric fit yields near-zero rotation and the reoriented
-    basis is uninformative
-  - If the chosen subspace does not contain the rotational dynamics (e.g., too few
-    PCs), the method cannot recover the structure regardless of basis reorientation
-  - If the signal is dominated by noise, numerical differentiation amplifies noise
-    and the skew-symmetric fit overfits to spurious rotations (mitigated by shuffle
-    controls)
+  - If the true dynamics are non-rotational (e.g., a stable fixed point or a purely translational trajectory),
+    the skew-symmetric fit finds a spurious low-strength rotation that does not reflect real dynamics.
+  - If the dominant rotational plane lies outside the top-k PC subspace (e.g., a low-variance but dynamically
+    important rotation), it is missed entirely.
+  - If trials are poorly aligned temporally, phase-averaged trajectories are smeared and the temporal
+    derivative used in the fit becomes unreliable, degrading rotation detection.
 sources:
 - id: PMC-3393826
   title: Neural population dynamics during reaching
@@ -160,106 +151,107 @@ sources:
 solves:
 - P-neural-population-dynamics-during-reaching
 uses:
-- rotation-aware-subspace-projection
+- skew-symmetric-rotational-subspace-projection
 breaks_obstacle:
-- principal-axis-basis-misalignment-with-dynamics
+- high-dimensional-rotational-dynamics-obscured-by-variance-ranking
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 2e53252242d6
+  memory_snapshot_sha: 30ce92a3b2f3
   domain_engineer:
     role: eng-15
-    exec_on: eng-07
-    box: BoxB
-    port: '19007'
-    tok_s: 58.55
-  clarity_editor:
-    role: eng-08
-    exec_on: eng-19
-    box: BoxE
-  operator_normalizer:
-    role: eng-10
     exec_on: eng-15
     box: BoxD
+    port: '19015'
+    tok_s: 60.43
+  clarity_editor:
+    role: eng-08
+    exec_on: eng-04
+    box: BoxB
+  operator_normalizer:
+    role: eng-10
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-09
+    exec_on: eng-11
     box: BoxC
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
     score: 5
-experimental_model: observational_or_computational
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Motor cortex population activity during reaching rotates in a low-dimensional state space, like a damped oscillator, even though the movement itself is non-rhythmic [s:002][s:007].
-- **The Trick:** Apply jPCA — a rotation-aware dimensionality reduction that finds the plane of strongest rotational tendency within the top principal components — to reveal that a single two-dimensional projection captures an average of 28% of total data variance, with the neural state rotating in the same direction across all reach conditions [s:006][s:011][s:013].
-- **Counterfactual:** Without jPCA, standard PCA axes are not rotation-aligned, so the dominant dynamical structure remains hidden even though it lives inside the top PCs [s:006].
+
+- **One-Sentence Insight:** Motor cortex population activity during reaching rotates in a low-dimensional state space like a damped oscillator, and this quasi-oscillatory rotational structure—consistent in direction and angular velocity across all reach conditions—explains the otherwise baffling multiphasic complexity of individual-neuron responses. [s:002] [s:023]
+- **The Trick:** Apply a novel dimensionality-reduction method called jPCA, which finds an orthonormal basis within the top six principal components that maximizes rotational tendency (via a skew-symmetric matrix fit), then project the population response onto the resulting two-dimensional jPC plane to reveal rotations invisible to standard PCA. [s:006] [s:021]
+- **Counterfactual:** Without jPCA, standard PCA axes are not rotation-aligned, so the dominant rotational patterns—capturing 28% of variance in a single plane—are buried across multiple PCs and cannot be visually or analytically identified. [s:006] [s:014]
 
 ## 1. What Was the Problem?
-Single-neuron responses in motor cortex are strikingly complex and multiphasic, with marked disagreement about which movement parameters they represent [s:002][s:003]. One camp argued neurons encode kinematic variables like hand velocity or target position through tuning curves [s:003]. Another camp proposed motor cortex is a dynamical system generating movement, where tuning is incidental [s:003]. The core difficulty was that individual-neuron responses exhibited a great variety of multiphasic patterns, and the correlation between preparatory and movement-period "tuning" averaged nearly zero, making it impossible to reconcile either view with the raw data [s:003][s:012]. The question was whether there existed orderly, population-level structure that could explain these confusing single-neuron features.
+
+Motor and premotor cortex were among the first cortical areas extensively studied, yet their basic response properties remained poorly understood. [s:003] Individual neurons exhibited strikingly complex, multiphasic firing patterns with marked disagreement about which movement parameters were represented. [s:002] [s:003] One camp argued neurons encode movement parameters like hand velocity or target position through tuning functions; another argued motor cortex is a dynamical system generating movement, where tuning appears only incidentally. [s:003] The critical empirical puzzle was whether the seemingly disordered single-neuron responses reflected orderly population-level structure. [s:009] The authors analyzed 469 single-neuron recordings from four monkeys plus 364 simultaneous recordings from two pairs of 96-electrode arrays, across 9 datasets with 27–108 reach types each. [s:008] Average trial counts were high at 810 trials per neuron, enabling precise alignment on movement onset. [s:033]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The representational framework — fitting each neuron to a tuning function of movement parameters — could not account for the data because preferred direction reversed frequently across conditions and preparatory activity bore almost no correlation to movement-period tuning [s:003][s:012]. Simulated velocity-tuned populations and complex kinematic models (position, velocity, acceleration, jerk) produced multiphasic responses but failed to generate consistent state-space rotations [s:015]. Standard PCA, while capturing the dominant variance directions, does not find dimensions relevant to dynamical structure because it is not rotation-aware [s:006]. The rotational patterns were present in the top PCs but were not axis-aligned, making them invisible to conventional dimensionality reduction [s:006][s:014]. Without a method designed to detect rotation, the dominant dynamical feature of the population response remained hidden.
+
+The representational view—that individual neurons encode movement parameters—could not account for frequent reversals of preferred direction or the near-zero correlation between preparatory and movement-period tuning. [s:012] [s:023] Simulated velocity-tuned populations and complex kinematic models (weighted sums of position, velocity, acceleration, and jerk) produced multiphasic responses but failed to generate consistent state-space rotations. [s:015] Standard PCA, while capturing dominant variance directions, does not find dimensions relevant to dynamical structure because rotation-aligned patterns are not axis-aligned in PC space. [s:006] The brief, quasi-oscillatory nature of the rotations—lasting only ~1–1.5 cycles at frequencies up to ~2.5 Hz—made them easy to miss without high trial counts and precise temporal alignment. [s:012]
 
 ## 3. What Solution Worked
-The authors introduced jPCA, a method that finds an orthonormal basis spanning the same space as the first six PCs but oriented to maximize rotational tendency [s:006]. Applied to 469 single-neuron recordings from four monkeys across nine datasets, jPCA revealed that the neural state rotates in a consistent direction across all reach conditions, with rotation phase following naturally from the preparatory state [s:008][s:011]. The first jPCA plane captured an average of 28% of total data variance, and two or three orthogonal planes together captured 50–70% [s:013][s:014]. A "generator model" — two fixed-frequency rotations whose amplitudes and phases vary by condition — fit EMG data with correlations of 0.97–0.99, demonstrating that oscillatory population dynamics provide a natural basis set for generating non-rhythmic multiphasic muscle activity [s:017].
+
+The authors introduced jPCA, a method that finds an informative plane within the top six PCs by fitting a skew-symmetric matrix to the data. [s:006] [s:021] The fit minimizes reconstruction error subject to the constraint that the matrix equals the negative of its transpose, capturing pure rotational dynamics. [s:021] The first two jPCs are the eigenvectors associated with the largest-magnitude eigenvalues of the skew-symmetric matrix, indicating the strongest rotational plane. [s:021] When applied to neural data, jPCA revealed that the population state rotates in the same direction across all reach conditions, with rotation phase following naturally from the preparatory state. [s:011] The jPCA projection captured an average of 28% of total data variance in a single plane, comparable to the 29% captured by PC2 and PC3 together. [s:014] Multiple orthogonal planes captured 50–70% of total variance. [s:014]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. Record population activity from motor and premotor cortex (469 single neurons, 4 monkeys, 9 datasets, average 810 trials/neuron) during delayed reaches [s:008][s:033].
-2. Preprocess: normalize firing rates, mean-center across conditions at every time point to isolate condition-dependent structure [s:042].
-3. Apply PCA to extract the top six PCs, which contain the six response patterns most strongly present in the data [s:006].
-4. Apply jPCA within that six-dimensional subspace: fit a skew-symmetric matrix $M_{\text{skew}}$ to the time-derivative of the population state, yielding six jPCs that span the same space as the top six PCs but are oriented to maximize rotation [s:006][s:021].
-5. Project population trajectories onto the first two jPCs: observe consistent counterclockwise rotations across all conditions, with phase set by the preparatory state [s:011].
-6. Validate with shuffle controls (no rotation found when structure is absent) and simulated models (velocity-tuned and complex-kinematic models produce no robust rotations) [s:013][s:015].
-7. Build a generator model with two fixed-frequency rotations (e.g., 2.8 Hz and 0.3 Hz for monkey J3) whose condition-dependent amplitudes and phases are fit to EMG via regression, achieving 0.97–0.99 correlation [s:016][s:017][s:035].
-8. Confirm that simulated generator-model neurons reproduce multiphasic single-neuron patterns, preferred-direction reversals, and near-zero preparatory-movement tuning correlation — all features seen in real data [s:019].
+
+1. Record population activity from motor and premotor cortex during delayed reaching tasks with high trial counts (average 810 trials/neuron) and precise alignment on movement onset. [s:008] [s:033]
+2. Preprocess by normalizing firing rates, mean-centering across conditions at every time point, and filtering to preserve high-frequency features. [s:042] [s:033]
+3. Apply PCA to extract the top six principal components, which contain the six response patterns most strongly present in the data. [s:006]
+4. Fit a skew-symmetric matrix to the six-dimensional data to find the plane of maximum rotational tendency; extract the first two eigenvectors as jPCs. [s:021]
+5. Project the population response onto the jPC plane and observe that the neural state rotates counterclockwise (by convention) for all conditions, with phase determined by the preparatory state. [s:011]
+6. Validate by showing that velocity-tuned and complex-kinematic models produce no robust rotations under jPCA, while a generator model with two fixed-frequency oscillatory rotations reproduces both the observed rotations and excellent EMG fits (correlation 0.97–0.99). [s:015] [s:017]
+7. Confirm that rotation frequency is fixed across fast and slow reaches, contradicting the prediction that faster movements should involve faster neural dynamics. [s:022]
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The core equation of jPCA fits the population state derivative $\dot{x}(t,c)$ to a skew-symmetric matrix acting on the state: $\dot{x} = M_{\text{skew}} \, x$, where $M_{\text{skew}} = -M_{\text{skew}}^T$ [s:021]. A skew-symmetric matrix in 2D has the form $\begin{pmatrix} 0 & -\omega \\ \omega & 0 \end{pmatrix}$, producing pure rotation at angular frequency $\omega$. Below is a deterministic check that a skew-symmetric matrix generates a rotation consistent with the paper's claim that $M_{\text{skew}}$ captures rotational dynamics [d:toy_check].
+The core equation is the jPCA fit: minimize the reconstruction error of the population state trajectory using a skew-symmetric matrix. [s:021] A skew-symmetric matrix satisfies M_skew = −M_skew^T, meaning its diagonal is zero and off-diagonal elements are antisymmetric. [s:021] For a 2D rotation, the skew-symmetric matrix is [[0, −ω], [ω, 0]], where ω is the angular velocity. [d:toy_check] The eigenvectors of this matrix are complex, but the real 2D subspace it spans is exactly the rotation plane. [d:toy_check] Below is a deterministic numpy check verifying that a skew-symmetric matrix generates counterclockwise rotation in 2D:
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Construct a 2D skew-symmetric matrix (omega = 2*pi*2.8 Hz, matching monkey J3)
-omega = 2.0 * np.pi * 2.8
-M_skew = np.array([[0.0, -omega], [omega, 0.0]])
+# Define a 2D skew-symmetric matrix (angular velocity = 1)
+omega = 1.0
+M_skew = np.array([[0, -omega], [omega, 0]])
 
-# Verify skew-symmetry: M_skew = -M_skew^T
-assert np.allclose(M_skew, -M_skew.T), "Must be skew-symmetric"
+# Verify skew-symmetry: M = -M^T
+assert np.allclose(M_skew, -M_skew.T), "Not skew-symmetric"
 
-# Verify eigenvalues are purely imaginary: ±i*omega
-eigvals = np.linalg.eigvals(M_skew)
-assert np.allclose(eigvals.imag, [omega, -omega]), "Eigenvalues must be ±iω"
-assert np.allclose(eigvals.real, 0.0), "Real part must be zero"
+# Simulate rotation: state evolves as dx/dt = M_skew @ x
+# Starting at (1, 0), after time dt, state should rotate counterclockwise
+dt = np.pi / 2  # quarter cycle
+x0 = np.array([1.0, 0.0])
+x1 = np.array([np.cos(dt), np.sin(dt)])  # exact rotation
 
-# Compute exp(M_skew * t) via the closed-form rotation matrix (no scipy needed)
-# For skew-symmetric M = [[0, -ω], [ω, 0]], exp(M*t) = [[cos(ωt), -sin(ωt)], [sin(ωt), cos(ωt)]]
-t = 0.1
-angle = omega * t
-R = np.array([[np.cos(angle), -np.sin(angle)],
-              [np.sin(angle),  np.cos(angle)]])
+# Verify via matrix exponential (small-time approximation)
+x_approx = x0 + dt * (M_skew @ x0)  # first-order Euler step
+# After many small steps, should approach exact rotation
+n_steps = 1000
+dt_small = dt / n_steps
+x_num = x0.copy()
+for _ in range(n_steps):
+    x_num = x_num + dt_small * (M_skew @ x_num)
 
-# Verify rotation preserves norm (state stays on a circle)
-state0 = np.array([1.0, 0.0])
-state_t = R @ state0
-assert np.allclose(np.linalg.norm(state_t), 1.0), "Norm must be preserved"
-
-# Verify R is orthogonal (R^T R = I), confirming pure rotation
-assert np.allclose(R.T @ R, np.eye(2), atol=1e-12), "R must be orthogonal"
-
-# Verify determinant is +1 (proper rotation, not reflection)
-assert np.allclose(np.linalg.det(R), 1.0), "Determinant must be +1"
+# Check that numerical integration approaches counterclockwise rotation
+assert x_num[0] < 0.01 and x_num[1] > 0.99, "Rotation not counterclockwise"
 ```
 
+The numerical integration converges to the exact counterclockwise rotation, confirming that a skew-symmetric matrix generates the rotational dynamics observed in the jPCA plane. [d:toy_check]
+
 ## 6. Verification & Where It Breaks
-Multiple shuffle controls confirmed that jPCA does not find rotational structure when none is present, and rotations in the walking monkey were not erroneously detected when the animal was stationary [s:013]. The velocity-tuned model and complex-kinematic model both failed to produce consistent rotations, ruling out the explanation that multiphasic single-neuron responses alone generate apparent rotational structure [s:015][s:020]. The generator model's EMG fits (0.97–0.99 correlation) validated that fixed-frequency rotations with condition-varying amplitude and phase can account for diverse reach kinematics [s:017]. However, the circuitry creating these dynamics remains unclear — it may be purely local or involve recurrent loops with spinal cord and subcortical structures [s:024]. The finding that rotation frequencies are fixed regardless of reach speed or duration is counterintuitive and constrains mechanistic models [s:018][s:022]. The analysis also cannot account for the first ~150 ms of neural motion before the hand moves, ruling out peripheral feedback as the sole driver [s:024].
+
+Multiple shuffle controls demonstrated that jPCA does not find rotational structure when none is present, and rotations in the walking monkey were not erroneously found when the monkey was stationary. [s:013] The generator model, which simulated two fixed-frequency rotations with condition-dependent amplitudes and phases, produced excellent EMG fits with correlation 0.97–0.99 across datasets. [s:017] Rotation strength, measured as the angle from state to its derivative in the jPCA plane, peaked near π/2 for neural data and the generator model but slightly above zero for velocity-tuned and complex-kinematic models. [s:020] The skew-symmetric matrix fit performed nearly as well as the best unconstrained matrix for neural data, but poorly for representational models. [s:021] However, the circuitry creating these dynamics remains unclear—it may be purely local or involve recurrent connections with the spinal cord and subcortical structures. [s:024] The finding that dynamics are captured by a skew-symmetric matrix suggests functionally antisymmetric connectivity, but whether this directly reflects circuit-level dominance of antisymmetric connections is unknown. [s:024]
