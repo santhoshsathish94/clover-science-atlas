@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2061356302",
   "md_path": "streams/mathematics/solved/2000-lie-group-methods-w2061356302.md",
-  "md_sha256": "69569804d77972f29c76f359858bd9f23b9535203c2699b601da8750304b4bab",
+  "md_sha256": "aa9bb4154d53f2c204c01215eae45dae5741ea11abb11cace7fdb49b7c1063b8",
   "source_sha256": "dfcb410bb61561e5f642342e05ab6bd8e42c6abcf8910fd1ba011e8088743619",
   "canonical_title": "Lie-group methods",
   "canonical_year": 2000,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:12:45.468167+00:00"
+  "verified_at": "2026-12-09T02:22:43.459285+00:00"
 }
