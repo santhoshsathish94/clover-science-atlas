@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1401.3667",
+  "md_path": "streams/computer-science/solved/2014-group-testing-with-prior-statistics-arxiv-1401.3667.md",
+  "md_sha256": "b58d9e1fe71b7386a9192eb5fbba100b17e3b1b77b4e277947ef9950a803ab31",
+  "source_sha256": "74c20f38ed79e23d91dc43b80df8d647fd1bcac2c752951d29d5f894765596ce",
+  "canonical_title": "Group Testing with Prior Statistics",
+  "canonical_year": 2014,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:51:03.465860+00:00"
+}
