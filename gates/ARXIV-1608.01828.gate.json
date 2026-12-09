@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1608.01828",
+  "md_path": "streams/engineering/solved/2017-energy-efficient-uav-communication-with-trajectory-optimization-arxiv-1608.01828.md",
+  "md_sha256": "1ce3b4ea9f163f6ec5825b27ea19414fba8ee6bad89432edc19a6a5a4e8c32f0",
+  "source_sha256": "b7d0cbf20a162460a6a84d3b8104c3fa5ce9b2d5daae9270f170b7cba2afc8e5",
+  "canonical_title": "Energy-Efficient UAV Communication With Trajectory Optimization",
+  "canonical_year": 2017,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:03:46.221075+00:00"
+}
