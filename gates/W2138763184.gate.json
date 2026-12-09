@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2138763184",
+  "md_path": "streams/earth-climate/solved/2009-decomposition-of-the-mean-squared-error-and-nse-performance-criteria-w2138763184.md",
+  "md_sha256": "6ab660dee592b35e33314422cd9756e6e9d9b4e5b4a174029bed7ebc3dec44da",
+  "source_sha256": "190f7ecac95cb16fedc5366da5c3e10d327b6af21c3f9389a9d07cec7411b4fa",
+  "canonical_title": "Decomposition of the mean squared error and NSE performance criteria: Implications for improving hydrological modelling",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:46:06.309303+00:00"
+}
