@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1908.10407",
+  "md_path": "streams/physics/solved/2020-an-energy-approach-to-the-solution-of-partial-differential-equations-arxiv-1908.10407.md",
+  "md_sha256": "edd1d93c1cb9c1ec10d98c8775f39af250aa9bd4a6f07dc4a50f675cf14a02df",
+  "source_sha256": "942286571de48e43c397c024e96218fd49cd5d86aba7a70039b064983a263f3f",
+  "canonical_title": "An energy approach to the solution of partial differential equations in computational mechanics via machine learning: Concepts, implementation and applications",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:14:34.723557+00:00"
+}
