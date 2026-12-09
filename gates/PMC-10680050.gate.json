@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10680050",
+  "md_path": "streams/medicine/solved/2019-a-randomized-controlled-trial-of-ebola-virus-disease-therapeutics-pmc-10680050.md",
+  "md_sha256": "7fcfea01ed6f66a76e6bf2fadad6302ba40d4a1f1b89915ca3935705931d4c5a",
+  "source_sha256": "256963016b31bab6607240f68997ba6a18034aaa4f5fa5303a2a364bb7449cbf",
+  "canonical_title": "A Randomized, Controlled Trial of Ebola Virus Disease Therapeutics",
+  "canonical_year": 2019,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:04:34.570134+00:00"
+}
