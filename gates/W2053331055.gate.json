@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2053331055",
+  "md_path": "streams/engineering/solved/2010-interaction-of-lean-and-building-information-modeling-in-constructio-w2053331055.md",
+  "md_sha256": "79ac401047d2ba4355b1e91756fef01956b8419fee45ac8fc283db69931aa99a",
+  "source_sha256": "8526f6296b98f9cf8a5184e1412eba8562099cffd136a5a2149cbabc998c248d",
+  "canonical_title": "Interaction of Lean and Building Information Modeling in Construction",
+  "canonical_year": 2010,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:20:51.521734+00:00"
+}
