@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2155113454",
+  "md_path": "streams/physics/solved/2008-herwig-physics-and-manual-w2155113454.md",
+  "md_sha256": "3ced0fc1cd1e64e547cb38ce83de9f38294c7f00c23ca768f00833a313641eb2",
+  "source_sha256": "1c5e8e51a6e262e1a40c63fa78280f935b202a43fac89d2fa658660cb46f5629",
+  "canonical_title": "Herwig++ physics and manual",
+  "canonical_year": 2008,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:48:39.218032+00:00"
+}
