@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1805.06492",
+  "md_path": "streams/physics/solved/2018-biorthogonal-bulk-boundary-correspondence-in-non-hermitian-systems-arxiv-1805.06492.md",
+  "md_sha256": "5bb2ec7ae61081e37d90f4279c5f91505eddb8069eb1e589de653c4d3545f9e6",
+  "source_sha256": "385baf178ea5c3dd1319896c658366501a51e65f747dd023e2dc8b20620ce854",
+  "canonical_title": "Biorthogonal Bulk-Boundary Correspondence in Non-Hermitian Systems",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:07:15.371261+00:00"
+}
