@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2107.01311",
+  "md_path": "streams/mathematics/solved/2021-asymptotics-for-the-number-of-directions-determined-by-n-times-n-in-arxiv-2107.01311.md",
+  "md_sha256": "256d9d3a1adf16430d83d9f21472d2d8916f6ee1838467b2cf0a421872accd1d",
+  "source_sha256": "69c1cb854b7ef18c1bb4861771c127ad423f2687ff88481ca33019e989c3df08",
+  "canonical_title": "Asymptotics for the number of directions determined by $[n] \\times [n]$ in $\\mathbb{F}_p^2$",
+  "canonical_year": 2021,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:25:38.122876+00:00"
+}
