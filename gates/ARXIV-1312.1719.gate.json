@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1312.1719",
+  "md_path": "streams/computer-science/solved/2014-p4-programming-protocol-independent-packet-processors-arxiv-1312.1719.md",
+  "md_sha256": "a2a4894dca41143544d4af7c1e57dbd62ed193d3aa67d3dca80aaec76acbf957",
+  "source_sha256": "368587ebbe3dfc1ff36beaab0afc1435c89fd5399b0c301aa336995c979935d6",
+  "canonical_title": "P4: programming protocol-independent packet processors",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:38:57.488430+00:00"
+}
