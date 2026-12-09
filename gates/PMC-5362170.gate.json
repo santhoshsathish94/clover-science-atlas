@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5362170",
+  "md_path": "streams/earth-climate/solved/2017-canopy-near-infrared-reflectance-and-terrestrial-photosynthesis-pmc-5362170.md",
+  "md_sha256": "545d4f7aae30d63643223282e0dfd3ff42873710631ff0ce66b711a41b2ed6fb",
+  "source_sha256": "a5afc6487bad24b42e68f4e0b8105daeb18e6b5edb0711b71d3972ee61416c60",
+  "canonical_title": "Canopy near-infrared reflectance and terrestrial photosynthesis",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:48:03.797616+00:00"
+}
