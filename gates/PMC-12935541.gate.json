@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12935541",
+  "md_path": "streams/computer-science/solved/2026-synthesizing-scientific-literature-with-retrieval-augmented-language-pmc-12935541.md",
+  "md_sha256": "4130d09fd693191b8c45a29e6e0ce81b535daa949064edc62c49775acb61b01e",
+  "source_sha256": "dd66c4a650917513601d9c359f6b5181f30ea3040a89f7f26a04532e9bc984f1",
+  "canonical_title": "Synthesizing scientific literature with retrieval-augmented language models",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:21:34.319502+00:00"
+}
