@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1804.11326",
+  "md_path": "streams/physics/solved/2019-supervised-learning-with-quantum-enhanced-feature-spaces-arxiv-1804.11326.md",
+  "md_sha256": "1e742a46d3e3d2dded694898660b93e1b8e0d699f0535c74ab8dbba209746c00",
+  "source_sha256": "d94f72ebb2159a32460b66368fbfb435e3dff8177fd5bff9dcce28eb1b851ed9",
+  "canonical_title": "Supervised learning with quantum-enhanced feature spaces",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:09:49.984415+00:00"
+}
