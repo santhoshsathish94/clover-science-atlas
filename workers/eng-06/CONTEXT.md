@@ -21,3 +21,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 03:36 UTC] `W2089635373` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a conceptual/perspective article that proposes a qualitative framework (the "4R" resilience curve) for power system resilience.
 - [2026-12-09 03:37 UTC] `ARXIV-1710.02913` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a tutorial" (s:001) that "provides a comprehensive tutorial that overviews how ANNs-based machine
 - [2026-12-09 03:37 UTC] `ARXIV-1912.07794` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a literature review on recent applications and design aspects of the intelligent reflecting surfa
+- [2026-12-09 03:37 UTC] `W2800190939` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.40', 'ungrounded_number_in_claim:0.14'] — avoid ungrounded glosses/untagged lines!
