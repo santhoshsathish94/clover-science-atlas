@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2102.09692",
+  "md_path": "streams/ai-solved-science/solved/2021-to-trust-or-to-think-cognitive-forcing-functions-can-reduce-overreli-arxiv-2102.09692.md",
+  "md_sha256": "25f687239fa15f090e1cfa840dcc2c373c2cc4b465e932be8f5d8896597e9adf",
+  "source_sha256": "129df05854872bdf3d640de290b7e2a07700b90b8a239ea85d600844aec5e51f",
+  "canonical_title": "To Trust or to Think: Cognitive Forcing Functions Can Reduce Overreliance on AI in AI-assisted Decision-making",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:20:20.211848+00:00"
+}
