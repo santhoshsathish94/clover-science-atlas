@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2112311198",
+  "md_path": "streams/computer-science/solved/2009-gmsh-a-3-d-finite-element-mesh-generator-with-built-in-pre-and-post-w2112311198.md",
+  "md_sha256": "c6acfdd80a08138fc4b78bcbafe56b1340780f16b05c7d38696219d3bec951fd",
+  "source_sha256": "1c18b3e1463016677f52a0c3f79e894a265f32e30de5f370a3aa16579e5f3588",
+  "canonical_title": "Gmsh: A 3\u2010D finite element mesh generator with built\u2010in pre\u2010 and post\u2010processing facilities",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:41:59.551434+00:00"
+}
