@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.02351",
+  "md_path": "streams/mathematics/solved/2018-panning-for-gold-model-x-knockoffs-for-high-dimensional-controlled-v-arxiv-1610.02351.md",
+  "md_sha256": "5859a40ec5a6d4b28f0b3c8f53af781d02bf16d28cad4432e5c8a280da383a78",
+  "source_sha256": "2527854d7512c8542ad0203b5443723b90af721cfb0d780c92cf5a1ddd9bec2e",
+  "canonical_title": "Panning for Gold: \u2018Model-X\u2019 Knockoffs for High Dimensional Controlled Variable Selection",
+  "canonical_year": 2018,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:11:16.892715+00:00"
+}
