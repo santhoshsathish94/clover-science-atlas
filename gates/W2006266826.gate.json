@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2006266826",
+  "md_path": "streams/mathematics/solved/1985-nonlinear-stability-of-fluid-and-plasma-equilibria-w2006266826.md",
+  "md_sha256": "f7ab50b6fac1f84d443a727f8883aeeccdfed55a52e615746ae2ab900a0cf8e0",
+  "source_sha256": "ada35dc0250511de3a83c76a7079ede576356fffba91772ba29415f5ba450ed9",
+  "canonical_title": "Nonlinear stability of fluid and plasma equilibria",
+  "canonical_year": 1985,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:49:51.499358+00:00"
+}
