@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9635042",
+  "md_path": "streams/neuroscience/solved/2022-a-human-brain-vascular-atlas-reveals-diverse-mediators-of-alzheimer-pmc-9635042.md",
+  "md_sha256": "b2b75b30e366e4372485101a6b516cc31771316bd9158a8bd69c56bb52bc453c",
+  "source_sha256": "ec0de55ee9bd49de5313bf6105b43f9fa872e94cf19466a84852df19ce1d0f71",
+  "canonical_title": "A human brain vascular atlas reveals diverse mediators of Alzheimer\u2019s risk",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:09:16.946340+00:00"
+}
