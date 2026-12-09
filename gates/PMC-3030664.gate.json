@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3030664",
   "md_path": "streams/biology-genetics/solved/2010-phosphorylation-of-ulk1-hatg1-by-amp-activated-protein-kinase-connec-pmc-3030664.md",
-  "md_sha256": "4bbdb75c8b1ef495edc0d56b446f4f49af5818c9b94104b9e63c02ba5a69d55b",
+  "md_sha256": "9229f5e68639af8355b400603069c5a5b832c076786ae1606b237c5f35201ecc",
   "source_sha256": "6934205059160003d12e8ef448b23b2afaabf213b882198f156acc84c902b617",
   "canonical_title": "Phosphorylation of ULK1 (hATG1) by AMP-Activated Protein Kinase Connects Energy Sensing to Mitophagy",
   "canonical_year": 2010,
@@ -18,6 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:40:22.770683+00:00",
-  "experimental_model": "animal_in_vivo"
+  "verified_at": "2026-12-09T08:34:31.200456+00:00"
 }
