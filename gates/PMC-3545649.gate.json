@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3545649",
+  "md_path": "streams/medicine/solved/2012-prognostic-relevance-of-integrated-genetic-profiling-in-acute-myeloi-pmc-3545649.md",
+  "md_sha256": "aabe49ed058bcf39b5e2139243e78adb02f11bb2c3e439594043abcd1fdccc47",
+  "source_sha256": "4b753dc04d0408ce2b66d87987d20355f8833040622049e4dde95d4f8383b97c",
+  "canonical_title": "Prognostic Relevance of Integrated Genetic Profiling in Acute Myeloid Leukemia",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:34:13.181435+00:00"
+}
