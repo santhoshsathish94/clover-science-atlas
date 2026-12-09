@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2166516851",
+  "md_path": "streams/economics/solved/2009-social-image-and-the-50-50-norm-a-theoretical-and-experimental-analy-w2166516851.md",
+  "md_sha256": "f31c24039bab2b533e318f68345e9c3a3651ebce51b7212a52803f442e3ba3e9",
+  "source_sha256": "9c5475715d38a2d9a776af6ee4fe08713c66876316910489824cb2e42fc2ce06",
+  "canonical_title": "Social Image and the 50-50 Norm: A Theoretical and Experimental Analysis of Audience Effects",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:36:40.874760+00:00"
+}
