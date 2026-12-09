@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5405057",
+  "md_path": "streams/computer-science/solved/2016-turkprime-com-a-versatile-crowdsourcing-data-acquisition-platform-fo-pmc-5405057.md",
+  "md_sha256": "91c6884e3eef0a70ebdfbdb77d78618233bd7bf27198b72a3152bac52b0ab1d2",
+  "source_sha256": "965476ecd2fa1c81e9662128b8d42a868bf455e272226ac540a32b8e74e24a70",
+  "canonical_title": "TurkPrime.com: A versatile crowdsourcing data acquisition platform for the behavioral sciences",
+  "canonical_year": 2016,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:50:53.927851+00:00"
+}
