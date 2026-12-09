@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0810.4995",
+  "md_path": "streams/physics/solved/2009-an-anomalous-positron-abundance-in-cosmic-rays-with-energies-1-5-100-arxiv-0810.4995.md",
+  "md_sha256": "4cac3234f341b62c443186f66e7f71c6a7e9da90d96153ae25d7fcb8e41e4799",
+  "source_sha256": "b8f9cf4894f4eaa1c6b0850a761814b2f2bb29dd82b6bbc4017199bacea12805",
+  "canonical_title": "An anomalous positron abundance in cosmic rays with energies 1.5\u2013100 GeV",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:10:04.969671+00:00"
+}
