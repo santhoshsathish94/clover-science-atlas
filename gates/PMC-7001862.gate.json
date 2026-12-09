@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7001862",
+  "md_path": "streams/chemistry/solved/2019-scalable-and-safe-synthetic-organic-electroreduction-inspired-by-li-pmc-7001862.md",
+  "md_sha256": "32fdecbb5bf96d38771a42e82f955292c44dc09a6d1bbd8641cd57bd86440769",
+  "source_sha256": "9603bb4bf91b398cb9f52e7a3fc43d093e97b6106c3e24db3ea68a8915e3cebb",
+  "canonical_title": "Scalable and safe synthetic organic electroreduction inspired by Li-ion battery chemistry",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:13:26.863976+00:00"
+}
