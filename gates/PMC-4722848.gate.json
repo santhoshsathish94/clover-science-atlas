@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4722848",
   "md_path": "streams/engineering/solved/2013-high-charge-carrier-mobilities-and-lifetimes-in-organolead-trihalide-pmc-4722848.md",
-  "md_sha256": "0ec4c95e067154d80b9e3a1874c5b2f4ca72fe0ebd011bb33cc0c982bfd8bec3",
+  "md_sha256": "e2768639609ab57a3cd531059b42f639d7cc32420acf88e13a2dbce57d59826b",
   "source_sha256": "a38ed6352a562f8728962dbcf96a35e11c0746f7915d72e71664768c2fadcc3d",
   "canonical_title": "High Charge Carrier Mobilities and Lifetimes in Organolead Trihalide Perovskites",
   "canonical_year": 2013,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:38:07.584735+00:00"
+  "verified_at": "2026-12-09T07:09:45.496830+00:00"
 }
