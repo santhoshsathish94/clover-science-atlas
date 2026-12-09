@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11479659",
+  "md_path": "streams/ai-solved-science/solved/2024-adapted-large-language-models-can-outperform-medical-experts-in-clin-pmc-11479659.md",
+  "md_sha256": "728da042240362b2ef596933fb2091ebe061c11481a4d088dda345ec08187fdc",
+  "source_sha256": "91c871186b33c4c5d01dd0c8aa5cad17b1b035d25710846d53f8a006b033f117",
+  "canonical_title": "Adapted large language models can outperform medical experts in clinical text summarization",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:49:10.398351+00:00"
+}
