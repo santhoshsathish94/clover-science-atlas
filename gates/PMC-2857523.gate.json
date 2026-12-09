@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2857523",
+  "md_path": "streams/biology-genetics/solved/2009-human-dna-methylomes-at-base-resolution-show-widespread-epigenomic-d-pmc-2857523.md",
+  "md_sha256": "38dc131febdaff4666a4dcc3e3f67a0ed2b6f245ba013af8e5bab125a7186e71",
+  "source_sha256": "5e739aed2e0bbc210b92f6641ee88f02be3ef3032cac18f7549c3f58c2a0f7ff",
+  "canonical_title": "Human DNA methylomes at base resolution show widespread epigenomic differences",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:48:14.512354+00:00"
+}
