@@ -13,150 +13,154 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: 412de9225ab03864501419ca2629b70585ef4da7db14ef14dfe71b7fb93ddba7
-one_sentence_insight: A learnable spatial filtering layer at the network input unmixes multivariate EEG/EOG/EMG
-  signals into virtual channels, boosting SNR before convolutional feature extraction for end-to-end sleep
-  stage classification.
-the_trick: A first layer of learnable linear spatial filters acts as a task-driven unmixing matrix—similar
-  to ICA but optimized end-to-end for classification—producing virtual channels from the full multivariate
-  sensor array that maximize signal-to-noise ratio before downstream convolutional processing. Separate
-  pipelines for EEG/EOG and EMG respect their different statistical properties, and a time-distributed
-  variant applies the feature extractor to 2k+1 neighboring 30-second segments to exploit temporal transition
-  rules between sleep stages.
-counterfactual: Without the spatial filter, the network must learn spatial discrimination implicitly through
-  deeper convolutions, losing the explicit SNR gain that multivariate EEG arrays provide; without temporal
-  context (k > 0), the model cannot exploit known transition rules between neighboring sleep stages.
+one_sentence_insight: A deep learning architecture learns end-to-end from raw multivariate Polysomnography
+  signals for sleep stage classification without hand-crafted features or spectrograms, while exploiting
+  temporal context.
+the_trick: The first layer of the network learns linear spatial filters that exploit the array of sensors
+  to increase the signal-to-noise ratio, producing virtual channels that play the same role as the unmixing
+  matrix estimated by ICA algorithms. EEG and EOG are processed jointly in one pipeline while EMG, with
+  different statistical and spectral properties, runs through a parallel pipeline, and both are concatenated
+  before a final softmax classifier. For temporal context, the feature extractor is applied to each of
+  the 2k+1 neighboring 30-second samples and the outputs are aggregated before classification.
+counterfactual: Without the learned spatial filtering layer, the model would be restricted to a single
+  pre-computed derivation such as Fz-Cz, losing the multivariate information that the EEG community has
+  long exploited through linear spatial filters like PCA, ICA, Common Spatial Patterns, or beamforming
+  to increase signal-to-noise ratio from a full array of sensors.
 enabling_conditions:
-- Multivariate PSG recordings with multiple EEG electrodes plus EOG and EMG channels available as input
-- Balanced mini-batch sampling ensuring each batch contains roughly equal proportions of all five sleep
-  stage classes
-- Per-channel standardization (zero mean, unit variance) to cope with covariate shift across long overnight
-  recordings
-- Two-step training procedure for the temporal variant—first train feature extractor without context,
-  then freeze and train temporal classifier
+- Multiple simultaneous sensor channels (EEG, EOG, EMG) available as raw multivariate time series
+- AASM scoring convention fixing 30-second epochs and 128 Hz sampling rate
+- Per-channel standardization to zero mean and unit variance to cope with covariate shift over long recordings
+- Balanced sampling in minibatches to prevent the model from ignoring rare classes like N1
+- Two-step training procedure allowing separate optimization of spatial features and temporal context
 problem_structure:
-  objects: 'Multivariate and multimodal time series: C EEG channels, C'' EMG channels, and EOG channels,
-    each sampled at 128 Hz over 30-second epochs (T = 3840 samples), forming a matrix of shape (C, T)
-    per modality per epoch.'
-  unknown: A mapping from each 30-second epoch (optionally with 2k neighboring epochs for temporal context)
-    to one of five discrete sleep stage labels {Wake, N1, N2, N3, REM}.
-  constraints: Severe class imbalance (N1 is rare relative to N2); temporal transition rules constrain
-    valid stage sequences; signals are low-pass filtered at 30 Hz and downsampled to 128 Hz, discarding
-    higher-frequency information; covariate shift occurs over 8-hour recordings requiring per-channel
-    normalization.
-  objective: Minimize categorical cross-entropy loss over the five-class softmax output, evaluated via
-    balanced accuracy to avoid masking poor performance on rare classes.
-  regime: Finite-sample regime with approximately 60 full-night polysomnographic recordings per dataset,
-    each containing hundreds of 30-second epochs, evaluated via record-level cross-validation splits.
-  invariants: Each epoch is labeled with exactly one stage (one-hot ground truth); the softmax output
-    always sums to one; the spatial filter preserves the linear mixing structure of scalp-recorded EEG
-    (volume conduction is approximately linear).
+  objects: Multivariate multimodal time series X ∈ ℝ^(C×T) representing 30-second Polysomnography segments
+    with C channels (EEG, EOG, EMG) sampled at 128 Hz, plus temporal context windows of 2k+1 consecutive
+    segments.
+  unknown: A mapping from each 30-second multivariate signal segment to one of five discrete sleep stages
+    (Wake, N1, N2, N3, REM), optionally conditioned on neighboring segments for temporal context.
+  constraints: Classes are highly imbalanced (N1 is rare compared to N2), recording conditions vary over
+    nearly 8 hours causing covariate shift, and transition rules between stages impose temporal dependencies
+    that a purely per-window classifier ignores.
+  objective: Maximize balanced accuracy and Cohen Kappa across all five sleep stage classes, with particular
+    attention to per-class sensitivity for rare stages, evaluated via cross-validation on overnight polysomnography
+    recordings.
+  regime: Finite-sample regime with approximately 62 overnight records, each containing thousands of 30-second
+    epochs, evaluated under 5-fold cross-validation with 41 training and 10 testing records per fold.
+  invariants: The relative amplitudes across frequency bands carry the discriminant information and are
+    preserved by per-channel standardization; the AASM convention fixes epoch length at 30 seconds and
+    the five-stage taxonomy is fixed.
 failed_attempts:
-- approach: Hand-crafted feature extraction (band powers, spectral entropy, per-channel statistics) fed
-    to gradient boosting classifiers
+- approach: Hand-crafted feature extraction (26 features per channel including band powers, ratios, spectral
+    entropy, and higher-order statistics)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-crafted features require expert-designed pipelines and lose information through
-    dimensionality reduction, discarding the multivariate spatial information available across multiple
-    EEG electrodes and complementary EOG/EMG modalities.
+  why_it_failed: These features required a priori expert knowledge about the signals and events, limiting
+    the model's ability to discover discriminant patterns not anticipated by domain experts, and the fixed
+    feature set could not adapt to the full multivariate structure of the data.
   span: s:004
-- approach: End-to-end convolutional networks operating on a single EEG derivation (e.g., Tsinalis et
-    al. 2016)
+- approach: Univariate convolutional neural networks (Tsinalis et al. 2016, Supratak et al. 2017)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Single-channel CNNs process only one EEG signal, discarding the spatial array of multiple
-    electrodes and the additional EOG/EMG modalities that human experts use, limiting the network's ability
-    to exploit multivariate spatial structure.
+  why_it_failed: These approaches processed only a single EEG channel, discarding the multivariate information
+    from the full sensor array that carries precious information for robustness against electrode removal
+    or bad channels and that could improve predictive capacities.
   span: s:035
-- approach: CNN with bi-LSTM for temporal context but limited channel inputs (e.g., Supratak et al. 2017)
+- approach: Single-derivation preprocessing (e.g., Fz-Cz) without learned spatial filtering
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The bi-LSTM adds temporal context but still operates on limited channel inputs, failing
-    to exploit the full multivariate spatial information across the EEG array and complementary modalities.
-  span: s:037
-- approach: Naive accuracy evaluation on imbalanced class distributions
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Class imbalance causes models to collapse toward the majority class (N2), and naive accuracy
-    metrics mask this failure by rewarding the dominant class, making it impossible to detect poor performance
-    on rare classes like N1.
-  span: s:005
+  why_it_failed: Restricting the model to a single pre-computed derivation loses the multivariate information
+    that the EEG community has long exploited through linear spatial filters like PCA, ICA, Common Spatial
+    Patterns, or beamforming methods to increase the signal-to-noise ratio of an effect of interest from
+    a full array of sensors.
+  span: s:007
 operator_interface:
   requires:
-  - Multichannel time-series input with C >= 2 channels per modality and at least two distinct modalities
-    available
-  - Per-channel standardization (zero mean, unit variance) applied independently per epoch to handle covariate
-    shift
-  - Class-balanced mini-batch sampling to prevent majority-class collapse
+  - Multichannel input array X ∈ ℝ^(C×T) with C ≥ 2 sensors per modality, enabling non-trivial linear
+    spatial mixing
+  - Per-channel standardization (zero mean, unit variance) applied independently to each channel to cope
+    with covariate shift across recording conditions
+  - Fixed-length input windows (e.g., 30 s segments) with uniform sampling rate, so that convolution kernel
+    lengths and pooling strides are calibrated to the signal bandwidth
+  - Multiple modalities with heterogeneous statistical properties must be pre-assigned to separate processing
+    pipelines before concatenation
   produces:
-  - A probability vector over K classes from concatenated modality-specific feature vectors, with optional
-    temporal-context aggregation over 2k+1 neighboring segments
-  - Learned virtual channels that act as task-optimized linear unmixing of the sensor array, yielding
-    higher effective SNR than any single raw channel
+  - A fixed-dimensional feature vector Z ∈ ℝ^D encoding discriminative spectral-spatial content from all
+    channels, suitable for a downstream softmax or linear classifier
+  - When temporal context k > 0 is enabled, an augmented feature vector of dimension D(2k+1) aggregating
+    representations from 2k+1 neighboring windows
+  - A probability distribution over C classes on the simplex Δ^{C-1} via the final softmax layer
   conflicts_with:
-  - Single-channel input (C=1) where the spatial filtering layer degenerates to a scalar gain with no
-    unmixing benefit
-  - Tasks requiring high-frequency information above the low-pass cutoff, since the input is band-limited
-    before any processing
+  - Single-channel (C=1) input degenerates the spatial filtering layer to a scalar rescaling, nullifying
+    the multivariate advantage
+  - Joint end-to-end training of spatial filters and temporal classifier is precluded by the two-step
+    freeze-then-classify procedure; fully joint optimization would require different architecture
+  - Variable-length or irregularly-sampled input violates the fixed-window convolution and pooling geometry
 operator_card:
-  operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A multi-branch convolutional pipeline applies modality-specific feature extraction (including
-    a learnable linear spatial projection at the input) to parallel signal streams, aggregates their outputs
-    via concatenation, and optionally extends the receptive field by applying the shared feature extractor
-    to a sliding window of neighboring segments before a final dense classifier.
+  operator_class: amortized_neural_inference
+  abstract_form: 'A multistage neural pipeline that replaces hand-crafted feature extraction with end-to-end
+    learned representations: a learned linear spatial mixing layer produces virtual channels from a multichannel
+    input, hierarchical convolutional blocks extract local spectral features, parallel pipelines for heterogeneous
+    signal modalities are concatenated, and a final softmax maps the aggregated representation to a categorical
+    posterior.
 
     '
-  before_state: 'A multivariate, multimodal time-series signal array with C channels per modality, where
-    discriminative information is distributed across channels (spatial) and across consecutive time segments
-    (temporal), but no single channel or isolated segment carries sufficient signal-to-noise ratio for
-    reliable classification.
+  before_state: 'A multichannel input array X ∈ ℝ^(C×T) per modality, where discriminative information
+    is distributed across channels and time but no explicit feature decomposition has been computed; class
+    labels are imbalanced with rare classes at risk of being never predicted.
 
     '
-  obstacle: '(1) Single-channel or single-segment processing discards the spatial array structure and
-    temporal transition rules, losing discriminative signal; (2) hand-crafted feature pipelines compress
-    the raw signal irreversibly, losing information; (3) severe class imbalance causes naive classifiers
-    to collapse toward the majority class.
+  obstacle: 'Hand-crafted feature extraction requires domain-specific a priori knowledge about which spectral
+    bands, statistics, and channel derivations are discriminative, and univariate single-channel processing
+    discards the multivariate spatial information that linear spatial filters (ICA, PCA, CSP) have long
+    been used to exploit for signal-to-noise ratio improvement.
 
     '
-  transformation: 'Three-stage divide-and-conquer: (a) a learnable 2D valid convolution with kernels of
-    shape (C,1) projects the full sensor array onto virtual channels via a task-optimized linear unmixing
-    matrix (analogous to ICA but end-to-end trained); (b) separate convolutional pipelines process each
-    modality independently (two blocks of temporal convolution + ReLU + max-pooling + dropout), and their
-    outputs are concatenated into a joint feature vector; (c) a time-distributed variant applies the feature
-    extractor Z to 2k+1 consecutive segments and concatenates outputs into a D(2k+1)-dimensional vector
-    for the final softmax classifier, capturing temporal context without recurrent layers.
+  transformation: '(1) Per-channel standardization rescales each channel to zero mean and unit variance,
+    preserving relative spectral amplitude ratios. (2) A time-independent linear spatial filter (2D valid
+    convolution with kernels of shape (C,1)) produces C virtual channels via a learned square mixing matrix,
+    amortizing the role of ICA/PCA unmixing. (3) Two convolution blocks (each: 8 kernels of length 64,
+    stride 1, ReLU, max-pool of size 16) hierarchically extract and downsample local spectral features.
+    (4) Dropout (25%) regularizes the feature representation. (5) Parallel pipelines for distinct modality
+    groups are concatenated into a joint feature vector Z ∈ ℝ^D. (6) For temporal context, Z is computed
+    over 2k+1 neighboring windows and aggregated into ℝ^{D(2k+1)}. (7) A final softmax layer maps the
+    aggregated vector to a probability distribution over C classes. Training uses balanced minibatch sampling
+    (~20% per class) and a two-step procedure: first train the feature extractor without temporal context,
+    then freeze it and train the temporal softmax classifier.
 
     '
-  invariant_exploited: 'Linear separability of class-discriminative spatial patterns in the multivariate
-    sensor array: a learned linear projection can isolate task-relevant source components from mixtures,
-    improving SNR before nonlinear feature extraction. Additionally, the temporal smoothness of the underlying
-    state sequence ensures that neighboring segments share class-relevant structure, making local temporal
-    aggregation informative.
+  invariant_exploited: 'The relative amplitude ratios across frequency bands within each channel are invariant
+    to per-channel rescaling, so standardization does not destroy discriminant spectral information; the
+    linear spatial mixing matrix spans the same subspace as classical unmixing (ICA/PCA), allowing the
+    network to learn data-driven virtual channels that maximize signal-to-noise ratio for the downstream
+    task without explicit source separation.
 
     '
-  cost_paid: '(1) Low-pass filtering and downsampling discard all frequency content above the cutoff (e.g.,
-    30 Hz), losing potentially discriminative high-frequency markers; (2) the two-step training procedure
-    for the temporal variant (train feature extractor, freeze, then train classifier) prevents joint end-to-end
-    optimization of spatial and temporal features; (3) the time-distributed aggregation multiplies the
-    feature dimension by (2k+1), increasing the parameter count of the final dense layer; (4) balanced
-    sampling during training requires knowledge of class frequencies and may distort the learned prior.
+  cost_paid: 'The two-step training procedure (freeze feature extractor, then train temporal classifier)
+    sacrifices joint end-to-end optimization of spatial and temporal features; balanced sampling during
+    training requires knowledge of class frequencies and may distort the learned prior; the fixed 30 s
+    window and sampling rate calibrate the model to a specific scoring convention, limiting transferability
+    to different temporal resolutions; temporal context (k > 0) requires zero-padding at record boundaries,
+    introducing edge artifacts.
 
     '
   preconditions:
-  - At least two channels per modality (C >= 2) so the spatial filtering layer performs non-trivial unmixing
-  - Multiple modalities with distinct statistical properties (e.g., similar-magnitude vs. dissimilar-magnitude
-    signals) to justify separate processing branches
-  - Per-channel standardization applied independently per epoch to mitigate covariate shift across long
-    recordings
-  - Class-balanced mini-batch sampling to prevent majority-class collapse during training
+  - At least C ≥ 2 channels per modality to enable non-trivial spatial filtering
+  - Fixed-length input windows with uniform sampling rate so that kernel lengths and pooling strides are
+    well-defined
+  - Modalities with heterogeneous statistical properties must be separable into distinct processing pipelines
+    before concatenation
+  - Class frequency distribution must be estimable to implement balanced minibatch sampling
   failure_modes:
-  - With C=1 the spatial filter degenerates to a scalar gain, eliminating the unmixing benefit and reverting
-    to single-channel processing
-  - The two-step (non-joint) training of the temporal variant may underperform full end-to-end training
-    when spatial and temporal features are strongly coupled
-  - If the low-pass cutoff removes the frequency band carrying the most discriminative information, the
-    model cannot recover it regardless of architecture depth
-  - Balanced sampling assumes class frequencies are known a priori; in domains with unknown or shifting
-    class distributions, the sampling strategy may need external estimation
+  - Single-channel input (C=1) collapses the spatial filter to a scalar gain, eliminating the multivariate
+    advantage and reducing to a univariate convolutional model
+  - Severe covariate shift that alters relative spectral amplitude ratios (not just per-channel scale)
+    violates the invariance assumption of standardization
+  - The two-step freeze-then-classify training may underperform joint optimization when spatial and temporal
+    features are strongly interdependent
+  - Extreme class imbalance even with balanced sampling can destabilize training if rare classes have
+    insufficient samples for meaningful gradient updates
+  - Variable-length or irregularly-sampled input breaks the fixed convolution and pooling geometry, requiring
+    architectural modification
 sources:
 - id: ARXIV-1707.03321
   title: A Deep Learning Architecture for Temporal Sleep Stage Classification Using Multivariate and Multimodal
@@ -165,38 +169,37 @@ sources:
 solves:
 - P-a-deep-learning-architecture-for-temporal-sleep-stage-cl
 uses:
-- learnable-linear-spatial-filtering
-- modality-specific-parallel-convolution
+- learned-linear-spatial-filtering
+- hierarchical-convolutional-feature-extraction
+- parallel-modality-pipeline-concatenation
 - temporal-context-aggregation
-- balanced-mini-batch-sampling
+- balanced-minibatch-sampling
 breaks_obstacle:
-- multivariate-spatial-array-discarded-by-single-channel-models
-- handcrafted-feature-pipeline-information-loss
-- class-imbalance-collapse-toward-majority-class
-- missing-temporal-transition-context
+- hand-crafted-feature-engineering-bottleneck
+- univariate-channel-information-loss
+- class-imbalance-suppression
 depends_on: []
-combines_with:
-- PMC-5655781
-- PMC-5904216
+combines_with: []
 provenance:
+  memory_snapshot_sha: e6e6a188e132
   domain_engineer:
     role: eng-15
-    exec_on: eng-03
-    box: BoxA
-    port: '19003'
-    tok_s: 55.29
+    exec_on: eng-15
+    box: BoxD
+    port: '19015'
+    tok_s: 62.86
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-14
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-16
+    box: BoxE
   intake_triage:
     role: eng-11
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-12
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -206,65 +209,60 @@ provenance:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A deep learning architecture can classify sleep stages end-to-end from raw multivariate and multimodal PSG signals (EEG, EOG, EMG) without spectrograms or hand-crafted features, while exploiting temporal context across neighboring 30-second windows [s:002].
-- **The Trick:** A learnable linear spatial filtering layer at the network's input acts as a task-driven unmixing matrix—like ICA but optimized for classification—producing virtual channels that boost signal-to-noise ratio before convolutional feature extraction [s:015].
-- **Counterfactual:** Without the spatial filter, the network would have to learn spatial discrimination implicitly through deeper convolutions, losing the explicit SNR gain that multivariate EEG arrays provide; without temporal context ($k>0$), the model cannot exploit transition rules between neighboring sleep stages [s:006][s:007].
+- **One-Sentence Insight:** A deep learning architecture for temporal sleep stage classification can learn end-to-end from raw multivariate and multimodal Polysomnography signals without computing spectrograms or extracting hand-crafted features, while exploiting the temporal context of each 30 s window of data [s:002].
+- **The Trick:** The first layer of the network learns linear spatial filters that exploit the array of sensors to increase the signal-to-noise ratio, producing virtual channels that play the same role as the unmixing matrix estimated by ICA algorithms, and the last layer feeds the learned representation to a softmax classifier [s:015][s:002].
+- **Counterfactual:** Without the learned spatial filtering layer, the model would be restricted to a single pre-computed derivation such as Fz-Cz, losing the multivariate information that the EEG community has long exploited through linear spatial filters like PCA/ICA, Common Spatial Patterns, or beamforming methods to increase the signal-to-noise ratio of an effect of interest from a full array of sensors [s:007][s:042].
 
 ## 1. What Was the Problem?
-Sleep stage classification requires a sleep expert to visually inspect PSG signals (EEG, EOG, EMG) and assign each 30-second epoch to one of five stages: Wake, REM, N1, N2, or N3, following AASM rules [s:003]. This is an imbalanced multi-class prediction problem—stages like N1 are rare compared to N2, and naive classifiers tend to never predict the rarest classes [s:005]. Additionally, transition rules between stages matter: a predictive model should account for the temporal context of neighboring segments to increase performance [s:006]. Prior automatic methods either relied on hand-crafted features from expert knowledge or used convolutional networks on single-channel EEG, ignoring the multivariate nature of EEG arrays and the additional EOG/EMG modalities that human experts use [s:004][s:007].
+Sleep stage classification is an important preliminary exam in the diagnosis of sleep disorders such as insomnia or sleep apnea, traditionally performed by a sleep expert who assigns to each 30 s of signal a sleep stage based on visual inspection of EEG, EOG, ECG, and EMG signals [s:002][s:003]. Under the AASM rules, 5 stages are identified: Wake (W), Rapid Eye Movements (REM), Non REM1 (N1), Non REM2 (N2), and Non REM3 (N3) [s:003]. From a statistical machine learning perspective, the problem is an imbalanced multi-class prediction problem where sleep stages such as N1 are rare compared to N2 stages [s:005]. When learning a predictive algorithm with very imbalanced classes, the resulting system tends to never predict the rarest classes [s:005]. A second challenge concerns transition rules: a predictive model might take into account neighboring time segments to increase its performance, which is referred to as temporal sleep stage classification [s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Existing automatic approaches fell into two camps: hand-crafted feature extraction (e.g., band powers, spectral entropy, statistics per channel fed to gradient boosting) or end-to-end convolutional networks operating on a single EEG derivation [s:004][s:031]. Both ignored the multivariate spatial information available across multiple EEG electrodes and the complementary EOG/EMG modalities [s:007]. Hand-crafted features require expert-designed pipelines and lose information through dimensionality reduction [s:032]. Single-channel CNNs like those of Tsinalis et al. 2016 process only one EEG signal, discarding the spatial array [s:035]. The Supratak et al. 2017 approach adds a bi-LSTM for temporal context but still operates on limited channel inputs [s:037]. Furthermore, class imbalance causes models to collapse toward the majority class (N2), and naive accuracy metrics mask this failure [s:005].
+State-of-the-art automatic approaches fell into two categories: methods relying on hand-crafted features designed with expert knowledge, and methods learning feature representations from transformed data or raw signals with convolutional neural networks [s:004]. Hand-crafted feature approaches extracted 26 features per channel including power and relative power in 5 frequency bands (δ, θ, α, σ, β), power ratios between bands, spectral entropy, and statistics such as mean, variance, skewness, kurtosis, and 75% quantile [s:032]. These features required a priori knowledge about the signals and events [s:004]. Meanwhile, existing convolutional approaches like Tsinalis et al. 2016 processed only univariate time series (a single EEG signal), and Supratak et al. 2017 also used a single-channel feature extractor [s:035][s:037]. Although multiple modalities (EEG, EOG, EMG) are used by human experts for sleep scoring, they were seldom considered by automatic systems [s:007]. The multivariate nature of EEG data carries precious information that can improve robustness against electrode removal or bad channels and improve predictive capacities [s:007].
 
 ## 3. What Solution Worked
-The proposed architecture has three key innovations: (1) a first layer of learnable linear spatial filters that produce virtual channels from the full sensor array, analogous to an ICA unmixing matrix but optimized end-to-end for classification [s:015]; (2) separate processing pipelines for EEG/EOG (similar magnitude and signal type) and EMG (different statistical properties), whose outputs are concatenated before a softmax classifier [s:017][s:018]; and (3) a time-distributed variant that applies the feature extractor $Z$ to $2k+1$ neighboring 30-second segments and aggregates their outputs, enabling the model to exploit temporal context [s:020][s:021]. Training uses balanced sampling (each mini-batch of 128 contains ~20% of each class) with Adam optimization and early stopping [s:023][s:024]. The time-distributed network is trained in two steps: first train the feature extractor without temporal context, then freeze it and train the final classifier on aggregated features [s:025].
+The proposed architecture has three key features: linear spatial filtering to estimate virtual channels, convolutive layers to capture spectral features, and separate pipelines for EEG/EOG and EMG respectively [s:013]. For each modality, the first layer learns linear spatial filters that exploit the array of sensors to increase the signal-to-noise ratio, and the last layer feeds the learned representation to a softmax classifier [s:002]. EEG and EOG time series are processed jointly since these modalities are comparable in magnitudes and both measure electric potential up to a few hundreds of microvolts on the surface of the scalp, while EMG time series with different statistical and spectral properties are processed in a parallel pipeline [s:017]. For temporal context (k > 0), the feature extractor Z is applied to each of the 2k+1 neighboring samples and the outputs are aggregated into a vector of size D(2k+1) before feeding the final softmax classifier [s:021]. The model was trained with balanced sampling in minibatches of size 128 with approximately 20% of samples from each class, using the Adam optimizer with learning rate α = 0.001 [s:023].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Input preparation:** Each 30-second epoch ($T = 3840$ samples at 128 Hz) from $C$ EEG channels and $C'$ EMG channels is individually standardized to zero mean and unit variance per channel, coping with covariate shift over 8-hour recordings [s:029].
-2. **Spatial filtering:** A 2D valid convolution with kernels of shape $(C, 1)$ produces virtual channels via linear combination of input channels, acting as a learned unmixing matrix [s:015].
-3. **Convolutional feature extraction:** Two blocks of temporal convolution (8 kernels of length 64, stride 1) followed by ReLU and max pooling (size 16, no overlap) extract spectral features, then dropout (25%) regularizes [s:016].
-4. **Multimodal concatenation:** EEG/EOG pipeline outputs and EMG pipeline outputs are concatenated into a feature vector of dimension $D$ [s:018].
-5. **Temporal context (optional):** The feature extractor $Z$ is applied to each of $2k+1$ consecutive segments; outputs are concatenated into a vector of size $D(2k+1)$ and fed to the final classifier [s:021].
-6. **Classification:** A final dense layer with 5 neurons and softmax produces a probability vector over {W, N1, N2, N3, REM} [s:018].
-7. **Training:** Balanced sampling, Adam ($\alpha=0.001$), early stopping with patience 5, weights initialized from $\mathcal{N}(0, 0.1^2)$ [s:023][s:024].
+1. **Input preparation:** Each 30 s segment X ∈ ℝ^(C×T) is standardized individually per channel to zero mean and unit variance, coping with covariate shift from varying recording conditions over nearly 8 hours, and this operation only rescales frequency powers without altering their relative amplitudes where discriminant information lies [s:029].
+2. **Spatial filtering (Layer 1):** A time-independent linear operation outputs virtual channels via linear combination of original input channels, implemented as a 2D valid convolution with kernels of shape (C, 1), where the number of virtual channels equals the number of input channels making it a square matrix multiplication [s:015].
+3. **Dimension permutation:** After the linear spatial filtering, dimensions are permuted to prepare for temporal convolution [s:016].
+4. **Two convolution blocks:** Each block convolves its input with 8 estimated kernels of length 64 with stride 1 (~0.5 s of record), applies ReLU non-linearity, then reduces along the time axis with max pooling of size 16 without overlap [s:016].
+5. **Dropout:** The output of the two convolution blocks passes through a dropout layer that randomly prevents updates of 25% of its output neurons at each gradient step [s:016].
+6. **Pipeline concatenation:** EEG/EOG and EMG pipeline outputs are concatenated to form the feature space of dimension D before being fed into a final layer with 5 neurons and a softmax non-linearity [s:018][s:019].
+7. **Temporal distribution (k > 0):** The feature extractor Z is applied to each of the 2k+1 neighboring 30 s samples, and the 2k+1 outputs are aggregated into a vector of size D(2k+1) fed to the final softmax classifier [s:021][s:022].
+8. **Two-step training:** First, the multivariate network feature extractor Z_t is trained without temporal context (k=0); then the weights are frozen and the final softmax classifier is trained with aggregated features [s:025].
 
 ## 5. Concrete Walkthrough / Core Equation
-The softmax output formula maps pre-activation logits $a \in \mathbb{R}^5$ to a probability vector $p \in \mathcal{Y}$ [s:018]. Below is a toy verification that the softmax produces a valid probability distribution summing to one, and that the categorical cross-entropy loss $\ell(y, p) = -\sum_{i=1}^{5} y_i \log p_i$ [s:009] yields the expected value for a one-hot label.
+The core equation is the softmax classifier output: given a pre-activation vector a ∈ ℝ^5, the predicted probability vector p ∈ 𝒴 is computed as p_i = exp(a_i) / Σ_{j=1}^{5} exp(a_j) [s:018]. Below is a deterministic numpy verification of this identity for a fixed pre-activation vector, confirming that the output sums to 1 and lies on the probability simplex 𝒴 = {y ∈ ℝ^5_+ : Σ y_i = 1} [s:009].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-def softmax(a):
-    e = np.exp(a - np.max(a))  # numerical stability
-    return e / e.sum()
+# Fixed pre-activation vector for 5 sleep stages: W, N1, N2, N3, REM
+a = np.array([0.5, -1.0, 2.0, -0.5, 0.3])
 
-def categorical_cross_entropy(y, p):
-    return -np.sum(y * np.log(p))
+# Compute softmax: p_i = exp(a_i) / sum_j exp(a_j)
+exp_a = np.exp(a)
+p = exp_a / np.exp(a).sum()
 
-# Toy pre-activation logits for 5 sleep stages
-a = np.array([0.1, 0.2, 3.0, 0.5, 0.2])
-p = softmax(a)
+# Verify p lies on the probability simplex
+assert np.allclose(p.sum(), 1.0), "Softmax output must sum to 1"
+assert np.all(p >= 0), "All probabilities must be non-negative"
 
-# Verify softmax outputs sum to 1
-assert np.isclose(p.sum(), 1.0), "Softmax must sum to 1"
+# Verify the formula element-wise
+for i in range(5):
+    assert np.isclose(p[i], np.exp(a[i]) / np.exp(a).sum()), \
+        f"Mismatch at index {i}"
 
-# One-hot label: N2 (index 2)
-y = np.array([0, 0, 1, 0, 0])
-loss = categorical_cross_entropy(y, p)
-
-# Verify loss equals -log(p[2])
-assert np.isclose(loss, -np.log(p[2])), "Loss must equal -log(p_true)"
-
-# Verify all probabilities are in (0, 1)
-assert np.all(p > 0) and np.all(p < 1), "All probs in (0,1)"
+# Verify argmax corresponds to stage N2 (index 2, highest pre-activation)
+assert np.argmax(p) == 2, "Highest pre-activation should map to highest probability"
 ```
-
-The assertion confirms that for a one-hot label, the cross-entropy reduces to $-\log p_i$ for the true class $i$, exactly as defined in the paper's equation [s:009]. [d:toy_check]
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The model was evaluated on the MASS dataset (session 3) with 61 records (one removed due to preprocessing issues), using 5 random record-level splits (41 train / 10 validation / 10 test) [s:027][s:030]. On the Fz-Cz derivation benchmark, the proposed multivariate approach (using Fz-A2 and Cz-A2 channels) achieved higher classification performance than gradient boosting on hand-crafted features and than single-channel CNNs, while maintaining a very low number of parameters and fast training/prediction times [s:042]. The spatial filtering layer's benefit was demonstrated by comparing the learned multivariate input against a manually computed Fz-Cz derivation [s:040]. However, the approach's reliance on balanced sampling means evaluation metrics must use balanced accuracy rather than raw accuracy to avoid masking poor performance on rare classes like N1 [s:005]. The two-step training procedure for the temporal variant (freeze feature extractor, then train classifier) may limit joint optimization of temporal and spatial features [s:025]. The model operates on low-pass filtered (30 Hz cutoff) downsampled (128 Hz) signals, so high-frequency information above 30 Hz is discarded [s:028].
+The proposed approach was benchmarked on the publicly available MASS dataset session 3, corresponding to 62 night records (61 after removing record 01-03-0034 due to preprocessing issues), each containing 20 EEG channels, 2 EOG channels, and 3 EMG channels [s:027]. Cross-validation was used with 5 random splits of 41 training, 10 validation, and 10 testing records, ensuring no record appeared in both training and testing sets [s:030]. The proposed approach trained on Fz-A2, Cz-A2 channels obtained higher classification performance than other feature extractors trained on the Fz-Cz derivation, including its univariate counterpart, while having a very low number of parameters and run time at training and prediction time [s:042]. Performance was evaluated using Accuracy, Balanced Accuracy, Cohen Kappa, F1 score, and per-class metrics including Precision, Sensitivity, and Specificity [s:041]. The approach relies on balanced sampling during training to cope with imbalanced classes, and the temporal context (k > 0) requires zero padding at the beginning and end of each night record [s:023][s:028]. The model's reliance on a fixed 30 s window and 128 Hz sampling rate means it is calibrated to the AASM scoring convention, and the two-step training procedure freezes the feature extractor before training the temporal classifier, which may limit joint optimization of spatial and temporal features [s:025][s:028].
