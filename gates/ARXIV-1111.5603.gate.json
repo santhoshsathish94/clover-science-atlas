@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1111.5603",
+  "md_path": "streams/physics/solved/2011-topological-qubits-with-majorana-fermions-in-trapped-ions-arxiv-1111.5603.md",
+  "md_sha256": "8e9bba2ad6738882f6e5015529ad8f262d02aebdcbbbd7567e200eea3ec7ec7d",
+  "source_sha256": "35a6a7917b0c9b1c8cea64a9310598688f64bc361e38abcdc6fa0d7a9fce5391",
+  "canonical_title": "Topological Qubits with Majorana Fermions in Trapped Ions",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:32:30.353611+00:00"
+}

@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract how AI+search/learning solved the scientific or mathematical problem, what exact representation + verifier made it work, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:13 UTC] `ARXIV-1807.00751` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:18 UTC] `ARXIV-1901.07677` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=dimensional_lifting)
 - [2026-12-08 23:20 UTC] `ARXIV-1901.03035` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:24 UTC] `ARXIV-1811.08973` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -27,3 +26,4 @@ Extract how AI+search/learning solved the scientific or mathematical problem, wh
 - [2026-12-09 00:18 UTC] `ARXIV-1810.08492` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 57, in <module>\nAssertionError: Generalized operator should succeed when zone A is empty'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:19 UTC] `ARXIV-1810.11193` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 00:25 UTC] `ARXIV-2006.16171` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 00:31 UTC] `ARXIV-2007.07455` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper explicitly frames itself as a systematic evaluation/benchmarking effort: it takes existing state-of-the-art geoparsers (BiLSTM-CRF
