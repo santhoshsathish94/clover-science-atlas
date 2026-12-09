@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5951633",
+  "md_path": "streams/biology-genetics/solved/2018-evolved-cas9-variants-with-broad-pam-compatibility-and-high-dna-spec-pmc-5951633.md",
+  "md_sha256": "1fcbad9c4f48c5e2c945bf58184e11545a856926b3c6ed16a43dfb2f7cf3098a",
+  "source_sha256": "bf7d12547ca9334c9ac158d06248e6515444ac066e07aad6424f295f51bd0ac5",
+  "canonical_title": "Evolved Cas9 variants with broad PAM compatibility and high DNA specificity",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:52:33.016216+00:00"
+}
