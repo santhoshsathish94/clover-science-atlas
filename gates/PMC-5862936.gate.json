@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5862936",
+  "md_path": "streams/mathematics/solved/2017-bayesian-inference-for-psychology-part-i-theoretical-advantages-and-pmc-5862936.md",
+  "md_sha256": "1340cee9921ef2bbd897bae5c76c9eb6129743fd3f64da8700b6e40ea58c45c4",
+  "source_sha256": "3361d488c4abd5110948365e7439ea7332f59d5ceb3b7a0a7def715374b2997b",
+  "canonical_title": "Bayesian inference for psychology. Part I: Theoretical advantages and practical ramifications",
+  "canonical_year": 2017,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:14:13.330847+00:00"
+}
