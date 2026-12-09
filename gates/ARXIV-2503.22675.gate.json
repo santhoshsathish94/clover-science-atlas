@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2503.22675",
+  "md_path": "streams/computer-science/solved/2026-think-before-recommend-unleashing-the-latent-reasoning-power-for-seq-arxiv-2503.22675.md",
+  "md_sha256": "69ecdf6ba91b20e6f8809b605a419b0bdba65d259b12559292ebe00b515598da",
+  "source_sha256": "903c30de66627153402115710759cbf03de8b3243f994beb8d6382d10ea1631f",
+  "canonical_title": "Think Before Recommend: Unleashing the Latent Reasoning Power for Sequential Recommendation",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:34:05.195010+00:00"
+}
