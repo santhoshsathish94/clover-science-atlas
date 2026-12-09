@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2827530",
+  "md_path": "streams/medicine/solved/2010-international-association-of-diabetes-and-pregnancy-study-groups-rec-pmc-2827530.md",
+  "md_sha256": "1112d2ec16d9503e6060cd1d124bc44672e86c05ecc0a54880fca20d2d3a45e6",
+  "source_sha256": "f3b810786c81634a61e284ac34cbf2701b4c7f6d26d5cddd4c16b28b1383fa78",
+  "canonical_title": "International Association of Diabetes and Pregnancy Study Groups Recommendations on the Diagnosis and Classification of Hyperglycemia in Pregnancy",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:29:53.536992+00:00"
+}
