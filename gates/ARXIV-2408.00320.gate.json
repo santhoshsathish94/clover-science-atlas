@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2408.00320",
+  "md_path": "streams/physics/solved/2025-a-metallic-room-temperature-d-wave-altermagnet-arxiv-2408.00320.md",
+  "md_sha256": "c5830c601ca81e905df37391dddbf7c00802c76f60e6d5b0df8dda68647eaae5",
+  "source_sha256": "930ddfed697970ea279ef88ba30a19d576393f1f3b9b9da523a833f4ac013d03",
+  "canonical_title": "A metallic room-temperature d-wave altermagnet",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:51:19.139014+00:00"
+}
