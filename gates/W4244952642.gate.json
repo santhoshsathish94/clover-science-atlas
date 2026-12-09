@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4244952642",
+  "md_path": "streams/ai-solved-science/solved/1999-improved-boosting-algorithms-using-confidence-rated-predictions-w4244952642.md",
+  "md_sha256": "3519d06e25e9d48b5de0fd5715688e167d275e2b549571640fff619d0e7d10fc",
+  "source_sha256": "05454acf959498e4c458989b94e2e2c0906c4c7bcfbd31ae9c8bf0a0b42ac0cf",
+  "canonical_title": "Improved Boosting Algorithms Using Confidence-rated Predictions",
+  "canonical_year": 1999,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:14:20.781601+00:00"
+}
