@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4404404838",
+  "md_path": "streams/physics/solved/2026-optimal-quantum-algorithm-for-gibbs-state-preparation-w4404404838.md",
+  "md_sha256": "0a21d65700da7f1d9763b03c1bec810369d9ab993d16d1d783d81520d4d96f12",
+  "source_sha256": "4a158e23477a69a0f83c59b96a9f5cd715f2381ef26ed2bc880bb894debad82e",
+  "canonical_title": "Optimal Quantum Algorithm for Gibbs State Preparation",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:17:20.018973+00:00"
+}
