@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:48 UTC] `W4225741213` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports the final results of two randomized phase 3 clinical trials (EMERGE and ENGAGE) of aducanumab in early Alzheimer's diseas
 - [2026-12-09 01:48 UTC] `PMC-5094372` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:48 UTC] `PMC-2635947` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:48 UTC] `PMC-12011386` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a population-based surveillance report from the ADDM Network, presenting prevalence estimates, demographic breakdowns, and iden
@@ -27,3 +26,4 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:51 UTC] `PMC-4694577` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:51 UTC] `PMC-2997634` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:51 UTC] `PMC-5552202` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 01:51 UTC] `PMC-3613847` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale exome sequencing cohort study (175 trios) that reports observed de novo mutation rates, their distribution, and e
