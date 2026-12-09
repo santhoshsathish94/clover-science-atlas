@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2505.15111",
+  "md_path": "streams/engineering/solved/2026-ipad-iterative-proposal-centric-end-to-end-autonomous-driving-arxiv-2505.15111.md",
+  "md_sha256": "604f3e77fe59a0fafc730de94786a8cdeb11af7193b99ab58e59f10b14ee0a7f",
+  "source_sha256": "eacefbe5e84a834e40ba93bcf793cb9c2ca367de4432cc3a8a2f7dfe8b5a7afd",
+  "canonical_title": "iPad: Iterative Proposal-Centric End-to-End Autonomous Driving",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:03:32.351653+00:00"
+}
