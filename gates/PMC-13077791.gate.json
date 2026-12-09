@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13077791",
+  "md_path": "streams/earth-climate/solved/2018-validation-of-atr-ft-ir-to-identify-polymers-of-plastic-marine-debri-pmc-13077791.md",
+  "md_sha256": "bb572bf5900c3b165394e9d05f52df1b692fd3efea220a4cd1c20539fbf760d5",
+  "source_sha256": "0d3677e026c1729cb77de1e179f6409b75ff14c23d4aea6320c1f4658a18ec45",
+  "canonical_title": "Validation of ATR FT-IR to identify polymers of plastic marine debris, including those ingested by marine organisms",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:29:58.258233+00:00"
+}
