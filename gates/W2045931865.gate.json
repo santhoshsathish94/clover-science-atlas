@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2045931865",
+  "md_path": "streams/materials/solved/2013-physical-hydrogels-composed-of-polyampholytes-demonstrate-high-tough-w2045931865.md",
+  "md_sha256": "c97965cfe599ff9f15a1de1057bf77ac3e947e90685a3982ef28e95b9e0a282a",
+  "source_sha256": "6a3582525d7ae076b837df9855f46f13d04e790446c88c2da470292ec1cb548f",
+  "canonical_title": "Physical hydrogels composed of polyampholytes demonstrate high toughness and viscoelasticity",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:39:12.901009+00:00"
+}
