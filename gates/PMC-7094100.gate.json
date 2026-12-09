@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-7094100",
   "md_path": "streams/mathematics/solved/2004-network-theory-and-sars-predicting-outbreak-diversity-pmc-7094100.md",
-  "md_sha256": "51111c0e3322753fcd33067dd0801bde8cc60ed28b708f55a7bd093bf954b62d",
+  "md_sha256": "7e72e341b644c93ebc44425d7dea10b117efbea142cc60bd406ffa5fa2ebc801",
   "source_sha256": "0b7d9f22b422604b7d3d615197d22a016302be2b212d7ffa2214fc370da65731",
   "canonical_title": "Network theory and SARS: predicting outbreak diversity",
   "canonical_year": 2004,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:27:00.226553+00:00"
+  "verified_at": "2026-12-09T05:41:19.256384+00:00"
 }
