@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2040757216",
+  "md_path": "streams/materials/solved/2001-hole-mediated-ferromagnetism-in-tetrahedrally-coordinated-semiconduc-w2040757216.md",
+  "md_sha256": "3720fe9eb516721d6deac14a0cf0ec01771cbe9394d1e9065f756336fcafd55c",
+  "source_sha256": "47d66b0596d4838406e20eb46fab56c7668fbc8691804fc156898afad42a743f",
+  "canonical_title": "Hole-mediated ferromagnetism in tetrahedrally coordinated semiconductors",
+  "canonical_year": 2001,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:06:55.206094+00:00"
+}
