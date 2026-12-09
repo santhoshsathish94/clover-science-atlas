@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2003.08220",
+  "md_path": "streams/mathematics/solved/2020-glaisher-s-partition-problem-arxiv-2003.08220.md",
+  "md_sha256": "c3fafbd4e111bda5e311ab4d83a82bce0daf490cbd42e295961341a682d35e0a",
+  "source_sha256": "6da55a0b1dcdb63052375e602e58476d8dfda64815350c46067f46810433e9ca",
+  "canonical_title": "Glaisher's Partition problem",
+  "canonical_year": 2020,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:00:02.454398+00:00"
+}
