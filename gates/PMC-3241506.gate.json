@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3241506",
+  "md_path": "streams/neuroscience/solved/2010-pericytes-are-required-for-blood-brain-barrier-integrity-during-embr-pmc-3241506.md",
+  "md_sha256": "af7f9a71f8289a5bdd187ce004b73de5305cbbf05d880998eba297376afe3086",
+  "source_sha256": "9eab67e9165a06405cdf84f15ea0e30467d0721f0b8902057f3439ea78754b78",
+  "canonical_title": "Pericytes are required for blood\u2013brain barrier integrity during embryogenesis",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:15:53.447587+00:00"
+}
