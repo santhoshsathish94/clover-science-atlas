@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:33 UTC] `ARXIV-1706.00712` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 02:33 UTC] `ARXIV-2412.09315` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a randomised controlled experimental study comparing four support conditions (ChatGPT, human expert, writing analytics, no sup
 - [2026-12-09 02:34 UTC] `W2165897980` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:36 UTC] `W2893425640` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:36 UTC] `W2084046180` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -19,3 +17,5 @@
 - [2026-12-09 02:46 UTC] `ARXIV-2007.15779` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:50 UTC] `W4321455981` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:50 UTC] `PMC-5820737` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:51 UTC] `W3030364939` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a continual learning survey" (s:001). Its stated contributions are (1) a taxonomy and extensive o
+- [2026-12-09 02:51 UTC] `PMC-9558020` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper maps and thematically analyses existing international organizational policies (UNESCO, OECD, EU, etc.) to identify consensus ethic

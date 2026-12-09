@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:35 UTC] `PMC-3378812` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:1.8'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:37 UTC] `PMC-4201045` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:37 UTC] `PMC-6379049` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive atlas: it generates quantitative proteome and transcriptome abundance data across 29 healthy human ti
 - [2026-12-09 02:37 UTC] `PMC-4406487` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 02:49 UTC] `ARXIV-1812.01729` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 02:49 UTC] `PMC-2852530` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:298.15'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:50 UTC] `PMC-2864795` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:51 UTC] `PMC-2909472` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
