@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1212.3146",
+  "md_path": "streams/physics/solved/2013-photonic-floquet-topological-insulators-arxiv-1212.3146.md",
+  "md_sha256": "d06ed837ded30efd7dc403b9bd9418b39695378eb284f4bbaa1e2dcfd7a9136b",
+  "source_sha256": "4254a52d790bcbaf209ca6b086b1428a029f056286275511d0c66e6d21c8f0ce",
+  "canonical_title": "Photonic Floquet topological insulators",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:25:25.638429+00:00"
+}
