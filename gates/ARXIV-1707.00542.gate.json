@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1707.00542",
+  "md_path": "streams/physics/solved/2017-satellite-to-ground-quantum-key-distribution-arxiv-1707.00542.md",
+  "md_sha256": "2bc61f6e15b81cce304c76f3694eae972e370403c4574989bbf36e36895265f6",
+  "source_sha256": "862fcabab1fcd275ba14779a64027172ed0d421b67146a450c5237e8688c6d8b",
+  "canonical_title": "Satellite-to-ground quantum key distribution",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:20:47.964112+00:00"
+}
