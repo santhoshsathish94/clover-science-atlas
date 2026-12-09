@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4169052",
+  "md_path": "streams/physics/solved/2013-wide-field-high-resolution-fourier-ptychographic-microscopy-pmc-4169052.md",
+  "md_sha256": "67b42ac421dc71cfd98528b6133b3ae0293df10acd75ef2d07c8ca6427ea33c6",
+  "source_sha256": "0e103e7e4e38c8b41d3d696902bec2d08e0962a1d84e95cc0c796e5ce234dce3",
+  "canonical_title": "Wide-field, high-resolution Fourier ptychographic microscopy",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:55:19.459046+00:00"
+}
