@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1803.08494",
   "md_path": "streams/computer-science/solved/2018-group-normalization-arxiv-1803.08494.md",
-  "md_sha256": "adde0c82d2b0dabfe01e8e1adf066a54d846de6bd073ee88061528aa29304de9",
+  "md_sha256": "90b7e492f6972e523a0a9a4651dc36cdf5db7a9a8ac8be1666ed621099389de2",
   "source_sha256": "876403a7285fdafd8ea3472f55c24619168521f5377a2cb71439b242611dd9be",
   "canonical_title": "Group Normalization",
   "canonical_year": 2018,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:24:04.590326+00:00"
+  "verified_at": "2026-12-09T06:09:17.942280+00:00"
 }
