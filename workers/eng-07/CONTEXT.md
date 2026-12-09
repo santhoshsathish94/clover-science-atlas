@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:08 UTC] `W2087153461` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a mission and science investigation overview for MSL/Curiosity. It describes the rover's payload, landing-site selection ration
 - [2026-12-09 03:08 UTC] `W3197735684` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a large-scale systematic review (169 studies) synthesising existing evidence on the relationship between Indigenous/local comm
 - [2026-12-09 03:08 UTC] `PMC-6500134` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/synthesis ("we synthesize recent progress," "This review provides a synthetic synopsis," "we synthesize rec
 - [2026-12-09 03:08 UTC] `PMC-5062567` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents a national-scale spatial analysis (UCMR3, 2013–2015) correlating PFAS detection frequencies and concentrations with indus
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 03:18 UTC] `W2807145521` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a historical and conceptual review of the term "sustainable development," tracing its evolution from 18th-century economic thou
 - [2026-12-09 03:19 UTC] `W3122145272` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale empirical assessment that calculates two biodiversity indicators (Living Planet Index and Red List Index) to docu
 - [2026-12-09 03:20 UTC] `W1995091554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=empirical_bayes_shrinkage)
+- [2026-12-09 03:22 UTC] `PMC-7181833` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
