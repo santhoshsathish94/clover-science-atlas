@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2074184944",
+  "md_path": "streams/economics/solved/2008-the-general-equilibrium-effects-of-fiscal-policy-estimates-for-the-e-w2074184944.md",
+  "md_sha256": "41e1fdf2842e47025cba36dafb6ac3d7adaca0b002d11f74eaf9a7c44cc6e71a",
+  "source_sha256": "eefebc25a8d4659cfc32ac16b5e74a5e204b98bd91a7cf77e68d18d54bbf5e18",
+  "canonical_title": "The general equilibrium effects of fiscal policy: Estimates for the Euro area",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:46:43.589214+00:00"
+}
