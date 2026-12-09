@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5081484",
+  "md_path": "streams/chemistry/solved/2016-gene-specific-correlation-of-rna-and-protein-levels-in-human-cells-a-pmc-5081484.md",
+  "md_sha256": "3f154b9cdfd82bf08e195ce84df32bd7a859561777ead0f07c6670c41268a1bc",
+  "source_sha256": "977c6494734c5e5e85df163d81c780178fc00c4c3a43a31c2aa04c343a4929ab",
+  "canonical_title": "Gene\u2010specific correlation of RNA and protein levels in human cells and tissues",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:00:11.126809+00:00"
+}
