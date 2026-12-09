@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-6719291",
   "md_path": "streams/medicine/solved/2018-update-of-the-healthy-eating-index-hei-2015-pmc-6719291.md",
-  "md_sha256": "b8cc7b5387844291e9636193af82c73d5d0ec497020a13efce25657b574e1ce1",
+  "md_sha256": "9e71af15158198301f508b893cb9462a35c6512c00535e8ed648db22ca74109e",
   "source_sha256": "4aee20ca04769fea6ed2dfdc24b2b38f13ef6eb93848a538471250a13ec9a22e",
   "canonical_title": "Update of the Healthy Eating Index: HEI-2015",
   "canonical_year": 2018,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:32:25.802168+00:00"
+  "verified_at": "2026-12-09T05:57:49.987603+00:00"
 }
