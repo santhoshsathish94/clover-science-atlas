@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5715110",
+  "md_path": "streams/computer-science/solved/2017-qupath-open-source-software-for-digital-pathology-image-analysis-pmc-5715110.md",
+  "md_sha256": "ac741615c42b0637cbbfb133caa5557a041bdc1257108333676262f3b95f1ee1",
+  "source_sha256": "7fc1d6fd67828afbbae0ad4ccce19116f83924cbc73113ab1f6ebf689adbf5f4",
+  "canonical_title": "QuPath: Open source software for digital pathology image analysis",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:01:45.475980+00:00"
+}
