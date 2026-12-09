@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2102979622",
+  "md_path": "streams/physics/solved/1971-large-amplitude-alfv-n-waves-in-the-interplanetary-medium-2-w2102979622.md",
+  "md_sha256": "8cc1fea980912312d1cc6e6e80d693d1c2c1537ca6d1a07bfa4cd2b276413b49",
+  "source_sha256": "d7d873ad03bb4dd41e012b78dc188e45acb90b4f097ed66a5435d46ea6652743",
+  "canonical_title": "Large-amplitude Alfv\u00e9n waves in the interplanetary medium, 2",
+  "canonical_year": 1971,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:33:52.376236+00:00"
+}
