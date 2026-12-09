@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7244450",
+  "md_path": "streams/economics/solved/2020-searching-for-safe-haven-assets-during-the-covid-19-pandemic-pmc-7244450.md",
+  "md_sha256": "0c1de5e53b97fc41e16b38ad9b575e918c07f1db354da77c4b5522010135cc8a",
+  "source_sha256": "2be1e40c7357bbe8104b416f842ba10327e5ea994fa16844317db64c82d795d4",
+  "canonical_title": "Searching for safe-haven assets during the COVID-19 pandemic",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:25:14.564335+00:00"
+}
