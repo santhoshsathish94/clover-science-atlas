@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2737073",
+  "md_path": "streams/chemistry/solved/2009-synthetic-and-mechanistic-studies-of-pd-catalyzed-c-h-arylation-with-pmc-2737073.md",
+  "md_sha256": "20c5b0b8914aabd5ec459cc6730c0f6f139ade11bfc4aa84c4256a0bde5566a9",
+  "source_sha256": "c82778467e96a0956334c69c806aaaa4f9875a11bdcfb98796f03f77dde963fc",
+  "canonical_title": "Synthetic and Mechanistic Studies of Pd-Catalyzed C\u2212H Arylation with Diaryliodonium Salts: Evidence for a Bimetallic High Oxidation State Pd Intermediate",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:18:19.288297+00:00"
+}
