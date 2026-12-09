@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2158530592",
+  "md_path": "streams/economics/solved/2016-the-time-for-austerity-estimating-the-average-treatment-effect-of-fi-w2158530592.md",
+  "md_sha256": "14683009ccc2d99ee06b5cfeda48c97fc5dfeb014afcfcd0656b28348cc3df01",
+  "source_sha256": "143cde57675e53cd5773d0271e0d5f99134c79cfb15518a799ea1b6910f22ea3",
+  "canonical_title": "The Time for Austerity: Estimating the Average Treatment Effect of Fiscal Policy",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:58:02.836866+00:00"
+}
