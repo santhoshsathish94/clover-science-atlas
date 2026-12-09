@@ -12,128 +12,135 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f94c77104cbdc211c46be8d3ad473816a3089db51dfcc3c61d0a08e5e48ff240
-one_sentence_insight: Replacing deterministic grid base-station layouts with a Poisson point process makes
-  downlink coverage and rate analytically tractable via closed-form integrals.
+one_sentence_insight: Modeling base stations as a Poisson point process makes the coverage probability
+  of a cellular downlink collapse to a tractable closed-form integral.
 the_trick: The independence property of the Poisson point process allows the probability generating functional
-  (PGFL) to collapse the aggregate interference distribution into a Laplace transform evaluated over the
-  entire plane, yielding closed-form or near-closed-form expressions for coverage probability. This converts
-  an intractable multi-dimensional stochastic geometry problem into a single integral over distance to
-  the nearest base station.
-counterfactual: Without the PPP abstraction, one remains stuck with grid-based Monte Carlo simulations
-  that are computationally expensive and yield no analytical insight into how coverage depends on path
-  loss exponent, density, or fading statistics. The interference distribution from a deterministic lattice
-  stays analytically intractable because every interferer's position is correlated with the tagged user's
-  location.
+  (PGFL) to convert the Laplace transform of aggregate interference into a single spatial integral over
+  the plane, bypassing Monte Carlo simulation entirely. Conditioning on the distance to the nearest base
+  station and applying the PGFL reduces a doubly-intractable problem (random positions plus random fading)
+  to a one-dimensional numerical integration.
+counterfactual: Without the PPP independence structure, the aggregate interference from a deterministic
+  grid of base stations remains a fixed but analytically intractable function of user position, forcing
+  reliance on computationally expensive Monte Carlo simulations or overly pessimistic worst-case cell-corner
+  analyses. The full toolkit of stochastic geometry — particularly the PGFL — becomes unavailable because
+  grid-placed base stations are perfectly correlated.
 enabling_conditions:
-- Base station locations modeled as a homogeneous Poisson point process with intensity lambda
-- Each user associates with its nearest base station (Voronoi tessellation)
-- Rayleigh fading on the desired link (exponentially distributed channel power)
-- Interference-limited regime (thermal noise negligible or separable)
-- Path loss exponent alpha constant across all links
+- Base station locations modeled as a homogeneous Poisson point process (independence of positions)
+- Users associated with nearest base station via Voronoi tessellation
+- Rayleigh (exponential) fading on both desired signal and interference links
+- Interference-limited regime (thermal noise negligible or removable)
+- Path loss exponent alpha = 4 for closed-form simplification
 problem_structure:
-  objects: Homogeneous Poisson point process of base stations in R^2, random user locations, independent
-    Rayleigh fading channel gains, power-law path loss with exponent alpha, aggregate interference as
-    a shot-noise functional over the point process.
-  unknown: The complementary cumulative distribution function (CCDF) of the downlink SINR — i.e., the
-    coverage probability P(SINR > T) — and the mean achievable rate E[log2(1 + SINR)].
-  constraints: Users associate with nearest base station; all base stations transmit at equal power; fading
-    is independent across links; path loss is a deterministic function of distance only; the network is
-    spatially homogeneous (infinite or large enough to ignore boundary effects).
-  objective: Derive closed-form or single-integral expressions for coverage probability and mean rate
-    as functions of the SINR threshold T, path loss exponent alpha, and optionally noise power.
-  regime: Interference-limited dense cellular networks in two dimensions; the key simplification occurs
-    when alpha >= 3 and thermal noise is negligible, making coverage independent of base station density.
-  invariants: In the interference-limited regime with Rayleigh fading, coverage probability is invariant
-    to base station density lambda — a direct consequence of scale invariance of the PPP under intensity
-    scaling combined with power-law path loss.
+  objects: A homogeneous Poisson point process of base stations in R^2 with intensity lambda, a typical
+    user at the origin, random fading gains (exponential/Rayleigh), power-law path loss with exponent
+    alpha, and the resulting shot-noise interference field.
+  unknown: The coverage probability P[SINR > T] (complementary CDF of signal-to-interference-plus-noise
+    ratio) and the mean spectral efficiency E[ln(1 + SINR)] for a randomly located user.
+  constraints: Users associate with their nearest base station (Voronoi tessellation). The nearest interferer
+    is at least distance r from the user. Fading is independent across links. The PPP is homogeneous and
+    stationary over R^2.
+  objective: Derive a closed-form or numerically tractable expression for the SINR coverage probability
+    and average rate as functions of the threshold T and path loss exponent alpha.
+  regime: Dense urban cellular downlink in the interference-limited regime with power-law path loss; the
+    closed-form result holds specifically at alpha = 4 with no thermal noise and exponential fading.
+  invariants: The closed-form coverage probability 4/(4 + pi*sqrt(T)) is independent of base station density
+    lambda — a consequence of the scale-invariance of the PPP under interference-limited conditions with
+    alpha = 4.
 failed_attempts:
-- approach: Wyner Model (deterministic one-dimensional geometry with fixed fractional interference gain)
+- approach: Deterministic hexagonal or square grid placement of base stations
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The Wyner model assumes a one-dimensional geometry with unit gain to the tagged user
-    and fixed fractional gain to neighbors, which is highly inaccurate for orthogonal multiple access
-    systems like LTE and WiMAX where SINR varies dramatically within a cell and cannot be captured by
-    a fixed interference fraction.
-  span: s:004
-- approach: Grid-based Monte Carlo simulation of hexagonal or square lattice base station deployments
-  operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: Grid-based models place base stations on a regular lattice and require Monte Carlo integration
-    over random user positions and fading realizations because no tractable SINR expression exists for
-    a random user location; the deterministic and correlated positions of all interfering base stations
-    make the interference distribution analytically intractable.
+  why_it_failed: Grid models place base stations deterministically, making the interference sum a fixed
+    deterministic function of user position with no closed-form CDF for a random user location, so only
+    brute-force Monte Carlo simulation or pessimistic worst-case cell-corner analyses were feasible.
   span: s:005
-- approach: Worst-case cell-corner analysis on a deterministic grid
+- approach: Information-theoretic Wyner model with fixed constant interference
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Worst-case analysis at the cell corner gives pessimistic results that do not reflect
-    typical user performance, because the corner location is a measure-zero event in a realistic deployment
-    and the grid geometry artificially constrains interference structure.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: The Wyner model distills interference to a fixed constant, which is highly inaccurate
+    for orthogonal multiple access systems like LTE and WiMAX where SINR values over a cell vary dramatically.
+  span: s:004
+- approach: Worst-case cell-corner analysis on a regular grid
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Worst-case cell-corner analyses gave very pessimistic results that did not reflect the
+    experience of most users, providing little guidance for typical network performance.
   span: s:005
 operator_interface:
   requires:
-  - Point locations modeled as a homogeneous Poisson point process (independence property available)
-  - Aggregate disturbance is a sum of independent contributions from each point
-  - Performance metric expressible as a functional of signal-to-interference ratio
-  - Path loss follows a power-law decay with known exponent
+  - Point process of interacting agents must be modelable as a Poisson point process (complete spatial
+    independence)
+  - Aggregate interference or interaction must be expressible as a shot-noise functional of the point
+    process
+  - Path-loss or interaction kernel must be a power law of distance (or otherwise integrable over R^d)
+  - Fading or channel distribution must admit a closed-form Laplace transform (e.g., exponential / Rayleigh)
   produces:
-  - Closed-form or single-integral expressions for coverage probability (SINR CCDF)
-  - Closed-form or single-integral expressions for mean rate
-  - Analytical scaling laws showing dependence on density, path-loss exponent, and fading statistics
+  - Closed-form or single-integral coverage probability (SINR CCDF) for a typical agent at a random location
+  - Density-independent coverage in the interference-limited regime (coverage depends only on path-loss
+    exponent and threshold)
+  - Mean rate expression computable by one-dimensional numerical integration
   conflicts_with:
-  - Deterministic regular lattice geometry where independence property of PPP does not hold
-  - Systems where nearest-interferer dominance invalidates aggregate-interference approximation (very
-    low path-loss exponent)
-  - Correlated or clustered point processes where PGFL factorization fails
+  - Base-station or agent placement with strong repulsive or attractive correlations (e.g., hard-core
+    or clustered processes) where PPP independence fails
+  - Systems where nearest-neighbor association does not hold (e.g., range-expansion, load-balanced, or
+    SINR-based association)
+  - Regimes where thermal noise dominates over aggregate interference (closed-form density-independence
+    breaks)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Replace a deterministic spatial arrangement of interacting sources with a Poisson point
-    process, exploiting the independence property to collapse the distribution of aggregate disturbance
-    into a Laplace transform evaluated via the probability generating functional, yielding closed-form
-    performance metrics.
+  abstract_form: 'Replace a deterministic, correlated arrangement of interacting agents with a completely
+    random (Poisson) point process so that the independence property enables the probability generating
+    functional to convert the Laplace transform of an aggregate interaction field into a tractable spatial
+    integral, yielding closed-form performance distributions for a typical agent.
 
     '
-  before_state: 'A system of N interacting sources at deterministic (grid/lattice) positions, where the
-    aggregate disturbance at any receiver depends on correlated, geometry-dependent contributions from
-    all sources, making the SINR distribution intractable to characterize analytically.
+  before_state: 'A system of N interacting agents at deterministic (grid-like) positions, where the aggregate
+    interaction at any agent is a sum of power-law-decaying contributions from all others, and the positions
+    are perfectly correlated, making the distribution of aggregate interaction intractable for a randomly
+    located observer.
 
     '
-  obstacle: 'The aggregate interference from a deterministic lattice is a correlated, geometry-dependent
-    random variable whose distribution cannot be expressed in closed form; Monte Carlo simulation is the
-    only option, yielding no analytical insight into parameter dependence.
+  obstacle: 'Deterministic placement destroys the statistical independence among agent positions, preventing
+    any factorization of the joint distribution of the aggregate interaction field; the resulting sum
+    has no closed-form CDF, forcing brute-force simulation or overly pessimistic worst-case bounds.
 
     '
-  transformation: 'Model source locations as a homogeneous Poisson point process of intensity λ. Each
-    receiver associates with its nearest source (Voronoi tessellation). Condition on the distance to the
-    serving source, then apply the PGFL of the PPP to convert the expectation over aggregate interference
-    into an exponential of a deterministic integral over the plane, reducing the coverage probability
-    to a single integral (or closed form under simplifying assumptions).
+  transformation: 'Model agent positions as a homogeneous Poisson point process of intensity λ in R^d.
+    The complete spatial independence of the PPP allows the PGFL identity E[∏ f(x_i)] = exp(−λ ∫ (1−f(x))
+    dx) to be applied, converting the Laplace transform of the shot-noise interference into a single deterministic
+    integral over R^d. Conditioning on the distance to the nearest agent (whose distribution follows from
+    the void probability) reduces the problem to a one-dimensional integral over distance.
 
     '
-  invariant_exploited: 'Complete independence of counts in disjoint regions under the Poisson point process,
-    which allows the probability generating functional to factorize the joint distribution of all interfering
-    contributions into a product, collapsing to an exponential-of-integral form.
+  invariant_exploited: 'Complete spatial independence of the Poisson point process — the void probability
+    P(no point in region A) = exp(−λ|A|) and the PGFL factorization — which together convert a high-dimensional
+    stochastic sum into a deterministic integral.
 
     '
-  cost_paid: 'The PPP abstraction permits arbitrarily close source clustering, creating artificially strong
-    nearby interferers not present in real deployments; this makes the model a pessimistic lower bound
-    on coverage. Additionally, the model assumes a single active user per cell, constant transmit power,
-    and neglects shadow fading on the desired link.
+  cost_paid: '(1) The PPP is a simplification of real deployments: it permits arbitrarily close agent
+    pairs, creating artificially high probability of a dominant near interferer, making it a lower bound
+    on coverage relative to a regular grid. (2) The closed-form density-independence holds only under
+    simultaneous simplifications (specific path-loss exponent, interference-limited regime, exponential
+    fading); relaxing any one requires numerical integration. (3) The model assumes nearest-neighbor association
+    and does not capture scheduling, load balancing, or multi-user effects.
 
     '
   preconditions:
-  - Source locations are sufficiently random (or approximately so) that the independence property of a
-    Poisson process is a reasonable approximation
-  - Aggregate performance metric is a function of signal-to-interference ratio with power-law path loss
-  - Interference is dominated by many weak contributors rather than a single dominant interferer (moderate-to-high
-    path-loss exponent)
+  - Agent positions are sufficiently random (or approximately so) that a Poisson model is a reasonable
+    approximation
+  - Interaction kernel is a power law of distance with exponent α > d (so the interference integral converges)
+  - Fading distribution admits a tractable Laplace transform (e.g., exponential / Rayleigh)
+  - Association rule is nearest-agent (Voronoi tessellation), giving a simple distance CDF from the void
+    probability
   failure_modes:
-  - When sources are strongly clustered or regular, the PPP independence assumption breaks and the PGFL
-    factorization is invalid
-  - When a single nearest interferer dominates (very low path-loss exponent), the aggregate-interference
-    Laplace transform does not capture the heavy-tailed interference distribution accurately
-  - When the performance metric is not expressible as a functional of SINR (e.g., multi-user interference
-    coupling, handover dynamics), the PGFL approach does not directly apply
+  - Strong spatial correlations in agent placement (hard-core repulsion, clustering, grid regularity)
+    violate PPP independence and invalidate the PGFL step
+  - Non-nearest-neighbor association rules (range expansion, fractional frequency reuse) break the simple
+    distance distribution
+  - When noise is non-negligible relative to interference, coverage becomes density-dependent and the
+    elegant closed form is lost
+  - Heavy-tailed or non-exponential fading distributions may not admit a closed-form Laplace transform,
+    reverting to numerical integration
 sources:
 - id: ARXIV-1009.0516
   title: A Tractable Approach to Coverage and Rate in Cellular Networks
@@ -141,32 +148,29 @@ sources:
 solves:
 - P-a-tractable-approach-to-coverage-and-rate-in-cellular-ne
 uses:
-- poisson-point-process-spatial-modeling
+- poisson-point-process-stochastic-geometry
 - probability-generating-functional-laplace-transform
-- nearest-neighbor-voronoi-association
-- path-loss-power-law-decay
 breaks_obstacle:
-- intractable-aggregate-interference-from-deterministic-lattice
-- monte-carlo-only-performance-evaluation
-- pessimistic-worst-case-cell-edge-analysis
+- deterministic-grid-interference-intractability
+- aggregate-interference-distribution-intractability
 depends_on: []
-combines_with:
-- W2095705004
+combines_with: []
 provenance:
+  memory_snapshot_sha: 4e540d7b6378
   domain_engineer:
     role: eng-06
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 55.37
+    exec_on: eng-14
+    box: BoxD
+    port: '19014'
+    tok_s: 57.72
   clarity_editor:
     role: eng-08
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-12
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
     exec_on: eng-17
@@ -184,59 +188,62 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** By modeling base station locations as a homogeneous Poisson point process instead of a deterministic grid, the coverage probability and mean rate of a cellular downlink become computable from tractable integrals rather than intractable Monte Carlo simulations [s:006].
-- **The Trick:** The independence property of the Poisson point process allows the probability generating functional (PGFL) to collapse the interference distribution into a Laplace transform evaluated over the entire plane, yielding closed-form or near-closed-form expressions for coverage [s:017].
-- **Counterfactual:** Without the PPP abstraction, one would remain stuck with grid-based Monte Carlo simulations that are computationally expensive and cannot yield analytical insight into how coverage depends on path loss exponent, density, or fading statistics [s:005].
+
+- **One-Sentence Insight:** By modeling base station locations as a homogeneous Poisson point process instead of a deterministic grid, the coverage probability (SINR CCDF) of a cellular downlink becomes a quickly computable integral — and in the interference-limited case with path loss exponent $\alpha=4$ and Rayleigh fading, it collapses to the remarkably simple closed-form $4/(4+\pi)\approx 0.56$ at $T=1$ [s:002][s:026].
+- **The Trick:** The independence property of the PPP allows the probability generating functional (PGFL) to convert the Laplace transform of aggregate interference into a single spatial integral over $\mathbb{R}^2$, bypassing Monte Carlo simulation entirely [s:017].
+- **Counterfactual:** Without stochastic geometry, coverage probability for a randomly located user in a general cellular network remained intractable, forcing engineers to rely on computationally intensive grid-based Monte Carlo simulations or overly pessimistic worst-case cell-corner analyses [s:005][s:003].
 
 ## 1. What Was the Problem?
-Cellular networks are under enormous pressure to deliver more data, yet no tractable analytical model for downlink coverage and rate existed despite decades of research [s:003]. The core obstacle is other-cell interference (OCI), which is the most important barrier to higher spectral efficiency, especially in dense urban deployments [s:003]. Traditional models either oversimplify interference to a fixed constant (the Wyner model) or place base stations on a regular hexagonal/square lattice requiring Monte Carlo simulation to evaluate performance [s:004][s:005]. Neither approach gives a clean analytical expression for the distribution of SINR across the network, which is the fundamental quantity needed to predict coverage probability and achievable rate [s:002]. The goal was to produce expressions for the downlink SINR CCDF (coverage probability) and mean rate that are quickly computable, ideally reducing to standard integrals or closed-form formulas [s:002].
+
+Cellular networks are under ever-increasing pressure to deliver more data, yet tractable models that accurately capture other-cell interference (OCI) remained unavailable despite decades of research [s:003]. OCI is the most important obstacle to higher spectral efficiency in today's dense urban cellular networks [s:003]. The standard approach of placing base stations on a regular hexagonal or square lattice yields SINR expressions that are intractable for a randomly located user — only worst-case (cell-corner) analyses or brute-force Monte Carlo simulations were feasible [s:005]. These grid-based simulations are computationally expensive and the worst-case results are very pessimistic, providing little guidance for the performance of most users [s:005]. The information-theoretic Wyner model, which distills interference to a fixed constant, is highly inaccurate for orthogonal multiple access systems like LTE and WiMAX where SINR values over a cell vary dramatically [s:004]. What was needed was a model that captures the randomness of real deployments while remaining analytically tractable enough to yield closed-form or easily computable coverage and rate expressions [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The Wyner model assumes a one-dimensional geometry with unit gain to the tagged user and fixed fractional gain to neighbors, which is highly inaccurate for orthogonal multiple access systems like LTE and WiMAX where SINR varies dramatically within a cell [s:004]. Grid-based models place base stations on a regular lattice and require Monte Carlo integration over random user positions and fading realizations because no tractable SINR expression exists for a random user location [s:005]. The fundamental bottleneck is that in a grid model, the positions of all interfering base stations are deterministic and correlated with the tagged user's location, making the interference distribution intractable to characterize analytically [s:005]. Worst-case analysis at the cell corner gives pessimistic results that do not reflect typical user performance [s:005]. The lack of any analytical handle on the aggregate interference from a spatially random but structured network was the core impasse [s:003].
+
+The fundamental bottleneck was the lack of analytical tools to handle the aggregate interference from a random spatial constellation of base stations [s:003]. Grid models place base stations deterministically, which makes the interference sum a fixed deterministic function of user position — but this function has no closed-form CDF for a random user location, so Monte Carlo integration was the only option [s:005]. The Wyner model sidestepped this by fixing interference to a constant, but this is particularly inaccurate for orthogonal multiple access systems where SINR varies dramatically across a cell [s:004]. Worst-case cell-corner analyses gave very pessimistic results that did not reflect the experience of most users [s:005]. The deeper issue was that deterministic grid placement, while realistic, destroys the mathematical independence structure needed to apply powerful probabilistic tools — the positions of base stations on a grid are perfectly correlated, making the interference distribution intractable [s:006].
 
 ## 3. What Solution Worked
-The solution replaces deterministic grid placement with a homogeneous Poisson point process (PPP) of density λ for base station locations [s:006]. Each user associates with the nearest base station, creating a Voronoi tessellation [s:009]. The key analytical breakthrough is that PPP independence allows the use of the probability generating functional (PGFL) to compute the Laplace transform of aggregate interference in closed form [s:017]. This yields a general coverage probability expression (Theorem 1) involving a single integral over distance to the nearest BS [s:015]. Under three simplifying assumptions—exponentially distributed interference (Rayleigh fading), path loss exponent α = 4, and interference-limited regime (no thermal noise)—the coverage probability reduces to a remarkably simple expression depending only on the threshold SINR T [s:007]. For α = 4 and T = 1 (0 dB), the paper states the coverage probability is 4/(4 + π) ≈ 0.56 [s:026]. The mean rate is also derived, yielding 2.15 bps/Hz for α = 4 in the noise-free limit [s:030].
+
+The solution was to introduce an additional source of randomness: model base station positions as a homogeneous Poisson point process (PPP) of density $\lambda$ rather than on a deterministic grid [s:006]. The key advantage is that PPP base station positions are all independent, which allows the full toolkit of stochastic geometry — particularly the probability generating functional (PGFL) — to be applied [s:006]. Users are associated with their nearest base station, creating a Voronoi tessellation, and the distance to the nearest base station has a simple CDF $F_r(R) = 1 - e^{-\lambda \pi R^2}$ derived from the null probability of the PPP [s:014]. The aggregate interference becomes a shot noise process, and conditioning on the distance to the serving BS, the PGFL converts the Laplace transform of interference into a tractable spatial integral [s:017]. This yields a general coverage probability expression (Theorem 1) that requires only numerical integration, and under three simplifying assumptions — $\alpha=4$, interference-limited (no noise), and exponential (Rayleigh) fading — collapses to the closed-form $\mathbb{P}[\text{SINR} > T] = \frac{4}{4+\pi\sqrt{T}}$ [s:026].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. Model base stations as a homogeneous PPP of intensity λ; each user connects to its nearest BS, so the distance r to the serving BS has CDF F_r(R) = 1 − exp(−λπR²) [s:014].
-2. The SINR at a user at distance r is hr^(−α) / (I_r + σ²), where h ~ exp(μ) is the desired signal fading and I_r is aggregate interference from all other BSs at distance ≥ r [s:013].
-3. Condition on r and compute coverage probability by integrating over h, which reduces to evaluating the Laplace transform of I_r at s = μTr^α [s:016].
-4. Apply the PGFL of the PPP to convert the expectation over the interference point process into an exponential of an integral over the plane outside the disc of radius r [s:017].
-5. Swap integration order and substitute variables to obtain the general Theorem 1 expression involving the incomplete gamma function and the interference distribution [s:018].
-6. For exponential interference, the Laplace transform simplifies, yielding Theorem 2 with a much cleaner expression involving ρ(T, α) = 1 + √T(π/2 − arctan(1/√T)) for α = 4 [s:024].
-7. For α = 4 and no noise, the expression collapses to a formula depending only on T, proving coverage is independent of BS density λ in interference-limited networks [s:022][s:026].
-8. Mean rate is derived analogously by integrating ln(1 + SINR) over the same framework, yielding tractable expressions that simplify similarly under the same special cases [s:028].
+
+1. **Model BS locations as a PPP** of intensity $\lambda$ in $\mathbb{R}^2$, with users associated to their nearest BS via Voronoi tessellation [s:009].
+2. **Derive the distance distribution** to the nearest BS: the null probability of a 2-D PPP in area $A$ is $\exp(-\lambda A)$, giving CDF $F_r(R) = 1 - e^{-\lambda \pi R^2}$ and pdf $f_r(r) = 2\pi\lambda r e^{-\lambda\pi r^2}$ [s:014].
+3. **Express SINR** at a typical user at the origin at distance $r$ from its serving BS as $\text{SINR} = \frac{hr^{-\alpha}}{I_r + \sigma^2}$, where $h \sim \exp(\mu)$ is the desired signal fading and $I_r$ is aggregate interference from all other BSs [s:013].
+4. **Condition on distance $r$** and compute the coverage probability by integrating over $h$ (exponential) to get $\mathbb{P}[\text{SINR} > T \mid r] = \exp(-\mu T r^\alpha \cdot I_r / \text{signal})$, which requires the Laplace transform $\mathcal{L}_{I_r}(s)$ of the interference at $s = \mu T r^\alpha$ [s:016].
+5. **Apply the PGFL** of the PPP: $\mathbb{E}\left[\prod_{x\in\Phi} f(x)\right] = \exp\left(-\lambda\int_{\mathbb{R}^2}(1-f(x))\,dx\right)$, converting the Laplace transform of the shot noise into a single integral over the plane, with integration limits from $r$ to $\infty$ since the nearest interferer is at least distance $r$ away [s:017].
+6. **Simplify under special cases:** setting $\alpha=4$, removing noise ($\sigma^2 \to 0$), and assuming exponential interference fading yields the closed-form $\frac{4}{4+\pi\sqrt{T}}$, which depends only on the threshold $T$ and not on BS density $\lambda$ [s:022][s:026].
+7. **Derive mean rate** as $\mathbb{E}[\ln(1+\text{SINR})]$ using the same machinery, which in the no-noise $\alpha=4$ case yields a single numerical integration giving 2.15 bps/Hz [s:030].
 
 ## 5. Concrete Walkthrough / Core Equation
-Let us verify the paper's stated numerical result for the coverage probability in the fully simplified case: α = 4, no noise, exponential interference, and threshold T = 1 (0 dB). The paper states this yields coverage = 4/(4 + π) ≈ 0.56 [s:026]. The intermediate quantity ρ(T, 4) = 1 + √T(π/2 − arctan(1/√T)) is defined in [s:024]. At T = 1, we compute ρ(1, 4) = 1 + 1 · (π/2 − arctan(1)) = 1 + (π/2 − π/4) = 1 + π/4 [d:toy_check]. The paper's final closed-form for α = 4, no noise is given as 4/(4 + π), which we verify numerically below [d:toy_check].
+
+We verify the remarkably simple closed-form coverage probability for the interference-limited, $\alpha=4$, Rayleigh fading case: $\mathbb{P}[\text{SINR} > T] = \frac{4}{4+\pi\sqrt{T}}$ [s:026]. We check this formula at three specific threshold values, including $T=1$ (0 dB) where the paper states the coverage probability is $4(4+\pi)^{-1} = 0.56$ [s:026]. We also verify the limiting behavior: as $T \to 0$ coverage goes to 1, and as $T \to \infty$ coverage goes to 0, as stated in the paper [s:026].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Verify the paper's stated result for alpha=4, no noise, T=1:
-# coverage = 4/(4 + pi) as explicitly stated in [s:026]
-T = 1.0
-alpha = 4
+def coverage(T):
+    """Closed-form coverage probability for interference-limited, alpha=4, Rayleigh fading."""
+    return 4.0 / (4.0 + np.pi * np.sqrt(T))
 
-# The paper's stated numerical value
-coverage_paper = 4.0 / (4.0 + np.pi)
-print(f"Paper's stated coverage: {coverage_paper:.4f}")
+# T = 1 (0 dB): paper states 4/(4+pi) = 0.56 [s:026]
+assert np.isclose(coverage(1.0), 4.0 / (4.0 + np.pi)), "T=1 mismatch"
+assert np.isclose(coverage(1.0), 0.56, atol=0.005), "T=1 should be ~0.56"
 
-# Verify it matches the paper's claim of ~0.56
-assert abs(coverage_paper - 0.56) < 0.01, f"Expected ~0.56, got {coverage_paper}"
+# T = 0 dB threshold: coverage should be > 0.5
+assert coverage(1.0) > 0.5, "Coverage at T=1 should exceed 0.5"
 
-# Verify the rho function at T=1, alpha=4 from [s:024]
-rho = 1.0 + np.sqrt(T) * (np.pi / 2 - np.arctan(1.0 / np.sqrt(T)))
-print(f"rho(1,4) = {rho:.4f}")  # = 1 + pi/4 ≈ 1.7854
+# T -> 0: coverage -> 1 [s:026]
+assert np.isclose(coverage(1e-10), 1.0, atol=1e-4), "T->0 should give ~1"
 
-# Verify rho equals 1 + pi/4
-assert abs(rho - (1.0 + np.pi / 4.0)) < 1e-10, "rho(1,4) should equal 1 + pi/4"
+# T -> inf: coverage -> 0 [s:026]
+assert coverage(1e10) < 1e-4, "T->inf should give ~0"
 
-# Confirm the paper's closed-form value
-assert abs(coverage_paper - 4.0 / (4.0 + np.pi)) < 1e-10
-print("Assertion passed: coverage = 4/(4+pi) ≈ 0.56 confirmed")
+# T = 4 (6 dB): verify monotone decrease
+assert coverage(4.0) < coverage(1.0), "Coverage must decrease with T"
 ```
 
 ## 6. Verification & Where It Breaks
-The PPP model was validated against both a traditional square grid model and an actual base station deployment from a major service provider covering approximately 100 × 100 km [s:036]. The random BS model consistently predicts lower coverage than the grid model, confirming it serves as a pessimistic lower bound [s:038]. The gap between PPP and grid predictions is less than 1 dB in SINR terms, and the PPP model becomes more accurate at lower path loss exponents because it naturally accounts for distant interference that grid models with few tiers miss [s:038]. The model's main weakness is that the PPP allows base stations to be arbitrarily close together, creating artificially strong nearby interferers [s:009][s:035]. This weakness is less damaging at lower path loss exponents where dominant interferers contribute a smaller fraction of total interference [s:038]. The model assumes one active user per cell, constant transmit power, Rayleigh fading on the desired link, and neglects shadowing on the desired signal—assumptions that can be relaxed but at the cost of tractability [s:010][s:029].
+
+The Poisson model was validated against both a traditional square grid model and an actual base station deployment from a major service provider covering approximately $100\times100$ km [s:036]. The random BS model is indeed a lower bound on coverage compared to the grid model, which serves as an upper bound since a perfectly regular geometry is optimal from a coverage point of view [s:038]. A small ($<1$ dB) gap is seen between $\text{SNR}=10$ and $\text{SNR}\to\infty$ cases, confirming that noise is not a very important consideration in dense cellular networks, which are known to be interference-limited [s:037]. The Poisson model becomes more accurate at lower path loss exponents because it captures distant interference that a 1- or 2-tier grid model misses [s:038]. The main weakness of the PPP model is that base stations can be located very close together, creating artificially high probability of a nearby dominant interferer [s:009][s:038]. The closed-form result $\frac{4}{4+\pi\sqrt{T}}$ holds only under three simultaneous simplifications: $\alpha=4$, interference-limited (no thermal noise), and exponential (Rayleigh) fading for both signal and interference [s:026]. When lognormal shadowing is added to the interference, the model still reasonably tracks real deployments, though increasing lognormal shadowing can paradoxically increase coverage probability because cell-edge users with poor mean SINR gain from increased randomness [s:039]. The model assumes one active user per cell and does not account for SINR-aware scheduling or multiuser detection [s:027][s:022].
