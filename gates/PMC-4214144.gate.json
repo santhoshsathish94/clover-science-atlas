@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4214144",
   "md_path": "streams/neuroscience/solved/2014-cluster-extent-based-thresholding-in-fmri-analyses-pitfalls-and-reco-pmc-4214144.md",
-  "md_sha256": "47e7d9f6ad2ef99044d98fe4dd7922e8e4854fee6bcfe097ee7368ca0d56722a",
+  "md_sha256": "05bc7d5efc07d75b8842716505339c66270ff10efe2c296ade1baaa1ca160d88",
   "source_sha256": "4666e59c69bfe88999a0301c5b54d67a606bf336c58ad6a02ea714c5e99578b7",
   "canonical_title": "Cluster-extent based thresholding in fMRI analyses: Pitfalls and recommendations",
   "canonical_year": 2014,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:50:46.374768+00:00"
+  "verified_at": "2026-12-09T05:27:18.977008+00:00"
 }
