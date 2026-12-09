@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2061438946",
+  "md_path": "streams/computer-science/solved/2014-grey-wolf-optimizer-w2061438946.md",
+  "md_sha256": "93023f323c1c533c9f03d9749ee8737e32f6c385b0c792b0a2b22986ae29a951",
+  "source_sha256": "a4843f6f93a4e7acc4bdc0f323d7e3184f5d9594597f50e6202a99ecc12614e4",
+  "canonical_title": "Grey Wolf Optimizer",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T05:44:14.864369+00:00"
+}
