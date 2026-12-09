@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0904.2853",
+  "md_path": "streams/earth-climate/solved/2009-two-different-kinds-of-rogue-waves-in-weakly-crossing-sea-states-arxiv-0904.2853.md",
+  "md_sha256": "b425b56380bf0c8af2daf2c65ab4b7cd9b4b19aa342ad9c6ccbb9205f5f7d574",
+  "source_sha256": "589c522afad73f1c6a2c7e3898a341e98d03a36818ac1d9436201cfff3164e19",
+  "canonical_title": "Two different kinds of rogue waves in weakly-crossing sea states",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:18:29.539340+00:00"
+}
