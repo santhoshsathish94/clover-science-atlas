@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:08 UTC] `PMC-4552923` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a Delphi-based consensus report that produces classification guidelines (ICD-11 gastritis/duodenitis taxonomy), a naming conven
 - [2026-12-09 03:08 UTC] `W4291016468` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:08 UTC] `PMC-7281356` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a descriptive case series reporting clinical characteristics (fever, rash, shock prevalence, coronary artery findings) of 58 c
 - [2026-12-09 03:09 UTC] `PMC-6112576` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is an international consensus guideline (166 recommendations and practice points) compiled from systematic reviews, expert panels
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:19 UTC] `PMC-7615984` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive epidemiological report from the Global Burden of Disease Study, presenting age-standardized mortality
 - [2026-12-09 03:19 UTC] `PMC-3132801` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a systematic clinical cohort study (37 patients) that catalogs the spectrum of acquired resistance mechanisms to EGFR TKIs in N
 - [2026-12-09 03:19 UTC] `PMC-5520228` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale epidemiological burden estimation that applies previously established methods (explicitly stated in s:004 "Method
+- [2026-12-09 03:22 UTC] `PMC-6886121` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
