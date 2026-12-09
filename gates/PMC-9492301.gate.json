@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9492301",
+  "md_path": "streams/medicine/solved/2022-pd-1-blockade-in-mismatch-repair-deficient-locally-advanced-rectal-c-pmc-9492301.md",
+  "md_sha256": "337a52ecf8524595711dbab21c5ab385d329c20a93edea8d0e90fb8fb82568f0",
+  "source_sha256": "ba03b53bb0efda20cf939dd78fd82242da6a9f2e050c2df02827771c0ace6e75",
+  "canonical_title": "PD-1 Blockade in Mismatch Repair\u2013Deficient, Locally Advanced Rectal Cancer",
+  "canonical_year": 2022,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:55:20.963957+00:00"
+}
