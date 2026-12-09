@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5624035",
+  "md_path": "streams/neuroscience/solved/2016-resting-state-connectivity-biomarkers-define-neurophysiological-subt-pmc-5624035.md",
+  "md_sha256": "1be064c7fbc24e4772807e1fda128a364f89d8be205ee7bd4f9395b49b08a348",
+  "source_sha256": "773ecc53f07232f52beb2effe47dd6a5bb526a8b014f44d83bb5306cb32a1005",
+  "canonical_title": "Resting-state connectivity biomarkers define neurophysiological subtypes of depression",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:36:18.561473+00:00"
+}
