@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3337988",
+  "md_path": "streams/engineering/solved/2012-ultrathin-and-lightweight-organic-solar-cells-with-high-flexibility-pmc-3337988.md",
+  "md_sha256": "6da5bc15197b7592d8faf029ff964ea52230aa658b230b1bcc2f2d816eabaacc",
+  "source_sha256": "922a5b389d344d0fdb20c978bccfdf79e8e12e31d438692e882e54907ada6f39",
+  "canonical_title": "Ultrathin and lightweight organic solar cells with high flexibility",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:18:15.578312+00:00"
+}
