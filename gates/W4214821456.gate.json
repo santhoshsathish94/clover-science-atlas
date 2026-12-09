@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4214821456",
+  "md_path": "streams/computer-science/solved/2022-educational-data-mining-prediction-of-students-academic-performance-w4214821456.md",
+  "md_sha256": "4daee6984b1732695198e7a741e80880130a8822788f76613e728bb5233ab071",
+  "source_sha256": "1853b4c94f9b1a24b1e74d08efe905d706293df4d57f2f6d31a97d2288de58e1",
+  "canonical_title": "Educational data mining: prediction of students' academic performance using machine learning algorithms",
+  "canonical_year": 2022,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:52:16.940950+00:00"
+}
