@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1510.06499",
+  "md_path": "streams/physics/solved/2016-near-optimal-single-photon-sources-in-the-solid-state-arxiv-1510.06499.md",
+  "md_sha256": "d8718eda464946ab865a86385b21ed2ef9c3b136898135e538aee8a113fc9170",
+  "source_sha256": "c1e9070aeaa6b87e7135619dcde3c033932127fbe5567e7f6e6ebc3c19d488d6",
+  "canonical_title": "Near-optimal single-photon sources in the solid state",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:49:04.269935+00:00"
+}
