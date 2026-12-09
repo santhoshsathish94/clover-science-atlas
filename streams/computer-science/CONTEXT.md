@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:32 UTC] `ARXIV-2003.02681` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 01:33 UTC] `ARXIV-1912.04977` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey of open problems and challenges in federated learning. Span s:001 states it "discusses recent advances and
 - [2026-12-09 01:33 UTC] `ARXIV-1811.10154` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a position/perspective piece, not a solved problem, discovery, mechanism, or method.
 Span s:002 frames the argument ("trying to
@@ -19,3 +18,4 @@ Span s:002 frames the argument ("trying to
 - [2026-12-09 02:25 UTC] `ARXIV-0810.3286` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 02:25 UTC] `PMC-6420413` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:26 UTC] `ARXIV-1708.02002` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:27 UTC] `PMC-4051631` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
