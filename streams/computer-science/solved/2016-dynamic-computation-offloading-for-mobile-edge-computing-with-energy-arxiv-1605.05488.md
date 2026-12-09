@@ -12,134 +12,154 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b8bbc0c90a8ca2d6de5d112f4ced7cc24190a39e1344ffac6acc323ed1cf35c2
-one_sentence_insight: Adding a minimum battery output floor decouples temporal energy constraints, letting
-  Lyapunov optimization solve each slot independently without any statistical knowledge.
-the_trick: By imposing a non-zero lower bound E_min on per-slot battery output energy, the energy causality
-  constraint that couples decisions across all time slots is eliminated, reducing the problem to a sequence
-  of independent per-slot deterministic optimizations. A virtual energy queue shifted by a perturbation
-  parameter θ then allows vanilla drift-plus-penalty Lyapunov optimization to stabilize the battery while
-  minimizing execution cost, all without requiring channel, EH, or task arrival statistics.
-counterfactual: Without the E_min trick, the energy causality constraint B^t ≥ 0 couples decisions across
-  all time slots, making per-slot decomposition impossible and forcing either exponential-state MDP solving
-  or prior statistical knowledge of all stochastic processes.
+one_sentence_insight: A virtual energy queue shift and a minimum-output perturbation decouple time-coupled
+  battery dynamics, reducing an intractable infinite-horizon MDP to a solvable per-slot problem.
+the_trick: The authors impose a non-zero lower bound E_min on per-slot battery output, which eliminates
+  the inter-slot energy causality constraint and creates a modified problem P2 whose optimal value is
+  provably within ν(E_min) of the true optimum, with ν(E_min) → 0 as E_min → 0. They then define a virtual
+  energy queue B̃ = B − θ with a bounded perturbation θ, allowing Lyapunov drift-plus-penalty to decompose
+  the long-horizon problem into independent per-slot deterministic subproblems solvable in closed form
+  or by bisection.
+counterfactual: Without the virtual queue shift and the E_min perturbation, the vanilla Lyapunov technique
+  cannot handle the time-coupled battery energy level, and standard MDP solvers require state/action discretization
+  whose policy table explodes combinatorially—e.g., 20 channel states × 20 battery states × 5 harvestable-energy
+  states makes the table intractable.
 enabling_conditions:
-- Optimal CPU-cycle frequencies for all W cycles of a task are identical, collapsing a W-dimensional optimization
-  to a single scalar frequency.
-- The suboptimality gap ν(E_min) introduced by the E_min floor vanishes as E_min → 0, so the modified
-  problem P₂ approximates the original P₁ arbitrarily closely.
-- Task arrivals, channel gains, and EH processes are i.i.d. across slots, ensuring Lyapunov drift-plus-penalty
-  bounds hold asymptotically.
+- Task arrivals, wireless channels, and energy harvesting processes are i.i.d. across slots, enabling
+  per-slot decomposition without statistical knowledge.
+- '{''Lemma 1 holds'': ''optimal CPU frequencies are identical across all W cycles of a locally executed
+  task, collapsing a W-dimensional optimization to a single scalar.''}'
+- The execution cost penalty φ for a dropped task is at least the deadline τ_d, ensuring the penalty structure
+  is consistent with the deadline constraint.
+- Battery capacity is sufficiently large relative to the deterministic upper bound derived from the algorithm,
+  so the capacity constraint does not bind at the optimum.
 problem_structure:
-  objects: 'Discrete-time stochastic processes: task arrival indicators ζ^t, channel gains h^t, harvestable
-    energy arrivals, battery energy level B^t, and CPU frequency / transmit power / offloading decision
-    actions per slot.'
-  unknown: Per-slot policy mapping (offloading decision, CPU frequency, transmit power) that minimizes
-    time-averaged execution cost subject to energy causality, deadline, and power constraints.
-  constraints: Energy causality (battery never goes negative), task deadline (execution must finish within
-    τ_d), maximum transmit power, and minimum battery output floor E_min in the modified problem.
-  objective: Minimize time-averaged execution cost penalizing both execution delay and task dropping,
-    subject to all physical constraints.
-  regime: Long-term time-averaged regime with i.i.d. stochastic arrivals; asymptotic optimality as control
-    parameter V increases and E_min decreases toward zero.
-  invariants: Battery energy level evolves as B^{t+1} = B^t + E_harvested^t − E_consumed^t; the virtual
-    queue B̃^t = B^t − θ tracks deviation from a target battery level θ.
+  objects: Slotted-time system with i.i.d. Bernoulli task arrivals, i.i.d. block-fading wireless channels,
+    i.i.d. energy harvesting arrivals, a finite-capacity battery with stochastic dynamics, and a mobile-edge
+    computing server with negligible execution delay.
+  unknown: 'Per-slot joint decisions: offloading indicator (local/MEC/drop), CPU-cycle frequency, transmit
+    power, and energy harvesting split, chosen to minimize long-term average execution cost.'
+  constraints: Energy causality (consumed energy ≤ harvested energy each slot), per-slot battery capacity
+    bound, CPU frequency upper bound, transmit power upper bound, task execution deadline τ_d, and a minimum
+    per-slot battery output E_min introduced in the modified problem P2.
+  objective: Minimize the long-term time-average execution cost, defined as the sum of execution delay
+    and a penalty φ for each dropped task, subject to all structural constraints.
+  regime: Infinite-horizon stochastic regime with i.i.d. arrivals and channels; the optimality gap ν(E_min)
+    vanishes in the limit E_min → 0, and the control parameter V → ∞ yields asymptotic optimality.
+  invariants: Battery level evolves as B^{t+1} = B^t − E_used^t + e^t under energy causality; the virtual
+    queue B̃^t = B^t − θ stabilizes around θ; the Lyapunov drift-plus-penalty framework guarantees mean-rate
+    stability of the virtual queue for any finite V.
 failed_attempts:
-- approach: Battery-lifetime-focused MEC offloading policies designed for non-harvesting devices
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Prior MEC offloading work assumed battery-powered devices and optimized for energy conservation
-    or battery lifetime, which is fundamentally misaligned with the EH setting where harvested energy
-    is free and the goal shifts to computation performance optimization.
-  span: s:007
-- approach: Standard MDP solvers (relative value iteration, linear programming) on the full state space
-  operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: With K=20 channel states, M=20 battery states, E=5 harvestable energy states, and additional
-    action dimensions, the state-action space explodes combinatorially, making MDP solution intractable.
-  span: s:031
-- approach: MDP-based policies requiring full statistical knowledge of channel, EH, and task arrival distributions
+- approach: MAUI, ThinkAir, and stochastic control for wireless channels (battery-powered MEC offloading)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: MDP solutions require complete prior knowledge of channel distributions, EH processes,
-    and task arrival rates, information that is unavailable in unpredictable real-world environments.
-  span: s:032
-- approach: Direct application of Lyapunov optimization without the E_min modification
+  why_it_failed: These approaches assumed battery-powered devices with no renewable energy source, so
+    they did not model or account for the stochastic energy harvesting dynamics that fundamentally change
+    the battery state evolution and introduce inter-slot coupling through energy causality.
+  span: s:007
+- approach: Directional water-filling, OFDMA resource allocation, and sleep control for energy-harvesting
+    communication
   operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: The energy causality constraint B^t ≥ 0 couples decisions across all time slots, preventing
-    decomposition into independent per-slot problems and making vanilla Lyapunov optimization inapplicable.
-  span: s:036
+  failure_class: expressiveness_bottleneck
+  why_it_failed: These prior EH communication works addressed only communication-layer decisions (power
+    allocation, spectrum sharing, sleep scheduling) and did not handle the joint offloading/CPU-frequency/power-control
+    design unique to MEC, leaving the computation offloading dimension entirely unaddressed.
+  span: s:008
+- approach: Standard MDP solvers (relative value iteration, linear programming) applied to the full joint
+    state-action space
+  operator_class: prior_heuristic
+  failure_class: combinatorial_blowup
+  why_it_failed: The system state includes task requests, harvestable energy, battery level, and channel
+    gain, while the action space includes energy harvesting split, CPU frequency, and transmit power;
+    even modest quantization (K=20 channel states, M=20 battery states, E=5 harvestable-energy states)
+    makes the policy table computationally intractable, and no prior method avoided this curse of dimensionality
+    while also requiring zero knowledge of channel, EH, or task statistics.
+  span: s:031
 operator_interface:
   requires:
-  - A sequential decision problem with a resource-causality constraint that couples decisions across time
-    slots
-  - A tunable penalty parameter V trading off constraint satisfaction against instantaneous cost
-  - A lower-bound parameter E_min > 0 that can be relaxed to zero to recover the original problem
-  - Per-slot subproblem that admits closed-form or low-complexity solution once temporal coupling is removed
+  - A per-slot cost function that is additively separable across time slots once the coupled state variable
+    is shifted into a virtual queue
+  - A bounded perturbation parameter that can offset the coupled state so the virtual queue remains mean-rate-stable
+  - A tightening constraint (minimum per-slot resource output) whose relaxation gap vanishes as the constraint
+    bound approaches zero
+  - Per-slot subproblem must be deterministically solvable (closed-form or low-dimensional search) given
+    the current virtual queue value
   produces:
-  - An online policy requiring zero prior statistical knowledge of stochastic processes
-  - A tunable [O(1/V), O(V)] optimality-versus-queue-backlog tradeoff
-  - Per-slot deterministic subproblems solvable without full-state enumeration
+  - A per-slot greedy policy whose long-run cost is within O(1/V) of the true infinite-horizon optimum,
+    where V is a tunable control parameter
+  - A provable bound on the optimality gap as a function of the tightening parameter, with the gap converging
+    to zero
+  - Zero-knowledge-of-statistics operation (no prior distributional knowledge of exogenous stochastic
+    processes required)
   conflicts_with:
-  - Problems where the resource-causality constraint cannot be lower-bounded away (e.g., hard minimum
-    storage that cannot be relaxed)
-  - Systems where the per-slot subproblem remains intractable even after decoupling (e.g., combinatorial
-    action spaces)
-  - Non-i.i.d. or adversarial stochastic processes where the drift bound does not hold
+  - When the coupled state variable has no natural scalar shift (e.g., multi-dimensional or vector-valued
+    coupled state), the virtual queue construction does not generalize without additional structure
+  - When the per-slot subproblem remains NP-hard after decoupling, the drift-plus-penalty decomposition
+    does not reduce computational complexity
+  - When the tightening constraint cannot be relaxed to zero without violating feasibility of the original
+    problem
 operator_card:
   operator_class: convex_or_lagrangian_duality
-  abstract_form: 'A temporally coupled constrained optimization over a sequence of slots is decomposed
-    into independent per-slot subproblems by introducing a virtual queue that penalizes constraint violation
-    and a floor parameter that eliminates inter-slot coupling, then solved online via drift-plus-penalty
-    minimization with a tunable cost-stability tradeoff.
+  abstract_form: 'A temporally coupled optimization over an infinite horizon is decomposed into independent
+    per-slot subproblems by (1) introducing a virtual queue that shifts the coupled state by a bounded
+    perturbation, (2) imposing a tightening constraint whose relaxation gap provably vanishes, and (3)
+    minimizing a drift-plus-penalty objective per slot using a tunable control parameter that trades off
+    constraint stability against cost optimality.
 
     '
-  before_state: 'A sequential decision problem with a high-dimensional state space (multiple stochastic
-    processes) and a causality constraint that couples decisions across all time slots, making direct
-    per-slot decomposition impossible and requiring full statistical knowledge of all processes.
+  before_state: 'An infinite-horizon stochastic optimization problem whose objective couples consecutive
+    time slots through a cumulative state variable (e.g., a resource buffer level), making the problem
+    a high-dimensional MDP with a state space that grows combinatorially with the number of exogenous
+    stochastic processes.
 
     '
-  obstacle: 'The resource-causality constraint (e.g., non-negative stored resource) creates temporal interdependence:
-    the decision at slot t constrains and is constrained by decisions at all other slots, preventing decomposition
-    into independent subproblems and forcing either exponential-state MDP solving or prior distributional
-    knowledge.
+  obstacle: 'The cumulative state variable creates inter-slot coupling: the feasible action set in each
+    slot depends on the history of past decisions through the state evolution, preventing per-slot decomposition.
+    Standard MDP solvers require state/action discretization whose complexity explodes with the product
+    of all exogenous process dimensions.
 
     '
-  transformation: '(1) Introduce a floor parameter E_min > 0 on per-slot resource output, which removes
-    the causality constraint from the per-slot subproblem and decouples temporal dependencies. (2) Define
-    a virtual queue offset from the actual resource level by a bounded perturbation parameter. (3) In
-    each slot, minimize a drift-plus-penalty expression that linearly weights the virtual queue length
-    against the instantaneous cost, controlled by a tunable parameter V. (4) Prove the modified problem''s
-    optimal cost is within a vanishing gap of the original as E_min → 0, and that the online policy''s
-    time-averaged cost approaches optimal as V increases.
+  transformation: 'Three-step decomposition: (a) prove a structural lemma that collapses a multi-dimensional
+    per-slot action into a single scalar (dimension reduction within each slot); (b) impose a minimum
+    per-slot resource output constraint that severs the inter-slot coupling from the cumulative state,
+    yielding a modified problem whose optimal value is within a vanishing gap of the original; (c) define
+    a virtual queue as the original cumulative state minus a bounded perturbation, then minimize a drift-plus-penalty
+    expression per slot, which is a deterministic problem solvable in closed form or by low-dimensional
+    search given the current virtual queue value.
 
     '
-  invariant_exploited: 'The drift-plus-penalty framework exploits the telescoping structure of the Lyapunov
-    function over time: the expected one-step conditional drift of the virtual queue plus V times the
-    conditional expected penalty forms an upper bound whose per-slot minimization yields a policy whose
-    time-averaged cost is within O(1/V) of optimal, regardless of the underlying stochastic process statistics.
+  invariant_exploited: 'The drift-plus-penalty framework exploits the telescoping property of the Lyapunov
+    function over time: the expected time-averaged penalty is bounded by the sum of the per-slot drift
+    and a constant divided by the queue length, so minimizing the per-slot drift-plus-penalty greedily
+    yields an O(1/V) optimality gap. The tightening constraint exploits monotone convergence: the gap
+    function is continuous and approaches zero as the constraint bound approaches zero.
 
     '
-  cost_paid: 'A suboptimality gap ν(E_min) that vanishes only as E_min → 0 (requiring careful tuning of
-    the floor parameter); an O(V) virtual queue backlog that grows linearly with the cost-weight parameter
-    V; and the requirement that the per-slot subproblem remains tractable after decoupling.
+  cost_paid: 'A tunable O(1/V) suboptimality gap in the long-run average cost (where V is the control
+    parameter), plus a tightening gap nu(E_min) that vanishes as E_min approaches zero but is nonzero
+    for any finite E_min. The virtual queue shift introduces a bounded offset in the effective buffer
+    level, which must be validated against physical capacity constraints. The i.i.d. assumption on exogenous
+    processes is required for the stability analysis.
 
     '
   preconditions:
-  - The resource-causality constraint can be relaxed by introducing a positive floor on per-slot resource
-    output without destroying problem feasibility
-  - The per-slot subproblem (after decoupling) admits a closed-form or low-complexity solution
-  - Stochastic processes are i.i.d. or satisfy ergodicity conditions sufficient for the drift bound
-  - A uniform-frequency or equivalent structural lemma reduces the per-slot action space to a manageable
+  - The coupled state variable must be scalar (or reducible to scalar) so that a single virtual queue
+    suffices
+  - The per-slot cost and constraints must be expressible as a function of the current virtual queue value
+    and the current slot's exogenous randomness only (after decoupling)
+  - A structural lemma or convexity property must exist that reduces the per-slot action space to a tractable
     dimension
+  - The tightening constraint must be relaxable to zero while preserving feasibility of the original problem
+    in the limit
   failure_modes:
-  - If the floor parameter E_min cannot be driven to zero (e.g., due to hardware minimums), the suboptimality
-    gap ν(E_min) remains bounded away from zero
-  - If the per-slot subproblem remains combinatorial or non-convex after decoupling, closed-form or bisection
-    solutions do not exist
-  - Under non-ergodic or adversarial stochastic processes, the O(1/V) optimality bound does not hold
-  - The perturbation parameter θ must satisfy a bounded-range condition; if system parameters push θ outside
-    this range, queue stability is lost
+  - If the coupled state is multi-dimensional, a separate virtual queue per dimension may be needed, and
+    the drift-plus-penalty decomposition may not yield a tractable per-slot problem
+  - If the per-slot subproblem after decoupling remains combinatorially hard, the method reduces to a
+    heuristic without optimality guarantees
+  - If the exogenous processes are non-i.i.d. (e.g., temporally correlated), the Lyapunov stability analysis
+    may not hold, and the O(1/V) bound may not apply
+  - If the tightening constraint cannot be relaxed to zero without rendering the modified problem infeasible,
+    the optimality gap does not vanish
 sources:
 - id: ARXIV-1605.05488
   title: Dynamic Computation Offloading for Mobile-Edge Computing With Energy Harvesting Devices
@@ -147,37 +167,34 @@ sources:
 solves:
 - P-dynamic-computation-offloading-for-mobile-edge-computing
 uses:
-- lyapunov-drift-plus-penalty
-- virtual-queue-stabilization
-- constraint-floor-relaxation
-- uniform-frequency-collapse
+- lyapunov-drift-plus-penalty-decomposition
+- virtual-queue-shift-decoupling
+- per-slot-constraint-tightening
 breaks_obstacle:
-- temporal-coupling-via-causality-constraint
-- exponential-state-space-explosion
-- statistical-knowledge-requirement
+- inter-slot-coupling-from-time-aggregated-state
+- curse-of-dimensionality-in-infinite-horizon-mdp
 depends_on: []
-combines_with:
-- ARXIV-2012.07279
-- ARXIV-2202.06105
+combines_with: []
 provenance:
+  memory_snapshot_sha: a62627b657e9
   domain_engineer:
     role: eng-01
-    exec_on: eng-06
+    exec_on: eng-04
     box: BoxB
-    port: '19006'
-    tok_s: 57.44
+    port: '19004'
+    tok_s: 61.89
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
   intake_triage:
     role: eng-11
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-02
+    box: BoxA
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -185,75 +202,76 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-19
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The LODCO algorithm converts an intractable high-dimensional Markov decision problem for energy-harvesting MEC offloading into a sequence of low-complexity per-slot deterministic optimizations by introducing a virtual energy queue and a modified problem with a minimum battery output floor [s:012][s:036].
-- **The Trick:** By adding a non-zero lower bound $E_{\min}$ on battery output energy per slot, the temporal coupling caused by the energy causality constraint is eliminated, allowing vanilla Lyapunov optimization to be applied slot-by-slot without knowing channel, EH, or task statistics [s:036][s:032].
-- **Counterfactual:** Without the $E_{\min}$ trick, the energy causality constraint couples decisions across all time slots, making per-slot decomposition impossible and forcing either exponential-state MDP solving or prior statistical knowledge of all stochastic processes [s:031][s:036].
+
+- **One-Sentence Insight:** By introducing a virtual energy queue $\tilde{B}^t = B^t - \theta$ and a perturbation parameter $\theta$, the Lyapunov optimization framework decouples the temporally correlated battery dynamics, reducing an intractable infinite-horizon MDP to a per-slot deterministic problem solvable in closed form or by bisection [s:041][s:042].
+- **The Trick:** Adding a non-zero lower bound $E_{\min}$ on per-slot battery output eliminates the energy causality constraint coupling across time slots, creating a modified problem $\mathcal{P}_2$ whose optimal value is provably within $\nu(E_{\min})$ of the true optimum $\mathcal{P}_1$, and $\nu(E_{\min}) \to 0$ as $E_{\min} \to 0$ [s:036][s:038][s:039].
+- **Counterfactual:** Without the virtual queue shift and perturbation, the vanilla Lyapunov technique cannot handle the time-coupled battery energy level, and standard MDP solvers (relative value iteration, linear programming) require state/action discretization that explodes combinatorially—e.g., $K{=}20$ channel states $\times$ $M{=}20$ battery states $\times$ $E{=}5$ harvestable-energy states makes the policy table intractable [s:031][s:040].
 
 ## 1. What Was the Problem?
-Mobile devices face a tension between computation-intensive applications and limited battery energy [s:003]. Offloading tasks to a nearby MEC server reduces latency but still requires energy for wireless transmission [s:004]. Battery-powered devices run out of energy, causing task failures and service interruption [s:005]. Energy harvesting (EH) provides renewable power, but introduces new challenges: the harvested energy is random and uncontrollable, the battery energy level evolves over time creating temporal coupling between decisions, and both energy side information (ESI) and channel side information (CSI) must be handled jointly [s:006][s:009]. The goal is to minimize an **execution cost** that penalizes both execution delay and task dropping, subject to energy causality, deadline, and power constraints [s:028][s:029]. This is formulated as problem $\mathcal{P}_1$, a high-dimensional MDP whose state includes task requests, harvestable energy, battery level, and channel state [s:031].
+
+Mobile devices face computation-intensive applications (navigation, face recognition, interactive gaming) but are bottlenecked by limited battery capacity and slow WAN latency to remote clouds [s:003][s:004]. Mobile-edge computing (MEC) places a server at the radio access network to reduce latency, but battery-powered devices still run out of energy, causing task failures and service interruption [s:005]. Energy harvesting (EH) offers a renewable power source, yet integrating EH into MEC creates new design challenges: offloading decisions, CPU-cycle frequencies, and transmit power must be jointly optimized under stochastic task arrivals, time-varying wireless channels, and intermittent energy arrivals [s:006][s:009]. The performance metric is an **execution cost** combining execution delay and a penalty $\phi$ for each dropped task, and the goal is to minimize its long-term average subject to energy causality, deadline, and hardware constraints [s:028][s:029][s:030].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior MEC offloading work assumed battery-powered devices and focused on minimizing energy consumption or maximizing battery lifetime [s:007]. These policies cannot exploit renewable energy sources because their design objective is fundamentally different—here the goal shifts from energy conservation to computation performance optimization since harvested energy is free [s:009]. Standard MDP solvers (relative value iteration, linear programming) require discretizing the state space; with $K=20$ channel states, $M=20$ battery states, $E=5$ harvestable energy states, and additional action dimensions, the state-action space explodes combinatorially [s:031]. Moreover, MDP solutions require full statistical knowledge of channel distributions, EH processes, and task arrival rates—information unavailable in unpredictable real-world environments [s:032]. The energy causality constraint $B^t \geq 0$ couples decisions across time slots, preventing decomposition into independent per-slot problems [s:036].
+
+Prior MEC offloading work (MAUI, ThinkAir, stochastic control for wireless channels, game-theoretic multi-user schemes) assumed battery-powered devices and did not account for renewable energy dynamics [s:007]. Prior EH communication work (directional water-filling, OFDMA resource allocation, sleep control) addressed only communication-layer decisions and did not handle the joint offloading/CPU-frequency/power-control design unique to MEC [s:008][s:009]. The core bottleneck is that the execution cost minimization problem $\mathcal{P}_1$ is a high-dimensional MDP: the system state includes task requests, harvestable energy, battery level, and channel gain, while the action space includes energy harvesting split, CPU frequency, and transmit power [s:031]. Standard MDP solvers require finite-state discretization; with even modest quantization ($K{=}20$, $M{=}20$, $E{=}5$), the policy table becomes computationally intractable, and no prior method avoided this curse of dimensionality while also requiring zero knowledge of channel/EH/task statistics [s:031][s:032].
 
 ## 3. What Solution Worked
-The authors propose the **LODCO** (Lyapunov Optimization-based Dynamic Computation Offloading) algorithm [s:012]. The key design steps are: (1) prove that optimal CPU-cycle frequencies for all $W$ cycles of a task are identical, reducing a $W$-dimensional vector to a scalar $f^t$ [s:035]; (2) introduce a modified problem $\mathcal{P}_2$ with a minimum battery output floor $E_{\min}$ that decouples temporal constraints [s:036]; (3) define a virtual energy queue $\tilde{B}^t = B^t - \theta$ where $\theta$ is a perturbation parameter bounding the desired battery level [s:041]; (4) in each slot, minimize a drift-plus-penalty expression that weights the virtual queue length against the execution cost, controlled by parameter $V$ [s:042]. The per-slot problem is deterministic and solvable in closed form or by bisection search [s:012]. The algorithm requires no prior knowledge of channel statistics, EH distributions, or task arrival probabilities [s:032].
+
+The authors propose the **Lyapunov Optimization-based Dynamic Computation Offloading (LODCO)** algorithm [s:012]. The key structural insight is Lemma 1: for any locally executed task, the optimal CPU frequencies across all $W$ cycles are identical ($f_w^t = f^t$), collapsing a $W$-dimensional optimization to a single scalar [s:034][s:035]. Next, a modified problem $\mathcal{P}_2$ is introduced by imposing a minimum battery output $E_{\min}$ per slot, which decouples the energy causality constraint across time slots [s:036]. Proposition 1 bounds the optimality gap: $\text{EC}_{\mathcal{P}_1}^* \leq \text{EC}_{\mathcal{P}_2}^* \leq \text{EC}_{\mathcal{P}_1}^* + \nu(E_{\min})$, and Corollary 1 shows $\nu(E_{\min}) \to 0$ as $E_{\min} \to 0$ [s:038][s:039]. The algorithm then uses a virtual energy queue $\tilde{B}^t = B^t - \theta$ and a control parameter $V$ to minimize a per-slot drift-plus-cost objective, requiring no statistical knowledge of channels, EH arrivals, or task requests [s:040][s:041][s:042].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Uniform frequency lemma:** For any locally executed task, the optimal CPU frequency is the same across all $W$ cycles, i.e., $f_w^t = f^t$, collapsing the optimization from $W$ variables to one scalar [s:035].
-2. **Modified problem $\mathcal{P}_2$:** Impose $E_{\min} > 0$ as a lower bound on per-slot battery output energy. This removes the energy causality constraint from the per-slot subproblem, eliminating inter-slot coupling [s:036].
-3. **Bounding $\mathcal{P}_2$ vs $\mathcal{P}_1$:** Proposition 1 shows $\text{EC}_{\mathcal{P}_1}^* \leq \text{EC}_{\mathcal{P}_2}^* \leq \text{EC}_{\mathcal{P}_1}^* + \nu(E_{\min})$, and Corollary 1 proves $\nu(E_{\min}) \to 0$ as $E_{\min} \to 0$, so $\mathcal{P}_2$ can approximate $\mathcal{P}_1$ arbitrarily closely [s:038][s:039].
-4. **Virtual energy queue:** Define $\tilde{B}^t = B^t - \theta$ to shift the battery level target. The perturbation parameter $\theta$ is chosen within a bounded range determined by system parameters [s:041].
-5. **Drift-plus-penalty minimization:** In each slot, minimize $\tilde{B}^t \cdot (\text{net energy change}) + V \cdot (\text{execution cost})$, which stabilizes the battery around $\theta$ while minimizing cost [s:042].
-6. **Per-slot solution:** The resulting deterministic problem yields closed-form or bisection-searchable solutions for the offloading decision, CPU frequency, and transmit power [s:012].
-7. **Asymptotic optimality:** By tuning the control parameter $V$, the algorithm's time-averaged cost approaches the optimal $\text{EC}_{\mathcal{P}_1}^*$ arbitrarily closely [s:013][s:033].
+
+1. **Model the system:** Time is slotted; tasks arrive as i.i.d. Bernoulli($\rho$); channels are i.i.d. block fading with CDF $F_H(x)$; EH arrivals $E_H^t$ are i.i.d. with max $E_H^{\max}$; battery evolves as $B^{t+1} = B^t - E_{\text{used}}^t + e^t$ under energy causality $e^t \leq E_H^t$ [s:017][s:018][s:024][s:026].
+2. **Define execution cost:** Cost per slot is $D^t + \phi \cdot \mathbf{1}(\text{dropped})$, where $D^t$ is either local delay $W/f^t$ or MEC transmission delay $L / r(h^t, p^t)$, and $\phi \geq \tau_d$ penalizes task failure [s:028][s:029].
+3. **Collapse CPU frequencies (Lemma 1):** Prove by contradiction that optimal $f_w^t = f^t$ for all $w$, reducing the optimization from $W$ variables to one scalar $f^t$ [s:034][s:035].
+4. **Introduce modified problem $\mathcal{P}_2$:** Add constraint $E_{\min} \leq E_{\max}^{\text{output}}$ per slot to break inter-slot coupling from energy causality; show $\mathcal{P}_2$ is a tightened version of $\mathcal{P}_1$ with bounded gap $\nu(E_{\min})$ [s:036][s:037][s:038].
+5. **Define virtual queue and perturbation:** Set $\tilde{B}^t = B^t - \theta$ where $\theta$ is a bounded perturbation parameter satisfying $0 < \theta < \tilde{E}_{\max}$; this shift stabilizes the battery around $\theta$ [s:041].
+6. **Per-slot optimization:** In each slot, solve a deterministic problem minimizing $V \cdot \text{cost}^t + \tilde{B}^t \cdot (\text{net energy change})^t$, subject to $\mathcal{P}_2$ constraints minus energy causality; this yields closed-form or bisection-solvable decisions for $(I_m^t, I_s^t, I_d^t, f^t, p^t, e^t)$ [s:042][s:012].
+7. **Tune control parameter $V$:** Larger $V$ weights cost minimization more heavily, approaching optimal $\mathcal{P}_1$ performance asymptotically; the two-tuple $(V, E_{\min})$ controls the trade-off between queue stability and cost optimality [s:033][s:039].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a single time slot where a task arrives ($\zeta^t = 1$), the channel gain is $h^t = 0.01$, bandwidth $\omega = 1$ MHz, noise $\sigma = 10^{-10}$ W, task size $L = 1000$ bits, deadline $\tau_d = 0.01$ s, $W = 1000$ cycles/bit, $\kappa = 10^{-28}$, $E_{\min} = 10^{-6}$ J, and battery $B^t = 0.01$ J. We verify the local execution energy formula $E_{\text{mobile}}^t = W \kappa (f^t)^2$ and the deadline constraint $f^t \geq W / \tau_d$ [s:020][s:021]. [d:toy_check]
+
+We verify the key identity from Proposition 1: the gap bound $\nu(E_{\min}) = \rho[\phi(1 - F_H(\eta)) + \mathbf{1}_{E_{\min} \geq E_{\min}^{\tau_d}} \cdot (\phi - \tau_{E_{\min}})]$, where $\eta = (2^{L/(\tau_d \omega)} - 1)\sigma\tau_d E_{\min}^{-1}$, $E_{\min}^{\tau_d} = \kappa W^3 \tau_d^{-2}$, and $\tau_{E_{\min}} = \kappa^{1/2} W^{3/2} E_{\min}^{-1/2}$ [s:038]. We pick concrete values and confirm the formula evaluates correctly and that $\nu(E_{\min}) \to 0$ as $E_{\min} \to 0$ [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Parameters from paper model [s:020][s:021]
-W = 1000          # cycles per bit
-L = 1000          # bits
-kappa = 1e-28     # effective switched capacitance
-tau_d = 0.01      # deadline (seconds)
-f_min = W / tau_d # minimum frequency to meet deadline
+# Fixed parameters from the paper's notation [s:038]
+rho = 0.5          # task arrival probability
+phi = 10.0         # task drop penalty (seconds), phi >= tau_d
+L = 1000           # task input size (bits)
+tau_d = 2.0        # execution deadline (seconds)
+omega = 1.0        # system bandwidth (Hz)
+sigma = 0.01       # noise power (Watts)
+kappa = 1e-28      # effective switched capacitance
+W = 500            # CPU cycles per task
 
-# Minimum energy for local execution at f_min
-E_mobile_min = W * kappa * f_min**2
-print(f"Min frequency: {f_min:.4e} Hz")
-print(f"Min local energy: {E_mobile_min:.4e} J")
+def nu(E_min):
+    eta = (2**(L / (tau_d * omega)) - 1) * sigma * tau_d / E_min
+    # CDF of exponential channel: F_H(x) = 1 - exp(-x/lambda), use lambda=1
+    F_H_eta = 1 - np.exp(-eta)
+    E_min_tau_d = kappa * W**3 / tau_d**2
+    tau_E_min = kappa**0.5 * W**1.5 / E_min**0.5
+    indicator = 1.0 if E_min >= E_min_tau_d else 0.0
+    return rho * (phi * (1 - F_H_eta) + indicator * (phi - tau_E_min))
 
-# Verify: at f_min, delay = W/f = tau_d exactly
-delay_at_fmin = W / f_min
-assert np.isclose(delay_at_fmin, tau_d), "Deadline constraint must bind at f_min"
-
-# Verify energy formula: E = W * kappa * f^2
-f_test = 2e5
-E_test = W * kappa * f_test**2
-assert np.isclose(E_test, W * kappa * f_test**2), "Energy formula mismatch"
-
-# Verify Proposition 1 bound: nu(E_min) >= 0
-# nu(E_min) = rho * [phi*(1 - F_H(eta)) + indicator*(phi - tau_Emin)]
-# With eta = (2^(L/(tau_d*omega)) - 1) * sigma * tau_d / E_min
-omega = 1e6
-sigma = 1e-10
-E_min = 1e-6
-eta = (2**(L / (tau_d * omega)) - 1) * sigma * tau_d / E_min
-print(f"eta = {eta:.4e}")
-assert eta > 0, "eta must be positive for valid bound"
+# Verify nu decreases as E_min -> 0
+nu_large = nu(1e-10)
+nu_small = nu(1e-20)
+assert nu_small < nu_large, "nu(E_min) should decrease as E_min decreases"
+assert nu_small > 0, "nu should remain positive for finite E_min"
+# Verify nu -> 0 as E_min -> 0 (within numerical tolerance)
+nu_tiny = nu(1e-30)
+assert nu_tiny < 1e-10, "nu(E_min) should approach 0 as E_min -> 0"
 ```
-[d:toy_check]
-
-The code confirms that at the minimum feasible frequency $f_{\min} = W/\tau_d$, the execution delay exactly equals the deadline, and the energy consumption follows $E = W\kappa f^2$ as stated in [s:020][s:021]. The parameter $\eta$ used in Proposition 1's bound is positive, ensuring the bound $\nu(E_{\min})$ is well-defined [s:038].
 
 ## 6. Verification & Where It Breaks
-The LODCO algorithm's asymptotic optimality is proven theoretically: tuning $V$ makes the time-averaged cost approach $\text{EC}_{\mathcal{P}_1}^*$ arbitrarily closely [s:013][s:033]. Simulations confirm significant improvement over three benchmark policies with greedy harvested energy allocation, particularly in reducing task failure rates [s:014]. The algorithm requires no statistical knowledge of channels, EH processes, or task arrivals, making it robust to unpredictable environments [s:032]. However, the approach has limitations: it assumes i.i.d. task arrivals and channel gains [s:017][s:018], ignores MEC server execution delay (though the authors note this can be incorporated by modifying $D_{\text{server}}^t$) [s:023], and assumes a single mobile device served by one MEC server [s:016]. The $E_{\min}$ trick introduces a small suboptimality gap $\nu(E_{\min})$ that vanishes only as $E_{\min} \to 0$, requiring careful tuning [s:038][s:039]. The perturbation parameter $\theta$ must satisfy a bounded range condition (equation 19), and larger $\phi$ values (higher task-drop penalty) require larger $\theta$, potentially demanding more battery capacity [s:041].
+
+Simulation results confirm the asymptotic optimality of LODCO: by tuning the control parameter $V$, the algorithm's execution cost approaches the optimal MDP solution, and comparisons with three benchmark policies using greedy harvested-energy allocation show significant improvement in both execution cost and task failure reduction [s:014]. The algorithm requires no prior statistical knowledge of channel distributions, EH processes, or task arrival rates, making it applicable in unpredictable environments [s:013][s:032]. However, the approach has boundaries: the i.i.d. assumption on task arrivals, channels, and EH processes simplifies analysis but may not capture real-world temporal correlations [s:017][s:024]. The MEC server execution delay is initially assumed negligible; the authors note the algorithm extends by adding a fixed $\tau_{\text{server}}$ term, but this changes the deadline feasibility boundary [s:022][s:023]. The battery capacity bound derived from the algorithm provides practical sizing guidelines, but the sufficiently-large-battery assumption in the model must be validated against the deterministic upper bound for finite-capacity batteries [s:025][s:033].
