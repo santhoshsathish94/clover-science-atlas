@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1201.0796",
+  "md_path": "streams/materials/solved/2012-graphene-multilayer-graphene-nanocomposites-as-highly-efficient-ther-arxiv-1201.0796.md",
+  "md_sha256": "659b2581c95de20cd05aa911c6294da5876ebd8ddfe6e501c2871b6f34446ec8",
+  "source_sha256": "ce5e27006a38b38efe37e36b82b9f7e7794dc986bfa49069228fb17860642180",
+  "canonical_title": "Graphene\u2013Multilayer Graphene Nanocomposites as Highly Efficient Thermal Interface Materials",
+  "canonical_year": 2012,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:01:30.012620+00:00"
+}
