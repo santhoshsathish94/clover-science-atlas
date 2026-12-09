@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12375113",
+  "md_path": "streams/computer-science/solved/2025-towards-generalist-foundation-model-for-radiology-by-leveraging-web-pmc-12375113.md",
+  "md_sha256": "52960ccaa9d0147917a500a7b1ed921769cff49376f7d0e3451f14a103d0f552",
+  "source_sha256": "a0a24da0986b42f790756abfc0edb9a8732b84cb018f3a9e86067ca8f3c8becc",
+  "canonical_title": "Towards generalist foundation model for radiology by leveraging web-scale 2D&3D medical data",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:36:28.202384+00:00"
+}
