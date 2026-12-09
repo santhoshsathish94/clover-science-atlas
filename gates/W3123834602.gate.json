@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3123834602",
+  "md_path": "streams/economics/solved/2011-global-local-and-contagious-investor-sentiment-w3123834602.md",
+  "md_sha256": "22215f6f59c389120a9534ea27656901f5eb115a5b44335ef94b0bab6d94809a",
+  "source_sha256": "d2408c74d32f65e55b49581f4ee09d6f1136d8dd2aeba04a24a022e99bb78866",
+  "canonical_title": "Global, local, and contagious investor sentiment",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:46:28.614785+00:00"
+}
