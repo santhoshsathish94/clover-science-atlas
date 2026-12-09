@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0802.3537",
+  "md_path": "streams/physics/solved/2008-topological-field-theory-of-time-reversal-invariant-insulators-arxiv-0802.3537.md",
+  "md_sha256": "0154daf76da60c2a7930dbe08c3b2aac2aefbdaf86d369b2ba4fc7c4a813bb42",
+  "source_sha256": "3cd10b66f9dcaf28036e1e585cf01793b2d7ff410dab9914e75887ff693bfb01",
+  "canonical_title": "Topological field theory of time-reversal invariant insulators",
+  "canonical_year": 2008,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:36:34.508243+00:00"
+}
