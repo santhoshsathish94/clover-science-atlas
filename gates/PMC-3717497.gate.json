@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3717497",
+  "md_path": "streams/materials/solved/2013-high-transconductance-organic-electrochemical-transistors-pmc-3717497.md",
+  "md_sha256": "b2b0a62b610d6eb78f7b0f75181a977f761a1c836a42441f13476eb2833a82b5",
+  "source_sha256": "68bdbca9fcf4596e5b8c463f22846c88f979ab3eca196b5a5cc2f46a80ac7a06",
+  "canonical_title": "High transconductance organic electrochemical transistors",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:07:39.119600+00:00"
+}
