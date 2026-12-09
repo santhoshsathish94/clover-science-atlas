@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1402.4848",
+  "md_path": "streams/physics/solved/2014-superconducting-quantum-circuits-at-the-surface-code-threshold-for-f-arxiv-1402.4848.md",
+  "md_sha256": "b9678df874e7db4a8997c17e9ab3f723386b50a671621b4f54b260e1c34280cf",
+  "source_sha256": "d75226c48249cb1f0d143a64031b3ae0500f942d79da87c50a4c5d7ee109734e",
+  "canonical_title": "Superconducting quantum circuits at the surface code threshold for fault tolerance",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:57:15.304567+00:00"
+}
