@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3705924",
+  "md_path": "streams/neuroscience/solved/2013-a-causal-link-between-prediction-errors-dopamine-neurons-and-learnin-pmc-3705924.md",
+  "md_sha256": "3a20d97dbed02736433c4ddee08e115beacab200c0035cf8472f5190021831ea",
+  "source_sha256": "97fce6cb31b4a1c9d74aa72a8617f57b99be7e17abc72db705cee3ef80c7632d",
+  "canonical_title": "A causal link between prediction errors, dopamine neurons and learning",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:24:35.111902+00:00"
+}
