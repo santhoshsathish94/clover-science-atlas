@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3687367",
+  "md_path": "streams/chemistry/solved/2012-genetic-encoding-of-bicyclononynes-and-trans-cyclooctenes-for-site-s-pmc-3687367.md",
+  "md_sha256": "80167378e3f2318ce6e473cb66a152f95198ee36545b7926880cb4c1822742ff",
+  "source_sha256": "43a9df6beda98b57990355a8f29ca342475573e26135c68a4b812b7ac168f2cb",
+  "canonical_title": "Genetic Encoding of Bicyclononynes and trans-Cyclooctenes for Site-Specific Protein Labeling in Vitro and in Live Mammalian Cells via Rapid Fluorogenic Diels\u2013Alder Reactions",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:14:39.648364+00:00"
+}
