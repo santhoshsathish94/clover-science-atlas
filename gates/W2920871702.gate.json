@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2920871702",
+  "md_path": "streams/mathematics/solved/2020-best-practice-guidance-for-linear-mixed-effects-models-in-psychologi-w2920871702.md",
+  "md_sha256": "50506babcd97a48b1435579fd69b168ab6628ccff32c74c5839eddc4480fa56e",
+  "source_sha256": "a5b4ffd7dff12c64f4ac2bcd5a0b8b1ce0c51cff05b3bf7058970866c17b93aa",
+  "canonical_title": "Best practice guidance for linear mixed-effects models in psychological science",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:41:40.307392+00:00"
+}
