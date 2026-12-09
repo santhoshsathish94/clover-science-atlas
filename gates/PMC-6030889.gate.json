@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6030889",
+  "md_path": "streams/biology-genetics/solved/2018-metaboanalyst-4-0-towards-more-transparent-and-integrative-metabolom-pmc-6030889.md",
+  "md_sha256": "ece8382762e3ce23368fea2a6fdbe4de42ec05a4796705c14884ef06466791bb",
+  "source_sha256": "4e116e8383dcf6d86ae8ff4201b72f0aaafd488b3f24e25139ebfec4b08217f6",
+  "canonical_title": "MetaboAnalyst 4.0: towards more transparent and integrative metabolomics analysis",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:12:37.503221+00:00"
+}
