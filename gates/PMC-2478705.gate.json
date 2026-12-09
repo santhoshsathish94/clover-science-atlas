@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-2478705",
   "md_path": "streams/neuroscience/solved/2008-high-impulsivity-predicts-the-switch-to-compulsive-cocaine-taking-pmc-2478705.md",
-  "md_sha256": "17f1cc0b1fc75d5dc3ab1d82644f285b734ddc8927bc585b98053870118d5a45",
+  "md_sha256": "701c5a1e5de79b2333d9060142c6bd31692e6ceef1e140d3ef5f632453421c13",
   "source_sha256": "06c0a38620e8d755b7a8975e375f4a53364b87822cf8e3801fc3175132eca7f2",
   "canonical_title": "High Impulsivity Predicts the Switch to Compulsive Cocaine-Taking",
   "canonical_year": 2008,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:41:40.683349+00:00"
+  "verified_at": "2026-12-09T04:06:53.578703+00:00"
 }
