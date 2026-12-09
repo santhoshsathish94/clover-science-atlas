@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7164386",
+  "md_path": "streams/mathematics/solved/2020-the-effect-of-travel-restrictions-on-the-spread-of-the-2019-novel-co-pmc-7164386.md",
+  "md_sha256": "099743ff38c79e20cadb46b257b5bddf2df2c8ccc264c626f1f34a6522d14bd2",
+  "source_sha256": "2f8d9ed473c2ccf532d7a6a1f07b66fe9cfd09730cd7154100726986cad71793",
+  "canonical_title": "The effect of travel restrictions on the spread of the 2019 novel coronavirus (COVID-19) outbreak",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:17:34.585268+00:00"
+}
