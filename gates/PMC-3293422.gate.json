@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3293422",
+  "md_path": "streams/materials/solved/2012-repeated-growth-and-bubbling-transfer-of-graphene-with-millimetre-si-pmc-3293422.md",
+  "md_sha256": "22ff3692ff93c67c7a53e1569ef3aee5f0cc13010bca3d0726849da79faa84c0",
+  "source_sha256": "28f00b7c4360bcdc6065eeec38ea94def23eefaeea24a992d994e505cae619f7",
+  "canonical_title": "Repeated growth and bubbling transfer of graphene with millimetre-size single-crystal grains using platinum",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:06:33.473618+00:00"
+}
