@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2672624",
+  "md_path": "streams/biology-genetics/solved/2009-jalview-version-2-a-multiple-sequence-alignment-editor-and-analysis-pmc-2672624.md",
+  "md_sha256": "bcb78202e48240fa5772bfbd85191ae22552c115820ab7ac9c319f4b1ab0c967",
+  "source_sha256": "d460604dbd7399529a7ef399c814f12cc63d3b940a3d3a3caba8b9238cf77641",
+  "canonical_title": "Jalview Version 2\u2014a multiple sequence alignment editor and analysis workbench",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:13:46.318986+00:00"
+}
