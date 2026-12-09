@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2404.15633",
+  "md_path": "streams/economics/solved/2024-artificial-intelligence-for-multi-unit-auction-design-arxiv-2404.15633.md",
+  "md_sha256": "9e940ad47d0eefba25488d4eb2e33068b82b66241ab573aebea285db28b3b9b2",
+  "source_sha256": "5d84bf01b65bd9ce93754dd3865c30e68e83bb337cce13f204630ea2a1d5ba9b",
+  "canonical_title": "Artificial Intelligence for Multi-Unit Auction design",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:11:48.357262+00:00"
+}
