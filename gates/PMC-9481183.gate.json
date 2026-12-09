@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9481183",
+  "md_path": "streams/ai-solved-science/solved/2022-surprises-in-high-dimensional-ridgeless-least-squares-interpolation-pmc-9481183.md",
+  "md_sha256": "970edcb8be5e89cc7e3db4cc2e71bd63496470870f69074509c98a908448dc8d",
+  "source_sha256": "59f093e20a87432c06fec10b3c25d6f39bc5a12603de1268bf8d291cab66e53e",
+  "canonical_title": "Surprises in high-dimensional ridgeless least squares interpolation",
+  "canonical_year": 2022,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:27:45.592993+00:00"
+}
