@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2201.01234",
+  "md_path": "streams/mathematics/solved/2026-on-the-p-adic-theory-of-local-models-arxiv-2201.01234.md",
+  "md_sha256": "e1aaa6b5617ddb10352f9424133ff3f749c7676e70501c0b4387c3b644ea40e5",
+  "source_sha256": "7ac8484fb3dfb07b6fd9695a57635af12a26a58c2535f979423d4ab739692c9c",
+  "canonical_title": "On the $p$-adic theory of local models",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:34:44.736286+00:00"
+}
