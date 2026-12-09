@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3233842",
+  "md_path": "streams/mathematics/solved/2011-rmediation-an-r-package-for-mediation-analysis-confidence-intervals-pmc-3233842.md",
+  "md_sha256": "d04eea12eaeb345082b9fb55a97a248d1b0acb9b420a672d2869d62a34929298",
+  "source_sha256": "d0a103f7abd1fe5895b988445714ba227bc0fffea75dfa0c9ef166c1794344a6",
+  "canonical_title": "RMediation: An R package for mediation analysis confidence intervals",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:06:28.996769+00:00"
+}
