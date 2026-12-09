@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-3371414",
   "md_path": "streams/medicine/solved/2012-enzymatic-targeting-of-the-stroma-ablates-physical-barriers-to-treat-pmc-3371414.md",
-  "md_sha256": "8616d3fff9db041c1a16805fd2c56bb6fe688e3ca3cf2697a7a1e5962906cbd6",
+  "md_sha256": "3f7e90d80e97f8fdff50dc822d6e8c543f6ae7b4fa2a719ca804d4ee8d2cd6d3",
   "source_sha256": "e2eaae7e031d4a1998d35867788e9750887ea09f32c2c5c96bf862099de02724",
   "canonical_title": "Enzymatic Targeting of the Stroma Ablates Physical Barriers to Treatment of Pancreatic Ductal Adenocarcinoma",
   "canonical_year": 2012,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:09:27.526661+00:00"
+  "verified_at": "2026-12-09T08:40:18.046638+00:00"
 }
