@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:34 UTC] `PMC-3356448` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-08 22:34 UTC] `PMC-2593745` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:35 UTC] `W1974975426` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
 - [2026-12-08 22:39 UTC] `PMC-3138752` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 44, in <module>\nKeyError: 2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:35 UTC] `W2614349964` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a population-level prevalence surveillance report from the ADDM Network, estimating ASD prevalence (1 in 59 children) among 8-
@@ -19,3 +17,5 @@
 - [2026-12-09 01:43 UTC] `PMC-3260536` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a consensus-based safety and application guidelines document, not a solved problem, discovery, mechanism, or method. Spans s:0
 - [2026-12-09 01:43 UTC] `PMC-3254728` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:44 UTC] `PMC-2593745` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 01:44 UTC] `W2159929956` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:44 UTC] `PMC-3138752` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)

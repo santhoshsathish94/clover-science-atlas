@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3138752",
+  "md_path": "streams/neuroscience/solved/2011-revigo-summarizes-and-visualizes-long-lists-of-gene-ontology-terms-pmc-3138752.md",
+  "md_sha256": "55ce802d0c939acdf8e5b50a2edacffb83eeaa7a740ec28e824466516db11f02",
+  "source_sha256": "f4171702aa1058905b45c6308e9dfc1e0bd51aed1e3a62f6d585fdbadf27057e",
+  "canonical_title": "REVIGO Summarizes and Visualizes Long Lists of Gene Ontology Terms",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:44:09.815420+00:00"
+}
