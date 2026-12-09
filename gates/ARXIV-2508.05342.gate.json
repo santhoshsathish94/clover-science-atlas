@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2508.05342",
+  "md_path": "streams/engineering/solved/2026-information-theoretic-graph-fusion-with-vision-language-action-model-arxiv-2508.05342.md",
+  "md_sha256": "2a7b8572abfa0846b60ae801928042ecf52d6767057b5c359d2b100b80be4334",
+  "source_sha256": "0559fbca97b9a285e9e782a099a70191b928c75748eb30adedd216a4c459d4ae",
+  "canonical_title": "Information-theoretic graph fusion with vision-language-action model for policy reasoning and dual robotic control",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:32:59.557381+00:00"
+}
