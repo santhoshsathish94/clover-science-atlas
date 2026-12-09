@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:02 UTC] `ARXIV-1502.02609` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 46, in <module>\nValueError: matmul: Input operand 0 does not have enough dimensions (has 0, gufunc core with signature (n?,k),(k,m?)->(n?,m?)'] — avoid un
 - [2026-12-09 00:11 UTC] `ARXIV-2604.17457` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 00:16 UTC] `ARXIV-1301.0091` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 00:29 UTC] `ARXIV-1109.3151` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 01:12 UTC] `ARXIV-1001.2620` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:18 UTC] `ARXIV-1102.1256` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-09 01:25 UTC] `ARXIV-1312.6421` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
+- [2026-12-09 01:25 UTC] `ARXIV-1509.01898` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\nAssertionError: R_c second row not zero'] — avoid ungrounded glosses/untagged lines!

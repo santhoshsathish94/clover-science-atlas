@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1912.10140",
+  "md_path": "streams/computer-science/solved/2019-string-factorisations-with-maximum-or-minimum-dimension-arxiv-1912.10140.md",
+  "md_sha256": "ed0425408752297870c76c3e50e8488cdff8f0ad4ac3bc4abf4657c8f6d467fb",
+  "source_sha256": "f1f5db364deace9bc3d1f56213b74a1620f0f75b7ee23586c83930fbd2b24227",
+  "canonical_title": "String factorisations with maximum or minimum dimension",
+  "canonical_year": 2019,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:25:38.090680+00:00"
+}
