@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:33 UTC] `ARXIV-1811.10154` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a position/perspective piece, not a solved problem, discovery, mechanism, or method.
 Span s:002 frames the argument ("trying to
 - [2026-12-09 01:35 UTC] `ARXIV-1812.04948` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:08 UTC] `ARXIV-2308.04079` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Span s:002 frames the argument ("trying to
 - [2026-12-09 02:26 UTC] `ARXIV-1708.02002` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:27 UTC] `PMC-4051631` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-09 02:32 UTC] `ARXIV-2203.07814` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=evolutionary_or_program_search)
+- [2026-12-09 02:33 UTC] `PMC-13668717` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.524', 'ungrounded_number_in_claim:0.641', 'untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
