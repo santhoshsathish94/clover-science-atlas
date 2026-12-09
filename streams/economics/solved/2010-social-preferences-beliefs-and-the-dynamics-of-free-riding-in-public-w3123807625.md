@@ -12,141 +12,151 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7c26773224a12882f1a1489c2212855e6267d57f4154047a18d0328db12090bf
-one_sentence_insight: Cooperation collapses in public goods games because most people conditionally cooperate
-  imperfectly—wanting to contribute less than others—rather than from belief drift or preference heterogeneity
-  alone.
-the_trick: Elicit each subject's complete conditional contribution schedule in a one-shot P-experiment,
-  then evaluate that schedule at each subject's own elicited belief about others' contributions in each
-  period of a repeated C-experiment to generate a point prediction for every individual's contribution.
-  Regression analysis then shows actual contributions are a weighted average of this prediction and the
-  belief itself, with coefficients summing to approximately one, fully mediating the temporal decline.
-counterfactual: Without simultaneously measuring contribution preferences and beliefs, the decline remains
-  an opaque aggregate phenomenon with no decomposable mechanism. If people were unconditionally cooperative
-  or held unconditional beliefs, contributions would not decline at all; the decline requires both beliefs
-  and contributions to be conditional on others' behavior.
+one_sentence_insight: Cooperation collapses in public goods games because most people are imperfect conditional
+  cooperators who want to contribute less than others, not because beliefs shift or preferences are merely
+  heterogeneous.
+the_trick: 'Fischbacher and Gächter ran two linked experiments: a P-experiment that elicited each subject''s
+  full contribution schedule across all 21 possible levels of others'' contributions, and a repeated C-experiment
+  that tracked actual behavior and beliefs period by period. By evaluating each subject''s elicited schedule
+  at their own elicited belief, they produced a point prediction of contribution and showed that actual
+  behavior is a weighted average of that prediction and perfect conditional cooperation, with coefficients
+  summing to one.'
+counterfactual: Without simultaneously measuring individual contribution schedules, belief formation dynamics,
+  and heterogeneity, it is impossible to determine which mechanism drives the decline—any single-factor
+  explanation (pure learning, pure preference heterogeneity, pure belief drift) fails to account for the
+  observed contribution patterns.
 enabling_conditions:
-- Incentive-compatible elicitation of complete conditional contribution schedules across all 21 possible
-  average contribution levels of others
-- Simultaneous period-by-period belief elicitation in the repeated C-experiment under random matching
-- Counterbalancing of P-C and C-P order to rule out sequence effects
-- Classification of subjects into conditional cooperators, free riders, triangle contributors, and unclassifiable
-  types
+- Incentive-compatible strategy elicitation method (random draw determines payoff-relevant conditional
+  contribution)
+- Simultaneous measurement of preferences, beliefs, and realized contributions at the individual level
+- Repeated-play design with random matching to isolate dynamic effects from strategic repetition
+- Linear public good payoff structure with known marginal per capita return (0.4) enabling clean classification
+  of contribution types
 problem_structure:
-  objects: Individual contribution schedules mapping others' average contribution levels to own contributions;
-    period-by-period belief distributions over others' contributions; subject-type classifications (conditional
-    cooperator, free rider, triangle contributor, unclassifiable).
-  unknown: The relative causal weight of three forces—shape of contribution preferences, belief dynamics
-    over time, and heterogeneity in either dimension—in driving the observed temporal decline of cooperation.
-  constraints: Belief formation must satisfy a weighted-average structure (coefficients summing to approximately
-    one). Actual contributions must be expressible as a weighted average of predicted contribution and
-    belief. Random matching in the C-experiment prevents reputation effects. Sequence effects must be
-    controlled via counterbalancing.
-  objective: Identify and quantify the mechanism that fully mediates the temporal decline of contributions,
-    decomposing it into preference shape, belief dynamics, and heterogeneity components.
-  regime: Finite repeated public goods game (ten rounds), random matching, laboratory experimental setting
-    with approximately 55% conditional cooperators and 23% free riders among subjects.
-  invariants: The sum of belief-formation coefficients (belief t-1 and others' contribution t-1) is statistically
-    indistinguishable from one. The sum of predicted-contribution and belief coefficients in the contribution
-    regression is statistically indistinguishable from one. Cooperation resumes after a restart, ruling
-    out pure learning as the driver.
+  objects: Individual contribution schedules (functions mapping others' average contribution to own contribution),
+    belief vectors over time, and realized contribution levels in a repeated linear public goods game
+    with groups of four and 20-token endowments.
+  unknown: The relative causal weight of three mechanisms—individual conditional-cooperation preferences,
+    belief formation dynamics, and preference heterogeneity—in driving the observed decline of contributions
+    toward zero across repeated rounds.
+  constraints: Payoff function fixes private marginal return at 0.4 and social marginal return at 1.6
+    per token, making free riding the dominant strategy in standard game theory. Belief formation must
+    satisfy a weighted-average structure with coefficients summing to one. Contribution predictions must
+    be consistent with independently elicited schedules evaluated at independently elicited beliefs.
+  objective: Identify and quantify the mechanism that explains why contributions decline systematically
+    over time despite most subjects not being purely selfish, using individual-level data linking stated
+    preferences to realized behavior.
+  regime: Finite repeated-play regime (10 rounds, random matching, groups of four) with heterogeneous
+    subjects; no asymptotic or large-group limit assumed.
+  invariants: The sum of belief-formation coefficients equals one (stable weighted average). The sum of
+    coefficients on Predicted Contribution and Belief in the contribution regression equals approximately
+    one. The coefficient on Period becomes insignificant once beliefs and predicted contributions are
+    included, indicating no independent time trend.
 failed_attempts:
-- approach: Pure learning explanation—subjects learn the free-rider strategy over time
+- approach: Pure learning explanation (subjects gradually discover the free-rider strategy)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Cooperation resumed after a restart of the game, which is inconsistent with pure learning
-    because learned behavior would persist through a restart.
+  why_it_failed: Andreoni (1988) showed that cooperation resumed after a restart of the game, which is
+    inconsistent with subjects having learned a fixed free-riding strategy; if learning were the driver,
+    cooperation would not recover after a reset.
   span: s:003
-- approach: Andreoni (1995) qualitative interpretation of decline as frustrated attempts at kindness
+- approach: Other-regarding preferences alone (without linking to dynamic behavior)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The interpretation remained qualitative without a precise mechanism or a design that
-    simultaneously measured individual contribution preferences and beliefs, enabling point predictions
-    for each subject's behavior.
-  span: s:003
-- approach: General appeal to other-regarding preferences without quantifying their explanatory power
+  why_it_failed: Prior studies documented preference heterogeneity but could not connect it to the dynamic
+    process of belief updating and contribution decline because nobody had systematically measured individual
+    contribution schedules and then linked them to actual repeated-play behavior.
+  span: s:005
+- approach: Disentangling preferences, beliefs, and heterogeneity without simultaneous individual-level
+    measurement
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Several papers argued other-regarding preferences might explain contributions, but it
-    was unknown to what extent conditional cooperation and inter-individual differences in that regard
-    could actually account for the observed decline, leaving the three candidate forces confounded.
-  span: s:005
+  why_it_failed: Without measuring all three mechanisms—contribution preferences, belief formation, and
+    preference heterogeneity—simultaneously at the individual level, it was impossible to determine which
+    factor or combination actually caused cooperation to collapse, leaving the three explanations confounded.
+  span: s:041
 operator_interface:
   requires:
-  - A population exhibiting a time-varying aggregate outcome driven by at least two conflated latent factors
-    (e.g., preference shape and belief dynamics)
-  - An incentive-compatible elicitation mechanism capable of recovering each agent's complete conditional
-    response schedule over a discretized input domain
-  - A repeated-interaction setting with observable per-period beliefs and actions for regression-based
-    validation
+  - A population exhibiting a declining aggregate outcome over repeated interaction rounds
+  - An incentive-compatible mechanism to elicit each agent's complete conditional strategy schedule over
+    the full range of possible aggregate behaviors
+  - A repeated interaction setting with observable per-period aggregate outcomes and elicitable per-period
+    beliefs
   produces:
-  - A weighted-average identity (coefficients summing to ~1) decomposing observed aggregate behavior into
-    a preference-mediated prediction and a belief term
-  - Counterfactual simulations isolating which latent factor drives the observed dynamic trajectory
-  - A per-agent classification into behavioral types with quantified shares
+  - A decomposition of aggregate outcome dynamics into preference-driven and belief-driven components
+    with quantified relative weights
+  - A point prediction of each agent's behavior from their elicited schedule evaluated at their own elicited
+    belief
+  - A simulation framework showing how heterogeneous conditional strategies interact to drive aggregate
+    collapse
   conflicts_with:
-  - Settings where incentive-compatible elicitation of complete conditional schedules is infeasible (e.g.,
-    continuous or high-dimensional action spaces)
-  - Populations where a substantial fraction of agents cannot be classified into coherent behavioral types
-    (the unclassifiable ~10% degrade predictive power)
-  - Non-repeated or single-shot settings where belief dynamics cannot be observed or modeled
+  - Settings where the incentive-compatible strategy elicitation is not payoff-relevant or where strategic
+    misreporting dominates
+  - Populations where a substantial fraction of agents have unclassifiable or non-monotone strategy schedules
+  - Settings where belief formation is not well-approximated by a linear weighted average of prior belief
+    and last-period observation
 operator_card:
-  operator_class: unclassified_novel
-  proposed_operator_class: two_channel_latent_decomposition_via_elicitation
-  abstract_form: 'Elicit each agent''s complete conditional response function via an incentive-compatible
-    strategy method, evaluate it at each agent''s own elicited belief to form a predicted action, then
-    regress observed actions on the predicted action and the belief to obtain a convex-combination identity
-    whose coefficients sum to unity, enabling counterfactual simulation that isolates which latent channel
-    drives aggregate dynamics.
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'Decompose a declining aggregate outcome into two independently measured drivers—agent-specific
+    conditional strategy schedules and time-varying beliefs about others'' behavior—by eliciting each
+    agent''s complete strategy function over the full input domain, evaluating it at the agent''s own
+    belief to produce a point prediction, and regressing observed behavior on both the prediction and
+    the belief to attribute the decline.
 
     '
-  before_state: 'A population of agents interacting repeatedly, producing an aggregate outcome that declines
-    (or changes) over time. Two or more latent factors—each agent''s conditional preference schedule and
-    each agent''s evolving beliefs about others—contribute to the observed trajectory but are conflated
-    in raw data.
+  before_state: 'A population of agents interacting repeatedly, exhibiting a systematic decline in aggregate
+    cooperative output over time, with multiple competing hypotheses (learning, preference heterogeneity,
+    belief updating) that are individually plausible but jointly untestable because the three candidate
+    mechanisms are confounded in observed behavior alone.
 
     '
-  obstacle: 'The aggregate dynamic (e.g., monotone decline) is consistent with multiple distinct causal
-    mechanisms (preference shape, belief drift, or heterogeneity in either), and no single observational
-    regression can disentangle them because the latent factors are correlated and jointly determined.
+  obstacle: 'The aggregate outcome trajectory is a superposition of at least three latent processes—individual
+    conditional preferences, belief formation dynamics, and their interaction—making it impossible to
+    attribute the decline to any single mechanism from observed behavior alone; prior approaches could
+    measure at most one of these at a time.
 
     '
-  transformation: '(1) Elicit each agent''s complete conditional response schedule over a discretized
-    domain of others'' behavior via an incentive-compatible one-shot mechanism. (2) Evaluate each agent''s
-    schedule at their own period-specific belief to produce a predicted action. (3) Regress observed actions
-    on predicted action and belief; verify that the two coefficients sum to approximately 1 (convex-combination
-    identity). (4) Simulate counterfactual trajectories by varying one latent channel while holding the
-    other fixed at its estimated distribution.
+  transformation: '(1) Elicit each agent''s complete conditional strategy function s_i: R_{-i} -> R_i
+    over the full domain of possible aggregate behaviors via an incentive-compatible mechanism where a
+    random draw determines which conditional action is payoff-relevant. (2) Elicit each agent''s belief
+    b_i(t) about others'' aggregate behavior each period. (3) Compute Predicted_i(t) = s_i(b_i(t)) by
+    evaluating the elicited schedule at the elicited belief. (4) Regress actual behavior on Predicted
+    and Belief; if their coefficients sum to approximately 1 and Period becomes insignificant, the decline
+    is fully mediated through the two measured channels. (5) Model belief formation as a weighted average
+    of prior belief and last-period observation, with coefficients summing to 1, confirming a stable updating
+    process.
 
     '
-  invariant_exploited: 'The convex-combination constraint (coefficients on predicted action and belief
-    sum to ~1) acts as an over-identification restriction: it reduces the free parameters in the behavioral
-    model by one degree of freedom, enabling a statistical test (F-test on the sum) that validates the
-    decomposition and sharply constrains counterfactual simulations.
+  invariant_exploited: 'The coefficient-sum-to-one identity: both the belief formation process (coefficients
+    on prior belief and observation sum to 1) and the contribution prediction (coefficients on Predicted
+    Contribution and Belief sum to 1) reflect a convex-combination structure, meaning the system preserves
+    a weighted-average invariant at each step, allowing the two channels to be cleanly separated without
+    residual confounding.
 
     '
-  cost_paid: 'Requires a two-part experimental design (one-shot elicitation + repeated interaction), doubling
-    the experimental burden relative to a standard repeated game. The elicitation step assumes agents
-    can meaningfully report conditional responses over a discretized grid; in high-dimensional or continuous
-    strategy spaces the grid becomes intractable. Approximately 10% of agents remain unclassifiable, weakening
-    the predictive identity for those individuals.
+  cost_paid: 'The incentive-compatible strategy elicitation requires each agent to report a complete function
+    (21 conditional values) rather than a single action, imposing a higher cognitive and experimental
+    cost; approximately 10 percent of agents yield unclassifiable schedules, introducing noise; the P-experiment
+    systematically understates the degree of conditional behavior observed in the actual repeated interaction,
+    requiring post-hoc correction by excluding confused subjects.
 
     '
   preconditions:
-  - Agents' conditional response schedules are elicitable over a manageable discretized domain of others'
-    aggregate behavior
-  - Beliefs about others' behavior are elicitable each period and are meaningfully formed (not noise)
-  - The interaction is repeated enough times for belief dynamics to be observable
-  - A substantial majority of agents fall into classifiable behavioral types (the method degrades when
-    the unclassifiable fraction is large)
+  - Each agent's conditional strategy can be elicited as a function over the full range of possible aggregate
+    behaviors via an incentive-compatible mechanism
+  - Beliefs about others' behavior are elicitable each period with sufficient accuracy
+  - The interaction is repeated with enough rounds to observe the declining trajectory
+  - The population is heterogeneous enough that at least some agents are conditional on others' behavior
+    (not purely selfish or purely unconditional)
   failure_modes:
-  - When the unclassifiable fraction is large, the coefficient on predicted action drops substantially
-    and the convex-combination identity weakens
-  - When beliefs are uninformative (e.g., random matching with no feedback), the belief channel carries
-    no signal and the decomposition collapses to a single-channel model
-  - When the strategy space is too high-dimensional for complete schedule elicitation, the predicted-action
-    channel cannot be constructed
-  - Counterfactual simulations rely on the estimated belief-updating process being correctly specified;
-    misspecification propagates into incorrect attribution of the dynamic driver
+  - If a large fraction of agents have non-monotone or unclassifiable strategy schedules, the point prediction
+    s_i(b_i) becomes noisy and the regression loses power
+  - If belief formation is nonlinear or involves higher-order lag structure, the linear weighted-average
+    model mis-specifies the updating process
+  - If the incentive-compatible elicitation mechanism itself alters behavior (e.g., by making conditional
+    strategies salient), the P-experiment schedule may not reflect true preferences in the C-experiment
+  - If the interaction structure changes (e.g., fixed matching instead of random), strategic repetition
+    effects confound the belief-updating channel
 sources:
 - id: W3123807625
   title: Social Preferences, Beliefs, and the Dynamics of Free Riding in Public Goods Experiments
@@ -154,29 +164,29 @@ sources:
 solves:
 - P-social-preferences-beliefs-and-the-dynamics-of-free-ridi
 uses:
-- incentive-compatible-strategy-method
-- two-stage-belief-then-action-regression
-- counterfactual-simulation-decomposition
+- incentive-compatible-strategy-elicitation
+- weighted-average-belief-updating
+- schedule-evaluation-at-belief
 breaks_obstacle:
-- multi-cause-decline-attribution-ambiguity
-- stated-preference-revealed-behavior-gap
+- confounded-dynamics-attribution
+- unobservable-preference-heterogeneity
 depends_on: []
-combines_with:
-- ARXIV-2411.03026
+combines_with: []
 provenance:
+  memory_snapshot_sha: 01156c06917e
   domain_engineer:
     role: eng-03
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 54.13
+    exec_on: eng-03
+    box: BoxA
+    port: '19003'
+    tok_s: 59.76
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-15
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
+    exec_on: eng-16
     box: BoxE
   intake_triage:
     role: eng-11
@@ -184,75 +194,85 @@ provenance:
     box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
+    exec_on: eng-17
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** The decline of cooperation in public goods games is driven by individual preferences for *imperfect* conditional cooperation—most people want to contribute less than others—rather than by changing beliefs over time or by heterogeneity in preferences alone [s:001].
-- **The Trick:** Elicit each subject's complete conditional contribution schedule in a one-shot "P-experiment," then evaluate that schedule at each subject's own elicited belief about others' contributions in each period of a repeated "C-experiment" to generate a point prediction for every individual's contribution, and show that actual contributions track a weighted average of this prediction and the belief itself [s:014][s:040].
-- **Counterfactual:** If people were unconditionally cooperative or held unconditional beliefs, contributions would not decline at all; the decline requires both beliefs and contributions to be conditional on others' behavior [s:042].
+- **One-Sentence Insight:** The decline of voluntary cooperation in public goods experiments is driven by individual preferences for imperfect conditional cooperation—many people's desire to contribute less than others—rather than by changing beliefs over time or by heterogeneity in preferences alone, so universal free riding eventually emerges despite most people not being selfish [s:001].
+- **The Trick:** Fischbacher and Gächter designed a two-part experiment that separately elicits each subject's contribution *schedule* (how much they would contribute at every possible level of others' contributions) via an incentive-compatible "P-experiment," then observes actual behavior in a repeated "C-experiment," and links the two by evaluating each subject's elicited schedule at their own elicited beliefs to produce a point prediction of their contribution [s:012][s:014].
+- **Counterfactual:** If people were purely selfish rational actors, contributions would start at zero and never decline; if people were purely unconditional cooperators, contributions would stay high forever; the observed decline requires that both beliefs and contributions are conditional on others' behavior [s:042].
 
 ## 1. What Was the Problem?
 
-Voluntary contributions to public goods reliably decline over time in experimental and real-world settings, even though many people contribute more than pure self-interest predicts [s:003]. The puzzle is that most people are *not* selfish—roughly 55 percent are conditional cooperators who match others' contributions—yet universal free riding eventually emerges [s:007][s:001]. The core question is whether this collapse is driven by (a) the *shape* of people's contribution preferences, (b) the way beliefs about others' contributions evolve over time, or (c) heterogeneity in either dimension [s:041]. Without disentangling these three forces, the mechanism behind the decline remains opaque.
+Voluntary contributions to public goods decline over time in both experimental and real-world settings, yet many people contribute more than pure self-interest predicts [s:001][s:003]. The puzzle is that cooperation is fragile: free riding increases across repeated play in numerous experiments spanning various parameters and participant pools [s:003][s:004]. Standard game theory predicts complete free riding (zero contributions) because contributing a token yields a private marginal return of only 0.4 while the social marginal benefit is 1.6, making free riding the dominant strategy [s:009]. Yet real people do contribute substantial amounts initially. The core question is: what drives the *dynamics*—the systematic decline from high initial cooperation toward universal free riding? [s:001][s:003].
+
+The experimental design used a standard linear public good game with groups of four, each endowed with 20 tokens, and a payoff function where each token contributed yields 0.4 to the contributor and 1.6 to each of the other three members [s:009]. The C-experiment consisted of ten rounds under random matching to minimize strategic repetition effects [s:010]. Contributions and beliefs declined in six out of six sessions, contributions were lower than beliefs in almost all instances, and mean contributions and beliefs were highly significantly positively correlated (Spearman rank correlation, p<0.007) [s:020].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-The obvious candidate explanation—learning the free-rider strategy—was ruled out because cooperation resumed after a restart, which is inconsistent with pure learning [s:003]. Andreoni (1995) interpreted the decline as "frustrated attempts at kindness, rather than learning the free-riding incentives," but this remained a qualitative interpretation without a precise mechanism [s:003]. Several papers argued that other-regarding preferences might explain non-confusion-driven contributions, but it was unknown *to what extent* conditional cooperation and inter-individual differences in that regard could actually explain the decline [s:005]. The bottleneck was the lack of a design that simultaneously measured individual contribution preferences and beliefs, enabling point predictions for each subject's behavior in the repeated game [s:007].
+Several competing explanations existed but none fully accounted for the decline. A pure learning argument—that people gradually discover the free-rider strategy—was inconsistent with Andreoni (1988), who showed cooperation resumed after a restart [s:003]. Andreoni (1995) later interpreted the decline as "frustrated attempts at kindness, rather than learning the free-riding incentives" [s:003]. Other-regarding preferences were proposed as an alternative, but the critical gap was that nobody had systematically measured *individual* contribution preferences and then linked them to actual dynamic behavior in a repeated setting [s:005][s:007].
+
+The real bottleneck was the inability to disentangle three distinct mechanisms: (1) what people's *preferences* are (how much they would contribute given others' contributions), (2) how people *form and update beliefs* about others' contributions over time, and (3) whether *heterogeneity* in preferences or beliefs drives the decline [s:041]. Without measuring all three simultaneously at the individual level, it was impossible to determine which factor—or combination—actually caused cooperation to collapse [s:007][s:041]. Prior studies documented preference heterogeneity but could not connect it to the dynamic process of belief updating and contribution decline [s:005].
 
 ## 3. What Solution Worked
 
-The authors designed a two-part experiment: a one-shot "P-experiment" that elicits each subject's complete conditional contribution schedule (how much they would contribute for each of 21 possible average contribution levels of others), and a ten-round repeated "C-experiment" under random matching [s:010][s:012]. By evaluating each subject's elicited schedule at their own elicited belief in each period, the authors generate a "predicted contribution" for every individual in every period [s:014]. Regression analysis then shows that actual contributions are a weighted average of predicted contribution and belief, with the sum of coefficients not significantly different from 1 [s:040]. Simulations based on these two-stage processes (belief formation then contribution) demonstrate that the decline is driven by imperfect conditional cooperation—people's desire to contribute less than others—rather than by belief dynamics or preference heterogeneity alone [s:001][s:041].
+The solution combined three elements. First, an incentive-compatible **P-experiment** elicited each subject's complete contribution schedule: for each of the 21 possible average contribution levels of other group members (0 to 20), subjects stated how much they would contribute [s:012]. This revealed that 55 percent were conditional cooperators, 23 percent were free riders, 12 percent were "triangle contributors," and 10 percent were unclassifiable [s:007]. Second, subjects' **beliefs** about others' contributions were elicited each period in the C-experiment, with a small financial incentive for accuracy [s:014][s:015]. Third, econometric models showed that beliefs form as a weighted average of prior beliefs and observed contributions: Belief(t) = 0.569 × Belief(t−1) + 0.415 × Others' contribution(t−1), with the sum of coefficients insignificantly different from 1 (F(1,5) = 0.41, p=0.549) [s:031][s:032].
+
+The key econometric finding was that contributions depend on both "Predicted Contribution" (the elicited schedule evaluated at the subject's own belief) and "Belief" itself, with coefficients summing to approximately 1 (e.g., 0.998 in regression 4a, F(1,5) = 0.08, p=0.7863) [s:040]. This means subjects behave as a weighted average of their own elicited preference and perfect conditional cooperation (matching their belief exactly) [s:040].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Elicit complete contribution schedules.** Each subject states their contribution for all 21 possible average contribution levels of others (0–20 tokens), in an incentive-compatible one-shot design [s:012]. This classifies subjects into types: ~55% conditional cooperators, ~23% free riders, ~12% triangle contributors, ~10% unclassifiable [s:007].
-2. **Run a ten-round repeated public goods game** with random matching, eliciting beliefs about others' contributions each period [s:010][s:014].
-3. **Model belief formation.** Beliefs in period *t* are a weighted average of the belief in period *t−1* (coefficient 0.569) and observed others' contributions in period *t−1* (coefficient 0.415), with the sum insignificantly different from 1 [s:031][s:032].
-4. **Regress actual contributions on predicted contribution and belief.** Both matter significantly; the "Period" variable becomes insignificant once these two are included, meaning the decline is fully mediated by beliefs and preferences [s:037][s:038].
-5. **Exclude unclassifiable subjects.** The coefficient on predicted contribution rises substantially (from 0.242 to 0.443), and the sum of predicted-contribution and belief coefficients equals 0.998, not significantly different from 1 [s:038][s:040].
-6. **Simulate counterfactuals.** Using the estimated belief-formation process and elicited schedules, simulations show that imperfect conditional cooperation (contributing less than others) drives the decline, not belief drift or heterogeneity [s:001][s:042].
+1. **Elicit contribution schedules** via the P-experiment: each subject states their contribution for all 21 possible average contribution levels of others, in an incentive-compatible way where a random draw determines which conditional contribution is payoff-relevant [s:012][s:013].
+2. **Classify subjects** by their schedule shape: free riders (slope 0, mean 0), conditional cooperators (slope ~1, mean ~10), triangle contributors, and unclassifiable types [s:007][s:022].
+3. **Run the repeated C-experiment** (10 rounds, random matching) and elicit beliefs about others' contributions each period [s:010][s:014].
+4. **Model belief formation** as a weighted average of prior belief and last-period observation: Belief(t) = 0.569 × Belief(t−1) + 0.415 × Others' contribution(t−1), with coefficients summing to 1 [s:031][s:032].
+5. **Predict individual contributions** by evaluating each subject's P-experiment schedule at their own elicited belief in each C-experiment period [s:014].
+6. **Regress actual contributions** on Predicted Contribution and Belief: both matter significantly, Period becomes insignificant when these are included, proving the decline is driven by beliefs and preferences, not time per se [s:037][s:038].
+7. **Simulate** the two-stage process (belief formation → contribution) to show that imperfect conditional cooperation—where most people want to contribute less than others—drives the decline to universal free riding [s:001][s:041][s:042].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-Consider a simplified two-player version of the belief-contribution identity from Model 4a. The paper finds that actual contribution $C_i$ is a weighted average of predicted contribution $P_i$ (the subject's elicited schedule evaluated at their belief) and belief $B_i$, with coefficients summing to approximately 1 [s:040]. Specifically, Model 4a gives $C_i = 0.614 \cdot P_i + 0.376 \cdot B_i$ (rounded from the reported 0.614 and 0.376 in Table 2, column 4c) [s:036]. For a toy player whose elicited schedule predicts $P_i = 8$ tokens and whose belief is $B_i = 10$ tokens, the predicted actual contribution is $0.614 \times 8 + 0.376 \times 10 = 4.912 + 3.76 = 8.672$ [d:toy_check]. This lies between the predicted contribution (8) and perfect conditional cooperation (10), consistent with the paper's finding that subjects behave as if they are *more* conditionally cooperative than their elicited schedule alone predicts [s:040].
+Consider a simplified belief-formation model from Table 1, Model 3: Belief(t) = 0.569 × Belief(t−1) + 0.415 × Others' contribution(t−1) [s:032]. Suppose in period 1, a subject believes others will contribute 12 tokens, and others actually contribute 12 tokens. In period 2, the subject's updated belief becomes 0.569 × 12 + 0.415 × 12 = 0.984 × 12 = 11.808. If others then contribute 10, the period-3 belief is 0.569 × 11.808 + 0.415 × 10 = 6.719 + 4.150 = 10.869. Now suppose a conditional cooperator's schedule says they contribute exactly what others contribute on average, so their predicted contribution equals their belief. If they also weight perfect conditional cooperation equally, their actual contribution is approximately (Predicted + Belief)/2 = Belief. The contribution thus tracks the declining belief, which itself declines because each period's belief is a weighted average that includes the (lower) observed contribution from the prior period [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Coefficients from Table 2, Model 4c (rounded) [s:036]
-coef_predicted = 0.614
-coef_belief    = 0.376
+# Belief formation model from Table 1, Model 3 [s:032]
+beta_belief = 0.569   # coefficient on Belief(t-1)
+beta_obs    = 0.415   # coefficient on Others' contribution(t-1)
 
-# Toy player: predicted contribution and belief
-P_i = 8.0   # elicited schedule evaluated at belief
-B_i = 10.0  # belief about others' average contribution
+# Verify coefficients sum to ~1 (F-test p=0.549, insignificantly different from 1) [s:031]
+assert abs(beta_belief + beta_obs - 1.0) < 0.02, "Coefficients should sum to ~1"
 
-# Weighted-average contribution identity
-C_i = coef_predicted * P_i + coef_belief * B_i
+# Simulate deterministic belief trajectory given declining contributions
+beliefs = [12.0]  # period 1 belief
+contributions = [12.0]  # period 1 actual contribution
 
-# Verify the identity
-assert abs(C_i - 8.672) < 0.01, f"Expected ~8.672, got {C_i}"
+for t in range(2, 6):
+    b = beta_belief * beliefs[-1] + beta_obs * contributions[-1]
+    beliefs.append(b)
+    # Assume conditional cooperator contributes = belief (perfect CC)
+    contributions.append(b)
 
-# Verify coefficients sum to ~1 (paper: 0.998, p=0.7863) [s:040]
-assert abs((coef_predicted + coef_belief) - 0.990) < 0.02, "Coefficients should sum to ~1"
+# Beliefs should decline monotonically if contributions decline
+for i in range(1, len(beliefs)):
+    assert beliefs[i] <= beliefs[i-1], "Beliefs must decline monotonically"
 
-# Verify C_i lies between P_i and B_i (intermediate conditional cooperation) [s:040]
-assert min(P_i, B_i) <= C_i <= max(P_i, B_i), "C_i must be between P_i and B_i"
-
-print(f"Predicted contribution: {C_i:.3f}")
-print("All checks passed.")
+# Verify period-2 belief: 0.569*12 + 0.415*12 = 11.808
+assert abs(beliefs[1] - 11.808) < 0.001, f"Expected 11.808, got {beliefs[1]}"
 ```
 
 ## 6. Verification & Where It Breaks
 
-The key verification is that the sum of the predicted-contribution and belief coefficients is statistically indistinguishable from 1 (F(1,5) = 0.08, p = 0.7863 in Model 4a) [s:040], confirming the weighted-average structure. The belief-formation model also satisfies a similar constraint: the sum of the belief(t−1) and others'-contribution(t−1) coefficients is insignificantly different from 1 (F(1,5) = 0.41, p = 0.549) [s:031]. The design controls for sequence effects by counterbalancing P-C and C-P orders, finding no significant differences (Mann-Whitney tests, p > 0.21) [s:024]. However, the approach breaks down for the ~10% of subjects who cannot be classified into a clear type [s:038], and the coefficient on predicted contribution is surprisingly low (0.242) when these subjects are included, suggesting the P-experiment understates the extent of conditional cooperation that occurs in the C-experiment [s:008][s:038]. The simulation-based explanation of the decline relies on counterfactual assumptions about belief updating and cannot be directly tested against alternative mechanisms outside the experimental setting [s:042].
+The model's explanatory power is verified by several checks. First, the coefficient on "Period" in the contribution regression drops from −0.639 (Model 1, significant) to −0.060 (Model 2, insignificant) once Predicted Contribution and Belief are included, confirming that the decline is fully mediated through beliefs and preferences rather than an independent time trend [s:036][s:038]. Second, the sum of coefficients on Predicted Contribution and Belief equals 0.998 (F(1,5) = 0.08, p=0.7863), consistent with subjects behaving as a weighted average of their own schedule and perfect conditional cooperation [s:040]. Third, the belief formation model's coefficients sum to 1 (F(1,5) = 0.41, p=0.549), confirming a stable weighted-average updating process [s:031].
+
+The model breaks down or faces limitations in several ways. The coefficient on Predicted Contribution is surprisingly low (0.242 in Model 2, rising to 0.443 only after excluding "confused" subjects), suggesting the P-experiment understates the extent of conditional cooperation that occurs in the C-experiment [s:036][s:038][s:008]. The 10 percent of unclassifiable subjects introduce noise [s:007]. The simulation-based approach cannot fully separate all mechanisms—preferences, beliefs, and heterogeneity interact in ways that are difficult to disentangle with counterfactuals alone [s:041][s:042]. Finally, the Arellano-Bond dynamic panel estimation produced inconsistent estimates due to significant second-order correlation in residuals (p<0.05), and its simulations could not explain the data patterns at all [s:030].
