@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:53 UTC] `PMC-5517107` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale data compilation and material-flow accounting exercise, not a solved problem, discovered mechanism, or novel meth
 - [2026-12-09 01:54 UTC] `PMC-2837382` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:55 UTC] `W2035503922` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("REVIEW" in header, s:001) tracing the evolution of conceptual models of coastal eutrophication across two
 - [2026-12-09 01:57 UTC] `PMC-5893591` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.34', 'ungrounded_number_in_claim:0.17'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 02:01 UTC] `W1986580580` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:02 UTC] `PMC-6820795` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:02 UTC] `W3080319602` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:03 UTC] `PMC-10322705` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)

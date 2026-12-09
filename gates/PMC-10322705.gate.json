@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10322705",
+  "md_path": "streams/earth-climate/solved/2023-safe-and-just-earth-system-boundaries-pmc-10322705.md",
+  "md_sha256": "85a990755d15daf1d008c35aabb5d686cdf2f34fb6d1a50221ffcf6dfe842410",
+  "source_sha256": "5ff26c546a694ec024762d71839f3f4ec7d9e973b1bba111c9009e9aa439a755",
+  "canonical_title": "Safe and just Earth system boundaries",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:03:57.312373+00:00"
+}
