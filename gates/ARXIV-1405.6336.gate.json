@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1405.6336",
+  "md_path": "streams/earth-climate/solved/2011-the-origins-and-concentrations-of-water-carbon-nitrogen-and-noble-ga-arxiv-1405.6336.md",
+  "md_sha256": "d76da69075d33277ea6a04728fa8d89a6aea236e24e8c145c3f78512295869cf",
+  "source_sha256": "d1d88c7a24f56268b5bd0ee94f5e53ec8df79271e8c8e354250e987e12e3a51c",
+  "canonical_title": "The origins and concentrations of water, carbon, nitrogen and noble gases on Earth",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:43:41.972280+00:00"
+}
