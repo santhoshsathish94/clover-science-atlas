@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-1810.03961",
   "md_path": "streams/engineering/solved/2019-intelligent-reflecting-surface-enhanced-wireless-network-via-joint-a-arxiv-1810.03961.md",
-  "md_sha256": "158cf00b4deb7e152d36f766492873d20602d78021e804f900a96292f6b6a13b",
+  "md_sha256": "a80ca2f6c975294f04784e8b3f0f004f26f588f7c4b0240234863019e0358517",
   "source_sha256": "2fdf06d4de68c724358837b15cae3f87db3d917e9eea3cab077e661be21db89c",
   "canonical_title": "Intelligent Reflecting Surface Enhanced Wireless Network via Joint Active and Passive Beamforming",
   "canonical_year": 2019,
-  "epistemic_status": "theoretical",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:43:03.587451+00:00"
+  "verified_at": "2026-12-09T04:35:08.021714+00:00"
 }
