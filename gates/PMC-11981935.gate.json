@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11981935",
+  "md_path": "streams/neuroscience/solved/2025-inhibitory-specificity-from-a-connectomic-census-of-mouse-visual-cor-pmc-11981935.md",
+  "md_sha256": "8ee9e7be0917b4e8fb7ebcea4389cd669c5e5fcb8a8cd23ccbd85e5b0683041d",
+  "source_sha256": "9b58266f0ce91696b485e286b83a49df916d92cb75e73dc2975a6169d9049e74",
+  "canonical_title": "Inhibitory specificity from a connectomic census of mouse visual cortex",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:47:36.890924+00:00"
+}
