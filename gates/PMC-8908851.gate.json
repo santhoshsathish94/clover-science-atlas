@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8908851",
+  "md_path": "streams/medicine/solved/2022-oral-nirmatrelvir-for-high-risk-nonhospitalized-adults-with-covid-19-pmc-8908851.md",
+  "md_sha256": "e7dd807bd0a494a5980f4ff364e8ab27563d712cdaf60d2402d57e470a61f4d1",
+  "source_sha256": "e1df2845552216a7c863a31f2296a8c54fb53ca59ec79d52c86953686094251c",
+  "canonical_title": "Oral Nirmatrelvir for High-Risk, Nonhospitalized Adults with Covid-19",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:37:01.841760+00:00"
+}
