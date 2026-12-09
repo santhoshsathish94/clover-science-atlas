@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4985288",
+  "md_path": "streams/medicine/solved/2016-liraglutide-and-cardiovascular-outcomes-in-type-2-diabetes-pmc-4985288.md",
+  "md_sha256": "77c16dc3d567ca20a70b76cb6ad7b038f2dbe01fce44970076cf16de4eca614e",
+  "source_sha256": "714013fa266309b74db2ab8848c0d8e4a7436e3e183ad3c9b94ec23a39276054",
+  "canonical_title": "Liraglutide and Cardiovascular Outcomes in Type 2 Diabetes",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:33:54.411878+00:00"
+}
