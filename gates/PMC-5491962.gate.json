@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5491962",
+  "md_path": "streams/engineering/solved/2015-reversible-photo-induced-trap-formation-in-mixed-halide-hybrid-perov-pmc-5491962.md",
+  "md_sha256": "a34a49ab87fef54daa0480665ea5bfc8668e82ea03c3fcb78520e68805fcf44e",
+  "source_sha256": "8aaa00b94387577c3edcde13a7bfcdd97074cc97db7b62943ffe500b2f2f36ff",
+  "canonical_title": "Reversible photo-induced trap formation in mixed-halide hybrid perovskites for photovoltaics",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:51:59.602499+00:00"
+}
