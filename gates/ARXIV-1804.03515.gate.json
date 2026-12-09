@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1804.03515",
   "md_path": "streams/mathematics/solved/2019-hyperparameters-and-tuning-strategies-for-random-forest-arxiv-1804.03515.md",
-  "md_sha256": "c3a7fd440929b8b1ab0157b6596a8260d0c722f3029331ad85bee953b3a498b6",
+  "md_sha256": "68db5005f4a7029960f39302c9cc2f7c47f5d281bf7dbab864537032c1c17742",
   "source_sha256": "1e178e9de19d784c1dbab98a047915dcc41ca6d8961cd0491c7ae397fbc21544",
   "canonical_title": "Hyperparameters and tuning strategies for random forest",
   "canonical_year": 2019,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:11:42.457978+00:00"
+  "verified_at": "2026-12-09T06:03:57.620058+00:00"
 }
