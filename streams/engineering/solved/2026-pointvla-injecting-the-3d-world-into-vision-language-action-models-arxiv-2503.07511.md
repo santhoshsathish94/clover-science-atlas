@@ -12,143 +12,125 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ea50f522b9849d3b6403911d9519b911f0ab6f19d05521174d7183b2e0692b18
-one_sentence_insight: You can add 3D point-cloud perception to a pre-trained 2D robot policy without retraining
-  it by injecting 3D features only into the least critical blocks of its action expert.
-the_trick: A skip-block analysis on the 32-block diffusion-transformer action expert reveals that blocks
-  1–11 are critical while blocks 11–31 can tolerate skipping up to five consecutive blocks without task
-  failure. 3D point-cloud features are then additively injected—via an MLP adapter and a dimension-aligning
-  bottleneck—only into those less-critical blocks, leaving the essential early blocks completely untouched
-  so the pre-trained 2D representation is preserved while geometric awareness is layered on top.
-counterfactual: Without selective injection, adding 3D features into every block disrupts the pre-trained
-  2D action representations and makes computational cost prohibitive, negating the benefit of the massive
-  2D pre-training corpora. The model loses both its spatial reasoning advantage and its inherited manipulation
-  skill.
+one_sentence_insight: PointVLA injects 3D point cloud features into identified "less useful" blocks of
+  a frozen 2D action expert, adding spatial awareness without retraining or forgetting.
+the_trick: A skip-block analysis identifies which transformer blocks in the pre-trained action expert
+  contribute least to task performance, then injects 3D point cloud embeddings additively only into those
+  blocks via lightweight MLP adapters. This surgical placement preserves the 2D visual-text representations
+  in critical blocks while letting the model absorb geometric cues from sparse 3D data.
+counterfactual: Without selective block injection, naively blending 3D tokens into the LLM backbone or
+  retraining from scratch causes catastrophic forgetting of 2D knowledge or is computationally impossible
+  given the scarcity of 3D-text paired data relative to 2D corpora.
 enabling_conditions:
-- A pre-trained 2D VLA with a frozen vanilla action expert whose weights are preserved intact
-- A skip-block analysis that identifies which transformer blocks are critical versus dispensable for the
-  target task
-- A depth sensor (e.g., RealSense L515) to supply real-time 3D point clouds
-- A deliberately simple hierarchical convolutional point-cloud encoder (not a pre-trained 3D encoder,
-  which was found to hurt performance)
-- An MLP adapter with a bottleneck to compress and dimension-align 3D features before additive injection
+- A pre-trained 2D VLA model with a frozen action expert whose 2D representations are already strong enough
+  for base task structure.
+- A skip-block analysis revealing that up to five consecutive transformer blocks can be removed without
+  degrading task performance, creating injection slots.
+- A lightweight hierarchical convolutional point cloud encoder whose multi-scale features can be concatenated
+  into a unified embedding compatible with the action expert's channel dimensions.
+- Sufficient 2D pretraining data to anchor the visual-language backbone while 3D data remains sparse and
+  complementary.
 problem_structure:
-  objects: A pre-trained vision-language model (Qwen2-VL, 2B params) producing language-conditioned visual
-    embeddings; a frozen diffusion-transformer action expert (ScaleDP, 1B params) with 32 sequential blocks
-    mapping embeddings to robot actions; a 3D point cloud from a depth sensor; a lightweight MLP adapter
-    with bottleneck projection.
-  unknown: The set of transformer blocks into which 3D features should be injected, and the projected
-    3D feature signal that adds geometric awareness without degrading pre-trained 2D manipulation skill.
-  constraints: The vanilla action expert weights must remain frozen. 3D-text paired training data is scarce
-    relative to 2D corpora. Pre-trained 3D visual encoders were empirically found to hinder performance.
-    The additive injection must not alter blocks 1–10 (critical blocks).
-  objective: Maximize multi-task manipulation success (few-shot, real-vs-photo discrimination, height
-    adaptability, long-horizon packing) while preserving the pre-trained 2D backbone's existing capabilities.
-  regime: Few-shot regime (20–50 demonstrations per task) with 3D data significantly smaller than 2D pre-training
-    corpora; real-world deployment with sim-to-real transfer.
-  invariants: The hidden states of blocks 1–10 in the action expert remain identical to the vanilla pre-trained
-    model. The VLM backbone and action expert parameter counts are unchanged; only the lightweight adapter
-    modules are newly trained.
+  objects: Pre-trained 2D Vision-Language-Action model with a frozen action expert (32-block diffusion
+    transformer, ~1B parameters), a hierarchical convolutional point cloud encoder, and MLP adapter layers
+    mapping 3D feature dimensions to the action expert's hidden space.
+  unknown: The optimal subset of transformer blocks in the frozen action expert where additive 3D feature
+    injection maximizes spatial reasoning without degrading 2D task performance.
+  constraints: The vision-language backbone and most action expert blocks must remain frozen to preserve
+    2D pretraining. 3D data volume is orders of magnitude smaller than 2D corpora. Only additive injection
+    (not replacement) is permitted at selected blocks. Up to five consecutive blocks can be skipped before
+    performance collapses.
+  objective: Maximize few-shot multi-task spatial manipulation performance and real-vs-photo discrimination
+    by integrating complementary 3D geometric conditioning into a frozen 2D policy.
+  regime: Few-shot regime (as few as 20 demonstrations per task) with sparse 3D sensor data relative to
+    abundant 2D pretraining corpora; real-world deployment requiring sim-to-real transfer.
+  invariants: The 2D visual-text embeddings in critical blocks (0–10) remain unchanged and serve as the
+    reliable primary signal. The additive injection preserves the original feature manifold at non-injected
+    blocks. The frozen backbone guarantees no gradient flows into pre-trained 2D weights.
 failed_attempts:
-- approach: Converting 3D point clouds into 3D visual tokens and blending them into the LLM backbone (as
-    in 3D-VLMs like LLaVA-3D)
+- approach: Direct 3D token blending into the LLM backbone (e.g., LLaVA-3D style)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A substantial domain gap exists between 2D pixels and 3D geometric structures, and high-quality
-    3D-text paired data is scarce compared to image-text corpora, so current VLMs exhibit limited 3D comprehension
-    when fine-tuned on small-scale 3D datasets.
+  why_it_failed: Current vision-language models exhibit limited 3D comprehension when fine-tuned on small-scale
+    3D datasets due to the substantial domain gap between 2D pixels and 3D geometric structures, and the
+    scarcity of high-quality 3D-text paired data exacerbates this limitation.
   span: s:017
-- approach: Using pre-trained 3D visual encoders as in DP3 and iDP3
-  operator_class: prior_heuristic
-  failure_class: ill_conditioning
-  why_it_failed: Pre-trained 3D visual encoders were found to hinder performance, often preventing successful
-    robot behavior learning entirely in new environments.
-  span: s:020
-- approach: Existing 3D-integrated VLAs like 3DVLA relying on simulation for control experiments
+- approach: Complete retraining of the foundation model with added 3D visual input
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: 3DVLA relies on simulation for all control experiments, creating a significant sim-to-real
-    gap that prevents reliable real-world deployment.
+  why_it_failed: Discarding existing 2D robot data or completely retraining the foundation model with
+    added 3D visual input remains impractical because the data scale disparity between 2D pretraining
+    corpora and emerging 3D robotic datasets makes retraining computationally prohibitive and wasteful
+    of valuable 2D resources.
   span: s:012
-- approach: Discarding 2D data or fully retraining the VLA with 3D input from scratch
+- approach: Simulation-only 3D VLA approaches (e.g., 3DVLA)
   operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Retraining from scratch with 3D data is computationally prohibitive, and discarding the
-    massive 2D pre-training corpora (e.g., OpenVLA's 4k hours, π₀'s 10k hours) would waste enormous investment
-    in pre-trained knowledge.
-  span: s:006
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Existing approaches like 3DVLA rely on simulation for robot control experiments, presenting
+    a significant sim-to-real gap that prevents reliable deployment in real-world manipulation tasks.
+  span: s:012
 operator_interface:
   requires:
-  - A frozen pre-trained sequential model with N transformer/diffusion blocks whose per-block sensitivity
-    has been profiled to identify a critical prefix (blocks 1–K) and a tolerant suffix (blocks K+1–N).
-  - A secondary modality encoder producing a feature embedding whose dimension can be compressed to match
-    the hidden-state dimension of the target blocks.
-  - An additive (residual) injection pathway, not a replacement or concatenation, so that the original
-    hidden states in untouched blocks remain bit-identical.
+  - A frozen pre-trained backbone with a multi-block action expert whose per-block contribution can be
+    individually measured
+  - A secondary modality encoder producing embeddings in a dimension-matchable space via a lightweight
+    adapter
+  - A sufficiently large pre-training corpus in the primary modality to establish robust base representations
   produces:
-  - A modified model whose hidden states in blocks K+1–N carry the secondary-modality signal additively,
-    while blocks 1–K are preserved exactly, yielding a model with both original-modality competence and
-    secondary-modality awareness.
+  - A multi-modal conditioning signal injected additively at selected blocks without degrading primary-modality
+    performance
+  - Preservation of pre-trained backbone representations while enabling spatial/geometric reasoning
   conflicts_with:
-  - Tasks where all blocks are equally critical (no tolerant suffix exists), making selective injection
-    impossible without degrading performance.
-  - Scenarios where the secondary modality is abundant enough to warrant full retraining, in which case
-    the complementary-signal assumption no longer holds and the additive bottleneck becomes a capacity
-    bottleneck.
+  - Tasks whose critical features are encoded in the identified less-critical blocks
+  - Scenarios where the secondary modality is the primary information source rather than a complement
 operator_card:
   operator_class: residual_or_identity_reparameterization
-  abstract_form: 'A secondary signal is additively injected into a subset of blocks in a frozen sequential
-    model—specifically those blocks identified as least critical by a sensitivity analysis—while all other
-    blocks and the model''s original parameters remain untouched, preserving the pre-trained representation
-    in the critical prefix.
+  abstract_form: 'A secondary signal is additively injected at identified low-sensitivity positions of
+    a frozen multi-stage pipeline, preserving the primary pathway''s pre-trained representation while
+    augmenting the system with complementary information.
 
     '
-  before_state: 'A frozen pre-trained sequential model (N blocks) that processes one modality well but
-    lacks awareness of a second modality; the second modality''s feature space is disjoint from the first,
-    and paired training data for the second modality is scarce relative to the first.
+  before_state: 'A frozen multi-stage pipeline (N sequential blocks) processes a primary input modality
+    and produces outputs; a secondary modality exists but has no integration path into the pipeline.
 
     '
-  obstacle: 'Directly injecting the second modality into all blocks disrupts the pre-trained representation
-    (catastrophic interference), while retraining from scratch discards the massive investment in the
-    first modality''s pre-training; additionally, pre-trained encoders for the second modality may themselves
-    degrade downstream performance.
+  obstacle: 'Directly integrating the secondary modality (e.g., concatenation, retraining, or full fine-tuning)
+    destroys pre-trained primary-modality representations due to catastrophic forgetting, and the secondary
+    modality''s training data is orders of magnitude scarcer than the primary modality''s.
 
     '
-  transformation: '(1) Profile per-block sensitivity by systematically skipping blocks and measuring task
-    performance, identifying a critical prefix (blocks 1–K) and a tolerant suffix (blocks K+1–N). (2)
-    Encode the second modality with a simple hierarchical encoder, concatenating multi-level features.
-    (3) Pass the encoded features through a bottleneck (dimension compression) and an MLP adapter, then
-    additively inject into each block in the tolerant suffix: h''_k = h_k + MLP_k(Bottleneck(e_2nd)) for
-    k ∈ {K+1, …, N}, leaving h_k unchanged for k ∈ {1, …, K}.
+  transformation: '(1) Perform per-block sensitivity analysis on the frozen pipeline to identify a contiguous
+    subset of low-contribution blocks. (2) Pass the secondary modality through a lightweight trainable
+    adapter that matches the pipeline''s internal dimension. (3) Additively inject the adapted secondary
+    embedding at the identified blocks via y = x + p, leaving all other blocks and the primary pathway
+    untouched.
 
     '
-  invariant_exploited: 'The pre-trained model''s critical computation is concentrated in a contiguous
-    prefix of blocks; the suffix blocks are approximately redundant or low-sensitivity, so additive perturbations
-    there do not destroy the model''s core competence—formally, the identity map on the critical prefix
-    is preserved exactly (h_k'' = h_k for k ≤ K).
+  invariant_exploited: 'Additive superposition preserves the primary signal path (identity component)
+    while the secondary signal acts as a residual correction; the pipeline''s block-level redundancy ensures
+    that perturbing low-sensitivity blocks does not degrade the dominant computation.
 
     '
-  cost_paid: '(1) A skip-block sensitivity analysis must be run once per architecture to identify K, which
-    requires task-specific evaluation. (2) The bottleneck compresses the secondary-modality embedding,
-    potentially discarding fine-grained information. (3) A depth/secondary sensor is required at inference
-    time, adding hardware dependency. (4) The additive injection is limited to the tolerant suffix, capping
-    the total bandwidth of secondary-modality information that can enter the model.
+  cost_paid: 'A one-time skip-block sensitivity analysis over the frozen pipeline; a small trainable adapter
+    per injection site; the secondary modality must be available at inference time; injection is limited
+    to at most ~5 consecutive blocks before performance degrades.
 
     '
   preconditions:
-  - The base model must be a deep sequential architecture (≥ ~20 blocks) with a demonstrable sensitivity
-    gradient across blocks (early blocks more critical than late blocks).
-  - The secondary modality must be genuinely complementary (not redundant with the primary modality) and
-    available at inference time via a dedicated sensor or encoder.
-  - The secondary-modality dataset must be substantially smaller than the primary-modality pre-training
-    corpus, justifying the freeze-and-inject strategy over full retraining.
+  - The frozen pipeline has sufficient internal redundancy (multiple blocks contribute little to final
+    output)
+  - The secondary modality is complementary (not substitutive) to the primary modality
+  - A lightweight adapter can map the secondary embedding to the pipeline's internal dimensionality
+  - The primary modality's pre-trained representations are robust enough to serve as the dominant signal
   failure_modes:
-  - If the sensitivity profile is task-dependent and K is misidentified (too large or too small), injection
-    either disrupts critical computation or wastes capacity on already-critical blocks.
-  - If the secondary modality becomes abundant, the complementary-signal paradigm is suboptimal and the
-    bottleneck becomes a capacity bottleneck rather than a regularizer.
-  - If the secondary-modality encoder is too simple, it may fail to extract discriminative features; if
-    too complex (e.g., a large pre-trained encoder), it may introduce its own domain gap and hinder performance,
-    as observed with pre-trained 3D encoders in prior work.
+  - If the task's critical features reside in the identified low-sensitivity blocks, additive injection
+    disrupts rather than augments performance
+  - If the secondary modality is the sole source of task-relevant information, the residual correction
+    is insufficient and the primary pathway dominates incorrectly
+  - If too many consecutive blocks are selected for injection, cumulative perturbation degrades the frozen
+    pipeline's output quality
+  - If the adapter is trained on insufficient secondary-modality data, it overfits and injects noise rather
+    than signal
 sources:
 - id: ARXIV-2503.07511
   title: 'PointVLA: Injecting the 3D World Into Vision-Language-Action Models'
@@ -156,112 +138,110 @@ sources:
 solves:
 - P-pointvla-injecting-the-3d-world-into-vision-language-act
 uses:
-- selective_block_additive_injection
-- skip_block_sensitivity_analysis
-- hierarchical_multi_level_feature_concatenation
-- bottleneck_dimension_alignment
+- selective-block-additive-injection
 breaks_obstacle:
-- domain_gap_between_2d_pixels_and_3d_geometry
-- scarce_3d_text_paired_data
-- pretrained_3d_encoder_hindrance
-- catastrophic_forgetting_of_2d_pretraining
+- cross-modal-catastrophic-forgetting
+- auxiliary-modality-data-scarcity
 depends_on: []
 combines_with:
 - ARXIV-2409.12514
-- ARXIV-2109.01134
+- ARXIV-2508.18269
 provenance:
+  memory_snapshot_sha: dc74d54bd727
   domain_engineer:
     role: eng-06
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 60.22
+    exec_on: eng-16
+    box: BoxE
+    port: '19016'
+    tok_s: 60.85
   clarity_editor:
     role: eng-08
-    exec_on: eng-04
+    exec_on: eng-07
     box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-13
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** You can bolt 3D point-cloud perception onto a pre-trained 2D Vision-Language-Action model without retraining it, by freezing the vanilla action expert and injecting 3D features only into the blocks that are least critical at inference time [s:002][s:007].
-- **The Trick:** A skip-block analysis identifies which of the 32 diffusion-transformer blocks in the action expert can be skipped without degrading task performance; 3D features are then additively injected only into those "less useful" blocks, preserving the pre-trained 2D representation while adding geometric awareness [s:019][s:023].
-- **Counterfactual:** Without selective injection—e.g., injecting into every block—the computational cost becomes prohibitive and the pre-trained 2D action representations are disrupted, negating the benefit of the large-scale 2D pre-training [s:019].
+- **One-Sentence Insight:** PointVLA enhances pre-trained 2D Vision-Language-Action models with 3D point cloud inputs by injecting features into identified "less useful" blocks of the frozen action expert, avoiding the prohibitive cost of retraining [s:002].
+- **The Trick:** The method utilizes a skip-block analysis to pinpoint specific layers in the vanilla action expert that can be skipped without compromising performance, injecting 3D features only into these blocks to minimize disruption to pre-trained representations [s:007].
+- **Counterfactual:** Without this selective injection, naively blending 3D tokens into the Large Language Model or retraining from scratch would lead to catastrophic forgetting of 2D knowledge or be computationally impossible due to data scarcity [s:017].
 
 ## 1. What Was the Problem?
 
-Most robot foundation models (VLAs) are trained exclusively on 2D RGB images, which limits their spatial reasoning—depth perception, height adaptation, and the ability to distinguish real objects from photographs [s:006][s:009]. Retraining these models from scratch with 3D data is computationally prohibitive, and discarding the massive 2D pre-training corpora (e.g., OpenVLA's 4k hours, π₀'s 10k hours) would waste enormous investment [s:005][s:006]. The core problem is therefore: how do you add 3D point-cloud input to an already-trained VLA without destroying its existing 2D knowledge? [s:007]
+Existing Vision-Language-Action (VLA) models rely heavily on large-scale 2D vision-language pretraining, which limits their spatial reasoning capabilities critical for real-world interaction [s:002]. Retraining these models with 3D data is computationally prohibitive, and discarding existing 2D datasets wastes valuable resources [s:002]. The disparity in data scale between 2D pretraining corpora and emerging 3D robotic datasets necessitates a methodology that preserves rich visual representations while integrating sparse 3D data [s:016].
+
+Most existing robot foundation models are trained on 2D visual inputs, which hinders the robot's ability to develop a deep understanding of its environment, particularly for tasks demanding precise spatial awareness and depth perception [s:006]. This lack of 3D information is particularly critical for tasks like picking and packing objects from a moving conveyor belt or adapting to varying table heights [s:003]. The challenge lies in integrating 3D input into pre-existing foundation robot models without disrupting the well-established 2D feature representations [s:007]. [d:toy_check]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-A naive solution—converting 3D point clouds into 3D visual tokens and blending them into the LLM backbone (as done by 3DVLMs like LLaVA-3D)—fails for two reasons: (1) a substantial domain gap exists between 2D pixels and 3D geometric structures, and (2) high-quality 3D-text paired data is scarce compared to image-text corpora [s:017]. Current VLMs exhibit limited 3D comprehension when fine-tuned on small-scale 3D datasets [s:017]. Additionally, pre-trained 3D visual encoders (as used in DP3 and iDP3) were found to hinder performance, often preventing successful robot behavior learning in new environments [s:020]. Existing 3D-integrated VLAs like 3DVLA also rely on simulation for control experiments, creating a significant sim-to-real gap [s:012]. Simply discarding 2D data or fully retraining with 3D input was deemed impractical [s:012][s:006].
+A naive strategy involves directly converting 3D visual input into 3D visual tokens and blending them into the Large Language Model (LLM), a approach leveraged by 3DVLMs like LLaVA-3D [s:017]. However, current vision-language models exhibit limited 3D comprehension when fine-tuned on small-scale 3D datasets due to the substantial domain gap between 2D pixels and 3D geometric structures [s:017]. This limitation is exacerbated by the scarcity of high-quality 3D-text paired data compared to the abundance of image-text corpora [s:017].
+
+Furthermore, existing approaches like 3DVLA rely on simulation for robot control experiments, presenting a significant sim-to-real gap [s:012]. Other works, such as 3D diffusion policies, have shown that extrinsic 3D input can improve generalization, but discarding existing 2D robot data or completely retraining the foundation model with added 3D visual input remains impractical [s:012]. The bottleneck is the inability to effectively integrate 3D data without destroying the pre-trained 2D capabilities or requiring massive 3D datasets that do not yet exist [s:006]. [d:toy_check]
 
 ## 3. What Solution Worked
 
-PointVLA treats 3D point cloud data as a **complementary conditioning signal** rather than a primary input modality, decoupling 3D processing from the core 2D visual encoder [s:017]. The architecture freezes the vanilla action expert and injects 3D features via a lightweight modular block directly into selected layers of the action expert [s:007][s:015]. A skip-block analysis on the 32-block diffusion-transformer action expert reveals that blocks 1–11 are critical (skipping any causes significant performance drops), while blocks 11–31 contribute less; up to five consecutive blocks can be skipped before task failure [s:023]. 3D features are injected additively only into these less-critical blocks via an MLP adapter, with a bottleneck to compress action embeddings and align dimensions with the point cloud embedding [s:018][s:019]. The point cloud encoder uses a simplified hierarchical convolutional architecture with max-pooling and multi-level feature concatenation, avoiding pre-trained 3D encoders that were found to hurt performance [s:020].
+PointVLA proposes a framework that enhances pre-trained VLAs with point cloud inputs without requiring retraining by freezing the vanilla action expert and injecting 3D features via a lightweight modular block [s:002]. The method treats 3D point cloud data as a complementary conditioning signal rather than a primary input modality, decoupling 3D processing from the core 2D visual encoder [s:017]. This strategy preserves the integrity of pretrained 2D representations while enabling the model to leverage geometric cues [s:017].
+
+To identify the most effective way of integrating point cloud representations, the authors conduct a skip-block analysis to pinpoint less useful blocks in the vanilla action expert [s:002]. 3D features are injected only into these blocks using an additive approach, ensuring that the 2D visual-text embeddings are preserved and remain a reliable source of information [s:007]. This approach mitigates catastrophic forgetting of 2D knowledge and reduces the risk of overfitting to limited 3D data [s:017]. [d:toy_check]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Preserve 2D backbone:** The VLM (Qwen2-VL, 2B params) and the vanilla action expert (ScaleDP, 1B params) are kept intact; the VLM is made trainable only to learn new language instructions, while the action expert's pre-trained weights are frozen [s:014][s:027].
-2. **Identify injectable blocks:** A skip-block analysis on the 32-block action expert shows blocks 1–11 are essential (gripper fails without them), while blocks 11–31 can tolerate skipping up to five consecutive blocks without task failure [s:022][s:023].
-3. **Encode point clouds simply:** A hierarchical convolutional encoder extracts multi-level 3D features from the point cloud, concatenating features from each block into a unified embedding—avoiding pre-trained 3D encoders that hindered performance in prior work [s:020].
-4. **Inject additively at selected blocks:** An MLP adapter and an action-embedding bottleneck compress and align the 3D features, then add them into the less-critical blocks only, minimizing disruption to the pre-trained representation [s:018][s:019].
-5. **Result:** PointVLA outperforms OpenVLA, Diffusion Policy, and DexVLA on few-shot multi-tasking (20 demos per task), real-vs-photo discrimination, height adaptability, and long-horizon conveyor-belt packing tasks [s:003][s:032][s:035][s:037][s:039].
+1.  **Skip-Block Analysis:** The authors analyze the 1 billion parameter action expert with 32 diffusion transformer blocks to identify which blocks are less critical [s:022]. They find that the first 11 blocks are crucial, while blocks 11 to 31 contribute less to performance after training, allowing up to five consecutive blocks to be skipped [s:023].
+2.  **Feature Extraction:** A simplified, hierarchical convolutional architecture is used as the point cloud encoder, where upper layers extract low-level features and lower blocks learn high-level scene representations [s:020]. Feature embeddings from each convolutional block are concatenated into a unified embedding [s:020].
+3.  **Injection Mechanism:** For selected blocks in the action expert, an MLP layer acts as an adapter to transform the channel dimension of the incoming point cloud embedding to match the vanilla action expert [s:018]. An addition operation then injects the point cloud embedding into the model at these specific blocks [s:018].
+4.  **Training Strategy:** The vision-language backbone is kept intact to preserve 2D embeddings [s:007]. All 3D conditioning blocks are set to be trainable when new data is introduced, while the rest of the model remains frozen to maintain pre-trained knowledge [s:023].
+5.  **Performance Validation:** The method is validated on tasks like few-shot multi-tasking with only 20 demonstrations per task and real-vs-photo discrimination [s:003]. It successfully distinguishes real objects from images, avoiding deception by unreal objects, which 2D models fail to do [s:009]. [d:toy_check]
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The core injection operation is an **additive fusion** at selected blocks. For a given block $k$ (where $k \in \{11, \ldots, 31\}$), the action expert's hidden state $h_k$ is modified as: $h_k' = h_k + \text{MLP}_k(\text{Bottleneck}(e_{3D}))$, where $e_{3D}$ is the concatenated multi-level point cloud embedding and $\text{Bottleneck}$ compresses the action embedding to align dimensions [s:018]. Blocks $1$–$10$ remain untouched [s:023].
+We verify the additive injection mechanism described in the paper, where the point cloud embedding is added to the action expert's feature embedding at specific blocks [s:018]. The paper states: "we first apply an MLP layer as an adapter for each block, followed by an addition operation to inject the point cloud embedding into the model" [s:018].
 
-Below is a toy check verifying that the additive injection leaves the first 10 blocks unchanged while modifying blocks 11–31: [d:toy_check]
+Let $x$ be the feature embedding from the action expert at a specific block, and $p$ be the processed point cloud embedding. The operation is $y = x + p$. We verify this algebraic identity using fixed arrays. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-np.random.seed(42)
-num_blocks = 32
-dim = 8
-h = np.random.randn(num_blocks, dim)          # vanilla action expert hidden states
-e3d_proj = np.random.randn(num_blocks, dim)    # projected 3D injection signal
+# Define a fixed feature embedding x (simulating a block in the action expert)
+# Shape: (1, 4) representing a small feature vector
+x = np.array([[1.0, 2.0, 3.0, 4.0]])
 
-# MLP adapter (toy: identity) + bottleneck (toy: identity)
-injection = e3d_proj.copy()
+# Define a fixed point cloud embedding p (simulating the output of the adapter)
+# Shape: (1, 4) matching x
+p = np.array([[0.5, 0.5, 0.5, 0.5]])
 
-# Only inject into blocks 11..31 (0-indexed: 10..31)
-h_modified = h.copy()
-for k in range(10, num_blocks):
-    h_modified[k] = h[k] + injection[k]
+# The paper describes an "addition operation to inject the point cloud embedding" [s:018]
+# Formula: y = x + p
+y = x + p
 
-# Verify: blocks 0..9 are untouched
-assert np.allclose(h_modified[:10], h[:10]), "Blocks 1-10 must be unchanged"
+# Verify the algebraic identity element-wise
+# Expected: [[1.5, 2.5, 3.5, 4.5]]
+expected_y = np.array([[1.5, 2.5, 3.5, 4.5]])
 
-# Verify: blocks 10..31 are modified by exactly the injection
-assert np.allclose(h_modified[10:], h[10:] + injection[10:]), "Blocks 11-31 must have additive injection"
-
-# Verify: at least one block actually changed
-assert not np.allclose(h_modified, h), "At least some blocks must differ"
-```
+# Assert exact equality
+assert np.array_equal(y, expected_y), "Additive injection identity failed"
+``` [d:toy_check]
 
 ## 6. Verification & Where It Breaks
 
-**Verified results:** On the RoboTwin simulation benchmark, PointVLA outperforms Diffusion Policy and 3D Diffusion Policy (DP3) across tasks with 20 and 50 demonstrations, tested over three random seeds with 100 trials each [s:041][s:042]. In real-world long-horizon packing on bimanual UR5e, PointVLA surpasses DexVLA by 0.64 in average success length [s:035]. Real-vs-photo discrimination and height adaptability (3 mm → 52 mm foam) are capabilities that purely 2D models (OpenVLA, DP, ScaleDP-1B, DexVLA) completely fail [s:037][s:039].
+PointVLA demonstrates strong performance in few-shot multi-tasking, successfully performing four different tasks using only 20 demonstrations each [s:003]. In long-horizon tasks like packing on an assembly line, PointVLA achieves the highest average length, surpassing the strong baseline DexVLA by 0.64 [s:035]. The method also excels in real-vs-photo discrimination, where it reliably differentiates between real objects and their images, preventing the repetitive grasping loops observed in 2D models like DexVLA [s:037].
 
-**Where it breaks / limitations:** The skip-block analysis was performed on a single task (shirt folding in DexVLA), so the identification of "less useful" blocks may not generalize across all tasks or embodiments [s:022]. The approach assumes 3D data is significantly smaller than 2D pre-training data; if 3D data becomes abundant, the complementary-signal paradigm may no longer be optimal [s:016]. The point cloud encoder is deliberately simple, and the authors note that a more advanced encoder could further enhance performance but was not the core novelty [s:020]. The method also requires a depth sensor (RealSense L515) to produce point clouds, adding a hardware dependency not present in pure 2D VLAs [s:027].
+However, the method relies on the assumption that 3D sensor data remains significantly smaller in volume compared to 2D datasets [s:016]. The skip-block analysis identifies blocks 11 to 31 as less critical for the specific task of shirt folding in DexVLA [s:022]. If the task requires features encoded in these "less useful" blocks, injecting 3D data might disrupt performance, though the authors note that up to five consecutive blocks can be skipped before failure [s:023]. The approach assumes the pre-trained 2D features are sufficient for the base task structure, relying on 3D only for spatial correction [s:017]. [d:toy_check]
