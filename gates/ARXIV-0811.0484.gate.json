@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0811.0484",
+  "md_path": "streams/physics/solved/2008-hierarchical-structure-and-the-prediction-of-missing-links-in-networ-arxiv-0811.0484.md",
+  "md_sha256": "f623a5cad6af9396d63eab3c02308d9855c66c6a650f4d229c44427d762b0e3f",
+  "source_sha256": "619faf202807705eebeb62b38d82f7ff5943df79fb490586831a8b9ede391995",
+  "canonical_title": "Hierarchical structure and the prediction of missing links in networks",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:33:49.177094+00:00"
+}
