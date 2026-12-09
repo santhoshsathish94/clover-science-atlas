@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8382232",
+  "md_path": "streams/medicine/solved/2017-dermatologist-level-classification-of-skin-cancer-with-deep-neural-n-pmc-8382232.md",
+  "md_sha256": "d4645cb33785a4a7f28fb7abcbde89cf582532bbc11730c000f9798118e34db3",
+  "source_sha256": "cac98f9cc0aac3b9686666c8027075f30b7cfa961af3d2499363b1caba71b7fa",
+  "canonical_title": "Dermatologist-level classification of skin cancer with deep neural networks",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:45:12.703912+00:00"
+}

@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:19 UTC] `ARXIV-0906.1931` (`rejected_triage`): eng-11 rejected (SURVEY): The paper explicitly describes itself as "a review of two such models of earthquake dynamics" (s:003). It surveys existing empirical laws (G
 - [2026-12-09 01:26 UTC] `ARXIV-1004.2180` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.15'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:33 UTC] `ARXIV-1007.1861` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:2.7', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 32, in <module>\nAssertionError: Decomposition error: residual=-2.000000003999667e-09'] — avoid ungrounded glosses/untagg
 - [2026-12-09 01:34 UTC] `W2130509491` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper updates a previously published global estimate ($33T → $125–145T/yr) by applying the same 1997 methodology with newer unit values
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 01:41 UTC] `W2193503481` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:43 UTC] `ARXIV-2505.21357` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:44 UTC] `W2006165291` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=residual_or_identity_reparameterization)
+- [2026-12-09 01:45 UTC] `W2955601895` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
