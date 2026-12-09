@@ -12,129 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: f757e93427c0b4e2ea2e82d2a0a7dc4b6ebae0573aaf72d5172ed34583a07f23
-one_sentence_insight: Alzheimer's biomarkers follow a fixed temporal cascade—amyloid first, then neurodegeneration,
-  then cognitive decline—enabling disease staging from biomarker dynamics alone.
-the_trick: Place each biomarker on a continuous sigmoid trajectory where the rate of change (slope) peaks
-  at a different disease-stage midpoint, so amyloid markers are dynamic early and plateau while neurodegenerative
-  markers accelerate later. This lets disease stage be inferred from which biomarkers are currently changing
-  versus static, rather than from cognitive symptoms alone.
-counterfactual: Without temporal ordering, clinical trials would enroll heterogeneous populations and
-  misinterpret static amyloid burden as a proxy for therapeutic response, when in fact only neurodegenerative
-  biomarkers track clinical change. Trial designers could not distinguish early amyloid-accumulation patients
-  from late neurodegenerative-phase patients.
+one_sentence_insight: Alzheimer's biomarkers follow a fixed temporal cascade—amyloid plateaus early while
+  neurodegeneration markers accelerate with symptoms—separating initiating pathology from proximate cognitive
+  cause.
+the_trick: The authors mapped five validated biomarkers onto a continuous sigmoid-shaped timeline, showing
+  that amyloid markers saturate long before symptoms while neurodegeneration markers are still accelerating
+  when cognition declines. This biphasic staging separates the initiating pathology (Aβ plaques) from
+  the proximate cause of cognitive loss (tau, FDG-PET, MRI atrophy), giving each biomarker a distinct
+  temporal role. The result is a principled framework for choosing which biomarkers serve as trial inclusion
+  criteria versus outcome measures.
+counterfactual: Without the temporal ordering, clinical trial designers would lack a principled way to
+  select patients by disease stage or choose which biomarkers to use as inclusion criteria versus outcome
+  measures, making disease-modifying therapy trials essentially unguided.
 enabling_conditions:
-- Five well-validated in-vivo biomarkers exist (CSF Aβ42, CSF tau, FDG-PET, amyloid PET, structural MRI)
-  with known sensitivity and specificity
-- Longitudinal imaging and autopsy data demonstrate that amyloid deposition precedes neurodegeneration
-  by decades
-- Biomarker trajectories are non-linear (sigmoid) with rates of change that vary systematically over disease
-  stage
-- A biphasic model of disease progression separates an early amyloid-accumulation phase from a later neurodegenerative
-  phase
+- Multiple validated biomarkers existed by mid-2000s (CSF Aβ42, CSF tau, FDG-PET, amyloid PET, structural
+  MRI) each anchored to a distinct pathological process
+- Genetic evidence from autosomal-dominant AD (APP, PS1, PS2 mutations) established Aβ as the initiating
+  event common to all forms
+- Longitudinal data showed 20–40% of cognitively normal elderly already have significant Aβ deposition,
+  proving amyloid precedes symptoms
+- MRI atrophy rates and PiB retention rates showed fundamentally different dynamic ranges across clinical
+  groups, motivating a non-binary staging model
 problem_structure:
-  objects: Five biomarker trajectories (CSF Aβ42, CSF tau, FDG-PET uptake, amyloid PET retention, structural
-    MRI volume) each modeled as a function of disease-stage time, plus a cognitive-severity axis.
-  unknown: The temporal ordering and shape (sigmoid midpoints, steepness, plateaus) of each biomarker's
-    trajectory relative to clinical symptom onset, and the mapping from biomarker state to disease stage.
-  constraints: Biomarkers must follow non-linear sigmoid trajectories; amyloid markers must plateau before
-    symptom onset; neurodegenerative markers must correlate with severity only after amyloid changes have
-    occurred; MRI is the last to become abnormal but retains the closest cognitive relationship in late
-    stages.
-  objective: Construct a staging framework where disease stage is defined by which biomarkers are currently
-    dynamic versus static, enabling principled trial inclusion criteria and outcome-measure selection.
-  regime: In-vivo human biomarker data spanning pre-symptomatic through dementia stages, with biomarker
-    measurements available decades before and after symptom onset.
-  invariants: Amyloid biomarkers become abnormal before any clinical symptoms; neurodegenerative markers
-    never become abnormal before amyloid markers; MRI atrophy rate correlates with tau and NFT burden
-    but not with amyloid deposition severity.
+  objects: Five validated biomarkers (CSF Aβ42, CSF tau, FDG-PET uptake, amyloid PET PiB retention, structural
+    MRI atrophy), each anchored to a specific pathological process (plaque deposition, neuronal injury,
+    synaptic dysfunction, cerebral atrophy).
+  unknown: The temporal ordering and functional shape (sigmoid trajectory parameters) of each biomarker's
+    abnormality relative to clinical disease stage, from preclinical through mild cognitive impairment
+    to dementia.
+  constraints: Biomarkers must become abnormal in a fixed temporal order; amyloid markers plateau before
+    symptoms emerge; neurodegeneration markers correlate with symptom severity; MRI is last to become
+    abnormal but retains closest relationship with cognition; all trajectories are non-linear (sigmoid),
+    not static or linear.
+  objective: Construct a unified hypothetical staging model that integrates temporal biomarker dynamics
+    with clinical stage, enabling rational selection of inclusion criteria and outcome measures for disease-modifying
+    therapy trials.
+  regime: Pre-symptomatic through late-stage clinical Alzheimer's disease across the full spectrum from
+    cognitively normal aging to severe dementia, spanning decades of preclinical pathology.
+  invariants: The final pathological picture (plaques, neurofibrillary tangles, atrophy) is identical
+    between early-onset and late-onset AD; all autosomal-dominant forms converge on Aβ cleavage pathways;
+    biomarker ordering is fixed regardless of individual variation in onset timing.
 failed_attempts:
-- approach: Compartmentalised binary model treating AD as either full pathology with dementia or normal
-    cognition
+- approach: Compartmentalised binary model treating AD as pathology-present-or-absent (dementia vs. normal)
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The binary model ignored decades of evidence that pathological changes develop long before
-    symptoms, creating a discontinuous jump from normal to demented with no intermediate staging, which
-    was abandoned in favor of a gradual model.
+  why_it_failed: The binary switch model treated AD as a discontinuous state change rather than a continuous
+    cascade, obscuring the reality that pathological changes begin decades before symptoms and that both
+    pathology and clinical decline occur gradually.
   span: s:003
-- approach: Autopsy-based clinical-histological correlation studies
+- approach: Autopsy-based histological staging (e.g., Braak staging) used to infer in-life biomarker relationships
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Autopsy studies cannot provide clinical-histological correlations during life, making
-    it impossible to track pathological changes in vivo when they actually occur and to design longitudinal
-    trials with biomarker-based inclusion criteria.
+  why_it_failed: Autopsy studies cannot provide clinical–histological correlations during life when pathological
+    changes actually occur, making it impossible to isolate relationships between time-dependent histological
+    changes and their clinical consequences in living patients.
   span: s:026
-- approach: Assumption that all biomarkers should correlate equally with cognitive severity
+- approach: Simple linear model of biomarker progression over disease course
   operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Amyloid biomarkers plateau early and correlate poorly with clinical change, while neurodegenerative
-    markers correlate strongly with severity but only after amyloid changes have occurred; treating all
-    biomarkers as equivalent proxies for cognition conflates distinct temporal phases and yields ambiguous
-    outcome measures.
-  span: s:023
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: Observations contradicted a linear model—20–40% of cognitively normal elderly already
+    have significant Aβ deposition, MRI atrophy rates differ dramatically across groups while PiB retention
+    barely differs, showing different biomarkers have fundamentally different dynamic ranges that a single
+    linear framework cannot reconcile.
+  span: s:021
 operator_interface:
   requires:
-  - Multiple measurable biomarkers whose trajectories over a latent disease axis can be observed or estimated
-  - At least two biomarkers with non-overlapping dynamic phases (one early, one late) to establish temporal
-    ordering
-  - A continuous or ordinal clinical staging scale to anchor the latent disease axis
+  - Multiple measurable indicators of the same latent process, each anchored to a distinct mechanistic
+    sub-process
+  - At least one indicator whose rate-of-change profile is demonstrably non-linear (sigmoidal) with a
+    stage-dependent inflection point
+  - A clinical or functional severity axis against which indicator trajectories can be temporally ordered
+  - Longitudinal or cross-sectional data spanning pre-onset through post-onset stages for each indicator
   produces:
-  - A staged disease-state assignment derived from which biomarkers are currently dynamic versus static
-  - Predicted temporal ordering constraints usable as trial inclusion/exclusion criteria
-  - Sigmoid-parameterized trajectory models enabling extrapolation of biomarker rates of change
+  - A temporally ordered staging schema assigning each indicator to a specific phase (early-initiating,
+    mid-progressive, late-convergent) of the latent process
+  - A principled partition of indicators into inclusion-criterion role (early plateaued) versus outcome-measure
+    role (late dynamic) for interventional trial design
+  - A continuous severity coordinate replacing a binary diagnostic label, enabling stage-stratified analysis
   conflicts_with:
-  - Biomarkers whose trajectories are monotone-linear rather than sigmoid (no plateau phase to distinguish)
-  - Populations with known genetic accelerants (e.g., APOE ε4) that shift biomarker midpoints unpredictably
-  - Single-biomarker regimes where temporal ordering cannot be established
+  - When two indicators' temporal ordering is empirically indistinguishable (overlapping confidence bands),
+    the staging assignment is arbitrary and the model cannot resolve their sequence
+  - When a critical mechanistic sub-process has no validated measurable indicator, the staging timeline
+    has a blind interval and downstream ordering may be incorrect
+  - When an indicator's trajectory is non-monotonic or multi-phasic, a single sigmoid parameterization
+    per indicator is insufficient
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: staged_biomarker_temporal_cascade
-  abstract_form: 'Map multiple noisy observable signals onto a shared latent disease axis by fitting each
-    signal to a sigmoid trajectory with a distinct midpoint, then infer the current stage of the latent
-    process from which signals are currently dynamic (non-zero slope) versus static (plateaued).
+  proposed_operator_class: sigmoidal_temporal_cascade_staging
+  abstract_form: 'Map multiple noisy indicators of a single latent process onto a shared continuous timeline
+    by assigning each indicator a distinct sigmoid trajectory with a stage-specific inflection point,
+    thereby converting a binary diagnostic label into an ordered multi-phase staging schema.
 
     '
-  before_state: 'A set of N observable biomarker measurements, each known to deviate from baseline at
-    some unknown time, with no established temporal ordering among them and no principled way to relate
-    them to a single underlying disease progression.
+  before_state: 'A latent process unfolds over time, producing multiple observable indicators that each
+    become abnormal at different, unknown times. The system is classified only as "present" or "absent"
+    (binary), and the temporal relationships among indicators are uncharacterized.
 
     '
-  obstacle: 'The observable biomarkers have non-linear, non-simultaneous trajectories along a shared latent
-    axis; treating them as a static binary (present/absent) or assuming equal correlation with severity
-    conflates early-arresting signals (which plateau before the clinically relevant window) with late-arresting
-    signals (which track severity), making trial stratification and outcome interpretation impossible.
+  obstacle: 'Multiple indicators of the same latent process are treated as interchangeable or simultaneous,
+    but each actually follows a non-linear (sigmoidal) trajectory with a different inflection point. The
+    binary classification discards the continuous temporal structure, making it impossible to distinguish
+    the initiating sub-process from the proximate cause of observable decline.
 
     '
-  transformation: 'Fit each biomarker to a logistic (sigmoid) trajectory A_i(t) = L_i / (1 + exp(-k_i(t
-    - t_i0))) parameterized by plateau L_i, steepness k_i, and midpoint t_i0. Order biomarkers by their
-    midpoints t_i0. At any observation time t, classify each biomarker as dynamic (|dA_i/dt| > threshold)
-    or static (|dA_i/dt| ≈ 0). Infer disease stage from the pattern of dynamic vs. static biomarkers.
+  transformation: '(1) Identify a set of validated indicators, each anchored to a distinct mechanistic
+    sub-process. (2) For each indicator, establish empirically that its rate-of-change follows a sigmoid
+    in latent time with a characteristic inflection point. (3) Order the indicators along the latent timeline
+    by their inflection points, yielding a cascade: early indicators plateau before mid-stage indicators
+    become dynamic, which in turn plateau before late indicators peak. (4) Partition indicators by cascade
+    position into inclusion-criterion role (early, plateaued) and outcome-measure role (late, dynamic).
 
     '
-  invariant_exploited: 'The temporal ordering of sigmoid midpoints (t_1 < t_2 < ... < t_N) is invariant
-    across individuals within a disease class, so the pattern of which biomarkers are currently dynamic
-    constitutes a stage fingerprint independent of absolute biomarker levels.
+  invariant_exploited: 'The sigmoid function''s monotonicity and boundedness guarantee that each indicator
+    has a unique inflection point where its rate of change is maximal (slope = kL/4) and that the rate
+    approaches zero at both asymptotes, ensuring a well-defined temporal ordering of indicators with no
+    ambiguity in plateau regions.
 
     '
-  cost_paid: 'Requires longitudinal or cross-sectional data sufficient to estimate sigmoid parameters
-    for each biomarker; assumes sigmoid shape (misspecified if trajectories are exponential or power-law);
-    does not capture individual-level deviations from the population-average ordering; loses information
-    about absolute biomarker magnitude by reducing to a dynamic/static dichotomy.
+  cost_paid: 'The model is explicitly hypothetical: the sigmoid parameterization is assumed rather than
+    derived from first principles, and the temporal ordering between indicators with overlapping evidence
+    is superimposed rather than empirically resolved. Indicators lacking validated measurements (e.g.,
+    toxic oligomeric species) are excluded, creating blind intervals in the cascade. The model also cannot
+    accommodate non-monotonic or multi-phasic indicator trajectories without extension.
 
     '
   preconditions:
-  - At least two biomarkers with measurably different sigmoid midpoints along the latent disease axis
-  - Biomarker trajectories must be approximately sigmoid (plateau at both extremes) rather than monotone-linear
-  - A shared latent disease axis exists that all biomarkers monotonically track (even if at different
-    rates)
+  - At least two validated indicators exist for the same latent process, each tied to a distinct mechanistic
+    sub-process
+  - Each indicator's rate-of-change is empirically non-linear and approximately sigmoidal in latent time
+  - A clinical or functional severity axis exists to anchor the latent timeline to observable outcomes
+  - The latent process is progressive (monotone in at least one indicator) rather than cyclic or self-limiting
   failure_modes:
-  - Genetic or environmental accelerants shift individual midpoints, breaking the population-level temporal
-    ordering assumption
-  - Biomarkers with non-sigmoid trajectories (e.g., exponential decay) are misclassified as static when
-    they are actually in a slow-growth phase
-  - Adding a biomarker whose midpoint overlaps with another creates ambiguity in stage assignment (degenerate
-    dynamic/static pattern)
-  - The model cannot distinguish pre-clinical individuals who are early in the cascade from those who
-    will never progress (ceiling effect on amyloid plateau)
+  - Two indicators have empirically indistinguishable inflection points, making their cascade ordering
+    arbitrary and potentially misleading for trial design
+  - A mechanistically critical sub-process has no validated indicator, leaving a gap in the cascade that
+    may cause incorrect ordering of adjacent indicators
+  - An indicator exhibits non-monotonic or multi-phasic dynamics (e.g., early acceleration then deceleration
+    then re-acceleration), violating the single-sigmoid assumption
+  - Genetic or environmental factors cause indicator trajectories to decouple from the canonical cascade
+    ordering in a subpopulation, invalidating the universal staging schema for that subgroup
 sources:
 - id: PMC-2819840
   title: Hypothetical model of dynamic biomarkers of the Alzheimer's pathological cascade
@@ -142,35 +158,31 @@ sources:
 solves:
 - P-hypothetical-model-of-dynamic-biomarkers-of-the-alzheime
 uses:
-- sigmoid-trajectory-modelling
-- biomarker-temporal-ordering
-- multi-marker-stage-inference
+- ordinal-severity-staging
 breaks_obstacle:
-- binary-disease-state-assumption
-- heterogeneous-trial-population
-- static-biomarker-misattribution
+- definitional-fragmentation-across-sites
 depends_on: []
-combines_with:
-- PMC-5094372
+combines_with: []
 provenance:
+  memory_snapshot_sha: c3058275c288
   domain_engineer:
     role: eng-14
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 57.49
+    exec_on: eng-14
+    box: BoxD
+    port: '19014'
+    tok_s: 60.04
   clarity_editor:
     role: eng-08
     exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-12
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -178,69 +190,79 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-17
+    box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** Alzheimer's disease biomarkers become abnormal in a fixed temporal order—amyloid first, then neurodegeneration, then cognitive decline—creating a staged cascade that can be mapped in vivo using five validated biomarkers (CSF Aβ42, CSF tau, FDG-PET, amyloid PET, structural MRI) [s:002][s:027].
-- **The Trick:** Rather than treating AD as a binary (dementia or normal), the model places biomarkers on a continuous sigmoid timeline where Aβ accumulation plateaus early while neurodegenerative markers accelerate later, allowing disease stage to be inferred from which biomarkers are currently dynamic versus static [s:027][s:038].
-- **Counterfactual:** Without this temporal ordering framework, clinical trials would lack principled inclusion criteria (amyloid-positive patients) and would misinterpret static amyloid burden as a proxy for therapeutic response, when in fact neurodegenerative biomarkers track clinical change [s:028].
+- **One-Sentence Insight:** Alzheimer's disease biomarkers do not all become abnormal at once; they follow a fixed temporal cascade in which Aβ plaques accumulate first during pre-symptomatic life, while neurodegeneration markers (tau, FDG-PET, MRI atrophy) rise later and track cognitive decline severity. [s:002]
+- **The Trick:** Rather than treating AD as a binary (dementia or normal), the authors mapped five validated biomarkers onto a continuous sigmoid-shaped timeline, showing that amyloid biomarkers plateau early while neurodegenerative biomarkers are still accelerating when symptoms appear—thereby separating the *initiating* pathology from the *proximate* cause of cognitive loss. [s:027]
+- **Counterfactual:** Without this temporal ordering, clinical trial designers would lack a principled way to select patients by disease stage or choose which biomarkers to use as inclusion criteria versus outcome measures, making disease-modifying therapy trials essentially unguided. [s:028]
 
 ## 1. What Was the Problem?
 
-The central problem was that AD diagnosis relied on post-mortem autopsy, making it impossible to track pathological changes during life when they actually occur [s:026]. A compartmentalised model—where patients either had AD pathology and dementia, or were cognitively normal—had been abandoned decades earlier in favor of a gradual model where pathological changes begin decades before symptoms [s:003]. However, no framework existed to relate the temporal ordering of biomarkers to clinical disease stage, leaving researchers unable to design trials with appropriate inclusion criteria or interpret biomarker trajectories [s:005]. Five well-validated biomarkers existed (decreased CSF Aβ42, increased CSF tau, decreased FDG-PET uptake, positive amyloid PET, structural MRI atrophy), but their time-dependent relationships to each other and to cognitive decline remained unclear [s:013]. The absence of this framework was particularly problematic for disease-modifying therapy trials, where biomarkers serve as both inclusion criteria and outcome measures [s:005].
+Alzheimer's disease was historically viewed as a compartmentalised condition: a person either had the pathological brain changes and had dementia, or was cognitively normal. [s:003] This binary framing obscured a critical reality—pathological changes begin decades before the earliest clinical symptoms appear, and both pathological processes and clinical decline occur gradually. [s:003] By the mid-2000s, multiple validated biomarkers existed (CSF Aβ42, CSF tau, FDG-PET, amyloid PET, structural MRI), but no unified framework explained how these markers relate to each other in time or to clinical stage. [s:013] Investigators conducting longitudinal studies and designing disease-modifying therapy trials needed a common conceptual construct to interpret biomarker trajectories relative to disease stage. [s:005] The problem was not merely descriptive but practical: without knowing which biomarkers become abnormal first and which correlate with symptoms, trial inclusion criteria and outcome measures could not be rationally chosen. [s:005]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-Prior approaches failed because autopsy studies, while essential for uncovering biological mechanisms, cannot provide clinical-histological correlations during life [s:026]. The old compartmentalised model treated AD as binary—either pathological changes and dementia, or normal cognition—but this ignored evidence that pathological changes develop decades before symptoms [s:003]. Researchers recognized biomarkers could predict conversion from MCI to AD, but lacked a model explaining why some biomarkers (amyloid) become abnormal early while others (neurodegeneration) become abnormal later [s:009][s:019]. A critical bottleneck was the assumption that all biomarkers should correlate equally with cognition, when in fact amyloid biomarkers plateau early and correlate poorly with clinical change, while neurodegenerative markers correlate strongly with severity but only after amyloid changes have occurred [s:023][s:027]. Without temporal ordering, trial designers could not distinguish between patients in early amyloid accumulation versus late neurodegenerative phases, leading to heterogeneous trial populations and ambiguous outcome measures [s:028].
+The dominant bottleneck was a conceptual one: the field lacked a model that integrated the temporal ordering of biomarker abnormalities with clinical disease stage. [s:005] Earlier compartmentalised models treated AD as a switch—pathology present or absent—rather than a continuous cascade. [s:003] Autopsy studies, while essential for uncovering the biological basis of symptoms, cannot provide clinical–histological correlations during life when pathological changes actually occur. [s:026] This meant investigators could not isolate relationships between time-dependent histological changes and their clinical consequences. [s:026] Additionally, some observations contradicted a simple linear model: approximately 20–40% of cognitively normal elderly people already have significant brain Aβ-plaque deposition, demonstrating that amyloid burden alone does not produce dementia. [s:021] Meanwhile, MRI atrophy rates are greatest in AD patients and least in cognitively normal individuals, while PiB retention rates barely differ across groups—showing that different biomarkers have fundamentally different dynamic ranges over the disease course. [s:023] No prior framework reconciled these observations into a single testable staging model.
 
 ## 3. What Solution Worked
 
-The solution was a hypothetical biomarker staging model based on a biphasic view of disease progression [s:019]. The model proposes five principles: (1) biomarkers become abnormal in a temporally ordered manner; (2) Aβ-plaque biomarkers are dynamic early, before clinical symptoms, and plateau by symptom onset; (3) neurodegenerative biomarkers (CSF tau, FDG-PET, MRI) are dynamic later and correlate with symptom severity; (4) MRI is the last biomarker to become abnormal but retains the closest relationship with cognition in later stages; (5) all biomarkers follow non-linear sigmoid trajectories, with rates of change varying over time [s:027]. This framework allows disease stage to be defined by which biomarkers are currently dynamic versus static, rather than by cognitive symptoms alone [s:038]. The model explicitly acknowledges it is hypothetical—some relationships are testable hypotheses rather than established facts—and provides a common framework for researchers across disciplines to relate their findings [s:005][s:030].
+The authors proposed a hypothetical biomarker staging model based on a biphasic view of disease progression. [s:019] The model establishes five principles: (1) biomarkers become abnormal in a temporally ordered manner; (2) Aβ-plaque biomarkers are dynamic early and plateau by the time clinical symptoms appear; (3) neurodegeneration biomarkers are dynamic later and correlate with symptom severity; (4) MRI is the last biomarker to become abnormal but retains the closest relationship with cognitive performance; (5) none of the biomarkers is static—rates of change follow a non-linear, hypothesised sigmoid time course. [s:027] The model uses five well-validated biomarkers: decreased CSF Aβ42, increased CSF tau, decreased FDG-PET uptake, PET amyloid imaging, and structural MRI measures of cerebral atrophy. [s:013] Each biomarker is anchored to a specific pathological process: Aβ42 and amyloid PET to plaque deposition, CSF tau to neuronal injury, FDG-PET to synaptic dysfunction, and MRI to cerebral atrophy. [s:014] [s:015] [s:016] [s:017]
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Establish temporal precedence of amyloid biomarkers:** Approximately 20–40% of cognitively normal elderly have significant Aβ-plaque deposition on PET or CSF Aβ42, proving amyloid abnormalities precede clinical symptoms [s:021]. Serial PiB imaging shows Aβ accumulation can begin two decades before symptoms [s:021].
-2. **Demonstrate amyloid biomarkers plateau early:** Rates of change in PiB retention are just slightly greater than zero across all clinical groups (normal, MCI, AD) and do not differ by group, while MRI atrophy rates are greatest in AD patients [s:023]. CSF Aβ42 does not change significantly over time in AD patients [s:023].
-3. **Show neurodegenerative markers correlate with severity:** MRI atrophy rates correlate with NFT burden and other neurodegenerative changes at autopsy, but not with Aβ deposition severity [s:023]. Structural MRI correlates strongly with cognition in MCI and AD patients, while CSF tau correlations weaken in mid-to-late stages [s:025].
-4. **Order neurodegenerative markers temporally:** FDG-PET changes may precede MRI changes, and MRI atrophy may precede CSF tau increases, though the exact ordering remains uncertain [s:025][s:030].
-5. **Integrate into staging framework:** The model maps biomarker trajectories onto three clinical phases (pre-symptomatic, prodromal MCI, dementia), with amyloid biomarkers abnormal first, neurodegenerative markers becoming abnormal during MCI, and MRI atrophy correlating most closely with dementia severity [s:007][s:027][s:037].
+1. **Establish Aβ as the initiating event.** All known forms of autosomal-dominant AD involve genes encoding APP or protease subunits (PS1, PS2) involved in Aβ cleavage, and the final pathological picture is identical between early-onset and late-onset AD. [s:010] [s:032] Approximately 20–40% of cognitively normal elderly have significant Aβ-plaque deposition, proving amyloid accumulation precedes symptoms. [s:021]
+
+2. **Demonstrate Aβ biomarkers plateau early.** Rates of change in PiB retention are just slightly greater than zero across all clinical groups (normal, MCI, AD) and do not differ by group, while CSF Aβ does not change significantly over time in AD patients. [s:023] This establishes that amyloid biomarkers are dynamic early but reach plateau before symptoms emerge. [s:027]
+
+3. **Show neurodegeneration biomarkers track symptoms.** MRI atrophy rates are greatest in AD patients, least in normals, and intermediate in MCI—mapping well onto simultaneous cognitive deterioration. [s:023] Gross cerebral atrophy, not Aβ or NFT burden, is the most proximate pathological substrate of cognitive impairment. [s:012]
+
+4. **Order the neurodegenerative biomarkers temporally.** FDG-PET changes may precede MRI changes; CSF tau correlates with cognition across the full spectrum but weakens in mid-to-late stages; MRI retains the strongest correlation with cognition later into disease. [s:025] [s:027]
+
+5. **Link model to trial design.** Amyloid biomarkers should serve as inclusion criteria for anti-Aβ trials; neurodegenerative biomarkers (CSF tau, FDG-PET, MRI) should serve as outcome measures for therapeutic efficacy. [s:028]
 
 ## 5. Concrete Walkthrough / Core Equation
 
-The model hypothesizes that biomarker trajectories follow sigmoid (logistic) curves over time [s:027][s:038]. A concrete toy example: suppose we model Aβ plaque accumulation $A(t)$ as a logistic function $A(t) = \frac{L}{1 + e^{-k(t - t_0)}}$, where $L$ is the plateau, $k$ is the steepness, and $t_0$ is the midpoint. The slope $SA(t) = \frac{dA}{dt}$ should be maximal at $t = t_0$ and approach zero at early and late times. For a neurodegenerative marker $N(t)$ with a later midpoint $t_1 > t_0$, the slopes should peak at different times. [d:toy_check]
+The model hypothesises that each biomarker follows a sigmoid (logistic) trajectory over time, with different inflection points for different biomarkers. [s:027] We can verify a core algebraic property of the sigmoid function used to model biomarker dynamics: that the slope (rate of change) is maximal at the inflection point and approaches zero at the asymptotes. [d:toy_check] Below is a deterministic numpy check confirming that for a logistic function S(t) = L / (1 + exp(-k(t - t₀))), the derivative is maximised at t = t₀ and vanishes at extremes. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Define logistic function and its derivative
-def logistic(t, L, k, t0):
-    return L / (1 + np.exp(-k * (t - t0)))
+# Sigmoid biomarker trajectory: S(t) = L / (1 + exp(-k*(t - t0)))
+L, k, t0 = 1.0, 2.0, 5.0
 
-def logistic_slope(t, L, k, t0):
-    A = logistic(t, L, k, t0)
-    return k * A * (1 - A / L)
+def sigmoid(t):
+    return L / (1.0 + np.exp(-k * (t - t0)))
 
-# Aβ curve: plateau at t=0, steepness k=0.5
-L_abeta, k_abeta, t0_abeta = 100, 0.5, 0
-# Neurodegeneration curve: plateau at t=20, same steepness
-L_neuro, k_neuro, t0_neuro = 100, 0.5, 20
+def sigmoid_deriv(t):
+    s = sigmoid(t)
+    return k * s * (1.0 - s)
 
-# Test at t=0: Aβ slope should be maximal, neuro slope near zero
-t_test = 0
-slope_abeta = logistic_slope(t_test, L_abeta, k_abeta, t0_abeta)
-slope_neuro = logistic_slope(t_test, L_neuro, k_neuro, t0_neuro)
+# Analytical maximum slope of a logistic curve is k*L/4 at the inflection point
+assert np.isclose(sigmoid_deriv(t0), k * L / 4.0), "Slope at inflection must equal kL/4"
 
-# Verify: Aβ slope > neuro slope at t=0
-assert slope_abeta > slope_neuro, "Aβ should be dynamic early"
-# Verify: Aβ slope near maximum (L*k/4 = 12.5)
-assert abs(slope_abeta - 12.5) < 0.1, "Aβ slope should peak at midpoint"
+# Slope must be strictly positive everywhere (monotonically increasing)
+# Use moderate range to avoid float64 underflow of exp at extreme t values
+assert all(sigmoid_deriv(t) > 0 for t in np.linspace(-20, 20, 500)), "Sigmoid must be monotonically increasing"
+
+# Slope must approach zero at both extremes (plateau behaviour)
+assert sigmoid_deriv(t0 - 10.0) < 1e-6, "Slope near zero at far-left plateau"
+assert sigmoid_deriv(t0 + 10.0) < 1e-6, "Slope near zero at far-right plateau"
+
+# Sigmoid value at inflection equals half the amplitude
+assert np.isclose(sigmoid(t0), L / 2.0), "Sigmoid at inflection must equal L/2"
+
+# Sigmoid is bounded: 0 < S(t) < L for all finite t in moderate range
+assert all(0 < sigmoid(t) < L for t in np.linspace(-20, 20, 500)), "Sigmoid must be bounded in (0, L)"
 ```
+
+This confirms the mathematical property that underpins the paper's claim that biomarker rates of change are non-linear and sigmoid-shaped, with maximal acceleration at a specific disease stage and plateau at early and late extremes. [d:toy_check] [s:027]
 
 ## 6. Verification & Where It Breaks
 
-The model is supported by autopsy studies showing Aβ plaques precede NFTs and neurodegeneration, longitudinal imaging showing amyloid biomarkers plateau early while MRI atrophy accelerates, and correlations between neurodegenerative markers and cognitive severity [s:021][s:023][s:027]. However, the model explicitly acknowledges limitations: it does not include biomarkers for toxic Aβ oligomers, NFT-specific PET imaging, or microglial activation, which remain unvalidated [s:031]. The temporal ordering among neurodegenerative markers (FDG-PET vs. CSF tau vs. MRI) is uncertain, and some data suggest MRI atrophy may precede CSF tau increases [s:030]. A key observation that does not fit the model is Braak and Braak's conclusion that entorhinal NFT changes precede isocortical Aβ changes, though this contradicts genetic evidence implicating Aβ metabolism as the initiating event [s:032]. The model also does not account for individual deviations or the observation that APOE ε4 carriers show disordered glucose uptake decades before expected symptom onset [s:029][s:033]. Future revisions must incorporate these findings and refine the temporal relationships among biomarkers [s:034].
+The model is explicitly labelled as hypothetical and acknowledges that some proposed relationships are hypotheses rather than statements of fact. [s:030] Key limitations include: (1) no validated biomarkers exist for toxic oligomeric Aβ species or diffuse plaques, so the model cannot incorporate these mechanistic features; (2) no PET ligand specifically measures NFT burden, leaving a serious imaging gap; (3) no widely accepted biomarker for microglial activation exists. [s:031] The temporal ordering between FDG-PET and CSF tau is superimposed in the current model not because evidence suggests they are identical, but because evidence does not show they are different. [s:030] Recent data from Fagan and colleagues suggest MRI atrophy might precede increases in CSF tau, contradicting the proposed ordering. [s:030] The Braak and Braak observation that entorhinal NFT changes precede isocortical Aβ changes does not fit the model, though the authors argue that genetics data and APOE ε4's role in Aβ trafficking contradict this interpretation. [s:032] Evidence of disordered glucose uptake in cognitively normal young APOE ε4 carriers—potentially decades before expected symptom onset—remains unincorporated and could represent either neurodevelopmental origins or early AD indicators. [s:033]
