@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2750722266",
+  "md_path": "streams/economics/solved/2020-are-ideas-getting-harder-to-find-w2750722266.md",
+  "md_sha256": "f35f8b7bce710c2d9441db2ff163f78580dc6d90778f9cde135e517c4d01e7c2",
+  "source_sha256": "6be17bb6e8575661be8735156c2df6ad7c1f8c21468989f5ddac98976c53c4fe",
+  "canonical_title": "Are Ideas Getting Harder to Find?",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:15:52.033109+00:00"
+}
