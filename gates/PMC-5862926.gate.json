@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5862926",
+  "md_path": "streams/mathematics/solved/2017-bayesian-inference-for-psychology-part-ii-example-applications-with-pmc-5862926.md",
+  "md_sha256": "eadc58100377b5a44e1cfc98a9ce8c0751fedc37e72321423a7df814f660e3f7",
+  "source_sha256": "39045b6305c9d57c1e17742b9a4b29a5c5b49887a43f8bea79c2ccb98e0d1264",
+  "canonical_title": "Bayesian inference for psychology. Part II: Example applications with JASP",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:36:36.929857+00:00"
+}
