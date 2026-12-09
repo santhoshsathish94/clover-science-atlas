@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5706658",
+  "md_path": "streams/biology-genetics/solved/2017-rna-targeting-with-crispr-cas13-pmc-5706658.md",
+  "md_sha256": "e9710ecf0fc68c9a95ea87ce691a6feed0e945dcf3ea56a2256bc8ad2d440ef2",
+  "source_sha256": "c49238603b378f6b9153d13e4f11dd1f689f8e8641e794b2761c5588bb20d412",
+  "canonical_title": "RNA targeting with CRISPR\u2013Cas13",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:23:34.758333+00:00"
+}
