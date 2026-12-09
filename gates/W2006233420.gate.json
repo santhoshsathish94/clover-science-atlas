@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2006233420",
+  "md_path": "streams/earth-climate/solved/2012-preservation-of-organic-matter-in-sediments-promoted-by-iron-w2006233420.md",
+  "md_sha256": "dc93336959325cabe4b5655100e83a1dbe8140b223bcf8952fc0ed0b97767333",
+  "source_sha256": "d1cf39d64634f823bd386d9e38c20838e329ddc29d23117692e32daeebab7094",
+  "canonical_title": "Preservation of organic matter in sediments promoted by iron",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:01:19.559601+00:00"
+}
