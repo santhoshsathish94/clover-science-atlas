@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13017497",
+  "md_path": "streams/computer-science/solved/2026-towards-end-to-end-automation-of-ai-research-pmc-13017497.md",
+  "md_sha256": "588a331e533fbcd8b795ea7a009bf73eb67f7708fbc2101940f86ff027a7223c",
+  "source_sha256": "c8fbac8450f881e4593ddcd4328f415610556e61b5b11c34d29508765c62afe5",
+  "canonical_title": "Towards end-to-end automation of AI research",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:00:24.389507+00:00"
+}
