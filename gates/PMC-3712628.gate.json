@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3712628",
+  "md_path": "streams/biology-genetics/solved/2013-rna-guided-human-genome-engineering-via-cas9-pmc-3712628.md",
+  "md_sha256": "0cb667f674ece97eb4e38d53e91470857a12d0cbaab6116d5765c3acc18bce0d",
+  "source_sha256": "7f111d3a06d45b203f84724966f510e27c5452f539ab797e097f6aad9f13e6a6",
+  "canonical_title": "RNA-Guided Human Genome Engineering via Cas9",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:07:54.766956+00:00"
+}
