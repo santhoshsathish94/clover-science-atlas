@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3412702",
+  "md_path": "streams/biology-genetics/solved/2012-primer-blast-a-tool-to-design-target-specific-primers-for-polymerase-pmc-3412702.md",
+  "md_sha256": "11a81422d076e8e9265fa3be145bc8d053ac9aff5d6a1ee1ae56d152e6583de1",
+  "source_sha256": "b16c91cd6459653f9641a944d9599284c83cbe63922054b1071a0057c8337084",
+  "canonical_title": "Primer-BLAST: A tool to design target-specific primers for polymerase chain reaction",
+  "canonical_year": 2012,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:50:59.445739+00:00"
+}
