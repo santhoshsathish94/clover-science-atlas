@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4615579",
+  "md_path": "streams/materials/solved/2015-accelerated-wound-healing-by-injectable-microporous-gel-scaffolds-as-pmc-4615579.md",
+  "md_sha256": "a49f8b804e105349118055a7cae7e5377e2dd10489faea53aba1e118ee9aa3d8",
+  "source_sha256": "f7f129d39c5f6838f5c6effd703300dbb9180a1b628ceac2e4588fba9a150fc9",
+  "canonical_title": "Accelerated wound healing by injectable microporous gel scaffolds assembled from annealed building blocks",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:23:12.209465+00:00"
+}
