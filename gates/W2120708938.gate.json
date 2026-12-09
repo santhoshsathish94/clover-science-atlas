@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2120708938",
+  "md_path": "streams/ai-solved-science/solved/2006-domain-adaptation-for-statistical-classifiers-w2120708938.md",
+  "md_sha256": "9d0df248bd8e9bf6b805d8151350fb9fb2cec3f5a7397bee3c50b46c41343ec2",
+  "source_sha256": "d57b807921faecc58ff3e097cced90f3892185dd7ead9a4ce7e701367274b356",
+  "canonical_title": "Domain Adaptation for Statistical Classifiers",
+  "canonical_year": 2006,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:52:38.866181+00:00"
+}
