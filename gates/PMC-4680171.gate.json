@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4680171",
+  "md_path": "streams/neuroscience/solved/2014-effects-of-targeted-delivery-of-propionate-to-the-human-colon-on-app-pmc-4680171.md",
+  "md_sha256": "6e9288a6e9aecc66ada2bdcb7d5de5f068b64622f98b2683fd6e3878c8ae7c55",
+  "source_sha256": "e47764d326c4544da67c39f7135061d9a9a18e93e2c6cd023ebc1f1c78ae5781",
+  "canonical_title": "Effects of targeted delivery of propionate to the human colon on appetite regulation, body weight maintenance and adiposity in overweight adults",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:04:21.666698+00:00"
+}
