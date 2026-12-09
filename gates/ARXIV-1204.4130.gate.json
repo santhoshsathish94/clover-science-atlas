@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1204.4130",
+  "md_path": "streams/physics/solved/2012-anomalous-zero-bias-conductance-peak-in-a-nb-insb-nanowire-nb-hybrid-arxiv-1204.4130.md",
+  "md_sha256": "7120d387d2bcb99745beb5e15e195a693b4cab5b297b822d0a337b604c13c9d2",
+  "source_sha256": "68e095e510e0632f8f68599acc3af90ec71670fe7bea61f62429e25661ea24c6",
+  "canonical_title": "Anomalous Zero-Bias Conductance Peak in a Nb\u2013InSb Nanowire\u2013Nb Hybrid Device",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:27:21.591997+00:00"
+}
