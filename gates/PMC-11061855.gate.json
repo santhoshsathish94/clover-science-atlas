@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11061855",
+  "md_path": "streams/chemistry/solved/2019-pore-space-partition-within-a-metal-organic-framework-for-highly-eff-pmc-11061855.md",
+  "md_sha256": "0f9ade04ee60a92c4fe9b2d7e82c30de1a846f862bf54f061c13722b65774d68",
+  "source_sha256": "01c2e50f521cbf52b7cfbe03246e83754ed3ebd9a7b7468375db7bca0f7ae937",
+  "canonical_title": "Pore Space Partition within a Metal\u2013Organic Framework for Highly Efficient C2H2/CO2 Separation",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:58:13.356440+00:00"
+}
