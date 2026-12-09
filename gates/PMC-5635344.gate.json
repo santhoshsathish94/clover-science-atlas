@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5635344",
+  "md_path": "streams/neuroscience/solved/2017-identification-of-autism-spectrum-disorder-using-deep-learning-and-t-pmc-5635344.md",
+  "md_sha256": "d404303b0de12daa75d40049753602ffabca6f282881be3776666020aba92f6c",
+  "source_sha256": "00ad2332e45baa3ad72fd30577cf97e16b3c98b2f6966e024f7909a1499de8f6",
+  "canonical_title": "Identification of autism spectrum disorder using deep learning and the ABIDE dataset",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:40:34.175635+00:00"
+}
