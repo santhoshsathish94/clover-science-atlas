@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12804088",
+  "md_path": "streams/physics/solved/2026-little-red-dots-as-young-supermassive-black-holes-in-dense-ionized-c-pmc-12804088.md",
+  "md_sha256": "f6eb8914de93b95b735d5789933c29e9e2653106aa1e0e5e606fb68c142345ac",
+  "source_sha256": "52d7aad5eb865986765b5908b6b9172754aba054ceebe56249a7b2adafa5622b",
+  "canonical_title": "Little red dots as young supermassive black holes in dense ionized cocoons",
+  "canonical_year": 2026,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:49:32.419933+00:00"
+}
