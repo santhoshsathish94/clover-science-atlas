@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11039632",
+  "md_path": "streams/chemistry/solved/2024-highly-defective-ultra-small-tetravalent-mof-nanocrystals-pmc-11039632.md",
+  "md_sha256": "5a218efc344aeccac5d5cc3685bbf1216fd72323bbab37d374e2c7e3e04c7057",
+  "source_sha256": "bbf230015b9733d1f936fcc35274832bafcefaaab523642f074a3deb7e684e62",
+  "canonical_title": "Highly defective ultra-small tetravalent MOF nanocrystals",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:52:30.286260+00:00"
+}
