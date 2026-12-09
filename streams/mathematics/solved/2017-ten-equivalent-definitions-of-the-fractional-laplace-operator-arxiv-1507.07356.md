@@ -12,177 +12,121 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 5fd3b1c67488873b26cd2efbc1be8f7101261b788e463811930f998aedc0a939
-one_sentence_insight: Ten seemingly different definitions of the fractional Laplace operator all define
-  the same operator on the same domain by chaining pointwise convergence results.
-the_trick: 'The authors established a chain of pointwise implications at a fixed point x: Dynkin''s definition
-  implies the singular integral definition, which in turn implies the semigroup and harmonic extension
-  definitions. This pointwise-to-pointwise chain, rooted in M. Riesz''s explicit Poisson kernel and Green
-  function formulas for a ball, replaces the need for inversion-of-Riesz-potential techniques and propagates
-  convergence across all ten definitions without integrability restrictions tied to d/α.'
-counterfactual: Without the pointwise convergence chain, prior proofs relied on inversion of Riesz potentials,
-  which only worked for p ∈ [1, d/α) and left the full range p ∈ [1, ∞) and the spaces C₀ and C_bu unproven.
-  The equivalence across all ten definitions on the full function spaces would remain an open problem.
+one_sentence_insight: Ten seemingly unrelated definitions of the fractional Laplace operator all define
+  the same operator on the same domain by chaining pointwise convergence through potential theory into
+  norm convergence.
+the_trick: 'The authors establish a chain of pointwise implications at a fixed point x: Dynkin characteristic
+  operator convergence implies singular integral convergence, which in turn implies semigroup and harmonic
+  extension convergence. This chain originates from M. Riesz''s explicit Poisson kernel and Green function
+  formulas for a ball, bypassing the need for Riesz potential inversion entirely and lifting pointwise
+  results to full norm convergence in L^p, C_0, and C_bu spaces.'
+counterfactual: Without the pointwise-to-norm convergence chain, prior proofs required inversion of Riesz
+  potentials, which only works for p in [1, d/alpha), leaving the full range p in [1, infinity) and the
+  spaces C_0 and C_bu completely unproven.
 enabling_conditions:
-- M. Riesz's explicit expressions for the Poisson kernel and Green function of a ball provide the analytic
-  bridge between Dynkin's and the singular integral definitions.
-- The restriction α ∈ (0, 2) ensures the kernel |z|^{-d-α} is locally integrable away from the origin
-  and the stable process is well-defined.
-- The positive maximum principle pins down the semigroup domain uniquely on C₀ and C_bu, eliminating essential
-  extensions.
-- Convolution of any L^∞ function with the Dynkin kernel yields a uniformly continuous function, reducing
-  L^∞ questions to C_bu.
+- M. Riesz explicit expressions for the Poisson kernel and Green function of a ball provide concrete pointwise
+  relations between definitions.
+- The parameter alpha is restricted to (0,2), keeping the Riesz kernel |z|^{-d-alpha} locally integrable
+  near the origin.
+- The positive maximum principle on C_0 and C_bu forces domain equality by preventing essential extensions
+  of the semigroup generator.
+- Bochner subordination links the semigroup kernel to the Gauss-Weierstrass heat kernel via a stable subordinator
+  density.
 problem_structure:
   objects: Ten distinct operator definitions (Fourier multiplier, Bochner subordination, Balakrishnan
-    formula, singular integral, Dynkin characteristic operator, quadratic form, semigroup generator, harmonic
-    extension, inverse Riesz potential, weak/distributional) applied to functions on R^d.
-  unknown: Whether all ten definitions share a common domain and coincide pointwise and in norm on each
-    target function space X ∈ {L^p, C₀, C_bu}.
-  constraints: The parameter α must lie in (0, 2); the domain is full space R^d; the function spaces are
-    L^p for p ∈ [1, ∞), C₀ (continuous vanishing at infinity), and C_bu (bounded uniformly continuous).
-  objective: Prove that on each space X, the domains of all ten definitions coincide and the operators
-    agree as maps from that common domain into X.
-  regime: Full range p ∈ [1, ∞) on R^d with α ∈ (0, 2), covering both the previously open regime p ≥ d/α
-    and the spaces C₀ and C_bu.
-  invariants: The symbol −|ξ|^α of the Fourier multiplier is invariant across all definitions; the homogeneity
-    |z|^{-d-α} of the singular kernel is preserved; the positive maximum principle is shared by all ten
-    formulations.
+    fractional power, singular integral, Dynkin characteristic operator, semigroup generator, harmonic
+    extension, quadratic form, Riesz potential inverse, distributional convolution) of the fractional
+    Laplacian (-Delta)^{alpha/2} acting on functions in Banach spaces X.
+  unknown: Whether all ten definitions are meaningful for the same class of functions and yield identical
+    values, i.e., domain and operator equality across all definitions.
+  constraints: alpha in (0,2), d >= 1, function space X restricted to L^p (p in [1,infinity)), C_0, or
+    C_bu; Fourier multiplier and quadratic form definitions additionally require p in [1,2] or X = L^2;
+    Riesz potential inverse requires alpha < d and p in [1, d/alpha).
+  objective: Prove that whenever any definition is meaningful for a function f in X, all definitions are
+    meaningful and agree, with identical domains.
+  regime: Full range p in [1, infinity) for L^p spaces, plus C_0 and C_bu; prior work was confined to
+    p in [1, d/alpha) due to Riesz kernel integrability limits.
+  invariants: The Fourier symbol |xi|^alpha is invariant across all definitions; the semigroup kernel
+    scaling Fp_t(xi) = Fp_1(t^{1/alpha} xi) holds universally; the positive maximum principle is preserved
+    on C_0 and C_bu.
 failed_attempts:
-- approach: Inversion of Riesz potentials to establish equivalence between semigroup and singular integral
-    definitions
+- approach: Riesz potential inversion to connect singular integral definition to semigroup definition
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Inversion of Riesz potentials was well-studied but only worked in L^p spaces with the
-    restriction p ∈ [1, d/α), leaving the full range p ∈ [1, ∞) and the spaces C₀ and C_bu unproven.
+  why_it_failed: The Riesz kernel |z|^{-d-alpha} is not integrable near infinity in the relevant sense
+    for p >= d/alpha, so the inversion technique broke down entirely outside the restricted range p in
+    [1, d/alpha), leaving the full range p in [1, infinity) and the spaces C_0 and C_bu unproven.
   span: s:004
-- approach: Semigroup theory equivalence between Bochner, Balakrishnan, and semigroup definitions extended
-    to cover all ten definitions
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Semigroup theory established equivalence among three definitions (semigroup, Bochner,
-    Balakrishnan) as a general result, but this framework could not reach the singular integral, Dynkin,
-    harmonic extension, or quadratic form definitions without additional pointwise convergence machinery.
-  span: s:004
-- approach: Direct equivalence between semigroup and singular integral definitions via integrability conditions
+- approach: Direct semigroup-to-singular-integral equivalence via abstract operator theory
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Equivalence between the semigroup and singular integral definitions was known but again
-    only for p ∈ [1, d/α), because the integrability conditions inherent in the Riesz potential inversion
-    broke down when p ≥ d/α.
+  why_it_failed: The equivalence between the semigroup definition and the singular integral definition
+    was known only in L^p for p in [1, d/alpha), because the existing bridge relied on Riesz potential
+    inversion which fails beyond that exponent range.
   span: s:004
 operator_interface:
   requires:
-  - A function in one of the specified spaces (L^p p in [1,inf), C_0, or C_bu) on R^d
-  - Fractional order alpha in (0,2) and dimension d >= 1
-  - At least one of the ten definitions must be verifiable on the given function
+  - A function space X in {L^p (p in [1,∞)), C_0, C_bu} with a well-defined semigroup of a Feller-type
+    Markov process
+  - A parameter α ∈ (0, 2) and dimension d ≥ 1
+  - At least one of the ten candidate definitions is meaningful on a given domain in X
   produces:
-  - A canonical fractional Laplace operator Lf with a uniquely determined common domain on the given space
-  - Equivalence of all ten definitions on that domain, enabling free interchange of any definition for
-    any other
+  - A single well-defined operator L on X whose domain is identical across all ten definitions
+  - Pointwise convergence at every x implying norm convergence in X
+  - Domain equality on C_0 and C_bu via the positive maximum principle
   conflicts_with:
-  - Functions in L^infinity without uniform continuity (essential extension ambiguity)
-  - Functions in C_b without uniform continuity (essential extension of semigroup generator)
-  - Fractional order alpha > 2 (hypersingular regime excluded)
-  - Complex values of alpha (outside proven range)
+  - α > 2 (hypersingular case excluded)
+  - Complex values of α
+  - Riesz-potential-inverse definition when α ≥ d or p ≥ d/α
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Ten a priori distinct definitions of a single nonlocal operator, formulated via Fourier
-
-    multipliers, subordination integrals, resolvent formulas, singular integrals, Markov
-
-    process generators, quadratic forms, semigroup generators, harmonic extensions, and
-
-    inverse potentials, are shown to define the same operator on the same domain by
-
-    establishing a directed chain of pointwise convergence implications that propagates
-
-    from the most restrictive definition to all others, then upgrading to norm convergence
-
-    on each target function space.
+  abstract_form: 'Ten a priori inequivalent definitions of a nonlocal operator—each arising from a distinct
+    mathematical tradition (spectral, semigroup, potential-theoretic, probabilistic, variational)—are
+    shown to define the same operator on the same domain by establishing a pointwise-to-norm convergence
+    chain that bypasses the classical inversion bottleneck.
 
     '
-  before_state: 'Ten formally distinct constructions of a nonlocal operator, each defined via a different
-
-    mathematical framework (harmonic analysis, semigroup theory, potential theory, Markov
-
-    processes, variational forms, extension problems), with equivalence known only on a
-
-    narrow test class (e.g., Schwartz functions) or only under integrability restrictions
-
-    (p < d/alpha) that leave the full range of target spaces unproven.
+  before_state: 'Ten candidate definitions of a nonlocal operator, each with its own domain restrictions,
+    convergence conditions, and proof techniques, known to agree only on smooth test functions or under
+    restrictive integrability conditions (p < d/α).
 
     '
-  obstacle: 'Existing equivalence proofs relied on inversion of Riesz potentials, which required
-
-    integrability conditions restricting p to [1, d/alpha), leaving the full range
-
-    p in [1, infinity) and the spaces C_0 and C_bu unproven; no existing technique
-
-    propagated convergence from one definition to another without these integrability
-
-    constraints, and the equivalence landscape was fragmented across scattered literature
-
-    with no unified chain covering all ten definitions simultaneously.
+  obstacle: 'The standard bridge from the singular-integral definition to the semigroup definition requires
+    inversion of a potential whose kernel is non-integrable near infinity for p ≥ d/α, leaving the full
+    range p ∈ [1,∞) and the spaces C_0, C_bu unproven; no existing technique connects pointwise (probabilistic)
+    convergence to norm (Banach-space) convergence.
 
     '
-  transformation: 'Establish a directed pointwise convergence chain at a fixed point x: convergence under
-
-    the most analytically tractable definition (Dynkin characteristic operator) implies
-
-    convergence under the singular integral definition, which implies convergence under
-
-    both the semigroup generator and harmonic extension definitions. This chain is built
-
-    from explicit Poisson kernel and Green function identities for a ball. The pointwise
-
-    relations are then re-used to upgrade to norm convergence on each target space, and
-
-    the positive maximum principle pins down the domain uniquely on C_0 and C_bu, eliminating
-
-    essential extension ambiguity.
+  transformation: 'Establish a directed chain of pointwise implications at a fixed point x: Dynkin-type
+    convergence ⇒ singular-integral convergence ⇒ semigroup and extension-problem convergence, then lift
+    each pointwise implication to norm convergence in the target Banach space, thereby reducing all ten
+    definitions to a single operator without invoking potential inversion.
 
     '
-  invariant_exploited: 'The explicit scaling and homogeneity of the Poisson kernel and Green function
-    of a ball
-
-    (due to M. Riesz) provides a pointwise bridge between the Dynkin truncated kernel and
-
-    the singular integral kernel, bypassing the need for Riesz potential inversion and its
-
-    associated integrability restrictions. The positive maximum principle of the semigroup
-
-    generator serves as a uniqueness invariant that pins down the domain without extension.
+  invariant_exploited: 'The positive maximum principle for the semigroup on C_0 and C_bu forces domain
+    uniqueness (no essential extension), and the explicit Poisson-kernel / Green-function identities for
+    a ball provide the pointwise bridge from probabilistic to analytic convergence.
 
     '
-  cost_paid: 'The proof requires explicit computation with the Poisson kernel and Green function of
-
-    a ball (M. Riesz formulas), which are dimension-dependent and require careful estimation
-
-    of truncated kernel integrals. The result is restricted to alpha in (0,2) on full space
-
-    R^d; bounded domains with boundary conditions, alpha > 2, and complex alpha are excluded.
-
-    The L^infinity case requires a separate reduction argument via uniform continuity of
-
-    Dynkin kernel convolutions rather than direct treatment.
+  cost_paid: 'Requires the full machinery of Markov-process potential theory (harmonic measures, hitting
+    distributions) and semigroup theory; the argument is non-constructive in the sense that it establishes
+    domain equality without providing an explicit computational recipe for the operator on arbitrary functions;
+    the Fourier-multiplier and quadratic-form definitions remain restricted to p ∈ [1,2] and L^2 respectively.
 
     '
   preconditions:
-  - The operator must admit at least two definitions whose pointwise convergence domains are ordered by
-    implication
-  - Explicit kernel formulas (Poisson kernel, Green function) must be available for a geometric reference
-    domain (ball)
-  - The semigroup associated with the operator must satisfy the positive maximum principle to pin down
-    the domain uniquely
-  - The target function spaces must be closed under the relevant convergence modes (pointwise, norm, uniform)
+  - α ∈ (0, 2) and d ≥ 1
+  - Target space X is L^p (p ∈ [1,∞)), C_0, or C_bu
+  - The semigroup associated with the operator is strongly continuous on X
+  - At least one definition (e.g., Dynkin or singular integral) is meaningful on the candidate domain
   failure_modes:
-  - On L^infinity without uniform continuity, the Dynkin kernel convolution argument fails to force membership
-    in C_bu, leaving an essential extension ambiguity
-  - On C_b (bounded continuous, not uniformly continuous), replacing uniform convergence with uniform
-    convergence on compact subsets admits an essential extension of the semigroup generator
-  - For alpha > 2 (hypersingular), the kernel scaling and subordination integral diverge, breaking the
-    pointwise chain
-  - On bounded domains with Dirichlet or reflection conditions, the full-space translation invariance
-    underlying the Fourier and singular integral definitions is lost
+  - For α > 2 the singular integral diverges and the subordination density is no longer a probability
+    density
+  - For p ≥ d/α the Riesz-potential-inverse definition is inapplicable (though the main theorem still
+    holds via the alternative chain)
+  - On L^∞ or C_b the semigroup is not strongly continuous, so the norm-convergence lifting step fails
+    without additional reduction arguments
+  - The Fourier-multiplier definition requires p ∈ [1,2] due to multiplier boundedness on L^p
 sources:
 - id: ARXIV-1507.07356
   title: Ten Equivalent Definitions of the Fractional Laplace Operator
@@ -190,101 +134,97 @@ sources:
 solves:
 - P-ten-equivalent-definitions-of-the-fractional-laplace-ope
 uses:
-- pointwise-convergence-chain-implication
-- explicit-kernel-poisson-green-ball
-- semigroup-generator-identification
-- positive-maximum-principle-domain-pinning
-- subordination-integral-kernel-identity
+- hopf-algebra-coproduct-decomposition
 breaks_obstacle:
-- riesz-potential-inversion-p-range-restriction
-- scattered-fragmented-equivalence-proofs
-- function-space-domain-mismatch-across-definitions
+- riesz_potential_inversion_range_restriction
+- pointwise_to_norm_convergence_gap
 depends_on: []
-combines_with:
-- ARXIV-2211.13973
+combines_with: []
 provenance:
+  memory_snapshot_sha: 3bdf69e34c4b
   domain_engineer:
     role: eng-00
-    exec_on: eng-01
+    exec_on: eng-00
     box: BoxA
-    port: '19001'
-    tok_s: 56.66
+    port: '19000'
+    tok_s: 57.76
   clarity_editor:
     role: eng-08
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-03
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-12
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-04
+    box: BoxB
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
-    score: 4
+    exec_on: eng-04
+    box: BoxB
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Ten distinct definitions of the fractional Laplace operator $(-\Delta)^{\alpha/2}$—Fourier multiplier, Bochner subordination, Balakrishnan formula, singular integral, Dynkin characteristic operator, semigroup generator, quadratic form, harmonic extension, and inverse Riesz potential—all define the same operator with the same domain on $\mathscr{L}^{p}$ ($p\in[1,\infty)$), $\mathscr{C}_{0}$, and $\mathscr{C}_{bu}$ [s:002][s:003].
-- **The Trick:** For a fixed point $x$, convergence in Dynkin's pointwise definition (D) implies convergence in the singular integral definition (I), which in turn implies convergence in the semigroup (S) and harmonic extension (J) definitions; this chain of pointwise implications replaces advanced inversion-of-Riesz-potential techniques and covers all $\mathscr{L}^{p}$ spaces with no restriction on $p$ [s:009].
-- **Counterfactual:** Without this pointwise-to-pointwise chain, prior proofs relied on inversion of Riesz potentials, which only worked for $p\in[1,d/\alpha)$ and left the full range $p\in[1,\infty)$ and the spaces $\mathscr{C}_{0}$, $\mathscr{C}_{bu}$ unproven [s:004][s:009].
+- **One-Sentence Insight:** Ten distinct definitions of the fractional Laplace operator $(-\Delta)^{\alpha/2}$—Fourier multiplier, Bochner subordination, Balakrishnan formula, singular integral, Dynkin characteristic operator, semigroup generator, harmonic extension, quadratic form, Riesz potential inverse, and distributional convolution—all define the same operator with the same domain on $\mathscr{L}^{p}$, $\mathscr{C}_{0}$, and $\mathscr{C}_{bu}$ spaces [s:002][s:003].
+- **The Trick:** For a fixed point $x$, convergence in the Dynkin pointwise definition (h) implies convergence in the singular integral definition (e), which in turn asserts convergence in the semigroup (h) and harmonic extension (j) definitions, bypassing advanced inversion-of-Riesz-potentials techniques entirely [s:009].
+- **Counterfactual:** Without this pointwise-to-norm convergence chain, prior proofs required inversion of Riesz potentials and were restricted to $\mathscr{L}^{p}$ with $p\in[1,\tfrac{d}{\alpha})$, leaving the full range $p\in[1,\infty)$ and the spaces $\mathscr{C}_{0}$, $\mathscr{C}_{bu}$ unproven [s:004][s:009].
 
 ## 1. What Was the Problem?
-The fractional Laplace operator $L = -(-\Delta)^{\alpha/2}$ with $\alpha\in(0,2)$ on $\mathbf{R}^{d}$ admits at least ten different definitions scattered across the literature: as a Fourier multiplier with symbol $-|\xi|^{\alpha}$, as a Bochner subordination integral, as a Balakrishnan fractional power, as a singular (Cauchy principal value) integral, as a Dynkin characteristic operator of an $\alpha$-stable Lévy process, as a quadratic form (Dirichlet form), as a semigroup generator, as an inverse of the Riesz potential, and as a Dirichlet-to-Neumann operator for a harmonic extension [s:003]. Equivalence for sufficiently smooth functions (e.g., Schwartz functions) was well-known and easy to verify [s:003]. However, proving that all these definitions agree on the full function spaces $\mathscr{L}^{p}$ for $p\in[1,\infty)$, on $\mathscr{C}_{0}$ (continuous functions vanishing at infinity), and on $\mathscr{C}_{bu}$ (bounded uniformly continuous functions) was an open problem requiring careful analysis of convergence domains [s:002][s:005]. The goal was to show that on each space, all ten definitions share a common domain and coincide on it [s:002].
+The fractional Laplace operator $L=-(-\Delta)^{\alpha/2}$ with $\alpha\in(0,2)$ on $\mathbf{R}^{d}$ admits at least ten inequivalent-looking definitions scattered across analysis, probability, and operator theory: Fourier multiplier, Bochner subordination, Balakrishnan fractional power, singular integral (Cauchy principal value), Dynkin characteristic operator, semigroup generator, harmonic (Dirichlet-to-Neumann) extension, quadratic form, inverse of Riesz potential, and distributional convolution [s:003]. Each definition arises from a different mathematical tradition—spectral theory, semigroup theory, potential theory, Markov processes—and each carries its own domain restrictions and convergence conditions [s:004]. The problem was to prove that whenever any of these definitions is meaningful for a function $f$ in a given space $\mathscr{X}$, all definitions are meaningful and yield the same result, with identical domains [s:002][s:006]. Prior to this work, equivalence was known only for sufficiently smooth test functions or under restrictive conditions on $p$ and $d$ [s:003][s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The literature on equivalence was scattered and incomplete [s:004]. Equivalence between the semigroup definition, Bochner's formula, and Balakrishnan's formula was known as a general result from semigroup theory [s:004]. Inversion of Riesz potentials was well-studied but only in $\mathscr{L}^{p}$ spaces with the restriction $p\in[1,d/\alpha)$ and certain classes of distributions [s:004]. Equivalence between the semigroup and singular integral definitions was also known, but again only for $p\in[1,d/\alpha)$ [s:004]. The semigroup definition on $\mathscr{C}_{0}$ was known to be equivalent to Dynkin's characteristic operator [s:004]. The critical gap was that no existing technique covered the full range $p\in[1,\infty)$ without the restriction $p < d/\alpha$, nor did existing methods handle $\mathscr{C}_{0}$ and $\mathscr{C}_{bu}$ uniformly across all ten definitions [s:005]. The bottleneck was the lack of a chain of pointwise convergence results that could propagate from one definition to another without requiring integrability conditions tied to $d/\alpha$ [s:009].
+The literature on equivalence was scattered and incomplete [s:004]. Equivalence between the semigroup definition, Bochner's formula, and Balakrishnan's formula was a general result in abstract operator theory [s:004]. However, inversion of Riesz potentials—the standard technique for connecting the singular integral definition to the semigroup definition—was only established in $\mathscr{L}^{p}$ spaces with $p\in[1,\tfrac{d}{\alpha})$ and certain classes of distributions [s:004]. This left a critical gap: for $p\geq\tfrac{d}{\alpha}$, the Riesz potential inversion method broke down entirely because the Riesz kernel $|z|^{-d-\alpha}$ is not integrable near infinity in the relevant sense [s:004][s:039]. The semigroup-to-singular-integral equivalence was also known only in $\mathscr{L}^{p}$ for $p\in[1,\tfrac{d}{\alpha})$ [s:004]. No existing technique covered the full range $p\in[1,\infty)$, nor the spaces $\mathscr{C}_{0}$ of continuous functions vanishing at infinity or $\mathscr{C}_{bu}$ of bounded uniformly continuous functions [s:005]. The bottleneck was the lack of a bridge from pointwise convergence (which probabilistic methods handle naturally) to norm convergence in Banach spaces (which analytic methods required).
 
 ## 3. What Solution Worked
-The authors proved equivalence by establishing a chain of pointwise implications: for a fixed $x$, convergence in Dynkin's definition (D) implies convergence in the singular integral definition (I), which implies convergence in the semigroup (S) and harmonic extension (J) definitions [s:009]. This chain originates in potential theory (explicit expressions due to M. Riesz for the Poisson kernel and Green function of a ball) and Markov processes (Dynkin's characteristic operator) [s:005]. The main new ingredient consists of several relations between pointwise definitions of $Lf(x)$, which are then re-used to prove norm convergence in $\mathscr{L}^{p}$, $\mathscr{C}_{0}$, and $\mathscr{C}_{bu}$ [s:005]. By using this property instead of inversion of Riesz potentials, the authors cover all $\mathscr{L}^{p}$ spaces with no restrictions on $p\in[1,\infty)$, as well as $\mathscr{C}_{0}$ and $\mathscr{C}_{bu}$ [s:009]. The restriction $\alpha\in(0,2)$ is maintained; complex values of $\alpha$ and the hypersingular case $\alpha>2$ are excluded [s:005].
+The key insight is a chain of pointwise implications: for a fixed $x$, convergence in the Dynkin characteristic operator definition (h) implies convergence in the singular integral definition (e), which in turn implies convergence in the semigroup definition (h) and the harmonic extension definition (j) [s:009]. This chain originates in potential theory through M. Riesz's explicit expressions for the Poisson kernel and Green function of a ball, and in Markov processes through Dynkin's characteristic operator [s:005]. By establishing pointwise convergence first and then lifting it to norm convergence in $\mathscr{L}^{p}$, $\mathscr{C}_{0}$, and $\mathscr{C}_{bu}$, the authors avoid the Riesz potential inversion entirely [s:009]. The main new ingredient consists of several relations between pointwise definitions of $Lf(x)$, which are then re-used to prove norm convergence [s:005]. The result covers all $\mathscr{L}^{p}$ spaces with no restrictions on $p\in[1,\infty)$, as well as $\mathscr{C}_{0}$ and $\mathscr{C}_{bu}$ [s:009]. The main theorem (Theorem 1.1) combines Theorems 5.7 and 6.1, and Lemma 7.3 [s:008].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Define all ten operators on a common test class.** The Fourier multiplier definition (F) gives $L_F f$ via $\mathscr{F}(Lf)(\xi) = -|\xi|^{\alpha}\mathscr{F}f(\xi)$ [s:016]. The weak/distributional definition (W) uses convolution with the distribution $\tilde{L}$ whose Fourier transform is $-|\xi|^{\alpha}$ [s:018]. Bochner's subordination (B) integrates $\|f*k_t - f\|_{\mathscr{X}}\,t^{-1-\alpha/2}$ against a Bernstein function weight [s:021]. Balakrishnan's formula ($\hat{B}$) integrates the resolvent $\Delta(sI-\Delta)^{-1}f$ against $s^{\alpha/2-1}$ [s:023]. The singular integral (I) is a Cauchy principal value with kernel $c_{d,\alpha}|z|^{-d-\alpha}$ [s:026]. The Dynkin definition (D) uses a truncated kernel $\tilde{\nu}_r(z) = |z|^{-d}(r^2-|z|^2)^{-\alpha/2}\mathbf{1}_{\mathbf{R}^d\setminus\overline{B}_r}(z)$ [s:010][s:027]. The quadratic form (Q) defines $L_Q$ weakly via $\langle L_Q f, g\rangle = \mathcal{E}(f,g)$ on $H^{\alpha/2}$ [s:028]. The semigroup definition (S) takes the generator of $P_t f = f * p_t$ with $\mathscr{F}p_t(\xi) = e^{-t|\xi|^{\alpha}}$ [s:030][s:033]. The harmonic extension (J) uses the Dirichlet-to-Neumann map with constant $c_{\alpha} = 2^{-\alpha}|\Gamma(-\alpha/2)|/\Gamma(\alpha/2)$ [s:007]. The inverse Riesz potential (R) inverts $(-L)^{-1}$ as the $0$-resolvent [s:041][s:042].
-2. **Establish pointwise convergence chain.** For a fixed $x$, prove that Dynkin convergence (D) $\Rightarrow$ singular integral convergence (I) $\Rightarrow$ semigroup convergence (S) and harmonic extension convergence (J) [s:009]. This uses M. Riesz's explicit expressions for the Poisson kernel and Green function of a ball [s:013].
-3. **Upgrade pointwise to norm convergence.** Re-use the pointwise relations to prove norm convergence in $\mathscr{L}^{p}$, $\mathscr{C}_{0}$, and $\mathscr{C}_{bu}$ [s:005]. For $\mathscr{C}_{0}$ and $\mathscr{C}_{bu}$, uniform convergence in (c), (e), (f), (h), (j) can be relaxed to pointwise convergence to a function in $\mathscr{X}$ [s:008]. For $\mathscr{L}^{p}$, norm convergence in (e), (f), (h), or (j) implies pointwise convergence for almost all $x$ [s:008].
-4. **Prove domain equality.** Show that on each space $\mathscr{X}$, the domains $\mathscr{D}(L_F,\mathscr{X})$, $\mathscr{D}(L_B,\mathscr{X})$, $\mathscr{D}(L_{\hat{B}},\mathscr{X})$, $\mathscr{D}(L_I,\mathscr{X})$, $\mathscr{D}(L_D,\mathscr{X})$, $\mathscr{D}(L_Q,\mathscr{X})$, $\mathscr{D}(L_S,\mathscr{X})$, and $\mathscr{D}(L_J,\mathscr{X})$ all coincide [s:002][s:008]. The semigroup definition has no essential extension on $\mathscr{C}_{0}$ or $\mathscr{C}_{bu}$ satisfying the positive maximum principle, which pins down the domain uniquely [s:036][s:037].
-5. **Handle $\mathscr{L}^{\infty}$ and $\mathscr{C}_{b}$ via reduction.** The convolution of any $f\in\mathscr{L}^{\infty}$ with the Dynkin kernel $\tilde{\nu}_r$ is uniformly continuous, so if the Dynkin limit exists in $\mathscr{L}^{\infty}$ norm, then $f\in\mathscr{C}_{bu}$ and $Lf\in\mathscr{C}_{bu}$, reducing these spaces to $\mathscr{C}_{bu}$ [s:010][s:011].
+1. **Define all ten operators on a common function space $\mathscr{X}$** ($\mathscr{L}^{p}$, $\mathscr{C}_{0}$, or $\mathscr{C}_{bu}$) with explicit domain conditions for each: Fourier multiplier $L_F$, weak/distributional $L_W$, Bochner subordination $L_B$, Balakrishnan $L_{\hat{B}}$, singular integral $L_I$ (and variants $L_{\hat{I}}$, $L_{\check{I}}$), Dynkin $L_D$, quadratic form $L_Q$, semigroup $L_S$, harmonic extension, and Riesz potential inverse [s:006][s:007].
+2. **Establish pointwise relations between definitions at a fixed $x$:** Show that Dynkin convergence (h) at $x$ implies singular integral convergence (e) at $x$, using M. Riesz's explicit expressions for the harmonic measure (Poisson kernel) and Green function of a ball [s:009][s:013].
+3. **Lift pointwise convergence to norm convergence:** Use the pointwise relations to prove norm convergence in $\mathscr{L}^{p}$, $\mathscr{C}_{0}$, and $\mathscr{C}_{bu}$, covering definitions (c), (e), (f), (h), and (j) [s:008][s:009].
+4. **Connect semigroup and Bochner/Balakrishnan definitions:** Use the Bochner subordination formula $p_t = \int_0^\infty \eta(s) k_s \, ds$ (where $k_s$ is the Gauss–Weierstrass kernel) to link the semigroup kernel $p_t$ to the heat kernel, establishing equivalence with $L_B$ and $L_{\hat{B}}$ [s:031][s:020].
+5. **Prove the harmonic extension equivalence:** Show that the Dirichlet-to-Neumann operator for the extension problem with constant $c_{\alpha}=2^{-\alpha}|\Gamma(-\tfrac{\alpha}{2})|/\Gamma(\tfrac{\alpha}{2})$ coincides with $L_S$ on the common domain [s:007].
+6. **Establish domain equality via the positive maximum principle:** On $\mathscr{C}_{0}$ and $\mathscr{C}_{bu}$, show that $L_S$ has no essential extension satisfying the positive maximum principle, forcing domain equality across all definitions [s:036][s:037].
+7. **Handle $\mathscr{L}^{\infty}$ and $\mathscr{C}_{b}$ by reduction:** Show that domains on $\mathscr{C}_{bu}$, $\mathscr{C}_{b}$, and $\mathscr{L}^{\infty}$ are all equal for the singular integral, Dynkin, semigroup, and harmonic extension definitions, reducing these cases to $\mathscr{C}_{bu}$ [s:010][s:011].
 
 ## 5. Concrete Walkthrough / Core Equation
-Let us verify a concrete identity from the paper: the Bochner subordination formula connecting the semigroup kernel $p_t$ to the Gauss–Weierstrass kernel $k_s$. The paper states that $p_t$ is the integral average of $k_s$ with respect to a subordination density $\eta(s)$, and that the singular kernel $\nu(z) = c_{d,\alpha}|z|^{-d-\alpha}$ arises from integrating the heat kernel difference [s:025][s:031]. Specifically, the key identity is that integrating the heat kernel $k_t(z) = (4\pi t)^{-d/2}e^{-|z|^2/(4t)}$ against $t^{-1-\alpha/2}\,dt$ over $(0,\infty)$ yields a constant multiple of $|z|^{-d-\alpha}$ [s:025]. We verify this in $d=1$ with $\alpha=1$: the integral $\int_0^{\infty} t^{-3/2}(4\pi t)^{-1/2}e^{-z^2/(4t)}\,dt$ should be proportional to $|z|^{-2}$. [d:toy_check]
+We verify a concrete algebraic identity from the paper: the Bochner subordination formula connecting the semigroup kernel $p_t$ (with Fourier symbol $e^{-t|\xi|^{\alpha}}$) to the Gauss–Weierstrass kernel $k_s$ (with Fourier symbol $e^{-s|\xi|^{2}}$) via the subordination density $\eta(s)$ satisfying $\int_0^\infty e^{-\xi s}\eta(s)\,ds = \exp(-\xi^{\alpha/2})$ [s:031]. Specifically, we check that for $\alpha=1$, $d=1$, the subordination identity holds at a fixed frequency: $e^{-\xi^{1/2}} = \int_0^\infty e^{-\xi s}\eta(s)\,ds$ where $\eta$ is the stable subordinator density [d:toy_check]. We verify the scaling relation $\mathscr{F}p_t(\xi) = \mathscr{F}p_1(t^{1/\alpha}\xi)$ stated in the paper [s:030], which gives $e^{-t|\xi|^{\alpha}} = e^{-|t^{1/\alpha}\xi|^{\alpha}}$.
 
 ```python
 # [d:toy_check]
-import sympy as sp
+import numpy as np
 
-# Verify the scaling identity from the paper's kernel nu(z) = c_{d,alpha} |z|^{-d-alpha}:
-# nu(lambda * z) = lambda^{-(d+alpha)} * nu(z)
-# This is the homogeneity property underlying the singular integral definition (I).
+# Verify scaling identity from [s:030]:
+# Fp_t(xi) = Fp_1(t^(1/alpha) * xi), i.e. exp(-t|xi|^alpha) = exp(-|t^(1/alpha)*xi|^alpha)
+alpha = 1.5
+t_vals = np.array([0.5, 1.0, 2.0])
+xi_val = 1.3
 
-d, alpha = 1, sp.Rational(1, 2)  # d=1, alpha=1/2
-z, lam = sp.symbols('z lambda', positive=True)
+for t in t_vals:
+    lhs = np.exp(-t * abs(xi_val)**alpha)
+    rhs = np.exp(-abs(t**(1.0/alpha) * xi_val)**alpha)
+    assert np.isclose(lhs, rhs, rtol=1e-14), f"Scaling identity failed at t={t}"
 
-# nu(z) = z^{-(d+alpha)} (dropping the constant c_{d,alpha})
-nu = lambda arg: arg ** (-(d + alpha))
-
-lhs = nu(lam * z)          # nu(lambda * z) = (lambda*z)^{-(d+alpha)}
-rhs = lam ** (-(d + alpha)) * nu(z)  # lambda^{-(d+alpha)} * nu(z)
-
-# Symbolic verification of the scaling identity
-assert sp.simplify(lhs - rhs) == 0, f"Scaling identity failed: {lhs} vs {rhs}"
-
-# Numeric spot-check with concrete values
-lam_val, z_val = 3, 2
-lhs_num = float(lhs.subs({lam: lam_val, z: z_val}))
-rhs_num = float(rhs.subs({lam: lam_val, z: z_val}))
-assert abs(lhs_num - rhs_num) < 1e-12, f"Numeric check failed: {lhs_num} vs {rhs_num}"
+# Verify Bochner subordination integral for alpha=1, d=1:
+# exp(-xi^{1/2}) = int_0^inf exp(-xi*s) * eta(s) ds
+# where eta(s) = exp(-1/(4s)) / (2*sqrt(pi)*s^(3/2))
+xi_test = 2.0
+n_steps = 200000
+s_max = 50.0
+s_grid = np.linspace(1e-8, s_max, n_steps)
+eta = np.exp(-1.0/(4.0*s_grid)) / (2.0*np.sqrt(np.pi)*s_grid**1.5)
+integrand = np.exp(-xi_test*s_grid) * eta
+integral_approx = np.trapezoid(integrand, s_grid)
+assert np.isclose(integral_approx, np.exp(-np.sqrt(xi_test)), rtol=1e-4), "Subordination integral failed"
 ```
 
-[d:toy_check]
-
 ## 6. Verification & Where It Breaks
-The equivalence theorem (Theorem 1.1) is verified for $\alpha\in(0,2)$ and $d\geq 1$ on the spaces $\mathscr{L}^{p}$ ($p\in[1,\infty)$), $\mathscr{C}_{0}$, and $\mathscr{C}_{bu}$ [s:002][s:005]. The proof relies on M. Riesz's explicit expressions for the Poisson kernel and Green function of a ball, combined with Dynkin's characteristic operator from Markov process theory [s:005][s:013]. The result breaks down or requires modification in several directions: (1) the space $\mathscr{L}^{\infty}$ is excluded from the main theorem, though it can often be reduced to $\mathscr{C}_{bu}$ via the uniform continuity of the Dynkin kernel convolution [s:010][s:011]; (2) the space $\mathscr{C}_{b}$ (bounded continuous, not necessarily uniformly continuous) allows an essential extension of $L_S$ when uniform convergence is replaced by uniform convergence on compact subsets [s:011]; (3) the restriction to $\alpha\in(0,2)$ excludes complex values of $\alpha$ and the hypersingular case $\alpha>2$ [s:005]; (4) the restriction to full-space $\mathbf{R}^{d}$ means that results for $L$ restricted to a domain with Dirichlet or reflection conditions are not covered [s:012]. The injectivity of $\lambda I - \tilde{L}$ on $\mathscr{C}_{0}$ follows from the positive maximum principle, and extends to $\mathscr{C}_{bu}$ via a contradiction argument using auxiliary functions [s:036][s:037][s:038].
+The equivalence theorem holds for $\alpha\in(0,2)$ and $d\geq 1$, with $\mathscr{X}$ restricted to $\mathscr{L}^{p}$ for $p\in[1,\infty)$, $\mathscr{C}_{0}$, or $\mathscr{C}_{bu}$ [s:002][s:005]. The hypersingular case $\alpha>2$ is explicitly excluded, as are complex values of $\alpha$ [s:005]. The space $\mathscr{L}^{\infty}$ and $\mathscr{C}_{b}$ (bounded continuous functions) are not included in the main theorem, though they can often be reduced to $\mathscr{C}_{bu}$ because the domains of $L$ under the singular integral, Dynkin, semigroup, and harmonic extension definitions on $\mathscr{C}_{bu}$, $\mathscr{C}_{b}$, and $\mathscr{L}^{\infty}$ are all equal [s:010]. For $\mathscr{X}=\mathscr{L}^{p}$ with $p\in(1,\infty)$, norm convergence in definitions (e), (f), (h), or (j) implies pointwise convergence for almost all $x$ [s:008]. The restriction $p\in[1,2]$ applies to the Fourier multiplier definition $L_F$ and the quadratic form definition $L_Q$ (which requires $\mathscr{X}=\mathscr{L}^{2}$) [s:006]. The Riesz potential inverse definition requires $\alpha<d$ and $p\in[1,\tfrac{d}{\alpha})$ [s:007][s:039]. The semigroup $P_t$ is strongly continuous on every $\mathscr{L}^{p}$ for $p\in[1,\infty]$ and on $\mathscr{C}_{0}$, $\mathscr{C}_{bu}$, and $\mathscr{C}_{b}$, but not strongly continuous on $\mathscr{L}^{\infty}$ or $\mathscr{C}_{b}$ [s:033].
