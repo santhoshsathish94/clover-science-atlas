@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract algorithmic/systems bottleneck, exact data-structure/protocol/complexity breakthrough, step-by-step walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:09 UTC] `W2981731882` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a comprehensive survey/taxonomy of XAI, not a solved problem or novel method.
 Span s:001 identifies it as an overview ("Concept
 - [2026-12-09 03:10 UTC] `ARXIV-1908.07919` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:11 UTC] `ARXIV-1812.08008` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Span s:001 identifies it as an overview ("Concept
 - [2026-12-09 03:18 UTC] `ARXIV-1701.00879` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents PlatEMO, a software platform that compiles and bundles 50+ existing MOEAs, 110+ test problems, and standard performance i
 - [2026-12-09 03:18 UTC] `ARXIV-0909.4061` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-09 03:21 UTC] `W2926701059` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=unclassified_novel)
+- [2026-12-09 03:23 UTC] `PMC-3325791` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
