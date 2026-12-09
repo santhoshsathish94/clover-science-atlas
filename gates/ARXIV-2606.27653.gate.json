@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2606.27653",
+  "md_path": "streams/economics/solved/2026-characterisation-of-reactive-nash-equilibria-in-repeated-additive-ga-arxiv-2606.27653.md",
+  "md_sha256": "11922299340411d119383cbc25fad111b42a0a7bb199d1081b24d2efe5fb5e8e",
+  "source_sha256": "39f3cef6a6595d5c3983123a6c76f8d0940b31c4b6dc1efb49ce7220a9cdf437",
+  "canonical_title": "Characterisation of reactive Nash equilibria in repeated additive games",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:17:31.077700+00:00"
+}
