@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract structure-property bottleneck, crystal/electronic/intercalation mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:21 UTC] `ARXIV-2008.01521` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:24 UTC] `ARXIV-1905.12497` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 01:27 UTC] `ARXIV-1909.09435` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a comprehensive spectroscopic characterisation study of SnV⁻ centres in diamond — measuring single-photon emission, polarisatio
 - [2026-12-09 01:32 UTC] `ARXIV-1911.03703` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports a systematic ARPES and DFT study of the electronic band structure of EuIn₂As₂ across its magnetic phase transition. While
@@ -27,3 +26,4 @@ Extract structure-property bottleneck, crystal/electronic/intercalation mechanis
 - [2026-12-09 01:53 UTC] `PMC-9068614` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=equivariant_message_passing)
 - [2026-12-09 01:54 UTC] `PMC-11116106` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:55 UTC] `PMC-4978509` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a conceptual framework / perspective article that catalogs biological barriers (opsonization, EPR limitations, nonspecific dist
+- [2026-12-09 01:55 UTC] `PMC-5854578` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article (s:002 "In this review, we will discuss…", s:006 "In this review article, we discuss…"). It surveys
