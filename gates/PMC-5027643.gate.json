@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5027643",
+  "md_path": "streams/chemistry/solved/2016-aryl-amination-using-ligand-free-ni-ii-salts-and-photoredox-catalysi-pmc-5027643.md",
+  "md_sha256": "a60334dcba060f3aec2d416573f13a7db1d4596699910fc14888f8c5fc61f142",
+  "source_sha256": "3f7d4037cf691d35108512cda9788d20d4e2a88191c63917583c7a9af73ea522",
+  "canonical_title": "Aryl amination using ligand-free Ni(II) salts and photoredox catalysis",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:22:40.626213+00:00"
+}
