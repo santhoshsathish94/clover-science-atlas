@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2742903",
+  "md_path": "streams/medicine/solved/2008-translating-the-a1c-assay-into-estimated-average-glucose-values-pmc-2742903.md",
+  "md_sha256": "cf55a7b4cd1b2d23aafd86216dae0d33b46d8f7b0422ae4e5b3e853f270a75fa",
+  "source_sha256": "52e7ade7cdc5f9b43220383582de0ce0bf209dd2a38269ee3e5ee76c76b53af2",
+  "canonical_title": "Translating the A1C Assay Into Estimated Average Glucose Values",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:03:58.061965+00:00"
+}
