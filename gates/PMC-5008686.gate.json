@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5008686",
+  "md_path": "streams/neuroscience/solved/2015-functional-connectome-fingerprinting-identifying-individuals-using-p-pmc-5008686.md",
+  "md_sha256": "eb9db433166f37ca9d7a5d99bd08517b0e6c9939c4449d68596e81a14072e97c",
+  "source_sha256": "734b082246239fa6dbcf7191add48e58f3f4dc830083e1766ddd5fbbc7a055b0",
+  "canonical_title": "Functional connectome fingerprinting: identifying individuals using patterns of brain connectivity",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:28:53.640841+00:00"
+}
