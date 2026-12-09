@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2911738047",
+  "md_path": "streams/computer-science/solved/2010-graph-kernels-w2911738047.md",
+  "md_sha256": "da7a25d640d200b16436eec22468ff3e49c40b534f2abca329e45a817f16b723",
+  "source_sha256": "eddd473070cb776509f5e7cb69347c14ef7151660fac7954bcbbb951f719e4e0",
+  "canonical_title": "Graph Kernels",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:05:21.229078+00:00"
+}
