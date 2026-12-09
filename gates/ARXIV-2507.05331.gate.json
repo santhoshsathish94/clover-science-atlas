@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2507.05331",
+  "md_path": "streams/engineering/solved/2026-a-careful-examination-of-large-behavior-models-for-multitask-dextero-arxiv-2507.05331.md",
+  "md_sha256": "f8429a5615a907c54a4b590c685c8b8b2793078850365c3ffe68124ad1c69c13",
+  "source_sha256": "07f03380a60b8e92206404af6d03727d1675232ee7ee5a2e708b98ee9980e359",
+  "canonical_title": "A careful examination of large behavior models for multitask dexterous manipulation",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:06:05.049335+00:00"
+}
