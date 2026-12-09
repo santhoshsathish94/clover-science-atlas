@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3965039",
+  "md_path": "streams/biology-genetics/solved/2013-ribosomal-database-project-data-and-tools-for-high-throughput-rrna-a-pmc-3965039.md",
+  "md_sha256": "4ee671de23c63cfcd10504a23e64adfbfd6eafedcc43261365ff25395c4fc925",
+  "source_sha256": "e530c6418e32b923593921e75e35c0548db216e35858f5110baee6e7b9b893e2",
+  "canonical_title": "Ribosomal Database Project: data and tools for high throughput rRNA analysis",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:31:40.532966+00:00"
+}
