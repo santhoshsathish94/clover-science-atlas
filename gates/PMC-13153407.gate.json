@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-13153407",
+  "md_path": "streams/earth-climate/solved/2026-machine-learning-modelling-of-a-nonlinear-environmental-index-with-s-pmc-13153407.md",
+  "md_sha256": "86862d26cc6debe6e8951296021034d1cdc6de83831fcab49dba0e9639a792fd",
+  "source_sha256": "2f0be3f81126dfba802ba094b34a1dbaeddeefb5d7373aa4e5a66620f93489a4",
+  "canonical_title": "Machine learning modelling of a nonlinear environmental index with sensitivity analysis for groundwater assessment",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:15:04.746344+00:00"
+}
