@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6691109",
+  "md_path": "streams/earth-climate/solved/2019-recent-pace-of-change-in-human-impact-on-the-world-s-ocean-pmc-6691109.md",
+  "md_sha256": "9ef6ad7d9e82e4ddc1fb8097f147791172b917179f9df10a77b47c27a6de18ca",
+  "source_sha256": "aa06cab0c815073a83ab1d325b2a09bb6d81f8b954a5d976a01c904785e15042",
+  "canonical_title": "Recent pace of change in human impact on the world\u2019s ocean",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:04:10.692003+00:00"
+}
