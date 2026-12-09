@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1411.1494",
   "md_path": "streams/materials/solved/2015-dielectric-metasurfaces-for-complete-control-of-phase-and-polarizati-arxiv-1411.1494.md",
-  "md_sha256": "dbfd4c6c225a88ffb96030d1010cd732075c5150c56ff05d20b0bd34fca3e9d6",
+  "md_sha256": "93fab15027a4b357823ca7e03aff290ca713dcd7051cab9300e1fe7cd3d197e5",
   "source_sha256": "27660b7984170b7e0c8a929de9549ca4ccd1cdcf084ba0059c04071508609dba",
   "canonical_title": "Dielectric metasurfaces for complete control of phase and polarization with subwavelength spatial resolution and high transmission",
   "canonical_year": 2015,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:26:48.657964+00:00"
+  "verified_at": "2026-12-09T06:12:52.241550+00:00"
 }
