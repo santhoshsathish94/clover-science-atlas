@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2506.08945",
+  "md_path": "streams/computer-science/solved/2026-who-is-using-ai-to-code-global-diffusion-and-impact-of-generative-ai-arxiv-2506.08945.md",
+  "md_sha256": "b2f92cc777680d5efc4f193b46cd55bef1c6becacba51bd8c52512154a335030",
+  "source_sha256": "1c21472160ca74dd928529d5b13c901c637060aec669602fc0d767a5ec2a0c53",
+  "canonical_title": "Who is using AI to code? Global diffusion and impact of generative AI",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:24:31.091955+00:00"
+}
