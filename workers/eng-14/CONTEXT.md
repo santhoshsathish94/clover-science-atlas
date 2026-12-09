@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:19 UTC] `PMC-5520228` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale epidemiological burden estimation that applies previously established methods (explicitly stated in s:004 "Method
 - [2026-12-09 03:22 UTC] `PMC-6886121` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:22 UTC] `PMC-3632172` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is the ADA's annual "Standards of Medical Care in Diabetes—2012," a consensus guideline compilation that aggregates existing ev
 - [2026-12-09 03:23 UTC] `PMC-7050825` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a retrospective cohort study reporting incidence rates and risk factors for new persistent opioid use after surgery. It does n
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:30 UTC] `PMC-7969169` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an "overview article" (s:002) and "review" (s:003) that summarizes current understanding of CVD in CKD. It describes
 - [2026-12-09 03:32 UTC] `PMC-3791615` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This is a large randomized clinical trial (Look AHEAD) reporting a null result: intensive lifestyle intervention for weight loss did NOT red
 - [2026-12-09 03:32 UTC] `PMC-6719291` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 03:34 UTC] `PMC-4290021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)

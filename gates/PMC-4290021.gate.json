@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4290021",
+  "md_path": "streams/medicine/solved/2014-clonal-hematopoiesis-and-blood-cancer-risk-inferred-from-blood-dna-s-pmc-4290021.md",
+  "md_sha256": "fca4b431549d81b5f64bc3a325d2bdafba2fb70a170ca16859881dd96883990b",
+  "source_sha256": "0a396440f2b1c3dd144ada79f30ed68ce847b50c80f3778b630cdd67a21c2378",
+  "canonical_title": "Clonal Hematopoiesis and Blood-Cancer Risk Inferred from Blood DNA Sequence",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:34:01.330681+00:00"
+}
