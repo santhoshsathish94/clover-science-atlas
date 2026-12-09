@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5563544",
+  "md_path": "streams/biology-genetics/solved/2016-introducing-ezbiocloud-a-taxonomically-united-database-of-16s-rrna-g-pmc-5563544.md",
+  "md_sha256": "8bf0e68c27eee9fcbfaa9bac6259777d129410cd4b2b280664a732f8ce92f0e7",
+  "source_sha256": "bb972b7abbaaf3ebaa68ae02c193e6681e402ee2d83aa4d5b96f45c13d6241fb",
+  "canonical_title": "Introducing EzBioCloud: a taxonomically united database of 16S rRNA gene sequences and whole-genome assemblies",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:57:23.911629+00:00"
+}
