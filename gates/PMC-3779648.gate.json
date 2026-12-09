@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3779648",
+  "md_path": "streams/neuroscience/solved/2011-a-resource-of-cre-driver-lines-for-genetic-targeting-of-gabaergic-ne-pmc-3779648.md",
+  "md_sha256": "69afbf489a0a233e117f092377ecefab481accd339bc77f68d9d8a6b345e59c7",
+  "source_sha256": "657172c22eb1f66f02e741bb7de6b2879396feef3508e1be94d8dd3304ab8a8a",
+  "canonical_title": "A Resource of Cre Driver Lines for Genetic Targeting of GABAergic Neurons in Cerebral Cortex",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:58:46.928995+00:00"
+}
