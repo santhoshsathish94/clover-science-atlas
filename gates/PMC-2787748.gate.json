@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2787748",
+  "md_path": "streams/engineering/solved/2009-gold-nanocages-covered-by-smart-polymers-for-controlled-release-with-pmc-2787748.md",
+  "md_sha256": "d9af7663535d3caf4148bfb5ca0443868e3d74a179ee6ba6584f5b35192dfb8a",
+  "source_sha256": "15f00a9a9808548743f4975ad660c70481d613be484e051c14c08a5d2e150491",
+  "canonical_title": "Gold nanocages covered by smart polymers for controlled release with near-infrared light",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:39:31.674084+00:00"
+}
