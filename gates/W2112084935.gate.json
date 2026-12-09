@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2112084935",
+  "md_path": "streams/earth-climate/solved/2011-global-land-surface-evaporation-estimated-from-satellite-based-obser-w2112084935.md",
+  "md_sha256": "daf7d5d783aa175e631d2ca25752ace34ca097d8df237410f29199ed93e31d36",
+  "source_sha256": "6f721250712ba607a814a38c39c23fe7b4a4c4e65e1aba0936bed67d224b28c5",
+  "canonical_title": "Global land-surface evaporation estimated from satellite-based observations",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:04:41.331375+00:00"
+}
