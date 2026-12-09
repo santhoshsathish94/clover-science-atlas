@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2048235391",
+  "md_path": "streams/computer-science/solved/2006-a-random-linear-network-coding-approach-to-multicast-w2048235391.md",
+  "md_sha256": "7ab70c7dedfc8eed8e457d6a4ad34234436440ae4775348fb6c620f1a1364478",
+  "source_sha256": "fc20bd98997bd6083275ef3e54f8f5a2cb4ffeab4b969580372adecdef48330d",
+  "canonical_title": "A Random Linear Network Coding Approach to Multicast",
+  "canonical_year": 2006,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:39:15.275777+00:00"
+}
