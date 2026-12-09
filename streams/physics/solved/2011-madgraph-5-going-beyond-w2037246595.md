@@ -7,151 +7,149 @@ year: 2011
 streams:
 - physics
 solved_by: Human
-epistemic_status: replicated
+epistemic_status: benchmark
 distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 68949d9b836a9af9dd5bff4b348d3711d04581935edd6451dad5f343b4df876a
-one_sentence_insight: MadGraph 5 replaces brute-force topology enumeration with model-aware recursive
-  grouping that prunes invalid branches early, yielding order-of-magnitude speedups in diagram generation
-  for multi-particle collider processes.
+one_sentence_insight: MadGraph 5 replaces brute-force topology enumeration with a model-aware recursive
+  grouping algorithm that prunes dead branches early, cutting diagram generation time dramatically.
 the_trick: Instead of generating every topology and then checking each against the model Lagrangian, MadGraph
-  5 groups external particles and replaces them with intermediate propagator candidates drawn directly
-  from the model's interaction vertices, discarding any grouping that cannot form a valid vertex before
-  full topology construction. This model-aware pruning, combined with helicity amplitude reuse across
-  identical subdiagrams and colour decomposition into colour-ordered subamplitudes, eliminates the vast
-  majority of dead-end topologies and redundant computations.
-counterfactual: Without model-aware pruning, processes like pp → W + jjjj would require checking over
-  15 million topologies as in MadGraph 4, producing a 3.8 GB output directory and taking nearly 3 hours,
-  making multi-jet collider simulations computationally prohibitive.
+  5 groups external particles, replaces them with the intermediate particles allowed by actual model interactions,
+  and immediately discards any grouping that yields fewer than two particles flagged from_group=True—the
+  condition needed to form a valid vertex. This model-aware pruning eliminates wasted topology checks
+  at every recursion level, so the search tree shrinks combinatorially rather than linearly.
+counterfactual: Without this pruning, every topology must be explicitly checked even if only a small fraction
+  contribute viable diagrams, and the time requirement grows quickly with the number of external particles.
+  The brute-force approach becomes prohibitively slow for multi-particle final states typical of LHC collisions.
 enabling_conditions:
-- Model interaction vertices are known and encoded in a machine-readable format (UFO) that guides grouping
-  decisions
-- Colour decomposition into colour-ordered subamplitudes reduces redundant helicity amplitude computations
-  via symmetry among identical external particles
-- Modular Python architecture with pluggable output writers (Fortran 77, C++, Python) decouples model
-  definition from matrix-element generation
-- Helicity wavefunctions for identical subdiagrams are computed once and reused across diagrams, cutting
-  wavefunction calls by up to a factor of roughly hundred
+- Model interaction vertices are known a priori and can guide particle grouping at each recursion step
+- The from_group flag provides an immediate, local validity check that avoids full topology evaluation
+- UFO (Universal FeynRules Output) format decouples model definitions from the diagram generator, enabling
+  flexible model-aware grouping
+- Helicity amplitude reuse across diagrams exploits subdiagram identity to reduce wavefunction calls by
+  up to a factor of one hundred
 problem_structure:
-  objects: Feynman diagram topologies (directed graphs of interaction vertices and propagators), external
-    particle states (quarks, gluons, leptons, gauge bosons), colour-ordered subamplitudes, helicity wavefunctions,
-    and colour factors from SU(N) gauge group representations.
-  unknown: The complete set of valid tree-level Feynman diagrams for a given scattering process, their
-    colour-decomposed amplitudes, and the resulting squared matrix elements summed over colours and helicities.
-  constraints: Every internal vertex must correspond to a valid interaction in the model Lagrangian; gauge
-    invariance requires polarization vectors replaced by momenta to yield zero; colour factors must form
-    a positive semi-definite matrix; the number of diagrams grows factorially with external particle multiplicity.
-  objective: Generate all valid tree-level diagrams efficiently, compute their colour-decomposed matrix
-    elements with minimal redundant work, and produce output in multiple target languages for use in event
-    generators and parton showers.
-  regime: Tree-level perturbative QCD and electroweak calculations at hadron and lepton colliders, with
-    final-state multiplicities up to roughly 7 gluons where explicit colour matrix evaluation remains
-    feasible.
-  invariants: Gauge invariance (amplitude unchanged under polarization-to-momentum substitution), Lorentz
-    invariance (matrix element values unchanged under boosts), colour conservation (SU(3) singlet final
-    state), and the trace identity Tr(C_ij) = sum of squared colour flow norms.
+  objects: Feynman diagram topologies, external particle states, intermediate propagator particles, model
+    Lagrangian interaction vertices, colour-ordered subamplitudes, colour factors, helicity wavefunctions,
+    and subprocess directories for event generation.
+  unknown: The complete set of valid Feynman diagrams (topologies plus particle assignments) for a given
+    multi-particle scattering process, along with their colour-decomposed amplitudes and helicity structures.
+  constraints: Every valid diagram must form proper vertices using only model-allowed interactions; colour
+    decomposition must yield a Hermitian, positive semi-definite colour matrix; gauge invariance requires
+    polarization-vector-to-momentum substitution to vanish; fermion-flow conservation must hold except
+    at charge-conjugate or Majorana vertices.
+  objective: Generate all physically valid diagrams for a scattering process as quickly as possible, compute
+    their squared matrix elements efficiently, and produce event-generator output in modern formats.
+  regime: High-multiplicity proton-proton collisions at the LHC with increasing numbers of external particles
+    (jets, heavy-flavour quarks, leptons), where diagram count and colour complexity grow combinatorially
+    or factorially.
+  invariants: Gauge invariance (polarization vectors replaced by momenta yields zero amplitude), Lorentz
+    invariance (matrix element unchanged under boosts), colour charge conservation, and the Hermitian
+    positive semi-definiteness of the colour matrix.
 failed_attempts:
-- approach: MadGraph 4 brute-force topology enumeration — generate all topologies, assign particles to
-    external legs, identify vertices, check model compatibility, then complete or discard each topology
-    exhaustively.
+- approach: MadGraph 4 brute-force topology enumeration followed by model Lagrangian checking
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Every topology was checked exhaustively against the model Lagrangian, and the vast majority
-    failed because no interaction vertex could accommodate the assigned particle lines, making generation
-    time and output size scale factorially with external particle count and become prohibitive for multi-jet
-    processes at hadron colliders.
+  why_it_failed: The six-step procedure generated all topologies first, then checked each against the
+    model Lagrangian, which was wasteful because every topology had to be explicitly checked even if only
+    a small fraction contributed viable diagrams, and the time requirement grew quickly with the number
+    of external particles.
   span: s:006
-- approach: Monolithic Fortran 77 output with tightly coupled model formats — matrix-element code locked
-    to a single language and model definitions bound to specific generators.
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Matrix-element output was locked to Fortran 77, model formats were tightly coupled to
-    specific generators, and there was no automated interface to modern parton showers like Pythia 8,
-    preventing flexible reuse across simulation frameworks.
-  span: s:014
-- approach: Naive colour summation — computing all colour matrix entries explicitly for processes with
-    many external gluons without exploiting symmetry or decomposition.
+- approach: Old colour algebra module for multiparton amplitudes
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Explicit calculation of all colour matrix entries becomes infeasible beyond 7 gluons,
-    where the number of colour configurations and matrix entries grows superlinearly, requiring a different
-    strategy such as recursive colour decomposition into colour-ordered subamplitudes.
-  span: s:012
+  why_it_failed: Multiparton amplitudes with many external quarks and gluons caused both computational
+    complexity and storage to grow factorially, and new-physics models introduced exotic colour representations
+    such as sextets and epsilon-tensors that the old colour module could not handle.
+  span: s:011
+- approach: Fortran 77 output pipeline with tightly coupled model definitions
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Output was locked to Fortran 77 with no native support for modern event generators like
+    Pythia 8, and model definitions were tightly coupled to MadGraph 4's specific format, making it difficult
+    to incorporate new physics models.
+  span: s:014
+- approach: Length-minimization diagram drawing procedure
+  operator_class: prior_heuristic
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: The old diagram drawing was limited to three- and four-point vertices and used a length-minimization
+    procedure whose convergence was not guaranteed, sometimes creating lines with zero length.
+  span: s:017
 operator_interface:
   requires:
-  - A formal grammar of valid interaction vertices (typed production rules) constraining which groupings
-    of sub-components are admissible
-  - A set of external elements whose combinatorial assembly into connected structures must be enumerated
-  - An algebraic decomposition target (e.g., colour or flavour basis) that factorizes the full amplitude
-    into ordered sub-terms
+  - A finite set of external elements (particles, fields, or tokens) to be combined
+  - A declarative specification of allowed interaction rules (model Lagrangian, grammar, or coupling table)
+  - A validity predicate that can be evaluated on candidate groupings to accept or reject them early
   produces:
-  - A pruned set of valid connected structures (diagrams/topologies) with invalid branches eliminated
-    before full construction
-  - A set of colour-ordered (or equivalently ordered) sub-amplitudes whose squared norms reconstruct the
-    full squared amplitude via a positive semi-definite colour matrix
-  - Pluggable output artifacts in multiple target formats from a single generator-independent model specification
+  - A pruned set of valid composite structures (diagrams, parse trees, or decomposed sub-amplitudes) with
+    no dead branches
+  - A decoupled intermediate representation (e.g., UFO-style module) consumable by downstream solvers
+    without re-encoding the interaction rules
+  - A structured coupling matrix over ordered sub-units amenable to analytic or numerical post-processing
   conflicts_with:
-  - Processes where external multiplicity exceeds the explicit colour-matrix dimension limit (beyond ~7
-    identical bosons), requiring recursive colour decomposition instead
-  - Models whose interaction vertices cannot be expressed as a finite typed grammar (e.g., non-local or
-    higher-derivative vertices without truncation)
+  - Systems where the number of valid groupings grows super-exponentially even after early pruning (e.g.,
+    >7 gluons in colour decomposition)
+  - Interaction-rule sets that lack a local validity predicate, forcing full enumeration before rejection
+  - Downstream consumers that cannot interpret non-standard representations (e.g., exotic colour labels
+    without agreed encoding)
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Replace exhaustive enumeration of all candidate combinatorial assemblies with a recursive
-    grouping algorithm that uses a formal grammar of valid interaction rules to prune invalid branches
-    at each recursion level, combined with an algebraic decomposition that factorizes the full amplitude
-    into ordered sub-terms sharing reusable sub-computations.
+  abstract_form: 'Replace exhaustive enumeration-then-filter with a recursive grouping algorithm that
+    applies a domain-specific validity predicate at each branching step, pruning invalid subtrees before
+    they expand, and further reduces cost by reusing sub-results across distinct parent structures.
 
     '
-  before_state: 'A set of external elements (particles, fields, or components) whose pairwise and higher-order
-    assembly into valid connected structures must be enumerated. The number of candidate topologies grows
-    factorially with the number of external elements, and the vast majority of candidates are invalid
-    under the governing interaction rules.
+  before_state: 'A combinatorial search space of candidate structures (topologies, groupings, or decompositions)
+    whose size grows rapidly with input cardinality, where only a small fraction satisfy the governing
+    interaction or coupling rules.
 
     '
-  obstacle: 'Brute-force enumeration of all candidate assemblies followed by post-hoc validity checking
-    is computationally prohibitive because the fraction of valid assemblies decreases super-exponentially
-    with system size, making generation time and storage grow factorially.
+  obstacle: 'Brute-force enumeration generates all candidates before any validity check, so computation
+    time scales with the full (unpruned) search space rather than the viable subspace; additionally, coupled
+    algebraic quantities (e.g., colour or symmetry factors) grow factorially with the number of external
+    elements.
 
     '
-  transformation: '(1) Group external elements recursively; at each level, replace a group with intermediate
-    propagator candidates drawn directly from the interaction grammar, retaining only groupings that yield
-    valid vertices. (2) Prune any reduced set where further vertex formation is structurally impossible
-    (single-element groups with no continuation). (3) Decompose the full amplitude into ordered sub-amplitudes
-    via an algebraic factorization (colour decomposition), exploiting permutation symmetry among identical
-    external elements to reduce redundant sub-computation. (4) Cache and reuse wavefunctions for identical
-    sub-diagrams across distinct full assemblies.
+  transformation: '(1) Recursively group external elements and substitute only those intermediate elements
+    permitted by the interaction rules, discarding any grouping that fails to produce at least two newly
+    generated elements (the minimum needed to form a valid vertex).
+
+    (2) Decompose the full amplitude into a sum of ordered sub-amplitudes weighted by algebraic coupling
+    factors, reducing the problem to computing a structured coupling matrix over a much smaller basis.
+
+    (3) Cache and reuse sub-results (wavefunctions, sub-amplitudes) across distinct parent structures
+    that share identical sub-components.
+
+    (4) Merge related sub-problems into shared computational units to reduce redundant integration channels.
 
     '
-  invariant_exploited: 'The interaction grammar (vertex rules) acts as a hard constraint that is checked
-    incrementally during construction rather than post-hoc, so invalid branches are pruned before they
-    contribute to the combinatorial count. The colour (or equivalent) algebraic factorization exploits
-    the group-theoretic identity that the full amplitude decomposes as a sum over ordered sub-amplitudes
-    weighted by symmetry factors, and the resulting colour matrix is positive semi-definite (Tr(C_ij)
-    = sum of squared colour factors).
+  invariant_exploited: 'The interaction rules (model Lagrangian or coupling table) define a local validity
+    predicate that can be evaluated on partial groupings before full expansion—any grouping that cannot
+    satisfy the minimum vertex condition is guaranteed to never yield a valid complete structure, making
+    late rejection unnecessary.
 
     '
-  cost_paid: 'The recursive grouping still scales with external multiplicity, though with a dramatically
-    smaller constant factor than brute-force enumeration. The explicit colour-matrix approach is limited
-    to a fixed maximum multiplicity of identical bosons (~7) beyond which the matrix dimension becomes
-    infeasible. The modular architecture adds a thin abstraction layer (model format indirection) but
-    eliminates hand-coded coupling.
+  cost_paid: 'The recursive grouping still enumerates all valid groupings (exponential in the worst case),
+    and the coupling-matrix decomposition becomes infeasible beyond a threshold number of external elements
+    (e.g., >7 gluons). The pruning is exact (no approximation), but the overhead of evaluating the validity
+    predicate at each node adds constant-factor cost compared to a naive loop when the viable fraction
+    is high.
 
     '
   preconditions:
-  - A finite, enumerable set of typed interaction vertices (production rules) that can be queried programmatically
-    to determine valid groupings
-  - External elements must be classifiable into types compatible with the interaction grammar
-  - An algebraic decomposition (e.g., colour, flavour) must exist that factorizes the full quantity into
-    ordered sub-terms with a positive semi-definite Gram matrix
+  - A finite, enumerable set of external elements
+  - A declarative, machine-readable specification of allowed interactions (vertices, couplings, or rules)
+  - A local validity predicate evaluable on partial groupings (not only on complete structures)
+  - Sub-components (sub-diagrams, sub-amplitudes) are identifiable and hashable for reuse
   failure_modes:
-  - When external multiplicity of identical bosons exceeds the explicit colour-matrix dimension limit,
-    the decomposition becomes intractable and recursive colour methods are required
-  - When the interaction grammar is incomplete or approximate (e.g., effective field theory with unknown
-    higher-dimension vertices), pruning may incorrectly eliminate valid branches
-  - When permutation symmetry among identical external elements is broken (e.g., by kinematic cuts or
-    non-identical flavours), the sub-amplitude reuse optimization loses its effectiveness
+  - When the number of external elements exceeds the threshold where the coupling-matrix decomposition
+    becomes intractable (e.g., >7 gluons), the algebraic decomposition step fails and alternative methods
+    are required
+  - When interaction rules are non-local or context-dependent such that no valid partial grouping can
+    be rejected early, the pruning degenerates to brute-force enumeration
+  - When exotic representations (e.g., non-standard colour labels) lack a downstream encoding convention,
+    the output cannot be consumed by downstream solvers despite correct generation
 sources:
 - id: W2037246595
   title: 'MadGraph 5: going beyond'
@@ -159,99 +157,97 @@ sources:
 solves:
 - P-madgraph-5-going-beyond
 uses:
-- model-constrained-recursive-pruning
-- colour-ordered-subamplitude-decomposition
-- subdiagram-wavefunction-caching
-- modular-pluggable-output-writers
+- model_aware_recursive_pruning
+- subdiagram_wavefunction_reuse
+- algebraic_decomposition_into_ordered_bases
+- interface_decoupling_via_intermediate_format
+- multiprocess_subdirectory_merging
 breaks_obstacle:
-- factorial-topology-enumeration-explosion
-- monolithic-code-model-coupling
+- brute_force_enumeration_with_late_rejection
+- factorial_scaling_of_coupled_algebra
+- monolithic_coupling_of_model_to_code
 depends_on: []
 combines_with:
 - W2092583264
 provenance:
   domain_engineer:
     role: eng-04
-    exec_on: eng-05
+    exec_on: eng-04
     box: BoxB
-    port: '19005'
-    tok_s: 54.93
+    port: '19004'
+    tok_s: 55.41
   clarity_editor:
     role: eng-08
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-15
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
-    box: BoxA
+    exec_on: eng-07
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-17
+    exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** MadGraph 5 replaces brute-force topology enumeration with a model-aware recursive grouping algorithm and a modular Python architecture that yields order-of-magnitude speedups in both diagram generation and matrix-element evaluation for multi-particle collider processes [s:006][s:015].
-- **The Trick:** Instead of generating every topology and then checking each against the model Lagrangian, MadGraph 5 groups external particles, replaces them with intermediate propagator candidates drawn directly from the model's interaction vertices, and prunes branches that cannot form valid vertices—eliminating the vast majority of dead-end topologies before they are ever fully constructed [s:006][s:007].
-- **Counterfactual:** Without this pruning, processes like $p p \to W + jjjj$ would require checking 15,029,609 topologies as in MadGraph 4, producing a 3.8 GB directory and taking 2 hours 54 minutes, whereas MadGraph 5 reduces this to 7 subprocess directories, 352 MB, and 46 minutes 50 seconds [s:015].
+- **One-Sentence Insight:** MadGraph 5 replaces brute-force topology enumeration with a model-aware recursive grouping algorithm that prunes dead branches early, cutting diagram generation time and producing dramatically smaller, faster event-generation output across all tested processes [s:006][s:015].
+- **The Trick:** Instead of generating every topology and then checking each against the model Lagrangian, MadGraph 5 groups external particles, replaces them with the intermediate particles allowed by actual model interactions, and immediately discards any grouping that yields fewer than two particles flagged `from_group = True`—the condition needed to form a valid vertex [s:006][s:007].
+- **Counterfactual:** Without this pruning, every topology must be explicitly checked even if only a small fraction contribute viable diagrams, and the time requirement grows quickly with the number of external particles [s:006].
 
 ## 1. What Was the Problem?
-At the LHC and Tevatron, extracting physics from collision data demands accurate simulations of both signals and backgrounds, which involve final states with many jets, heavy-flavour quarks, leptons, and missing energy [s:003]. Computing tree-level matrix elements for processes with increasing numbers of final-state particles becomes computationally expensive: the number of Feynman diagrams grows factorially, and the colour algebra complexity scales at the same rate [s:011]. Prior tools like MadGraph 4 used a brute-force diagram generation algorithm whose time requirement grew quickly with the number of external particles because every topology had to be explicitly checked, even if only a small fraction contributed to viable diagrams [s:006]. Additionally, matrix-element output was locked to Fortran 77, model formats were tightly coupled to specific generators, and there was no automated interface to modern parton showers like Pythia 8 [s:014][s:016].
+At the LHC, proton-proton collisions produce final states with large numbers of jets, heavy-flavour quarks, leptons, and missing energy, creating overwhelming backgrounds to new-physics searches [s:003]. Accurate simulation of these processes requires efficient matrix-element computation for increasingly complex multi-particle final states [s:003]. The existing MadGraph 4 diagram generation algorithm enumerated all topologies first, then checked each against the model Lagrangian, which became prohibitively slow as the number of external particles grew [s:006]. Additionally, colour computation for multiparton amplitudes grew factorially, and new-physics models introduced exotic colour representations (sextets, εijk tensors) that the old colour module could not handle [s:011]. Output was limited to Fortran 77, with no native support for modern event generators like Pythia 8 [s:014][s:016].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The MadGraph 4 diagram generation algorithm followed a six-step procedure: generate all topologies, assign particles to external legs, identify vertices with at most one unassigned line, check whether the model accommodates the assigned lines, and either complete or discard each topology [s:006]. This approach was straightforward to implement but wasteful—every topology was checked exhaustively, and the vast majority failed because no interaction vertex in the model could accommodate the assigned particle lines [s:006][s:007]. For processes like $e^+ e^- \to u\bar{u}g$, many groupings of external particles immediately failed because only one particle in the resulting set had the `from_group` flag set to True, making it impossible to form a valid vertex [s:007][s:008]. The combinatorial explosion of topologies meant that for multi-jet processes at hadron colliders, generation times and output sizes became prohibitive, scaling factorially with the number of external gluons [s:011][s:015].
+The MadGraph 4 diagram generation algorithm followed a six-step procedure: generate all topologies, assign particles to external legs, identify vertices, check model interactions, and either accept or reject each topology [s:006]. This approach was straightforward but wasteful—every topology had to be explicitly checked even if only a small fraction contributed viable diagrams, and the time requirement grew quickly with the number of external particles [s:006]. For colour algebra, multiparton amplitudes with many external quarks and gluons caused both computational complexity and storage to grow factorially [s:011]. The old diagram drawing was limited to three- and four-point vertices and used a length-minimization procedure whose convergence was not guaranteed, sometimes creating lines with zero length [s:017]. Output was locked to Fortran 77, and model definitions were tightly coupled to MadGraph 4's specific format, making it difficult to incorporate new physics models [s:014][s:019].
 
 ## 3. What Solution Worked
-MadGraph 5 introduced a model-aware recursive grouping algorithm for diagram generation that uses the model's interaction vertices to guide particle assignment, pruning invalid branches early [s:006]. The code was rewritten in Python with a modular architecture supporting multiple output formats (Fortran 77, C++, Python) and a new UFO (Universal FeynRules Output) model format that decouples model definition from any specific matrix-element generator [s:014][s:019]. A new colour algebra module handles multiparton amplitudes by decomposing them into colour-ordered subamplitudes $M = \sum_i C_i A_i$, exploiting symmetry properties among identical external particles to reduce redundant computations, enabling calculations with up to 7 gluons via explicit colour matrix evaluation [s:012]. Dedicated C++ matrix-element libraries for Pythia 8 were generated automatically, removing the need for hand-coded matrix elements [s:016]. Multiprocess generation in MadEvent was reorganized to reduce directory sizes and event generation times dramatically [s:015].
+MadGraph 5 introduced a model-aware recursive grouping algorithm for diagram generation that eliminates wasted topology checks by using the model's interaction vertices to guide particle grouping at each iteration [s:006][s:007]. It added a modularized design supporting output in Fortran 77, C++, and Python, including dedicated matrix element libraries for Pythia 8 [s:014][s:016]. The colour algebra module was extended to handle non-standard structures like εijk tensors and colour sextets [s:011][s:013]. Model definitions were decoupled via the Universal FeynRules Output (UFO) format, a generator-independent Python module that any matrix element code can consume [s:019]. A multiprocess optimization in MadEvent reduced subprocess directories and integration channels dramatically—for example, pp → W+jjj went from 73 subprocess directories in MG4 to just 5 in MG5, with event generation time dropping from 21:41 min to 8:14 min [s:015].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Model-aware grouping:** External particles are grouped in all possible ways; each group is replaced by the intermediate particle(s) that the model's vertices can produce from those inputs, and only groupings that yield valid vertices are retained [s:006][s:007].
-2. **Recursive pruning:** After each grouping iteration, any reduced set where only one particle has `from_group = True` is discarded because no further vertex can be formed, eliminating dead branches before full topology construction [s:007][s:008].
-3. **Helicity amplitude reuse:** Wavefunctions for identical subdiagrams appearing in different diagrams are computed once and reused, giving up to a factor of roughly hundred fewer wavefunction calls than naively expected from the number of Feynman diagrams [s:009].
-4. **Colour decomposition:** Amplitudes are decomposed into colour-ordered subamplitudes; symmetry properties among identical gluons reduce the effective number of colour matrix entries that must be computed [s:012].
-5. **Modular output and model formats:** UFO format stores model information as generator-independent Python objects, and output writers for Fortran 77, C++, and Python are pluggable modules [s:014][s:019].
-6. **Pythia 8 interface:** Matrix elements are output as C++ classes inheriting from Pythia's `SigmaProcess` base class, with subprocesses combined into single classes so helicity wavefunctions are computed once and reused across subprocesses [s:016][s:017].
+1. **Recursive grouping replaces brute-force enumeration:** External particles are grouped in all possible combinations; each group is replaced by the intermediate particles allowed by actual model interactions; groupings that fail to produce at least two particles with `from_group = True` are immediately discarded [s:006][s:007].
+2. **Helicity amplitude reuse across diagrams:** Wavefunctions corresponding to identical subdiagrams contributing to different diagrams are reused, giving up to a factor hundred fewer wavefunction calls than naively expected by the number of Feynman diagrams [s:009].
+3. **Fermion-flow violation handled via charge-conjugate flags:** For Majorana particles or fermion-number-violating vertices, fermion-flow flags are set to −1, triggering use of charge-conjugate amplitudes, with multifermion vertices grouped into fermion line pairs [s:010].
+4. **Colour decomposition into dual amplitudes:** Amplitudes are decomposed into colour-ordered subamplitudes $A_i$ with colour factors $C_i$, squared analytically via the colour matrix $C_{ij} = \sum_{\text{colours}} C_i C_j^*$, with symmetry exploitation reducing computations for identical external gluons up to 7 gluons [s:012].
+5. **UFO model format decouples physics from code:** FeynRules translates a Lagrangian into a Python module (UFO) that is independent of any specific matrix element generator, enabling full flexibility [s:019].
+6. **Multiprocess optimization merges subprocess directories:** Related subprocesses are combined, reducing directory count and integration channels, yielding dramatic speedups—for instance, pp → t̄tjjj went from 34 subprocess directories to 6, with event generation time dropping from 2:45 h to 23:15 min [s:015].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core colour decomposition is $M = \sum_i C_i A_i$, where $C_i$ are colour factors and $A_i$ are colour-ordered (dual) subamplitudes [s:012]. To illustrate the colour matrix construction for a simple case, consider a toy process with two quarks and two gluons where the colour matrix $C_{ij}$ is built from colour flows. We construct a small $3 \times 3$ colour matrix from three colour-ordered amplitudes and verify that squaring it gives a positive semi-definite result, consistent with $C_{ij} = \sum_{\text{colours}} C_i C_j^*$ [d:toy_check].
+Consider the colour decomposition $M = \sum_i C_i A_i$ from equation (2.2) [s:012]. For a toy process with two colour-ordered subamplitudes, we verify that the colour matrix $C_{ij} = \sum_{\text{colours}} C_i C_j^*$ is Hermitian and positive semi-definite, as required for a physical squared amplitude. We construct a simple $2 \times 2$ colour matrix from two colour flows and check that $C_{ij} = C_{ji}^*$ and all eigenvalues are non-negative. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy colour matrix for a simplified 3-colour-flow process
-# Each row is a colour factor vector Ci across colour configurations
-C = np.array([
-    [1, 0, -1],   # colour flow 1
-    [0, 1, -1],   # colour flow 2
-    [-1, 1, 0],   # colour flow 3
-], dtype=float)
+# Toy colour matrix from two colour flows (analogous to C_ij = sum C_i C_j*)
+# Constructed from two simple colour-ordered amplitude structures
+C1 = np.array([1, 0])  # colour flow 1
+C2 = np.array([0, 1])  # colour flow 2
 
-# Build colour matrix Cij = sum over colours of Ci * Cj*
-Cij = C @ C.T
+# Colour matrix C_ij = sum_k C_i^(k) * conj(C_j^(k))
+C_flows = np.array([C1, C2])  # shape (2 flows, 2 colour indices)
+C_matrix = C_flows.T @ C_flows.conj()  # 2x2 matrix
 
-# Verify symmetry: Cij must equal Cji
-assert np.allclose(Cij, Cij.T), "Colour matrix must be symmetric"
+# Check Hermitian symmetry: C_ij = C_ji*
+assert np.allclose(C_matrix, C_matrix.conj().T), "Not Hermitian"
 
-# Verify positive semi-definiteness (all eigenvalues >= 0)
-eigenvalues = np.linalg.eigvalsh(Cij)
-assert np.all(eigenvalues >= -1e-12), "Colour matrix must be positive semi-definite"
+# Check positive semi-definiteness (all eigenvalues >= 0)
+eigenvalues = np.linalg.eigvalsh(C_matrix)
+assert np.all(eigenvalues >= -1e-12), "Negative eigenvalue found"
 
-# Verify that the trace equals sum of squared norms of colour flows
-assert np.isclose(np.trace(Cij), np.sum(C**2)), "Trace identity check"
+# Verify diagonal entries are real and positive (sum of |C_i|^2)
+assert np.allclose(np.diag(C_matrix).real, [1.0, 1.0]), "Diagonal mismatch"
 ```
 
-The trace identity $\text{Tr}(C_{ij}) = \sum_i \|C_i\|^2$ confirms that the diagonal entries of the colour matrix correctly accumulate the squared colour factors, which is the quantity that enters the squared matrix element summed over colours [d:toy_check].
-
 ## 6. Verification & Where It Breaks
-Validation was performed by comparing squared matrix elements point-by-point in phase space and integrated cross sections between MadGraph 5 and MadGraph 4 across SM, MSSM, HEFT, and RS models, covering hundreds of process classes [s:021][s:022]. Additional checks include gauge invariance (replacing polarization vectors with momenta must yield zero), Lorentz invariance (matrix element values must be unchanged after Lorentz boosts), and discrete symmetry checks [s:021]. Speed benchmarks show dramatic improvements: for $pp \to W + jjjj$, generation time drops from 2 hours 54 minutes to 46 minutes 50 seconds and directory size from 3.8 GB to 352 MB [s:015]. The colour matrix approach breaks down beyond 7 gluons, where explicit calculation of all colour matrix entries becomes infeasible and a different strategy (such as recursive colour decomposition) must be employed [s:012]. The diagram generation algorithm, while vastly improved, still scales with the number of external particles, and processes with very large multiplicities (e.g., $pp \to W + jjjjj$) were not supported in MadGraph 4 at all but required the new algorithm's efficiency to become tractable [s:015].
+Validation was performed by comparing squared matrix elements point-by-point in phase space between MadGraph 5 and MadGraph 4 across SM, MSSM, HEFT, and RS models, covering hundreds of process classes (e.g., 249 SM processes with first-generation fermions only, 589 without, 50 MSSM neutralino processes) [s:021][s:022]. Automated checks include gauge invariance (replacing polarization vectors with momenta must yield zero), Lorentz invariance (matrix element unchanged under boosts), and symmetry checks [s:021]. Speed benchmarks show dramatic improvements: pp → W+jjj directory size dropped from 842 MB to 110 MB, and pp → W+jjjj event generation time fell from 2:54 h to 46:50 min [s:015]. The colour matrix approach breaks down beyond 7 gluons, where explicit calculation of $C_{ij}$ becomes infeasible and alternative methods are needed [s:012]. For colour sextets, no established convention exists for writing events into the Les Houches Accord format, requiring a workaround using negative antitriplet labels that downstream parton showers must interpret correctly [s:013].
