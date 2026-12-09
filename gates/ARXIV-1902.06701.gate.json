@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1902.06701",
+  "md_path": "streams/computer-science/solved/2019-hybridsn-exploring-3-d-2-d-cnn-feature-hierarchy-for-hyperspectral-i-arxiv-1902.06701.md",
+  "md_sha256": "530b0b4f0cd918ec084d40d7702de9b36733ac7c13483b151e296dcf13b6244c",
+  "source_sha256": "79386ece4a42f079d17b9c141a2d894d27ff4bbf99bab9b9c771c0aa55d939fc",
+  "canonical_title": "HybridSN: Exploring 3-D\u20132-D CNN Feature Hierarchy for Hyperspectral Image Classification",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:18:16.611393+00:00"
+}
