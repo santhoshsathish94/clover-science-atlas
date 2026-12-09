@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:27 UTC] `W3157632309` (`trusted`): passed 4-Pillar Gate (rev=2, faith=4/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:27 UTC] `W4319591135` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:28 UTC] `PMC-8872717` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale global reconnaissance survey: it monitors 1,052 sampling sites across 258 rivers in 104 countries, reports cumula
 - [2026-12-09 02:28 UTC] `PMC-2909393` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 frequency and intensity, compiles a meta-analysis of
 - [2026-12-09 02:38 UTC] `W3190581971` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:40 UTC] `PMC-7175860` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad descriptive survey/review of the early SARS-CoV-2 pandemic. Spans s:002–s:008 provide epidemiological statistics (case
+- [2026-12-09 02:40 UTC] `W2106963750` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
