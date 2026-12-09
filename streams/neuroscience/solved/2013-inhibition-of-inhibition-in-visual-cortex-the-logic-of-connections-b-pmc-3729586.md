@@ -13,138 +13,141 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7f1c2e7ac06db68a9e6135adac911dbc6774945e1f59cc8120fc8c31cfc57ee4
-one_sentence_insight: Three major interneuron classes in visual cortex wire into a complementary inhibitory
-  motif where each type selectively targets a different partner, forming a disinhibitory circuit.
-the_trick: Cre-line-driven optogenetic activation of molecularly defined presynaptic populations combined
-  with post-hoc single-cell RT-PCR molecular profiling of recorded postsynaptic interneurons enables systematic
-  pairwise connectivity mapping across all classes. Normalizing photostimulation-evoked currents to the
-  individual neuronal contribution (INC = uIPSQ × Pcon) of Pvalb→pyramid connections allows quantitative
-  cross-class comparison of connection strength.
-counterfactual: Without the dual genetic-optogenetic approach, morphology-based classification alone cannot
-  reliably assign molecular identity to postsynaptic cells, and paired recordings cannot scale to cover
-  all pairwise combinations among molecularly distinct types, leaving the connectivity blueprint ambiguous.
+one_sentence_insight: Three major interneuron classes in visual cortex form a complementary inhibitory
+  circuit where Pvalb cells inhibit each other, Sst cells inhibit all others, and VIP cells selectively
+  target Sst cells.
+the_trick: Cre-driver optogenetic stimulation of genetically defined presynaptic populations combined
+  with post-hoc single-cell RT-PCR molecular profiling of postsynaptic interneurons enables systematic
+  pairwise connectivity mapping. Normalizing all connection strengths to the individual neuronal contribution
+  (INC) from Pvalb cells onto pyramidal cells allows quantitative cross-class comparison.
+counterfactual: Without this dual genetic-physiological approach, morphology-based classification alone
+  cannot reliably predict molecular identity or connectivity, and paired recordings alone cannot systematically
+  survey all pairwise combinations among molecularly distinct types.
 enabling_conditions:
-- Three Cre-mouse lines (Pvalb, Sst, VIP) label largely non-overlapping populations comprising ~80% of
-  cortical interneurons
-- Four primary marker genes (Pvalb, Sst, VIP, Tnfaip8l3) with largely non-overlapping expression define
-  six postsynaptic categories covering ~90% of sampled interneurons
-- Paired recordings between pyramidal neurons and each interneuron class provide uIPSQ and Pcon to calibrate
-  INC normalization
-- Channelrhodopsin2 expression under Cre control enables full-field photostimulation of presynaptic populations
-  during postsynaptic recording
+- Cre-driver mouse lines (Pvalb-Cre, Sst-Cre, VIP-Cre) crossed with ChR2 for optogenetic activation of
+  non-overlapping presynaptic populations
+- Post-hoc single-cell RT-PCR using 21 marker genes to categorize harvested postsynaptic interneurons
+  into molecular classes
+- Normalization of connection strengths to Pvalb→pyramid individual neuronal contribution (INC) for cross-class
+  quantitative comparison
+- Validation of Cre-line specificity through antibody staining and genetic labeling controls
 problem_structure:
-  objects: Three molecularly distinct interneuron classes (Pvalb, Sst, VIP) in mouse visual cortex layers
-    2/3 and L5, each containing multiple individual neurons forming directed synaptic connections onto
-    each other and onto pyramidal neurons.
-  unknown: The full pairwise connection-strength matrix (INC values) between all combinations of presynaptic
-    and postsynaptic molecularly defined interneuron classes, normalized to a common reference.
-  constraints: Postsynaptic identity must be determined by molecular markers (RT-PCR), not morphology
-    alone; presynaptic population must be genetically defined and non-overlapping; connection strength
-    must be comparable across experiments via INC normalization; space-clamp errors affect absolute but
-    not relative comparisons within a class.
-  objective: Determine whether molecular identity predicts connectivity pattern by quantifying all pairwise
-    INC values among Pvalb, Sst, and VIP interneuron classes and identifying the dominant connection motifs.
-  regime: In vivo-like slice preparation, mouse primary visual cortex layers 2/3 and L5, whole-cell voltage-clamp
-    at somatic level, population-level photostimulation with single-cell resolution postsynaptic recording.
-  invariants: The three Cre-lines label non-overlapping populations (80% agreement with RT-PCR categorization,
-    4% mismatch); INC normalization anchors all measurements to the Pvalb→pyramid reference; marker gene
-    expression is largely non-overlapping across the three classes.
+  objects: Molecularly distinct interneuron classes (Pvalb, Sst, VIP, Tnfaip8l3, L1, undefined) in cortical
+    layers 2/3 and 5, each characterized by gene expression profiles and subcellular targeting patterns.
+  unknown: Complete connectivity matrix specifying connection probability and strength between all pairwise
+    combinations of molecularly defined interneuron classes.
+  constraints: Interneuron classes are molecularly non-overlapping (Pvalb-Cre, Sst-Cre, VIP-Cre populations
+    are mutually exclusive). Each class targets distinct subcellular compartments on pyramidal cells.
+    Full-field photostimulation prevents inference of presynaptic location relative to recorded cells.
+  objective: Quantify normalized individual neuronal contribution (nINC) for each presynaptic→postsynaptic
+    class pair to establish the regulatory logic of cortical inhibition.
+  regime: In vivo-like slice preparation, layers 2/3 and 5 of mouse primary visual cortex, whole-cell
+    voltage-clamp recordings with simultaneous optogenetic stimulation.
+  invariants: Cre-line specificity validated (Pvalb-Cre cells express Pvalb 99±0.2%, no overlap with Sst-Cre
+    or VIP-Cre). Three Cre-lines cover ~80% of GAD67-GFP interneuron population. Unitary IPSP charge and
+    connection probability measured independently of photostimulation protocol.
 failed_attempts:
-- approach: Morphological classification of interneurons based on cell shape and dendritic architecture
+- approach: Anatomical studies categorizing interneurons by morphology or protein expression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The lack of a clear relationship between morphological and molecular characteristics
-    precluded a general overview of connectivity between cortical interneurons, because morphology alone
-    could not reliably assign molecular identity to postsynaptic cells.
+  why_it_failed: Morphological classification was subjective and did not reliably predict molecular identity
+    or connectivity, and the lack of a clear relationship between morphological and molecular characteristics
+    precluded a general overview of interneuron-to-interneuron connectivity.
   span: s:004
-- approach: Transgenic mouse lines labeling subpopulations examined via specific pairwise connection studies
+- approach: Paired electrophysiological recordings between identified interneurons
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: These studies typically examined only specific pairwise connections rather than providing
-    a systematic survey, leaving the full connectivity matrix among molecularly distinct classes incomplete.
-  span: s:005
-- approach: Paired electrophysiological recordings between identified interneuron types
-  operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: Paired recordings could demonstrate individual connections but could not scale to cover
-    all pairwise combinations among molecularly defined classes, making systematic quantification of connection
-    strength across all combinations infeasible.
+  why_it_failed: Paired recordings were labor-intensive and had only addressed specific pairs (e.g., fast-spiking
+    cells in L2/3 and L4), leaving the full connectivity matrix unmapped across all molecularly distinct
+    types.
   span: s:034
+- approach: Morphological classification without molecular validation
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: The absence of a method to consistently activate a genetically defined presynaptic population
+    while simultaneously categorizing postsynaptic interneurons by molecular markers in the same experiment
+    prevented systematic connectivity mapping.
+  span: s:006
 operator_interface:
   requires:
-  - A finite set of mutually exclusive molecular or genetic markers that partition the target population
-    into non-overlapping classes with known coverage fraction
-  - A per-class calibration measurement yielding a scalar normalization constant (individual contribution)
-    for each presynaptic-to-reference-postsynaptic pair
-  - A stimulation or perturbation protocol that activates an entire presynaptic class simultaneously without
-    spatial resolution of individual presynaptic cells
+  - A set of mutually exclusive genetic markers that partition the target population into non-overlapping
+    classes
+  - A controllable external actuator (e.g., optogenetic or pharmacological) to selectively activate each
+    presynaptic class
+  - A post-hoc molecular profiling assay capable of categorizing each recorded postsynaptic cell by marker
+    expression
+  - A reference connection (class A → class B) with known unitary strength and connection probability
+    to serve as normalization anchor
   produces:
-  - A normalized pairwise connection-strength matrix indexed by presynaptic class and postsynaptic class,
-    expressed in units of the reference-class individual contribution
-  - A validated categorical assignment of each recorded unit to a discrete class label via post-hoc molecular
-    profiling
+  - A normalized directed connectivity matrix across all pairwise class combinations, expressed in units
+    of the reference connection
+  - Quantitative per-class connection probabilities and unitary synaptic strengths for each presynaptic–postsynaptic
+    pair
   conflicts_with:
-  - When presynaptic classes are not mutually exclusive (overlapping expression), normalization conflates
-    contributions from multiple sources
-  - When postsynaptic targets occupy distinct subcellular compartments with different electrotonic distances
-    from the recording site, soma-measured amplitudes misrepresent contact-site strength
+  - When presynaptic classes are not mutually exclusive (overlapping expression), activation specificity
+    is lost
+  - When postsynaptic cells cannot be molecularly profiled post-recording, the connectivity matrix cannot
+    be resolved by class
+  - When the reference connection is absent or unmeasurable, normalization anchor is undefined
+  - When subcellular targeting differences introduce spatial measurement bias (e.g., dendritic vs. somatic
+    targets under whole-cell clamp)
 operator_card:
-  operator_class: causal_identification_or_iv
-  abstract_form: 'Genetically tag disjoint source populations, activate each source as a whole, record
-    aggregate responses on molecularly profiled target populations, then normalize each aggregate by a
-    per-source scalar calibration constant to produce a cross-class connection-strength matrix.
+  operator_class: targeted_molecular_or_genetic_perturbation
+  abstract_form: 'Selectively activate each element of a partitioned set via exclusive molecular tags,
+    profile each receiver element by the same tag system post-hoc, then normalize all measured pairwise
+    interaction strengths to a single reference pair to produce a dimensionless cross-class interaction
+    matrix.
 
     '
-  before_state: 'A heterogeneous population of interacting units partitioned into discrete classes by
-    molecular markers, with no systematic measurement of pairwise connection strengths between classes;
-    prior pairwise studies cover only isolated subsets of the full matrix.
+  before_state: 'A heterogeneous population of interacting elements whose class memberships are known
+    only through ambiguous or subjective morphological criteria; pairwise interaction strengths between
+    classes are unmeasured and the full interaction matrix is unknown.
 
     '
-  obstacle: 'The full pairwise connection matrix among N classes requires O(N²) measurements, but direct
-    paired recordings between molecularly identified cells cannot scale to cover all combinations, and
-    morphology-based classification does not reliably map onto molecular identity, leaving the matrix
-    structurally unmeasurable.
+  obstacle: 'No single existing method simultaneously (a) selectively activates a molecularly defined
+    subset of elements, (b) categorizes each recorded receiver by molecular identity, and (c) scales to
+    all pairwise class combinations—morphological classification is subjective and does not predict molecular
+    identity, while direct pairwise measurement is combinatorially expensive and has covered only a few
+    pairs.
 
     '
-  transformation: '(1) Use exclusive genetic markers to define non-overlapping presynaptic populations
-    and drive them with a uniform optogenetic actuator. (2) Record aggregate postsynaptic responses and
-    classify each recorded postsynaptic cell post-hoc by molecular profiling. (3) Calibrate each presynaptic
-    class to a reference pair via paired recordings to obtain a scalar individual-contribution constant
-    (INC = unitary_charge × connection_probability). (4) Divide all aggregate responses by the reference
-    INC to yield a dimensionless normalized connection-strength matrix.
+  transformation: '(1) Assign each element class an exclusive molecular tag and couple it to a controllable
+    actuator (genetic driver + effector). (2) Activate each presynaptic class selectively via the actuator.
+    (3) Post-hoc molecularly profile every recorded postsynaptic element to assign its class. (4) Measure
+    interaction strength (charge × probability) for each presynaptic–postsynaptic pair. (5) Divide all
+    strengths by the strength of a designated reference pair to yield a dimensionless normalized matrix
+    enabling cross-class comparison.
 
     '
-  invariant_exploited: 'Mutually exclusive molecular marker expression partitions the population into
-    non-overlapping classes, so that aggregate activation of a tagged population is a clean sum of contributions
-    from a single known class; the scalar INC calibration is invariant across postsynaptic targets within
-    a recording session, enabling cross-target normalization.
+  invariant_exploited: 'Mutually exclusive molecular expression: each element belongs to exactly one tagged
+    class (validated by zero or near-zero cross-class marker overlap), ensuring that activating one tag
+    activates a non-overlapping subset and that post-hoc profiling assigns each receiver to a unique class.
 
     '
-  cost_paid: 'Full-field stimulation sacrifices spatial resolution of individual presynaptic cell locations
-    relative to the recorded cell; soma-recorded amplitudes are subject to space-clamp error that varies
-    with the subcellular compartment targeted by each presynaptic class; the calibration constant is measured
-    only for the reference target pair and assumed transferable to other target classes.
+  cost_paid: 'Requires generation and validation of exclusive genetic driver lines (cost of cross-breeding
+    and antibody validation); post-hoc profiling is destructive to the recorded cell (single-cell RT-PCR
+    terminates recording); full-field activation sacrifices spatial resolution of presynaptic origin;
+    whole-cell voltage-clamp introduces space-clamp errors that differentially affect cells targeting
+    different subcellular compartments.
 
     '
   preconditions:
-  - Mutually exclusive molecular markers exist that partition the population into classes covering a substantial
-    fraction of the total
-  - A genetic actuator (e.g., optogenetic channel) can be expressed under control of each class-specific
-    marker without cross-reactivity
-  - A reference presynaptic-to-postsynaptic pair can be identified for paired-recording calibration to
-    obtain the scalar normalization constant
-  - Postsynaptic cells can be molecularly profiled post-hoc after electrophysiological recording without
-    loss of identity information
+  - Elements can be partitioned into mutually exclusive classes by molecular markers with validated zero
+    or near-zero cross-class overlap
+  - Each class can be selectively activated by an external actuator coupled to its molecular tag without
+    activating other classes
+  - Each recorded receiver can be molecularly profiled post-recording to determine its class membership
+  - A reference pair with measurable unitary strength and connection probability exists to serve as normalization
+    anchor
   failure_modes:
-  - If marker expression overlaps between classes, presynaptic activation is contaminated and the normalized
-    matrix conflates multiple sources
-  - If presynaptic classes target postsynaptic cells at vastly different electrotonic distances, space-clamp
-    error introduces class-dependent amplitude distortion that the scalar INC cannot correct
-  - If the calibration constant measured at the reference target pair does not transfer to other target
-    pairs (e.g., due to differing release probability or receptor density), the normalized matrix is systematically
-    biased
-  - If the genetic driver line labels a subset of the intended class or additional off-target cells, the
-    aggregate response is a mixture and the normalization is invalid
+  - If molecular tags overlap between classes, selective activation becomes ambiguous and the connectivity
+    matrix is confounded
+  - If a class is too small or too sparse, insufficient postsynaptic cells are profiled for reliable statistics
+  - If the reference pair cannot be measured (e.g., no direct connection exists), normalization is undefined
+  - If subcellular compartmentalization of synaptic targets differs systematically between classes, voltage-clamp
+    space-clamp errors introduce class-dependent measurement bias in interaction strengths
+  - If molecular profiling markers are incomplete or a novel class is unaccounted for, a fraction of postsynaptic
+    cells remain unclassified, reducing matrix coverage
 sources:
 - id: PMC-3729586
   title: 'Inhibition of inhibition in visual cortex: the logic of connections between molecularly distinct
@@ -154,100 +157,101 @@ solves:
 - P-inhibition-of-inhibition-in-visual-cortex-the-logic-of-c
 uses:
 - targeted_molecular_or_genetic_perturbation
-- causal_identification_or_iv
+- change_of_representation
 breaks_obstacle:
-- pairwise_connectivity_survey_intractability
-- phenotype_to_identity_mapping_ambiguity
+- morphological_classification_ambiguity
+- pairwise_recording_scalability_barrier
 depends_on: []
-combines_with:
-- PMC-4409554
-- PMC-7801665
+combines_with: []
 provenance:
+  memory_snapshot_sha: 4d1a1ec02707
   domain_engineer:
     role: eng-15
     exec_on: eng-15
     box: BoxD
     port: '19015'
-    tok_s: 55.42
+    tok_s: 61.05
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
+    exec_on: eng-02
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-13
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-
 - **One-Sentence Insight:** The three largest molecularly distinct interneuron classes in mouse visual cortex—Pvalb, Sst, and VIP—form a simple, complementary inhibitory network: Pvalb cells strongly inhibit each other but barely inhibit others, Sst cells inhibit all other types but avoid each other, and VIP cells preferentially target Sst cells [s:002].
-- **The Trick:** Combine Cre-line-driven optogenetic activation of genetically defined presynaptic populations with post-hoc single-cell RT-PCR molecular profiling of recorded postsynaptic interneurons, then normalize all connection strengths to the Pvalb→pyramid individual neuronal contribution (INC) to enable cross-class comparison [s:006][s:016].
-- **Counterfactual:** Without this dual genetic-optogenetic approach, the connectivity blueprint would have remained ambiguous because morphology alone cannot reliably classify interneurons, and paired recordings alone cannot systematically survey all pairwise combinations among molecularly distinct types [s:004][s:033].
+- **The Trick:** Combine Cre-driver optogenetic stimulation of genetically defined presynaptic populations with post-hoc single-cell RT-PCR molecular profiling of postsynaptic interneurons, then normalize all connection strengths to the Pvalb→pyramid individual neuronal contribution (INC) to enable cross-class comparison [s:006][s:016].
+- **Counterfactual:** Without this dual genetic-physiological approach, the connectivity blueprint would have remained ambiguous because morphology alone cannot reliably classify interneurons, and paired recordings alone cannot systematically survey all pairwise combinations among molecularly distinct types [s:004][s:034].
 
 ## 1. What Was the Problem?
-
-Cortical inhibitory neurons form a network of inhibitory synaptic connections among themselves, but the connectivity pattern underlying this network was still incomplete and ambiguous [s:003]. Interneurons are molecularly diverse—expressing different genes like parvalbumin (Pvalb), somatostatin (Sst), and vasoactive intestinal peptide (VIP)—and each type is thought to play a distinct functional role in regulating cortical circuits [s:002]. However, prior anatomical studies categorized interneurons based on morphological and/or molecular criteria, and the lack of a clear relationship between morphological and molecular characteristics precluded a general overview of connectivity between cortical interneurons [s:004]. The specific question was: how do the three largest molecularly distinct interneuron populations in mouse visual cortex connect to each other, and does molecular identity predict connectivity pattern? [s:006][s:007].
+Cortical inhibitory neurons form a network of inhibitory synaptic connections among themselves, but the connectivity pattern underlying this network was incomplete and ambiguous [s:002][s:003]. Interneurons are molecularly diverse—expressing different genes like parvalbumin (Pvalb), somatostatin (Sst), and vasoactive intestinal peptide (VIP)—and each type targets distinct subcellular compartments on excitatory pyramidal cells [s:036]. The critical question was: how do these molecularly distinct interneuron classes connect to each other? Prior anatomical studies categorized interneurons by morphology or protein expression, but the lack of a clear relationship between morphological and molecular characteristics precluded a general overview of interneuron-to-interneuron connectivity [s:004]. Without knowing which interneuron types inhibit which, the regulatory logic of cortical inhibition remained opaque.
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-
-Anatomical studies had categorized interneurons based on morphological and/or molecular criteria, but the lack of a clear relationship between morphological and molecular characteristics precluded a general overview of connectivity [s:004]. Transgenic mouse lines labeling subpopulations of interneurons had contributed to revealing important aspects of connectivity, but these studies typically examined only specific pairwise connections rather than providing a systematic survey [s:005]. Paired electrophysiological recordings between identified interneuron types had shown some connections (e.g., fast-spiking cells inhibiting each other), but could not scale to cover all combinations among molecularly defined classes [s:034]. The core bottleneck was the absence of a method that could consistently define presynaptic populations across experiments while reliably categorizing postsynaptic cells by molecular identity, enabling systematic quantification of connection strength across all pairwise combinations [s:004][s:006].
+Anatomical studies could identify cell types but not quantify connection strength or probability between molecularly defined populations [s:035]. Paired electrophysiological recordings between identified interneurons were labor-intensive and had only addressed specific pairs (e.g., fast-spiking cells in L2/3 and L4), leaving the full connectivity matrix unmapped [s:034]. Morphological classification was subjective and did not reliably predict molecular identity or connectivity [s:004][s:033]. The bottleneck was the absence of a method to consistently activate a genetically defined presynaptic population while simultaneously categorizing postsynaptic interneurons by molecular markers in the same experiment [s:004][s:006].
 
 ## 3. What Solution Worked
-
-The authors used three Cre-mouse lines (Pvalb, Sst, VIP) to drive Channelrhodopsin2 expression, allowing photoactivation of genetically defined presynaptic populations [s:008]. Postsynaptic interneurons were recorded in voltage-clamp and categorized post-hoc via single-cell RT-PCR using four primary marker genes (Pvalb, Sst, VIP, Tnfaip8l3) with largely non-overlapping expression [s:013]. The individual neuronal contribution (INC = uIPSQ × Pcon) was computed for each presynaptic→pyramid pair using paired recordings, then used to normalize the photostimulation-evoked IPSCs onto different postsynaptic categories [s:017][s:018]. This allowed comparison of inhibition generated by a given presynaptic class onto distinct postsynaptic categories, and by distinct presynaptic classes onto a single postsynaptic category [s:019]. The three Cre-lines labeled three largely non-overlapping populations comprising ~80% of total interneurons [s:012], and 80% of Cre-expressing neurons matched the RT-PCR-based categorization with only 4% mismatched [s:015].
+The solution combined three innovations: (1) Cre-driver mouse lines (Pvalb-Cre, Sst-Cre, VIP-Cre) crossed with Channelrhodopsin-2 (ChR2) to optogenetically activate three non-overlapping presynaptic interneuron populations [s:008][s:041]; (2) post-hoc single-cell RT-PCR of 474 harvested interneurons using 21 marker genes to categorize postsynaptic cells into six molecular classes (Pvalb: 30%, Sst: 19%, VIP: 13%, Tnfaip8l3: 10%, undefined: 13%, L1: 4%) [s:013][s:014]; and (3) normalization of all connection strengths to the individual neuronal contribution (INC = uIPSQ × Pcon) from Pvalb cells onto pyramidal cells, enabling quantitative comparison across presynaptic classes [s:017][s:018][s:025]. This allowed systematic measurement of inhibition from each presynaptic class onto all postsynaptic categories in layers 2/3 and 5 [s:006][s:016].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-
-1. **Validate Cre-line specificity:** Cross Cre-lines with tdTomato reporter and marker lines (Pvalb antibody, HTR3A-GFP, GAD67-GFP) to confirm non-overlapping populations: Pvalb-Cre, Sst-Cre, and VIP-Cre cells are three largely non-overlapping populations comprising ~80% of GABAergic interneurons [s:008][s:010][s:012].
-2. **Define postsynaptic categories:** Harvest 474 interneurons and evaluate expression of 21 marker genes; select 4 primary markers (Pvalb, Sst, VIP, Tnfaip8l3) to define six categories covering ~90% of sampled interneurons [s:013][s:014].
-3. **Calibrate INC onto pyramids:** Perform paired recordings between L2/3 pyramids and nearby Pvalb, Sst, or VIP cells to obtain uIPSQ and Pcon; compute INC = uIPSQ × Pcon for each class onto pyramids (Pvalb:Sst:VIP = 1:0.54:0.02) [s:018].
-4. **Photostimulate and record:** Activate ChR2-expressing presynaptic populations with 2ms full-field light-pulse at 470nm while recording IPSCs from molecularly identified postsynaptic interneurons; normalize to INC_Pvalb→pyramid [s:016][s:025].
-5. **Verify key connections with paired recordings:** Directly confirm INC_Pvalb→Pvalb (2.76 pC vs. estimated 2.8 pC, p=0.94), INC_Sst→Pvalb (0.66 pC vs. 0.9 pC, p=0.58), and INC_VIP→Sst (0.43 pC) using paired recordings [s:026].
+1. **Validate Cre-line specificity:** Antibody staining confirmed Pvalb-Cre cells express Pvalb (99±0.2% of Pvalb-Cre cells stained for Pvalb) and do not overlap with Sst-Cre (5±0.5%) or VIP-Cre (0%) [s:008]. HTR3A-GFP labeling confirmed VIP-Cre cells are entirely contained within the HTR3A-GFP population (100% of VIP-Cre cells express GFP) with no overlap to Pvalb-Cre (0.13±0.13%) or Sst-Cre (1±0.2%) [s:010].
+2. **Quantify population coverage:** Pvalb-Cre, Sst-Cre, and VIP-Cre cells comprise 36%±0.5, 30%±1.5, and 17%±1 of the GAD67-GFP interneuron population, totaling ~80% of all interneurons [s:012].
+3. **Establish presynaptic baseline:** Paired recordings between L2/3 pyramidal cells and Pvalb, Sst, or VIP cells yielded unitary inhibitory postsynaptic charge (uIPSQ) values of 2.8±0.64 pC, 1.51±0.3 pC, and 0.47±0.12 pC, with connection probabilities (Pcon) of 100%, 100%, and ~12.5%, respectively [s:018].
+4. **Compute individual neuronal contribution (INC):** INC = uIPSQ × Pcon gives Pvalb: 2.8 pC, Sst: 1.5 pC, VIP: 0.06 pC onto pyramids, normalized as Pvalb:Sst:VIP = 1:0.54:0.02 [s:018].
+5. **Photostimulate presynaptic populations and record postsynaptic IPSCs:** Full-field 2 ms light pulses at 470 nm activate ChR2-expressing presynaptic cells while recording inhibitory postsynaptic currents (IPSCs) from molecularly identified postsynaptic interneurons in voltage-clamp [s:016].
+6. **Measure postsynaptic inhibition:** Pvalb photostimulation elicited large IPSQ in Pvalb cells (33.5±6.6 pC) but minimal IPSQ in Sst cells (0.5±0.3 pC) [s:020]. Sst photostimulation generated large IPSQ in Pvalb (34.6±5.8 pC), VIP (20.4±6.0 pC), Tnfaip8l3 (42.3±15.0 pC), and L1 cells (17.4±4.7 pC) [s:022]. VIP photostimulation produced large IPSQ in Sst cells (4.6±1.5 pC) [s:023].
+7. **Normalize to Pvalb→pyramid INC:** Normalized INC (nINC) values show Pvalb→Pvalb = 1.01, Sst→Pvalb = 0.33, Sst→VIP = 0.77, VIP→Sst = 0.15, Pvalb→Sst = 0.03, Sst→Sst = 0.02 [s:025].
+8. **Verify with paired recordings:** Direct paired recordings confirmed Pvalb→Pvalb INC = 2.76 pC (vs. 2.8 pC estimated, p=0.94), Sst→Pvalb INC = 0.66 pC (vs. 0.9 pC, p=0.58), and VIP→Sst INC = 0.43 pC (vs. estimated value) [s:026].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-The core equation is the Individual Neuronal Contribution: INC = uIPSQ × Pcon, where uIPSQ is the unitary inhibitory postsynaptic charge and Pcon is the connection probability [s:018]. This allows normalization of population-level photostimulation data to individual-cell contributions [d:toy_check].
-
-Consider the paper's reported values: Pvalb cells have uIPSQ = 2.8 pC onto pyramids with Pcon = 100%, giving INC_Pvalb→pyr = 2.8 pC. Sst cells have uIPSQ = 1.51 pC with Pcon = 100%, giving INC_Sst→pyr = 1.51 pC. VIP cells have uIPSQ = 0.47 pC with Pcon = ~12.5%, giving INC_VIP→pyr = 0.06 pC as reported in the paper. The normalized ratio Pvalb:Sst:VIP = 1:0.54:0.02 [s:018].
+The core equation is **INC = uIPSQ × Pcon**, where uIPSQ is the unitary inhibitory postsynaptic charge (time integral of a single unitary IPSC) and Pcon is the connection probability [s:018]. This quantifies how much inhibition a single presynaptic neuron contributes, on average, to a postsynaptic target [s:018]. Normalized INC (nINC) divides each INC by the INC from Pvalb cells onto pyramidal cells (2.8 pC) [s:025].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Unitary IPSQ values from paper [s:018]
-uIPSQ = {'Pvalb': 2.8, 'Sst': 1.51, 'VIP': 0.47}  # pC
-Pcon = {'Pvalb': 1.0, 'Sst': 1.0, 'VIP': 0.125}    # connection probability
+# Unitary IPSQ values from [s:018]
+uIPSQ_pvalb = 2.8  # pC
+uIPSQ_sst = 1.51   # pC
+uIPSQ_vip = 0.47   # pC
 
-# Compute INC = uIPSQ * Pcon
-INC = {k: uIPSQ[k] * Pcon[k] for k in uIPSQ}
+# Connection probabilities from [s:018]
+Pcon_pvalb = 1.0    # 100%
+Pcon_sst = 1.0      # 100%
+Pcon_vip = 0.125    # ~12.5%
 
-# Verify INC values match paper: Pvalb=2.8, Sst=1.5, VIP=0.06
-assert abs(INC['Pvalb'] - 2.8) < 0.01, f"Pvalb INC mismatch: {INC['Pvalb']}"
-assert abs(INC['Sst'] - 1.51) < 0.01, f"Sst INC mismatch: {INC['Sst']}"
-assert abs(INC['VIP'] - 0.06) < 0.01, f"VIP INC mismatch: {INC['VIP']}"
+# Compute INC
+INC_pvalb = uIPSQ_pvalb * Pcon_pvalb  # 2.8 pC
+INC_sst = uIPSQ_sst * Pcon_sst        # 1.51 pC
+INC_vip = uIPSQ_vip * Pcon_vip        # 0.05875 pC
 
-# Verify normalized ratio Pvalb:Sst:VIP ≈ 1:0.54:0.02
-ratio = INC['Sst'] / INC['Pvalb']
-assert abs(ratio - 0.54) < 0.01, f"Sst/Pvalb ratio mismatch: {ratio}"
-ratio_vip = INC['VIP'] / INC['Pvalb']
-assert abs(ratio_vip - 0.02) < 0.01, f"VIP/Pvalb ratio mismatch: {ratio_vip}"
+# Normalize to Pvalb→pyramid
+nINC_pvalb = INC_pvalb / INC_pvalb    # 1.0
+nINC_sst = INC_sst / INC_pvalb        # 0.539...
+nINC_vip = INC_vip / INC_pvalb        # 0.021...
+
+# Verify normalized ratio Pvalb:Sst:VIP = 1:0.54:0.02 from [s:018]
+assert abs(nINC_sst - 0.54) < 0.01, f"Sst nINC mismatch: {nINC_sst}"
+assert abs(nINC_vip - 0.02) < 0.005, f"VIP nINC mismatch: {nINC_vip}"
+print(f"Normalized INC ratios: Pvalb={nINC_pvalb:.2f}, Sst={nINC_sst:.3f}, VIP={nINC_vip:.4f}")
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-
-The authors directly verified three of the most salient INCs (Pvalb→Pvalb, Sst→Pvalb, VIP→Sst) through paired recordings, and the directly measured values were not significantly different from the photostimulation-based estimates (p=0.94, p=0.58, and similar for VIP→Sst) [s:026]. The molecular categorization was validated by independent principal component analysis, k-means clustering, and hierarchical tree-based clustering [s:015]. However, space clamp errors inherent to whole-cell voltage-clamp may affect relative connection strength, given that distinct interneuron classes preferentially inhibit distinct subcellular compartments (Pvalb cells target perisomatic compartments, Sst cells target dendrites) [s:030][s:036]. The reported inhibition values reflect strength experienced at the soma rather than at the contact site [s:030]. Additionally, full-field photostimulation does not allow inference of presynaptic interneuron location relative to the recorded postsynaptic neuron [s:031]. The scheme was established in layers 2/3 and L5 of mouse visual cortex; the only striking layer difference was VIP→Sst connection strength, which was larger in L2/3 than L5, likely due to VIP neuron concentration in superficial layers [s:029].
+The connectivity pattern was verified through direct paired recordings between molecularly identified interneurons, which confirmed the photostimulation-based estimates for Pvalb→Pvalb (2.76 pC vs. 2.8 pC, p=0.94), Sst→Pvalb (0.66 pC vs. 0.9 pC, p=0.58), and VIP→Sst (0.43 pC) connections [s:026]. The scheme holds in both layers 2/3 and 5, with the only major difference being stronger VIP→Sst inhibition in L2/3 than L5, consistent with VIP neuron concentration in superficial layers [s:029]. However, space clamp errors inherent to whole-cell voltage-clamp may affect relative connection strengths because distinct interneuron classes target distinct subcellular compartments (Pvalb: perisomatic; Sst: dendritic) [s:030][s:036]. Whole-cell dialysis also abolishes subcellular chloride concentration differences, potentially altering inhibitory driving force at different locations [s:030]. The data do not allow inference of presynaptic interneuron location relative to recorded postsynaptic cells because photostimulation was full-field [s:031]. Finally, the Tnfaip8l3-expressing category's correspondence to specific morphological or physiological types remains unknown [s:032].
