@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W7151534166",
+  "md_path": "streams/computer-science/solved/2026-automated-conjecture-resolution-with-formal-verification-w7151534166.md",
+  "md_sha256": "4fd09627751eede7a99c2a6f7c3e694e05e08743c3d81de79185722382629dc7",
+  "source_sha256": "f5a48acc41d3f64058cdd558d8cad7d87207782a379ab58a751e06353ddb432c",
+  "canonical_title": "Automated Conjecture Resolution with Formal Verification",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:22:24.594554+00:00"
+}
