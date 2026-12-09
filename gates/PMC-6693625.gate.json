@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6693625",
+  "md_path": "streams/neuroscience/solved/2019-mitophagy-inhibits-amyloid-and-tau-pathology-and-reverses-cognitive-pmc-6693625.md",
+  "md_sha256": "d10fa397cb3cda7c08780ee25c5e1a9bccfd5311401a7864af9dc8033d2d1454",
+  "source_sha256": "3f599f16ce925d51af78b03e190aaa59e32c7cdba2c53812055edb1961b58523",
+  "canonical_title": "Mitophagy inhibits amyloid-\u03b2 and tau pathology and reverses cognitive deficits in models of Alzheimer\u2019s disease",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:57:51.316520+00:00"
+}
