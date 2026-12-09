@@ -1,0 +1,260 @@
+{
+  "total_solved_papers_audited": 2732,
+  "total_failed_attempts_audited": 8684,
+  "failure_anatomy_across_2732_papers": [
+    {
+      "failure_class": "expressiveness_bottleneck",
+      "fail_rows": 2307,
+      "papers_hit": 1442,
+      "streams_hit": 12
+    },
+    {
+      "failure_class": "non_identifiability_or_confounding",
+      "fail_rows": 2095,
+      "papers_hit": 1411,
+      "streams_hit": 12
+    },
+    {
+      "failure_class": "asymptotic_or_regime_breakdown",
+      "fail_rows": 1331,
+      "papers_hit": 1046,
+      "streams_hit": 12
+    },
+    {
+      "failure_class": "missing_observable",
+      "fail_rows": 1252,
+      "papers_hit": 1031,
+      "streams_hit": 12
+    },
+    {
+      "failure_class": "discontinuity_or_nondifferentiability",
+      "fail_rows": 496,
+      "papers_hit": 434,
+      "streams_hit": 12
+    },
+    {
+      "failure_class": "combinatorial_blowup",
+      "fail_rows": 489,
+      "papers_hit": 401,
+      "streams_hit": 12
+    },
+    {
+      "failure_class": "quadratic_or_superlinear_scaling",
+      "fail_rows": 477,
+      "papers_hit": 380,
+      "streams_hit": 12
+    },
+    {
+      "failure_class": "ill_conditioning",
+      "fail_rows": 237,
+      "papers_hit": 216,
+      "streams_hit": 12
+    }
+  ],
+  "failure_anatomy_caveat": "Closed-vocabulary LLM-assigned labels on distilled failure records; inter-rater agreement (kappa) was not independently measured, and broad buckets such as expressiveness_bottleneck can act as partial catch-alls.",
+  "unclassified_novel_rescued": {
+    "total_papers": 544,
+    "pct_of_corpus": 19.91,
+    "assignment_method_and_precision": "Strict multi-word regex phrase matching (after removing single-word catch-all 'state' which spuriously matched 372 rows); 483/544 left explicitly as other_domain_specific_unclassified. Hand-audit of 10 random matched rows showed 6/10 (~60% precision) were genuine algorithmic/chemical/physical operators (e.g., PMC-6106865 Cu+photoredox tandem, ARXIV-0706.1678 non-commuting matrix ansatz, ARXIV-0809.2315 skew polynomial ring, ARXIV-1002.0946 band inversion), while 4/10 were English lexical false positives (e.g., W2473009902 ecological trophic cascade).",
+    "strict_phrase_clusters": {
+      "other_domain_specific_unclassified": 483,
+      "two_stage_cascade_or_tandem_relay": 38,
+      "algebraic_noncommutativity_or_band_inversion": 10,
+      "substrate_or_scaffold_elimination": 8,
+      "hybrid_physics_plus_learned_module": 3,
+      "cached_memory_bank_or_running_estimator": 2
+    },
+    "hand_audited_sample_10": [
+      {
+        "cluster": "two_stage_cascade_or_tandem_relay",
+        "stream": "medicine",
+        "paper_id": "PMC-4279952",
+        "insight": "Checkpoint blockade immunotherapy works by unleashing pre-existing CD8+ T cells that recognize tumour-specific mutant peptides (neoepitopes)"
+      },
+      {
+        "cluster": "algebraic_noncommutativity_or_band_inversion",
+        "stream": "physics",
+        "paper_id": "ARXIV-1002.0946",
+        "insight": "Band inversion in magnetic topological insulators produces large Van-Vleck spin susceptibility that mediates ferromagnetic order without fre"
+      },
+      {
+        "cluster": "algebraic_noncommutativity_or_band_inversion",
+        "stream": "mathematics",
+        "paper_id": "ARXIV-0706.1678",
+        "insight": "Replacing scalar site weights with non-commuting matrices in a product ansatz captures inter-site correlations exactly, yielding closed-form"
+      },
+      {
+        "cluster": "two_stage_cascade_or_tandem_relay",
+        "stream": "chemistry",
+        "paper_id": "PMC-6106865",
+        "insight": "Merging copper catalysis with photoredox catalysis enables general, mild sp\u00b3 C\u2013N bond formation from abundant alkyl carboxylic acids and div"
+      },
+      {
+        "cluster": "two_stage_cascade_or_tandem_relay",
+        "stream": "materials",
+        "paper_id": "ARXIV-2410.12771",
+        "insight": "Training machine-learning interatomic potentials on 118 million far-from-equilibrium DFT structures eliminates the systematic softening bias"
+      },
+      {
+        "cluster": "hybrid_physics_plus_learned_module",
+        "stream": "computer-science",
+        "paper_id": "ARXIV-2101.08158",
+        "insight": "IOU-based bounding box losses converge slowly because they couple width and height errors through a ratio proxy and let low-quality anchors "
+      },
+      {
+        "cluster": "two_stage_cascade_or_tandem_relay",
+        "stream": "mathematics",
+        "paper_id": "ARXIV-1710.02926",
+        "insight": "Whether to cluster standard errors depends on how treatment is assigned, not on whether outcomes are correlated within clusters."
+      },
+      {
+        "cluster": "two_stage_cascade_or_tandem_relay",
+        "stream": "engineering",
+        "paper_id": "ARXIV-1107.1276",
+        "insight": "In full-duplex wireless, raising transmit power at constant signal-to-interference ratio increases the achievable link rate because active s"
+      },
+      {
+        "cluster": "two_stage_cascade_or_tandem_relay",
+        "stream": "earth-climate",
+        "paper_id": "W2473009902",
+        "insight": "A 2011 marine heatwave destroyed 43% of Western Australia's kelp forests in two years, triggering a permanent tropicalization of temperate r"
+      },
+      {
+        "cluster": "algebraic_noncommutativity_or_band_inversion",
+        "stream": "computer-science",
+        "paper_id": "ARXIV-0809.2315",
+        "insight": "Replacing the commutative polynomial ring with a skew polynomial ring unlocks a vastly larger factorization space for x^s \u2212 1, yielding stri"
+      }
+    ]
+  },
+  "ab_memory_stratified_by_gate_version": {
+    "unbalanced_allocation_lesson": "Most of the pooled gap (72.35% vs 68.63%) comes from the mix of gate versions (treatment concentrated 8.5:1 in the harder v2.3-pg gate). Within each gate version the differences are small and point in different directions. Consistent with the pre-registered v3 null result (OR = 0.80, p = 0.37).",
+    "by_gate_version": [
+      {
+        "gate_version": "v2.2",
+        "ctrl_ok": 44,
+        "ctrl_n": 58,
+        "shm_ok": 24,
+        "shm_n": 24,
+        "ctrl_pct": 75.86,
+        "shm_pct": 100.0
+      },
+      {
+        "gate_version": "v2.2-pg",
+        "ctrl_ok": 291,
+        "ctrl_n": 399,
+        "shm_ok": 475,
+        "shm_n": 475,
+        "ctrl_pct": 72.93,
+        "shm_pct": 100.0
+      },
+      {
+        "gate_version": "v2.3-pg",
+        "ctrl_ok": 81,
+        "ctrl_n": 118,
+        "shm_ok": 656,
+        "shm_n": 656,
+        "ctrl_pct": 68.64,
+        "shm_pct": 100.0
+      }
+    ]
+  },
+  "plain_sight_outlier_rescues": {
+    "chemistry_catapp_57_outliers": {
+      "clamped_barrierless_adsorption_artifacts_Ea_0": [
+        "Ru(111) CO*",
+        "Rh(111) CO*",
+        "Pd(111) CO*",
+        "Ni(111) CO*"
+      ],
+      "true_stepped_facet_scaling_breakers": [
+        {
+          "surface": "Pt(211)",
+          "rxn": "C*+O*->CO",
+          "Ea_eV": 1.17,
+          "BEP_pred_eV": 1.77,
+          "barrier_saved_eV": 0.6
+        },
+        {
+          "surface": "Pd(311)",
+          "rxn": "N*+O*->NO",
+          "Ea_eV": 0.04,
+          "BEP_pred_eV": 0.63,
+          "barrier_saved_eV": 0.59
+        },
+        {
+          "surface": "Pd(211)",
+          "rxn": "N*+O*->NO",
+          "Ea_eV": -0.01,
+          "BEP_pred_eV": 0.54,
+          "barrier_saved_eV": 0.56
+        },
+        {
+          "surface": "Pd(532)",
+          "rxn": "N*+O*->NO",
+          "Ea_eV": -0.07,
+          "BEP_pred_eV": 0.48,
+          "barrier_saved_eV": 0.55
+        }
+      ]
+    },
+    "epidemiology_nhanes_unread_waist_to_height_zero_clinical_advice": {
+      "low_normal_bmi_18.5_20.5_smoker_pct": 52.2,
+      "all_adults_high_waist_0.58_0.65_false_paradox_HR": "0.792 [0.649, 0.967]",
+      "never_smokers_24m_landmark_N": 7571,
+      "never_smokers_severe_waist_ge_0.65_HR": "1.827 [1.245, 2.683]",
+      "crude_mortality_per_1k_py_by_WHtR": [
+        2.53,
+        6.01,
+        6.68,
+        11.18
+      ],
+      "limitations": "Unweighted Breslow Cox PH without NHANES survey weights (WTMEC2YR/PSU/strata) or Schoenfeld PH residual test; strictly observational methodology, zero clinical advice."
+    },
+    "earthquakes_usgs_discarded_cascade_law": {
+      "span_days": 4748.9,
+      "great_quakes_M_ge_7.3": 67,
+      "second_M_ge_7.3_within_90d_1000km": "14/67 (20.9%)",
+      "poisson_background_pct": 0.777,
+      "hazard_multiplier_x": 26.9,
+      "known_physics_note": "Known Omori-Utsu / ETAS spatiotemporal earthquake clustering quantified in our 13-year global M>=7.3 catalog subset (not a novel seismological law; illustrates why discarding clustered events threw away the dominant 26.9x empirical signal)."
+    },
+    "biology_anage_unread_body_temperature_C": {
+      "small_mammals_mean_C": 36.18,
+      "small_mammals_min_torpor_C": 30.8,
+      "small_slope": 0.572,
+      "mid_mammals_mean_C": 36.41,
+      "mid_slope": 0.7,
+      "large_mammals_mean_C": 36.68,
+      "large_slope": 0.841,
+      "birds_note": "Excluded from paired temp+metabolic comparison because only n=2 bird species in AnAge had both columns populated (uninformative)."
+    },
+    "coding_theory_no_fresh_restart_outlier_repair": {
+      "note": "Methodological repair demonstration only: [35,10,12]_2 and [32,14,8]_2 were already tied in earlier turns (Turns 39 & 46), whereas 136 [FRESH_RESTART] runs in open_problem_attempts stalled at d=9 and d=7 until outlier-targeted bit repair was used.",
+      "GF2_35_10": {
+        "old_fresh_restart_d": 9,
+        "outlier_repaired_d": 12,
+        "codetables_live": {
+          "lb": 12,
+          "ub": 13
+        }
+      },
+      "GF2_32_14": {
+        "old_fresh_restart_d": 7,
+        "outlier_repaired_d": 8,
+        "codetables_live": {
+          "lb": 8,
+          "ub": 9
+        }
+      },
+      "GF2_36_11": {
+        "old_fresh_restart_d": 7,
+        "outlier_repaired_d": 12,
+        "codetables_live": {
+          "lb": 12,
+          "ub": 13
+        }
+      }
+    }
+  }
+}

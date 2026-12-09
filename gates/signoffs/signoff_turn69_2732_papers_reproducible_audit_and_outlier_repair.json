@@ -1,0 +1,26 @@
+{
+  "batch_id": "turn69_2732_papers_reproducible_audit_and_outlier_repair",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "Turn 69",
+  "review_scope": "packet_and_sha256_manifest_byte_for_byte_reproduced_tools_experimental",
+  "approved_item_ids": [
+    "FULL-CORPUS-2732-PAPERS-AUDIT",
+    "OUTLIER-CODE-REPAIR-METHOD",
+    "ANTI-RUSH-OPERATOR-8"
+  ],
+  "rejected_items": [],
+  "approved_files": {
+    "ANCIENT_AND_NATURE_OPERATORS.md": "be8db9186394e932af67f66095e54f31b6e3b766607ac67312d808c95a5a5714",
+    "problems/open/WHAT-2732-PAPERS-AND-8684-FAILURES-ACTUALLY-SHOW.md": "8b2e2b78c78bff9c87b678ab36d010803025bd82701aed8be60f2a9df54c00a4",
+    "problems/open/WHAT-2732-PAPERS-AND-8684-FAILURES-ACTUALLY-SHOW.json": "98cc2e4af48832035f05fb87c08bd91c61a73ca3d730f08e604d21576ca75b0b",
+    "tools/audit_all_2732_solved_papers_and_outliers.py": "f9be6e003e78223aca8c9ed5ff26746036f0eb2072981890f3ea1cf6aafd0bf7",
+    "tools/outlier_code_repair.cpp": "4da0ae71e23f7c5e7932388f3c59992f19bc2a141d7a8abe2a962094000f7c22",
+    "tools/run_whole_world_autonomous_forever.py": "93c17aa139b3226c792410488c49ad2bbf01fdf91ab81d7c517a12d020c0d89f"
+  },
+  "lead_summary": "Audited all 2,732 gated papers, 8,684 failed_attempts, 4,635 A/B rows (stratified by gate_version), 544 unclassified_novel papers, and 5 plain-sight dataset/code outlier rescues; verified byte-for-byte reproducibility from audit_all_2732_solved_papers_and_outliers.py.",
+  "opus_summary": "Turn 69 SIGN-OFF APPROVED: all 6 64-hex SHA-256s verified; byte-for-byte reproduction confirmed; duplicate BKLC witnesses absent; tools experimental.",
+  "promoted_at_utc": "2026-12-09T23:37:56.825419+00:00",
+  "signed_at_utc": "2026-12-09T19:13:16.294620+00:00",
+  "reviewer_notes": "Opus 5.5 Turn 64 SIGN-OFF APPROVED (packet/hash-manifest scope; all 9 hashes independently verified 64-hex; n_tail verified in NET-07.json; Cox PH permth_int + 24m landmark + ages 20-79 non-top-coded on MED-08; annual + Hansen 2023 knot + El Chichon/Pinatubo masking on CLIM-09; tools experimental)."
+}

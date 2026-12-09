@@ -7,7 +7,7 @@ Fixes the fixed-query exhaustion trap:
   2. Self-Expanding Curiosity Queue (`curiosity_frontier_queue`): Every paper read by `BoxC` (`eng-08..11`) under `GOLDEN_RULE.md`
      proposes a brand-new `next_open_question_query` born directly from the anomaly/breakdown it just observed!
   3. Autonomous 3-Scale Falsification / Governing-Equation Probe: Every 3rd tension card triggers a `BoxC` engineer to write & execute
-     a bounded Python 3-scale governing-equation / synthetic-confounder test (`timeout=18s`) in `/tmp`, logging verified
+     a bounded Python 3-scale governing-equation / synthetic-confounder test (`timeout=18s`) in `/mnt/nvme1/atlas-staging/scratch`, logging verified
      falsifications and scaling behaviors into `/mnt/nvme1/atlas-staging/open_world/autonomous_probes/` + PostgreSQL!
   4. Strict 3-Role Staging Governance: writes ONLY to `/mnt/nvme1/atlas-staging/` + PostgreSQL (`pending_opus_signoff` for verified probes).
 """
@@ -107,7 +107,7 @@ def fetch_europepmc_batch(stream: str, query: str, offset: int, page_size: int =
     )
     out = []
     try:
-        raw = urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=20).read()
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=45).read()
         data = json.loads(raw.decode("utf-8", errors="ignore"))
         for r in ((data.get("resultList") or {}).get("result") or []):
             pmcid = (r.get("pmcid") or "").strip()
@@ -144,7 +144,7 @@ def fetch_arxiv_batch(stream: str, query: str, offset: int, page_size: int = 5) 
     )
     out = []
     try:
-        raw = urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=20).read()
+        raw = urllib.request.urlopen(urllib.request.Request(url, headers=HEADERS), timeout=45).read()
         root = ET.fromstring(raw)
         ns = {"a": "http://www.w3.org/2005/Atom"}
         for entry in root.findall("a:entry", ns):
@@ -308,19 +308,20 @@ def process_one_paper(team: BoxCWholeWorldTeam, item: dict[str, Any], golden: st
             f"- Observation: {parsed.get('what_did_not_fit','')}\n"
             f"- Regime boundary: {parsed.get('regime_boundary','')}\n\n"
             "Write a self-contained Python 3 script (using only `numpy`, `scipy`, `math`) that tests the core governing-equation, "
-            "scaling-law, or statistical-confounding mechanism across **3 distinct scales** (Small -> Medium -> Large) and prints a single final summary line starting with `3SCALE_PROBE:`.\n"
+            "scaling-law, or statistical-confounding mechanism across **3 distinct scales** (Small -> Medium -> Large) and MUST inspect the worst outlier / boundary-breaking regime explicitly (NEVER discard outliers via blind restart) and print a final summary line starting with `3SCALE_PROBE:`.\n"
             "Do NOT fabricate external data; test exact mathematical/physical/statistical governing behavior honestly.\n"
             "```python\nimport numpy as np\n...\nprint('3SCALE_PROBE: ...')\n```"
         )
         try:
-            ptxt, peid, ptps = team.call_gpu(golden, probe_prompt, max_tok=1600)
+            ptxt, peid, ptps = team.call_gpu(golden + '\nKeep internal thinking brief (<400 words) and output clean runnable Python.', probe_prompt, max_tok=3600)
             pm = re.search(r"```(?:python|py)?\s*(.*?)(?:```|$)", ptxt, re.S)
             if not pm:
                 return
             code = pm.group(1).strip()
             if any(bad in code for bad in ("subprocess", "socket", "urllib", "requests", "open(", "os.system", "shutil")):
                 return
-            with tempfile.TemporaryDirectory(prefix="ww_probe_") as td:
+            ScratchDir = STAGING_ROOT / "scratch"; ScratchDir.mkdir(parents=True, exist_ok=True)
+            with tempfile.TemporaryDirectory(prefix="ww_probe_", dir=str(ScratchDir)) as td:
                 sp = Path(td) / "probe.py"
                 sp.write_text(code, encoding="utf-8")
                 pr = subprocess.run(["/opt/clover-atlas/venv/bin/python", str(sp)], capture_output=True, text=True, timeout=18.0)
@@ -353,7 +354,7 @@ def process_one_paper(team: BoxCWholeWorldTeam, item: dict[str, Any], golden: st
                 ])
                 p_bytes = p_md.encode("utf-8")
                 p_sha = hashlib.sha256(p_bytes).hexdigest()
-                p_full.write_bytes(p_bytes)
+                p_full.parent.mkdir(parents=True, exist_ok=True); p_full.write_bytes(p_bytes)
                 with PG.rw_conn() as conn:
                     cur = conn.cursor()
                     cur.execute("""
@@ -390,7 +391,7 @@ def main() -> None:
         conn.commit()
     init_schema()
     team = BoxCWholeWorldTeam()
-    golden = (REPO_ROOT / "GOLDEN_RULE.md").read_text(encoding="utf-8") if (REPO_ROOT / "GOLDEN_RULE.md").is_file() else ""
+    golden = ((REPO_ROOT / "GOLDEN_RULE.md").read_text(encoding="utf-8") if (REPO_ROOT / "GOLDEN_RULE.md").is_file() else "") + "\n\n" + (Path("/mnt/nvme1/atlas-staging/ANCIENT_AND_NATURE_OPERATORS.md").read_text(encoding="utf-8") if Path("/mnt/nvme1/atlas-staging/ANCIENT_AND_NATURE_OPERATORS.md").is_file() else "")
     cycle_num = 0
 
     while True:
@@ -402,10 +403,13 @@ def main() -> None:
         with PG.rw_conn() as conn:
             cur = conn.cursor()
             row = cur.execute("""
-                SELECT qid, stream, source_api, query_text, next_offset
-                FROM curiosity_frontier_queue
-                ORDER BY times_used ASC, qid ASC
-                LIMIT 1 FOR UPDATE
+                SELECT q.qid, q.stream, q.source_api, q.query_text, q.next_offset
+                FROM curiosity_frontier_queue q
+                LEFT JOIN (
+                    SELECT stream, count(*) AS cnt FROM open_world_tensions GROUP BY stream
+                ) tc ON tc.stream = q.stream
+                ORDER BY COALESCE(tc.cnt, 0) ASC, q.times_used ASC, q.qid ASC
+                LIMIT 1 FOR UPDATE OF q
             """).fetchone()
             qid, stream, api, q_txt, off = row
             cur.execute("""
@@ -444,3 +448,5 @@ def main() -> None:
 
 if __name__ == "__main__":
     main()
+
+# TWO_PASS_NAKED_FIRST
