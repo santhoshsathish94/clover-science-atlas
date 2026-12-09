@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12003158",
+  "md_path": "streams/ai-solved-science/solved/2025-mastering-diverse-control-tasks-through-world-models-pmc-12003158.md",
+  "md_sha256": "a0f52d1fdf326cd0b31cb5b2de0af44ec1214da50991e63cae338245de6c9543",
+  "source_sha256": "e322dcbbb799a34d84a1b14d6ab460c7e1d71cff3b582335311ae9ee2d86a0d0",
+  "canonical_title": "Mastering diverse control tasks through world models",
+  "canonical_year": 2025,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:02:29.054109+00:00"
+}
