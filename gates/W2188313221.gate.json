@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2188313221",
+  "md_path": "streams/economics/solved/2018-decomposing-wage-distributions-using-recentered-influence-function-r-w2188313221.md",
+  "md_sha256": "1b66af45166aaae0f80c784e461558e959fb4e6e15a7144523153eb911fb9301",
+  "source_sha256": "7611a5b4af2cef3da237e6e6333ebf8c53716ae0ab02270b0d861f2b5532fa53",
+  "canonical_title": "Decomposing Wage Distributions Using Recentered Influence Function Regressions",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:57:04.116011+00:00"
+}
