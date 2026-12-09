@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2025148954",
   "md_path": "streams/chemistry/solved/2007-steric-effects-in-the-dynamics-of-electrolytes-at-large-applied-volt-w2025148954.md",
-  "md_sha256": "59ad6f921fa0f77a99c9c6a2657c0126f492124920650b19ddd76f6ea75377b1",
+  "md_sha256": "d081af50052820d28ebabfd2207735e999f8b0d6510d50200c643ca3f5b4fdbc",
   "source_sha256": "358b917ad06fa8b290fc6e9fbeee2e64b20fd21e8bfcdbd35798444f31b04ccc",
   "canonical_title": "Steric effects in the dynamics of electrolytes at large applied voltages. I. Double-layer charging",
   "canonical_year": 2007,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T11:49:36.272167+00:00"
+  "verified_at": "2026-12-09T11:55:04.665738+00:00"
 }
