@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1402.5718",
+  "md_path": "streams/materials/solved/2014-electric-field-effect-in-ultrathin-black-phosphorus-arxiv-1402.5718.md",
+  "md_sha256": "0afcb007419425ccd2f0ad03127a74bcb7e14cf1f73c5bee338e91e503a01c0d",
+  "source_sha256": "ed8672eb5eecee063ee81061bee6db2391c692cf118e80e82d9fb1b179b4c381",
+  "canonical_title": "Electric field effect in ultrathin black phosphorus",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:23:46.155887+00:00"
+}
