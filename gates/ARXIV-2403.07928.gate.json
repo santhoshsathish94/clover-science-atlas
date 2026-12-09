@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2403.07928",
+  "md_path": "streams/economics/solved/2024-strategic-bidding-in-knapsack-auctions-arxiv-2403.07928.md",
+  "md_sha256": "42bf8bd325ddfd408452cbb77eec6ce11f824adc6a476fe24cf6b39adb57abdd",
+  "source_sha256": "f26c4a36e13526f103de2afe44c2b98731a107e321249a63baf08dc51a78e398",
+  "canonical_title": "Strategic Bidding in Knapsack Auctions",
+  "canonical_year": 2024,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:03:22.343914+00:00"
+}

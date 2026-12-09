@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:15 UTC] `ARXIV-0706.0687` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:16 UTC] `W1986113254` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
 - [2026-12-08 23:16 UTC] `W1978890358` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-08 23:17 UTC] `W2314104404` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-08 23:47 UTC] `ARXIV-1402.0058` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:54 UTC] `ARXIV-1610.00617` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-08 23:59 UTC] `ARXIV-1510.00613` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 23, in <module>\nAssertionError: cos_diff should decrease at small u'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 00:02 UTC] `ARXIV-0708.2677` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
