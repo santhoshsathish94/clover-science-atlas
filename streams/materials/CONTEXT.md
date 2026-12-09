@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:18 UTC] `W2061557594` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:18 UTC] `PMC-6368436` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=evolutionary_or_program_search)
 - [2026-12-09 03:21 UTC] `ARXIV-1403.0565` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 03:22 UTC] `PMC-5116078` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:31 UTC] `ARXIV-1812.08776` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=spectral_or_eigen_relaxation)
 - [2026-12-09 03:34 UTC] `ARXIV-1001.3915` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:34 UTC] `PMC-6470171` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 03:35 UTC] `PMC-4455139` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

@@ -13,9 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:25 UTC] `ARXIV-1609.06261` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey of power-domain NOMA in 5G systems. Span s:001 states "this paper comprehensively surveys the
-- [2026-12-09 03:26 UTC] `W2068085190` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
-- [2026-12-09 03:27 UTC] `W1998830482` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 03:30 UTC] `PMC-6197056` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.032', 'untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:30 UTC] `W1975568151` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 03:30 UTC] `PMC-6255778` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
@@ -27,3 +24,6 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 03:34 UTC] `PMC-3757088` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 03:34 UTC] `ARXIV-1512.03143` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:34 UTC] `ARXIV-1311.0456` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a tutorial/survey ("this tutorial paper reviews the main concepts of IBFD wireless", s:002; "this tutorial surveys a
+- [2026-12-09 03:35 UTC] `W4376611376` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad review/survey of EV benefits, challenges, and potential solutions. Spans describe general EV adoption trends [s:002], h
+- [2026-12-09 03:35 UTC] `PMC-5451198` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:3'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 03:35 UTC] `ARXIV-2201.03192` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly titled and structured as a survey ("Fundamentals, Survey, and Future Research Trends"). Spans s:002–s:008 describe R
