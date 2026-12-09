@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5567817",
+  "md_path": "streams/medicine/solved/2017-broad-spectrum-antiviral-gs-5734-inhibits-both-epidemic-and-zoonotic-pmc-5567817.md",
+  "md_sha256": "30cfbac10652820ecefd3de6bcfad726949145c00a76314ec61deb370302087c",
+  "source_sha256": "7215045bcf842ac3cc15414700b9db75eab368480642a03df54ce0996b64343d",
+  "canonical_title": "Broad-spectrum antiviral GS-5734 inhibits both epidemic and zoonotic coronaviruses",
+  "canonical_year": 2017,
+  "epistemic_status": "preclinical_in_vivo",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:10:55.703574+00:00"
+}
