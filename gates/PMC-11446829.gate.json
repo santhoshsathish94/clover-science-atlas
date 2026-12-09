@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11446829",
+  "md_path": "streams/economics/solved/2024-climate-damage-projections-beyond-annual-temperature-pmc-11446829.md",
+  "md_sha256": "f1a381565e25533029de3b909f7b419e24b707841bab8a4c7e3fa3d9b0d70daa",
+  "source_sha256": "699affc3f72b14f6d265f0adf67551caf4b8fd6a1d1b7689212246d9d58311bc",
+  "canonical_title": "Climate damage projections beyond annual temperature",
+  "canonical_year": 2024,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:16:24.439771+00:00"
+}
