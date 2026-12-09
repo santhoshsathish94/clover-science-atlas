@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1610.05256",
+  "md_path": "streams/ai-solved-science/solved/2017-toward-human-parity-in-conversational-speech-recognition-arxiv-1610.05256.md",
+  "md_sha256": "b9a800f6b20e25079a0e122c7bf673224f18bf187c3fe99afb30c0acfa578073",
+  "source_sha256": "583307c92aca4b30c6e4cdfe0e227f4f5a00e4c0681f9a994c55aea9a8882bad",
+  "canonical_title": "Toward Human Parity in Conversational Speech Recognition",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:30:58.030563+00:00"
+}
