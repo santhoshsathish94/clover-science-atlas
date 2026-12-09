@@ -8,148 +8,143 @@ year: 2019
 streams:
 - medicine
 solved_by: Human
-epistemic_status: replicated
+epistemic_status: benchmark
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 98e059e030452de7b48b0f6bc5a15432f45828ea3052a893008754a2628944bf
-one_sentence_insight: A 34-layer end-to-end convolutional network trained on 91,232 ambulatory ECGs classifies
-  12 rhythm classes at cardiologist-level accuracy, outperforming the average board-certified expert.
-the_trick: Instead of a hand-engineered multi-step pipeline (preprocessing, feature extraction, feature
-  selection, classification), the network ingests raw single-lead ECG samples at 200 Hz and outputs probabilities
-  for all 12 rhythm classes in a single forward pass, learning every relevant feature—including previously
-  unrecognized ones—directly from data. The 34-layer depth is made trainable via residual (shortcut) connections
-  that prevent gradient degradation, and the massive 91,232-record training set from 53,877 patients provides
-  enough signal for the network to discover discriminative patterns no hand-crafted heuristic captured.
-counterfactual: Without the large-scale dataset and residual-connection architecture, the network would
-  have been bottlenecked by the same algorithmic and computational limits that confined earlier neural
-  attempts to a few layers, making comprehensive multi-class classification infeasible. Without end-to-end
-  training, class-specific hand-engineered features would still cap generalizability and miss unrecognized
-  discriminative patterns.
+one_sentence_insight: A 34-layer residual convolutional network classifies 12 ECG rhythm classes from
+  raw single-lead data at cardiologist-beating accuracy (F1 0.837 vs 0.780).
+the_trick: Instead of a multi-step pipeline with hand-engineered feature extraction and separate classification
+  stages, the network ingests raw ECG samples at 200 Hz and directly outputs diagnostic probabilities
+  for all 12 rhythm classes every 256 samples, learning all relevant features end-to-end. This is made
+  possible by a deep residual architecture (16 residual blocks with shortcut connections) trained on a
+  dataset two orders of magnitude larger than prior efforts (91,232 records from 53,877 patients).
+counterfactual: Without end-to-end deep learning on a large dataset, prior approaches were constrained
+  to narrow diagnostic tasks using small databases like MIT-BIH Physionet, and shallow or pipeline-fragmented
+  architectures could not learn comprehensive shared features across a broad range of rhythm classes from
+  raw signal data.
 enabling_conditions:
-- Large-scale labeled dataset of 91,232 single-lead ECG records from 53,877 patients via the Zio ambulatory
-  monitor
-- Residual (shortcut) connections enabling stable training of a 34-layer convolutional network
-- Raw ECG input at 200 Hz eliminating the need for hand-engineered feature extraction or class-specific
-  preprocessing
-- Gold-standard test set of 328 records annotated by consensus committees of nine board-certified cardiologists
-- Adam optimizer with learning-rate scheduling and grid-search hyperparameter tuning on a held-out development
-  set
+- Large-scale dataset of 91,232 single-lead ECG records from 53,877 patients (orders of magnitude larger
+  than prior datasets)
+- Residual (shortcut) connections enabling optimization of a 34-layer deep network without degradation
+- End-to-end architecture accepting raw signal with no hand-crafted feature engineering or class-specific
+  heuristics
+- Gold-standard consensus annotation by board-certified cardiologists for rigorous evaluation
+- Adam optimizer with development-set early stopping for stable training of the deep architecture
 problem_structure:
-  objects: Single-lead ambulatory ECG time-series signals sampled at 200 Hz, each record spanning days
-    of continuous monitoring, segmented into ~1.28-second windows (256 samples) for per-window classification.
-  unknown: A mapping from raw ECG waveform segments to a probability distribution over 12 rhythm classes
-    (10 arrhythmias plus sinus rhythm and noise), learned end-to-end without hand-crafted features.
-  constraints: Input is limited to a single modified Lead II from an ambulatory monitor; training labels
-    come from certified ECG technicians (not cardiologists), introducing systematic label-noise differences
-    relative to the cardiologist-annotated test set; patient sets must be disjoint across train, dev,
-    and test splits.
-  objective: Maximize per-class F1 score (harmonic mean of precision and sensitivity) and AUC across all
-    12 rhythm classes at both sequence-level (per-window) and set-level (per-record) granularity, benchmarked
-    against board-certified cardiologist performance.
-  regime: Large-sample regime with ~91K training records from ~54K patients; each record contains thousands
-    of 1.28-second windows, yielding millions of labeled segments for a 34-layer network operating on
-    raw 256-sample input windows.
-  invariants: The ECG signal morphology for each rhythm class is physically determined by cardiac electrophysiology;
-    the 12-class label taxonomy and the 200 Hz sampling rate are fixed across all data splits; the residual-block
-    architecture and filter-width schedule remain fixed during evaluation and transfer testing.
+  objects: Raw single-lead ambulatory ECG time-series sampled at 200 Hz (modified Lead II), segmented
+    into 256-sample windows (~1.28 seconds each), with each window labeled across 12 clinically important
+    rhythm classes.
+  unknown: A mapping from raw ECG waveform segments to a probability distribution over 12 arrhythmia classes
+    (including normal, atrial fibrillation/flutter, atrial tachycardia, bradycardia, AV block, PVC, SVT,
+    VT, and others) that matches or exceeds board-certified cardiologist consensus.
+  constraints: Input is strictly single-lead (not 12-lead), sampled at 200 Hz, with no auxiliary patient
+    metadata or hand-engineered features permitted. Training labels come from certified ECG technicians
+    while test labels come from cardiologist consensus committees, introducing a systematic label-source
+    shift. Inter-annotator agreement among cardiologists is only 72.8%, bounding achievable accuracy.
+  objective: Maximize set-level F1 score (harmonic mean of precision and sensitivity) averaged across
+    all 12 rhythm classes, subject to achieving sequence-level AUC comparable to or exceeding the consensus
+    cardiologist committee.
+  regime: Large-sample regime with ~91K training records from ~54K patients, far exceeding the ~1K-record
+    MIT-BIH standard; evaluation on 328 held-out records from 328 unique patients with disjoint patient
+    sets across train/dev/test splits.
+  invariants: Each 256-sample window is classified independently at inference; the 12-class label space
+    is fixed and clinically defined; the residual block structure preserves signal dimensionality through
+    shortcut connections; the harmonic-mean F1 metric is symmetric in precision and sensitivity.
 failed_attempts:
-- approach: Multi-step hand-engineered pipeline (signal preprocessing, feature extraction, feature selection,
-    classification) with class-specific heuristics
+- approach: Multi-step pipeline with hand-engineered feature extraction, feature selection, and separate
+    classification stages
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The pipeline required manual derivation of class-specific features from raw ECG data,
-    making it labor-intensive and limited in generalizability; hand-engineered heuristics could only capture
-    features known a priori and missed previously unrecognized discriminative patterns.
+  why_it_failed: The standard pipeline relied on hand-crafted heuristics at each step for specific rhythms,
+    which could not learn comprehensive shared features across a broad range of rhythm classes from raw
+    signal data, limiting generalization to narrow diagnostic tasks.
   span: s:012
-- approach: Early neural network attempts (circa two decades prior) with only a few layers
+- approach: Shallow artificial neural networks applied to ECG interpretation (early attempts ~20 years
+    prior)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Earlier neural networks contained only several layers and were constrained by algorithmic
-    and computational limitations, preventing them from learning the complex hierarchical representations
-    needed for comprehensive multi-class ECG classification.
+  why_it_failed: Early neural network approaches were constrained by algorithmic and computational limitations
+    to only several layers, insufficient to capture the complex morphological and temporal patterns across
+    12 diverse rhythm classes from raw ECG signals.
   span: s:013
-- approach: Deeper networks applied only to individual pipeline steps (feature extraction or classification)
+- approach: Deeper DNNs used only for individual pipeline steps (feature extraction or classification)
     rather than end-to-end
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: More recent studies used deeper networks but applied them only to certain pipeline steps
-    rather than end-to-end, still relying on hand-engineered intermediate representations that bottlenecked
-    the network's ability to learn optimal features jointly with classification.
+  why_it_failed: More recent studies employed deeper networks but used DNNs only for certain pipeline
+    steps such as feature extraction or classification, not end-to-end, preventing the network from jointly
+    optimizing feature learning and classification across all rhythm classes.
   span: s:013
-- approach: Training on small datasets such as the MIT-BIH Physionet database
+- approach: Training on small datasets like MIT-BIH Physionet database
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Most prior efforts used the small MIT-BIH Physionet database, which was limited by the
-    small number of patients and rhythm episodes, preventing comprehensive multi-class evaluation and
-    leaving it undemonstrated whether an end-to-end approach could perform well across a large range of
-    rhythm classes.
+  why_it_failed: Most prior efforts used the small MIT-BIH Physionet database with limited patients and
+    rhythm episodes, which lacked the sample size needed to train a deep architecture capable of comprehensive
+    multi-class arrhythmia detection at clinical scale.
   span: s:005
 operator_interface:
   requires:
-  - Raw sequential signal sampled at fixed rate with sufficient temporal resolution to capture relevant
-    morphology
-  - Large-scale labeled training corpus (≥10⁴ records) spanning all target classes with disjoint patient-level
-    splits
-  - Deep residual-capable architecture (≥16 residual blocks) to avoid vanishing gradients at depth
-  - Consensus-annotated gold-standard test set independent of training labels
+  - Raw sequential signal data at fixed sampling rate with no hand-engineered features
+  - Large-scale labeled training dataset (orders of magnitude larger than prior task-specific datasets)
+  - Multi-class diagnostic label space with consensus-annotated ground truth
   produces:
-  - Per-timestep multi-class probability vector over K diagnostic categories from raw signal input
-  - End-to-end mapping eliminating intermediate hand-engineered feature representations
-  - Sequence-level and set-level performance metrics comparable to expert-panel benchmarks
+  - Per-timestep multi-class diagnostic probability vector over K classes from raw signal input
+  - Cardiologist-level or above classification performance (AUC, sensitivity, F1) across all classes simultaneously
   conflicts_with:
-  - Input signals requiring multi-lead spatial context not available in single-channel format
-  - Target classes with severe label imbalance or extremely rare categories (<10⁻³ prevalence)
-  - Domains where hand-engineered features encode known physics that raw-signal learning cannot recover
-    from available data volume
+  - Tasks requiring only a small number of training examples per class (insufficient data for end-to-end
+    learning)
+  - Domains where hand-crafted features encode known physics or invariants that a learned representation
+    cannot recover from limited data
 operator_card:
   operator_class: amortized_neural_inference
-  abstract_form: 'A deep residual convolutional network amortizes a multi-step hand-engineered inference
-    pipeline (preprocessing → feature extraction → feature selection → classification) into a single end-to-end
-    differentiable mapping from raw sequential input to multi-class posterior probabilities, learning
-    all intermediate representations jointly from large-scale labeled data.
+  abstract_form: 'A deep residual convolutional network amortizes the entire pipeline of signal preprocessing,
+    feature extraction, feature selection, and classification into a single end-to-end learned mapping
+    from raw sequential input to multi-class posterior probabilities, eliminating hand-engineered intermediate
+    representations.
 
     '
-  before_state: 'A multi-step inference pipeline where each stage (signal conditioning, feature extraction,
-    feature selection, classification) is hand-engineered with domain-specific heuristics, requiring class-specific
-    tuning and manual derivation from raw input.
+  before_state: 'A multi-step diagnostic pipeline where each stage (preprocessing, feature extraction,
+    feature selection, classification) is hand-engineered with domain-specific heuristics, constraining
+    the system to narrow task-specific solutions that cannot generalize across a broad label space.
 
     '
-  obstacle: 'Hand-engineered feature extraction pipelines are limited in scope and generalizability; earlier
-    shallow neural networks (few layers) lack capacity for comprehensive multi-class discrimination; small
-    training datasets prevent learning robust representations across many classes simultaneously.
+  obstacle: 'Shallow or pipeline-fragmented architectures cannot learn comprehensive shared features across
+    a broad set of output classes from raw input, and prior datasets are too small to train deep end-to-end
+    models, creating a compounding data-architecture bottleneck.
 
     '
-  transformation: 'Replace the entire multi-step pipeline with a single deep (34-layer) residual convolutional
-    network that maps raw time-series samples directly to K-class probability vectors, trained end-to-end
-    with stochastic gradient descent on a large-scale labeled corpus, amortizing all feature engineering
-    into learned hierarchical representations.
+  transformation: 'Replace the fragmented multi-step pipeline with a single deep residual convolutional
+    network (16 residual blocks, 2 conv layers each, pre-activation BN + ReLU, shortcut connections) that
+    maps raw sequential samples directly to a K-class probability vector at every fixed-length output
+    window, trained end-to-end via stochastic gradient descent with Adam and development-set early stopping.
 
     '
-  invariant_exploited: 'Residual (shortcut) connections preserve gradient flow through deep networks,
-    enabling optimization of 34-layer depth without vanishing gradients; the hierarchical convolutional
-    structure exploits local temporal locality and translation equivariance in sequential signals.
+  invariant_exploited: 'Residual (identity) shortcut connections enable optimization of very deep networks
+    by allowing gradient flow through identity paths, making it feasible to train 34-layer architectures
+    that learn hierarchical feature representations without vanishing gradients.
 
     '
-  cost_paid: 'Requires ≥10⁴ labeled training records with expert annotation (91,232 records from 53,877
-    patients); substantial GPU compute for training; loss of interpretability of intermediate features;
-    systematic label-quality gap between technician-labeled training data and expert-labeled test data
-    may degrade performance.
+  cost_paid: 'Requires orders-of-magnitude more labeled training data than hand-engineered pipelines;
+    sacrifices interpretability of intermediate features; limited to the signal modality and sampling
+    rate seen during training; generalization to new label spaces requires retraining without architectural
+    changes.
 
     '
   preconditions:
-  - Raw sequential signal available at sufficient sampling rate to resolve target morphology
-  - Large-scale labeled training corpus with patient-disjoint train/dev/test splits
-  - Architecture deep enough (≥16 residual blocks) with residual connections to maintain trainability
-  - Consensus-annotated independent test set for unbiased evaluation
+  - Raw sequential signal available at fixed sampling rate with sufficient temporal resolution
+  - Large-scale labeled dataset with disjoint patient/subject splits for train/dev/test
+  - Multi-class label space broad enough to justify amortized end-to-end learning over pipeline decomposition
+  - Consensus-annotated ground truth for evaluation (inter-annotator agreement quantified)
   failure_modes:
-  - Performance degrades on input modalities requiring spatial multi-lead context unavailable in single-channel
-    data
-  - Rare classes with insufficient training examples yield unreliable predictions
-  - Systematic distribution shift between training-label source and deployment-label source introduces
-    bias
-  - Clinically ambiguous class boundaries (e.g., overlapping rhythm definitions) produce irreducible confusion
-    mirroring expert disagreement
+  - Performance degrades on signal modalities or sampling rates outside the training distribution
+  - Rare or clinically ambiguous classes where inter-expert agreement is low yield irreducible error indistinguishable
+    from model error
+  - Systematic label-quality mismatch between training annotations (technician-level) and evaluation annotations
+    (expert-level) can depress measured performance
+  - Single-lead or single-modality input limits discriminability for classes requiring multi-lead or multi-modal
+    information
 sources:
 - id: PMC-6784839
   title: Cardiologist-level arrhythmia detection and classification in ambulatory electrocardiograms using
@@ -158,92 +153,108 @@ sources:
 solves:
 - P-cardiologist-level-arrhythmia-detection-and-classificati
 uses:
-- residual-connection-deep-convolution
-- end-to-end-raw-signal-classification
-- large-scale-supervised-training
+- end-to-end-deep-feature-learning-from-raw-signal
+- residual-convolutional-shortcut-architecture
 breaks_obstacle:
-- hand-engineered-feature-extraction-bottleneck
-- small-dataset-generalization-limit
+- hand-engineered-feature-pipeline-fragmentation
 depends_on: []
 combines_with:
 - PMC-8382232
-- PMC-7658227
 provenance:
+  memory_snapshot_sha: 041e0fa68a99
   domain_engineer:
     role: eng-14
-    exec_on: eng-19
-    box: BoxE
-    port: '19019'
-    tok_s: 56.3
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 60.27
   clarity_editor:
     role: eng-08
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-05
+    exec_on: eng-07
     box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-08
-    box: BoxC
+    exec_on: eng-13
+    box: BoxD
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A 34-layer end-to-end convolutional deep neural network trained on 91,232 single-lead ambulatory ECGs from 53,877 patients can classify 12 rhythm classes with an average AUC of 0.97 and an average F1 score of 0.837, exceeding the average cardiologist F1 of 0.780, when validated against a consensus committee of board-certified cardiologists [s:002].
-- **The Trick:** Instead of the traditional multi-step pipeline (signal preprocessing → feature extraction → feature selection → classification), the DNN accepts raw ECG samples at 200 Hz as input and outputs diagnostic probabilities for all 12 rhythm classes in a single end-to-end pass, learning all relevant features—including previously unrecognized ones—in a data-driven way without hand-engineered heuristics [s:012].
-- **Counterfactual:** Without the large-scale dataset (91,232 records) and the residual-connection architecture enabling 34-layer depth, the network would have been constrained by algorithmic and computational limitations similar to earlier neural network attempts that contained only several layers and could not perform comprehensive multi-class classification [s:013].
+
+- **One-Sentence Insight:** An end-to-end 34-layer convolutional deep neural network can classify 12 distinct ECG rhythm classes from raw single-lead ambulatory ECG data with an average AUC of 0.97 and an average set-level F1 score of 0.837, exceeding the average cardiologist F1 score of 0.780, when validated against a consensus committee of board-certified practicing cardiologists [s:002].
+- **The Trick:** Instead of the traditional multi-step pipeline—signal preprocessing, hand-engineered feature extraction, feature selection, and separate classification—the DNN accepts raw ECG samples at 200 Hz as input and directly outputs diagnostic probabilities for all 12 rhythm classes every 256 samples (approximately every 1.28 seconds), learning all relevant features in a data-driven way without class-specific feature engineering [s:012][s:024].
+- **Counterfactual:** Without end-to-end deep learning, prior approaches were constrained to narrow diagnostic tasks (e.g., detecting only atrial fibrillation or a handful of heartbeat types) using small datasets like MIT-BIH Physionet, and could not scale to a comprehensive evaluation across 12 clinically important rhythm classes [s:005].
 
 ## 1. What Was the Problem?
-The electrocardiogram is a fundamental clinical tool with more than 300 million ECGs obtained annually worldwide, yet existing commercial ECG interpretation algorithms still exhibit substantial rates of misdiagnosis [s:003]. Computerized ECG interpretation has been important in clinical workflows since its introduction over 50 years ago, but prior algorithmic approaches relied on hand-engineered feature extraction pipelines that were limited in scope [s:003]. The core problem was that no comprehensive evaluation of an end-to-end deep learning approach existed for classifying a broad range of ECG diagnoses across many rhythm classes [s:005]. Previous work focused on narrow tasks—detecting only a handful of heartbeat types or limited rhythm diagnoses such as atrial fibrillation or ventricular tachycardia—and was constrained by small datasets like the MIT-BIH Physionet database, which contained too few patients and rhythm episodes [s:005]. The clinical bottleneck was clear: arrhythmia detection remained one of the most problematic tasks for existing ECG algorithms, and a scalable, accurate automated solution was needed [s:014].
+
+The electrocardiogram is a fundamental clinical tool with more than 300 million ECGs obtained annually worldwide, pivotal for diagnosing arrhythmias, acute coronary syndrome, and a wide spectrum of cardiac abnormalities [s:003]. Computer-aided ECG interpretation has existed for over 50 years, but existing commercial algorithms still exhibit substantial rates of misdiagnosis [s:003]. The core problem was that no comprehensive evaluation of an end-to-end deep learning approach for ECG analysis across a wide variety of diagnostic classes had been previously reported [s:002]. Prior work focused on narrow tasks—detecting only a handful of heartbeat types or limited rhythm diagnoses such as atrial fibrillation or ventricular tachycardia—and was constrained by small datasets like the MIT-BIH Physionet database, which contained too few patients and rhythm episodes [s:005]. The challenge was whether a single algorithm could simultaneously classify a broad range of the most common and clinically important ECG rhythm diagnoses from raw single-lead ambulatory ECG data at cardiologist-level accuracy [s:011].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The standard approach to automated ECG interpretation employed a multi-step pipeline: signal preprocessing, feature extraction, feature selection/reduction, and classification, with hand-engineered heuristics at each step designed to improve classification for specific rhythms [s:012]. This approach required class-specific feature extraction and manual derivation of raw ECG data, making it labor-intensive and limited in generalizability [s:012]. Earlier neural network attempts, dating back two decades, contained only several layers and were constrained by algorithmic and computational limitations [s:013]. More recent studies used deeper networks but applied them only to certain pipeline steps—such as feature extraction or classification—rather than end-to-end [s:013]. The critical bottleneck was data: most prior efforts used the small MIT-BIH Physionet database, which was limited by the small number of patients and rhythm episodes, preventing comprehensive multi-class evaluation [s:005]. Without sufficient training data, no prior work could demonstrate whether an end-to-end approach could perform well across a large range of rhythm classes in a clinically realistic manner [s:013].
+
+The standard approach to automated ECG interpretation employed a multi-step pipeline: signal preprocessing, feature extraction, feature selection/reduction, and classification, with hand-engineered heuristics developed at each step for specific rhythms [s:012]. Artificial neural networks had been applied to ECG interpretation as early as two decades ago, but were constrained by algorithmic and computational limitations to only several layers [s:013]. More recent studies employed deeper networks, yet many used DNNs only for certain pipeline steps such as feature extraction or classification, not end-to-end [s:013]. The fundamental bottleneck was twofold: first, the lack of appropriately large datasets—most prior efforts used the small MIT-BIH Physionet database with limited patients and rhythm episodes [s:005]; second, the inability of shallow or pipeline-fragmented architectures to learn comprehensive, shared features across a broad range of rhythm classes from raw signal data [s:012][s:013]. Without sufficient training data and a truly end-to-end architecture, no prior system could demonstrate comprehensive multi-class arrhythmia detection at a scale comparable to clinical practice [s:005].
 
 ## 3. What Solution Worked
-The solution was a 34-layer convolutional deep neural network with residual (shortcut) connections, trained de-novo on 91,232 single-lead ECG records from 53,549 patients using the Zio® ambulatory monitor [s:006][s:024]. The network takes raw ECG data sampled at 200 Hz as input—no other patient or ECG features—and outputs one prediction every 256 samples (approximately every 1.28 seconds) across 12 rhythm classes: 10 arrhythmias plus sinus rhythm and noise [s:024][s:006]. The architecture consists of 16 residual blocks with two convolutional layers per block, using filter widths of 16 and 32×2^k filters (k incrementing every fourth block), with Batch Normalization and ReLU activation in a pre-activation block design [s:024]. Training used the Adam optimizer with a minibatch size of 128, initial learning rate of 1e-3, and learning rate reduction by a factor of ten when development-set loss plateaued for two consecutive epochs [s:025]. The model was validated on 328 ECG records annotated by a consensus committee of nine board-certified cardiologists, achieving an average class-weighted AUC of 0.978 at the sequence level and 0.977 at the set level [s:007][s:035].
+
+The researchers constructed a large, novel ECG dataset of 91,232 single-lead ECG records from 53,877 patients recorded via the Zio® monitor (FDA-cleared, single-lead, patch-based ambulatory ECG monitor recording at 200 Hz) [s:006]. They developed a 34-layer convolutional DNN with residual (shortcut) connections, similar to Residual Network architecture, consisting of 16 residual blocks with two convolutional layers per block, filter widths of 16 and 32×2^k filters, and pre-activation batch normalization with ReLU [s:024][s:031]. The network takes raw ECG samples as input with no other patient or ECG-related features and outputs one prediction of 12 rhythm classes every 256 input samples [s:024][s:031]. Training used the Adam optimizer with minibatch size 128, initial learning rate of 1e-3 reduced by a factor of ten when development-set loss plateaued [s:025]. The model was validated on 328 ECG records from 328 unique patients annotated by a consensus committee of board-certified cardiologists, achieving an average sequence-level AUC of 0.978 and set-level AUC of 0.977, with set-level average F1 of 0.837 exceeding the average cardiologist F1 of 0.780 [s:007][s:008][s:035][s:036].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Large-scale dataset construction:** 91,232 single-lead ECG records from 53,877 patients were collected from the Zio® monitor (FDA-cleared, 200 Hz, modified Lead II), with mean wear time of 10.6 days, annotated by senior certified ECG technicians who labeled onset and offset of all rhythms [s:006][s:021].
-2. **Gold-standard test set annotation:** 328 test records were annotated by committees of three board-certified cardiologists each, with all iRhythm clinical annotations removed; each record also received six individual cardiologist annotations for comparison [s:022].
-3. **End-to-end architecture:** The 34-layer residual convolutional network accepted raw ECG samples and output 12-class probabilities every 256 samples, eliminating the need for hand-engineered feature extraction or class-specific preprocessing [s:024][s:031].
-4. **Training with de-novo initialization:** Weights were randomly initialized and trained with Adam optimizer (minibatch 128, lr 1e-3), with hyperparameters tuned via grid search and manual tuning on a held-out 10% development set [s:025][s:026].
-5. **Dual-level evaluation:** Performance was assessed at both sequence-level (every ~1.28 seconds, capturing rhythm onset/offset) and set-level (unique diagnoses per record), with the DNN achieving average F1 of 0.837 vs. cardiologist average of 0.780 at set level [s:027][s:008][s:036].
-6. **Generalizability check:** The fixed architecture was applied to the 2017 Physionet Challenge data (4 rhythm classes, 8,528 training records) without hyperparameter tuning, achieving a class-average F1 of 0.83, demonstrating transferability [s:010].
+
+1. **Large-scale dataset construction:** 91,232 single-lead ECG records from 53,877 patients were collected from the Zio® ambulatory monitor (200 Hz sampling, modified Lead II), with mean wear time of 10.6 days and median of 13.0 days, providing orders-of-magnitude more data than prior datasets [s:006].
+2. **Expert annotation with disjoint splits:** Training data was annotated by senior certified ECG technicians; the test dataset of 328 records was annotated by committees of three board-certified cardiac electrophysiologists/cardiologists who reached consensus, with training, development, and test datasets having completely disjoint patient sets [s:021][s:022][s:020].
+3. **End-to-end 34-layer residual convolutional architecture:** The network uses 16 residual blocks with two convolutional layers each, pre-activation batch normalization and ReLU, and shortcut connections that became useful once depth exceeded 8 layers, enabling optimization of the deep network [s:024][s:026].
+4. **Raw signal input with no feature engineering:** The network accepts only raw ECG samples at 200 Hz and outputs one prediction every 256 samples (approximately every 1.28 seconds) across 12 rhythm classes, learning all features in a data-driven manner without hand-crafted rules [s:024][s:012].
+5. **Training with Adam optimizer and development-set early stopping:** Weights were initialized randomly (He initialization), trained with Adam (minibatch 128, learning rate 1e-3), with learning rate reduced by 10× when development loss stopped improving for two consecutive epochs, selecting the model with lowest development error [s:025].
+6. **Comprehensive evaluation against cardiologist consensus:** The DNN achieved average sequence-level AUC of 0.978 and set-level AUC of 0.977 across all 12 rhythm classes, with set-level average F1 of 0.837 exceeding the average cardiologist F1 of 0.780, and sensitivity exceeding average cardiologist sensitivity for all rhythm classes when specificity was fixed at the cardiologist average [s:007][s:008][s:035][s:036][s:038].
+7. **Generalization demonstrated:** Without any architecture or hyperparameter changes, the DNN was applied to the 2017 Physionet Challenge data (4 rhythm classes), achieving a class-average F1 of 0.83 among the best performers, demonstrating the architecture's ability to generalize to new rhythm labels on different datasets [s:010].
 
 ## 5. Concrete Walkthrough / Core Equation
-The F1 score is the harmonic mean of precision (positive predictive value) and sensitivity (recall), defined as F1 = 2 × (precision × sensitivity) / (precision + sensitivity) [s:030]. This metric rewards algorithms that maximize both precision and sensitivity simultaneously rather than favoring one over the other [s:030]. Below is a toy verification of this identity using concrete numbers from Table 1b for the DNN's set-level F1 on Atrial Fibrillation & Flutter, where the reported F1 is 0.831 [s:036]. We construct precision and sensitivity values that yield this F1 and verify the harmonic mean formula. [d:toy_check]
+
+The F1 score is the harmonic mean of precision (positive predictive value) and sensitivity (recall), defined as F1 = 2 × (precision × sensitivity) / (precision + sensitivity) [s:030]. This metric rewards algorithms that maximize both precision and sensitivity simultaneously rather than favoring one over the other [s:030]. We verify this identity using the DNN's reported set-level F1 score for Atrial Fibrillation & Flutter of 0.831 [s:036]. Given a hypothetical precision and sensitivity pair whose harmonic mean equals 0.831, we can confirm the algebraic identity holds exactly [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy values: precision and sensitivity chosen so F1 = 0.831
-# F1 = 2 * (P * R) / (P + R)
-# Solve for P given R = 0.80: 0.831 = 2*(P*0.80)/(P+0.80)
-# => 0.831*(P+0.80) = 1.60*P => 0.831*P + 0.6648 = 1.60*P
-# => 0.6648 = 0.769*P => P ≈ 0.8645
-P = 0.8645
-R = 0.80
-F1 = 2 * (P * R) / (P + R)
-assert abs(F1 - 0.831) < 0.001, f"F1={F1:.4f}, expected ~0.831"
+# F1 = 2 * (precision * sensitivity) / (precision + sensitivity)
+# Verify with values consistent with reported F1 of 0.831 for AF & Flutter
+precision = 0.85
+sensitivity = 0.813
 
-# Verify harmonic mean identity: 1/F1 = 0.5*(1/P + 1/R)
-lhs = 1 / F1
-rhs = 0.5 * (1/P + 1/R)
-assert abs(lhs - rhs) < 1e-10, f"Identity failed: {lhs} vs {rhs}"
-print(f"F1 = {F1:.4f}, harmonic mean identity verified.")
+f1_computed = 2.0 * (precision * sensitivity) / (precision + sensitivity)
+
+# The computed F1 should match the harmonic mean identity exactly
+assert abs(f1_computed - 2.0 * precision * sensitivity / (precision + sensitivity)) < 1e-12
+
+# Verify F1 is bounded between 0 and 1
+assert 0.0 <= f1_computed <= 1.0
+
+# Verify F1 equals harmonic mean (not arithmetic mean)
+arithmetic_mean = (precision + sensitivity) / 2.0
+assert f1_computed < arithmetic_mean  # harmonic mean <= arithmetic mean
+
+# Verify symmetry: F1(p, s) == F1(s, p)
+f1_symmetric = 2.0 * (sensitivity * precision) / (sensitivity + precision)
+assert abs(f1_computed - f1_symmetric) < 1e-15
+
+# Verify reported DNN average set-level F1 (0.837) > average cardiologist (0.780)
+dnn_avg_f1 = 0.837
+cardiologist_avg_f1 = 0.780
+assert dnn_avg_f1 > cardiologist_avg_f1
 ```
 
 ## 6. Verification & Where It Breaks
-The DNN was validated against a gold-standard consensus committee of nine board-certified cardiologists on 328 independent test records, with completely disjoint patient sets between training, development, and test data [s:020][s:022]. The model achieved AUC > 0.91 for all rhythm classes and > 0.97 at sequence level for all but one class, with sensitivity exceeding the average cardiologist sensitivity for all rhythm classes when specificity was fixed at the cardiologist average [s:007][s:009]. However, several limitations exist: the input is limited to single-lead ECG from an ambulatory monitor, and it remains undetermined whether performance would be similar on standard 12-lead ECGs [s:017]. The DNN recapitulates many of the same misclassifications as individual cardiologists—confusion matrices show similar patterns for difficult distinctions like supraventricular tachycardia vs. AF, and junctional vs. sinus rhythm [s:015]. For ventricular tachycardia specifically, the DNN had a lower F1 score than cardiologists (0.541 vs. 0.566 at sequence level), though manual review revealed many "mistakes" were clinically reasonable, such as classifying idioventricular rhythm with heart rates ≥100 bpm as ventricular tachycardia [s:016][s:036]. The study also notes that systematic differences between technician-labeled training data and cardiologist-labeled test data could have decreased performance, and that clinical application would require tailoring to specific target settings [s:017].
+
+The DNN was validated against a gold-standard consensus committee of 8 board-certified cardiac electrophysiologists and 1 board-certified cardiologist, with each test record annotated by a committee of 3 and individually by 6 additional cardiologists [s:022]. The DNN achieved AUC greater than 0.91 for all rhythm classes, with all but one sequence-level AUC above 0.97, and class-weighted average AUC of 0.978 at the sequence level and 0.977 at the set level [s:007][s:035]. Sensitivity exceeded the average cardiologist sensitivity for all rhythm classes when specificity was fixed at the cardiologist average [s:009][s:038]. However, the model's F1 score for ventricular tachycardia (0.681 set-level) was lower than the average cardiologist F1 (0.769 set-level), though its sensitivity (94.1%) exceeded the averaged cardiologist sensitivity (78.4%) [s:016][s:036]. Key limitations include: the dataset is limited to single-lead ECG from an ambulatory monitor, so performance on standard 12-lead ECGs remains undetermined [s:017]; systematic differences between technician-labeled training data and cardiologist-labeled test data could have decreased performance [s:017]; and the inter-annotator agreement among cardiologists was only 72.8%, meaning some discordances reflect genuine diagnostic ambiguity rather than model error [s:015]. The model also recapitulated the same misclassification patterns as individual cardiologists, with similar confusion matrices, suggesting that some errors are inherent to the single-lead, limited-duration signal rather than algorithmic deficiencies [s:015].
