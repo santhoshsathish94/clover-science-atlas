@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4671607",
+  "md_path": "streams/ai-solved-science/solved/2015-sentiment-of-emojis-pmc-4671607.md",
+  "md_sha256": "8d8bb99e6ec773f39652952bbeaa60c7c7a3bba7c01e8ad57e9e920f7ef35833",
+  "source_sha256": "5b10688aac6d91ba5d3ca20a532ea85752af5e2de0cf20cd7b14733ce065993c",
+  "canonical_title": "Sentiment of Emojis",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:41:16.417572+00:00"
+}
