@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:41 UTC] `PMC-6872448` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a consensus clinical practice guideline (BENCHMARK_COMPILATION), not a solved problem, discovery, or mechanism. Spans s:002–s:0
 - [2026-12-09 02:42 UTC] `PMC-6827566` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:42 UTC] `PMC-3377163` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): This paper is a consensus-definition / naming-convention document, not a solved problem, discovery, mechanism, or method. The Rome 2009 meet
 - [2026-12-09 02:44 UTC] `PMC-4836193` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 12, in <module>\nAssertionError: Expected r ≈ 0.70, got 0.9487'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 02:54 UTC] `PMC-4117366` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper revises and refines standardized clinical course descriptors (phenotypes) for multiple sclerosis. It does not present a solved pro
 - [2026-12-09 02:54 UTC] `PMC-11095490` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an annual statistical report compiling prevalence, mortality, caregiving, workforce, and cost data for Alzheimer's disease in t
 - [2026-12-09 02:56 UTC] `PMC-7539326` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 02:59 UTC] `PMC-2820389` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
