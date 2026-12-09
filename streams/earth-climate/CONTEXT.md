@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:53 UTC] `PMC-518999` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:53 UTC] `W2052504895` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a large-scale correlation and synthesis of tectonic units across the Alpine-Carpathian-Dinaridic orogenic system. Span s:001 ex
 - [2026-12-09 02:53 UTC] `PMC-6693909` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive survey/cohort study: it samples snow across multiple sites (Arctic, Alps, European cities), characterizes micropl
 - [2026-12-09 02:53 UTC] `PMC-8092386` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper combines existing global datasets (historical human population reconstructions, land-use maps, biodiversity records) to produce a
@@ -19,3 +18,4 @@
 - [2026-12-09 03:05 UTC] `PMC-3597245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:05 UTC] `PMC-8943045` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:05 UTC] `PMC-7169883` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive survey of observed environmental changes (air quality, noise, waste, beaches) during early 2020 lockdowns. It rep
+- [2026-12-09 03:06 UTC] `PMC-3627314` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper presents TRY, a global data-infrastructure initiative that aggregates existing plant trait data from 93 contributed databases into
