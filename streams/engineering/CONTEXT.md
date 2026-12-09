@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:44 UTC] `ARXIV-2103.15154` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:46 UTC] `ARXIV-1401.3134` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 02:46 UTC] `ARXIV-2412.02376` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 02:48 UTC] `ARXIV-1509.01187` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:53 UTC] `W2146890818` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 10, in <module>\nAssertionError: Reciprocal sum real part: 1.9999999999999998'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:53 UTC] `W2212370034` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:53 UTC] `ARXIV-2501.02116` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive survey ("This survey offers a comprehensive overview of the state-of-the-art in humanoid locomotion
+- [2026-12-09 02:55 UTC] `ARXIV-1511.08610` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
