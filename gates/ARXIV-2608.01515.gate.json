@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2608.01515",
+  "md_path": "streams/economics/solved/2026-the-set-of-correlated-equilibrium-payoffs-for-a-fixed-information-st-arxiv-2608.01515.md",
+  "md_sha256": "007ab8db310e4c2ba42181c9e158268c7b5b1a03c860b224cf7443d3e4a43a28",
+  "source_sha256": "7adaac485e7361b7e43d44641beff8a4660cd794b70c96cc64aefc8c49341836",
+  "canonical_title": "The Set of Correlated Equilibrium Payoffs for a Fixed Information Structure Need Not Be Closed",
+  "canonical_year": 2026,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:25:11.800859+00:00"
+}
