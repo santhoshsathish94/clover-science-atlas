@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:51 UTC] `PMC-7025157` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a worldwide burden estimation exercise: it compiles incidence and mortality figures for cervical cancer in 2018 from the GLOBOC
-- [2026-12-09 01:51 UTC] `W2132260239` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:51 UTC] `PMC-4472365` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale systematic analysis and benchmark compilation of BMI trends across 199 countries using a Bayesian hierarchical mo
 - [2026-12-09 01:52 UTC] `PMC-6323945` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This is a periodic status report / resource update for the Gene Ontology, describing incremental developments (DOI packaging, ontology refac
 - [2026-12-09 01:52 UTC] `PMC-5996391` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -19,3 +17,5 @@
 - [2026-12-09 01:57 UTC] `PMC-4398023` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:57 UTC] `PMC-7658227` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 01:57 UTC] `PMC-4348009` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 01:57 UTC] `PMC-3006050` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is the ADA's annual "Standards of Medical Care" — a consensus guideline that compiles existing evidence into clinical practice
+- [2026-12-09 01:57 UTC] `PMC-4404207` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The HypnoLaus study is a population-based prevalence survey. It reports epidemiological rates of sleep-disordered breathing (AHI thresholds,
