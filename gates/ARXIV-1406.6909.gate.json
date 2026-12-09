@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1406.6909",
+  "md_path": "streams/ai-solved-science/solved/2015-discriminative-unsupervised-feature-learning-with-exemplar-convoluti-arxiv-1406.6909.md",
+  "md_sha256": "728ba7750363392813433dd2e1ca35ce937f50f389c04859b88661e1bf0c0464",
+  "source_sha256": "2ecc6a4e43a368ea0cbc5ecce56a5fc77b47cc3fe9ef55f9427d6f5dbef99300",
+  "canonical_title": "Discriminative Unsupervised Feature Learning with Exemplar Convolutional Neural Networks",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:43:15.398405+00:00"
+}
