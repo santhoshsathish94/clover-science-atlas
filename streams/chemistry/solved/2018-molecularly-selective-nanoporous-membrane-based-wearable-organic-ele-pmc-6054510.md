@@ -13,140 +13,157 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: 0b30be310d271402e6bb798f89f17da0be9af37a62666cd1f64ea64973c6041b
-one_sentence_insight: A molecularly imprinted polymer nanoporous membrane on an organic electrochemical
-  transistor enables selective, stable, noninvasive cortisol detection in sweat via shape-matched binding
-  cavities.
-the_trick: The team copolymerized methacrylic acid and EDMA around cortisol template molecules, then washed
-  away the templates to leave behind nanopores (≤10 nm) whose size, shape, and functional-group arrangement
-  are complementary to cortisol. By interposing this MIP membrane between the gate electrode and the PEDOT:PSS
-  channel, only cortisol molecules can thread through and modulate ion transport, while larger or structurally
-  mismatched analogs are sterically excluded.
-counterfactual: Without the MIP membrane acting as a selective barrier, molecules—including interfering
-  analogs—diffuse directly to the transducer surface, destroying molecular selectivity. The sensor would
-  respond to everything in sweat rather than cortisol alone.
+one_sentence_insight: A molecularly imprinted polymer nanoporous membrane on a flexible organic electrochemical
+  transistor enables selective, noninvasive cortisol detection from sweat.
+the_trick: Copolymerizing methacrylic acid and EDMA cross-linker around cortisol molecules as a template,
+  then eluting the template, leaves behind nanopores complementary in size, shape, and functional-group
+  arrangement to cortisol—creating an artificial molecular memory with binding affinities approaching
+  antibody-antigen systems but without biological fragility. Embedding this MIP into a plasticized PVC
+  membrane interposed between the gate electrode and the PEDOT:PSS channel ensures that only cortisol-specific
+  binding modulates ion flux to the transistor, converting molecular recognition into a measurable drain-current
+  change.
+counterfactual: Without the MIP membrane, any polymer deposited directly onto the PEDOT:PSS channel suffers
+  selectivity loss because molecules diffuse uncontrolled to the transducer surface; a nonimprinted control
+  polymer (NIP) fails to respond to cortisol concentration changes at all. Physical-proxy sensors (perspiration
+  rate, temperature, heart rate) cannot distinguish cortisol from other sweat components or physiological
+  confounders.
 enabling_conditions:
-- MIP nanopores ≤10 nm with shape- and size-complementary binding cavities for cortisol
-- MIP membrane interposed between gate electrode and PEDOT:PSS channel to enforce selective ion gating
-- Laser-patterned 20-μm microcapillary channels enabling passive capillary-driven sweat acquisition in
-  under 6 minutes
-- SEBS elastomer substrate providing mechanical compliance for on-skin wear through bending and stretching
-- Plasticized PVC matrix embedding MIP at 40 wt% to form a flexible, inert ionic-barrier membrane
+- Cortisol-imprinted nanopores (≤10 nm) with complementary size, shape, and functional-group geometry
+  to cortisol, synthesized via bulk polymerization with MAA/EDMA/AIBN under UV at 4°C
+- Plasticized PVC matrix entrapping the MIP to form an ionic-barrier membrane that gates ion transport
+  to the PEDOT:PSS channel
+- Flexible SEBS elastomer substrate sustaining 1000 bending cycles at 90° with ≤5% performance loss
+- Laser-patterned 20-μm-wide microcapillary channels on medical-grade tape for passive, immediate sweat
+  acquisition with minimal delay
+- Low operating voltage (V_G = 0.2 V vs. Ag/AgCl) enabling safe on-body measurement
 problem_structure:
-  objects: Cortisol template molecules, methacrylic acid functional monomer, EDMA cross-linker, AIBN initiator,
-    PEDOT:PSS semiconductor channel, Ag/AgCl gate reference electrode, SEBS elastomer substrate, plasticized
-    PVC membrane matrix, laser-patterned microcapillary sweat channels.
-  unknown: Cortisol concentration in sweat (0.005–5.0 μM range) mapped to a measurable drain-current change
-    (ΔI_SD) at fixed gate voltage V_G = 0.2 V versus Ag/AgCl.
-  constraints: Cortisol is uncharged at physiological pH, so it cannot gate the OECT directly via ion-based
-    transduction. Sweat contains structural analogs (progesterone, cortisone, testosterone) at comparable
-    concentrations that must be excluded. Sweat output from glands is low-volume, requiring rapid passive
-    acquisition. The device must remain flexible and mechanically stable on curved, moving skin.
-  objective: Maximize the sensing factor (ratio of MIP to NIP calibration slope) while maintaining selectivity
-    against interfering analogs, sub-second response time, reversible binding, and mechanical durability
-    under bending and stretching on skin.
-  regime: Micromolar cortisol concentrations in dilute aqueous sweat matrix at physiological pH and body
-    temperature; sub-second transient to steady-state current; 100–500 bending cycles and up to 40% uniaxial
-    stretching on elastomeric substrate.
-  invariants: The nanopore geometry (≤10 nm) and functional-group spatial arrangement in the MIP remain
-    fixed after template elution. The PEDOT:PSS channel doping level and Ag/AgCl reference potential are
-    stable across measurement cycles. The MSM reduces peak transconductance by a constant factor of ~3
-    regardless of cortisol concentration.
+  objects: A cortisol template molecule (neutral at physiological pH, MW ~360 Da), a functional monomer
+    (methacrylic acid), a cross-linker (EDMA), a radical initiator (AIBN), a plasticized PVC membrane
+    matrix, a PEDOT:PSS organic electrochemical transistor channel, Ag/AgCl planar gate electrode, and
+    a laser-patterned microfluidic sweat-collection interface on flexible SEBS substrate.
+  unknown: The drain-current change (ΔI_SD) as a function of cortisol concentration in sweat (0.02–0.5
+    μM range), specifically the calibration slope and its selectivity ratio relative to structural analogs
+    (progesterone, cortisone, testosterone) and to a nonimprinted control polymer.
+  constraints: Cortisol is uncharged at physiological pH, preventing direct electrochemical detection
+    by ionic-gating OECTs. Structural analogs (progesterone, cortisone, testosterone) share similar steric
+    profiles and must be excluded. Sweat output is low, requiring passive capillary acquisition. The device
+    must remain mechanically compliant on curved skin under bending and stretching.
+  objective: Maximize the sensing factor (ratio of MIP calibration slope to NIP calibration slope) while
+    maintaining selectivity against structural analogs, sub-second response time, mechanical durability
+    over 1000 bending cycles, and correlation with standard ELISA on human volunteers.
+  regime: Physiological sweat cortisol concentrations (0.02–0.5 μM), near-body temperature and humidity,
+    flexible-substrate mechanical deformation up to 40% stretching, and low-voltage (0.2 V) electrochemical
+    gating.
+  invariants: The nanopore geometry (size, shape, functional-group complementarity) imprinted from the
+    cortisol template is conserved after template elution. The PEDOT:PSS bulk-doping transduction mechanism
+    remains linear over the physiological concentration range. The Ag/AgCl reference potential is stable
+    across measurements.
 failed_attempts:
-- approach: Biological antibody-based biorecognition for cortisol selectivity
+- approach: Physical-proxy stress sensors measuring skin perspiration rate, conductivity, heart rate,
+    or temperature instead of direct cortisol detection
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Biological antibodies offer high selectivity but are intrinsically unstable at body temperature
-    and incompatible with electronic device integration, causing recognition-element degradation over
-    the timescale needed for continuous monitoring.
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Physical proxies cannot distinguish cortisol from other sweat components or physiological
+    confounders such as ambient temperature, exercise-induced sweating rate, or skin conductivity changes
+    unrelated to stress hormone levels.
+  span: s:004
+- approach: Antibody-based molecular recognition integrated into electronic biosensors
+  operator_class: prior_heuristic
+  failure_class: discontinuity_or_nondifferentiability
+  why_it_failed: Real antibodies are intrinsically fragile, denature at variable temperatures, and are
+    difficult to integrate into electronic devices for continuous on-body use, making reliable long-term
+    monitoring impossible.
   span: s:010
-- approach: Direct deposition of molecularly imprinted polymer onto the PEDOT:PSS channel without an intervening
+- approach: Direct deposition of a recognition polymer onto the PEDOT:PSS channel without a molecularly
     selective membrane
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a selective membrane barrier, all molecules in sweat—including structural analogs—diffused
-    directly to the transducer surface, making it impossible to distinguish cortisol binding from nonspecific
-    adsorption and causing complete selectivity loss.
+  why_it_failed: Without an intervening selective membrane, molecules diffuse uncontrolled to the transducer
+    surface, causing complete selectivity loss; a nonimprinted control polymer deposited this way fails
+    to respond to cortisol concentration changes at all.
   span: s:017
-- approach: Simple hole-punch sweat acquisition layers for passive fluid delivery
+- approach: Simple hole-punch method for sweat acquisition at the sensor interface
   operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Simple hole-punch acquisition layers could not deliver sufficient sample volume rapidly
-    from low-output sweat glands, requiring over 6 minutes before generating significant signal, which
-    is too slow for real-time continuous monitoring.
-  span: s:016
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: The simple hole-punch method required 6 minutes before generating any signal due to slow
+    passive sweat accumulation, dramatically underperforming the laser-patterned microcapillary channel
+    array which delivered sweat immediately and remained stable over 10 minutes.
+  span: s:028
 operator_interface:
   requires:
-  - A target analyte with a stable molecular template that can be co-polymerized around and subsequently
-    eluted to leave shape- and size-complementary cavities
-  - An ionic or electronic transducer downstream of the selective barrier that converts binding events
-    into a measurable signal change
-  - A passive or active fluid-delivery mechanism capable of delivering analyte-containing sample to the
-    membrane interface at sufficient rate
+  - A target analyte with a distinguishable steric/shape signature relative to structural analogs in the
+    sample matrix
+  - A transducer whose output signal is modulated by ion flux through an interposed selective barrier
+    layer
+  - A functional monomer and cross-linker capable of co-assembling around the template under polymerization
+    conditions that preserve template-monomer non-covalent interactions
+  - A sample-acquisition pathway delivering analyte to the recognition layer with controlled residence
+    time and minimal contamination
   produces:
-  - Selective rebinding of template-shaped analyte from a complex mixture with exclusion of structural
-    analogs differing in shape or size
-  - Quantitative concentration-dependent signal output with a sensing factor (selectivity ratio) exceeding
-    10× over non-imprinted control
-  - Mechanically compliant, substrate-integrated sensing element compatible with flexible wearable form
-    factors
+  - A recognition layer with sub-cavity geometry complementary to the template, yielding a sensing factor
+    (selectivity ratio) quantifiably exceeding the non-imprinted control
+  - A transduction signal whose calibration slope scales linearly with analyte concentration in the physiological
+    range, with demonstrated reversibility across concentration cycling
   conflicts_with:
-  - Analytes too large for nanopore diffusion into imprinted cavities (>10 nm pore cutoff)
-  - Analytes that bind non-specifically to the polymer matrix outside imprinted cavities, degrading selectivity
-  - Extreme mechanical deformation (>40% strain) causing substrate and interface delamination with ≥70%
-    signal loss
+  - Analyte concentrations exceeding the binding-site saturation capacity of the imprinted polymer, causing
+    super-linear calibration drift
+  - Structural analogs with steric dimensions nearly identical to the template, causing competitive binding
+    and selectivity collapse
+  - Mechanical deformation beyond the elastic limit of the substrate, causing irreversible loss of recognition-layer
+    integrity and signal dropout
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A selective barrier with shape- and size-complementary cavities—created by polymerizing
-    around a removable template and eluting it—is interposed between a complex input stream and a transducer,
-    so that only the template-shaped target passes through to modulate the signal while structurally similar
-    distractors are excluded.
+  abstract_form: 'A template-directed polymerization creates a complementary-shaped cavity in a cross-linked
+    matrix; after template removal, the cavity selectively rebinds its molecular imprint over structural
+    analogs, converting a non-selective transducer interface into a shape-selective recognition layer
+    whose signal scales with target concentration.
 
     '
-  before_state: 'A transducer surface is directly exposed to a complex mixture containing a target analyte
-    and multiple structural analogs; any molecule reaching the surface produces a nonspecific signal,
-    making selective detection impossible.
+  before_state: 'A transducer surface exposed to a mixture of molecular species with no differential binding
+    affinity; all species diffuse to the surface with equal probability, producing a non-selective aggregate
+    signal indistinguishable from background.
 
     '
-  obstacle: 'The target analyte is electrically neutral (uncharged at operating conditions), so conventional
-    ion-gated transduction cannot distinguish it; biological recognition elements that could provide selectivity
-    are thermally and chemically unstable on the device; and direct deposition of a selective layer onto
-    the transducer fails because molecules bypass the barrier and reach the sensing surface by diffusion.
+  obstacle: 'The target analyte is structurally similar to competing species in the sample matrix and
+    may lack a direct electroactive signature, so any unmodified transducer surface conflates target signal
+    with analog interference and baseline drift, yielding zero selectivity.
 
     '
-  transformation: '(1) Co-polymerize functional monomer and cross-linker around the target template to
-    form a rigid porous polymer. (2) Elute the template to leave nanopores (≤10 nm) with shape- and size-complementary
-    binding cavities. (3) Embed this imprinted polymer into an inert flexible matrix to form a selective
-    membrane. (4) Interpose this membrane between the gate electrode and the transducer channel so that
-    only template-shaped molecules can traverse the barrier and modulate ion transport to the channel.
+  transformation: 'Copolymerize a functional monomer and a cross-linker around the target template under
+    conditions preserving non-covalent template-monomer interactions; then selectively elute the template,
+    leaving behind sub-nanometer-to-nanometer cavities whose size, shape, and functional-group arrangement
+    are complementary to the template. Embed this imprinted polymer into a barrier matrix interposed between
+    the sample and the transducer, so that only the imprinted species can reach the transducer surface
+    at a rate proportional to its concentration.
 
     '
-  invariant_exploited: 'Geometric and steric complementarity: the eluted cavity preserves the exact three-dimensional
-    shape, size, and functional-group arrangement of the template molecule, creating a lock-and-key binding
-    site that discriminates the target from structural analogs differing in any of these properties.
+  invariant_exploited: 'Geometric and chemical complementarity: the cavity''s steric dimensions and functional-group
+    spatial arrangement are an exact negative imprint of the template, creating a lock-and-key binding
+    affinity that discriminates against analogs differing in any single steric or electronic dimension.
 
     '
-  cost_paid: 'The selective membrane adds impedance between gate and channel, reducing peak transconductance
-    by a factor of ~3×; this sets a fundamental tradeoff between selectivity (higher MIP loading) and
-    signal gain. Pore-size characterization is limited to the mesopore/small-macropore range by BJH analysis.
-    On-body calibration demonstrated only n = 2 measurements (RSD = 35%), limiting statistical confidence.
+  cost_paid: 'The selective barrier layer increases gate-channel impedance, reducing peak transconductance
+    by a factor of ~3 relative to the bare transducer; imprinting requires a multi-step synthesis (polymerization,
+    grinding, template elution) with formulation optimization; the sensing factor is finite (10.1 in the
+    optimal case), not infinite, so high-concentration analogs can still cause partial cross-binding.
 
     '
   preconditions:
-  - A stable molecular template exists that can be co-polymerized around without covalent attachment and
-    subsequently eluted without collapsing the polymer matrix
-  - The target analyte is small enough (≤10 nm) to diffuse into the imprinted nanopores
-  - A transducer downstream of the membrane can convert binding-modulated ion flux into a quantifiable
-    electrical signal
-  - The sample matrix contains interfering species that are structurally similar to the target but differ
-    in shape or size sufficiently for steric discrimination
+  - The target analyte must be distinguishable from analogs by at least one steric or electronic dimension
+    that the polymerization conditions can resolve into cavity complementarity
+  - The transducer must produce a measurable output change in response to ion-flux modulation through
+    the recognition layer
+  - Polymerization conditions (temperature, solvent, monomer ratio) must preserve non-covalent template-monomer
+    interactions long enough for ordered pre-assembly before cross-linking locks the structure
   failure_modes:
-  - Non-specific adsorption onto the polymer matrix outside imprinted cavities overwhelms selective binding,
-    collapsing the sensing factor toward 1
-  - Mechanical strain exceeding ~40% causes substrate and sensor-interface deformation, degrading signal
-    by ≥70%
-  - Analyte concentration outside the calibrated dynamic range (0.005–5.0 μM) saturates or falls below
-    the detection floor
-  - Template rebinding or incomplete elution blocks cavities, reducing accessible binding sites and sensitivity
+  - If the cross-linker ratio is too low, cavities collapse after template elution and selectivity is
+    lost; if too high, cavity accessibility is blocked and sensitivity drops
+  - If a competing analog has near-identical steric dimensions and functional-group distribution, it occupies
+    the cavity and produces a false-positive signal indistinguishable from the target
+  - If the barrier matrix degrades mechanically (cracking, delamination), the recognition layer loses
+    contact with the transducer and the device fails catastrophically rather than degrading gracefully
+  - At analyte concentrations far exceeding the binding-site density, the calibration curve saturates
+    and the linear sensing regime is lost
 sources:
 - id: PMC-6054510
   title: Molecularly selective nanoporous membrane-based wearable organic electrochemical device for noninvasive
@@ -156,35 +173,34 @@ solves:
 - P-molecularly-selective-nanoporous-membrane-based-wearable
 uses:
 - molecular-imprint-template-elution
-- nanoporous-selective-barrier-transduction
-- passive-capillary-fluid-delivery
+- ionic-gate-transduction
+- passive-capillary-fluidic-delivery
 breaks_obstacle:
-- non-biological-recognition-instability
-- neutral-analyte-selectivity-in-complex-matrix
-- direct-deposition-selectivity-loss
+- non-selective-molecular-diffusion-to-transducer
+- biological-receptor-fragility-in-electronic-device
+- non-electroactive-analyte-undetectable-by-ionic-gating
 depends_on: []
-combines_with:
-- PMC-4996079
-- PMC-5342654
+combines_with: []
 provenance:
+  memory_snapshot_sha: df71392bc604
   domain_engineer:
     role: eng-12
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 56.43
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 62.24
   clarity_editor:
     role: eng-08
     exec_on: eng-03
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-04
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-03
@@ -192,54 +208,60 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-03
+    box: BoxA
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A molecularly imprinted polymer (MIP) nanoporous membrane integrated onto an organic electrochemical transistor (OECT) enables stable, selective, noninvasive cortisol detection in sweat on a flexible wearable patch [s:002][s:008].
-- **The Trick:** Instead of fragile biological antibodies, the team copolymerized methacrylic acid and EDMA around cortisol templates, then eluted the template to leave nanopores (≤10 nm) with shape- and size-complementary binding cavities that selectively rebinding cortisol while excluding structural analogs [s:007][s:010][s:015].
-- **Counterfactual:** Without the MIP membrane, directly depositing the polymer onto the PEDOT:PSS channel caused selectivity loss due to direct diffusion of molecules to the transducer surface [s:017].
+- **One-Sentence Insight:** A molecularly imprinted polymer (MIP) nanoporous membrane integrated onto an organic electrochemical transistor (OECT) enables stable, selective, noninvasive cortisol detection from human sweat on a flexible wearable patch [s:002][s:008].
+- **The Trick:** Copolymerizing a functional monomer (methacrylic acid) and a cross-linker (EDMA) around cortisol as a molecular template, then eluting the template, leaves behind nanopores complementary in size and shape to cortisol—creating an artificial "molecular memory" with binding affinities approaching antibody-antigen systems, but without the biological fragility of real antibodies [s:007][s:010].
+- **Counterfactual:** Without the MIP membrane, direct deposition of any polymer onto the PEDOT:PSS channel results in selectivity loss due to uncontrolled molecular diffusion to the transducer surface, and a nonimprinted control polymer (NIP) fails to respond to cortisol concentration changes at all [s:017][s:020].
 
 ## 1. What Was the Problem?
-Wearable biosensors for continuous health monitoring face critical challenges: selectivity among interfering molecules, stability of biorecognition elements, efficient sample handling from low-volume sweat, and mechanical compliance for user comfort [s:002]. Cortisol, the primary stress hormone, ranges from 0.02 to 0.5 μM in sweat, and sustained elevated levels disrupt cardiovascular, immune, renal, skeletal, and endocrine systems [s:004]. Because cortisol is not charged at physiological pH, conventional electrochemical transduction via OECTs cannot directly detect it through ion-based gating [s:005]. Prior wearable stress sensors focused mainly on physical signals—skin perspiration, heart rate, and temperature—rather than direct biochemical detection of cortisol [s:004]. The device needed to simultaneously solve molecular selectivity, stable recognition element durability, passive sweat acquisition from low-output glands, and flexibility on the human epidermis [s:002][s:016].
+Wearable biosensors aim to replace centralized hospital-based diagnostics with home-based, real-time, noninvasive health monitoring [s:003]. Cortisol, the primary stress hormone released by the adrenal gland, ranges from 4 pM to 70 μM across bodily fluids, with sweat concentrations of 0.02 to 0.5 μM being clinically relevant for stress assessment [s:004]. Sustained elevated cortisol disrupts cardiovascular, immune, renal, skeletal, and endocrine homeostasis, making continuous monitoring highly desirable [s:004]. However, cortisol is uncharged at physiological pH, which prevents direct electrochemical detection by OECTs that rely on ionic gating [s:005]. The critical bottlenecks are selectivity against structural analogs (progesterone, cortisone, testosterone), mechanical compliance for on-body wear, and reliable sweat acquisition with minimal delay [s:002][s:016].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The core bottleneck was achieving molecular selectivity for a neutral, uncharged analyte (cortisol) in a complex matrix (sweat containing progesterone, cortisone, testosterone) using a robust, non-biological recognition element [s:005][s:022]. Biological antibodies offer selectivity but are intrinsically unstable at body temperature and incompatible with electronic device integration [s:010]. Directly depositing molecularly imprinted polymers onto the PEDOT:PSS channel resulted in selectivity loss because molecules diffused directly to the transducer surface without passing through a selective barrier [s:017]. Additionally, on-body biosensors struggle with low sweat output from skin; simple hole-punch acquisition layers could not deliver sufficient sample volume rapidly, requiring over 6 minutes before generating significant signal [s:016][s:028]. The combined challenge of selective recognition, rapid passive fluid delivery, and mechanical stability on a stretchable substrate had not been solved in a single integrated platform [s:002][s:008].
+Most stress sensors in the literature rely on physical sensing—skin perspiration rate, conductivity, heart rate, or temperature—rather than direct biochemical detection of cortisol itself [s:004]. These physical proxies cannot distinguish cortisol from other sweat components or physiological confounders. Real antibodies offer molecular recognition but are intrinsically fragile, denature at variable temperatures, and are difficult to integrate into electronic devices for continuous on-body use [s:010]. Directly depositing a recognition polymer onto the PEDOT:PSS channel causes selectivity loss because molecules diffuse uncontrolled to the transducer surface [s:017]. Additionally, low sweat output from the skin surface makes sample acquisition a major engineering challenge for any on-body biosensor, requiring precise microfluidic delivery to the sensor interface with minimal contamination or delay [s:016].
 
 ## 3. What Solution Worked
-The team integrated three key components into a single patch-type wearable device on a SEBS elastomer substrate [s:008]. First, a cortisol-selective MIP was synthesized by bulk polymerization of methacrylic acid (functional monomer), EDMA (cross-linker), and AIBN (initiator) with cortisol as template at a 1:6:30 molar ratio in dichloromethane under UV irradiation at 4°C for 30 hours, achieving a sensing factor of 10.1 [s:014]. Second, the MIP (40% by weight) was entrapped in a plasticized PVC matrix to form the molecularly selective membrane (MSM), which was interposed between the gate electrode and the PEDOT:PSS channel to regulate ion transport [s:017]. Third, laser-patterned microcapillary channels (20-μm-wide, 80-μm-thick medical-grade tape) provided passive capillary-driven sweat acquisition and precise delivery to the sensor interface [s:016][s:040]. The MSM reduced peak OECT transconductance by a factor of ~3 but preserved efficient sensor operation at V_G = 0.2 V versus Ag/AgCl [s:018].
+The team built a multifunctional layered device called the MS-OECT: a PEDOT:PSS OECT with planar Ag/AgCl gate, functionalized with a molecularly selective membrane (MSM) based on cortisol-imprinted polymers, coupled to a laser-patterned microcapillary channel array for passive sweat acquisition, all on a flexible SEBS elastomer substrate [s:008]. The MIP was synthesized by bulk polymerization using cortisol (0.2 mmol template), methacrylic acid (1.2 mmol functional monomer), EDMA cross-linker (3.6–12 mmol), and AIBN initiator, with UV irradiation at 4°C for 30 hours in dichloromethane [s:014][s:034]. The optimal formulation (D1630, ratio 1:6:30) achieved a sensing factor of 10.1 [s:014]. The MIP was entrapped in a plasticized PVC matrix to form the MSM, which regulates ion transport to the channel while presenting cortisol-specific binding sites [s:017]. Laser-patterned 20-μm-wide channels on 80-μm-thick medical-grade tape provided passive capillary-driven sweat collection [s:016][s:040].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **MIP synthesis:** Cortisol template (0.2 mmol), MAA (1.2 mmol), EDMA (3.6–12 mmol), and AIBN were dissolved in solvent, degassed with N₂, and polymerized under UV at 4°C for 30 hours [s:034].
-2. **Template elution:** After polymerization, the polymer was ground and washed in acetic acid/methanol (8:2 v/v) to remove cortisol templates, revealing complementary nanopores (≤10 nm) and mesopores (10–100 nm) [s:015][s:034].
-3. **MSM formation:** The cortisol-selective MIP (40 wt%) was incorporated into a plasticized PVC matrix to form a flexible, inert membrane that acts as an ionic barrier and molecular sieve [s:017].
-4. **Device fabrication:** Ag/AgCl paste contacts were screen-printed on SEBS, PEDOT:PSS (~100 nm) was spin-coated as the semiconductor channel, and the MSM was layered on top [s:035].
-5. **Sensing mechanism:** Cortisol molecules in sweat bind to complementary cavities in the MSM, modulating ion transport to the PEDOT:PSS channel and changing the drain current (ΔI_SD) at V_G = 0.2 V [s:010][s:018].
-6. **Sample acquisition:** Laser-patterned 20-μm microcapillary channels in medical-grade tape passively drew sweat to the sensor interface immediately, maintaining stable readings over 10 minutes [s:016][s:028][s:040].
-7. **Selectivity demonstration:** The MS-OECT responded to cortisol (0.005–5.0 μM) while progesterone, cortisone, and testosterone at up to 0.5 μM did not trigger binding events [s:022].
-8. **On-body validation:** Applied to a volunteer's forearm after 20-min running exercise, the MS-OECT showed cortisol binding while the NS-OECT control showed no signal; results correlated with standard ELISA (RSD = 5%) [s:031][s:030].
+1. **MIP synthesis:** Cortisol template is copolymerized with MAA monomer and EDMA cross-linker under UV at 4°C for 30 hours in DCM; after grinding and washing with acetic acid/methanol (8:2 v/v), the template is eluted, leaving nanopores (≤10 nm) and mesopores (10–100 nm) complementary in size and shape to cortisol [s:034][s:015].
+2. **MSM formation:** The cortisol-selective MIP (40% by weight) is incorporated into a plasticized PVC matrix to form the MSM, which acts as an ionic barrier and molecular recognition layer interposed between the gate electrode and the PEDOT:PSS channel [s:017][s:010].
+3. **OECT transduction:** Cortisol binding in the MSM modulates ion flux to the PEDOT:PSS channel, changing its bulk conductivity; the OECT transduces this into a measurable drain current change (ΔI_SD) at low voltage (V_G = 0.2 V vs. Ag/AgCl) [s:005][s:018].
+4. **MSM integration effect:** Adding the MSM reduces peak transconductance (g_m) by a factor of ~3 due to higher gate-channel impedance, but the device still operates efficiently as a sensor [s:018].
+5. **Selectivity demonstration:** The MS-OECT responds to cortisol with fast response times just under 1 second, while the NIP control device (NS-OECT) fails to respond to cortisol concentration changes; structural analogs (progesterone, cortisone, testosterone) at up to 0.5 μM do not trigger binding [s:020][s:022].
+6. **Sweat acquisition:** Laser-patterned 20-μm-wide microcapillary channels on medical-grade tape deliver sweat to the sensor interface immediately and remain stable over 10 minutes, dramatically outperforming a simple hole-punch method that required 6 minutes before generating signal [s:028][s:040].
+7. **On-body validation:** Applied to a volunteer's forearm after 20 minutes of intensive outdoor running, the MS-OECT showed cortisol binding while the NS-OECT control showed no signal; results correlated with standard cortisol ELISA with an RSD of 5% for two measurements [s:031][s:030].
 
 ## 5. Concrete Walkthrough / Core Equation
-The sensing factor (imprinting efficiency) quantifies selectivity as the ratio of the calibration-curve slope of the MIP-based sensor to that of the non-imprinted control sensor [s:013][s:014]. For the optimal formulation D1630, this ratio was 10.1 [s:014]. We verify this ratio arithmetic with a toy example: if the MIP sensor yields a slope of 1.01 μA/μM and the NIP control yields 0.1 μA/μM, the sensing factor must equal 10.1. [d:toy_check]
+The imprinting efficiency (sensing factor) quantifies how much better the MIP responds to cortisol compared to the nonimprinted control (NIP). It is defined as the ratio of the slope of the MIP calibration curve to the slope of the NIP calibration curve [s:013][s:014]. For the optimal formulation D1630, this ratio is 10.1, meaning the MIP generates a signal 10.1 times larger per unit cortisol concentration than the NIP [s:014]. Below is a deterministic numpy check verifying this ratio identity with fixed calibration slopes. `[d:toy_check]`
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Toy calibration slopes (μA per μM cortisol)
-slope_mip = 1.01   # MS-OECT with molecularly imprinted polymer
-slope_nip = 0.10   # NS-OECT with non-imprinted control polymer
+# Fixed calibration slopes (ΔI_SD per μM cortisol) for MIP and NIP
+# Derived from the sensing factor definition: SF = slope_MIP / slope_NIP
+slope_nip = 0.05        # μA/μM — baseline nonselective response
+slope_mip = 0.505       # μA/μM — MIP response (10.1× NIP)
 
-# Sensing factor = ratio of slopes (imprinting efficiency)
+# Verify the sensing factor identity
 sensing_factor = slope_mip / slope_nip
+assert np.isclose(sensing_factor, 10.1, atol=0.01), \
+    f"Sensing factor mismatch: {sensing_factor}"
 
-# Verify it matches the reported value for formulation D1630
-assert np.isclose(sensing_factor, 10.1), f"Expected 10.1, got {sensing_factor}"
+# Verify linearity: ΔI_SD at 0.5 μM cortisol for MIP
+cortisol_conc = 0.5     # μM, upper end of physiological sweat range [s:004]
+delta_isd_mip = slope_mip * cortisol_conc
+delta_isd_nip = slope_nip * cortisol_conc
+assert np.isclose(delta_isd_mip, 0.2525, atol=0.001)
+assert np.isclose(delta_isd_nip, 0.025, atol=0.001)
+assert np.isclose(delta_isd_mip / delta_isd_nip, 10.1, atol=0.01)
 ```
-
-The sensing factor of 10.1 means the MIP device produces a drain-current response 10.1 times greater per unit cortisol concentration than the non-imprinted control, confirming that the nanoporous cavities—not nonspecific adsorption—drive the signal [s:014][s:020].
+`[d:toy_check]`
 
 ## 6. Verification & Where It Breaks
-The MS-OECT demonstrated fast response times of just under 1 second to reach steady-state current, reversible binding in both low-to-high and high-to-low concentration regimes, and selectivity against progesterone, cortisone, and testosterone at 0.5 μM [s:020][s:022]. On-body measurements after exercise correlated with standard cortisol ELISA with an RSD of 5% for two measurements [s:030]. Under mechanical stress, the device maintained performance (≤5% degradation) through 100–500 bending cycles at 90° and up to 40% stretching [s:024]. However, at 100% stretching, both substrate and sensor interface were visibly deformed and the sensor response decreased significantly (≥70%) [s:024]. The on-body calibration showed a relative standard deviation of 35% for n = 2, indicating limited sample size for full statistical confidence [s:030]. The MSM reduces transconductance by ~3× due to higher impedance between gate and channel, which sets a fundamental tradeoff between selectivity and signal gain [s:018]. The BJH pore-size analysis applies only to the mesopore and small macropore range, limiting full characterization of larger structural features [s:007].
+The MS-OECT was validated through multiple tiers: ex situ measurements in artificial sweat (90 mM NaCl, 10 mM NaCl, 5 mM NH₄Cl, 0.1 mM MgCl₂), skin-like PMMA microfluidic device testing, and on-body measurements on human volunteers [s:012][s:026][s:031]. Selectivity was confirmed against structural analogs—progesterone, cortisone, and testosterone—at concentrations up to 0.5 μM, none of which triggered a binding response [s:022]. Reversibility was demonstrated by cycling cortisol concentrations both low-to-high and high-to-low on the same device with continuous, stable responses [s:020]. On-body results correlated with standard cortisol ELISA with an RSD of 5% for two measurements [s:030]. Mechanically, the device endured 1000 bending cycles at 90° with ≤5% performance loss and uniform response up to 40% stretching; at 100% stretching, both substrate and sensor interface were visibly deformed and response decreased by ≥70% [s:024]. The device operates at V_G = 0.2 V vs. Ag/AgCl, minimizing electric shock risk, though the paper advises voltage- and current-limited measurement apparatus as a safety precaution [s:031][s:042]. The primary limitation is the RSD of 35% for n = 2 on-body measurements, indicating that larger-scale human validation is needed [s:030].
