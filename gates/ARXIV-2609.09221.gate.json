@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2609.09221",
+  "md_path": "streams/mathematics/solved/2026-the-density-of-long-runs-of-non-r-free-integers-arxiv-2609.09221.md",
+  "md_sha256": "9c6d3179e6f8fe378a407aad79684848a4004c7feaed480689b173f33319d0f1",
+  "source_sha256": "7d168a27445319f266807cc830fbb9eacbab3ff8782e7e4f5bd9a4f041a6492f",
+  "canonical_title": "The density of long runs of non-$r$-free integers",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T13:03:27.714654+00:00"
+}
