@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3704603",
+  "md_path": "streams/earth-climate/solved/2013-a-dna-based-registry-for-all-animal-species-the-barcode-index-number-pmc-3704603.md",
+  "md_sha256": "bbbfcd1c04ee2ec2b1ce066ee60b92e6170765f1d02c734d6b842a56b1ab55ab",
+  "source_sha256": "1d4531f48db04fe8dff6c61d0c2db751ee79f42ffa8988b09860b3c65a3b37e8",
+  "canonical_title": "A DNA-Based Registry for All Animal Species: The Barcode Index Number (BIN) System",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:33:01.554339+00:00"
+}
