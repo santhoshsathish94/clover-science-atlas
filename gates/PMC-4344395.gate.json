@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4344395",
+  "md_path": "streams/biology-genetics/solved/2015-a-general-method-to-improve-fluorophores-for-live-cell-and-single-mo-pmc-4344395.md",
+  "md_sha256": "fab99d122eba718f197fc742f0672778bc4b7eb2a41c2f6b3b7431627f34319e",
+  "source_sha256": "18a475406d6518ddb93509f4e14a88cc85e101f54f0c1635e9bb9c6fc0e3bd98",
+  "canonical_title": "A general method to improve fluorophores for live-cell and single-molecule microscopy",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:16:13.343080+00:00"
+}
