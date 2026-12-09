@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2088049833",
+  "md_path": "streams/computer-science/solved/2013-selective-search-for-object-recognition-w2088049833.md",
+  "md_sha256": "78cd4a9b1229b456ae9b96d417baae229f1ed85416a61806b1889dfa5585a175",
+  "source_sha256": "a869af1c02c73ac24751949d8215b67bf438f6817c50b98b5503895ce2da3a05",
+  "canonical_title": "Selective Search for Object Recognition",
+  "canonical_year": 2013,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:50:56.498808+00:00"
+}

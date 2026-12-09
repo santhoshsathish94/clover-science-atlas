@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:33 UTC] `PMC-13668717` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.524', 'ungrounded_number_in_claim:0.641', 'untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:34 UTC] `PMC-5904216` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:35 UTC] `ARXIV-2402.07956` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly an "updated and improved version of the previous one published in 2013" (s:002) that "reviews in a comprehensible an
 - [2026-12-09 02:36 UTC] `PMC-4081273` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a software description / overview of the scikit-image library. Spans s:001–s:008 describe the library's goals, design philosoph
@@ -19,3 +18,4 @@
 - [2026-12-09 02:44 UTC] `W2012329067` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:45 UTC] `W2092663520` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 02:48 UTC] `W2888532099` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:50 UTC] `W2088049833` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
