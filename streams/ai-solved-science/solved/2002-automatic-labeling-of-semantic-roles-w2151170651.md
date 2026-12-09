@@ -12,138 +12,132 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 2e32bc7a714c8deddc91a78555a0a8555c4f1d0553d4bdd3e670d1d1928c545e
-one_sentence_insight: Semantic role labeling can be cast as a statistical classification problem where
-  a classifier trained on roughly 50,000 annotated sentences predicts which syntactic constituents fill
-  which semantic roles.
-the_trick: The key mechanism is a lattice of probability distributions conditioned on progressively broader
-  feature combinations—phrase type, grammatical function, head word, position, voice, and target word—combined
-  via backoff linear interpolation. This lets the system use the most specific distribution whose conditioning
-  event has actually been observed in training, falling back to more general ones when data is sparse,
-  thereby balancing coverage against accuracy.
-counterfactual: Without the lattice of feature-conditioned distributions, the system collapses to a single
-  most-frequent-role baseline that achieves only 40.9% accuracy on the development set, compared to 80.4%
-  with backoff linear interpolation. The gap shows that no single feature set is sufficient across all
-  frames and roles.
+one_sentence_insight: Semantic role labeling can be cast as statistical classification over lexical and
+  syntactic features, using a lattice of interpolated probability distributions to beat data sparsity.
+the_trick: Multiple conditional probability distributions are computed over feature subsets of increasing
+  specificity (e.g., P(r | t) at the bottom, P(r | h, pt, t) at the top) and arranged into a lattice ordered
+  by conditioning richness. At prediction time the system selects every distribution whose conditioning
+  event has been observed in training data and combines them via linear interpolation, so that sparse
+  high-specificity estimates are regularized by denser low-specificity fallbacks.
+counterfactual: Without the lattice interpolation, relying on only the single most specific distribution
+  would cause severe data sparsity—many feature combinations appear in training data for only a handful
+  of observations, making any single high-specificity distribution unreliable. The system would collapse
+  toward the coverage-accuracy tradeoff where the most specific distributions cover only ~50% of cases
+  while the most general ones cover 100% but achieve only ~41% accuracy.
 enabling_conditions:
-- FrameNet database of roughly 50,000 hand-annotated sentences providing training counts for conditional
-  probability estimation
-- Automatic syntactic parser to produce parse trees whose constituents can be aligned to annotated frame
-  elements
-- Rich feature set (phrase type, governing category, parse-tree path, position, voice, head word, target
-  word) enabling fine-grained conditioning
-- Backoff linear interpolation mechanism to gracefully degrade from specific to general distributions
-  when training counts are sparse
+- Large hand-annotated corpus (~50,000 FrameNet sentences) spanning many domains, providing enough co-occurrence
+  counts for multiple specificity levels
+- Automatic syntactic parsers producing parse trees from which rich lexical and structural features (phrase
+  type, head word, path, voice, governing category) can be extracted
+- A well-defined target predicate and semantic frame supplied as input, reducing the labeling problem
+  to constituent-level classification rather than full semantic interpretation
 problem_structure:
-  objects: Syntactic parse trees of natural language sentences, each containing constituents (NPs, PPs,
-    ADVPs) with associated features (phrase type, grammatical function, position, voice), plus a target
-    predicate word and its FrameNet frame defining a set of semantic roles (Agent, Patient, Theme, etc.).
-  unknown: A mapping from each syntactic constituent in a sentence to one of the semantic roles defined
-    by the target predicate's frame, or to "none" if the constituent does not fill a frame element.
-  constraints: The target word and its frame are given as input (not inferred). Each constituent receives
-    exactly one role label. 13% of annotated frame elements have no matching parse constituent due to
-    parser errors. The mapping must generalize across dozens of semantic frames spanning domains from
-    Cognition to Motion to Transaction.
-  objective: Maximize the accuracy of role assignment per constituent, measured as the fraction of constituents
-    correctly labeled with their gold-standard semantic role on held-out development and test sets.
-  regime: Finite-sample statistical regime with roughly 37,000 training sentences and 8,000 development
-    / 8,000 test observations, where many feature combinations are sparsely observed and backoff to more
-    general distributions is necessary.
-  invariants: Each constituent is labeled with at most one role per frame. The conditional probability
-    distributions computed from training counts must sum to one over the role set. The lattice ordering
-    from most-specific to most-general conditioning is fixed by the feature hierarchy.
+  objects: Syntactic parse trees, annotated frame elements (semantic roles), target predicate words, FrameNet
+    semantic frames, and discrete feature vectors extracted from parse tree paths (phrase type, head word,
+    governing category, voice, relative position).
+  unknown: A mapping from each constituent in a parse tree to one of a finite set of semantic roles (Agent,
+    Patient, Theme, etc.), given a target predicate and its frame.
+  constraints: Each constituent receives exactly one role label; the role set is fixed per frame; features
+    are discrete and extracted from automatic (noisy) parse trees; 13% of true frame elements have no
+    matching parse constituent due to parser errors, capping achievable accuracy.
+  objective: Maximize classification accuracy (proportion of correctly labeled constituents) on held-out
+    data, measured against a majority-class baseline.
+  regime: Finite-sample regime with ~37,000 training sentences and ~8,000 test observations, where high-specificity
+    feature combinations are observed only a handful of times, creating a severe coverage-accuracy tradeoff.
+  invariants: Each interpolated distribution must sum to 1 (valid probability); the lattice ordering by
+    specificity is fixed; the feature extraction pipeline is deterministic given a parse tree; the target
+    predicate and frame are known inputs that do not change during labeling.
 failed_attempts:
-- approach: Hand-crafted rule-based semantic role assignment via unification-based grammars such as Head-Driven
-    Phrase Structure Grammar
-  operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: Hand-crafted rules could not scale across the wide variety of semantic frames in the
-    FrameNet lexicon, which spans domains from Cognition and Judgment to Motion and Transaction, making
-    the combinatorial explosion of frame-element-to-syntactic-constituent mappings intractable to cover
-    manually.
-  span: s:007
-- approach: Defining a universal small set of abstract thematic roles (e.g., Agent, Patient) to replace
-    frame-specific roles
+- approach: Hand-coded unification-based grammar rules (e.g., Head-Driven Phrase Structure Grammar) mapping
+    syntactic structures to semantic roles for each frame and domain
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Linguists found that frame-level roles like Judge, Evaluee, and Reason capture important
-    generalizations that universal thematic roles miss, so collapsing to a universal set lost critical
-    semantic distinctions needed for understanding.
-  span: s:005
-- approach: Domain-specific frame-and-slot templates with fixed slots like origcity or jointventurecompany
+  why_it_failed: Every new semantic frame and application domain demanded a completely new set of manually
+    written grammar rules, making the approach brittle and non-portable across domains; the FrameNet corpus
+    spanned too many domains for any single deterministic rule set to cover.
+  span: s:007
+- approach: Domain-specific frame-and-slot templates (e.g., origcity/destcity for airline booking) with
+    hand-crafted slot definitions per application
   operator_class: prior_heuristic
-  failure_class: combinatorial_blowup
-  why_it_failed: Each new application domain required a completely new set of slots, making systems brittle
-    and non-portable across domains, with no mechanism to share or generalize role knowledge.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Each new application domain required a completely new set of hand-crafted slots, preventing
+    generalization; the system could not transfer role-labeling knowledge from one domain to another because
+    slots were domain-specific rather than abstract.
   span: s:002
 operator_interface:
   requires:
-  - A discrete target predicate and its associated semantic frame (or equivalent label set) given as input
-  - A syntactic parse of the input sequence yielding constituent structures with extractable features
-    (phrase type, position, governing category, voice)
-  - A training corpus of annotated examples sufficient to populate conditional probability tables for
-    each feature combination
+  - A discrete label set with a finite training corpus exhibiting co-occurrence statistics between features
+    and labels
+  - A partially ordered lattice of conditioning-event specificity (from most general to most specific)
+  - A mechanism to extract or define feature tuples from structured input representations
+  - Sufficient training data to estimate non-degenerate conditional distributions at multiple specificity
+    levels
   produces:
-  - A probability distribution over role labels for each constituent, with a calibrated backoff lattice
-    guaranteeing at least the most-frequent-class baseline accuracy
-  - A binary boundary-detection signal indicating whether each constituent is a frame element
+  - A calibrated discrete probability distribution over labels, normalized by construction, for each input
+    instance
+  - '{''A graceful degradation guarantee'': ''when the most specific conditioning event is unseen, the
+    system falls back to a more general (lower) distribution in the lattice''}'
   conflicts_with:
-  - Systems requiring joint frame identification and role labeling (this operator assumes the frame is
-    given)
-  - Domains where syntactic parse quality is too low (13% constituent-matching failure rate degrades downstream
-    accuracy)
+  - Tasks requiring continuous or unbounded output spaces (interpolation is over discrete distributions)
+  - Domains where the feature lattice cannot be meaningfully ordered by specificity (e.g., non-hierarchical
+    feature interactions)
+  - Settings where the upstream feature extractor has error rates that cap achievable accuracy below the
+    lattice's theoretical ceiling
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A multi-label classification problem over structured inputs is reduced to a lattice
-    of conditional probability distributions over feature-conditioned label distributions, combined by
-    backoff linear interpolation to trade specificity against coverage.
+  operator_class: divide_and_conquer_or_multiscale
+  abstract_form: 'A specificity-ordered lattice of conditional probability distributions is constructed
+    over a feature space; for each input, all distributions whose conditioning event has been observed
+    are selected and combined via linear interpolation, yielding a single normalized output distribution
+    that gracefully degrades from high-accuracy/low-coverage to low-accuracy/high-coverage as conditioning
+    becomes sparser.
 
     '
-  before_state: 'A set of structured inputs (sequences with syntactic constituent trees), each containing
-    a designated target element and a known label taxonomy, with no statistical mechanism to map observable
-    features of sub-elements to label assignments.
+  before_state: 'A set of input instances, each characterized by a tuple of discrete features of varying
+    granularity, and a discrete label set to predict. Training data exists but is finite, so conditioning
+    on the full feature tuple yields unreliable (high-variance) estimates for many instances.
 
     '
-  obstacle: 'Hand-crafted rules cannot cover the combinatorial explosion of feature-to-label mappings
-    across a large label taxonomy; a single most-frequent-label baseline achieves only ~41% accuracy,
-    leaving a large gap that requires principled use of multiple heterogeneous features without overfitting
-    to sparse training counts.
+  obstacle: 'The most informative conditioning (finest feature tuple) covers too few training instances
+    to yield reliable estimates, while the most general conditioning covers all instances but is too coarse
+    to discriminate—creating a coverage-vs-accuracy tradeoff with no single distribution that resolves
+    both.
 
     '
-  transformation: '(1) Extract a vector of discrete features from each sub-element relative to the target
-    (phrase type, grammatical function, position, voice, head word). (2) Compute conditional probability
-    tables P(label | feature_subset, target) for multiple feature subsets of varying specificity. (3)
-    Organize these tables into a lattice ordered from most-specific to most-general conditioning. (4)
-    At inference, apply backoff linear interpolation: select the most specific distribution whose conditioning
-    event was observed in training, falling back to more general distributions when the specific event
-    is unseen.
+  transformation: '(1) Enumerate all conditioning events that form a partial order by specificity (subset
+    inclusion of conditioning features). (2) For each input, select every distribution in the lattice
+    whose conditioning event has been observed in training. (3) Compute each selected distribution by
+    empirical frequency counting. (4) Combine selected distributions via convex linear interpolation (weights
+    sum to 1, each in [0,1]), producing a single normalized output distribution.
 
     '
-  invariant_exploited: 'The conditional independence assumption that, given a sufficiently specific feature
-    combination, the label distribution is stationary across instances; and the monotone coverage-accuracy
-    tradeoff along the specificity lattice (more specific conditioning yields higher accuracy but lower
-    coverage of training observations).
+  invariant_exploited: 'Convexity of the probability simplex: any convex combination of valid discrete
+    distributions is itself a valid distribution (sums to 1, non-negative), so interpolation never produces
+    an invalid output regardless of the number or quality of constituent distributions.
 
     '
-  cost_paid: 'Requires ~50,000 annotated training examples to populate the probability tables; 13% of
-    sub-elements are lost due to upstream parse errors; boundary detection accuracy is limited to ~66%
-    exact match; the lattice must be manually designed (which feature subsets to include); the operator
-    assumes the target and label taxonomy are given, not inferred.
+  cost_paid: '(1) Training cost scales with the number of lattice levels times the number of distinct
+    feature tuples—storage of all conditional distributions. (2) The lattice must be manually or semi-automatically
+    designed, requiring domain knowledge about which features are informative and how they nest. (3) Equal-weight
+    interpolation is suboptimal when distributions differ greatly in reliability; learned weights (e.g.,
+    via EM) may overfit on sparse data. (4) Upstream feature extraction errors impose a hard ceiling on
+    achievable accuracy.
 
     '
   preconditions:
-  - A discrete, enumerable label set (frame elements) associated with each target predicate
-  - A syntactic parser producing constituent trees with acceptable accuracy (>=87% constituent matching)
-  - Sufficient training data per feature combination to yield non-degenerate probability estimates
-  - The target predicate and its associated label frame are known a priori (not inferred by this operator)
+  - Labels are discrete and drawn from a finite set
+  - Features are discrete or discretizable, enabling frequency counting
+  - A meaningful specificity ordering over conditioning events exists (features can be nested from general
+    to specific)
+  - Training data is large enough that at least the most general distributions have non-degenerate support
   failure_modes:
-  - When the upstream parser fails to produce a matching constituent for a labeled sub-element (13% failure
-    rate), the operator cannot assign a label
-  - When training data is too sparse for specific feature combinations, the backoff lattice degrades toward
-    the most-frequent-label baseline (~41% accuracy)
-  - When the label taxonomy changes (new frames or roles added), the probability tables must be re-estimated
-    from new annotated data
-  - Boundary detection (identifying which sub-elements are frame elements at all) is a separate, harder
-    binary classification problem with ~66% exact-match accuracy and substantial false-positive rate
+  - If the lattice is too shallow (few specificity levels), the system cannot exploit fine-grained features
+    and underperforms a single well-chosen conditional
+  - If the lattice is too deep with no intermediate levels observed, the fallback chain has gaps and interpolation
+    degrades abruptly
+  - If upstream feature extraction has high error rates, the conditioning events fed to the lattice are
+    noisy, capping accuracy regardless of interpolation quality
+  - If the label distribution is extremely skewed, general distributions at the bottom of the lattice
+    collapse to a constant predictor, providing no discriminative signal for rare classes
 sources:
 - id: W2151170651
   title: Automatic Labeling of Semantic Roles
@@ -151,100 +145,88 @@ sources:
 solves:
 - P-automatic-labeling-of-semantic-roles
 uses:
-- conditional-probability-lattice-backoff
-- feature-conditioned-statistical-classification
-- parse-tree-feature-extraction
+- linear-probability-interpolation
+- specificity-lattice-ordering
+- feature-conditioned-conditional-estimation
 breaks_obstacle:
-- hand-crafted-rule-scaling-explosion
-- universal-role-abstraction-too-coarse
+- data-sparsity-in-high-dimensional-conditioning
+- hand-crafted-rule-non-portability
 depends_on: []
-combines_with:
-- W2158847908
+combines_with: []
 provenance:
+  memory_snapshot_sha: db0a67b22061
   domain_engineer:
     role: eng-02
-    exec_on: eng-14
+    exec_on: eng-13
     box: BoxD
-    port: '19014'
-    tok_s: 57.45
+    port: '19013'
+    tok_s: 60.49
   clarity_editor:
     role: eng-08
     exec_on: eng-15
     box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-13
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-03
-    box: BoxA
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Semantic role labeling can be cast as a statistical classification problem: given a sentence, a target predicate, and a FrameNet frame, a classifier trained on roughly 50,000 hand-annotated sentences predicts which syntactic constituents fill which semantic roles like Agent, Patient, Speaker, or Topic [s:001].
-- **The Trick:** The key trick is a lattice of probability distributions conditioned on different feature combinations—phrase type, grammatical function, head word, position, voice, and target word—combined via interpolation or backoff to balance coverage against accuracy [s:015][s:018].
-- **Counterfactual:** Without the lattice of feature-conditioned distributions, the system would collapse to a single most-frequent-role baseline that achieves only 40.9% accuracy on the development set, compared to 80.4% with backoff linear interpolation [s:017].
+- **One-Sentence Insight:** Gildea & Jurafsky showed that semantic role labeling—assigning abstract roles like Agent or Patient to sentence constituents—can be cast as a statistical classification problem over lexical and syntactic features extracted from parse trees, achieving 80.4% accuracy on a development set of 8,167 observations via lattice-based interpolation of multiple probability distributions [s:017].
+- **The Trick:** The key trick is a lattice of conditional probability distributions ordered by specificity (e.g., P(r | h, t) at the top, P(r | t) at the bottom), where the system selects the most specific distribution whose conditioning event has been observed in training data, then combines them via linear interpolation to produce a final prediction [s:018].
+- **Counterfactual:** Without the lattice interpolation—relying only on the single most specific distribution—the system would suffer from severe data sparsity, since many feature combinations (e.g., head word + phrase type + target word) appear in training data for only a handful of observations, making any single distribution unreliable [s:015].
 
 ## 1. What Was the Problem?
-Natural language understanding systems for tasks like booking flights or analyzing mergers relied on domain-specific frame-and-slot templates with fixed slots like `origcity` or `jointventurecompany` [s:002]. Each new application domain required a completely new set of slots, making systems brittle and non-portable [s:002]. The challenge was to build a semantic interpreter that could identify the semantic roles—such as Agent, Patient, Speaker, Message, or Topic—filled by constituents of a sentence within a semantic frame, without requiring a new set of slots for each new domain [s:001][s:002]. These roles are defined at the level of semantic frames of the type introduced by Fillmore (1976), offering an intermediate level of abstraction between universal thematic roles and domain-specific slots [s:002][s:005]. The system needed to work given an input sentence, a target word, and its associated frame, labeling each constituent with the appropriate semantic role [s:001].
+Natural language understanding systems historically relied on domain-specific frame-and-slot templates, such as `origcity` and `destcity` for airline booking or `products` and `jointventurecompany` for merger analysis [s:002]. Each new application domain required a completely new set of hand-crafted slots, making systems brittle and non-portable [s:002]. The goal was to build a domain-independent semantic interpreter that could assign abstract semantic roles—like Agent, Patient, Speaker, Message, and Topic—to constituents of a sentence within a FrameNet semantic frame [s:001]. Given an input sentence, a target predicate word, and its frame, the system needed to label each constituent with the correct semantic role [s:001]. The training data consisted of roughly 50,000 sentences hand-annotated by the FrameNet project, with each sentence parsed into a syntactic tree and annotated constituents matched to parse tree nodes [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Traditional parsing and understanding systems, including implementations of unification-based grammars such as Head-Driven Phrase Structure Grammar, attempted to assign semantic roles through hand-crafted rules [s:007]. These rule-based approaches could not scale across the wide variety of semantic frames in the FrameNet lexicon, which spans domains from Cognition and Judgment to Motion and Transaction [s:007]. Defining a unique small set of universal, abstract thematic roles was itself a well-known difficulty, as linguists found that frame-level roles like Judge, Evaluee, and Reason capture important generalizations that universal roles miss [s:005]. The bottleneck was twofold: first, hand-crafted rules could not cover the combinatorial explosion of frame-element-to-syntactic-constituent mappings across dozens of frames; second, even if roles were defined, there was no statistical mechanism to learn the relationship between syntactic features and semantic role assignments from data [s:003][s:007].
+Traditional parsing and understanding systems used unification-based grammars such as Head-Driven Phrase Structure Grammar, which required hand-coded linguistic rules for each frame and domain [s:007]. These rule-based systems could not generalize across domains because every new semantic frame demanded a new set of manually written rules mapping syntactic structures to semantic roles [s:002]. The bottleneck was fundamentally one of coverage and portability: linguists had proposed abstract roles like Agent and Patient, but mapping them reliably to syntactic realizations across diverse predicates remained intractable with hand-crafted grammar rules [s:004]. Moreover, the FrameNet database itself contained roughly 50,000 annotated sentences spanning many domains, far too diverse for any single rule set to cover [s:003]. The data was rich enough to train statistical classifiers but too varied for deterministic grammar engineering to scale.
 
 ## 3. What Solution Worked
-The solution trains statistical classifiers on the FrameNet database of roughly 50,000 hand-annotated sentences [s:003][s:001]. Each training sentence is parsed into a syntactic tree, and features are extracted from each constituent: phrase type (NP, PP, ADVP), grammatical function (governing category, path in the parse tree), position relative to the target word, and voice (active vs. passive) [s:008][s:010][s:011][s:014]. These features are combined with knowledge of the predicate verb, noun, or adjective (the target word) and its head word [s:015]. The system builds a lattice of probability distributions—ranging from highly specific distributions like P(r | h, pt, t) to general ones like P(r | t)—and combines them using backoff linear interpolation to achieve 80.4% accuracy on the development set and 78.5% on the test set, far above the 40.9% baseline of always predicting the most common role [s:017][s:018].
+The solution was a statistical classifier trained on FrameNet-annotated data, using a rich set of lexical and syntactic features extracted from automatic parse trees [s:008]. Features included phrase type (NP, PP, ADVP), grammatical function (governing category: subject vs. object), path from target word to constituent in the parse tree, head word identity, and voice (active vs. passive) [s:010]. Multiple conditional probability distributions were computed over these features—for example, P(r | pt, t) for role given phrase type and target word, and P(r | h, pt, t) for role given head word, phrase type, and target word [s:015]. These distributions were organized into a specificity lattice and combined via linear interpolation, yielding 80.4% accuracy on the development set and 78.5% on the test set of 7,900 observations, compared to a 40.9% baseline using only the most common role [s:017].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Parse and align:** Each of the 36,995 training sentences is parsed with an automatic syntactic parser, and annotated frame elements are matched to parse constituents by comparing word start/end positions; 13% of frame elements have no matching constituent due to parsing errors [s:008][s:009].
-2. **Extract features:** For each matched constituent, the system extracts phrase type, governing category (S vs. VP for NPs), parse-tree path from target to constituent (e.g., VB↑VP↑S↓NP for subjects), position relative to the target word, and voice classification via 10 passive-identifying patterns [s:010][s:011][s:014].
-3. **Build probability distributions:** Multiple conditional distributions P(r | features, t) are computed from training counts, trading off specificity against coverage—e.g., P(r | pt, gov, t) covers 92.0% of observations at 66.6% accuracy, while P(r | t) covers 100% at only 40.9% [s:015].
-4. **Combine via lattice interpolation:** The distributions are organized in a lattice from most-specific to most-general, and backoff linear interpolation selects the most specific distribution whose conditioning event has been seen in training, achieving 80.4% on development data [s:017][s:018].
-5. **Extend to boundary detection:** A separate binary classifier P(fe | features) identifies which constituents are frame elements at all, achieving 66% exact boundary matches on test data [s:021][s:022].
+1. **Parse and match:** Each of the 36,995 training sentences was parsed with an automatic syntactic parser, and annotated frame elements were matched to parse constituents by comparing start and end word positions; 13% of frame elements had no matching parse constituent due to parser errors [s:009].
+2. **Extract features:** From each matched constituent, the system extracted phrase type, governing category (S or VP for NPs), path from target word through the parse tree (e.g., VB↑VP↑S↓NP for subjects), head word, and voice classification via 10 passive-identifying patterns [s:010].
+3. **Compute conditional distributions:** Multiple distributions P(r | features, t) were computed by counting co-occurrences in training data, trading off accuracy against coverage—P(r | t) had 100% coverage but 40.9% accuracy, while P(r | h, pt, t) had 50.1% coverage but 87.4% accuracy [s:015].
+4. **Build the lattice:** Distributions were arranged in a lattice by specificity, with more specific distributions (conditioned on more features) at the top and more general ones at the bottom [s:018].
+5. **Interpolate:** The system selected all distributions whose conditioning event appeared in training data and combined them via linear interpolation, achieving 80.4% on the development set [s:017].
+6. **Extend to boundary detection:** The system was extended to also identify frame element boundaries automatically (not just label given boundaries), using P(fe | path) and P(fe | path, t) distributions, achieving 66% exact boundary matches on 7,681 identified constituents [s:022].
 
 ## 5. Concrete Walkthrough / Core Equation
-
-Consider the verb *abduct* with the frame elements Agent (Agt), Theme (Thm), CoTheme (CoThm), and Manner (Manr) [s:016]. Suppose we observe a constituent with phrase type NP, governing category S (subject position), and target word *abduct*. The training data contains 6 instances of Agt and 7 instances of Thm in this configuration [s:016]. The conditional probability is computed as:
-
-P(r = Agt | pt = NP, gov = S, t = abduct) = 6 / (6 + 7) = 6/13, which the paper reports as .46 [s:016]
-
-This is the core ratio: count of a specific role given a feature combination, divided by total count for that combination [s:016]. The backoff lattice then checks whether even more specific distributions (e.g., conditioned on head word) have been observed; if not, it falls back to this distribution [s:018].
+Consider a toy example where we verify the linear interpolation formula used to combine two probability distributions for semantic role prediction [d:toy_check]. Suppose we have two distributions for predicting the role of a constituent given phrase type and target word: a specific distribution P(r | pt, t) and a general distribution P(r | t). Linear interpolation combines them as: P_interp(r) = λ · P(r | pt, t) + (1 − λ) · P(r | t), where λ is the interpolation weight. We verify that the interpolated distribution sums to 1 (a valid probability distribution) for any λ ∈ [0, 1], which is the key algebraic identity ensuring interpolation preserves normalization [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Training counts for P(r | pt, gov, t) with t=abduct, pt=NP, gov=S [s:016]
-counts = {"Agt": 6, "Thm": 7}
-total = sum(counts.values())  # 13
+# Toy distributions over 3 roles: Agent, Theme, Manner
+p_specific = np.array([0.46, 0.54, 0.00])  # P(r | pt=NP, gov=S, t=abduct) from Table 4
+p_general  = np.array([0.30, 0.50, 0.20])  # P(r | t=abduct) baseline
 
-# Compute conditional probabilities
-probs = {role: count / total for role, count in counts.items()}
+# Linear interpolation for several lambda values
+for lam in [0.0, 0.25, 0.5, 0.75, 1.0]:
+    p_interp = lam * p_specific + (1 - lam) * p_general
+    assert np.isclose(p_interp.sum(), 1.0), f"Sum != 1 at lambda={lam}"
 
-# Verify the exact formula: P(r|pt,gov,t) = #(r,pt,gov,t) / #(pt,gov,t)
-assert abs(probs["Agt"] - 6/13) < 1e-10, "Agt probability mismatch"
-assert abs(probs["Thm"] - 7/13) < 1e-10, "Thm probability mismatch"
-
-# Verify probabilities sum to 1
-assert abs(sum(probs.values()) - 1.0) < 1e-10, "Probabilities do not sum to 1"
-
-# Verify argmax selects Theme (the most likely role)
-predicted_role = max(probs, key=probs.get)
-assert predicted_role == "Thm", "Predicted role should be Thm"
-
-# Verify the paper's reported value of .54 for Thm (rounded to 2 decimals)
-assert abs(round(probs["Thm"], 2) - 0.54) < 0.01, "Thm prob should be ~0.54"
+# Verify endpoints: lambda=1 gives specific, lambda=0 gives general
+assert np.allclose(1.0 * p_specific + 0.0 * p_general, p_specific)
+assert np.allclose(0.0 * p_specific + 1.0 * p_general, p_general)
 ```
 
 ## 6. Verification & Where It Breaks
-The system was evaluated on a held-out development set of 8,167 observations and a test set of 7,900 observations [s:017][s:016]. Backoff linear interpolation achieved 80.4% on development and 78.5% on test, compared to a 40.9% / 40.6% baseline of always predicting the most common role [s:017][s:016]. The grammatical function feature (position, gov, or path) contributed meaningfully: removing it dropped performance from 80.4% to 76.0% [s:019]. However, the system breaks down in several ways: 13% of frame elements have no matching parse constituent due to parser errors or annotation mismatches [s:009][s:014]. The boundary detection stage identifies only 66% of constituents with exactly matching boundaries, and 13,972 constituents are falsely identified as frame elements with no overlap [s:022]. The system also assumes the target word and frame are given as input—it does not address frame identification or word sense disambiguation [s:021].
+The system achieved 80.4% accuracy on the development set (8,167 observations) and 78.5% on the test set (7,900 observations), a substantial improvement over the 40.9% and 40.6% baselines respectively [s:017]. The most effective grammatical function feature was `position` (relative position of the constituent to the target word), which performed as well as parse-tree-derived features like `gov` and `path` [s:020]. However, the system breaks down in several ways: 13% of frame elements had no matching parse constituent due to parser errors, directly capping achievable accuracy [s:009]. The system also requires knowing the target word and frame as input—it does not address frame identification or word sense disambiguation [s:021]. When extending to automatic boundary detection, only 66% of identified constituents exactly matched true frame element boundaries, with 13,972 constituents having no overlap with any true frame element [s:022]. The interpolation weights trained via EM did not outperform equal weights, suggesting the lattice structure itself, rather than learned weighting, was the primary driver of performance gains [s:017].
