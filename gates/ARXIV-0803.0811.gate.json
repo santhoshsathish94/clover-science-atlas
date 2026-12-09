@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0803.0811",
+  "md_path": "streams/computer-science/solved/2009-subspace-pursuit-for-compressive-sensing-signal-reconstruction-arxiv-0803.0811.md",
+  "md_sha256": "272d1f506c74f48d51663f90496bb81094355eff1c070e9c8d75e7cecffb3fe4",
+  "source_sha256": "80a669dd4d2378609d7fa06ed21bb91638925bb551cf810bd86bf9152b302117",
+  "canonical_title": "Subspace Pursuit for Compressive Sensing Signal Reconstruction",
+  "canonical_year": 2009,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:00:54.691908+00:00"
+}
