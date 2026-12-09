@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1709.08090",
+  "md_path": "streams/economics/solved/2017-the-inefficiency-of-bitcoin-revisited-a-dynamic-approach-arxiv-1709.08090.md",
+  "md_sha256": "0dda7cc789e4c9cd7eaeedfb27d7cbd9bf42415b496f1bc7ca03798a32c485d3",
+  "source_sha256": "812434da950ceacb52d83b6772323e4e5dd1792fd1a6b0409317c3c03e6b086f",
+  "canonical_title": "The inefficiency of Bitcoin revisited: A dynamic approach",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:54.732835+00:00"
+}
