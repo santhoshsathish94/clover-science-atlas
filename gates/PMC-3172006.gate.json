@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3172006",
+  "md_path": "streams/medicine/solved/2009-genetic-variation-in-il28b-and-spontaneous-clearance-of-hepatitis-c-pmc-3172006.md",
+  "md_sha256": "7829d732d8981f7568e0384d6ef923d3ade71673fea6260239be167af2c9e2da",
+  "source_sha256": "e4a8f4658faef1cf9078c2f01293af0841fd5c9fda9dedd5cd812defcba2fdfd",
+  "canonical_title": "Genetic variation in IL28B and spontaneous clearance of hepatitis C virus",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:42:50.685380+00:00"
+}
