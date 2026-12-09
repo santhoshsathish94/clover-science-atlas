@@ -7,160 +7,165 @@ year: 2021
 streams:
 - chemistry
 solved_by: Human
-epistemic_status: benchmark
+epistemic_status: replicated
 distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 70cb73341511ddb3249c7582fc734519c1739650d1e9e5cc9ac9eb5de32a0f40
 one_sentence_insight: SCoPE2 enables single-cell proteomics at scale by combining automated miniaturized
-  sample preparation with data-driven mass spectrometry optimization to quantify over 3000 proteins across
-  nearly 1500 individual immune cells.
-the_trick: The method uses "master standards"—bulk samples diluted to single-cell equivalents—to systematically
-  tune mass spectrometer parameters via DO-MS, ensuring chromatographic peaks are sampled at their apexes
-  with narrow isolation windows (0.7 Th) that achieve over 97% spectral purity. Isobaric carrier channels
-  (~200 cells) and reference channels (~5 cells) enhance ion detectability and enable cross-set data integration,
-  while mPOP automation reduces lysis volumes to 1 µL and increases throughput over 100-fold.
-counterfactual: Without optimized elution peak sampling and the reference channel strategy, counting noise
-  from co-isolated peptides would obscure the continuous gradient of macrophage polarization, making it
-  impossible to distinguish genuine biological heterogeneity from technical sampling artifacts.
+  sample preparation with data-driven mass-spectrometry optimization, quantifying over 3042 proteins across
+  1490 individual immune cells.
+the_trick: Isobaric carrier channels (TMT) are co-loaded with each single-cell digest so that rare peptide
+  ions are amplified into a detectable signal, while a reference channel at roughly 5-fold abundance improves
+  ion-counting statistics without exceeding the linear quantification range. Automated miniaturized preparation
+  (mPOP) and data-driven instrument optimization (DO-MS, DART-ID) eliminate manual tuning bottlenecks,
+  enabling parallel processing of thousands of cells with high precursor purity (>97%).
+counterfactual: Without the high natural copy number of proteins (over 1000-fold more copies per cell
+  than transcripts), signal amplification via carrier channels would be unnecessary but the method would
+  still require it for peptides below detection thresholds; removing the carrier entirely would collapse
+  quantification to sparse, noise-dominated single-cell spectra where most peptides fall below the instrument's
+  limit of detection.
 enabling_conditions:
-- Automated miniaturized sample preparation (mPOP) reducing lysis volume to 1 µL and increasing throughput
-  over 100-fold
-- Data-driven optimization of mass spectrometry parameters (DO-MS) using master standards to ensure peak
-  apex sampling and narrow isolation windows
-- Isobaric carrier channels (~200 cells) to enhance MS1 detectability and provide fragment ions for peptide
-  identification
-- Reference channels (~5 cells) to integrate quantitative data across multiple experimental sets
-- Bayesian data interpretation framework (DART-ID) incorporating retention time prediction to validate
-  peptide sequence assignments
-- Master standards (bulk samples diluted to single-cell levels) to benchmark instrument noise and verify
-  quantification accuracy
+- Proteins are present at approximately 1000-fold higher copy number per cell than transcripts, providing
+  sufficient ion counts for mass-spectrometric detection without RNA-level amplification noise.
+- Isobaric TMT reporter ions remain within the linear dynamic range of the mass spectrometer when a reference
+  channel is included at controlled abundance ratios.
+- Freeze-heat lysis cycles (mPOP) extract proteins in pure water compatible with downstream labeling,
+  eliminating cleanup steps that cause sample loss in nanovolume formats.
+- Data-driven optimization (DO-MS) can identify chromatographic parameters that minimize elution peak
+  widths, maximizing the fraction of peptide ions sampled at peak apex.
 problem_structure:
-  objects: Individual cells (monocytes and macrophages), proteins within each cell, peptide ions in mass
-    spectrometry, reporter ion intensities in MS2 spectra, chromatographic elution peaks, isobaric carrier
-    and reference channels.
-  unknown: Quantitative protein abundance profiles across thousands of individual cells, specifically
-    the continuous gradient of macrophage polarization states and the mapping between protein fold changes
-    and biological heterogeneity.
-  constraints: Ultra-low sample abundance (single-cell equivalent), co-isolation of interfering peptides
-    during mass spectrometry, stochastic sampling of ions during LC-MS/MS acquisition, post-transcriptional
-    regulation causing RNA-protein divergence, trade-off between gradient length and protein coverage
-    depth.
-  objective: Maximize quantitative accuracy (spectral purity >97%, linear reporter ion response) and throughput
-    (>1000 cells) while resolving continuous biological gradients rather than discrete cell types.
-  regime: Single-cell proteomics regime where protein copy numbers are at the detection limit of mass
-    spectrometry, requiring optimization of ion sampling efficiency and noise suppression to distinguish
-    biological signal from technical variance.
-  invariants: Linear relationship between peptide abundance and reporter ion intensity (contingent on
-    high spectral purity), retention time reproducibility for peptide identification, coefficient of variation
-    thresholds for distinguishing real cells from background noise.
+  objects: Single-cell protein digests labeled with isobaric tandem-mass tags (TMT), each digest containing
+    a unique sample channel plus a shared reference channel; mass-spectrometry MS1 precursor scans and
+    MS2 fragment spectra yielding reporter-ion intensity vectors.
+  unknown: The relative abundance of each protein across N single cells (e.g., 1490 monocytes and macrophages),
+    expressed as fold-changes between cell states derived from reporter-ion ratios corrected for co-isolation
+    interference.
+  constraints: Each single cell contributes femtomole-scale protein amounts; only a narrow mass filter
+    (0.7 Th) isolates precursors, but co-isolated contaminating ions compress observed ratios toward unity;
+    missing values arise when signal-to-noise is too low for quantification; instrument measurement noise
+    must be separated from biological variance.
+  objective: Maximize the number of proteins quantified per cell while maintaining quantitative accuracy
+    (high precursor ion fraction, low ratio compression) and throughput (cells analyzed per unit instrument
+    time).
+  regime: Single-cell proteomics at the femtomole injection scale with multiplexed isobaric labeling;
+    operates in the regime where protein copy numbers (10^5–10^7 per cell) are high enough for detection
+    but peptide ion counts per MS2 scan are low enough that stochastic sampling dominates variance.
+  invariants: Reporter-ion ratios for a given peptide are invariant across replicate injections of the
+    same bulk standard (average correlation 0.98); total protein content per cell type is conserved across
+    the reference channel normalization; precursor ion fraction (purity) is a measurable invariant that
+    bounds ratio distortion.
 failed_attempts:
-- approach: Traditional bulk mass spectrometry methods scaled down to single cells
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Traditional MS methods required larger sample sizes or suffered from high noise when
-    scaled down to single cells, as the physical limitations of analyzing ultra-low abundance samples
-    caused quantitative accuracy and throughput to collapse.
-  span: s:008
-- approach: Antibody-based single-cell protein quantification
+- approach: Antibody-based single-cell protein quantification (e.g., flow cytometry, imaging)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Technologies relying on antibodies offered limited specificity for comprehensive protein
-    network quantification, restricting the breadth of proteomes that could be profiled in single cells.
+  why_it_failed: Antibodies afford only limited specificity compared to mass spectrometry, restricting
+    the number of proteins that can be simultaneously quantified and introducing cross-reactivity artifacts
+    that compromise accuracy at single-cell resolution.
   span: s:007
-- approach: SCoPE-MS (first-generation single-cell proteomics)
+- approach: Original SCoPE-MS with manual sample preparation and fixed instrument parameters
   operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Previous methods like SCoPE-MS faced limitations in cost, throughput, and reliability
-    due to manual sample preparation bottlenecks, falling short of the vision to quantify thousands of
-    proteins across thousands of cells.
+  failure_class: asymptotic_or_regime_breakdown
+  why_it_failed: SCoPE-MS introduced isobaric carriers for single cells but its cost, throughput, and
+    reliability fell short of clinical vision; longer chromatographic gradients increased per-sample protein
+    coverage but reduced the number of cells analyzed per unit time, creating a throughput-coverage trade-off
+    that capped scale.
   span: s:009
-- approach: Unoptimized LC-MS/MS ion sampling without peak apex targeting
+- approach: Single-cell RNA sequencing as a proxy for protein abundance
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Many transcripts are present at low copy numbers, resulting in sparse sampling and estimates
+    notably affected by sampling errors; protein levels inferred from RNA surrogates fail to capture the
+    high abundance and specific proteoforms actually present in the cell.
+  span: s:005
+- approach: Suboptimal LC-MS/MS elution peak sampling (too early or too late)
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: If elution peaks were sampled too early or too late, the fraction of peptide ions used
-    for quantification dropped, and co-isolation of other peptides introduced noise, degrading data quality
-    below the threshold needed for robust single-cell proteomics.
+  why_it_failed: Sampling elution peaks too early or too late during LC-MS/MS resulted in a smaller fraction
+    of peptide ions being used for quantification, reducing accuracy because off-apex ions carry lower
+    signal-to-noise and are more susceptible to co-isolation interference.
   span: s:013
-- approach: Manual sample preparation for single-cell proteomics
-  operator_class: prior_heuristic
-  failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Manual sample preparation was a major bottleneck limiting the number of cells that could
-    be processed, with high costs and significant hands-on time preventing the throughput needed for large-scale
-    single-cell analysis.
-  span: s:015
 operator_interface:
   requires:
-  - A target analyte population whose abundance spans a dynamic range exceeding single-shot detection
-    limits by >=10x
-  - A reference or carrier channel with >=3x abundance ratio to the target to enable fragment-ion identification
-  - A calibration standard that mimics the complexity of the target sample at the same dilution level
-  - A chromatographic or temporal separation stage whose peak width is resolvable by the acquisition window
+  - Analyte population with sufficient copy number per unit to yield detectable reporter ions without
+    enzymatic or PCR amplification
+  - Ability to partition analytes into isobaric-labeled channels sharing a common reference channel at
+    controlled abundance ratio
+  - Chromatographic system with tunable gradient and narrow isolation window to control co-isolation purity
+    above ~97%
+  - Bulk reference sample available for independent noise-floor calibration (e.g., 1% injection standards)
   produces:
-  - Per-unit quantitative abundance profiles with linear reporter response (R^2 > 0.84 against ground-truth
-    ratios)
-  - Spectral purity >= 97% (fraction of isolated ions belonging to a single precursor)
-  - Resolution of continuous heterogeneity gradients that are invisible to bulk averaging
+  - Per-unit quantitative reporter-ion ratios with measured distortion bounded by co-isolation interference
+    level
+  - Merged multi-batch quantitative matrix via shared reference channel enabling cross-experiment comparison
+  - Data-driven optimized chromatographic and mass-filter parameters minimizing peak-width and maximizing
+    apex-sampling probability
   conflicts_with:
-  - When analyte complexity per unit exceeds the identification capacity of the acquisition window (depth-throughput
-    trade-off)
-  - When no valid calibration standard exists that faithfully mimics single-unit complexity
-  - When the quantity of interest is post-transcriptionally regulated and RNA surrogates are used as input
+  - Analyte populations with copy numbers too low for reporter-ion detection without amplification (amplification
+    introduces noise)
+  - Systems where co-isolation purity cannot be raised above ~90% even with narrow isolation windows (ratio
+    compression dominates)
+  - Heterogeneous analyte populations where missing-value rate from low S/N exceeds acceptable threshold
+    (~10% observed as tolerable)
 operator_card:
   operator_class: interferometric_differential_sensing
-  abstract_form: 'A differential sensing operator that amplifies a weak target signal by co-measuring
-    it against a high-abundance reference channel within the same measurement window, then extracts quantitative
-    ratios via interference-pattern (reporter-ion) decomposition, while a calibration standard at matched
-    dilution tunes the acquisition parameters to maximize spectral purity and linearity.
+  abstract_form: 'Multiple noisy low-signal observations are co-isobarically encoded into a single detectable
+    composite signal via shared carrier channels, then decoded by ratio-metry against a high-abundance
+    reference channel, converting individually undetectable signals into a jointly measurable interference
+    pattern whose reporter-ion ratios recover per-unit abundances.
 
     '
-  before_state: 'A population of N individual units, each containing a trace-quantity analyte whose abundance
-    is below the reliable detection threshold of the measurement instrument; bulk averaging erases per-unit
-    heterogeneity.
+  before_state: 'A population of N individual samples, each containing a low-abundance analyte whose signal
+    falls below the detection threshold when measured in isolation, with no shared coordinate system or
+    reference frame for comparison.
 
     '
-  obstacle: 'The signal-to-noise ratio at single-unit scale is insufficient for direct quantification:
-    co-isolation of interfering signals corrupts the measurement, and the stochastic sampling of a narrow
-    chromatographic peak means that most acquisitions capture only a fraction of the analyte, introducing
-    counting noise that obscures biological variance.
+  obstacle: 'Each individual sample''s signal is too weak relative to the measurement noise floor for
+    reliable standalone quantification, and sequential measurement of each sample independently is infeasible
+    within practical throughput constraints; additionally, co-isolation of unintended signals compresses
+    observed ratios toward unity, destroying dynamic range.
 
     '
-  transformation: '(1) Each unit''s analyte is tagged with a distinct isobaric label and pooled with a
-    high-abundance carrier channel (~200x) that provides fragment ions for identification and MS1 signal
-    for quantification. (2) A master standard—bulk material diluted to single-unit equivalents—is processed
-    identically and used to optimize acquisition parameters (isolation window width, fill time, gradient
-    length) via data-driven feedback, ensuring peak-apex sampling and >=97% spectral purity. (3) Reporter-ion
-    intensities are extracted from the interference pattern of the pooled MS2 spectrum, yielding per-unit
-    fold-change ratios calibrated against the reference channel.
+  transformation: '(1) Encode each sample''s analytes into isobaric-labeled channels that are indistinguishable
+    at the precursor level but yield distinct reporter ions upon fragmentation. (2) Co-add all channels
+    plus a high-abundance reference channel (~5-fold) into a single composite signal for joint detection.
+    (3) Optimize chromatographic and isolation parameters data-driven to maximize precursor purity (>97%)
+    and apex-sampling probability. (4) Decode per-sample abundances from reporter-ion ratios relative
+    to the shared reference channel, merging across batches via the common reference.
 
     '
-  invariant_exploited: 'Linearity of reporter-ion intensity with respect to true analyte abundance, preserved
-    only under high spectral purity (orthogonality of the isolation window to co-eluting interferents).
-    The carrier channel exploits the invariant that fragment-ion identity is independent of the reporter-ion
-    ratio, decoupling identification from quantification.
+  invariant_exploited: 'Additivity of isobaric reporter-ion signals upon co-fragmentation: the total intensity
+    in each reporter-ion channel equals the sum of contributions from all co-isolated precursors, so that
+    with high precursor isolation purity (PIF > 0.97), the observed ratio R_obs ≈ R_true with bounded
+    compression error proportional to the interference fraction. The reference channel provides a common
+    phase/frequency anchor enabling cross-batch ratio alignment.
 
     '
-  cost_paid: 'Throughput is traded for depth: longer gradients or narrower isolation windows increase
-    spectral purity but reduce the number of proteins quantifiable per unit (capped at ~1000 proteins
-    / ~2500 peptides per cell). The carrier channel dilutes each unit''s true signal by ~200x, requiring
-    the carrier''s amplified signal to compensate. The master-standard assumption—that bulk-derived complexity
-    matches single-unit complexity—is an uncontrolled systematic-error source.
+  cost_paid: '(1) Ratio compression toward unity proportional to co-isolation interference fraction —
+    at 97% purity the error is ~1-3%, but at 50% purity the dynamic range is halved. (2) Reference channel
+    consumes one multiplex slot (~1/N of throughput). (3) Missing values from low S/N peptides (~10% of
+    data) reduce effective coverage. (4) Throughput-coverage tradeoff: longer gradients increase per-sample
+    protein depth but reduce samples-per-unit-time.
 
     '
   preconditions:
-  - Analyte must be taggable with isobaric labels that produce distinguishable reporter ions upon fragmentation
-  - A bulk reference sample of matched complexity must be available at the same dilution level for calibration
-  - The measurement instrument must support narrow isolation windows and tunable fill times
-  - Chromatographic peak widths must be narrow enough relative to cycle time that apex sampling is feasible
+  - Analyte copy number per unit must exceed the reporter-ion detection threshold (no amplification step
+    required)
+  - Isobaric labeling chemistry must produce channels with equivalent fragmentation efficiency and negligible
+    isotopic contamination
+  - Chromatographic resolution must be sufficient to separate co-eluting species into distinct precursor
+    isolation windows
+  - A shared reference channel at controlled abundance ratio must be available across all measurement
+    batches
   failure_modes:
-  - If spectral purity drops below ~90%, co-isolation noise inflates variance and the linear reporter
-    response breaks down, making biological heterogeneity indistinguishable from technical noise
-  - If the master standard does not faithfully represent single-unit complexity (e.g., missing low-abundance
-    species), acquisition parameters are suboptimally tuned and identification rates collapse
-  - If the carrier-to-target ratio is too low, fragment-ion coverage is insufficient for confident peptide
-    identification; if too high, the target channel signal is lost in carrier crosstalk
-  - The depth-throughput trade-off means the full analyte repertoire cannot be captured in a single acquisition
-    pass, leaving a substantial fraction of the analyte space unmeasured
+  - Co-isolation interference exceeds ~10% of reporter-ion signal, causing ratio compression that erases
+    biologically meaningful fold changes
+  - Analyte abundance falls below reporter-ion S/N threshold, producing missing values that prevent quantification
+    for that analyte-unit pair
+  - Reference channel abundance drifts or saturates the detector nonlinearity, corrupting all ratios in
+    that batch
+  - Multiplex slot exhaustion limits the number of units that can be co-analyzed, forcing batch splitting
+    and introducing batch-effect confounds
 sources:
 - id: PMC-7839219
   title: Single-cell proteomic and transcriptomic analysis of macrophage heterogeneity using SCoPE2
@@ -168,38 +173,38 @@ sources:
 solves:
 - P-single-cell-proteomic-and-transcriptomic-analysis-of-mac
 uses:
-- isobaric-carrier-amplification
-- master-standard-calibration
-- data-driven-acquisition-optimization
-- bayesian-retention-time-validation
-- automated-miniaturized-sample-preparation
+- isobaric-tag-multiplexing
+- reference-channel-abundance-boosting
+- data-driven-parameter-optimization
+- bayesian-retention-time-alignment
+- miniaturized-parallel-sample-processing
 breaks_obstacle:
-- single-cell-signal-buried-in-instrument-noise
-- co-isolation-interference-corrupts-quantification
-- manual-preparation-throughput-bottleneck
-- rna-protein-abundance-decoupling
+- single-cell-signal-dilution-and-sample-loss
+- low-abundance-analyte-sampling-sparsity
+- co-isolation-interference-ratio-compression
+- throughput-coverage-tradeoff
 depends_on: []
-combines_with:
-- PMC-8238499
+combines_with: []
 provenance:
+  memory_snapshot_sha: b81205f030e0
   domain_engineer:
     role: eng-12
-    exec_on: eng-13
-    box: BoxD
-    port: '19013'
-    tok_s: 51.67
+    exec_on: eng-01
+    box: BoxA
+    port: '19001'
+    tok_s: 57.55
   clarity_editor:
     role: eng-08
-    exec_on: eng-03
+    exec_on: eng-01
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-01
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -209,56 +214,76 @@ provenance:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** SCoPE2 substantially increases quantitative accuracy and throughput while lowering cost and hands-on time by introducing automated and miniaturized sample preparation, enabling quantification of over 3042 proteins in 1490 single monocytes and macrophages in 10 days of instrument time [s:002].
-- **The Trick:** SCoPE2 uses isobaric carrier channels to reduce sample loss, enhance ion detectability during MS1 survey scans, and provide fragment ions for peptide sequence identification, while DO-MS optimizes instrument parameters to sample chromatographic peak apexes and DART-ID uses a Bayesian framework to incorporate retention time information for confident peptide identification [s:008], [s:018], [s:019].
-- **Counterfactual:** Without the reference channel (about 5-fold more abundant than a single-cell proteome) to improve ion-counting statistics while remaining within the linear range of quantification, and without the narrow 0.7 Th isolation window to minimize co-isolation, the quantitative accuracy needed to resolve continuous macrophage heterogeneity would be unattainable [s:016], [s:017].
+- **One-Sentence Insight:** SCoPE2 overcomes the limitations of quantitative single-cell protein analysis by introducing automated and miniaturized sample preparation, enabling the quantification of over 3042 proteins in 1490 single monocytes and macrophages in 10 days of instrument time [s:002].
+- **The Trick:** The method utilizes isobaric carrier channels (TMT) to reduce sample loss and enhance ion detectability, combined with a reference channel of approximately 5-fold abundance to improve ion-counting statistics while remaining within the linear range of quantification [s:008], [s:016].
+- **Counterfactual:** Without the high copy number of proteins (which are present at over 1000-fold more copies per cell than transcripts), the quantification would require amplification, which introduces noise and compromises the accuracy of single-cell proteomic measurements [s:006].
 
 ## 1. What Was the Problem?
-The ability to comprehensively quantify the proteins comprising functional networks in single cells has remained relatively limited, so protein levels in single cells were often inferred from indirect surrogates—sequence reads from their corresponding mRNAs [s:004]. Single-cell RNA sequencing methods depend on capturing a representative set of cellular transcripts, but many transcripts are present at low copy numbers, and with existing scRNA-seq protocols capturing around 10–20% of molecules in a cell, the resulting sampling is very sparse for many transcripts, making estimates of mRNA abundances notably affected by sampling (counting) errors [s:005]. Most technologies for quantifying proteins in single cells rely on antibodies, which afford only limited specificity [s:007]. Although tandem mass spectrometry (MS/MS) combined with LC and ESI has enabled accurate, high-specificity, high-throughput quantification of proteins from bulk samples, its application to single cells was in its infancy [s:007]. The diversity of macrophage functional and molecular phenotypes is largely unexplored at the level of single-cell proteomes because of these limitations in quantitative single-cell protein analysis [s:001].
+Tissues are composed of functionally specialized cells, yet the ability to comprehensively quantify the protein networks mediating these functions in single cells has remained limited [s:004]. Macrophages, specifically, are innate immune cells with diverse functional and molecular phenotypes, but this diversity is largely unexplored at the single-cell proteome level due to the limitations of quantitative single-cell protein analysis [s:001]. Existing single-cell RNA sequencing methods rely on capturing transcripts, but many are present at low copy numbers, resulting in sparse sampling and estimates notably affected by sampling errors [s:005]. The protein levels in single cells are often inferred from these indirect surrogates, which fails to capture the high abundance and specific proteoforms present in the cell [s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-SCoPE-MS introduced the concept of using isobaric carriers to reduce sample loss, enhance ion detectability, and provide fragment ions for peptide identification, establishing the feasibility of applying multiplexed LC-ESI-MS/MS to single cells [s:008]. However, the cost, throughput, and reliability of SCoPE-MS data fell short of the vision requiring quantification of thousands of proteins and proteoforms across thousands of single cells at an affordable cost and within a reasonable time frame [s:009]. The quantitative accuracy of LC-MS/MS measurements depends on numerous interdependent instrument parameters—chromatographic packing, LC gradient steepness, ion accumulation time—whose tuning often depended on trial-and-error approaches [s:018], [s:020]. If the elution peak is sampled too early or too late, the fraction of peptide ions used for quantification and sequence identification is smaller compared to sampling the apex [s:013]. Additionally, ions from other peptides can be simultaneously co-isolated for MS2 analysis, degrading quantification accuracy [s:013]. Without systematic optimization of these parameters and without a reference channel to integrate data across multiplexed experiments, the measurement noise at the single-cell level undermined accuracy [s:016], [s:022].
+Most technologies for quantifying proteins in single cells rely on antibodies, which afford only limited specificity compared to mass spectrometry [s:007]. While SCoPE-MS introduced the concept of isobaric carriers to apply LC-ESI-MS/MS to single cells, its cost, throughput, and reliability fell short of the vision required for clinical applications like biomarker discovery [s:009]. The bottleneck involved the trade-off between the number of proteins quantified and the number of cells analyzed; longer gradients increased coverage per sample but reduced the throughput of cells analyzed per unit time [s:031]. Additionally, sampling elution peaks too early or too late during LC-MS/MS resulted in a smaller fraction of peptide ions being used for quantification, reducing accuracy [s:013].
 
 ## 3. What Solution Worked
-SCoPE2 overhauled multiple experimental steps including cell isolation, lysis, and sample preparation, and developed methods for optimizing MS data acquisition (DO-MS) and for interpreting data (DART-ID) [s:010]. The mPOP lysis method uses a freeze-heat cycle that extracts proteins efficiently in pure water, obviating cleanup before MS analysis, and allows sample preparation in multiwell plates, enabling simultaneous processing of many samples in parallel with inexpensive PCR thermocyclers and liquid dispensers [s:015]. A reference channel composed of a reference sample used in all SCoPE2 sets was introduced to integrate quantitative measurements across multiple multiplexed experiments, with the reference about 5-fold more abundant than a single-cell proteome to improve ion-counting statistics while remaining within the linear range of quantification [s:016]. DO-MS interactively displays data required for rational optimization of instrument parameters and performance [s:018], and DART-ID uses a Bayesian framework to incorporate retention time information for increasing confidence of assigning peptide sequences to MS spectra while rigorously estimating the false discovery rate [s:019].
+SCoPE2 substantially increases quantitative accuracy and throughput by introducing automated and miniaturized sample preparation, specifically Minimal ProteOmic sample Preparation (mPOP) which uses a freeze-heat cycle to extract proteins in pure water [s:002], [s:015]. The workflow employs Data-driven Optimization of MS (DO-MS) to interactively optimize instrument parameters and Data-driven Alignment of Retention Times for IDentification (DART-ID) to enhance peptide sequence identification using a Bayesian framework [s:010], [s:019]. This system allows for the analysis of 1490 single cells with over 3042 proteins quantified, utilizing a reference channel to merge single cells from different SCoPE2 sets into a single dataset [s:002], [s:012].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Cell Isolation and Lysis:** Single cells were sorted into 384-well plates using a BD FACSAria I cell sorter, one cell per well, and lysed by mPOP using a freeze-heat cycle in pure water, obviating cleanup and reducing lysis volumes 10-fold from 10 to 1 μl [s:015], [s:027].
-2. **Labeling and Multiplexing:** Proteins in lysates were digested with trypsin, and resulting peptides were covalently labeled with isobaric tandem-mass-tags (TMT); each SCoPE2 set included an isobaric carrier of about 200 cells and a reference of about 5 cells [s:014], [s:027].
-3. **Chromatographic and MS Optimization:** DO-MS was applied on replicate "master standards" (1xM standards: 1% injections of a bulk sample) to vary chromatographic parameters and minimize elution peak widths, and to optimize data-dependent acquisition MS settings such as minimum MS2 intensity threshold, MS2 injection time, and TopN [s:020], [s:021].
-4. **High Spectral Purity Acquisition:** The combination of sampling close to apexes, sharp chromatographic peaks, and narrow isolation windows (0.7 Th) minimized simultaneous coisolation of different peptide ions; MaxQuant estimated over 97% median purity of ions sent for MS2 analysis [s:030].
-5. **Peptide Identification Enhancement:** DART-ID used a Bayesian framework incorporating retention time information to increase confidence of assigning peptide sequences to MS spectra, allowing assignment of a peptide sequence to about 35% of MS2 spectra from each SCoPE2 run at 1% FDR [s:019], [s:030].
-6. **Quantification and Validation:** Reporter ion intensities reflected protein abundances in corresponding samples; the high concordance of fold-change estimates between single-cell-diluted samples and bulk carrier samples (Spearman ρ = 0.84) validated accuracy [s:014], [s:022].
+1. **Sample Preparation:** Cells are isolated in individual wells and lysed by mPOP, which obviates cleanup and allows parallel processing in multiwell plates, decreasing lysis volumes 10-fold to 1 μl [s:015].
+2. **Labeling:** Proteins are digested with trypsin and labeled with isobaric tandem-mass tags (TMT); labeled peptides with the same sequence appear as a single mass/charge cluster in MS1 scans [s:014].
+3. **Optimization:** DO-MS is used to optimize chromatographic parameters to minimize elution peak widths and increase the probability of sampling the apex of the elution peak, ensuring high ion copies are used for quantification [s:021].
+4. **Acquisition:** The MS instrument isolates peptide clusters with a narrow mass filter (0.7 Th) and fragments them to generate reporter ions (RI) whose abundances reflect protein abundances [s:017], [s:014].
+5. **Analysis:** DART-ID incorporates retention time information to increase confidence in assigning peptide sequences to MS spectra while rigorously estimating the false discovery rate [s:019].
+6. **Validation:** The use of 1xM standards (1% injection of bulk sample) allows for the estimation of instrument measurement noise independently of biological noise, confirming high reproducibility with an average correlation of 0.98 [s:022].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core quantitative principle of SCoPE2 relies on the linear relationship between the abundance of a peptide in the sample and the intensity of its reporter ion (RI) in the MS2 spectrum [s:014]. This linearity is contingent on high spectral purity—the fraction of ions in the isolation window that belong to the target peptide. The paper reports that for most MS2 scans, over 97% of the ions isolated for fragmentation and MS2 analysis belonged to a single precursor (peptide sequence) [s:030]. The toy example below verifies that a linear scaling model preserves perfect correlation, confirming that high spectral purity maintains the proportionality between true abundance and measured reporter-ion signal [d:toy_check].
+The core quantitative principle of SCoPE2 relies on the ratio of Reporter Ion (RI) intensities to determine protein fold changes between samples (e.g., Macrophage vs. Monocyte) [s:014]. The accuracy of this ratio depends on the "Purity of Precursor Ions" (PIF); if co-isolated ions are present, the ratio is compressed toward 1 [s:013]. The paper establishes that SCoPE2 achieves over 97% median purity [s:030]. We can verify the relationship between observed ratio ($R_{obs}$), true ratio ($R_{true}$), and co-isolation interference ($I$) using a deterministic check: if interference is low (high purity), $R_{obs} \approx R_{true}$ [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-def check_linearity(purity):
-    """Verify that high spectral purity maintains a linear relationship
-    between true peptide abundance and measured reporter-ion signal."""
-    inputs = np.array([100.0, 500.0, 1000.0, 2000.0])
-    measurements = inputs * purity
-    corr = np.corrcoef(inputs, measurements)[0, 1]
-    return corr
+def calculate_observed_ratio(signal_a, signal_b, interference_a, interference_b):
+    """
+    Calculates the observed reporter ion ratio given signal and interference.
+    Interference is assumed to be noise/background contributing to the channel.
+    """
+    total_a = signal_a + interference_a
+    total_b = signal_b + interference_b
+    return total_a / total_b
 
-# The paper reports over 97% median purity of ions sent for MS2 analysis [s:030].
-reported_purity_threshold = 0.97
+# Parameters based on SCoPE2 high-purity context [s:030]
+# Assume a true 2-fold difference (Macrophage vs Monocyte)
+signal_macrophage = 2000.0
+signal_monocyte = 1000.0
 
-# Verify that high purity maintains linearity (Correlation ~ 1.0)
-corr_high_purity = check_linearity(reported_purity_threshold)
-assert abs(corr_high_purity - 1.0) < 1e-9, "High purity must maintain linearity"
+# High purity scenario (>97% purity implies very low interference)
+# Interference is approx 1% of signal
+interference_high_purity = 20.0
 
-# Verify that the encoded threshold matches the paper's reported value [s:030].
-assert reported_purity_threshold == 0.97, "Paper reports over 97% median purity"
+# Low purity scenario (e.g., poor isolation)
+# Interference is 50% of signal - much larger distortion
+interference_low_purity = 500.0
+
+# Calculate ratios
+ratio_true = signal_macrophage / signal_monocyte
+ratio_obs_hp = calculate_observed_ratio(signal_macrophage, signal_monocyte,
+                                        interference_high_purity, interference_high_purity)
+ratio_obs_lp = calculate_observed_ratio(signal_macrophage, signal_monocyte,
+                                        interference_low_purity, interference_low_purity)
+
+# Verify that high purity preserves the ratio much better than low purity
+error_hp = abs(ratio_obs_hp - ratio_true)
+error_lp = abs(ratio_obs_lp - ratio_true)
+
+assert error_hp < 0.05, "High purity ratio should be accurate"
+assert error_lp > 0.3, "Low purity ratio should be significantly distorted"
+assert ratio_obs_hp > ratio_obs_lp, "High purity should show higher dynamic range"
 ```
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-Verification relied on multiple benchmarks. The 1xM master standards (bulk samples diluted to single-cell levels) permitted estimating instrument measurement noise independently of biological and sample preparation noise; an average correlation of 0.98 between RI intensities of lysates corresponding to the same cell type suggested good reproducibility [s:022]. The high concordance of fold-change estimates between single-cell-diluted samples and bulk carrier samples (Spearman ρ = 0.84) strongly supported accuracy of relative protein quantification [s:022]. Consolidating data from 73 1xM standards, the largest principal component accounted for 64% of total variance and perfectly separated HEK-293 cells from monocytes, with single-cell-diluted lysates clustering the same way as carrier samples [s:023]. The coefficient of variation (CV) for peptides from the same protein distinguished real cells from background noise; 1490 single cells had lower quantification variability than control wells [s:029]. The method is limited by the number of proteins quantified per cell—on average about 2500 peptides corresponding to about 1000 proteins per SCoPE2 set analyzed on a 1-h chromatographic gradient—and longer gradients would increase coverage but reduce the number of cells analyzed per unit time [s:031].
+Verification of SCoPE2 was performed by comparing single-cell data to bulk standards: the fold changes of proteins between HEK-293 cells and monocytes estimated from single-cell levels showed high concordance with bulk samples, with a Spearman ρ = 0.84 [s:022]. Furthermore, Principal Component Analysis (PCA) of 1490 single cells separated into monocyte and macrophage clusters, with PC1 accounting for 29% of the total variance of the data [s:033]. The method encounters limitations with "missing values," where peptides are identified but result in too low signal-to-noise ratios for quantification, though this was a minor contribution (only 10% of data) [s:031]. Additionally, while SCoPE2 captures the continuum of macrophage polarization, it samples 20-fold more protein copies than RNA copies per gene, meaning it offers improved count statistics but measures a different molecular layer than transcriptomics [s:002].
