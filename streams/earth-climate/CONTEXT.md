@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:19 UTC] `ARXIV-2102.11675` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:24 UTC] `ARXIV-0704.2571` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:26 UTC] `ARXIV-1609.08707` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:31 UTC] `ARXIV-2212.02628` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
@@ -19,3 +18,4 @@
 - [2026-12-09 00:24 UTC] `ARXIV-2410.16087` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 31, in <module>\n  File "<string>", line 10, in bessel_J1\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py", line'] — avoid u
 - [2026-12-09 00:27 UTC] `ARXIV-2502.17104` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Integral 34999.99988571674 != -V -35000.0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:29 UTC] `ARXIV-2006.02160` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=fixed_point_or_contraction)
+- [2026-12-09 00:37 UTC] `ARXIV-2006.02581` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 30, in <module>\nAssertionError: Median probability should map to Z≈0, got 1.1774101235221501'] — avoid ungrounded glosses/untagged lines!

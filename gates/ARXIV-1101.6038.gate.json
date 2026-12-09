@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1101.6038",
+  "md_path": "streams/computer-science/solved/2011-a-polynomial-3-colorability-algorithm-with-automatic-generation-of-n-arxiv-1101.6038.md",
+  "md_sha256": "d4dcd0b4a25e71dc2ed7527a0b9902bac8143a1907c5ca395ca796df7963ec7c",
+  "source_sha256": "2c46d653517b73524faaeadc506af36751c94e9cec9a1b8a98a8fa0cb0082de8",
+  "canonical_title": "A polynomial 3-colorability algorithm with automatic generation of NO 3-colorability (i.e. Co-NP) short proofs",
+  "canonical_year": 2011,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:38:55.613021+00:00"
+}
