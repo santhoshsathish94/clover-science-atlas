@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2154359271",
+  "md_path": "streams/mathematics/solved/2002-statistics-handle-with-care-detecting-multiple-model-components-with-w2154359271.md",
+  "md_sha256": "664b2237c3620fe197ba5e47b8ce1fea7e4bfe07b9042c802d8d198838ba9116",
+  "source_sha256": "4c2eec9dadac3ca36f12dd4e11eb408c0b4cc9a6a3d36baf4a266f02e745bfe1",
+  "canonical_title": "Statistics, Handle with Care: Detecting Multiple Model Components with the Likelihood Ratio Test",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:52:17.468450+00:00"
+}
