@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1978662219",
+  "md_path": "streams/mathematics/solved/2009-bayesian-t-tests-for-accepting-and-rejecting-the-null-hypothesis-w1978662219.md",
+  "md_sha256": "81ec420ffdad2300027b3de25e70a9e2fe3ee46b20513d3f60e99635708e65f0",
+  "source_sha256": "4032c2e3689973ab89e2f14cd927ad1d49aa2ca468579799e9cb6737f9e29ba0",
+  "canonical_title": "Bayesian t tests for accepting and rejecting the null hypothesis",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:17:34.806358+00:00"
+}
