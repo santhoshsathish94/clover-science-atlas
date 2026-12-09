@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2025823513",
+  "md_path": "streams/economics/solved/2003-the-quest-for-prosperity-without-inflation-w2025823513.md",
+  "md_sha256": "9c72e75d2db59d4bf9397356ea7007e9f61ffb2ca00fb230976f4cfe6d829f6c",
+  "source_sha256": "46626266026e6b0ded1626ed9208afdf06bff84e06db2c7f50f0797cdb839c69",
+  "canonical_title": "The quest for prosperity without inflation",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:58:29.885344+00:00"
+}
