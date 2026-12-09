@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10495961",
+  "md_path": "streams/mathematics/solved/2023-pymc-a-modern-and-comprehensive-probabilistic-programming-framework-pmc-10495961.md",
+  "md_sha256": "dc00a262887f1764c78016ccb2b58a2c73f056bacf96324e71cdcdbbcf833e0d",
+  "source_sha256": "74049d7d46d3254cd5e6cc1e00dbeb6e1a99c91bca1c05de00a0d18957a58aca",
+  "canonical_title": "PyMC: a modern, and comprehensive probabilistic programming framework in Python",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:00:15.498088+00:00"
+}
