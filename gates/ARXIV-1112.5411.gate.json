@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1112.5411",
+  "md_path": "streams/physics/solved/2012-maximally-localized-wannier-functions-theory-and-applications-arxiv-1112.5411.md",
+  "md_sha256": "5aaa14b04108309bec9a1dc4b959ce668267487c699f57485c7d971d92e0afdf",
+  "source_sha256": "8595a93f74fbb8598d0df338e23c12c34dcb0613e2eacf78df9f583c70ca4206",
+  "canonical_title": "Maximally localized Wannier functions: Theory and applications",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:47:55.835855+00:00"
+}
