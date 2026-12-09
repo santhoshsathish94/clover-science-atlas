@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6110794",
+  "md_path": "streams/earth-climate/solved/2018-global-long-term-observations-of-coastal-erosion-and-accretion-pmc-6110794.md",
+  "md_sha256": "55bb16a15e383fb1413a729d8f32739e58add7f7f01be9b6d54dce3d271df806",
+  "source_sha256": "704a3346db8d085cdf4979d3a5e33046dfc3a7d99beec36bb9defb0c8523b6a5",
+  "canonical_title": "Global long-term observations of coastal erosion and accretion",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:34:20.727891+00:00"
+}
