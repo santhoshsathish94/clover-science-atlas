@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5783827",
+  "md_path": "streams/neuroscience/solved/2017-enhancing-detection-of-ssveps-for-a-high-speed-brain-speller-using-t-pmc-5783827.md",
+  "md_sha256": "dab35979ed59cd5827e743adbc54e54fa6483b349f449ee7ad579330792539db",
+  "source_sha256": "2e6d5d3d31586e5d9ef67c7b313d8a7377e13ace6fbf45c8785db6ce681a23f7",
+  "canonical_title": "Enhancing Detection of SSVEPs for a High-Speed Brain Speller Using Task-Related Component Analysis",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:12:31.221506+00:00"
+}
