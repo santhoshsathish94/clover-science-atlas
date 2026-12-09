@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6985221",
+  "md_path": "streams/earth-climate/solved/2020-global-projections-of-future-urban-land-expansion-under-shared-socio-pmc-6985221.md",
+  "md_sha256": "4372c9bbeba030d6dd9576bc8bd48237cd992e27393abdd267e439d8ea06e485",
+  "source_sha256": "b0d05de390ec77a02f9a5db556bdd7cd68688fc8bd2de87b5bbdb5234a366bc7",
+  "canonical_title": "Global projections of future urban land expansion under shared socioeconomic pathways",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:58:43.613395+00:00"
+}
