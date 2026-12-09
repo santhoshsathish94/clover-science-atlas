@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2560656592",
+  "md_path": "streams/mathematics/solved/2017-visualization-of-regression-models-using-visreg-w2560656592.md",
+  "md_sha256": "0bdccde31fa2a4ed0c3fe9e307b6d9ccf85352b5b959debcb06a874be94f00b8",
+  "source_sha256": "367c18300885ad0278130dc98899214db6736a51baa5022a33f75c2954632942",
+  "canonical_title": "Visualization of Regression Models Using visreg",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:57:29.104441+00:00"
+}
