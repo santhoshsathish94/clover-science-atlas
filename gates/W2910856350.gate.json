@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2910856350",
+  "md_path": "streams/engineering/solved/2019-a-eu-3-eu-2-ion-redox-shuttle-imparts-operational-durability-to-pb-i-w2910856350.md",
+  "md_sha256": "4c9a80602f5021f4beb20e69a21b93b36534364df418433cc38e18c66cc82f92",
+  "source_sha256": "78be571c8a64014e067c6c2ba927a223d13cac0df47ccc585d91c3860623b7e7",
+  "canonical_title": "A Eu 3+ -Eu 2+ ion redox shuttle imparts operational durability to Pb-I perovskite solar cells",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:42:31.803733+00:00"
+}
