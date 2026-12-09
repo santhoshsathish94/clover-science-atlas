@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3556488",
+  "md_path": "streams/neuroscience/solved/2012-a-continuous-semantic-space-describes-the-representation-of-thousand-pmc-3556488.md",
+  "md_sha256": "846f2b5e92d0abc31bc31f5e8e180562d50c92aa467810569f2e689adef2c209",
+  "source_sha256": "900d16f27b7dcdb646c87a0d4d71978c04670e83375d4ded740c38c3e61d09f9",
+  "canonical_title": "A Continuous Semantic Space Describes the Representation of Thousands of Object and Action Categories across the Human Brain",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:55:27.359727+00:00"
+}
