@@ -12,139 +12,146 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 8912430ef846daee9c0f14a5a3fa8352425bbcc8885d2325b9f28b76f37c2e39
-one_sentence_insight: A spin-orbit-coupled quantum wire proximitized by an s-wave superconductor and threaded
-  by a Zeeman field hosts Majorana zero modes at domain walls where the topological gap closes.
-the_trick: Spin-orbit coupling locks electron spin to momentum direction, creating a helical liquid whose
-  low-energy physics maps onto an effective spinless p-wave superconductor when a Zeeman field opens a
-  spin gap at zero momentum. Tuning any of three experimentally accessible knobs—magnetic field, proximity
-  gap, or chemical potential—across the phase boundary B² = Δ² + μ² creates a spatial domain wall where
-  the gap closes and reopens, trapping a localized zero-energy Majorana bound state.
-counterfactual: Without spin-orbit coupling locking spin to momentum, the Zeeman field merely splits spin-up
-  and spin-down bands without producing the helical liquid structure, so the effective p-wave mapping
-  fails and no protected Majorana bound state emerges at any domain wall.
+one_sentence_insight: A semiconductor nanowire with spin-orbit coupling, a Zeeman field, and proximity-induced
+  s-wave superconductivity hosts Majorana zero modes at domain walls of the topological phase boundary
+  B² = Δ² + μ².
+the_trick: Rather than requiring exotic p-wave pairing or fractional quantum Hall geometries, the authors
+  show that three experimentally accessible knobs—magnetic field B, superconducting proximity gap Δ, and
+  chemical potential μ—combine in a semiconductor nanowire to produce a helical liquid whose topological
+  phase boundary B² = Δ² + μ² supports Majorana zero modes at any spatial interface where the condition
+  is crossed. Crucially, μ can be tuned locally by micron-scale gate electrodes, giving direct electrostatic
+  control over where Majorana states appear and disappear.
+counterfactual: Without spin-orbit coupling, the Zeeman field merely shifts two spin-degenerate parabolic
+  bands without producing a helical liquid, and proximity-induced s-wave pairing alone opens only a trivial
+  superconducting gap with no protected zero-energy bound state at any interface.
 enabling_conditions:
-- Strong spin-orbit coupling (InAs, InSb, or band-edge carbon nanotubes) to form a helical liquid with
-  spin-momentum locking
-- Proximity-induced s-wave pairing from contact with a conventional superconductor
-- Zeeman field large enough to open a spin gap at p = 0 satisfying B² > Δ² + μ²
-- Single conducting channel so the effective p-wave mapping remains valid
-- Spatial control of at least one parameter (B, Δ, or μ) via gates to create domain walls
+- Strong spin-orbit coupling (e.g., InAs or InSb nanowires with λ_SO ~ 100 nm, Δ_SO ~ 250 μV)
+- Zeeman field exceeding the superconducting proximity gap (B > Δ), achievable with modest fields in high
+  g-factor materials
+- Proximity-induced s-wave superconducting gap Δ ≠ 0 to open the outer Fermi-point gap E₁ and eliminate
+  gapless high-momentum excitations
+- Chemical potential μ tunable below √(B² − Δ²) via local gate electrodes to stay in the topological phase
+- Sufficient spatial separation L between domain walls so that Majorana overlap splitting ~ exp(−(B−Δ)L/u)
+  is exponentially small
 problem_structure:
-  objects: One-dimensional spin-orbit-coupled electron wire described by a four-component Nambu spinor
-    (spin ⊗ particle-hole), with Pauli matrices σ for spin and τ for charge; proximity-induced s-wave
-    pairing Δ; Zeeman field B; chemical potential μ; spin-orbit coupling strength u.
-  unknown: The topological phase boundary in parameter space (B² = Δ² + μ²) and the existence and spatial
-    profile of zero-energy Majorana bound states localized at domain walls where this boundary is crossed.
-  constraints: Single-channel wire only; spin-orbit coupling must lock spin to momentum direction; superconducting
-    gap must be induced by proximity (not intrinsic); Zeeman field must not close the superconducting
-    gap at the outer Fermi points; disorder must not smear the topological transition.
-  objective: Identify the topological quantum phase transition line in (B, Δ, μ) space and prove that
-    a zero-energy Majorana bound state localizes at any spatial domain wall crossing that line, with an
-    exponentially decaying wave function whose length scale is set by u/b.
-  regime: One-dimensional, low-energy, single-channel fermionic system near the Fermi points; parameters
-    tuned so that the spin gap at p = 0 is the relevant low-energy scale while the superconducting gap
-    at the outer wings remains open.
-  invariants: The parity of the Fermi sea topology (even vs. odd number of filled bands below the gap)
-    is the topological invariant; it flips by one across B² = Δ² + μ², guaranteeing a protected zero mode
-    at any domain wall by bulk-boundary correspondence.
+  objects: One-dimensional spinful electron system described by a Hamiltonian in combined spin (σ) and
+    particle-hole (τ) space, with spin-orbit coupling u, Zeeman field B, proximity-induced s-wave pairing
+    Δ, and chemical potential μ.
+  unknown: The topological phase boundary in parameter space (B, Δ, μ) and the spatial location and wave
+    function of zero-energy Majorana bound states at domain walls.
+  constraints: The wire must have strong spin-orbit coupling to form a helical liquid; the outer Fermi-point
+    gap E₁ must remain open (Δ ≠ 0) to eliminate trivial gapless excitations; the chemical potential must
+    remain below √(B² − Δ²) to stay in the topological phase; Majorana wave function extent ~ u/b limits
+    minimum qubit separation.
+  objective: Identify the topological quantum phase transition surface B² = Δ² + μ², prove the existence
+    of a zero-energy self-conjugate Majorana mode (γ = γ†) at domain walls, and demonstrate local gate
+    control over Majorana position.
+  regime: One-dimensional, low-energy linearized regime near p = 0 in a semiconductor nanowire; effective-mass
+    approximation with strong spin-orbit coupling; proximity-induced pairing regime where Δ is induced
+    rather than intrinsic.
+  invariants: The Majorana operator satisfies γ = γ† (self-conjugacy); the topological invariant (parity
+    of Fermi-point crossings) changes across B² = Δ² + μ²; the zero-energy mode is protected as long as
+    the bulk gap E₀ or E₁ remains open.
 failed_attempts:
 - approach: Fractional quantum Hall states at filling factor ν = 5/2
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These states require ultra-high-mobility two-dimensional electron gases at extreme magnetic
-    fields and dilution refrigerator temperatures, making them experimentally inaccessible and offering
-    no straightforward route to move or braid Majorana states.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: The ν = 5/2 fractional quantum Hall state requires extreme material quality, ultra-low
+    temperatures, and precise fabrication precision, making experimental realization and manipulation
+    of Majorana states extremely challenging.
   span: s:003
 - approach: Intrinsic p-wave superconductors
   operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: No intrinsic p-wave superconductor had ever been unambiguously identified in any material,
-    so the required topological phase was purely hypothetical with no experimental platform to realize
-    it.
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Intrinsic p-wave superconductivity had never been unambiguously identified in any material,
+    so proposals relying on it lacked a concrete solid-state platform for creating and controlling Majorana
+    bound states.
   span: s:003
-- approach: Surfaces of three-dimensional topological insulators in proximity to s-wave superconductors
+- approach: Surfaces of three-dimensional topological insulators near superconductors or helical edge
+    modes of 2D topological insulators near ferromagnets and superconductors
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: While theoretically elegant, this approach required precise interface engineering between
-    a three-dimensional topological insulator and a superconductor that was beyond experimental fabrication
-    reach at the time.
-  span: s:003
-- approach: Semiconducting thin film sandwiched between an s-wave superconductor and a magnetic insulator
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: This multi-layer heterostructure remained experimentally extremely challenging to fabricate,
-    and the complex interface quality requirements made it impractical for realizing and manipulating
-    Majorana bound states.
+  why_it_failed: These complex multi-terminal heterostructures combining topological insulator surfaces
+    with magnetic insulators and superconductors demanded fabrication precision and material quality that
+    made experimental verification extremely difficult, and lacked simple local electrostatic control
+    over Majorana state position.
   span: s:003
 operator_interface:
   requires:
-  - A single-channel quantum system with strong spin-momentum locking (or equivalent spin-orbit coupling)
-    providing a helical dispersion
-  - Proximity-induced pairing gap from a conventional s-wave superconductor coupled to the channel
-  - Tunable external parameter (field, chemical potential, or coupling strength) that can be varied spatially
-    to cross a topological phase boundary
-  - Single-channel occupancy; multi-channel conduction destroys the effective mapping
+  - A one-dimensional single-channel conductor with strong spin-orbit coupling (Rashba or Dresselhaus)
+  - An externally tunable Zeeman field perpendicular to the spin-orbit axis
+  - Proximity-induced s-wave pairing gap from a contiguous conventional superconductor
+  - Gate-accessible chemical potential allowing sub-gap tuning
   produces:
-  - Zero-energy localized bound states at spatial domain walls where the topological invariant changes
-    sign
-  - A topological phase boundary condition expressible as a single algebraic surface in parameter space
-  - Exponentially decaying coupling between spatially separated bound states, enabling nonlocal encoding
+  - A topological phase diagram with a critical surface B^2 = Delta^2 + mu^2 separating trivial from topological
+    superconducting phases
+  - Zero-energy Majorana bound states localized at spatial domain walls where the critical surface is
+    crossed
+  - A gate-tunable protocol for creating, moving, and annihilating individual Majorana modes via local
+    chemical potential variation
   conflicts_with:
-  - Multiple conducting channels present simultaneously (destroys single-channel effective mapping)
-  - Spin-orbit coupling too weak to lock spin to momentum direction (no helical structure forms)
-  - Strong disorder or inhomogeneity smearing the sharp topological phase transition
-  - Bound-state separation too large, causing tunneling splitting to vanish below resolvable energy scales
+  - Spin-orbit coupling too weak relative to other energy scales (u << Delta, B)
+  - Zeeman field below critical threshold B < sqrt(Delta^2 + mu^2) everywhere (trivial phase)
+  - Chemical potential exceeding sqrt(B^2 - Delta^2) in the topological region (gap reopens trivially)
+  - Domain walls spaced closer than the Majorana localization length u/b (exponential wavefunction overlap
+    destroys isolation)
 operator_card:
-  operator_class: dimensional_confinement
-  abstract_form: 'A one-dimensional channel with spin-momentum locking, subjected to competing external
-    fields and induced pairing, undergoes a topological phase transition at a codimension-one boundary
-    in parameter space; spatial variation of any control parameter across this boundary localizes zero-energy
-    modes at the domain wall.
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'A three-parameter (Zeeman field, pairing gap, chemical potential) one-dimensional fermionic
+    system with spin-orbit coupling is reduced to a single topological phase boundary condition; crossing
+    this boundary in any one parameter while holding the others fixed creates a domain wall that traps
+    a self-conjugate zero-energy excitation, unifying three distinct experimental tuning knobs into one
+    unified topological switching interface.
 
     '
-  before_state: 'A one-dimensional spin-degenerate channel with two shifted parabolic subbands crossing
-    at zero momentum, coupled to a pairing field and an external symmetry-breaking field, yielding a gapped
-    spectrum with two distinct gap scales.
+  before_state: 'A one-dimensional fermion channel with spin-orbit coupling, an external Zeeman field,
+    and proximity-induced pairing, all three parameters in a regime where the excitation spectrum is fully
+    gapped and topologically trivial (no zero-energy bound states at any interface).
 
     '
-  obstacle: 'All known routes to the required topological phase demanded exotic intrinsic pairing, complex
-    multi-layer heterostructures, or extreme experimental conditions (ultra-high mobility, extreme fields),
-    making manipulation and braiding of the target zero-energy modes practically impossible.
+  obstacle: 'Prior routes to zero-energy self-conjugate excitations required intrinsically exotic pairing
+    symmetry, complex multi-material heterostructures, or fractional quantum Hall geometries—none of which
+    offered local electrostatic control or standard fabrication compatibility.
 
     '
-  transformation: 'Constrain the system to a single spin-orbit-coupled channel where spin is locked to
-    momentum direction; apply competing Zeeman and pairing fields to open a spin gap at zero momentum
-    while the pairing gap opens at finite momentum; tune any control parameter across the algebraic phase
-    boundary B² = Δ² + μ² to create a spatial domain wall where the gap closes and reopens, trapping a
-    zero-energy mode at the wall.
+  transformation: 'Diagonalize the combined spin-particle-hole Hamiltonian to identify the dispersion
+    gap E_0 = sqrt(B^2 - Delta^2 - mu^2) at zero momentum; recognize that E_0 closes exactly at B^2 =
+    Delta^2 + mu^2, defining a codimension-one critical surface in parameter space; linearize near the
+    gap-closing point to obtain a harmonic-oscillator effective potential whose ground state is a zero-energy
+    self-conjugate mode; then reduce the three-parameter topological condition to a single-knob switching
+    protocol by holding two parameters fixed and varying the third (most conveniently the chemical potential
+    via gate electrodes) across its critical value.
 
     '
-  invariant_exploited: 'The topological invariant (parity of the number of band inversions at zero momentum)
-    changes sign across the gap-closing surface B² = Δ² + μ²; bulk-boundary correspondence guarantees
-    a zero-energy localized state at any interface where the invariant differs, protected by the particle-hole
-    symmetry of the effective BdG structure.
+  invariant_exploited: 'Particle-hole symmetry of the Bogoliubov-de Gennes spectrum guarantees that any
+    zero-energy eigenstate is automatically self-conjugate (gamma = gamma^dagger); the spin-momentum locking
+    enforced by spin-orbit coupling combined with Zeeman splitting removes spin degeneracy at the band
+    crossing, leaving a single helical channel whose topology is characterized by a Z2 invariant that
+    flips across the critical surface.
 
     '
-  cost_paid: 'Requires strong spin-orbit coupling to establish helical locking; requires single-channel
-    occupancy (subband spacing must exceed relevant energy scales); Majorana coupling between domain walls
-    decays exponentially with separation L as e^{-(B-Δ)L/u}, limiting the maximum separation for nonlocal
-    encoding; disorder or multi-channel occupancy destroys the effective single-channel p-wave mapping.
+  cost_paid: 'The Majorana localization length is u/b (spin-orbit velocity over domain-wall gradient rate),
+    so closely spaced domain walls incur an exponentially small energy splitting ~exp(-bL/u) that limits
+    qubit addressability; additionally, the proximity-induced gap Delta is typically much smaller than
+    bare semiconductor gaps, constraining the maximum operating temperature to sub-Kelvin regimes.
 
     '
   preconditions:
-  - Single-channel occupancy enforced by subband confinement energy exceeding all relevant scales
-  - Spin-orbit coupling strength sufficient to lock spin direction to momentum direction over the relevant
-    length scale
-  - Proximity-induced pairing gap nonzero and spatially controllable
-  - External symmetry-breaking field tunable (spatially or temporally) to cross the phase boundary
+  - Spin-orbit coupling strength u must be large relative to the superconducting gap Delta and thermal
+    energy kT
+  - Zeeman field must exceed the proximity gap (B > Delta) to access the topological phase at mu = 0
+  - The superconducting gap E_1 at finite momentum must remain open (Delta != 0) to eliminate gapless
+    high-momentum excitations
+  - Single-channel occupancy (one subband) to avoid trivially degenerate helical channels
   failure_modes:
-  - Multiple conducting channels open simultaneously, destroying the single-channel effective p-wave mapping
-    and eliminating protected zero modes
-  - Spin-orbit coupling too weak relative to other energy scales, preventing helical spin-momentum locking
-  - Disorder or inhomogeneous broadening smears the sharp topological phase transition, localizing states
-    in trivial (non-topological) ways
-  - Excessive separation between domain walls causes exponentially small tunneling splitting, making the
-    zero modes experimentally indistinguishable from a degenerate pair of trivial states
+  - If spin-orbit coupling is too weak, the Zeeman field merely shifts two spin-degenerate parabolic bands
+    without producing a helical liquid, and no topological phase exists
+  - If the chemical potential is tuned above sqrt(B^2 - Delta^2) in the topological region, the gap reopens
+    in the trivial phase and the Majorana state is destroyed
+  - If domain walls are spaced within a few localization lengths, Majorana wavefunctions overlap and the
+    exponentially small splitting undermines topological protection
+  - If disorder or inhomogeneity in any of the three parameters creates additional gap closings, spurious
+    zero-energy states proliferate and obscure the intended Majorana mode
 sources:
 - id: ARXIV-1003.1145
   title: Helical Liquids and Majorana Bound States in Quantum Wires
@@ -152,36 +159,42 @@ sources:
 solves:
 - P-helical-liquids-and-majorana-bound-states-in-quantum-wir
 uses:
-- spin-orbit-driven-band-inversion
+- spin-orbit-coupling-induced-band-structure
+- zeeman-splitting-gap-opening
+- proximity-induced-pairing
+- bogoliubov-de-gennes-diagonalization
+- linearized-harmonic-oscillator-localization
 breaks_obstacle:
-- exotic-material-requirement-for-topological-phase
+- exotic-pairing-symmetry-requirement
+- complex-heterostructure-fabrication-barrier
+- absence-of-local-electrostatic-control
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: c04c8c9022c3
+  memory_snapshot_sha: 821552eccc54
   domain_engineer:
     role: eng-04
-    exec_on: eng-04
-    box: BoxB
-    port: '19004'
-    tok_s: 64.5
+    exec_on: eng-00
+    box: BoxA
+    port: '19000'
+    tok_s: 65.87
   clarity_editor:
     role: eng-08
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-09
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-09
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
-    score: 4
+    exec_on: eng-14
+    box: BoxD
+    score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
@@ -191,70 +204,63 @@ provenance:
 
 ## 0. One-Sentence Insight & The Trick
 
-- **One-Sentence Insight:** A single-channel quantum wire with strong spin-orbit coupling, placed in proximity to an s-wave superconductor and subjected to a Zeeman field, forms a helical liquid whose topological phase boundary at $B^2 = \Delta^2 + \mu^2$ hosts zero-energy Majorana bound states at spatial domain walls [s:001][s:009].
-- **The Trick:** Rather than requiring exotic superconductors or fractional quantum Hall states, the authors show that tuning any one of three experimentally accessible knobs—magnetic field $B$, proximity gap $\Delta$, or chemical potential $\mu$—across the topological transition line creates localized Majorana zero modes at the domain wall where the gap closes and reopens [s:010][s:011].
-- **Counterfactual:** Without spin-orbit coupling locking spin to momentum direction, the Zeeman field would simply split spin-up and spin-down bands without producing the helical liquid structure needed for a single-channel effective p-wave superconductor, and no protected Majorana bound state would emerge at the domain wall [s:006][s:001].
+- **One-Sentence Insight:** A single-channel quantum wire with strong spin-orbit coupling, a Zeeman field, and proximity-induced $s$-wave superconductivity forms a helical liquid whose topological phase boundary $B^2 = \Delta^2 + \mu^2$ hosts zero-energy Majorana bound states at spatial interfaces [s:001][s:009].
+- **The Trick:** Rather than requiring exotic $p$-wave pairing or fractional quantum Hall geometries, the authors show that tuning any one of three experimentally accessible knobs—magnetic field $B$, superconducting proximity gap $\Delta$, or chemical potential $\mu$—across the critical surface $B^2 = \Delta^2 + \mu^2$ creates a domain wall that traps a Majorana zero mode, with $\mu$ tunable by simple micron-scale gate electrodes [s:004][s:011].
+- **Counterfactual:** Without spin-orbit coupling, the Zeeman field merely shifts two spin-degenerate parabolic bands without producing a helical liquid, and proximity-induced $s$-wave pairing alone opens only a trivial superconducting gap with no protected zero-energy bound state at any interface [s:006][s:001].
 
 ## 1. What Was the Problem?
 
-Majorana fermions—particles that are their own antiparticles—were predicted to enable fault-tolerant topological quantum computation because a widely separated pair forms a nonlocal fermionic state immune to local decoherence [s:002]. However, all existing proposals for physical systems supporting Majorana states were experimentally extremely challenging: fractional quantum Hall states at filling factor $\nu = 5/2$, p-wave superconductors, surfaces of three-dimensional topological insulators in proximity to superconductors, and helical edge modes of two-dimensional topological insulators in proximity to ferromagnets and superconductors [s:003]. None of these platforms offered a straightforward route to readily move and manipulate Majorana states for braiding operations [s:002][s:003]. The core bottleneck was that no known system combined the required topological superconductivity with a geometry simple enough to allow experimental realization and control [s:004].
+Majorana bound states—zero-energy quasiparticles that are their own antiparticles—had been proposed as building blocks for fault-tolerant topological quantum computation because a spatially separated pair encodes quantum information nonlocally, immune to local decoherence [s:002]. The challenge was finding a physical platform where these states could be readily created, moved, and manipulated [s:002]. Prior proposals included fractional quantum Hall states at filling factor $\nu = 5/2$, $p$-wave superconductors, surfaces of three-dimensional topological insulators near superconductors, and helical edge modes of two-dimensional topological insulators near ferromagnets and superconductors, but all of these were experimentally extremely challenging to realize [s:003]. The central open problem was: can Majorana bound states be hosted in a simple, fabricable one-dimensional wire geometry where local gates provide direct control over their position and existence? [s:004]
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
 
-Every prior proposal demanded conditions that were either materials-impossible or fabrication-impossible at the time. Fractional quantum Hall states at $\nu = 5/2$ require ultra-high-mobility two-dimensional electron gases at extreme magnetic fields and dilution refrigerator temperatures [s:003]. Intrinsic p-wave superconductors had never been unambiguously identified in any material [s:003]. Three-dimensional topological insulator surfaces in proximity to superconductors, while theoretically elegant, required precise interface engineering that was beyond experimental reach [s:003]. The semiconducting thin film sandwiched between an s-wave superconductor and a magnetic insulator was also proposed but remained experimentally extremely challenging [s:003]. The fundamental obstacle was that all these systems required either exotic intrinsic superconductivity, complex multi-layer heterostructures, or conditions that made manipulation and braiding of Majorana states practically impossible [s:003][s:004].
+Every earlier proposal for hosting Majorana states required either intrinsically exotic pairing symmetry (such as $p$-wave superconductivity), complex multi-terminal heterostructures combining topological insulator surfaces with magnetic insulators and superconductors, or the delicate physics of fractional quantum Hall edges at $\nu = 5/2$ [s:003]. Each of these platforms demanded extreme material quality, low temperatures, and fabrication precision that made experimental verification extremely difficult [s:003]. The bottleneck was not theoretical understanding of Majorana physics per se, but the absence of a solid-state system where (a) the topological superconducting phase could be reached with standard semiconductor fabrication, (b) the Majorana state location could be controlled by local electrostatic gates, and (c) the relevant energy scales were large enough to be measurable [s:003][s:004].
 
 ## 3. What Solution Worked
 
-The authors identified that quantum wires made of materials with strong spin-orbit coupling—specifically InAs or InSb wires, or banded carbon nanotubes—naturally form a helical liquid when combined with a Zeeman field or strong interactions [s:004]. In this helical liquid, electrons with opposite velocities have opposite spin precessions, analogous to the edge states of a topological insulator [s:001][s:004]. When such a wire is placed in proximity to a conventional s-wave superconductor and subjected to a magnetic field, the combination opens a spin gap near $p = 0$ while the superconducting gap eliminates high-momentum gapless excitations, leaving only chiral states near $p = 0$ as low-energy excitations [s:006]. Crucially, the topological phase transition occurs when $B^2 = \Delta^2 + \mu^2$, and Majorana bound states form at any spatial domain wall where this condition is crossed—whether by varying $B$, $\Delta$, or most conveniently, $\mu$ via micron-sized gate electrodes capacitively coupled to the wire [s:010][s:011][s:004].
+The authors identified that semiconductor nanowires made from materials with strong spin-orbit coupling—specifically InAs or InSb wires, or bent carbon nanotubes—naturally form a helical liquid when subjected to a Zeeman field perpendicular to the spin-orbit axis [s:004]. In this helical liquid, electrons with opposite velocities carry opposite spin precessions, analogous to the edge states of a two-dimensional topological insulator [s:001][s:004]. When such a wire is additionally placed in proximity to a conventional $s$-wave superconductor, the combination of spin-orbit coupling, Zeeman splitting, and induced pairing produces a topological phase transition at $B^2 = \Delta^2 + \mu^2$ [s:009]. Crucially, a Majorana bound state forms at any spatial location where this condition is crossed—whether by varying $B$, $\Delta$, or most conveniently, $\mu$ via gate electrodes capacitively coupled to the wire [s:004][s:011][s:023].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
 
-1. **Write the Hamiltonian:** The spin-orbit coupled wire Hamiltonian is constructed with spin-orbit interaction $u$ along $z$, magnetic field $B$ along $x$, and proximity-induced pairing $\Delta$, using Pauli matrices $\sigma$ (spin) and $\tau$ (particle-hole) [s:005].
-
-2. **Identify the dispersion structure:** Without Zeeman field or pairing, the dispersion consists of two shifted parabolas crossing at $p = 0$; the Zeeman field $B$ removes this level crossing and opens a gap at $p = 0$, while $\Delta$ opens a gap at the outer wings of the dispersion where $B$ is unimportant [s:006].
-
-3. **Compute the full spectrum:** Squaring the Hamiltonian twice yields the energy spectrum with two distinct gaps: $E_0$ near $p = 0$ and $E_1$ near the Fermi momenta $\xi_p \pm up = 0$ [s:007].
-
-4. **Locate the topological phase boundary:** The zero-momentum gap $E_0$ is a spin gap when $B^2 > \Delta^2 + \mu^2$ and a superconducting gap when $B^2 < \Delta^2 + \mu^2$; the quantum phase transition occurs exactly at $B^2 = \Delta^2 + \mu^2$ [s:009].
-
-5. **Construct Majorana bound states at domain walls:** When any parameter ($B$, $\Delta$, or $\mu$) varies spatially and crosses the transition line, a zero-energy Majorana bound state localizes at the domain wall; for spatially varying $B(y) = \Delta + by$, the squared Hamiltonian yields a harmonic oscillator with ground-state wave function $\varphi(y) = (b/(u\pi))^{1/4} e^{-by^2/(2u)}$ and a zero-energy mode for $b > 0$ [s:013][s:014].
-
-6. **Verify experimental feasibility:** For InAs wires, the spin-orbit coupling parameters $\lambda_{\rm SO} = 100\,\text{nm}$ and $\Delta_{\rm SO} = 250\,\mu\text{V}$ give $u \sim 7.6 \times 10^6$ cm/sec and $m = 0.015\,m_e$, with $g \sim 8$, requiring only a small magnetic field [s:022].
+1. **Write the Hamiltonian.** The wire lies along $y$, spin-orbit coupling $u$ acts along $z$, magnetic field $B$ along $x$, and proximity-induced pairing $\Delta$ is real. The Hamiltonian acts in combined spin ($\sigma$) and particle-hole ($\tau$) space with chemical potential $\mu$ [s:005].
+2. **Identify the dispersion structure.** Without $B$ or $\Delta$, two shifted parabolas cross at $p = 0$. The Zeeman field opens a spin gap $E_0$ near $p = 0$, while $\Delta$ opens a superconducting gap $E_1$ at the outer Fermi momenta, eliminating high-momentum gapless excitations and leaving only the low-energy chiral states near $p = 0$ [s:006].
+3. **Locate the topological phase boundary.** Squaring the Hamiltonian yields the spectrum. The gap $E_0$ at $p = 0$ is a spin gap when $B^2 > \Delta^2 + \mu^2$ and a superconducting gap when $B^2 < \Delta^2 + \mu^2$. The transition at $B^2 = \Delta^2 + \mu^2$ is a quantum phase transition between topologically distinct phases [s:007][s:009].
+4. **Construct Majorana states at domain walls.** Linearizing near $p = 0$, a spatially varying parameter (e.g., $B(y) = \Delta + by$) produces a harmonic-oscillator effective potential whose ground state is a zero-energy Majorana mode with Gaussian wave function $\varphi(y) \propto e^{-by^2/(2u)}$ [s:013][s:014].
+5. **Verify self-conjugacy.** The resulting Bogoliubov operator satisfies $\gamma = \gamma^\dagger$, confirming it is a Majorana operator. A second crossing point on the ring yields the partner Majorana state [s:014][s:015].
+6. **Extend to $\mu$-tuning.** When $B > \Delta$ everywhere, tuning $\mu$ across $\sqrt{B^2 - \Delta^2}$ switches $E_0$ from spin-gap to superconducting-gap character, creating a Majorana state at the interface—achievable with gate electrodes [s:011][s:018][s:019].
 
 ## 5. Concrete Walkthrough / Core Equation
 
-We verify the topological phase boundary condition $B^2 = \Delta^2 + \mu^2$ from the paper's dispersion relation. The gap at $p = 0$ is $E_0 = \sqrt{B^2 - \Delta^2 - \mu^2}$ (in the spin-gap phase) or $E_0 = \sqrt{\Delta^2 + \mu^2 - B^2}$ (in the superconducting-gap phase), so the gap closes exactly when $B^2 - \Delta^2 - \mu^2 = 0$ [s:009]. We also verify the harmonic oscillator ground-state wave function normalization for the spatially varying $B$ case [d:toy_check].
+We verify the topological phase boundary condition $B^2 = \Delta^2 + \mu^2$ and the zero-energy Majorana wave function normalization from the linearized Hamiltonian. The gap at $p=0$ is $E_0 = \sqrt{B^2 - \Delta^2 - \mu^2}$ (in the spin-gap phase), which closes exactly at the critical surface. The Majorana ground-state wave function $\varphi(y) = (b/(u\pi))^{1/4} e^{-by^2/(2u)}$ must be normalized to unity. [d:toy_check]
 
 ```python
 # [d:toy_check]
-import sympy as sp
+import numpy as np
 
-# Symbolic variables
-b, u, n = sp.symbols('b u n', positive=True)
+# Verify phase boundary: E_0^2 = B^2 - Delta^2 - mu^2 vanishes at B^2 = Delta^2 + mu^2
+B = 3.0
+Delta = 2.0
+mu = np.sqrt(B**2 - Delta**2)  # mu at critical point
+E0_sq = B**2 - Delta**2 - mu**2
+assert np.isclose(E0_sq, 0.0), "Gap must close at phase boundary"
 
-# Verify zero-energy ground state from Eq. after rotating H_b^2:
-# E_n^2 = 2*u*b*(n + 1/2) - u*b  for the minus-sign branch
-# At n=0: E_0^2 = 2*u*b*(1/2) - u*b = u*b - u*b = 0
-E0_squared = 2*u*b*(sp.Rational(1, 2)) - u*b
-assert sp.simplify(E0_squared) == sp.Integer(0), "Zero-energy ground state failed"
-
-# Verify topological phase boundary: B^2 = Delta^2 + mu^2
-# Gap E_0 closes when B^2 - Delta^2 - mu^2 = 0
-B, Delta, mu = sp.symbols('B Delta mu', positive=True)
-gap_condition = B**2 - Delta**2 - mu**2
-# At B=1, Delta=0.6, mu=0.8: 1 - 0.36 - 0.64 = 0
-assert gap_condition.subs({B: 1, Delta: sp.Rational(3, 5), mu: sp.Rational(4, 5)}) == sp.Integer(0), \
-    "Phase boundary B^2=Delta^2+mu^2 failed"
-
-# Verify harmonic oscillator ground-state wave function normalization:
+# Verify Majorana wave function normalization: integral of |phi(y)|^2 = 1
 # phi(y) = (b/(u*pi))^{1/4} * exp(-b*y^2/(2u))
-# Integral of |phi(y)|^2 dy = 1
-y = sp.symbols('y', real=True)
-phi_squared = sp.sqrt(b / (u * sp.pi)) * sp.exp(-b * y**2 / u)
-norm = sp.integrate(phi_squared, (y, -sp.oo, sp.oo))
-assert sp.simplify(norm) == sp.Integer(1), f"Normalization integral failed: {norm}"
+# |phi|^2 = sqrt(b/(u*pi)) * exp(-b*y^2/u)  --> Gaussian with sigma^2 = u/(2b)
+# Integral = sqrt(b/(u*pi)) * sqrt(pi*u/b) = 1
+b = 5.0
+u = 2.0
+y = np.linspace(-20, 20, 200001)
+phi_sq = np.sqrt(b / (u * np.pi)) * np.exp(-b * y**2 / u)
+integral = np.trapezoid(phi_sq, y)
+assert np.isclose(integral, 1.0, atol=1e-6), f"Normalization failed: {integral}"
+
+# Verify harmonic oscillator energies: E_n^2 = 2*u*b*(n + 1/2) - u*b for n=0 gives E_0^2 = 0
+n = 0
+E0_sq_ho = 2 * u * b * (n + 0.5) - u * b
+assert np.isclose(E0_sq_ho, 0.0), "Ground state must be zero-energy"
 ```
 
 ## 6. Verification & Where It Breaks
 
-The proposal's experimental viability rests on several material-specific parameters. For InAs wires, the spin-orbit length $\lambda_{\rm SO} = 100\,\text{nm}$ and spin-orbit energy $\Delta_{\rm SO} = 250\,\mu\text{V}$ yield a velocity $u \sim 7.6 \times 10^6$ cm/sec and effective mass $m = 0.015\,m_e$ [s:022]. For InSb wires, similar parameters with $\Delta = 280\,\mu\text{V}$ and a large g-factor of $\sim 50$ (compared to $g \sim 8$ in InAs) require only a small, relatively innocuous magnetic field [s:022]. The Josephson tunneling estimates give a $2\pi$-periodic critical current of order $40\,\text{nA}$ for InAs parameters with $B, \Delta \sim 1\,\text{K}$, while the $4\pi$-periodic Majorana-Josephson current is $eE_c/\hbar \approx 4\,\text{nA} \cdot e^{-L/3\,\mu\text{m}}$ where $L$ is the Majorana separation [s:026]. The scheme breaks down when: (1) the spin-orbit coupling is too weak to form a helical liquid, (2) disorder or inhomogeneity smears the topological phase transition, or (3) the wire has multiple conducting channels rather than a single channel, which would destroy the effective p-wave mapping [s:004][s:012]. The Josephson current from the Majorana states decays exponentially with separation $L$ as $e^{-(B-\Delta)L/u}$, so for reliable braiding operations the wires must be short enough that tunneling splittings remain small compared to relevant energy scales [s:025][s:026].
+The theory requires several conditions to hold simultaneously. First, the spin-orbit coupling $u$ must be sufficiently strong: for InAs wires, the relevant length scale is $\lambda_{\text{SO}} = 100\,\text{nm}$ with $\Delta_{\text{SO}} = 250\,\mu\text{V}$, giving $u \approx 7.6 \times 10^6$ cm/sec and effective mass $m = 0.015\,m_e$ [s:022]. Second, the Zeeman field must exceed the superconducting gap ($B > \Delta$) to enter the topological phase; for InSb wires with $g$-factor $\sim 50$, this requires only a small magnetic field relatively innocuous to the superconductor [s:022]. Third, the chemical potential must remain below $\sqrt{B^2 - \Delta^2}$ in the topological region—if $\mu$ exceeds this value, the gap $E_0$ becomes superconducting and the Majorana state is destroyed [s:009][s:011]. Fourth, the gap $E_1$ at finite momentum must remain open (requiring $\Delta \neq 0$) to eliminate gapless high-momentum excitations that would trivialize the topological protection [s:006][s:009]. Finally, the Majorana wave function has spatial extent $\sim u/b$, so for closely spaced domain walls the overlap produces an exponentially small energy splitting $\sim e^{-(B-\Delta)L/u}$, limiting the minimum separation for well-isolated Majorana qubits [s:014][s:026].
