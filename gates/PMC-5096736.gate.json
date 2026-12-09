@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5096736",
+  "md_path": "streams/computer-science/solved/2016-mclust-5-clustering-classification-and-density-estimation-using-gaus-pmc-5096736.md",
+  "md_sha256": "430d500a77769dcaa349a35a0788478d69da044bbf128f8466e76fae872f3c22",
+  "source_sha256": "80b769e7a81a4a237a2a57ac937b5d069d6fb986b75f1c301a3e7eaadc2e65a2",
+  "canonical_title": "mclust 5: Clustering, Classification and Density Estimation Using Gaussian Finite Mixture Models",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:43:36.336013+00:00"
+}
