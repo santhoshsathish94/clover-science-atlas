@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3088644",
+  "md_path": "streams/biology-genetics/solved/2011-during-autophagy-mitochondria-elongate-are-spared-from-degradation-a-pmc-3088644.md",
+  "md_sha256": "5fda7cdb181c569df6da1ea69c5eaab6b5870ddf371984a04dbed08d66617a11",
+  "source_sha256": "d773eea6d8db1c093f8942f4e67b068e99c8cdc477c543748a853501cb82422f",
+  "canonical_title": "During autophagy mitochondria elongate, are spared from degradation and sustain cell viability",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:44.814049+00:00"
+}
