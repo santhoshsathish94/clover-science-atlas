@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1411.3966",
+  "md_path": "streams/materials/solved/2015-multiwavelength-achromatic-metasurfaces-by-dispersive-phase-compensa-arxiv-1411.3966.md",
+  "md_sha256": "66a31c0796a90565fadeacee4650d0da64de1d355544d39a7c918faa0eb15e3e",
+  "source_sha256": "5fa6649d31b9695728cfa69f270118430645d6c941bd146814d3902d2eb75a6c",
+  "canonical_title": "Multiwavelength achromatic metasurfaces by dispersive phase compensation",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:26:32.425915+00:00"
+}
