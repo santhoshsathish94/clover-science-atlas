@@ -5,8 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:42 UTC] `W3144689495` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale cost-estimation synthesis using the InvaCost database to quantify and model the economic costs of biological inva
-- [2026-12-09 02:44 UTC] `PMC-3290560` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:45 UTC] `PMC-3562447` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper reports large-scale observational correlations between tree species richness and multiple ecosystem services (biomass, soil carbon
 - [2026-12-09 02:45 UTC] `W2158662288` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:48 UTC] `PMC-5437046` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
@@ -19,3 +17,5 @@
 - [2026-12-09 02:51 UTC] `PMC-3382057` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents an ecological regression analysis linking county-level PM2.5 reductions to life expectancy changes across 51 U.S. metro a
 - [2026-12-09 02:53 UTC] `PMC-518999` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:53 UTC] `W2052504895` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a large-scale correlation and synthesis of tectonic units across the Alpine-Carpathian-Dinaridic orogenic system. Span s:001 ex
+- [2026-12-09 02:53 UTC] `PMC-6693909` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive survey/cohort study: it samples snow across multiple sites (Arctic, Alps, European cities), characterizes micropl
+- [2026-12-09 02:53 UTC] `PMC-8092386` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper combines existing global datasets (historical human population reconstructions, land-use maps, biodiversity records) to produce a

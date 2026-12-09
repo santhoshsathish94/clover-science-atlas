@@ -5,10 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:46 UTC] `ARXIV-1702.00832` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
-- [2026-12-09 02:46 UTC] `ARXIV-2103.00710` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("In this survey, we explore the domain of Personalized FL"). Spans s:001–s:008 provide author affiliations
-- [2026-12-09 02:46 UTC] `ARXIV-1712.07107` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/review: s:002 states "we review recent findings on adversarial examples… summarize the methods… propose a t
-- [2026-12-09 02:46 UTC] `ARXIV-2007.15779` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:50 UTC] `W4321455981` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:50 UTC] `PMC-5820737` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:51 UTC] `W3030364939` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a continual learning survey" (s:001). Its stated contributions are (1) a taxonomy and extensive o
@@ -19,3 +15,7 @@
 - [2026-12-09 02:53 UTC] `ARXIV-1708.05866` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("A Brief Survey of Deep Reinforcement Learning").
 It reviews and synthesises existing DRL methods (DQN, TR
 - [2026-12-09 02:53 UTC] `W2936503027` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("The purpose of this study is to examine existing deep learning techniques for addressing class imbalanced
+- [2026-12-09 02:53 UTC] `ARXIV-1710.05381` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a systematic empirical comparison (benchmark study) of existing class-imbalance methods (oversampling, undersampling, two-phase
+- [2026-12-09 02:53 UTC] `ARXIV-2401.03428` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey ("This paper surveys current research to provide an in-depth overview of LLM-based intelligent agents", s:0
+- [2026-12-09 02:54 UTC] `PMC-10382961` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper systematically documents a bias in GPT detectors against non-native English writers through empirical evaluation (TOEFL essays vs.
+- [2026-12-09 02:54 UTC] `PMC-10869356` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
