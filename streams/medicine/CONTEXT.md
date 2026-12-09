@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:03 UTC] `PMC-7352706` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional descriptive survey reporting self-reported changes in physical activity and eating behaviour during home conf
 - [2026-12-09 02:03 UTC] `PMC-3128492` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:04 UTC] `PMC-7944975` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale observational effectiveness evaluation of an already-known vaccine (BNT162b2) in a real-world setting. It does no
 - [2026-12-09 02:04 UTC] `PMC-6762027` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:13 UTC] `PMC-7658227` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:15 UTC] `PMC-2859951` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:15 UTC] `PMC-4348009` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
+- [2026-12-09 02:16 UTC] `PMC-4752392` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)

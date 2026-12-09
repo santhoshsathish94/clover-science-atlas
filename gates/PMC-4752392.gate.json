@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4752392",
+  "md_path": "streams/medicine/solved/2016-schizophrenia-risk-from-complex-variation-of-complement-component-4-pmc-4752392.md",
+  "md_sha256": "2a8aa19e55de03be7b58e85e4280205a6640cdd9f16d6931eeed907d9efb0056",
+  "source_sha256": "00bb8d2c5993deffab8ad70a398b3e54202a74e95f4fa4b0bc07b2757b4a8845",
+  "canonical_title": "Schizophrenia risk from complex variation of complement component 4",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:16:04.547908+00:00"
+}
