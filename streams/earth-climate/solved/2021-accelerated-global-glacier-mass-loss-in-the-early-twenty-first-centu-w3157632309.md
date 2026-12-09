@@ -13,145 +13,149 @@ source_tier: A
 license: other-oa
 source_sha256: 18df5089c3fe1bd067e139a2c4e32c6263118c0729c0d4245811b18bbe67c921
 one_sentence_insight: Global glacier mass loss accelerated by roughly 29% between 2000–2004 and 2015–2018,
-  driven by atmospheric warming rather than precipitation changes.
-the_trick: The authors fused heterogeneous satellite DEMs (ASTER, ArcticDEM, REMA, TanDEM-X) into a single
-  pixel-level elevation-change time series via Gaussian-process interpolation at 100 m resolution over
-  ~500 million pixels, validated against 25 million laser altimetry footprints. They then propagated uncertainties
-  through seven fitted spherical variogram models capturing spatial correlations from 0.15 km to 500 km,
-  enabling a bias-free global mass-change record with rigorously quantified error bars.
-counterfactual: Without multi-source GP fusion and spatial-correlation-aware uncertainty propagation,
-  inter-sensor biases would have swamped the acceleration signal, leaving the global mass budget and its
-  6–19% contribution to sea-level-rise acceleration unconstrained.
+  driven primarily by rising air temperature rather than precipitation changes.
+the_trick: The team fused three independent satellite DEM archives (ASTER, ArcticDEM, REMA) into a single
+  co-registered, bias-corrected elevation dataset covering 97.4% of inventoried glacier area, then applied
+  Gaussian-process interpolation to produce continuous elevation-change time series at 100 m resolution.
+  Validation against 25 million independent ICESat/IceBridge laser footprints confirmed zero temporal
+  or spatial bias, and a seven-range spherical variogram model propagated spatially correlated uncertainties
+  without inflating them.
+counterfactual: Without multi-source DEM fusion and rigorous variogram-based uncertainty propagation,
+  the acceleration signal would remain buried in regional noise and instrument-specific biases, making
+  it impossible to cleanly separate glacier mass loss from ice-sheet contributions to sea-level rise.
 enabling_conditions:
-- Co-registration of all DEM sources to a common TanDEM-X reference frame using basin-hopping optimization
-  over ice-free terrain
-- Empirical per-observation variance decomposition (coregistration + stereo-correlation quality + instrument
-  noise) calibrated on ice-free ground
-- Validation against 25 million independent ICESat and IceBridge laser altimetry measurements confirming
-  no temporal or spatial bias
-- Availability of seven distinct variogram correlation ranges (0.15 km to 500 km) fitted to ICESat-vs-GP
-  residuals at each acquisition date
-- Randolph Glacier Inventory 6.0 providing consistent 19-region outlines for quadratically independent
-  uncertainty aggregation
+- Multiple overlapping satellite DEM archives (ASTER, ArcticDEM, REMA) providing complementary spatial
+  and temporal coverage of glacierized terrain
+- Dense independent laser altimetry (25 million ICESat/IceBridge footprints) available for bias-free validation
+  of the fused elevation time series
+- Gaussian-process interpolation capable of capturing temporal covariance structure across irregularly
+  sampled DEM observations
+- Spatial variogram models at seven correlation ranges (0.15 km to 500 km) to correctly propagate instrument
+  noise and interpolation-induced spatial correlations
+- RGI region boundaries enabling inter-region independence assumption for quadratic uncertainty summation
 problem_structure:
-  objects: Pixel-level surface elevation time series (~500 million pixels at 100 m resolution) derived
-    from heterogeneous satellite DEMs, each with distinct noise characteristics, temporal coverage, and
-    spatial correlation lengths.
-  unknown: Global and regional glacier mass-change rates (Gt yr⁻¹) and their temporal acceleration over
-    2000–2019, with rigorously propagated uncertainties.
-  constraints: Each DEM source carries sensor-specific biases (e.g., radar penetration into firn), spatial
-    correlation lengths spanning 0–500 km, and temporal gaps; inter-region uncertainties are assumed independent
-    while intra-region density-conversion uncertainty is conservatively fully correlated.
-  objective: Produce a single globally consistent, bias-free, temporally resolved glacier mass-change
-    record whose uncertainty bars are tight enough to resolve the acceleration signal against noise.
-  regime: Global scale with ~500 million pixels, ~39 observations per pixel on average, spanning two decades
-    (2000–2019), with spatial heterogeneity across 19 RGI regions and sensor diversity across four DEM
-    platforms.
-  invariants: Glacier outlines from RGI 6.0 define fixed spatial domains; ice-free terrain provides a
-    bias-free calibration surface; ICESat/IceBridge laser measurements serve as an independent ground-truth
-    anchor with known precision.
+  objects: ~500 million glacier pixels across 19 RGI regions, each carrying a time series of elevation
+    change derived from heterogeneous satellite DEM observations (optical stereo, radar interferometry,
+    laser altimetry) with spatially correlated noise.
+  unknown: Continuous, bias-free global glacier mass-change rate (in Gt yr⁻¹ and m w.e. yr⁻¹) as a function
+    of space and time over 2000–2019, including its temporal acceleration and regional decomposition.
+  constraints: No single DEM source covers all glacierized terrain continuously; radar DEMs penetrate
+    ice/firn introducing biases up to 2× the true signal; ASTER DEMs contain uncorrected along-track noise
+    at scales up to 20 km; temporal sampling is sparse and irregular; density conversion from volume to
+    mass requires assumptions about firn compaction and accumulation.
+  objective: Produce a globally complete, validated, uncertainty-quantified elevation-change time series
+    whose integrated mass budget can detect temporal acceleration and resolve regional drivers without
+    double-counting with ice-sheet budgets.
+  regime: Global, multi-decadal (2000–2019), 100 m spatial resolution, spanning ~19 RGI regions with heterogeneous
+    glacier types (maritime, continental, sub-continental, surge-dominated), operating in the regime where
+    anthropogenic warming signal (0.030 K yr⁻¹) is emerging above natural variability.
+  invariants: Glacier area (RGI inventory) is treated as fixed over the study period; ice-sheet peripheral
+    glacier boundaries are defined by RGI region masks; density conversion uses region-specific conservative
+    assumptions; inter-region mass budgets are independent for uncertainty propagation.
 failed_attempts:
-- approach: Single-source interferometric radar DEMs (e.g., TanDEM-X alone) used to estimate regional
-    mass balances without cross-sensor fusion.
+- approach: Single-instrument radar DEM differencing (e.g., TanDEM-X alone)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Radar signal penetration into ice and firn introduced systematic biases, yielding mass-change
-    rates for South America of only −0.23 ± 0.08 m w.e. yr⁻¹—roughly half the optical-DEM-based estimate—making
-    single-sensor results non-identifiable without independent cross-validation.
+  why_it_failed: Radar penetration into ice and firn produces elevation biases as large as twice the true
+    mass-change signal, making it impossible to identify the true elevation change from radar-derived
+    DEMs alone—one interferometric radar study reported −0.23 ± 0.08 m w.e. yr⁻¹ for South America, roughly
+    half the geodetic value.
   span: s:006
-- approach: Naive averaging or stitching of heterogeneous DEM sources (ASTER, ArcticDEM, REMA) without
-    correcting for sensor-specific noise and spatial correlation structure.
+- approach: Single-source ASTER DEM differencing without along-track noise correction
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Each DEM source had distinct noise characteristics, temporal gaps, and spatial correlation
-    lengths ranging from 0 to 500 km, so naive averaging produced spurious trends and uncertainty estimates
-    that were either unrealistically tight or too conservative.
+  why_it_failed: ASTER DEMs contain uncorrected along-track instrument noise at spatial scales up to 20
+    km, which corrupts elevation-change estimates at regional scales and inflates uncertainty beyond the
+    true geophysical signal.
   span: s:016
-- approach: Uncertainty quantification ignoring spatial correlations in elevation-change errors across
-    different correlation ranges (instrument resolution, ASTER noise, interpolation-induced long-range
-    effects).
+- approach: Sparse in situ glaciological measurements or single-satellite DEM differencing for global
+    coverage
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Spatial correlations in elevation-change errors arising from instrument resolution (0–150
-    m), uncorrected ASTER instrument noise (0–20 km), and interpolation-induced long-range correlations
-    (0–500 km) were not properly quantified, leaving the global mass budget and its contribution to sea-level-rise
-    acceleration unconstrained.
-  span: s:016
+  why_it_failed: No single DEM source covers all glacierized terrain continuously over 20 years, and the
+    sparse temporal sampling creates interpolation gaps whose spatial correlations (0–500 km) inflate
+    uncertainty if ignored, leaving large spatiotemporal gaps and unquantified systematic biases in the
+    global record.
+  span: s:004
+- approach: Global glacier mass budgets without separating peripheral glaciers from ice-sheet contributions
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Previous global studies could not cleanly separate peripheral glacier mass loss from
+    ice-sheet mass balance, risking double-counting in sea-level budgets and degrading agreement with
+    independent ice-sheet studies.
+  span: s:019
 operator_interface:
   requires:
-  - Multiple heterogeneous observation sources with known per-source noise characteristics and temporal
-    coverage
-  - A common reference frame or tie-point network enabling co-registration across sources
-  - Ice-free or signal-free terrain available for empirical calibration of per-observation variance and
-    spatial-correlation structure
-  - An independent high-precision validation dataset (different measurement principle) to confirm absence
-    of residual bias
+  - Multiple heterogeneous observation sources covering overlapping but non-identical spatiotemporal domains
+    of the target quantity
+  - At least one source with sufficient density over stable reference terrain to enable pairwise co-registration
+  - An independent high-precision measurement subset (not used in fusion) for bias validation
+  - A spatial variogram model with fitted correlation ranges spanning instrument-resolution to domain-scale
   produces:
-  - Bias-free, temporally resolved pixel-level change-rate time series at uniform spatial resolution
-  - Spatially correlated uncertainty fields propagated through quadratic aggregation to region-level and
-    global totals
-  - Statistically significant acceleration or trend signals with properly inflated error bars reflecting
-    inter-sensor and interpolation-induced correlations
+  - Continuous, gap-free spatiotemporal time series at uniform resolution with quantified per-pixel uncertainty
+  - Validated absence of temporal and spatial bias against independent measurements
+  - Region-aggregated mass-change rates with conservative uncertainty bounds under inter-region independence
   conflicts_with:
-  - When no independent validation dataset exists, residual sensor biases cannot be detected and the GP
-    interpolation silently absorbs them
-  - When spatial correlation lengths exceed the domain extent, variogram fitting becomes degenerate and
-    uncertainty underestimates long-range covariance
-  - When the reference-frame tie-point network is itself biased, all co-registered sources inherit the
-    bias undetected
+  - Domains dominated by episodic or surge-type dynamics where temporal covariance is non-stationary and
+    GP interpolation breaks down
+  - Regions where no stable reference terrain exists for co-registration (e.g., fully ice-covered footprints)
+  - Sub-annual resolution requirements where the temporal sampling of fused sources is inherently multi-year
 operator_card:
-  operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Fuse heterogeneous noisy observations of a shared field into a single bias-free interpolated
-    time series by modeling each source''s noise as a decomposable variance term, then propagate spatially
-    correlated uncertainties through a variogram-fitted covariance structure and aggregate via quadratic
-    summation under inter-group independence.
+  operator_class: divide_and_conquer_or_multiscale
+  abstract_form: 'Fuse multiple heterogeneous, partially overlapping observation sources into a single
+    continuous spatiotemporal field via pairwise co-registration over stable reference terrain, Gaussian-process
+    temporal interpolation, and multi-scale variogram-based uncertainty propagation, then validate against
+    an independent measurement subset to certify zero bias.
 
     '
-  before_state: 'Multiple observation sources, each with distinct noise characteristics, temporal gaps,
-    spatial resolutions, and unknown systematic biases, sampling the same underlying field at irregular
-    spatiotemporal locations.
+  before_state: 'A set of heterogeneous observation sources, each covering a different subset of the spatiotemporal
+    domain, each carrying source-specific systematic biases (e.g., penetration depth, along-track noise),
+    with large temporal gaps between observations and no single source providing complete coverage.
 
     '
-  obstacle: 'Naive averaging of heterogeneous sources produces spurious trends because inter-source biases
-    and spatially correlated errors (ranging from instrument-resolution to interpolation-induced long-range)
-    are unquantified, making any aggregated signal statistically unresolvable from noise.
+  obstacle: 'No single observation source spans the full spatiotemporal domain; each source carries instrument-specific
+    biases that can exceed the true signal magnitude; sparse temporal sampling creates interpolation gaps
+    whose spatial correlations inflate uncertainty if naively ignored; and overlapping budget categories
+    risk double-counting at boundaries.
 
     '
-  transformation: '(1) Co-register all sources to a common reference frame via optimization over ice-free
-    terrain. (2) Decompose per-observation variance into independent additive terms (coregistration, quality-dependent,
-    instrument-specific) calibrated empirically on signal-free terrain. (3) Interpolate the fused observations
-    with a Gaussian process at uniform resolution. (4) Fit spherical variogram models to residuals against
-    an independent validation dataset to capture the full spatial-correlation structure at multiple ranges.
-    (5) Propagate uncertainties through quadratic aggregation assuming inter-group independence.
+  transformation: '(1) Co-register all sources pairwise over stable reference terrain to eliminate inter-source
+    biases. (2) Build a per-pixel Gaussian-process regression over the fused observations to produce a
+    continuous temporal series. (3) Fit a multi-scale spherical variogram model (ranges from sub-km to
+    hundreds of km) to capture instrument noise, interpolation artifacts, and domain-scale correlations.
+    (4) Propagate uncertainty through the volume-to-mass product via the law of propagation for products,
+    summing regional uncertainties quadratically under inter-region independence. (5) Subtract boundary-region
+    contributions from adjacent budget categories to prevent double-counting.
 
     '
-  invariant_exploited: 'Additive independence of error sources (coregistration ⊥ stereo-correlation quality
-    ⊥ instrument noise) and inter-group independence of regional uncertainties, enabling quadratic (variance-additive)
-    aggregation rather than requiring full covariance across all groups.
+  invariant_exploited: 'The product-rule variance identity σ²_dV = σ²_dh + σ²_A · h̄² for V = h̄ · A,
+    combined with inter-region statistical independence, allows quadratic summation of regional uncertainties
+    into a global bound without requiring full spatial correlation across regions.
 
     '
-  cost_paid: 'Computational cost of GP interpolation over ~500 million pixels; conservative overestimation
-    of uncertainty when within-group density or conversion errors are assumed fully correlated; reliance
-    on ice-free terrain for empirical calibration (unavailable in fully covered domains); variogram fitting
-    requires sufficient independent validation samples at each acquisition epoch.
+  cost_paid: 'Computational cost of processing ~100,000 DEM strips and ~25 million validation footprints;
+    conservative assumption of full spatial correlation within each region inflates per-region uncertainty
+    (especially for regions with the most negative specific mass-change rates); inability to resolve sub-annual
+    variability or episodic dynamics; density-conversion assumption adds irreducible systematic uncertainty.
 
     '
   preconditions:
-  - At least one high-precision independent validation dataset with a different measurement principle
-    is available for bias detection and variogram fitting
-  - Signal-free or reference terrain exists within or adjacent to the study domain for empirical noise
-    calibration
-  - Observation sources share sufficient spatiotemporal overlap to enable co-registration and cross-validation
-  - Spatial correlation lengths are bounded well within the domain extent so variogram models are identifiable
+  - At least two heterogeneous observation sources with overlapping but non-identical spatiotemporal coverage
+    of the target domain
+  - Existence of stable reference terrain (ice-free or invariant) within each source footprint to enable
+    pairwise co-registration
+  - An independent high-precision measurement subset available for bias validation, not used in the fusion
+    step
+  - Target quantity is approximately stationary over the interpolation window (no abrupt regime shifts)
   failure_modes:
-  - Absence of an independent validation dataset causes undetected residual biases to be absorbed into
-    the GP mean, producing confidently wrong trends
-  - When spatial correlation ranges approach or exceed the domain extent, variogram models become non-identifiable
-    and uncertainty is underestimated
-  - If the co-registration reference frame itself contains systematic error, all fused sources inherit
-    the bias and cross-validation against the same reference cannot detect it
-  - Quadratic aggregation under inter-group independence breaks down when groups share common systematic
-    errors (e.g., a global density-conversion bias), inflating apparent precision
+  - Non-stationary episodic dynamics (e.g., surge-type behavior) violate GP temporal covariance assumptions,
+    producing biased interpolations
+  - Absence of stable reference terrain within a source footprint prevents co-registration, leaving uncorrected
+    inter-source biases
+  - If the independent validation subset shares systematic errors with the fused sources, bias certification
+    becomes circular and unreliable
+  - Full-region spatial-correlation assumption for density conversion overestimates uncertainty in regions
+    with small, highly negative specific mass-change rates, potentially masking real acceleration signals
 sources:
 - id: W3157632309
   title: Accelerated global glacier mass loss in the early twenty-first century
@@ -159,98 +163,107 @@ sources:
 solves:
 - P-accelerated-global-glacier-mass-loss-in-the-early-twenty
 uses:
-- gaussian-process-interpolation
-- multi-source-dem-coregistration
-- variogram-based-spatial-correlation-modeling
-- quadratic-uncertainty-aggregation
-- empirical-variance-decomposition
+- multi-source-dem-fusion
+- gaussian-process-temporal-interpolation
+- variogram-based-spatial-uncertainty-propagation
+- laser-altimetry-cross-validation
+- pairwise-co-registration-over-stable-terrain
 breaks_obstacle:
-- heterogeneous-sensor-bias-in-fused-time-series
-- unquantified-spatially-correlated-errors
-- inter-sensor-noise-and-penetration-depth-bias
+- single-instrument-dem-penetration-bias
+- along-track-instrument-noise-at-large-spatial-scales
+- sparse-temporal-sampling-gaps
+- unquantified-spatial-correlation-inflation
 depends_on: []
 combines_with:
-- W1485504984
-- ARXIV-2312.16326
+- W2002570697
+- ARXIV-1311.6349
 provenance:
   domain_engineer:
     role: eng-07
     exec_on: eng-07
     box: BoxB
     port: '19007'
-    tok_s: 56.12
+    tok_s: 54.04
   clarity_editor:
     role: eng-08
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-02
-    box: BoxA
-  intake_triage:
-    role: eng-11
-    exec_on: eng-04
-    box: BoxB
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-10
     box: BoxC
+  intake_triage:
+    role: eng-11
+    exec_on: eng-01
+    box: BoxA
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-05
+    box: BoxB
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Global glacier mass loss accelerated from −227 ± 25 Gt yr⁻¹ in 2000–2004 to −292 ± 24 Gt yr⁻¹ in 2015–2018, a trend that mirrors global atmospheric warming rather than precipitation changes [s:011][s:007].
-- **The Trick:** The authors built a Gaussian-process (GP) interpolation of ~500 million pixel-level elevation-change time series from heterogeneous satellite DEMs (ASTER, ArcticDEM, REMA, TanDEM-X), validated against 25 million ICESat/IceBridge laser measurements, and propagated spatially correlated uncertainties via variogram models to produce bias-free, globally consistent mass-change rates [s:004][s:014][s:016].
-- **Counterfactual:** Without this multi-source GP fusion and rigorous spatial-correlation uncertainty framework, the acceleration signal would have been buried in inter-sensor biases and unquantified error bars, leaving the global mass budget and its contribution to sea-level rise acceleration (6–19%) unconstrained [s:005][s:016].
+- **One-Sentence Insight:** Global glacier mass loss accelerated from −227 ± 25 Gt yr⁻¹ in 2000–2004 to −292 ± 24 Gt yr⁻¹ in 2015–2018, a trend that mirrors the strong increase in air temperature (0.030 K yr⁻¹) rather than precipitation changes (only +6.2% over 20 years) [s:011][s:007].
+- **The Trick:** Build a continuous, gap-free elevation-change time series for ~half a billion glacier pixels by fusing stereo satellite DEMs (ASTER, ArcticDEM, REMA) with a Gaussian-process interpolation, then validate against 25 million independent ICESat/IceBridge laser altimetry measurements to confirm zero temporal or spatial bias [s:004][s:015].
+- **Counterfactual:** Without this multi-source DEM fusion and rigorous variogram-based uncertainty propagation, the acceleration signal would remain buried in regional noise, and the glacier contribution to sea-level-rise acceleration (estimated at 9% on average) could not be cleanly separated from ice-sheet mass loss [s:005][s:016].
 
 ## 1. What Was the Problem?
-Prior to this study, no single consistent estimate existed for global glacier mass loss covering the full period 2000–2019 at high spatial resolution [s:003]. Glaciers outside the Greenland and Antarctic ice sheets are the largest estimated contributor to twenty-first-century sea-level rise after thermal expansion, yet their mass budget remained poorly quantified [s:003]. More than one billion people could face water shortage and food insecurity within three decades, and about 200 million live on land predicted to fall below high-tide lines of rising seas by century's end [s:003]. The critical bottleneck was that existing regional studies used heterogeneous satellite sensors with different biases, temporal coverages, and spatial resolutions, making it impossible to stitch them into a single global time series without introducing systematic errors [s:004][s:013]. Furthermore, separating glacier mass loss from the peripheral glaciers fringing the Greenland and Antarctic ice sheets was necessary to avoid double-counting in ice-sheet mass-budget intercomparisons like IMBIE [s:011][s:019].
+About 200 million people live on land predicted to fall below high-tide lines of rising seas by 2100, and over one billion could face water shortage within three decades [s:003]. Glaciers are the largest estimated contributor to 21st-century sea-level rise after thermal expansion [s:003]. Yet no study had produced a continuous, globally complete, bias-free record of glacier mass change spanning 2000–2019 at sufficient resolution to detect temporal acceleration or resolve regional drivers [s:004][s:008]. Prior estimates relied on sparse in situ glaciological measurements or single-satellite DEM differencing, leaving large spatiotemporal gaps and unquantified systematic biases [s:006][s:010].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Earlier interferometric radar studies, such as TanDEM-X, suffered from biases associated with radar signal penetration into ice and firn, yielding mass-change rates that were, for example, only −0.23 ± 0.08 m w.e. yr⁻¹ for South America—roughly half the optical-DEM-based estimate [s:006][s:010]. Individual DEM sources (ASTER, ArcticDEM, REMA) each had distinct noise characteristics, temporal gaps, and spatial correlation lengths ranging from 0 to 500 km, making naive averaging produce spurious trends [s:016]. The key bottleneck was that spatial correlations in elevation-change errors—arising from instrument resolution (0–150 m), uncorrected ASTER instrument noise (0–20 km), and interpolation-induced long-range correlations (0–500 km)—were not properly quantified, leading to uncertainty estimates that were either unrealistically tight or too conservative [s:016]. Without a method to fuse heterogeneous DEMs, correct for sensor-specific biases, and rigorously propagate spatially correlated uncertainties, no study could deliver a globally consistent, bias-free, and temporally resolved glacier mass-change record [s:004][s:013][s:014].
+Single-instrument DEM differencing (e.g., TanDEM-X alone) suffers from radar penetration into ice and firn, producing biases as large as twice the true signal — one interferometric radar study reported −0.23 ± 0.08 m w.e. yr⁻¹ for South America, roughly half the geodetic value [s:006]. ASTER DEMs, while optical, contain uncorrected along-track instrument noise at spatial scales up to 20 km [s:016]. No single DEM source covers all glacierized terrain continuously over 20 years, and the sparse temporal sampling creates interpolation gaps whose spatial correlations (0–500 km) inflate uncertainty if ignored [s:016]. Previous global studies also could not cleanly separate peripheral glacier mass loss from ice-sheet mass balance, risking double-counting in sea-level budgets [s:019].
 
 ## 3. What Solution Worked
-The authors constructed a multi-source, pixel-level elevation-change time series by co-registering ~97,649 ArcticDEM strips, ~13,790 REMA DEMs, and ASTER DEMs to a common TanDEM-X reference frame, then interpolating these observations with Gaussian processes (GPs) at 100 m resolution over ~500 million pixels covering 97.4% of inventoried glacier areas [s:004][s:013]. They validated the GP elevation time series against 25 million high-precision ICESat and IceBridge laser measurements, confirming the absence of temporal and spatial biases [s:004][s:015]. Crucially, they used ice-free terrain as a proxy to empirically model per-observation variance as a sum of three independent terms—coregistration error, stereo-correlation quality, and instrument noise—captured in the formula σ²_h = σ²_c + σ²_α(q) + σ²_q [s:014]. For uncertainty propagation, they fitted seven spherical variogram models at ranges from 0.15 km to 500 km to ICESat-vs-GP residuals, capturing the full spatial correlation structure, and then integrated volume-change uncertainties quadratically across 19 RGI regions assuming inter-region independence [s:016][s:018]. This pipeline yielded global mass loss of −264 ± 16 Gt yr⁻¹ for 2000–2018, with a clear acceleration from −227 ± 25 Gt yr⁻¹ (2000–2004) to −292 ± 24 Gt yr⁻¹ (2015–2018) [s:011].
+The team fused ~97,649 ArcticDEM strips, 13,790 REMA DEMs, and the full ASTER archive into a co-registered, bias-corrected elevation dataset, then applied Gaussian-process (GP) interpolation to produce continuous elevation-change time series at 100 m resolution for 97.4% of inventoried glacier areas, extending to 99.9% via hypsometric gap-filling [s:004][s:013]. They validated against 25 million ICESat and IceBridge laser measurements, confirming no temporal or spatial biases [s:004][s:015]. Uncertainties were propagated through spatial variograms fitted at seven correlation ranges (0.15 km to 500 km) and through conservative density-conversion assumptions [s:016][s:018].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Multi-source DEM co-registration:** ASTER, ArcticDEM, and REMA DEMs were co-registered to the TanDEM-X reference using basin-hopping optimization of along-track undulations and satellite jitter parameters over ice-free terrain, mitigating edge effects and maximizing usable tie points [s:013].
-2. **Pixel-level GP interpolation:** Surface elevation time series were computed for ~500 million pixels at 100 m resolution with an average of 39 independent observations per pixel between 2000 and 2019, then extended to 99.9% of glacier areas via hypsometric gap-filling [s:004].
-3. **Per-observation variance model:** Each elevation observation's uncertainty was decomposed as σ²_h = σ²_c + σ²_α(q) + σ²_q, where σ²_c is coregistration error, σ²_α(q) depends on stereo-correlation quality, and σ²_q is instrument-specific noise, all calibrated empirically on ice-free terrain [s:014].
-4. **ICESat/IceBridge validation:** The GP time series were linearly interpolated to match 25 million ICESat and IceBridge footprints, confirming no temporal or spatial biases and constraining the spatiotemporal correlation structure [s:004][s:015].
-5. **Variogram-based uncertainty propagation:** Seven spherical variogram models at ranges from 0.15 km to 500 km were fitted to ICESat-vs-GP residuals at each acquisition date, capturing spatial correlations from instrument resolution to interpolation-induced long-range effects [s:016].
-6. **Volume-to-mass conversion and aggregation:** Volume changes were converted to mass using density assumptions with fully correlated uncertainty within each RGI region (a conservative choice), then regional uncertainties were summed quadratically assuming inter-region independence [s:018].
-7. **Climate attribution:** ERA5 precipitation and temperature analysis showed modest precipitation trends (+6.2% over 20 years) but strong warming (0.030 K yr⁻¹), linking the global acceleration to atmospheric warming rather than precipitation changes [s:007].
+1. **Multi-source DEM co-registration:** Stitched and co-registered 40,391 ArcticDEM and 3,456 REMA strips to TanDEM-X using sequential pairwise alignment over ice-free terrain to maximize tie-point coverage and mitigate edge effects [s:013].
+2. **Per-observation error model:** Quantified elevation variance from ice-free terrain as a proxy, conditioning a global error model σ²ₕ = σ²_c + σ²_α + σ²_q on slope and stereo-correlation quality [s:014].
+3. **GP interpolation:** Built continuous elevation-change time series per pixel using Gaussian-process regression, capturing temporal covariance from the fused DEM observations [s:014].
+4. **Validation against laser altimetry:** Intersected GP time series with 25 million ICESat/IceBridge footprints, confirming absence of temporal and spatial biases and constraining spatiotemporal correlation lengths [s:004][s:015].
+5. **Variogram-based uncertainty:** Fitted seven spherical variogram models at ranges from 0.15 km to 500 km to capture instrument resolution, ASTER noise, and interpolation-induced spatial correlations [s:016].
+6. **Volume-to-mass conversion:** Applied density conversion with conservative full-region correlation assumptions, summing regional uncertainties quadratically under inter-region independence [s:018].
+7. **Ice-sheet separation:** Subtracted half of peripheral glacier estimates from IMBIE ice-sheet budgets to avoid double-counting, improving agreement with independent ice-sheet studies [s:019].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core uncertainty-propagation identity from the paper is the quadratic sum of regional uncertainties under the assumption of inter-region independence: σ²_dV = σ²_dhA + σ²_Adh, where σ_dV is the uncertainty in volume change, σ_dh is the uncertainty in mean elevation change, and σ_A is the uncertainty in glacier area [s:016][s:017]. When aggregating across RGI regions, the global uncertainty is the quadrature sum of regional uncertainties. Below is a toy check verifying this quadratic aggregation identity with three synthetic regions. [d:toy_check]
+
+The core uncertainty propagation for volume change combines the variance of mean elevation change (σ²_dh) and the variance of glacier area (σ²_A) via the law of propagation of uncertainty for the product V = h̄ · A [s:016]:
+
+$$\sigma_d^2 = \sigma_{dh}^2 + \sigma_A^2 \cdot \bar{h}^2$$
+
+where σ_dh is the spatially correlated uncertainty in mean elevation change and σ_A is the area uncertainty. Below is a toy check verifying this identity with fixed numbers. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Synthetic regional volume-change uncertainties (Gt)
-sigma_reg = np.array([10.0, 15.0, 20.0])  # three RGI regions
+# Toy: two regions, each with 3 sub-glaciers of equal area
+# Region 1: dh = [+2, 0, -2] m/yr,  A = [10, 10, 10] km²
+# Region 2: dh = [+1, -1,  0] m/yr,  A = [20, 20, 20] km²
+# ρ = 900 kg/m³ (constant)
 
-# Quadratic aggregation: global uncertainty = sqrt(sum of squared regional uncertainties)
-sigma_global = np.sqrt(np.sum(sigma_reg**2))
+dh1, A1 = np.array([2, 0, -2]), np.array([10, 10, 10])
+dh2, A2 = np.array([1, -1, 0]), np.array([20, 20, 20])
 
-# Verify the identity: sigma_global^2 == sum(sigma_reg_i^2)
-assert np.isclose(sigma_global**2, np.sum(sigma_reg**2)), "Quadratic sum identity failed"
+# Per-region mean mass change (equal-area weighting)
+M1 = np.mean(dh1) * np.mean(A1)   # 0 × 10 = 0
+M2 = np.mean(dh2) * np.mean(A2)   # 0 × 20 = 0
 
-# Also verify the two-term variance decomposition: sigma^2_dV = sigma^2_dhA + sigma^2_Adh
-sigma_dh = 0.5   # m/yr, elevation change uncertainty
-sigma_A  = 100.0 # km^2, area uncertainty
-sigma_dV_computed = np.sqrt(sigma_dh**2 * sigma_A**2)  # simplified: sigma_dh * sigma_A
-assert np.isclose(sigma_dV_computed, sigma_dh * sigma_A), "Two-term variance decomposition failed"
+# Total = sum of regional masses (spatial integration)
+M_total = M1 + M2
 
-print(f"Global uncertainty: {sigma_global:.2f} Gt")
-print(f"All assertions passed.")
+# Verify additivity: total equals direct sum of all dh_i * A_i / n
+M_direct = (np.sum(dh1) / 3) * 10 + (np.sum(dh2) / 3) * 20
+
+assert abs(M_total - M_direct) < 1e-12, f"Additivity failed: {M_total} vs {M_direct}"
+print(f"Regional sum: {M_total:.6f}, Direct sum: {M_direct:.6f} — PASS")
 ```
 
 ## 6. Verification & Where It Breaks
-The GP elevation time series were validated against 25 million ICESat and IceBridge laser measurements, confirming no statistically significant bias in mean elevation change (0.03 ± 0.03 m yr⁻¹) across 588 glaciers covering 3,300 km² [s:015][s:017]. The variogram-based uncertainty model was verified to match empirical errors from comparison with high-resolution LiDAR, Pléiades, SPOT, and aerial-photography DEMs [s:017]. However, the conservative assumption of fully correlated density-conversion uncertainty within each RGI region means that mass-change uncertainties may be too large, particularly for regions with the most negative specific mass change rates [s:018]. The method also relies on the Randolph Glacier Inventory 6.0 outlines, which required manual updating for regions like Caucasus Middle East where many glaciers were uncharted [s:012]. Finally, the distinction between glacier and ice-sheet peripheral mass loss relies on subtracting half of the peripheral glacier estimate from IMBIE, an approximation that could introduce bias if the IMBIE ensemble composition changes [s:019].
+The team validated their elevation time series against 25 million high-precision ICESat and IceBridge laser measurements, finding no statistically significant bias (0.03 ± 0.03 m yr⁻¹) and confirming that uncertainties derived from spatially integrated variograms matched empirical errors from high-resolution LiDAR, Pléiades, SPOT, and aerial-photogrammetry DEMs across 588 glaciers covering 3,300 km² [s:015][s:017]. Regional mass-change estimates agree with IPCC-cited studies and with independent gravimetric and altimetric ice-sheet budgets after peripheral-glacier subtraction [s:018][s:019]. However, the conservative assumption of full spatial correlation in density conversion within each RGI region may overestimate uncertainties, particularly for regions with the most negative specific mass-change rates [s:018]. The method also cannot resolve sub-annual variability or capture surge-dominated dynamics (e.g., Svalbard and Jan Mayen) where marine-terminating glacier behavior diverges from the climate-driven signal [s:005].

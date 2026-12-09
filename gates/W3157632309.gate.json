@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3157632309",
   "md_path": "streams/earth-climate/solved/2021-accelerated-global-glacier-mass-loss-in-the-early-twenty-first-centu-w3157632309.md",
-  "md_sha256": "c48ba3779934f019f9e74cb9fe268719da5eab67e507fb03ca236dad14607a73",
+  "md_sha256": "6afb0c54865ba35aadf817947d1bdff021ffefb9d44f2068abd5d765e14a1685",
   "source_sha256": "18df5089c3fe1bd067e139a2c4e32c6263118c0729c0d4245811b18bbe67c921",
   "canonical_title": "Accelerated global glacier mass loss in the early twenty-first century",
   "canonical_year": 2021,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T01:57:43.888074+00:00"
+  "verified_at": "2026-12-09T02:12:36.288370+00:00"
 }

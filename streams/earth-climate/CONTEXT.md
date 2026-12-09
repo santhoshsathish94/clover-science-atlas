@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:58 UTC] `W2201603632` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a mission overview and science-objectives review for the MMS constellation. It surveys the history of magnetic reconnection th
 - [2026-12-09 01:59 UTC] `PMC-5864935` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:00 UTC] `PMC-8087412` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:01 UTC] `PMC-7611104` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:09 UTC] `PMC-2909393` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:10 UTC] `PMC-5864935` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:11 UTC] `W3040588293` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a multi-model projection assessment using the CMIP6 Earth System Model intercomparison framework. It compiles and compares proj
+- [2026-12-09 02:12 UTC] `W3157632309` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
