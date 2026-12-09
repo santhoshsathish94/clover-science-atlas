@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11485232",
   "md_path": "streams/ai-solved-science/solved/2024-a-foundation-model-for-clinical-grade-computational-pathology-and-ra-pmc-11485232.md",
-  "md_sha256": "8626b709822fdafd9b164ee249cc8d9de39066ee4c99fa2788225d7c47eb1f5d",
+  "md_sha256": "be99986df8dc41bce75bb713df1f0d60dc77b173587c4d2dd13342f510498b3e",
   "source_sha256": "03780cba12aa0fb39bc42a87fcb59c88439d77a3596781df4e1306d0f9f37442",
   "canonical_title": "A foundation model for clinical-grade computational pathology and rare cancers detection",
   "canonical_year": 2024,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:59:47.270670+00:00"
+  "verified_at": "2026-12-09T05:36:00.831531+00:00"
 }
