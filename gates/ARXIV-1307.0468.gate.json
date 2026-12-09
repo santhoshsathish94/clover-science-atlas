@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1307.0468",
+  "md_path": "streams/ai-solved-science/solved/2014-discrete-signal-processing-on-graphs-frequency-analysis-arxiv-1307.0468.md",
+  "md_sha256": "96f156a6374e6a4a78530b944632b5e17e404d3e984e69253c7fbe8333aecc52",
+  "source_sha256": "6c1306a324a5b78972ed13bff63de23c05b49c6625180af089b9504c7715667b",
+  "canonical_title": "Discrete Signal Processing on Graphs: Frequency Analysis",
+  "canonical_year": 2014,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:35:04.783248+00:00"
+}
