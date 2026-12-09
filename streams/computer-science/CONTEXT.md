@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:48 UTC] `ARXIV-1902.04699` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 00:53 UTC] `ARXIV-2110.03620` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 01:01 UTC] `ARXIV-2002.05936` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=4/5, op=variational_or_energy_minimization)
 - [2026-12-09 01:05 UTC] `ARXIV-2010.08007` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:33 UTC] `ARXIV-1811.10154` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a position/perspective piece, not a solved problem, discovery, mechanism, or method.
 Span s:002 frames the argument ("trying to
 - [2026-12-09 01:35 UTC] `ARXIV-1812.04948` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:08 UTC] `ARXIV-2308.04079` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)

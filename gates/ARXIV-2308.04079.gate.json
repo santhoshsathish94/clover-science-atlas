@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2308.04079",
+  "md_path": "streams/computer-science/solved/2023-3d-gaussian-splatting-for-real-time-radiance-field-rendering-arxiv-2308.04079.md",
+  "md_sha256": "5f1450b212ff664fedf92eacd07fcfff54639568ad9e1d7abb3811499e60b84e",
+  "source_sha256": "9b5bc29d4e64f0a3e8f268b2023a7d4e2f085e375d3eaccc6addbac394237a02",
+  "canonical_title": "3D Gaussian Splatting for Real-Time Radiance Field Rendering",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:08:58.623134+00:00"
+}
