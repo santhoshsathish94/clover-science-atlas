@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2918915",
+  "md_path": "streams/neuroscience/solved/2009-amyloid-protein-oligomerization-and-the-importance-of-tetramers-and-pmc-2918915.md",
+  "md_sha256": "cc72a32baae06535b917ec4827a5107a16cdf810ec2e3f12d58ee5fdb72db069",
+  "source_sha256": "25f13c0ff7461fd4937eefe53c1cc05a11f2300288f933f2998eb88dabc8d5f5",
+  "canonical_title": "Amyloid-\u03b2 protein oligomerization and the importance of tetramers and dodecamers in the aetiology of Alzheimer's disease",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:42:02.007731+00:00"
+}
