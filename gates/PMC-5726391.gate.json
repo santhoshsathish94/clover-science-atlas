@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5726391",
+  "md_path": "streams/medicine/solved/2017-efficacy-and-safety-of-voretigene-neparvovec-aav2-hrpe65v2-in-patien-pmc-5726391.md",
+  "md_sha256": "44aba6e6b24ba3e3de2aeeee32fc1770798534fb2050aece831992122a6ebfad",
+  "source_sha256": "78e1976283cb80f5314a6c49bdc0268feaeb65c85c31b3effbd4eeca45242b60",
+  "canonical_title": "Efficacy and safety of voretigene neparvovec (AAV2-hRPE65v2) in patients with RPE65 -mediated inherited retinal dystrophy: a randomised, controlled, open-label, phase 3 trial",
+  "canonical_year": 2017,
+  "epistemic_status": "trial_evidence",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:25:14.547485+00:00"
+}
