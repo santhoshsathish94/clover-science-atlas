@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3039157",
+  "md_path": "streams/neuroscience/solved/2011-the-neural-architecture-of-the-language-comprehension-network-conver-pmc-3039157.md",
+  "md_sha256": "559aed6d09ebdb9afd1b554445b82f8553366a5b6cb56b1248490ed30051dfbc",
+  "source_sha256": "8176b2b927c12ed6289f52265b03ed825a6cc4be1d3039f3cd27d7e2245cb463",
+  "canonical_title": "The Neural Architecture of the Language Comprehension Network: Converging Evidence from Lesion and Connectivity Analyses",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:59:41.887995+00:00"
+}
