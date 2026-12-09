@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1401.4133",
+  "md_path": "streams/materials/solved/2014-phosphorene-an-unexplored-2d-semiconductor-with-a-high-hole-mobility-arxiv-1401.4133.md",
+  "md_sha256": "f1f274f0354cc58ea1e9d1cf0df07fd22de336fd31d42f4770819d2c8fa22740",
+  "source_sha256": "20b1ab7bf7791e6eba1b9c3f4d4eac1a0ff64689448cd228667ac610c58dc710",
+  "canonical_title": "Phosphorene: An Unexplored 2D Semiconductor with a High Hole Mobility",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:08:49.178692+00:00"
+}
