@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1301.2866",
   "md_path": "streams/mathematics/solved/2013-generalized-multiscale-finite-element-methods-gmsfem-arxiv-1301.2866.md",
-  "md_sha256": "f0b0c6d8863bad8605bd3fa324f9a4084f97d6e0b9519def997d38d9f1070760",
+  "md_sha256": "e3eedda3a6e9447e5952c63ecbc1555381f2ab0d66e15ba9b3c1fdb2630e5b0a",
   "source_sha256": "0152f37856598ea62164bc72cbf3a6d39b6442af20cd14633b5c4199d98b7246",
   "canonical_title": "Generalized multiscale finite element methods (GMsFEM)",
   "canonical_year": 2013,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T10:13:51.747907+00:00"
+  "verified_at": "2026-12-09T10:17:06.915681+00:00"
 }

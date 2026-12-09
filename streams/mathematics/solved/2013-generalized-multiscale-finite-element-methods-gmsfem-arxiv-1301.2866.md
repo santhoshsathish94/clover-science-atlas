@@ -77,77 +77,83 @@ failed_attempts:
   span: s:015
 operator_interface:
   requires:
-  - A domain decomposable into localized neighborhoods with a coarse partition
-  - A bilinear form that is coercive and continuous for each parameter value
-  - A parameter space whose dependence is at least approximately affine for efficient offline pre-computation
-  - A spectral gap (rapid eigenvalue decay) in the local snapshot-to-reduced eigenvalue problem
+  - A coarse partition of the domain into localized neighborhoods with fine-scale structure resolvable
+    by local subproblems
+  - A bilinear form that is coercive and continuous for each parameter, with sufficiently smooth parameter
+    dependence
+  - A spectral gap (rapid eigenvalue decay) in the local snapshot-to-reduced eigenvalue problem so that
+    truncation loses negligible energy
   produces:
-  - A low-dimensional coarse basis whose dimension is systematically enrichable toward fine-grid accuracy
-  - A parameter-independent offline space computed once and reused across many queries
-  - A cheap per-query online selection that adapts the basis to each new input
+  - A low-dimensional, parameter-adaptive coarse basis whose dimension can be systematically enriched
+    to converge to the fine-scale solution
+  - A decoupled offline/online pipeline where the expensive parameter-independent computation is amortized
+    and the parameter-dependent selection is cheap
   conflicts_with:
-  - Strongly nonlinear parameter dependence that cannot be well-approximated by an affine expansion
-  - Slow eigenvalue decay in the snapshot-to-offline spectral problem requiring prohibitively many modes
-  - Coarse grid too fine relative to the fine scale, making local problems as expensive as direct solve
+  - Parameter dependence that is strongly nonlinear and not approximable by a finite affine expansion,
+    forcing the snapshot space to grow prohibitively
+  - Spectral decay that is too slow, requiring many offline or online modes and negating the dimensionality
+    reduction
+  - Coarse grid too fine relative to the fine scale, making local subproblems as expensive as the original
+    problem
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  scale_hierarchy_or_partition: 'A coarse partition T^H of the domain into neighborhoods ω_i, each containing
-    many fine-grid cells, with a two-level hierarchy: fine-grid local problems feed a snapshot space,
-    which is spectrally reduced to an offline space, which is further reduced to an online space per query.
+  scale_hierarchy_or_partition: 'A coarse grid T^H partitions the domain into neighborhoods ω_i, each
+    a union of fine-grid blocks; a two-level hierarchy (fine → coarse) with nested spectral reductions
+    (snapshot → offline → online) defines the scale hierarchy.
 
     '
-  abstract_form: 'Decompose a high-dimensional problem into localized subdomains, build a large local
-    snapshot space per subdomain, then apply two nested spectral truncations (snapshot→offline, offline→online)
-    to produce a small, systematically enrichable coarse basis that captures dominant energy modes while
-    discarding negligible ones.
+  abstract_form: 'Decompose a high-dimensional heterogeneous problem into localized subproblems on a coarse
+    partition, apply nested spectral truncations to extract dominant energy modes at each scale, and couple
+    the resulting low-dimensional bases into a global reduced system whose dimension can be systematically
+    enriched for convergence.
 
     '
-  before_state: 'A high-dimensional solution space with fine-scale structure driven by heterogeneous,
-    high-contrast coefficients, where direct simulation is prohibitively expensive and existing global
-    reduced-order methods require full recomputation when inputs change.
+  before_state: 'A high-dimensional solution space governed by a heterogeneous, multiscale operator with
+    no scale separation, where direct simulation is prohibitively expensive and existing global reduced
+    bases must be regenerated whenever inputs change.
 
     '
-  obstacle: 'No scale separation exists between fine and coarse scales, and the parameter space is high-dimensional,
-    so (1) global snapshot methods are computationally infeasible and inflexible to input changes, and
-    (2) local methods lack a principled enrichment procedure to converge to the fine-grid solution.
+  obstacle: 'The solution carries fine-scale structure that cannot be captured by a fixed low-dimensional
+    global basis; global snapshot methods are infeasible in high-dimensional parameter spaces and break
+    when forcing or boundary conditions change; local methods lack a principled enrichment procedure to
+    converge to the fine-scale solution.
 
     '
-  transformation: '(1) Partition domain into coarse neighborhoods. (2) In each neighborhood, solve local
-    problems over diverse boundary conditions/parameters to build a large snapshot space. (3) Solve a
-    local generalized eigenvalue problem in the snapshot space; retain eigenvectors with largest eigenvalues
-    to form a small offline space (parameter-independent). (4) For each new input, solve a second eigenvalue
-    problem within the offline space using parameter-dependent operators; retain dominant eigenvectors
-    to form a tiny online space. (5) Couple online bases via partition of unity into a global coarse basis
-    and solve the coarse problem. (6) Systematically increase retained dimensions to converge to fine-grid
-    accuracy.
+  transformation: '(1) Partition the domain into localized neighborhoods. (2) In each neighborhood, construct
+    a large snapshot space by solving local problems over diverse inputs. (3) Spectrally reduce the snapshot
+    space via a generalized eigenvalue problem, keeping the top-L eigenvectors (largest eigenvalues) to
+    form a compact offline space. (4) For each new input, spectrally reduce the offline space again via
+    a second parameter-dependent eigenvalue problem, keeping the top-M eigenvectors to form a tiny online
+    space. (5) Couple online bases globally via partition of unity and solve the coarse problem. (6) Enrich
+    by increasing L or M to drive error toward zero.
 
     '
-  invariant_exploited: 'Rapid spectral decay of the local eigenvalue spectrum: eigenvectors with large
-    eigenvalues capture the dominant energy content of each neighborhood, so truncating small-eigenvalue
-    modes introduces negligible error while drastically reducing basis dimension. The offline space is
-    invariant to input parameters, enabling amortization of its construction cost.
+  invariant_exploited: 'The spectral decomposition of the local stiffness/mass pencil orders modes by
+    energy contribution; modes with large eigenvalues capture the dominant energy in each neighborhood,
+    so truncating small-eigenvalue modes incurs bounded, controllable error—exploiting the rapid spectral
+    decay of the eigenvalue spectrum as an energy filter.
 
     '
-  cost_paid: 'Offline cost of solving many local snapshot problems (one per boundary condition or parameter
-    sample) and two eigenvalue decompositions per neighborhood; online cost of one small eigenvalue problem
-    per neighborhood per query; approximation error controlled by the number of retained modes (truncation
-    cost governed by eigenvalue decay rate).
+  cost_paid: 'Offline cost of solving many local snapshot problems and one local eigenvalue problem per
+    neighborhood (amortized over all queries); online cost of a second local eigenvalue problem per neighborhood
+    per query; approximation cost from discarding small-eigenvalue modes (controlled by enrichment dimension
+    L, M); requirement that the bilinear form admits an affine parameter expansion for full offline amortization.
 
     '
   preconditions:
-  - Domain admits a coarse partition into localized neighborhoods where fine-scale features are contained
-  - The governing bilinear form is coercive and continuous for each parameter value
-  - Parameter dependence is at least approximately affine to enable offline pre-computation of projections
-  - The local eigenvalue spectrum exhibits sufficient decay for a small number of retained modes to achieve
-    target accuracy
+  - The domain admits a coarse partition into neighborhoods where fine-scale features are locally resolvable
+  - The bilinear form is coercive and continuous for each parameter value
+  - The eigenvalue spectrum of the local snapshot-to-offline pencil decays sufficiently rapidly for truncation
+    to be accurate
+  - Parameter dependence is at least approximately affine (or admits a low-rank expansion) for offline
+    amortization to be effective
   failure_modes:
-  - Slow eigenvalue decay forces many retained modes, eroding the dimensionality reduction
-  - Strongly nonlinear parameter dependence prevents efficient affine decomposition, requiring an impractically
-    large snapshot space
-  - Coarse grid too fine relative to fine scale makes local snapshot problems as expensive as direct fine-grid
-    solve
-  - Resonance or near-degenerate spectral gaps cause eigenvalue ordering to be unstable, degrading mode
-    selection
+  - Slow spectral decay forces large offline or online dimensions, negating dimensionality reduction
+  - Strongly nonlinear parameter dependence prevents affine expansion, requiring an impractically large
+    snapshot space
+  - Coarse grid too fine relative to fine scale makes local subproblems as expensive as the original problem
+  - Without iterative correction (e.g., domain decomposition), the coarse space alone may be insufficient
+    for very high contrast
 sources:
 - id: ARXIV-1301.2866
   title: Generalized multiscale finite element methods (GMsFEM)
@@ -155,33 +161,35 @@ sources:
 solves:
 - P-generalized-multiscale-finite-element-methods-gmsfem
 uses:
-- spectral-eigenvalue-energy-filtering
-- partition-of-unity-enrichment
+- spectral-decomposition-as-energy-filter
+- offline-online-computational-split
+- partition-of-unity-global-coupling
 breaks_obstacle:
-- high-contrast-multiscale-coarse-space-collapse
-- global-reduced-basis-regeneration-cost
+- multiscale-no-scale-separation
+- many-query-reduced-basis-regeneration
+- local-method-no-convergence-mechanism
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 996c2d852bcd
+  memory_snapshot_sha: 7c0e3b3dbf5b
   domain_engineer:
     role: eng-00
-    exec_on: eng-00
-    box: BoxA
-    port: '19000'
-    tok_s: 59.88
+    exec_on: eng-06
+    box: BoxB
+    port: '19006'
+    tok_s: 60.37
   clarity_editor:
     role: eng-08
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-09
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-09
+    box: BoxC
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-06
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -189,8 +197,8 @@ provenance:
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-21
-    box: BoxF
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
