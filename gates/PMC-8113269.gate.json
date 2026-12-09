@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8113269",
+  "md_path": "streams/earth-climate/solved/2021-global-land-use-changes-are-four-times-greater-than-previously-estim-pmc-8113269.md",
+  "md_sha256": "95ecef3866a964d31f5b6874188b1dd9e57f8a17dd578ea7da0e99fdfee0d8e1",
+  "source_sha256": "8b37206485a9557ef2c63a15dd46e77b1d0905c61968eb0e06b3226665031821",
+  "canonical_title": "Global land use changes are four times greater than previously estimated",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:35:54.394049+00:00"
+}
