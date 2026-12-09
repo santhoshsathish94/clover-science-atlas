@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2023150460",
   "md_path": "streams/engineering/solved/2006-dependence-of-single-molecule-junction-conductance-on-molecular-conf-w2023150460.md",
-  "md_sha256": "edc534a8dd9c0b6963a6d281ce85761dd9403ad983615517d539cde3b644c4a6",
+  "md_sha256": "0ccce0f67c954340c696b2e678f20c8f6109d04e1f30eee9492d71844a5136bc",
   "source_sha256": "d3a842e07a7bccdf263cd97e3e78018f14ef1de181253596bfda1ffb444f6d34",
   "canonical_title": "Dependence of single-molecule junction conductance on molecular conformation",
   "canonical_year": 2006,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 4,
+  "auditor_score": 5,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:20:10.957989+00:00"
+  "verified_at": "2026-12-09T06:35:47.585041+00:00"
 }
