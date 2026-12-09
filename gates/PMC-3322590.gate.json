@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3322590",
+  "md_path": "streams/medicine/solved/2011-whole-genome-sequencing-identifies-recurrent-mutations-in-chronic-ly-pmc-3322590.md",
+  "md_sha256": "bd6431a6161ad46c415368bd7f20303734c9c5cd15ab037c01507d74fd66ae18",
+  "source_sha256": "a8a5064893b630d71e1818593568d78ce09fe9f01acd3b420cc7ba9cd5fdcd11",
+  "canonical_title": "Whole-genome sequencing identifies recurrent mutations in chronic lymphocytic leukaemia",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:06:58.560980+00:00"
+}
