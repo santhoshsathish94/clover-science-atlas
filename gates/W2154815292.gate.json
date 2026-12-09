@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2154815292",
   "md_path": "streams/physics/solved/2005-the-density-matrix-renormalization-group-w2154815292.md",
-  "md_sha256": "f9bef6de13ad610844f6cbdc7c3307b510b0716ba78ed6e672f3f8c937ea4a26",
+  "md_sha256": "c40d1a2fcda7935bda1259928190da4a7196b65d4866e6b144490767c904031c",
   "source_sha256": "426fbe57ee1d928cc1c54bca2a9c13189ed88c36db481d904201e36b15ff5f17",
   "canonical_title": "The density-matrix renormalization group",
   "canonical_year": 2005,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:06:04.761890+00:00"
+  "verified_at": "2026-12-09T05:22:16.196758+00:00"
 }
