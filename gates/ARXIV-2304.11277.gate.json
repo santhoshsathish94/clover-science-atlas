@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2304.11277",
+  "md_path": "streams/computer-science/solved/2023-pytorch-fsdp-experiences-on-scaling-fully-sharded-data-parallel-arxiv-2304.11277.md",
+  "md_sha256": "d178233f708e6a98d9043608d7fc0820039c3f2eae4cbc80d60dc61c444a8a48",
+  "source_sha256": "eccd559309b5faf9f2ab612581fcfe7339855b2cf889cc5c0b013762768a513b",
+  "canonical_title": "PyTorch FSDP: Experiences on Scaling Fully Sharded Data Parallel",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:37:27.568735+00:00"
+}
