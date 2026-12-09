@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3058308",
+  "md_path": "streams/biology-genetics/solved/2011-structure-of-a-nanobody-stabilized-active-state-of-the-2-adrenocepto-pmc-3058308.md",
+  "md_sha256": "fa1a763fae4878b318b07690d5c4fa1bd05b6a3c5c64333099ce5736f3014fb8",
+  "source_sha256": "60987504e0d393088f8c18a92479891dc1f84ae2746fbff70bc8cd4ce8222b0c",
+  "canonical_title": "Structure of a nanobody-stabilized active state of the \u03b22 adrenoceptor",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:42:50.394767+00:00"
+}
