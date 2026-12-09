@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2143451122",
+  "md_path": "streams/computer-science/solved/2006-rudiments-of-rough-sets-w2143451122.md",
+  "md_sha256": "ab4e13d1ec6c89ad585af0f14bfee052accd6450123224a35b8497bbd8d28a6e",
+  "source_sha256": "94a242ea912664f62c1b3cc820a4197979a26eb8f6db6671c6025bdacd0fc11b",
+  "canonical_title": "Rudiments of rough sets",
+  "canonical_year": 2006,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:58:07.323487+00:00"
+}
