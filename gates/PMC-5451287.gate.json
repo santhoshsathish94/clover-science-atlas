@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5451287",
+  "md_path": "streams/earth-climate/solved/2017-an-ecoregion-based-approach-to-protecting-half-the-terrestrial-realm-pmc-5451287.md",
+  "md_sha256": "b286b2080433393466452566b7ca5e2ef5555b71d58108ff3a9d9348f157d974",
+  "source_sha256": "7eec4ed7818711c17c9b7de034ebaf2623125dc174a2748c063d2a9489088cd9",
+  "canonical_title": "An Ecoregion-Based Approach to Protecting Half the Terrestrial Realm",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:17:23.064646+00:00"
+}
