@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4734893",
   "md_path": "streams/neuroscience/solved/2015-glut1-reductions-exacerbate-alzheimer-s-disease-vasculo-neuronal-dys-pmc-4734893.md",
-  "md_sha256": "820087f03044734aa10c61b5fcb25b5f006658e438dbcc4400a07a38f8b7ba50",
+  "md_sha256": "5b869f4e81b703f14d3882b89253ac89aba6959cacb4452d3e6267d158a18e41",
   "source_sha256": "9f7bcd058f101b46a32566d6a0609674479987a11f5b8834e3869549cb5062f2",
   "canonical_title": "GLUT1 reductions exacerbate Alzheimer's disease vasculo-neuronal dysfunction and degeneration",
   "canonical_year": 2015,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T08:13:02.812355+00:00"
+  "verified_at": "2026-12-09T08:40:31.108030+00:00"
 }
