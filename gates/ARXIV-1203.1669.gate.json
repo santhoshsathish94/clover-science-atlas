@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1203.1669",
+  "md_path": "streams/physics/solved/2012-observation-of-electron-antineutrino-disappearance-at-daya-bay-arxiv-1203.1669.md",
+  "md_sha256": "314fddde5bbc6b36be15cd51de767ffde68892bc3609bdbc38a086ede9d3c961",
+  "source_sha256": "deb65c575af4d84da247589954d6c9808b5e124657271d641d2c3aaa84f31200",
+  "canonical_title": "Observation of Electron-Antineutrino Disappearance at Daya Bay",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:23:30.061181+00:00"
+}
