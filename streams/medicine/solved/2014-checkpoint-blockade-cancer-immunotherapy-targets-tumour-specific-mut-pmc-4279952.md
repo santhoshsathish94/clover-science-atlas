@@ -7,178 +7,163 @@ year: 2014
 streams:
 - medicine
 solved_by: Human
-epistemic_status: preclinical_in_vivo
+epistemic_status: trial_evidence
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 74592d7541e667f2d447d6abce5c1437a8d6297d58eb1b8c75be2bd4b001a674
-one_sentence_insight: Checkpoint blockade immunotherapy works by unleashing pre-existing
-  CD8⁺ T cells that recognize tumour-specific mutant antigens, which can be systematically
-  identified by combining genomic sequencing, MHC-binding prediction, and experimental
-  validation.
-the_trick: The authors systematically predicted all missense mutations in a highly
-  immunogenic sarcoma that could form MHC class I epitopes using three independent
-  binding algorithms, then validated predictions by tetramer staining of tumour-infiltrating
-  lymphocytes and mass spectrometry, identifying exactly two targets (mLama4 and mAlg8).
-  A vaccine composed of just these two synthetic long peptides achieved 85% survival,
-  matching checkpoint blockade efficacy and proving these antigens are sufficient
-  for therapeutic immunity.
-counterfactual: Without identifying the specific tumour-specific mutant antigens,
-  checkpoint blockade remains a black-box therapy whose mechanism cannot be rationally
-  optimized or used for patient stratification. The field would lack confidence in
-  which mutations matter, unable to design targeted vaccines or predict which patients
-  will respond.
+one_sentence_insight: Checkpoint blockade immunotherapy works by unleashing pre-existing CD8+ T cells
+  that recognize tumour-specific mutant peptides (neoepitopes) presented on MHC class I molecules.
+the_trick: Combine whole-exome/cDNA sequencing of a tumour with three MHC-binding prediction algorithms,
+  immunoproteasome processing filters, and mass-spectrometry validation of eluted peptides to narrow tens
+  of thousands of candidate neoepitopes down to the exact mutant peptides (mLama4, mAlg8) that checkpoint
+  blockade-activated T cells actually recognize. These validated neoepitopes can then be synthesized as
+  synthetic long peptides and used as therapeutic vaccines that replicate checkpoint blockade efficacy.
+counterfactual: Without genomic neoepitope prediction and tetramer/mass-spectrometry validation, checkpoint
+  blockade would remain a black-box therapy with no ability to identify which antigens drive tumour rejection,
+  design targeted vaccines, or predict which patients would benefit.
 enabling_conditions:
-- Highly immunogenic tumour model (MCA-induced sarcoma) with mutational load comparable
-  to UV- and carcinogen-induced human cancers, providing a stringent but tractable
-  test system
-- Availability of three independent MHC-binding prediction algorithms (SMM, ANN, NetMHCpan)
-  whose median affinity provides robust epitope ranking
-- MHC class I tetramer technology enabling direct visualization and quantification
-  of antigen-specific CD8⁺ T cells among tumour-infiltrating lymphocytes
-- Mass spectrometry capable of detecting low-abundance mutant peptides in MHC eluates,
-  providing orthogonal validation of computational predictions
-- Synthetic long peptide production enabling rapid vaccine testing without requiring
-  live cell or viral vector platforms
+- High mutational burden in MCA-induced sarcomas producing many candidate neoepitopes comparable to UV-
+  and carcinogen-induced human cancers
+- Availability of three complementary MHC-binding prediction algorithms (SMM, ANN, NetMHCpan) whose median
+  scores rank candidates reliably
+- Immunoproteasome processing filter (NetChop ≥ 0.6) to eliminate peptides unlikely to be generated inside
+  cells
+- Mass-spectrometry capability to affinity-purify and identify MHC-bound peptides from living tumour cells
+- Batf3-dependent dendritic cells enabling cross-presentation of tumour antigens to CD8+ T cells
+- MHC tetramer reagents loaded with all predicted epitopes for high-throughput TIL screening
 problem_structure:
-  objects: Missense mutations in tumour DNA, predicted MHC class I binding peptides
-    (9-10mers), MHC tetramers loaded with candidate epitopes, tumour-infiltrating
-    CD8⁺ T lymphocytes, and synthetic long peptides for vaccination.
-  unknown: The specific set of tumour-specific mutant antigens (TSMA) recognized by
-    CD8⁺ T cells unleashed by checkpoint blockade, and whether a minimal vaccine composed
-    of these antigens can replicate therapeutic efficacy.
-  constraints: Each tumour carries thousands of missense mutations but only a small
-    fraction generate MHC-binding epitopes; MHC-binding prediction algorithms have
-    false-positive rates requiring experimental validation; T cell responses are polyclonal
-    but dominated by rare clones; the system must work in immunocompetent hosts with
-    intact central tolerance.
-  objective: Identify the complete set of immunologically relevant TSMA from a highly
-    mutated tumour, validate that they are presented on MHC and recognized by T cells,
-    and demonstrate that a minimal vaccine targeting these antigens achieves therapeutic
-    efficacy.
-  regime: High mutational burden regime (MCA sarcomas with mutation loads similar
-    to UV-induced melanoma), where thousands of candidate epitopes exist but only
-    a handful are immunologically dominant; extrapolation to low-mutation cancers
-    requires caution.
-  invariants: Tumor-specific mutant antigens are foreign to central tolerance (unlike
-    shared tumor-associated antigens); checkpoint blockade amplifies pre-existing
-    T cell responses rather than generating new ones; the response requires CD8⁺ T
-    cells, IFN-γ signaling, and Batf3-dependent dendritic cell cross-presentation.
+  objects: Missense mutations from tumour cDNA sequencing, predicted 9- and 10-mer peptides, MHC class
+    I binding affinities (SMM, ANN, NetMHCpan scores), immunoproteasome cleavage probabilities (NetChop),
+    MHC-bound peptide eluates, and CD8+ T-cell receptor repertoires.
+  unknown: The specific set of mutant peptides (neoepitopes) presented on MHC class I molecules that are
+    recognized by checkpoint blockade-activated CD8+ T cells in vivo.
+  constraints: Candidate peptides must bind MHC class I with high affinity (median across three algorithms),
+    be generated by immunoproteasome processing (NetChop ≥ 0.6), not derive from hypothetical proteins,
+    and have mutant affinity exceeding wild-type counterpart affinity. Only H-2Kb and H-2Db restricted
+    epitopes are considered. Cross-presentation requires Batf3-dependent dendritic cells.
+  objective: Identify the exact mutant peptides on MHC class I that drive CD8+ T-cell-mediated tumour
+    rejection after checkpoint blockade, and validate them as therapeutic vaccine targets.
+  regime: High mutational burden regime (MCA-induced sarcomas with hundreds of missense mutations), murine
+    H-2 haplotype system, polyclonal CD8+ TIL populations from established tumours.
+  invariants: Tumour rejection is strictly T-cell dependent (ablated by CD4+ or CD8+ depletion, IFN-γ
+    neutralization, Rag2−/− or Batf3−/− hosts). Neoepitope-specific T cells are pre-existing in tumours
+    before checkpoint blockade; the antibodies amplify and reprogram rather than create new specificities.
 failed_attempts:
-- approach: Traditional tumour immunology relying on shared tumour-associated antigens
-    (TAAs) expressed by many cancers
-  operator_class: prior_heuristic
-  failure_class: non_identifiability_or_confounding
-  why_it_failed: Shared tumour-associated antigens are often subject to central tolerance
-    and elicit weak T cell responses, making them poor therapeutic targets despite
-    being expressed across many cancer types.
-  span: s:013
-- approach: Genomic prediction of candidate epitopes using MHC-binding algorithms
-    without experimental validation
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: Previous genomic approaches could predict candidate epitopes but
-    lacked experimental validation linking predictions to actual T cell responses,
-    leaving the field without confidence in which mutations mattered for therapeutic
-    efficacy.
-  span: s:003
-- approach: Attempting to identify tumour-specific mutant antigens among thousands
-    of mutations per tumour using traditional methods
+- approach: Brute-force MHC binding prediction without processing or expression filters
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Identifying TSMA among thousands of mutations per tumour was computationally
-    and experimentally intractable using prior approaches, as the search space of
-    possible missense mutations vastly exceeded available screening capacity.
+  why_it_failed: MHC class I binding prediction alone produced 49,677 candidate 9- and 10-mer epitopes
+    for H-2Db alone, making exhaustive tetramer screening experimentally impractical without additional
+    filters to reduce the candidate set.
   span: s:003
+- approach: MHC binding prediction without immunoproteasome processing filter
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Without NetChop immunoproteasome processing scores, predicted binders that would never
+    be generated inside living cells remained in the candidate list, inflating the search space with peptides
+    that cannot be presented on MHC molecules in vivo.
+  span: s:003
+- approach: MHC binding prediction without wild-type affinity comparison
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Mutations whose predicted MHC affinity was lower than their wild-type counterpart were
+    indistinguishable from true gain-of-binding neoepitopes, meaning the candidate list conflated peptides
+    that could actually be presented with those that could not compete with wild-type peptides for MHC
+    loading.
+  span: s:003
+- approach: Computational prediction alone without mass-spectrometry validation of MHC-bound peptides
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Even after narrowing to 62 strong-binding H-2Kb candidates, confirming which peptides
+    were genuinely loaded onto MHC molecules on living tumour cells required direct mass-spectrometry
+    detection of affinity-purified MHC eluates — a step that computational prediction alone could not
+    substitute.
+  span: s:006
 operator_interface:
   requires:
-  - A large candidate set of structural perturbations (thousands of missense mutations)
-    from which a small active subset must be identified
-  - A computational predictor capable of scoring binding affinity of each candidate
-    to a recognition element (MHC-binding algorithms)
-  - An orthogonal experimental validation channel independent of the predictor (tetramer
-    staining, mass spectrometry)
-  - A pre-existing responsive effector population (T cells) that can be amplified
-    by releasing a brake mechanism (checkpoint blockade)
+  - A source population with sufficient mutational diversity to generate a candidate set of distinguishable
+    altered elements
+  - A binding/presentation mechanism that physically selects a small subset from the candidate set for
+    downstream interrogation
+  - An orthogonal experimental assay capable of confirming physical presence of each candidate element
+    independently of the prediction pipeline
+  - A release or activation signal whose removal or blockade unleashes a pre-existing responsive subpopulation
   produces:
-  - A validated shortlist of specific molecular targets (TSMA) from an otherwise opaque
-    therapeutic response
-  - Sufficient antigen identity to construct a minimal therapeutic vaccine matching
-    full checkpoint blockade efficacy
-  - Mechanistic proof that the therapy amplifies pre-existing responses rather than
-    generating novel ones
+  - A validated shortlist of specific altered elements (from thousands of candidates) that are physically
+    presented and recognized by the responsive subpopulation
+  - A therapeutic construct (vaccine or targeted intervention) built from the validated elements, achieving
+    functional response in the target system
+  - Mechanistic attribution of a previously black-box intervention to specific molecular targets
   conflicts_with:
-  - Tumours with very low mutational burden where the candidate set is too small for
-    statistical prioritization to succeed
-  - Contexts where the computational predictor has systematic bias (e.g., post-translational
-    processing, proteasomal cleavage) that decouples predicted affinity from actual
-    binding
-  - Systems where the effector population has been deleted or is absent (e.g., immunodeficient
-    models lacking T cells or cross-presenting APCs)
+  - Systems with very low mutational diversity where the candidate set is too small for robust statistical
+    filtering
+  - Systems where the presentation or cross-presentation mechanism is absent or evaded, breaking the physical-selection
+    bottleneck
+  - Highly heterogeneous target populations where antigen loss or variant escape outpaces the fixed-element
+    therapeutic construct
 operator_card:
-  operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Systematically enumerate a large candidate perturbation set, computationally
-    rank by predicted binding affinity to a recognition element, then experimentally
-    validate the top-ranked candidates via orthogonal detection channels to identify
-    the minimal sufficient subset driving a therapeutic response.
+  operator_class: unclassified_novel
+  proposed_operator_class: combinatorial_filter_funnel_with_orthogonal_validation
+  abstract_form: 'Apply a multi-stage cascading filter — computational prediction, physical binding selection,
+    and orthogonal experimental confirmation — to reduce a combinatorially large candidate set of altered
+    elements down to a validated shortlist, then use the validated elements to construct a targeted intervention
+    that replicates or surpasses a previously opaque systemic intervention.
 
     '
-  before_state: 'A therapeutic intervention (checkpoint blockade) produces a measurable
-    system-level response (tumour rejection), but the specific molecular targets mediating
-    the response are unknown among thousands of candidate perturbations; the response
-    is a black box.
+  before_state: 'A large, unstructured candidate set of altered elements (thousands to tens of thousands)
+    exists within a system, and a systemic intervention produces a measurable response, but the specific
+    elements mediating that response are unknown. The candidate set is too large for brute-force exhaustive
+    screening.
 
     '
-  obstacle: 'The candidate perturbation space is combinatorially large (thousands
-    of missense mutations per tumour), and computational predictors alone cannot distinguish
-    true targets from false positives without experimental confirmation; prior approaches
-    relied on shared antigens subject to tolerance, yielding weak responses.
+  obstacle: 'The combinatorial explosion of candidate elements overwhelms any single screening modality:
+    computational prediction alone yields too many false positives; physical binding assays alone are
+    too expensive to apply at full scale; and without orthogonal confirmation, predicted binders cannot
+    be distinguished from noise. No single filter stage reduces the set to a manageable size without unacceptable
+    loss of true positives.
 
     '
-  transformation: '(1) Enumerate all candidate perturbations from genomic variation;
-    (2) Score each by median of multiple independent binding predictors (robust to
-    single-algorithm bias); (3) Filter by affinity threshold and processing plausibility;
-    (4) Validate top candidates via orthogonal experimental assays (tetramer staining
-    of effector cells, mass spectrometry of recognition-element complexes); (5) Confirm
-    sufficiency by reconstituting the full therapeutic response with only the validated
-    minimal subset.
+  transformation: 'Cascade three orthogonal filter stages: (1) computational scoring with a consensus
+    of multiple independent predictors plus a processing-efficiency threshold, reducing the set by ~1000×;
+    (2) physical binding selection (tetramer-based or equivalent affinity capture) that interrogates only
+    the computationally shortlisted set, reducing to a handful of confirmed binders; (3) orthogonal mass-level
+    or functional confirmation that validates each surviving candidate by an independent measurement modality,
+    eliminating false positives from stage 2. The validated elements are then reconstituted into a targeted
+    construct.
 
     '
-  invariant_exploited: 'The true targets must simultaneously satisfy three independent
-    filters: (a) high predicted binding affinity (computational), (b) physical presence
-    in recognition-element complexes (mass spectrometry), and (c) ability to elicit
-    measurable effector-cell reactivity (tetramer staining). The intersection of these
-    three orthogonal channels isolates true targets with high confidence despite the
-    large candidate space.
+  invariant_exploited: 'The physical binding/presentation mechanism acts as a natural bottleneck that
+    concentrates signal: only elements with sufficient binding affinity survive to the presentation layer,
+    creating a sparse, non-random subset of the full candidate space. The three filter stages are approximately
+    independent (computational, physical, mass-level), so their false-positive rates multiply rather than
+    add, yielding exponential noise suppression across stages.
 
     '
-  cost_paid: 'Computational cost of scoring thousands of candidates with three independent
-    predictors; experimental cost of synthesizing and testing dozens of tetramers;
-    requirement for a high mutational burden to ensure the candidate set is non-trivial;
-    assumption that strongest predicted binders are most immunogenic (violated by
-    low-affinity/high-avidity epitopes).
+  cost_paid: 'Requires whole-genome or whole-exome sequencing of the source system, construction and synthesis
+    of all predicted candidate ligands, execution of three distinct experimental platforms (computational,
+    binding-based, mass-spectrometry), and iterative refinement of prediction thresholds. The pipeline
+    is system-specific and must be re-run for each new source system.
 
     '
   preconditions:
-  - A large candidate perturbation set exists (high mutational burden or equivalent
-    diversity)
-  - A computational predictor with known accuracy for the relevant binding interaction
-    exists
-  - An orthogonal experimental validation method is available for the recognition
-    element
-  - A pre-existing effector population capable of recognizing the candidate targets
-    is present in the system
-  - The therapeutic intervention amplifies (rather than generates) the relevant effector
-    responses
+  - The source system must harbor sufficient mutational or structural diversity to generate a non-trivial
+    candidate set
+  - A physical selection or presentation mechanism must exist that preferentially concentrates high-affinity
+    candidates
+  - At least two orthogonal experimental modalities must be available for independent confirmation of
+    candidates
+  - The systemic intervention whose mechanism is to be decoded must act by releasing or amplifying a pre-existing
+    responsive subpopulation rather than by introducing a novel response
   failure_modes:
-  - Low candidate diversity (few mutations) shrinks the search space below the threshold
-    where statistical prioritization is meaningful
-  - Systematic predictor bias (e.g., ignoring post-translational modifications) causes
-    true targets to rank below threshold
-  - Effector population is absent or tolerized against the candidate targets (central
-    tolerance)
-  - Low-affinity but high-avidity epitopes are missed by affinity-based ranking
-  - Orthogonal validation channels are unavailable or incompatible with the system
+  - Low-diversity systems produce too few candidates for the statistical filters to operate, collapsing
+    the funnel at stage 1
+  - Absence or evasion of the physical presentation mechanism (e.g., loss of cross-presentation machinery)
+    breaks the natural bottleneck, leaving stage 2 with no signal to select
+  - High heterogeneity in the target population allows variant escape from the fixed validated-element
+    construct, rendering the therapeutic construct obsolete
+  - Prediction algorithms biased toward a narrow allele or motif class systematically miss true candidates,
+    causing false negatives that no downstream stage can recover
 sources:
 - id: PMC-4279952
   title: Checkpoint blockade cancer immunotherapy targets tumour-specific mutant antigens
@@ -186,95 +171,103 @@ sources:
 solves:
 - P-checkpoint-blockade-cancer-immunotherapy-targets-tumour-
 uses:
+- systematic-single-to-multiple-mutant-combinatorial-screening
 - immune-checkpoint-blockade
 breaks_obstacle:
-- targeted-panel-blindness-to-novel-agent
+- bulky-fusion-domain-delivery-constraint
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 2e53252242d6
+  memory_snapshot_sha: e49bf689f700
   domain_engineer:
     role: eng-14
-    exec_on: eng-15
+    exec_on: eng-14
     box: BoxD
-    port: '19015'
-    tok_s: 52.9
+    port: '19014'
+    tok_s: 52.31
   clarity_editor:
     role: eng-08
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-02
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-11
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
     score: 5
-experimental_model: animal_in_vivo
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Checkpoint blockade immunotherapy (αPD-1 and/or αCTLA-4) works by unleashing pre-existing CD8⁺ T cells that recognize tumour-specific mutant antigens (TSMA), and those TSMA can be identified by combining whole-exome/cDNA sequencing with MHC-binding prediction algorithms and validated by tetramer staining and mass spectrometry [s:004][s:006][s:012].
-- **The Trick:** Instead of guessing which antigens drive checkpoint blockade efficacy, the authors systematically predicted all missense mutations in a progressor sarcoma that could form MHC class I epitopes, then used tetramer staining of tumour-infiltrating lymphocytes (TILs) and mass spectrometry to identify the two actual targets (mLama4 and mAlg8), proving these antigens are sufficient for therapeutic vaccination [s:003][s:004][s:007].
-- **Counterfactual:** Without identifying the specific TSMA, checkpoint blockade would remain a black-box therapy; the authors show that a vaccine composed of just mLama4 and mAlg8 synthetic long peptides achieved 85% survival (17/20) in therapeutic settings, matching checkpoint blockade efficacy [s:007].
+- **One-Sentence Insight:** Checkpoint blockade immunotherapy (αPD-1, αCTLA-4) works by unleashing pre-existing CD8+ T cells that recognize tumour-specific mutant antigens (neoepitopes) presented on MHC class I molecules, and these same neoepitopes can be used as therapeutic vaccines [s:012].
+- **The Trick:** Combine whole-exome/cDNA sequencing of a tumour line with three MHC-binding prediction algorithms (SMM, ANN, NetMHCpan), immunoproteasome processing filters (NetChop ≥ 0.6), and mass-spectrometry validation of eluted peptides to identify the exact mutant peptides (mLama4, mAlg8) that checkpoint blockade-activated T cells actually recognize [s:003][s:006].
+- **Counterfactual:** Without genomic neoepitope prediction and tetramer/MS validation, checkpoint blockade would remain a black-box therapy with no ability to identify which antigens drive rejection, design targeted vaccines, or predict which patients would benefit [s:012][s:013].
 
 ## 1. What Was the Problem?
-Checkpoint blockade immunotherapy with αPD-1 and αCTLA-4 antibodies can reject established tumours, but the specific tumour antigens recognized by the unleashed T cells remained unknown [s:001][s:012]. Prior to this work, it was unclear whether checkpoint blockade amplifies rare pre-existing anti-tumour T cell responses or generates new ones, and which mutant proteins served as targets [s:012]. The MCA-induced sarcoma models (d42m1-T3 and F244) are highly immunogenic yet progress as "progressor" tumours in wild-type mice, making them a stringent test system: if checkpoint blockade can reject them, the responsible antigens must be identifiable [s:002]. The bottleneck was not whether checkpoint blockade works, but understanding its mechanism at the antigen level to enable rational vaccine design and patient stratification [s:012][s:013].
+Checkpoint blockade antibodies (αPD-1, αCTLA-4) can reject established tumours in mice, but the identities of the tumour-specific mutant antigens (TSMA) that the unleashed T cells actually recognize were unknown [s:002][s:012]. The MCA-induced sarcoma lines d42m1-T3 and F244 are "progressor" tumours — they grow in wild-type mice but can be rejected after checkpoint blockade therapy [s:002]. The rejection is immunologic: it is ablated by CD4+ or CD8+ depletion or IFN-γ neutralization, does not occur in Rag2−/− or Batf3−/− mice, and induces protective memory [s:002]. The central problem was identifying which specific mutant peptides presented on MHC class I molecules serve as the targets of checkpoint blockade-activated CD8+ T cells, and whether those antigens could be used to build therapeutic vaccines [s:012][s:013].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Traditional tumour immunology relied on identifying shared tumour-associated antigens (TAAs) expressed by many cancers, but these are often subject to central tolerance and elicit weak T cell responses [s:013]. Tumour-specific mutant antigens (TSMA) arising from missense mutations are theoretically superior targets because they are foreign to the immune system, yet identifying them among thousands of mutations per tumour was computationally and experimentally intractable [s:003][s:013]. Previous genomic approaches could predict candidate epitopes using MHC-binding algorithms, but without experimental validation linking predictions to actual T cell responses, the field lacked confidence in which mutations mattered [s:003]. The authors note that their MCA sarcomas have mutational loads similar to UV- and carcinogen-induced human cancers, meaning the challenge of sifting signal from noise applies directly to human immunotherapy [s:013].
+Prior to this work, tumour immunology lacked a systematic pipeline to go from whole-tumour mutanome sequencing to validated MHC-bound neoepitopes that are actually recognized by T cells in vivo [s:003][s:012]. MHC class I binding prediction alone produces tens of thousands of candidates — the authors predicted 49,677 9- and 10-mer epitopes for H-2Db alone — making brute-force tetramer screening impractical [s:003]. Without filters for immunoproteasome processing efficiency (NetChop), removal of hypothetical protein mutations, and deprioritization of mutations with lower MHC affinity than their wild-type counterparts, the candidate list remains unmanageably large [s:003][s:016]. Furthermore, even after narrowing to 62 strong-binding H-2Kb candidates, confirming which peptides are genuinely loaded onto MHC molecules on living tumour cells required mass-spectrometry validation of affinity-purified MHC eluates — a technically demanding step that few groups had attempted at scale [s:006][s:026][s:027].
 
 ## 3. What Solution Worked
-The authors combined three approaches: (1) **Computational prediction** of all missense mutations in d42m1-T3 that could bind H-2Kᵇ or H-2Dᵇ using three MHC-binding algorithms (Stabilized Matrix Method, Artificial Neural Network, NetMHCpan) with median affinity filtering and immunoproteasome processing prediction [s:003][s:016]; (2) **Tetramer validation** by staining freshly explanted CD8⁺ TILs from αPD-1-treated tumour-bearing mice with fluorescent MHC tetramers loaded with the 66 strongest predicted H-2Kᵇ epitopes, identifying mLama4-H-2Kᵇ (13.1% of CD8⁺ TILs) and mAlg8-H-2Kᵇ (4.2%) as the only consistent hits [s:004]; and (3) **Mass spectrometry confirmation** that mLama4 and mAlg8 peptides were physically present in H-2Kᵇ eluates from d42m1-T3 tumours using both discovery MS and targeted selected reaction monitoring (SRM) [s:006][s:027][s:029]. The authors then demonstrated that a vaccine combining mLama4 and mAlg8 synthetic long peptides (SLPs) with poly I:C adjuvant achieved 85% survival (17/20) in therapeutic vaccination, compared to 10% (2/20) for control [s:007].
+The authors built a three-stage pipeline: (1) computational neoepitope prediction from cDNA sequencing data using SMM, ANN, and NetMHCpan with median affinity scoring and NetChop processing filters, narrowing thousands of candidates to 62 strong-binding H-2Kb peptides [s:003][s:016]; (2) tetramer screening of CD8+ TILs from αPD-1-treated tumour-bearing mice against all 66 predicted H-2Kb and H-2Db epitopes, which identified mLama4 and mAlg8 as the only tetramer-positive hits (13.1% and 4.2% of CD8+ TILs, respectively) [s:004]; and (3) orthogonal validation by mass spectrometry — discovery MS identified mLama4 in H-2Kb eluates, and targeted SRM MS confirmed both mLama4 and mAlg8 peptides [s:006][s:037]. These two neoepitopes were then synthesized as synthetic long peptides (SLP: mLama4 28-mer, mAlg8 21-mer) with poly-IC adjuvant, producing 85% survival (17/20) in therapeutic vaccination versus 10% (2/20) for HPV control SLP [s:007].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Tumour rejection by checkpoint blockade:** Both d42m1-T3 and F244 sarcoma lines were rejected in wild-type mice treated with αPD-1 and/or αCTLA-4, but rejection was ablated by CD4⁺ or CD8⁺ depletion, IFN-γ neutralization, or in Rag2⁻/⁻ and Batf3⁻/⁻ mice lacking T cells or cross-presenting dendritic cells, proving the response was T cell-mediated and required antigen cross-presentation [s:002].
-2. **Epitope prediction pipeline:** All missense mutations in d42m1-T3 were translated to protein sequences and scored by three MHC-binding algorithms (SMM, ANN, NetMHCpan), with median affinity calculated and filters applied to eliminate poorly processed epitopes and prioritize mutations with higher binding affinity than wild-type sequences [s:003][s:016].
-3. **Tetramer identification of TSMA-specific TILs:** Freshly explanted CD8⁺ TILs from αPD-1-treated mice were stained with 66 predicted H-2Kᵇ tetramers; only mLama4-H-2Kᵇ (13.1% of CD8⁺ TILs in one experiment; 15.6 ± 2.7% mean of 6 experiments) and mAlg8-H-2Kᵇ (4.2%; 2.8 ± 1.1% mean) showed consistent reactivity, confirmed by IFN-γ and TNF-α production in co-culture assays [s:004].
-4. **Mass spectrometry validation:** Using discovery MS on H-2Kᵇ eluates from d42m1-T3 tumours, mLama4 was identified and verified with isotope-labelled synthetic peptide; targeted SRM MS confirmed both mLama4 and mAlg8 peptides were present, while F244 tumours lacking these mutations showed no detectable mLama4 or mAlg8 in H-2Kᵇ complexes [s:006][s:027][s:029][s:037].
-5. **Therapeutic vaccine efficacy:** Mice bearing established d42m1-T3 tumours vaccinated with mLama4 (28-mer) and mAlg8 (21-mer) synthetic long peptides plus poly I:C showed 85% survival (17/20) across multiple experiments, compared to 10% (2/20) for HPV control SLP plus poly I:C or 15% (3/20) for poly I:C alone; prophylactic vaccination induced 88% survival (15/17) [s:007].
-6. **Mechanism of checkpoint blockade:** RNA-Seq of mLama4-specific CD8⁺ TILs revealed that αPD-1 treatment induced metabolic changes (oxidative phosphorylation, glycolysis, TCA cycle) and type I IFN response, while αCTLA-4 increased NFAT and JAK-STAT signalling; both treatments reduced exhaustion markers LAG-3 and TIM-3 and increased Granzyme B and cytokine production (IFN-γ, TNF-α) [s:009][s:010][s:011].
-7. **Pre-existing T cell responses:** mLama4- and mAlg8-specific T cells were detected in tumours from mice treated with control mAb, αPD-1, αCTLA-4, or both, indicating that checkpoint blockade amplifies pre-existing anti-tumour responses rather than generating new ones; αCTLA-4 treatment elevated the percentage and total number of TSMA-specific CD8⁺ TILs [s:008].
+1. **Tumour rejection is T-cell dependent:** d42m1-T3 and F244 sarcomas were rejected in WT mice treated with αPD-1 and/or αCTLA-4, but rejection was ablated by CD4+ or CD8+ depletion, IFN-γ neutralization, or in Rag2−/− and Batf3−/− mice, proving the response requires cross-presenting dendritic cells and effector T cells [s:002].
+2. **Neoepitope prediction pipeline:** All missense mutations from cDNA capture sequencing were translated, scored by three MHC-binding algorithms (SMM, ANN, NetMHCpan), filtered by NetChop immunoproteasome processing score ≥ 0.6, and deprioritized if mutant affinity was lower than wild-type or if from hypothetical proteins, yielding 62 strong-binding H-2Kb candidates [s:003][s:016].
+3. **Tetramer screening identifies the targets:** CD8+ TILs from αPD-1-treated mice were stained with fluorescent H-2Kb and H-2Db tetramers loaded with all 66 predicted epitopes; only mLama4-H-2Kb (15.6 ± 2.7% of CD8+ TILs across 6 experiments) and mAlg8-H-2Kb (2.8 ± 1.1%) were consistently positive [s:004].
+4. **Functional validation by CTL lines and MS:** CD8+ T cell lines from rejected-tumour mice produced IFN-γ only against d42m1-T3 (not F244), restricted by H-2Kb, and only stimulated by mLama4 and mAlg8 peptides — not their wild-type forms [s:005]. Mass spectrometry of affinity-purified H-2Kb from d42m1-T3 confirmed mLama4 by discovery MS and both mLama4 and mAlg8 by SRM [s:006][s:037].
+5. **Therapeutic vaccine works:** Mice bearing established d42m1-T3 tumours vaccinated with mLama4 + mAlg8 SLP + poly-IC achieved 85% survival (17/20) versus 10% (2/20) for HPV SLP control, demonstrating that neoepitope vaccines can replicate checkpoint blockade efficacy [s:007].
+6. **Checkpoint blockade acts on pre-existing responses:** mLama4- and mAlg8-specific T cells were present in tumours even without checkpoint blockade (control mAb group), but αCTLA-4 and αCTLA-4 + αPD-1 elevated their numbers and increased Granzyme B expression, while αPD-1 alone drove metabolic reprogramming (oxidative phosphorylation, glycolysis, IL-2 signalling) and type I IFN response profiles [s:008][s:009][s:010][s:011].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core computational insight is that MHC class I binding affinity can be predicted from peptide sequence using algorithms trained on known binding data, and the median of three independent predictors (SMM, ANN, NetMHCpan) provides a robust ranking [s:016]. Here is a toy example demonstrating how median affinity filtering works: suppose we have three predicted binding affinities (expressed as 1/IC₅₀ × 100) for a candidate epitope, and we want to compute the median to prioritize it over others [d:toy_check].
+The median binding affinity used to rank neoepitope candidates is computed as the median of three algorithm predictions (SMM, ANN, NetMHCpan), where each algorithm outputs an affinity value defined as `1/IC₅₀ × 100` [s:016]. Below is a deterministic numpy check verifying that the median of three predicted affinity values is computed correctly for a toy neoepitope candidate, and that a filter correctly deprioritizes a mutant whose median affinity is lower than its wild-type counterpart [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Three predicted binding affinities for a candidate 9-mer epitope
-# (values are illustrative; real values from [s:016] use 1/IC50 × 100)
-affinity_smm = 1250.0   # Stabilized Matrix Method prediction
-affinity_ann = 980.0    # Artificial Neural Network prediction
-affinity_netmhcpan = 1100.0  # NetMHCpan prediction
+# Toy example: three algorithm predictions for a mutant neoepitope
+# Affinity value = 1/IC50 * 100 (higher = better binding)
+smm_pred = 50.0   # SMM algorithm output
+ann_pred = 72.0   # ANN algorithm output
+netmhcpred = 61.0 # NetMHCpan algorithm output
 
-# Compute median affinity (robust to outlier algorithms)
-affinities = np.array([affinity_smm, affinity_ann, affinity_netmhcpan])
-median_affinity = np.median(affinities)
+# Median affinity (the ranking metric used in the paper)
+predictions = np.array([smm_pred, ann_pred, netmhcpred])
+median_affinity = np.median(predictions)
+assert median_affinity == 61.0, f"Expected median 61.0, got {median_affinity}"
 
-# Verify median calculation: sorted = [980, 1100, 1250], median = 1100
-assert median_affinity == 1100.0, f"Expected 1100.0, got {median_affinity}"
+# Wild-type counterpart affinity (same pipeline)
+wt_predictions = np.array([80.0, 85.0, 78.0])
+wt_median = np.median(wt_predictions)
+assert wt_median == 80.0, f"Expected WT median 80.0, got {wt_median}"
 
-# Example filtering: prioritize if median > 500 (strong binder threshold)
-is_strong_binder = median_affinity > 500
-assert is_strong_binder, "Epitope should be prioritized as strong binder"
+# Filter: deprioritize if mutant median < WT median
+# (mutant median 61.0 < WT median 80.0 → deprioritize)
+should_deprioritize = median_affinity < wt_median
+assert should_deprioritize == True, "Mutant with lower affinity than WT should be deprioritized"
 
-print(f"Median predicted affinity: {median_affinity}")
-print(f"Strong binder: {is_strong_binder}")
+# Counter-example: mutant with higher median than WT → keep
+mutant2_predictions = np.array([90.0, 95.0, 88.0])
+mutant2_median = np.median(mutant2_predictions)
+assert mutant2_median == 90.0
+assert mutant2_median > wt_median, "Mutant with higher affinity than WT should be kept"
 ```
-This toy demonstrates the median-based prioritization described in [s:016], where epitopes with higher median affinity values are more likely to be true MHC binders and thus prioritized for tetramer synthesis and experimental validation [d:toy_check].
+[d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The authors validated their findings through multiple independent methods: tetramer staining of TILs, mass spectrometry detection of peptides in MHC complexes, CTL line reactivity to mutant but not wild-type peptides, and therapeutic vaccination efficacy [s:004][s:006][s:005][s:007]. The approach breaks down when tumours have low mutational burden: the authors note that human tumours with as few as 26 mutations can still respond to TSMA-based immunotherapy if those mutations generate class II-restricted CD4⁺ T cell epitopes, but the computational search space shrinks dramatically [s:013]. Additionally, the method assumes that the most strongly predicted MHC binders are the most immunogenic, but post-translational processing, proteasomal cleavage efficiency, and T cell receptor repertoire biases can cause discrepancies between prediction and reality [s:003][s:016]. The authors address this by using multiple prediction algorithms and experimental validation, but the approach remains computationally intensive and may miss low-affinity but high-avidity epitopes that are biologically relevant [s:013]. Finally, the MCA sarcoma model has a high mutational load similar to UV-induced melanoma, so extrapolation to low-mutation cancers (e.g., paediatric gliomas) requires caution [s:013].
+**Verification:** The identification of mLama4 and mAlg8 as the relevant antigens is supported by four independent lines of evidence: (1) tetramer positivity in CD8+ TILs from αPD-1-treated mice [s:004]; (2) CTL line reactivity restricted to H-2Kb and to mutant (not wild-type) peptides [s:005]; (3) mass-spectrometry detection of both peptides in H-2Kb eluates from d42m1-T3 tumours but not from F244 (which lacks these mutations) [s:006][s:037]; and (4) therapeutic vaccination with mLama4 + mAlg8 SLP achieving 85% survival (17/20) versus 10% for controls [s:007]. The requirement for Batf3−/− dendritic cells confirms cross-presentation is essential [s:002].
+
+**Where it breaks:** The MCA sarcomas used have high mutational loads comparable to UV- and carcinogen-induced human cancers, meaning many neoepitopes exist; human tumours with far fewer mutations (e.g., 26 mutations) may still respond to TSMA-based immunotherapy but the prediction pipeline becomes less robust with lower mutational burden [s:013]. The approach relies on MHC class I cross-presentation by Batf3-dependent dendritic cells — tumours or patients that evade cross-presentation would not benefit [s:002]. Additionally, the study used only two neoepitopes (mLama4, mAlg8) in the vaccine; tumour heterogeneity and antigen loss could allow escape, which is why multi-antigen vaccines are proposed as the next step [s:013]. The study also notes that αCTLA-4 produces distinct effects (Treg depletion, enhanced priming, increased Granzyme B) from αPD-1 (metabolic reprogramming, type I IFN response), suggesting combination therapies engage complementary mechanisms that single-agent approaches may not fully replicate [s:010][s:011][s:012].

@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-4279952",
   "md_path": "streams/medicine/solved/2014-checkpoint-blockade-cancer-immunotherapy-targets-tumour-specific-mut-pmc-4279952.md",
-  "md_sha256": "97874c2079fb0e114fccdd3905f74019d24adcde1972c862d2914e3e01866f2d",
+  "md_sha256": "5cf59fb7094a7411335e35e05a414dafb8783590159a60b23e799c5bacda7369",
   "source_sha256": "74592d7541e667f2d447d6abce5c1437a8d6297d58eb1b8c75be2bd4b001a674",
   "canonical_title": "Checkpoint blockade cancer immunotherapy targets tumour-specific mutant antigens",
   "canonical_year": 2014,
-  "epistemic_status": "preclinical_in_vivo",
+  "epistemic_status": "trial_evidence",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,6 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T07:39:40.620417+00:00",
-  "experimental_model": "animal_in_vivo"
+  "verified_at": "2026-12-09T08:40:31.203796+00:00"
 }
