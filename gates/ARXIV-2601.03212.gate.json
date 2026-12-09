@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2601.03212",
+  "md_path": "streams/mathematics/solved/2026-lattice-coverings-and-homogeneous-covering-congruences-arxiv-2601.03212.md",
+  "md_sha256": "c4af620c273361f2e37cb5fa1526c831ab97015f79ee1efc30f0686cfc348c27",
+  "source_sha256": "130dc2e73ac3d46981410480c5b57c1799cfc6afe003d0739e2078c02f9d79d5",
+  "canonical_title": "Lattice coverings and homogeneous covering congruences",
+  "canonical_year": 2026,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:56:14.779722+00:00"
+}
