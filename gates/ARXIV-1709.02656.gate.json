@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1709.02656",
+  "md_path": "streams/ai-solved-science/solved/2019-deep-packet-a-novel-approach-for-encrypted-traffic-classification-us-arxiv-1709.02656.md",
+  "md_sha256": "dafaa02ff229d1a173bb02fc969b9efdadc388b3c6ebc31dfe6e458b85d57b66",
+  "source_sha256": "5917a987ce029e145f420357d2943c54d089f27526f59678f6d284fb65e8dfa1",
+  "canonical_title": "Deep packet: a novel approach for encrypted traffic classification using deep learning",
+  "canonical_year": 2019,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:53:20.509115+00:00"
+}
