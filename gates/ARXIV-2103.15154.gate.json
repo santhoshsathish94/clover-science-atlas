@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-2103.15154",
   "md_path": "streams/engineering/solved/2022-active-ris-vs-passive-ris-which-will-prevail-in-6g-arxiv-2103.15154.md",
-  "md_sha256": "0c5699874c4a2230ee551123554909077d78a34becc7cd955e5731a4568771dc",
+  "md_sha256": "861eaa40a748de3022a24df659d0fe2f2bb6a5e4bad886e39ae613b90e5cf327",
   "source_sha256": "4394e850f90fee8136b7c22adc33f52e262779119d13a4b8513c9342eb0892a4",
   "canonical_title": "Active RIS vs. Passive RIS: Which Will Prevail in 6G?",
   "canonical_year": 2022,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:44:59.149193+00:00"
+  "verified_at": "2026-12-09T05:28:38.508273+00:00"
 }
