@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3701793",
+  "md_path": "streams/mathematics/solved/2013-principled-missing-data-methods-for-researchers-pmc-3701793.md",
+  "md_sha256": "d5939a3204ebf5927ec7ab6f7a9df8d122e72c8bba41434b44860ab194241d5f",
+  "source_sha256": "e83e2f7b85d3d1a20b76f647e1795d3466a7126233bd3192353d2e4aa6816baf",
+  "canonical_title": "Principled missing data methods for researchers",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:57:50.076724+00:00"
+}
