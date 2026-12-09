@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2033193852",
+  "md_path": "streams/physics/solved/2003-mixing-patterns-in-networks-w2033193852.md",
+  "md_sha256": "4a0408d712059c103bb7a9d1d2cab2cf56115ccbc18078fb64cbe76fe0261c1b",
+  "source_sha256": "13081f2c285227163d2c156d3b1da70eafa09269daafaa423d96c0a2239e5c5a",
+  "canonical_title": "Mixing patterns in networks",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:19:53.877935+00:00"
+}
