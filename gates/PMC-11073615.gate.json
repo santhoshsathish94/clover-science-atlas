@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-11073615",
+  "md_path": "streams/materials/solved/2023-chatgpt-chemistry-assistant-for-text-mining-and-the-prediction-of-mo-pmc-11073615.md",
+  "md_sha256": "4ca34608f7ce401e3e50cd66db148f80c19e575b856d2441ec1b48c70e7fbe09",
+  "source_sha256": "4ef6a73cb30e2e7f689a2ab4aac230c3d1f57b5966572e1a5dc0acca98f1ff01",
+  "canonical_title": "ChatGPT Chemistry Assistant for Text Mining and the Prediction of MOF Synthesis",
+  "canonical_year": 2023,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:15:37.839820+00:00"
+}
