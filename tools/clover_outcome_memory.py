@@ -12,7 +12,7 @@ from typing import Any
 import pg_atlas as PG
 
 REPO_ROOT = Path("/opt/clover-atlas/repo")
-GATE_VERSION = "v2.2-pg"
+GATE_VERSION = "v2.3-pg"
 CODE_BLOCK_RE = re.compile(r"```python\s*\n(.*?)```", re.DOTALL)
 SPAN_TAG_RE = re.compile(r"\[(?:s:\d{3}|d:[a-zA-Z0-9_:-]+)\]")
 

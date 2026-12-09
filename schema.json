@@ -54,7 +54,9 @@
     "density_increment",
     "set_valued_or_filippov_relaxation",
     "symmetry_annihilation",
-    "partialling_out"
+    "partialling_out",
+    "catalytic_or_intermediate_relay",
+    "precision_instrumentation_or_calibration"
   ],
   "failure_classes": [
     "combinatorial_blowup",

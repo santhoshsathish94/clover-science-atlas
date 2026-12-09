@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1610.06475",
   "md_path": "streams/computer-science/solved/2017-orb-slam2-an-open-source-slam-system-for-monocular-stereo-and-rgb-d-arxiv-1610.06475.md",
-  "md_sha256": "f03f2a4edf675f1d5b4bd8eb6489f465daf7feff895d9c7a2a23d0782236813f",
+  "md_sha256": "8ff37db4791a471c2cde09d8b0eba062d92b1a69d789e417b0f010d68e45b7e1",
   "source_sha256": "558af8cc11c7d26423d65e2e9c9544ca8ee678544badd1e2c31ba88e5812b620",
   "canonical_title": "ORB-SLAM2: An Open-Source SLAM System for Monocular, Stereo, and RGB-D Cameras",
   "canonical_year": 2017,

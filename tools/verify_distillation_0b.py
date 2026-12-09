@@ -93,6 +93,13 @@ def verify_distilled_markdown(md_text: str, source_spans: list[dict[str, Any]] |
         if op.get("operator_class") == "change_of_representation":
             if not (op.get("dimension_preserving") is True and op.get("bijective") is True):
                 errors.append("change_of_representation_requires_dimension_preserving_and_bijective_true")
+        if meta.get("distillation_status") != "trusted":
+            if op.get("operator_class") == "problem_reduction_or_unified_interface":
+                if not (op.get("formal_reduction_or_ir") is True and len(str(op.get("target_problem_or_ir") or "").strip()) >= 6):
+                    errors.append("problem_reduction_requires_formal_reduction_or_ir_true_and_target")
+            if op.get("operator_class") == "divide_and_conquer_or_multiscale":
+                if len(str(op.get("scale_hierarchy_or_partition") or "").strip()) < 6:
+                    errors.append("divide_and_conquer_requires_explicit_scale_hierarchy_or_partition")
         if op.get("operator_class") == "unclassified_novel":
             if len(str(op.get("proposed_operator_class") or "").strip()) < 4:
                 errors.append("unclassified_novel_requires_proposed_operator_class")

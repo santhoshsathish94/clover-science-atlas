@@ -673,7 +673,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "Allowed `epistemic_status` values: proved | replicated | clinical_consensus | benchmark | theoretical\n"
         "Note on taxonomy precision: scalar-distance radial filters are `invariant_radial_kernel` (NOT `equivariant_message_passing`); "
         "adding ambient dimensions is `dimensional_lifting` whereas restricting 3D->2D is `dimensional_confinement`; "
-        "residual shortcuts are `residual_or_identity_reparameterization`; unified task interfaces are `problem_reduction_or_unified_interface`. "
+        "residual shortcuts are `residual_or_identity_reparameterization`; genuine polynomial/algorithmic reductions or formal data IRs ONLY are `problem_reduction_or_unified_interface` (requires `formal_reduction_or_ir: true` & `target_problem_or_ir` in `operator_card`); `divide_and_conquer_or_multiscale` requires `scale_hierarchy_or_partition` in `operator_card`; dual-cycle catalysis / redox / transient relays are `catalytic_or_intermediate_relay`; new detectors / calibrated instruments breaking a missing-observable wall are `precision_instrumentation_or_calibration` (prefer `unclassified_novel` over forcing a generic label!). "
         "Use `change_of_representation` ONLY for strictly bijective, dimension-preserving coordinate/basis transforms (and ONLY then set `dimension_preserving: true` and `bijective: true` inside `operator_card`).\n"
         "Output ONLY a ```yaml ... ``` block:\n"
         "```yaml\n"
@@ -871,7 +871,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
             break
 
         revisions_used += 1
-        op_err_prefixes = ("change_of_representation_", "unclassified_novel_", "invalid_operator_class", "operator_slot_too_short", "invalid_epistemic_status")
+        op_err_prefixes = ("change_of_representation_", "problem_reduction_requires_", "divide_and_conquer_requires_", "unclassified_novel_", "invalid_operator_class", "operator_slot_too_short", "invalid_epistemic_status")
         op_errs = [e for e in gate_res["errors"] if e.startswith(op_err_prefixes)]
         body_errs = [e for e in gate_res["errors"] if not e.startswith(op_err_prefixes)]
 

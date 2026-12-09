@@ -79,7 +79,7 @@ class FleetCoordinator:
         for b in FLEET_BOXES:
             bname = b["box"]
             try:
-                r = requests.get(f"http://127.0.0.1:{b['lb_local']}/v1/lb/status", timeout=1.5)
+                r = requests.get(f"http://127.0.0.1:{b['lb_local']}/v1/lb/status", timeout=3.5)
                 if r.status_code == 200:
                     d = r.json()
                     self.box_health[bname] = {
