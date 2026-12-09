@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-0909.4061",
   "md_path": "streams/computer-science/solved/2011-finding-structure-with-randomness-probabilistic-algorithms-for-const-arxiv-0909.4061.md",
-  "md_sha256": "4c12af068c95db9996464838134e046a7b5d1f34fbb6bd70b2bf2d68aae79c83",
+  "md_sha256": "521568abcb88d9b0906db9084362e29cb940fcec103fe5af37b5f60bae7e8cd7",
   "source_sha256": "13a82a61ef0747e36fcb6aefa5d7b71c8caf28217b28223a9f75502a4f730fad",
   "canonical_title": "Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix Decompositions",
   "canonical_year": 2011,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:18:05.089119+00:00"
+  "verified_at": "2026-12-09T05:53:17.122527+00:00"
 }

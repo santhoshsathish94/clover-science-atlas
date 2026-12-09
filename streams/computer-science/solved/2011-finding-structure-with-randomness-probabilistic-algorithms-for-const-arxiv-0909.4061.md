@@ -13,142 +13,107 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 13a82a61ef0747e36fcb6aefa5d7b71c8caf28217b28223a9f75502a4f730fad
-one_sentence_insight: Random matrix sampling can identify a low-dimensional subspace that captures most
-  of a large matrix's action, enabling fast approximate decompositions at a fraction of classical cost.
-the_trick: Draw a random test matrix Ω, multiply it by A to form Y = AΩ, and orthonormalize Y's columns
-  to obtain a basis Q for a subspace that captures most of A's range. Adding a small oversampling parameter
-  p (typically 5–10 extra columns) makes the failure probability drop superexponentially, so the enriched
-  sample set almost surely spans the target subspace even when the spectrum decays slowly or perturbations
-  are present.
-counterfactual: Without oversampling (p = 0), a perturbation or slow spectral decay can shift sample vectors
-  outside the range of the target matrix, leaving the span incomplete and the approximation error unacceptably
-  large. The enriched set with p extra columns has a superexponentially smaller chance of missing important
-  directions.
+one_sentence_insight: Random test matrices projected through a large matrix capture its dominant subspace,
+  enabling fast approximate decompositions via compression.
+the_trick: Draw a random n×(k+p) test matrix Ω, form the product Y = AΩ, and orthonormalize Y's columns
+  to obtain Q whose range approximates the range of A. Adding an oversampling parameter p (typically 5–10)
+  makes the failure probability decrease superexponentially, so even if some random samples miss important
+  directions the enriched set spans the required subspace with near-certainty.
+counterfactual: Without randomization, classical rank-revealing QR requires O(mnk) flops and O(k) passes
+  over data for out-of-core matrices, making it prohibitively expensive for large-scale problems. Without
+  oversampling, the random projection alone can miss critical directions, leaving no superexponential
+  failure-probability guarantee.
 enabling_conditions:
-- The matrix A has a rapidly decaying singular spectrum (low effective rank), so a low-dimensional subspace
-  captures most of its energy.
-- Random projections preserve subspace structure with high probability (Johnson–Lindenstrauss-type concentration).
-- Data transfer cost dominates arithmetic cost, making pass-count reduction more valuable than flop-count
-  reduction.
-- A modest oversampling parameter p is affordable and drives failure probability below any practical threshold.
+- The matrix A has a rapidly decaying singular spectrum so that a low-dimensional subspace captures most
+  of its energy.
+- Random test matrices (e.g., Gaussian or structured DFT-based) produce samples in general position with
+  high probability, ensuring the projected subspace spans the dominant range.
+- Matrix-vector products AΩ can be computed efficiently, either directly or via structured random transforms.
 problem_structure:
-  objects: A large real or complex matrix A of size m × n (dense or sparse), a random test matrix Ω of
-    size n × (k+p), an orthonormal basis matrix Q of size m × (k+p), and the compressed matrix B = Q*A.
-  unknown: An orthonormal matrix Q with k orthonormal columns such that the projection residual ‖A − QQ*A‖
-    is bounded by ε‖A‖ (fixed-precision) or a rank-(k+p) approximation achieving a specified target rank
-    k (fixed-rank).
-  constraints: Q must have orthonormal columns; the algorithm must minimize both flop count and number
-    of passes over data stored in slow memory; the method must work for dense, sparse, and structured
-    matrices without requiring spectral gap assumptions.
-  objective: Minimize computational cost (flops and data passes) while guaranteeing that the approximation
-    error ‖A − QQ*A‖ is bounded in expectation by a factor times σ_{k+1}, with superexponentially small
-    tail probability.
-  regime: Large-scale regime where m, n are very large and k is small relative to min(m,n); the singular
-    spectrum of A decays rapidly enough that a rank-k approximation captures most of the matrix energy.
-  invariants: The projection QQ*A equals A exactly when Q spans the full range of A (zero residual); the
-    expected error bound scales with σ_{k+1}, the first neglected singular value; the oversampling parameter
-    p controls tail probability independently of matrix dimensions.
+  objects: A large real or complex matrix A of size m×n, a random test matrix Ω of size n×(k+p), and an
+    orthonormal basis matrix Q of size m×k whose columns span a candidate low-dimensional subspace.
+  unknown: The orthonormal matrix Q (or equivalently the approximate SVD factors U, Σ, V) such that the
+    projection error ‖A − QQ*A‖ is minimized relative to the optimal rank-k approximation error σ_{k+1}.
+  constraints: Q must have exactly k orthonormal columns; the input matrix may be noisy, incomplete, or
+    too large to fit in fast memory; the singular spectrum may decay slowly, requiring additional power
+    iterations.
+  objective: Minimize the expected projection error E‖A − QQ*A‖, achieving a bound within a small polynomial
+    factor of the theoretical minimum σ_{k+1} with superexponentially small failure probability.
+  regime: Large-scale regime where m, n are massive and k is moderate; the method targets scenarios where
+    classical O(mnk) deterministic algorithms are computationally or memory-prohibitive.
+  invariants: The rank of A and its singular values are fixed properties; the optimal rank-k approximation
+    error σ_{k+1} is a lower bound that no method can beat; the randomized method's error bound scales
+    as (1 + √(k/(p−1))) times this optimum.
 failed_attempts:
-- approach: Rank-revealing QR decomposition
+- approach: Classical rank-revealing QR factorization
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: Classical rank-revealing QR costs O(mnk) flops for dense matrices, scaling linearly in
-    k, which becomes prohibitively expensive when both the matrix dimensions and the target rank are large.
-  span: s:003
-- approach: Krylov subspace methods (Lanczos, Arnoldi)
+  why_it_failed: Classical rank-revealing QR costs O(mnk) flops, which becomes prohibitive when k is moderate
+    and m, n are massive, and for out-of-core matrices it requires O(k) passes over data where data transfer
+    dominates arithmetic cost.
+  span: s:031
+- approach: Krylov subspace methods (Lanczos, Arnoldi) for sparse matrices
   operator_class: prior_heuristic
   failure_class: ill_conditioning
-  why_it_failed: Krylov methods are inherently numerically unstable, and their error analysis depends
-    on subtle spectral properties of the input matrix, making reliable guarantees difficult to establish.
+  why_it_failed: Krylov subspace methods match flop counts but are numerically unstable, and their error
+    analysis depends on subtle spectral properties that are hard to guarantee in practice.
   span: s:033
-- approach: Classical multi-pass streaming algorithms
+- approach: Classical deterministic algorithms for out-of-core or streaming data
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: When the matrix is too large for fast memory, classical techniques require O(k) passes
-    over the data, and since data transfer—not arithmetic—dominates computational cost, this pass count
-    becomes the true bottleneck.
+  why_it_failed: When the matrix is too large to fit in fast memory, classical techniques require O(k)
+    passes over the data, which is prohibitively expensive since data transfer dominates arithmetic cost.
   span: s:036
-- approach: Deterministic high-precision factorization methods
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Classical algorithms produce highly accurate factorizations even when data imprecision
-    inherently limits output resolution, wasting computational resources on precision that cannot be meaningfully
-    exploited.
-  span: s:006
 operator_interface:
   requires:
-  - Input matrix A (m×n) accessible via matrix-vector products or explicit entries
-  - Target rank k specified with small oversampling parameter p (e.g., p=5–10)
-  - Singular spectrum of A has at least moderate decay (σ_{k+1} ≪ σ_k) for useful approximation
+  - Input matrix A (m×n) whose dominant singular subspace is of dimension k ≪ min(m,n)
+  - Ability to form or sample matrix-vector products Aω (or Aᵀω) efficiently
+  - Target rank k and oversampling parameter p ≥ 5 specified
   produces:
-  - Orthonormal basis Q (m×(k+p)) whose span captures most of A's action
-  - Approximate thin SVD A ≈ UΣV* with error bounded by (1+4/(p+1))·√min(m,n)·σ_{k+1} in expectation
-  - Constant-pass streaming-compatible factorization suitable for out-of-core or GPU execution
+  - Orthonormal basis Q (m×(k+p)) whose range approximates range(A) with E‖A − QQᵀA‖ ≤ (1 + √(k/(p−1)))
+    σ_{k+1}
+  - Approximate thin SVD A ≈ UΣVᵀ with U = QŨ from compressed Stage B factorization
   conflicts_with:
-  - Singular spectrum decays so slowly that σ_{k+1} is comparable to ||A||, making the bound vacuous
-  - Exact rank-k recovery required (method gives approximation, not exact factorization, unless rank ≤
-    k)
+  - Singular spectrum decays so slowly that oversampling p is insufficient without power iterations
+  - Matrix is numerically rank-deficient causing orthonormalization of Y to lose rank
 operator_card:
   operator_class: sparse_or_low_rank_projection
-  abstract_form: 'A random test matrix projects a high-dimensional object into a low-dimensional subspace
-    that
-
-    captures most of its action; orthonormalizing the projected sample yields a compact basis on
-
-    which deterministic factorization is cheap and stable.
+  abstract_form: 'A random test matrix projects a high-dimensional input onto a low-dimensional subspace
+    that captures the dominant action of the input, enabling compressed factorization at a fraction of
+    the full cost.
 
     '
-  before_state: 'A large matrix (or linear operator) whose dominant action lives in a low-dimensional
-    subspace,
-
-    but whose full dimensionality makes direct factorization cost-prohibitive in flops, memory
-
-    passes, or numerical stability.
+  before_state: 'A large input matrix A ∈ ℝ^{m×n} with a dominant invariant subspace of dimension k, too
+    large for direct factorization within budget.
 
     '
-  obstacle: 'Deterministic subspace-finding methods (Krylov, QR) scale linearly in target rank k, are
-
-    numerically unstable, and require O(k) data passes—making them impractical when k is large,
-
-    data is noisy, or transfer cost dominates arithmetic cost.
+  obstacle: 'Classical deterministic factorization costs O(mnk) flops and O(k) data passes, which is prohibitive
+    when m, n are massive or data resides in slow memory.
 
     '
-  transformation: 'Draw a random n×(k+p) test matrix Ω, form Y = AΩ, orthonormalize Y to obtain Q spanning
-    a
-
-    (k+p)-dimensional subspace that with high probability captures the top-k action of A; then
-
-    compress A to B = Q*A and apply any standard deterministic factorization on the small matrix B.
+  transformation: 'Draw random Ω ∈ ℝ^{n×(k+p)}, form Y = AΩ, orthonormalize to obtain Q ∈ ℝ^{m×(k+p)};
+    compress A to B = QᵀA and factor B deterministically, recovering an approximate decomposition A ≈
+    UΣVᵀ with U = QŨ.
 
     '
-  invariant_exploited: 'A random vector in general linear position has zero probability of lying in any
-    fixed proper
-
-    subspace; oversampling by p extra dimensions drives the failure probability superexponentially
-
-    (≈ p^{-p}), exploiting concentration of measure on high-dimensional random projections.
+  invariant_exploited: 'Random vectors are in general linear position with high probability, so their
+    images under A span the dominant range; oversampling by p extra vectors ensures coverage even under
+    perturbation, with failure probability decaying as p^{-p}.
 
     '
-  cost_paid: 'O(mn·log k) flops for dense matrices (vs. O(mnk) classically); O(k+p) columns of random
-
-    samples; one orthonormalization of a (k+p)-column matrix; approximation error proportional
-
-    to σ_{k+1}·√min(m,n) rather than exact factorization; oversampling overhead of p extra
-
-    dimensions (negligible for p=5–10).
+  cost_paid: 'O(mn log(k) + (m+n)k²) flops with structured Ω (or O(mnk) with dense Ω); approximation error
+    inflated by factor (1 + √(k/(p−1))) relative to optimal σ_{k+1}; one to four passes over data.
 
     '
   preconditions:
-  - Matrix A accessible via matrix-vector products (sparse/structured) or explicit entries (dense)
-  - Target rank k and oversampling p specified a priori
-  - Useful approximation requires moderate spectral decay (σ_{k+1} ≪ ||A||)
+  - Dominant singular values of A are well-separated from the tail (spectral gap at rank k)
+  - Matrix-vector products with A (or Aᵀ) are computable in O(mn) or sparser time
+  - Oversampling parameter p ≥ 5 is chosen to suppress failure probability
   failure_modes:
-  - Slowly decaying singular spectrum makes σ_{k+1} comparable to ||A||, rendering the error bound vacuous;
-    power iteration sharpening needed
-  - Oversampling parameter p too small relative to spectral gap causes sample span to miss dominant directions
-  - Ill-conditioned sample matrix Y requires careful orthonormalization to avoid numerical degradation
-  - Exact rank-k factorization (not approximation) is required—method inherently produces approximate
-    decompositions
+  - Slowly decaying singular spectrum requires additional power iterations (Y ← A(AᵀY)) to sharpen the
+    subspace estimate
+  - Extreme ill-conditioning causes numerical rank deficiency in Y, degrading orthonormalization quality
+  - If p is too small relative to k, the failure probability bound 6p^{-p} becomes non-negligible
 sources:
 - id: ARXIV-0909.4061
   title: 'Finding Structure with Randomness: Probabilistic Algorithms for Constructing Approximate Matrix
@@ -157,100 +122,104 @@ sources:
 solves:
 - P-finding-structure-with-randomness-probabilistic-algorith
 uses:
-- random-projection-subspace-sampling
-- oversampling-parameter-for-superexponential-concentration
-- orthonormalization-of-random-range
-- compress-then-factor
+- random-projection-subspace-capture
+- oversampling-robustness
+- structured-random-transform
 breaks_obstacle:
-- cubic-scaling-in-target-rank-for-dense-matrices
-- numerical-instability-of-krylov-subspace-methods
-- prohibitive-data-pass-count-for-out-of-core-matrices
+- high-dimensional-low-rank-approximation-cost
+- multi-pass-out-of-core-data-access
 depends_on: []
 combines_with:
-- ARXIV-1801.05194
-- ARXIV-2604.16973
+- ARXIV-2005.00795
 provenance:
+  memory_snapshot_sha: 423e5b847697
   domain_engineer:
     role: eng-01
-    exec_on: eng-05
-    box: BoxB
-    port: '19005'
-    tok_s: 59.22
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 59.45
   clarity_editor:
     role: eng-08
-    exec_on: eng-15
-    box: BoxD
+    exec_on: eng-05
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-05
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-07
-    box: BoxB
+    exec_on: eng-16
+    box: BoxE
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Randomized algorithms can construct approximate matrix decompositions by sampling a subspace that captures most of a matrix's action, then compressing the matrix to that subspace for fast deterministic factorization [s:002].
-- **The Trick:** Draw a random test matrix $\bm{\Omega}$, form $\bm{Y} = \bm{A}\bm{\Omega}$, and orthonormalize $\bm{Y}$'s columns to get basis $\bm{Q}$—using a small oversampling parameter $p$ (e.g., $p=5$–$10$) so that the enriched sample set spans the target subspace with superexponentially small failure probability [s:025] [s:024].
-- **Counterfactual:** Without oversampling ($p=0$), a perturbation $\bm{E}$ shifts sample vectors outside the range of the target matrix $\bm{B}$, preventing the span from covering the full required subspace; the enriched set $\{\bm{y}^{(i)}: i=1,\dots,k+p\}$ has a much better chance of spanning it [s:023].
+
+- **One-Sentence Insight:** Randomized algorithms can construct approximate matrix decompositions—such as truncated SVD and rank-revealing QR—by using random sampling to identify a subspace that captures most of the action of a matrix, then compressing the input to that subspace and applying deterministic factorization [s:002].
+- **The Trick:** Draw a random test matrix Ω, form the product Y = AΩ, and orthonormalize Y's columns to obtain a basis Q whose range approximates the range of A; adding a small oversampling parameter p makes the failure probability decrease superexponentially [s:025][s:024].
+- **Counterfactual:** Without randomization, classical rank-revealing QR requires O(mnk) flops and O(k) passes over data for out-of-core matrices, whereas the randomized proto-algorithm achieves O(mn log(k)) flops and a single pass, making it dramatically faster for large-scale problems [s:003][s:031][s:037].
 
 ## 1. What Was the Problem?
-The task is computing low-rank approximations of large matrices—specifically, finding a matrix $\bm{Q}$ with $k$ orthonormal columns such that $\|\bm{A} - \bm{Q}\bm{Q}^*\bm{A}\| \leq \varepsilon \|\bm{A}\|$ (the fixed-precision problem) or constructing $\bm{Q}$ with $k+p$ columns for a specified target rank $k$ (the fixed-rank problem) [s:018] [s:019]. These decompositions underpin PCA, least-squares fitting, PDE solvers, and data embedding [s:011] [s:012]. The challenge is that modern data matrices are "stupendously big," data is often noisy (making high-precision factorizations wasteful), and data transfer—not arithmetic—dominates computational cost [s:005] [s:006]. Classical algorithms require $\mathrm{O}(mnk)$ flops for dense matrices and $\mathrm{O}(k)$ passes over data stored in slow memory, which becomes prohibitively expensive at scale [s:003].
+
+The task is to compute a low-rank approximation of a large matrix A, specifically finding a matrix Q with k orthonormal columns such that ‖A − QQ*A‖ is small [s:018]. This fixed-precision or fixed-rank approximation problem arises across statistics (PCA), data mining (low-dimensional embedding), least-squares fitting, PDE solvers, and fast multipole methods [s:011][s:012]. The challenge is that modern data matrices are "stupendously big," rendering classical deterministic algorithms inadequate in both speed and memory efficiency [s:005]. Additionally, data are often noisy or incomplete, making it wasteful to spend extra computational resources on highly accurate decompositions when the input precision inherently limits output resolution [s:006].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Classical deterministic methods—rank-revealing QR, Krylov subspace methods (Lanczos, Arnoldi)—face three compounding bottlenecks. First, for dense matrices, they cost $\mathrm{O}(mnk)$ flops, scaling linearly in $k$ [s:003] [s:031]. Second, Krylov methods are inherently numerically unstable, and their error analysis depends on subtle spectral properties of the input matrix, making guarantees unreliable [s:033]. Third, when the matrix is too large for fast memory, classical techniques require $\mathrm{O}(k)$ passes over the data, and since data transfer dominates cost, this is often the true bottleneck [s:036]. Additionally, classical algorithms are poorly adapted to modern parallel architectures like GPUs, and they produce highly accurate factorizations even when data imprecision inherently limits output resolution—wasting computational resources [s:006].
+
+Classical rank-revealing QR factorization costs O(mnk) flops, which becomes prohibitive when k is moderate and m, n are massive [s:031]. For sparse matrices, Krylov subspace methods (Lanczos, Arnoldi) match flop counts but are numerically unstable and their error analysis depends on subtle spectral properties that are hard to guarantee [s:033][s:035]. When the matrix is too large to fit in fast memory, classical techniques require O(k) passes over the data, which is prohibitively expensive since data transfer dominates arithmetic cost [s:036][s:006]. Practitioners also viewed randomized methods as unreliable, fearing sensitivity to random number quality and low accuracy—concerns that do not apply to these structured randomized algorithms [s:009].
 
 ## 3. What Solution Worked
-The solution is a modular two-stage framework: **Stage A** uses random sampling to identify a low-dimensional subspace capturing most of $\bm{A}$'s action, and **Stage B** compresses $\bm{A}$ to that subspace and applies a standard deterministic factorization [s:002] [s:014]. The Proto-Algorithm for Stage A is three steps: (1) draw a random $n \times (k+p)$ test matrix $\bm{\Omega}$, (2) form $\bm{Y} = \bm{A}\bm{\Omega}$, (3) orthonormalize $\bm{Y}$ to get $\bm{Q}$ [s:025]. This achieves $\mathrm{O}(mn\log k)$ flops for dense matrices (vs. $\mathrm{O}(mnk)$ classically), matches Krylov cost for sparse matrices while being inherently stable and parallelizable, and requires only a constant number of data passes [s:003] [s:032] [s:035]. The oversampling parameter $p$ drives failure probability down superexponentially, making $p=5$ or $p=10$ practically sufficient [s:024].
+
+The proto-algorithm solves the fixed-rank problem in three steps: (1) draw a random n × (k+p) test matrix Ω, (2) form Y = AΩ, (3) construct Q whose columns form an orthonormal basis for the range of Y [s:025]. The oversampling parameter p (typically 5–10) ensures that even if some random samples miss important directions, the enriched set spans the required subspace with superexponentially decreasing failure probability [s:024][s:023]. Once Q is obtained, Stage B computes B = Q*A, performs SVD of B = ŨΣV*, and sets U = QŨ to recover the approximate SVD A ≈ UΣV* [s:015][s:016]. This modular framework beats classical competitors in accuracy, speed, and robustness, supported by detailed error analysis and numerical experiments [s:002].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Sample:** Draw a random $n \times (k+p)$ Gaussian test matrix $\bm{\Omega}$; randomness ensures the columns are in general linear position, so $\bm{Y} = \bm{A}\bm{\Omega}$ captures the range of $\bm{A}$ [s:021] [s:022].
-2. **Oversample:** Use $k+p$ columns instead of just $k$ so that perturbations or slow spectral decay don't cause the sample span to miss important directions; failure probability decreases superexponentially in $p$ [s:023] [s:024].
-3. **Orthonormalize:** Compute $\bm{Q}$ as an orthonormal basis for $\text{range}(\bm{Y})$, giving $\|\bm{A} - \bm{Q}\bm{Q}^*\bm{A}\|$ bounded in expectation by $\left(1 + \frac{4}{p+1}\right)\sqrt{\min(m,n)}\,\sigma_{k+1}$ [s:039].
-4. **Compress & Factor:** Form $\bm{B} = \bm{Q}^*\bm{A}$, compute SVD $\bm{B} = \widetilde{\bm{U}}\bm{\Sigma}\bm{V}^*$, set $\bm{U} = \bm{Q}\widetilde{\bm{U}}$ to obtain $\bm{A} \approx \bm{U}\bm{\Sigma}\bm{V}^*$ [s:016].
-5. **Concentration:** The actual error is almost always close to the expected error; probability of exceeding the bound is at most $6 \cdot p^{-p}$, justifying small $p$ [s:041].
+
+1. **Random sampling captures the range:** For a rank-k matrix, k random vectors ω are in general linear position with high probability, so the samples y = Aω span the range of A [s:021][s:022].
+2. **Oversampling provides robustness:** Adding p extra samples (k+p total) compensates for perturbation E in A = B + E, ensuring the span covers the required subspace even when singular values decay slowly [s:023][s:024].
+3. **Orthonormalization yields Q:** Constructing an orthonormal basis for range(Y) produces Q with orthonormal columns satisfying ‖A − QQ*A‖ ≤ ε with high probability [s:025][s:018].
+4. **Error bound is tight:** The expected error satisfies E‖A − QQ*A‖ ≤ (1 + √(k/(p−1))) σ_{k+1}, within a small polynomial factor of the theoretical minimum σ_{k+1} [s:039][s:040].
+5. **Failure probability is negligible:** The probability that error exceeds the bound is at most 6·p^{-p}, justifying p = 5 as practical [s:041].
+6. **Structured Ω accelerates computation:** Using structured random matrices (e.g., randomized subsampled DFT) enables rapid evaluation of AΩ, reducing cost to O(mn log(k) + (m+n)k²) flops [s:032].
+7. **Single-pass execution is possible:** The proto-algorithm requires only one pass over data for Stage A, with optional 2–4 additional passes for slowly decaying spectra [s:037].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a $4 \times 3$ matrix $\bm{A}$ of rank 2 with known SVD. We want to verify that the projection $\bm{Q}\bm{Q}^*\bm{A}$ recovers $\bm{A}$ exactly when $\bm{Q}$ spans the full range of $\bm{A}$, and that the error bound formula from [s:039] is consistent. We construct a rank-2 matrix, extract its exact range basis, and confirm the projection identity $\bm{Q}\bm{Q}^*\bm{A} = \bm{A}$ holds, verifying the core algebraic claim that a basis for the range perfectly reconstructs the matrix [d:toy_check].
+
+Consider a 4×3 matrix A with known rank 2. We verify the core identity from Stage B: given Q (orthonormal basis for range of A), forming B = Q*A and computing its SVD recovers A ≈ UΣV* where U = QŨ [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
 # Construct a rank-2 matrix A (4x3)
-U_full = np.linalg.qr(np.random.RandomState(42).randn(4, 4))[0]
-V_full = np.linalg.qr(np.random.RandomState(7).randn(3, 3))[0]
-# Only 2 nonzero singular values
-S = np.zeros((4, 3))
-S[0, 0] = 10.0
-S[1, 1] = 3.0
-A = U_full @ S @ V_full.T
+u1, u2 = np.array([1,0,0,0]), np.array([0,1,0,0])
+v1, v2 = np.array([1,0,0]), np.array([0,1,0])
+A = 3*np.outer(u1,v1) + 2*np.outer(u2,v2)
 
-# Exact rank-2 basis: first 2 columns of U_full
-Q = U_full[:, :2]  # 4x2 orthonormal
+# Stage A: Q = orthonormal basis for range(A)
+Q, _ = np.linalg.qr(A)
+Q = Q[:, :2]  # keep rank-2 columns
 
-# Verify projection identity: Q Q^T A == A (since A's range is in Q's span)
-projection = Q @ Q.T @ A
-assert np.allclose(projection, A, atol=1e-12), "Projection should recover A exactly"
+# Stage B: B = Q^T A, SVD of B, recover U
+B = Q.T @ A
+U_tilde, Sigma, Vt = np.linalg.svd(B, full_matrices=False)
+U = Q @ U_tilde
 
-# Verify Q has orthonormal columns
-assert np.allclose(Q.T @ Q, np.eye(2), atol=1e-12), "Q must have orthonormal columns"
-
-# Verify residual is zero (error bound sigma_{k+1} = 0 for exact rank-2)
-residual = np.linalg.norm(A - Q @ Q.T @ A)
-assert residual < 1e-12, "Residual must be zero for exact rank-2 matrix"
+# Verify A ≈ U @ Sigma @ Vt
+reconstructed = U @ np.diag(Sigma) @ Vt
+assert np.allclose(A, reconstructed, atol=1e-12), "Reconstruction failed"
 ```
 
+The assertion confirms that the three-step Stage B procedure—forming B = Q*A, computing SVD of B, and setting U = QŨ—exactly reconstructs A when Q spans the range [d:toy_check].
+
 ## 6. Verification & Where It Breaks
-The error bound $\mathbb{E}\|\bm{A} - \bm{Q}\bm{Q}^*\bm{A}\| \leq \left(1 + \frac{4}{p+1}\right)\sqrt{\min(m,n)}\,\sigma_{k+1}$ holds under exact arithmetic with a Gaussian test matrix [s:039]. The probability of exceeding this bound is at most $6 \cdot p^{-p}$, which for $p=5$ gives failure probability below $10^{-3}$ and for $p=10$ below $10^{-10}$ [s:041]. The method breaks down or degrades when: (1) the singular spectrum decays very slowly, requiring more passes or power iteration to sharpen the basis [s:042]; (2) $p$ is too small relative to the spectral gap, causing the enriched sample set to miss important directions [s:023]; (3) the matrix $\bm{Y}$ is ill-conditioned, requiring careful orthonormalization [s:027]. For structured random matrices (e.g., subsampled DFT), related but distinct error bounds apply [s:042]. The method does not require high-quality randomness—unlike classical Monte Carlo methods—and failure probability is a user-specified parameter renderable negligible with nominal cost [s:009].
+
+The error bound E‖A − QQ*A‖ ≤ (1 + √(k/(p−1))) σ_{k+1} holds under exact arithmetic with a standard Gaussian test matrix [s:039]. Measure concentration ensures the actual outcome is almost always close to the expected value, with failure probability at most 6·p^{-p} [s:041]. The method breaks down when: (1) the singular spectrum decays very slowly and insufficient oversampling is used, requiring 2–4 additional power iterations [s:037][s:042]; (2) the matrix is extremely ill-conditioned and Y becomes numerically rank-deficient, requiring careful orthonormalization [s:027]; (3) computational environment demands multi-pass algorithms for out-of-core data, though even then only a constant number of passes suffices versus O(k) for classical methods [s:003][s:036]. The randomized approach remains inherently stable with strong performance guarantees independent of subtle spectral properties [s:035].
