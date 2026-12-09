@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2097764239",
+  "md_path": "streams/physics/solved/2015-molcas-8-new-capabilities-for-multiconfigurational-quantum-chemical-w2097764239.md",
+  "md_sha256": "8a9e9906f8d7a22842b81d863a6d4a28f63b3109577b9e0fa38466a64fb82dbf",
+  "source_sha256": "c09617a1c499c0f44d1a3c77506dcdc37cfd85fe323abc89c14ed220c73c0872",
+  "canonical_title": "Molcas 8: New capabilities for multiconfigurational quantum chemical calculations across the periodic table",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:29:34.816913+00:00"
+}
