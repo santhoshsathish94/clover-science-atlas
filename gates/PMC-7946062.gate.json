@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-7946062",
   "md_path": "streams/medicine/solved/2019-ultra-processed-diets-cause-excess-calorie-intake-and-weight-gain-an-pmc-7946062.md",
-  "md_sha256": "597a4cbb09a73f9c1143c41595d2d256547b3372bb347fbcb7b562cfe180d89a",
+  "md_sha256": "9d29bdc01146aa2f8021a2bf1f50ea6ebbb683fbdab736ee295df81b0c704df4",
   "source_sha256": "48fb70bf3bcd08845a2287bc609492e804438d6dcb0009f30cd14559324a91c0",
   "canonical_title": "Ultra-Processed Diets Cause Excess Calorie Intake and Weight Gain: An Inpatient Randomized Controlled Trial of Ad Libitum Food Intake",
   "canonical_year": 2019,
-  "epistemic_status": "replicated",
+  "epistemic_status": "trial_evidence",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:39:37.674591+00:00"
+  "verified_at": "2026-12-09T04:34:41.167538+00:00"
 }
