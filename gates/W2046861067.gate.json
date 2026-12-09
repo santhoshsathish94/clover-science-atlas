@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2046861067",
+  "md_path": "streams/engineering/solved/2008-energy-harvesting-from-the-nonlinear-oscillations-of-magnetic-levita-w2046861067.md",
+  "md_sha256": "37dcb35f45507925f61e9ac36dfb8572e2089ee9cd24eb74bd323abb05595138",
+  "source_sha256": "b46abc04930d2fe127f2cd0eaca36e426f5ce3aeec31fb290ee52322866ec4e5",
+  "canonical_title": "Energy harvesting from the nonlinear oscillations of magnetic levitation",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:56:07.398534+00:00"
+}
