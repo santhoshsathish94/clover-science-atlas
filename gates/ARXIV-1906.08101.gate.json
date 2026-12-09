@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1906.08101",
+  "md_path": "streams/ai-solved-science/solved/2021-pre-training-with-whole-word-masking-for-chinese-bert-arxiv-1906.08101.md",
+  "md_sha256": "c56d7ec2d06e50f85903b5a4d423fcfbb52cbc5f70daaa177de674842fbb3188",
+  "source_sha256": "b64889771aa6207fb74b761511bbf88e7c8d436eb569b63ce788e1cbea61c3da",
+  "canonical_title": "Pre-Training With Whole Word Masking for Chinese BERT",
+  "canonical_year": 2021,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:14:11.560592+00:00"
+}
