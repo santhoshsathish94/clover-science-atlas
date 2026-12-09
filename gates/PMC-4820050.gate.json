@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4820050",
+  "md_path": "streams/medicine/solved/2015-the-effect-of-malaria-control-on-plasmodium-falciparum-in-africa-bet-pmc-4820050.md",
+  "md_sha256": "e1c120d9a6503c6b2e4fd7ca8014d88de8060446f05c94a8957ff86ffbe781b1",
+  "source_sha256": "14857f96bb758aade69323c7f8c1bcd6aee3101b7cad3e4394ab292b890eeec8",
+  "canonical_title": "The effect of malaria control on Plasmodium falciparum in Africa between 2000 and 2015",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:02:29.074986+00:00"
+}
