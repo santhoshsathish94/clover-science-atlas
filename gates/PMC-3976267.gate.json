@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3976267",
+  "md_path": "streams/neuroscience/solved/2014-capillary-pericytes-regulate-cerebral-blood-flow-in-health-and-disea-pmc-3976267.md",
+  "md_sha256": "14d6334177b74345ae2ad207e94ce94b5a9ae0cb4eeda76b44fb9835854d2d22",
+  "source_sha256": "76b59e23854ec5dfb787786b0fbb3b7d5fbcc49ea739cdab0e767e461dc5d09a",
+  "canonical_title": "Capillary pericytes regulate cerebral blood flow in health and disease",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:24.182494+00:00"
+}
