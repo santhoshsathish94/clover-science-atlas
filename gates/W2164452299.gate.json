@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2164452299",
+  "md_path": "streams/computer-science/solved/2006-stable-signal-recovery-from-incomplete-and-inaccurate-measurements-w2164452299.md",
+  "md_sha256": "7de6d518ff66ff47ad5f41cb2fa4076d7c5c7691f4f2c92e9b80e86fcf34b093",
+  "source_sha256": "0f96469435817144bdeb4affcaa00496eba40f244ce940f09bdef2e9e5e5d9b5",
+  "canonical_title": "Stable signal recovery from incomplete and inaccurate measurements",
+  "canonical_year": 2006,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:11:12.429821+00:00"
+}
