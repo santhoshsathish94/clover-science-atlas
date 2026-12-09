@@ -7,157 +7,157 @@ year: 2026
 streams:
 - engineering
 solved_by: Human
-epistemic_status: replicated
+epistemic_status: benchmark
 distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 0bdc82baed081f5b5e29a035b76e2a744c5cdcdb8a16b9c40a40a76f206399d4
-one_sentence_insight: VLA models fail at contact-rich manipulation because they lack tactile perception,
-  and the fix is a dual-level framework feeding tactile information into both high-level planning and
-  low-level control without fine-tuning the base VLA.
-the_trick: A pretrained tactile-language model (Octopi) converts raw GelSight sensor frames into text
-  descriptions that a VLM planner can consume, while a BRIDGeR interpolant controller takes VLA-generated
-  action chunks as its source distribution and refines them conditioned on aggregated tactile force signals,
-  leaving the base VLA weights untouched. This dual-level injection—linguistic at planning, force-vector
-  at control—sidesteps the need for large multi-modal tactile-language-action datasets entirely.
-counterfactual: Without any tactile feedback, GPT-4o cannot infer object properties like hardness or water
-  content from vision alone, performing at random-guessing levels on forced-choice queries. Removing tactile
-  from planning alone drops task success by up to 58%, and removing it from control alone drops success
-  by up to 58%.
+one_sentence_insight: Dual-level tactile feedback—linguistic descriptions for planning and continuous
+  force signals for control—enables VLA models to succeed at contact-rich manipulation without fine-tuning
+  the base model.
+the_trick: A pretrained tactile-language model (Octopi) converts raw GelSight sensor frames into semantic
+  text descriptions (e.g., "hard," "rough") that a VLM task planner can consume, while a separate interpolant-based
+  diffusion controller (BRIDGeR) refines VLA-generated action chunks using aggregated tactile force vectors
+  from a marker array. These two independent tactile pathways—one linguistic, one continuous—complement
+  each other without requiring any modification to the base VLA model's weights.
+counterfactual: Without tactile feedback at either level, GPT-4o produces consistently non-committal responses
+  for contact properties, and the base RDT policy generates imprecise trajectories causing premature releases
+  and failed grasps, reducing task success rates by up to 58%.
 enabling_conditions:
-- A pretrained tactile-language model (Octopi) capable of converting GelSight tactile frames into linguistic
-  descriptions of object properties without task-specific training.
-- A pretrained VLM (GPT-4o) that can consume free-text tactile descriptions in-context alongside scene
-  images for planning.
-- A diffusion-based interpolant controller (BRIDGeR) that can use VLA-generated action chunks as its source
-  distribution rather than Gaussian noise, enabling refinement without retraining the VLA.
-- A compact tactile force representation aggregating a 7×9 marker array into a single 3D force vector
-  (X, Y, M) to reduce noise while preserving contact information.
-- Supervised training data pairing VLA-generated action sequences with expert action sequences for controller
-  calibration.
+- A pretrained tactile-language model (Octopi) exists that can map GelSight sensor frames to semantic
+  text descriptions without task-specific fine-tuning.
+- The base VLA model (RDT) produces action chunks of sufficient quality that a lightweight interpolant
+  controller can refine them, rather than needing to generate actions from scratch.
+- GelSight Mini sensors with embedded marker arrays provide both surface geometry images and per-marker
+  force vectors from a single contact event.
+- The VLM planner (GPT-4o) can consume structured linguistic descriptions and produce updated manipulation
+  instructions in a cyclical plan-act-reflect loop.
 problem_structure:
-  objects: A Vision-Language-Action (VLA) policy mapping scene images and language instructions to action
-    chunks; a tactile sensor stream (GelSight RGB frames with marker array); a tactile-language model
-    producing text descriptions; a diffusion-based interpolant controller operating on action distributions.
-  unknown: The mapping from visual scene state plus tactile contact signals to refined robot action sequences
-    that succeed at contact-rich manipulation tasks requiring knowledge of object compliance, texture,
-    or contact events.
-  constraints: The base VLA model weights must remain frozen (no fine-tuning). Tactile signals are low-dimensional
-    (3D force vector) relative to visual inputs. The controller must operate at 8 Hz while tactile sensors
-    sample at ≥25 Hz. No large multi-modal tactile-language-action datasets exist for joint fine-tuning.
-  objective: Maximize task success rate on contact-rich manipulation (cup placement, wiping, peeling)
-    by integrating tactile feedback at both planning and control levels without modifying the base VLA.
-  regime: Real-world contact-rich manipulation with a 7-DOF Franka Emika Panda arm, GelSight Mini tactile
-    sensor, and pretrained foundation models (GPT-4o, DINOv2, Octopi) operating in a zero-shot or few-shot
-    adaptation regime with 20 trials per condition.
-  invariants: The base VLA policy parameters remain fixed throughout. The tactile force aggregation is
-    a linear sum over marker vectors, preserving additivity. The interpolant controller's source distribution
-    is always the VLA-generated action chunk, maintaining the VLA's coarse intent as a structural anchor.
+  objects: A sequence of manipulation tasks defined by language instructions, visual observations (RGB
+    frames), proprioceptive states (joint angles/velocities), and tactile observations (GelSight sensor
+    frames and per-marker force vectors). Action chunks are sequences of end-effector commands of length
+    T_i.
+  unknown: The correct sequence of manipulation actions (grasp trajectories, placement targets, wiping
+    paths, peeling motions) conditioned on object properties (hardness, roughness, fill level) that are
+    only observable through tactile contact.
+  constraints: The base VLA model has no native mechanism to process tactile inputs and cannot be fine-tuned.
+    Tactile information must be injected through external modules. The interpolant controller operates
+    at 8 Hz, limiting high-frequency tactile integration. The gripper control setup differs from Octopi's
+    pretraining dataset, creating contact measurement discrepancies.
+  objective: Maximize task success rate across contact-rich manipulation tasks (cup placement, wiping,
+    peeling) by integrating tactile feedback at both planning and control levels without modifying the
+    base VLA model.
+  regime: Contact-rich manipulation with compliant or ambiguous object properties where visual-only perception
+    is insufficient; evaluated within-task across object positioning and target location variations, not
+    cross-task generalization.
+  invariants: The base VLA model weights remain frozen throughout. The aggregated force representation
+    m_t = (X, Y, M) is invariant to individual marker noise due to summation. The dual-level architecture
+    ensures that removing either tactile pathway degrades performance, confirming both are necessary.
 failed_attempts:
-- approach: Task-specific tactile policies trained for individual manipulation tasks
+- approach: Task-specific tactile-augmented policies (augmented 3D tactile point observations, tactile-informed
+    dynamics models, slow-fast architectures)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior work explored tactile sensing only in task-specific policies, not in large-scale
-    foundation models, leaving the integration problem unsolved for generalist robot manipulation.
-  span: s:003
-- approach: Existing VLA models relying on visual and proprioceptive feedback alone
+  why_it_failed: These approaches primarily addressed control-level improvements for specific tasks rather
+    than providing a general framework, leaving the planning-level integration of tactile information
+    unaddressed.
+  span: s:012
+- approach: Feeding raw tactile images directly to a VLM planner (GPT-4o)
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing VLA models rely on visual and proprioceptive feedback alone, which limits their
-    effectiveness in contact-rich tasks where object properties and contact dynamics provide critical
-    information that is visually ambiguous.
-  span: s:011
-- approach: Recent tactile-augmented policies using augmented 3D tactile point observations or tactile-informed
-    dynamics models
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: These approaches primarily address control-level improvements for specific tasks and
-    do not tackle the planning side at all, leaving high-level tactile reasoning completely unaddressed.
-  span: s:012
+  why_it_failed: GPT-4o given raw tactile images achieved only 50% success on force prediction and 60%
+    on hardness inference, demonstrating that raw sensor frames lack the structured abstraction a VLM
+    needs to reason about contact properties.
+  span: s:029
 - approach: Tactile feedback for language-conditioned policy excluding visual perception
   operator_class: prior_heuristic
   failure_class: missing_observable
   why_it_failed: One prior work incorporated tactile feedback for language-conditioned policy but excluded
-    visual perception entirely, making it a partial solution that cannot handle spatial reasoning required
-    for manipulation.
+    visual perception entirely, making it unable to handle the full manipulation pipeline requiring both
+    visual scene understanding and tactile contact reasoning.
   span: s:011
-- approach: Fine-tuning the base VLA on multi-modal tactile-language-action data
+- approach: Base VLA model (RDT) without any tactile augmentation
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The absence of large multi-modal tactile-language-action datasets makes fine-tuning the
-    base VLA impractical, as no such datasets exist at scale to support joint training across vision,
-    language, and touch.
-  span: s:005
+  failure_class: missing_observable
+  why_it_failed: The base RDT policy relies solely on visual and proprioceptive feedback, generating imprecise
+    trajectories that cause premature releases and failed grasps in contact-rich tasks, with tactile ablation
+    showing up to 58% success rate reduction.
+  span: s:035
 operator_interface:
   requires:
-  - A frozen base policy producing action chunks from visual and language inputs only (no tactile channel)
-  - A tactile sensor stream yielding per-contact-point force or deformation signals
-  - A pretrained tactile-to-language model capable of mapping tactile frames to natural-language property
-    descriptions
-  - A pretrained visual encoder producing fixed-dimensional state embeddings
+  - A base action-generation policy producing coarse action chunks (no tactile conditioning required)
+  - A secondary sensor stream yielding raw per-element contact measurements (e.g., per-marker force vectors)
+  - A pretrained cross-modal translator (sensor-to-language or sensor-to-compact-vector) available at
+    inference time
+  - Paired demonstrations (coarse policy outputs + expert trajectories) for supervised refinement-controller
+    training
   produces:
-  - Tactile-aware high-level task plans expressed as updated language instructions
-  - Refined low-level action trajectories conditioned on aggregated tactile force and visual state
-  - Dual-level tactile grounding without modifying base policy weights
+  - Refined action trajectories conditioned on both visual state and aggregated tactile signal
+  - Updated high-level task instructions incorporating semantic descriptions of contact properties
+  - Compact force representation (summed vector + magnitude) suitable for low-frequency conditioning
   conflicts_with:
-  - Tasks where tactile contact is irrelevant or sensor noise exceeds signal (e.g., free-space reaching)
-  - Systems requiring end-to-end fine-tuning of the base policy with tactile gradients (this operator
-    explicitly freezes the base)
-  - Control loops demanding sub-window latency below the interpolant controller's operating frequency
+  - Systems where the base policy cannot be frozen or bypassed (dual-level architecture assumes base policy
+    is opaque)
+  - Tasks requiring high-frequency (>25 Hz) tactile-reactive control when the refinement controller operates
+    at lower frequency
+  - Domains where the sensor-to-language translator's pretraining distribution diverges from the deployment
+    contact regime
 operator_card:
-  operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A frozen base solver is augmented with a dual-level feedback wrapper: a high-level translator
-    converts a previously unobserved sensor modality into the base solver''s native input representation
-    (language), while a low-level interpolant controller refines the base solver''s output distribution
-    conditioned on aggregated low-dimensional summaries of that same sensor modality—both without modifying
-    the base solver''s parameters.
+  operator_class: divide_and_conquer_or_multiscale
+  abstract_form: 'A single sensor modality is decomposed into two independent processing pathways operating
+    at different abstraction levels—a discrete semantic channel for high-level planning and a continuous
+    low-dimensional signal channel for low-level control refinement—each tailored to the representational
+    strengths of its target consumer, without modifying the base policy.
 
     '
-  before_state: 'A base solver accepts modality A (visual + language) and produces outputs, but is structurally
-    blind to modality B (tactile). No training data pairing modality B with the base solver''s native
-    format exists at scale, making direct fine-tuning infeasible.
+  before_state: 'A base policy generates action trajectories from visual and proprioceptive inputs only;
+    a secondary sensor stream exists but has no integration pathway into either the planning or control
+    hierarchy.
 
     '
-  obstacle: 'The base solver''s input interface does not admit modality B, and the absence of large paired
-    multi-modal datasets rules out end-to-end fine-tuning. Naively injecting raw modality B signals into
-    the control loop introduces high-dimensional noise that degrades rather than improves output quality.
+  obstacle: 'The base policy''s representation space does not natively accommodate the secondary sensor
+    modality, and directly injecting raw sensor data into either the planner or the controller degrades
+    performance (raw sensor images to a language planner yield ~50% accuracy; unaggregated per-element
+    signals are too noisy for the controller).
 
     '
-  transformation: '(1) A pretrained translator maps raw modality B frames into the base solver''s native
-    representation (text), enabling the solver to consume modality B without architectural change. (2)
-    A low-dimensional aggregate of modality B (summed force vector) conditions a stochastic-interpolant
-    controller that treats the base solver''s output distribution as its source distribution (not Gaussian
-    noise) and diffuses toward a refined distribution. (3) A sliding-window strategy segments the base
-    solver''s output for sequential refinement, preserving reactivity at window boundaries.
+  transformation: '(1) Route the secondary sensor stream through a pretrained cross-modal translator to
+    produce discrete semantic labels consumed by the high-level planner, replacing raw signals with a
+    compressed linguistic abstraction. (2) Independently aggregate per-element sensor readings into a
+    single compact vector (summed force + magnitude) and feed it as conditioning input to a refinement
+    controller that interpolates from the base policy''s action distribution toward expert-like actions,
+    trained via supervised learning on paired coarse/expert trajectories.
 
     '
-  invariant_exploited: 'Additive aggregation of per-sensor-point force vectors into a single low-dimensional
-    summary reduces noise variance by averaging out spatially uncorrelated sensor noise while preserving
-    the net force signal—a variance-reduction identity analogous to coherent summation.
+  invariant_exploited: 'The two abstraction levels exploit complementary information channels: the semantic
+    channel captures categorical properties (hardness, roughness) invariant to exact force magnitudes,
+    while the continuous channel captures graded force information invariant to semantic labels. Aggregation
+    of per-element signals exploits the additive decomposition of contact forces, reducing a high-dimensional
+    noisy signal to a low-dimensional robust summary without losing task-relevant information.
 
     '
-  cost_paid: 'Latency from the cyclical replan loop (tactile-to-language translation + VLM inference per
-    cycle); the interpolant controller operates at a fixed frequency (8 Hz) that under-utilizes higher-frequency
-    sensor signals; the modular loose coupling introduces potential redundancy between the two feedback
-    levels; the translator''s domain gap (pretraining distribution vs. deployment distribution) degrades
-    certain property inferences.
+  cost_paid: 'Requires two auxiliary models (cross-modal translator + refinement controller) trained on
+    separate data; the refinement controller operates at reduced frequency (8 Hz) and cannot exploit high-frequency
+    sensor dynamics (≥25 Hz); the semantic translator''s accuracy degrades when the deployment contact
+    regime diverges from its pretraining distribution; generalization is limited to within-task variation
+    rather than cross-task transfer.
 
     '
   preconditions:
-  - A pretrained translator exists that maps modality B into the base solver's native input format
-  - A pretrained visual encoder provides fixed-dimensional state embeddings for the interpolant controller
-  - Expert action trajectories are available to supervise the interpolant controller via paired (base-output,
-    expert-output) sequences
-  - The tactile sensor produces spatially distributed per-point signals suitable for additive aggregation
+  - A secondary sensor stream with per-element spatial resolution (enabling aggregation)
+  - A pretrained cross-modal translator mapping sensor observations to a representation the high-level
+    planner can consume
+  - A frozen or opaque base policy whose outputs can be treated as a source distribution for refinement
+  - Paired expert demonstrations for supervised training of the refinement controller
   failure_modes:
-  - If the translator's pretraining domain diverges from the deployment domain, property descriptions
-    become unreliable (e.g., hardness misclassification)
-  - If the base solver's action chunks are systematically wrong (not just noisy), the interpolant controller
-    cannot correct structural errors—it only refines within the source distribution's support
-  - If the task requires sub-window reactive control (e.g., rapid contact transitions), the sliding-window
-    granularity introduces harmful latency
-  - If modality B signals are absent or saturated (no contact), the aggregated force vector becomes uninformative
-    and the controller degenerates to identity
+  - If the cross-modal translator's pretraining distribution diverges significantly from the deployment
+    sensor regime, semantic labels become unreliable and planning-level feedback degrades
+  - If the base policy's action chunks are too coarse or too long, the refinement controller cannot correct
+    mid-chunk errors, limiting improvement
+  - If the task requires high-frequency reactive control (≥25 Hz), the refinement controller's lower operating
+    frequency becomes a bottleneck
+  - If per-element sensor aggregation loses spatial structure critical to the task (e.g., torque-sensitive
+    manipulation requiring moment arms), the compact force summary is insufficient
 sources:
 - id: ARXIV-2507.17294
   title: 'VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback'
@@ -165,101 +165,98 @@ sources:
 solves:
 - P-vla-touch-enhancing-vision-language-action-model-with-du
 uses:
-- tactile-to-language-translation
-- interpolant-based-action-refinement
-- aggregated-force-reduction
-- sliding-window-segmented-execution
-- cyclical-plan-act-replan-loop
+- divide_and_conquer_or_multiscale
 breaks_obstacle:
-- missing-tactile-channel-in-foundation-model
-- no-fine-tuning-data-for-multimodal-vla
-- contact-rich-task-blindness-from-vision-only
+- modality_gap_in_foundation_model
+- raw_signal_overload_at_planning_level
 depends_on: []
 combines_with:
-- ARXIV-2409.12514
-- ARXIV-1901.03035
+- ARXIV-2503.08548
 provenance:
+  memory_snapshot_sha: 7fe25dc47677
   domain_engineer:
     role: eng-06
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 59.27
+    exec_on: eng-06
+    box: BoxB
+    port: '19006'
+    tok_s: 60.83
   clarity_editor:
     role: eng-08
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
   operator_normalizer:
     role: eng-10
-    exec_on: eng-00
-    box: BoxA
+    exec_on: eng-06
+    box: BoxB
   intake_triage:
     role: eng-11
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-04
+    box: BoxB
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-16
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-19
+    exec_on: eng-17
     box: BoxE
-    score: 4
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** VLA models fail at contact-rich manipulation because they lack tactile perception, and the fix is a dual-level framework that feeds tactile information into both high-level task planning (via a tactile-language model producing linguistic descriptions) and low-level action refinement (via a diffusion-based interpolant controller), all without fine-tuning the base VLA. [s:002] [s:006]
-- **The Trick:** Instead of retraining the VLA on tactile data, the method uses a pretrained tactile-language model (Octopi) to convert raw GelSight sensor frames into text descriptions that a VLM planner can consume, and a BRIDGeR interpolant controller that takes VLA-generated action chunks as its source distribution and refines them conditioned on aggregated tactile force signals $(X, Y, M)$, leaving the base VLA weights untouched. [s:007] [s:018] [s:019]
-- **Counterfactual:** Without any tactile feedback, GPT-4o cannot infer object properties like hardness or water content from vision alone—its responses are "consistently non-committal" and forced choices perform at random-guessing levels; removing tactile from planning alone drops task success by up to 58%, and removing it from control alone drops success by up to 58%. [s:029] [s:035]
+
+- **One-Sentence Insight:** Dual-level tactile feedback—linguistic descriptions at the planning level and continuous force signals at the control level—enables VLA models to succeed at contact-rich manipulation tasks without any fine-tuning of the base VLA model [s:002].
+- **The Trick:** A pretrained tactile-language model (Octopi) converts raw GelSight sensor frames into semantic text (e.g., "hard," "rough") for a VLM task planner, while a separate interpolant-based diffusion controller (BRIDGeR) refines VLA-generated action chunks using aggregated tactile force vectors, creating two independent but complementary tactile pathways [s:007][s:018].
+- **Counterfactual:** Without tactile feedback at either level, GPT-4o produces consistently non-committal responses ("I can't determine") for contact properties, and the base RDT policy generates imprecise trajectories causing premature releases and failed grasps, reducing task success rates by up to 58% [s:029][s:035].
 
 ## 1. What Was the Problem?
-State-of-the-art Vision-Language-Action (VLA) models are trained predominantly on visual, language, and action data, with no intrinsic mechanism to process or reason over tactile inputs. [s:005] This means they cannot determine object compliance, surface texture, or contact events—information that is visually ambiguous and critical for contact-rich manipulation tasks like picking up a lidded cup with water inside, selecting the right sponge texture, or peeling a mango with controlled pressure. [s:003] [s:027] The bottleneck is twofold: first, most pretrained foundation models have never seen tactile data, so there is no straightforward way to feed touch into their planning loops; second, existing VLA pipelines have no architecture for integrating low-dimensional tactile signals into action generation without full fine-tuning, which would require large multi-modal datasets that do not yet exist at scale. [s:005] [s:002] The challenge is to make generalist robot policies tactilely aware at both the planning and control levels without modifying the base VLA model. [s:006]
+
+State-of-the-art Vision-Language-Action (VLA) models lack the ability to interpret and use tactile signals, which fundamentally limits their effectiveness in contact-rich manipulation tasks where object compliance, surface texture, and contact events matter [s:002][s:003]. Vision alone cannot reliably determine object hardness, surface roughness, or whether a cup contains water—properties that are visually ambiguous but critical for correct task execution [s:003]. Current VLA models are predominantly trained on visual, language, and action data with no intrinsic mechanisms to process or reason over tactile inputs [s:005]. Incorporating tactile sensing into large-scale foundation models is further complicated by the absence of large multi-modal datasets that pair tactile signals with manipulation demonstrations [s:002]. The challenge is twofold: enabling an agent to acquire and plan with tactile information when pretrained models have no prior exposure to tactile data, and integrating tactile sensing into existing VLA pipelines without retraining the base model [s:005].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior work explored tactile sensing only in task-specific policies, not in large-scale foundation models, leaving the integration problem unsolved. [s:003] Existing VLA models rely on visual and proprioceptive feedback alone, which limits their effectiveness in contact-rich tasks where object properties and contact dynamics provide critical information. [s:011] Recent tactile-augmented policies—using augmented 3D tactile point observations, tactile-informed dynamics models, or slow-fast architectures—primarily address control-level improvements for specific tasks and do not tackle the planning side at all. [s:012] One prior work incorporated tactile feedback for language-conditioned policy but excluded visual perception entirely, making it a partial solution. [s:011] The fundamental gap is that no existing system simultaneously addresses tactile-informed high-level planning and tactile-informed low-level control within a single VLA pipeline, and the absence of large multi-modal tactile-language-action datasets makes fine-tuning the base VLA impractical. [s:002] [s:005]
+
+Prior research explored integrating tactile sensing into task-specific policies, but incorporating tactile information into large-scale foundation models remained underexplored [s:003]. Existing VLA models rely primarily on visual and proprioceptive feedback, which limits their effectiveness in contact-rich tasks where object properties and contact dynamics provide critical information [s:011]. Recent tactile-augmented policies demonstrated improved manipulation through augmented 3D tactile point observations, tactile-informed dynamics models, and slow-fast architectures, but these approaches primarily addressed control-level improvements for specific tasks rather than providing a general framework [s:012]. One prior work incorporated tactile feedback for language-conditioned policy but excluded visual perception entirely [s:011]. The fundamental bottleneck was architectural: VLA models had no native mechanism to process tactile inputs, and simply feeding raw tactile images to a VLM planner proved insufficient—GPT-4o given raw tactile images achieved only 50% success on force prediction and 60% on hardness inference [s:029].
 
 ## 3. What Solution Worked
-The solution is VLA-Touch, a modular dual-level tactile feedback framework with three components that work together without fine-tuning the base VLA. [s:006] At the planning level, a pretrained tactile-language model called Octopi converts sequences of GelSight tactile frames (6 frames) into linguistic descriptions of object properties like hardness and roughness, which are fed to a GPT-4o VLM planner to generate updated manipulation instructions. [s:017] [s:015] At the control level, a BRIDGeR interpolant-based diffusion controller takes the VLA-generated action chunk as its source distribution (instead of Gaussian noise) and refines it conditioned on visual state $s_t$ and aggregated tactile force $m_t = (X, Y, M)$ computed from a $7 \times 9$ marker array on the GelSight sensor. [s:018] [s:019] The controller is trained via supervised learning on paired VLA-generated and expert action sequences, and at inference uses a sliding-window refinement strategy over non-overlapping segments of the action chunk. [s:021] This architecture is inspired by the human neural system: the VLM planner maps to the prefrontal cortex, the tactile-language model to the secondary somatosensory cortex, and the tactile-augmented controller to the posterior parietal cortex. [s:006] [s:007]
+
+VLA-Touch introduces a modular, dual-level tactile feedback framework that enhances VLA models without fine-tuning the base model [s:002][s:006]. At the planning level, a pretrained tactile-language model (Octopi) processes sequences of 6 tactile frames from a GelSight Mini sensor and converts them into linguistic descriptions of object properties such as hardness and roughness, which are fed to a GPT-4o task planner for updated manipulation instructions [s:017]. At the control level, an interpolant-based diffusion controller (BRIDGeR) refines VLA-generated action chunks by conditioning on aggregated tactile force signals—computed from a 7×9 marker array on the GelSight sensor—producing a summed force vector and magnitude m_t = (X, Y, M) [s:019]. The controller uses stochastic interpolants that diffuse from the informative VLA-generated action distribution rather than from Gaussian noise, and is trained via supervised learning on paired VLA-generated and expert action sequences [s:018][s:021]. This architecture achieves up to 40% improvement in planning efficiency and up to 35% higher manipulation success rates compared to vision-only VLA baselines [s:008].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Tactile-to-language pipeline for planning:** The GelSight Mini sensor captures RGB images of gel deformation from a $7 \times 9$ marker array during contact. [s:013] Octopi processes 6 consecutive tactile frames and outputs a linguistic description of object properties (roughness, hardness). [s:017] This text is injected into the GPT-4o planner's context alongside the scene image, enabling it to make contact-property-dependent decisions—such as distinguishing a filled cup from an empty one—that are impossible from vision alone. [s:015] [s:029]
-2. **Interpolant controller for action refinement:** Rather than starting from Gaussian noise, BRIDGeR uses stochastic interpolants that diffuse from the VLA-generated action distribution toward a refined distribution. [s:018] The controller conditions on visual embeddings from a pretrained DINOv2 model and low-dimensional tactile force $(X, Y, M)$ aggregated from per-marker force vectors, reducing noise compared to using individual marker forces. [s:019] [s:004]
-3. **Sliding-window execution:** At inference, the full VLA action chunk of length $T_a$ is divided into non-overlapping segments of length $T_i \leq T_a$, each refined sequentially by the interpolant controller before execution. [s:021] This allows the controller to process the entire chunk while remaining reactive to tactile feedback at each window boundary. [s:021]
-4. **Cyclical planning loop:** After each manipulation instruction completes or exceeds maximum steps, Octopi is re-triggered on recent tactile signals, producing updated linguistic feedback for the VLM planner to generate the next instruction. [s:015] This interleaved planning-control loop continues until the task goal is achieved. [s:015]
-5. **Empirical validation:** The interpolant controller improved base RDT task success rates by 42% (Cup), 140% (Wipe), and 67% (Peel), and outperformed an LSTM-based residual controller by 67%, 100%, and 42% respectively. [s:031] Dual-level tactile feedback yielded up to 35% higher task success than using tactile feedback at only one level. [s:008]
+
+1. **Tactile sensing hardware:** A GelSight Mini sensor with an elastomeric gel membrane and embedded 7×9 marker arrays captures contact deformation as RGB images, from which surface geometry and force information are extracted [s:013].
+2. **Planning-level tactile loop:** After each manipulation instruction completes, Octopi converts the recent 6 tactile frames into a linguistic description (e.g., hardness, roughness), which GPT-4o uses to generate updated instructions—creating a cyclical plan-act-reflect loop [s:015][s:017].
+3. **Linguistic abstraction beats raw images:** Providing structured language descriptions to GPT-4o achieved 90% success for force prediction and 75% for hardness, versus 50% and 60% respectively with raw tactile images [s:029].
+4. **Control-level refinement:** The BRIDGeR interpolant controller takes VLA-generated action chunks of length T_i, conditions on current state s_t (RGB + proprioception) and tactile force m_t = (X, Y, M), and outputs refined actions â_t via sliding-window processing [s:019][s:021].
+5. **Aggregated force representation:** Per-marker force vectors from the 7×9 array are aggregated into a single summed force vector and magnitude, reducing noise and providing a compact representation compared to individual marker forces [s:019].
+6. **Supervised training of the controller:** The interpolant controller is trained on paired VLA-generated and expert action sequences, with states sampled from expert demonstrations and corresponding source actions generated by the VLA model [s:021].
+7. **Dual-level synergy:** Removing tactile feedback from planning reduces success rates by 44% (Cup), 58% (Wipe), and 14% (Peel); removing it from control decreases performance by 33% (Cup), 58% (Wipe), and 43% (Peel)—confirming both levels are critical [s:035].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core tactile force aggregation computes per-marker force vectors from a $7 \times 9$ marker array, then sums them into a single 3D force vector $(X, Y, M)$ where $M$ is the magnitude. [s:019] This compact representation is fed to the interpolant controller instead of individual marker forces, reducing noise. [s:019] Below is a toy verification of this aggregation identity: given $N$ per-marker force vectors, the summed force vector equals the element-wise sum, and its magnitude equals the Euclidean norm of that sum. [d:toy_check]
+
+Consider the tactile force aggregation step: per-marker force vectors from the 7×9 GelSight array are summed to produce a single force vector m_t = (X, Y, M) [s:019]. Below is a deterministic numpy check verifying that summing per-marker force components yields the correct aggregated force vector and magnitude [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Simulate 3 marker force vectors (3D: X, Y, magnitude)
-markers = np.array([
-    [1.0, 2.0, 3.0],
-    [-0.5, 1.5, 0.8],
-    [0.3, -0.7, 1.2],
-])
+# Simulated per-marker force vectors (3 markers for brevity)
+fx = np.array([1.2, -0.5, 0.8], dtype=np.float64)
+fy = np.array([0.3, 0.7, -0.2], dtype=np.float64)
 
-# Aggregate: summed force vector
-summed_force = markers.sum(axis=0)  # [s:019]
+# Aggregated force components
+X = np.sum(fx)
+Y = np.sum(fy)
+M = np.sqrt(X**2 + Y**2)
 
-# Magnitude of summed force
-magnitude = np.linalg.norm(summed_force)
-
-# Verify: magnitude equals Euclidean norm of summed components
-assert np.isclose(magnitude, np.sqrt(summed_force[0]**2 + summed_force[1]**2 + summed_force[2]**2)), \
-    "Magnitude mismatch"
-
-# Verify: summed force equals element-wise sum
-assert np.allclose(summed_force, [1.0 + (-0.5) + 0.3, 2.0 + 1.5 + (-0.7), 3.0 + 0.8 + 1.2]), \
-    "Sum mismatch"
-
-print(f"Summed force: {summed_force}, Magnitude: {magnitude:.4f}")
+# Expected values
+assert np.isclose(X, 1.5, atol=1e-10)
+assert np.isclose(Y, 0.8, atol=1e-10)
+assert np.isclose(M, np.sqrt(1.5**2 + 0.8**2), atol=1e-10)
 ```
 
+The aggregated force m_t = (X, Y, M) feeds directly into the interpolant controller as the tactile conditioning signal, replacing individual marker-level forces to reduce noise [s:019]. This compact representation allows the BRIDGeR controller to process tactile information at 8 Hz alongside visual embeddings from a pretrained DINOv2 model [s:004][s:041].
+
 ## 6. Verification & Where It Breaks
-The system was validated on three real-world contact-rich tasks (Cup, Wipe, Peel) using a Franka Emika Panda with a Robotiq 2F-140 gripper and GelSight Mini sensor, with 20 trials per condition. [s:023] [s:027] Ablation studies confirmed that both tactile and visual feedback are essential: removing tactile feedback reduced cup placement success by 50%, wiping by 42%, and peeling by 50%; removing visual feedback also degraded performance, particularly for spatial positioning tasks like cup placement (30% reduction). [s:037] [s:038] [s:039] Key limitations include: (1) the gripper control setup differs from Octopi's pretraining dataset, creating discrepancies in contact measurements that particularly compromise hardness interpretation; (2) generalization was tested only across object positioning and target locations, not across fundamentally different tasks; and (3) the interpolant controller operates at 8 Hz and does not fully leverage high-frequency tactile signals (≥25 Hz) that could enhance dynamic interactions. [s:041] The framework is modular and loosely coupled, which enables isolation of tactile effects but may introduce redundancy and latency between the planner, tactile model, and controller. [s:010] [s:041]
+
+The interpolant controller consistently achieves the highest success rates across all three tasks: it improves base RDT task success rates by 42% (Cup), 140% (Wipe), and 67% (Peel), and outperforms the residual controller by 67% (Cup), 100% (Wipe), and 42% (Peel) [s:031]. Ablation confirms both modalities are essential: removing tactile feedback reduces cup placement success by 50%, wiping by 42%, and peeling by 50%; removing visual feedback reduces complete wiping from 12/20 to 8/20 and complete peeling from 10/20 to 5/20 [s:037][s:038][s:039]. The system has several acknowledged limitations: the gripper control setup differs from Octopi's pretraining dataset, creating discrepancies in contact measurements that particularly compromise hardness interpretation [s:041]. The interpolant controller operates at 8 Hz and does not yet fully leverage high-frequency tactile signals (≥25 Hz) that could enhance performance during dynamic interactions [s:041]. Generalization was tested only across object positioning and target locations within each task, not across tasks, which would require significantly more training [s:041].

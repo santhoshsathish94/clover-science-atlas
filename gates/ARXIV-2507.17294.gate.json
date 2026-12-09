@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-2507.17294",
   "md_path": "streams/engineering/solved/2026-vla-touch-enhancing-vision-language-action-model-with-dual-level-tac-arxiv-2507.17294.md",
-  "md_sha256": "d0dcc8b3be6cb17d515646217102d138d333ec6d924196e93b9525ae9177769b",
+  "md_sha256": "be1048a6b6c2097d42f1bc18eadc33758f51e09c884635b90dcb31096d2dd89e",
   "source_sha256": "0bdc82baed081f5b5e29a035b76e2a744c5cdcdb8a16b9c40a40a76f206399d4",
   "canonical_title": "VLA-Touch: Enhancing Vision-Language-Action Model With Dual-Level Tactile Feedback",
   "canonical_year": 2026,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:04:35.802506+00:00"
+  "verified_at": "2026-12-09T06:05:18.869425+00:00"
 }
