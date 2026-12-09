@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3607247",
+  "md_path": "streams/ai-solved-science/solved/2013-unique-in-the-crowd-the-privacy-bounds-of-human-mobility-pmc-3607247.md",
+  "md_sha256": "b57e5f3e84807f8f2c45d880491de29f759592f448b232054b9b3901dfe5e52f",
+  "source_sha256": "029caad97e9807029dca9a8b02170ff918e59aad75e7f95da1adfdadb2c9b953",
+  "canonical_title": "Unique in the Crowd: The privacy bounds of human mobility",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:31:50.740175+00:00"
+}
