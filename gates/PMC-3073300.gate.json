@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3073300",
+  "md_path": "streams/medicine/solved/2008-senescence-of-activated-stellate-cells-limits-liver-fibrosis-pmc-3073300.md",
+  "md_sha256": "889381aa76340c0726b6eccab4e56fb315946eee3740ece6688d67244a26e7cb",
+  "source_sha256": "fdf4c31c40c0a0be14c0baaf3c817fcbfcf5f41fc78f6881dcbe70af658d98d2",
+  "canonical_title": "Senescence of Activated Stellate Cells Limits Liver Fibrosis",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:17:46.435651+00:00"
+}
