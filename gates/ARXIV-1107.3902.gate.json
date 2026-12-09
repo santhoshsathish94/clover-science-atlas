@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1107.3902",
+  "md_path": "streams/materials/solved/2011-macroscopic-superconducting-current-through-a-silicon-surface-recons-arxiv-1107.3902.md",
+  "md_sha256": "c284789a5a2a9ec980d8ce138c02cc812b5d8bbe2f6ef5c996f42eca9f380cea",
+  "source_sha256": "27430b10b5fa281da8b039ce17e1227ef55c01f650293f90130e7b16c278ad58",
+  "canonical_title": "Macroscopic Superconducting Current through a Silicon Surface Reconstruction with Indium Adatoms: Si(111)-(R7$\\times$R3)-In",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:17:07.163307+00:00"
+}
