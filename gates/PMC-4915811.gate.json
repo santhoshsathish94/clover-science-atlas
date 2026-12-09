@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4915811",
+  "md_path": "streams/neuroscience/solved/2016-exercise-promotes-the-expression-of-brain-derived-neurotrophic-facto-pmc-4915811.md",
+  "md_sha256": "4034a82bc32d80b1fe989c9ff17953e2c0ebd1ebc3f6905da40334d1a56bbfe6",
+  "source_sha256": "a893a738a1b2026e264e2d80a7c006a9f636b5acd77766aa633f72e5619a2238",
+  "canonical_title": "Exercise promotes the expression of brain derived neurotrophic factor (BDNF) through the action of the ketone body \u03b2-hydroxybutyrate",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:09:34.698189+00:00"
+}
