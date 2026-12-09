@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2016413885",
+  "md_path": "streams/engineering/solved/2003-structural-optimization-using-sensitivity-analysis-and-a-level-set-m-w2016413885.md",
+  "md_sha256": "e7a9ed1dbc3b733a08d20d619d20e4cbe0317aa4f74051b516d6da22b98e11c8",
+  "source_sha256": "0cb16eeec90c98b1b3c7970d5a6244bd6f9a542d58b8e13735bef73deedb6153",
+  "canonical_title": "Structural optimization using sensitivity analysis and a level-set method",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:29:52.946492+00:00"
+}
