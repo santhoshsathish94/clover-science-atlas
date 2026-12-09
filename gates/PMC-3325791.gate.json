@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-3325791",
   "md_path": "streams/computer-science/solved/2011-detecting-novel-associations-in-large-data-sets-pmc-3325791.md",
-  "md_sha256": "d64e6a8e12faac9144721ce203555619ba908b54e56c4b6a882d548b6903b09d",
+  "md_sha256": "18aebf336197135b06a460d8237542c1ea62fd58d94ce6a2c2bff7f289a82c70",
   "source_sha256": "472e86c040130f618bd5a343f7011b7293f72e8abafaf74a437a427c0a23d44c",
   "canonical_title": "Detecting Novel Associations in Large Data Sets",
   "canonical_year": 2011,
-  "epistemic_status": "proved",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:23:32.334118+00:00"
+  "verified_at": "2026-12-09T06:06:07.733195+00:00"
 }
