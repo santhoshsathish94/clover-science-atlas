@@ -6,7 +6,7 @@ epistemic_status: computationally_screened
 epistemic_ladder: open_investigation -> computationally_screened -> experimentally_supported -> solved
 streams: ["earth-climate", "chemistry", "materials", "engineering"]
 exact_verifier_bridge: "Thermodynamic Gibbs & Donnan selectivity screen"
-updated_utc: "2026-12-09T13:01:56Z"
+updated_utc: "2026-12-09T13:05:00Z"
 ---
 
 # Thermodynamically Bounded Low-Energy Brackish Desalination & Selective Trace-Ion Removal
