@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4506746",
+  "md_path": "streams/chemistry/solved/2015-dynamic-profiling-of-the-protein-life-cycle-in-response-to-pathogens-pmc-4506746.md",
+  "md_sha256": "581b75b7a1142d427e8fb9cc32c7b588ea4c8f2d557569d6d08458d006911f50",
+  "source_sha256": "8fa54eddd74b69da48b94a037444f8cc5a8c7d096c18ef2d61ab8989d7763054",
+  "canonical_title": "Dynamic profiling of the protein life cycle in response to pathogens",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:22:17.330958+00:00"
+}
