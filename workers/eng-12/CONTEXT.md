@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:36 UTC] `ARXIV-1408.4510` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 23:42 UTC] `ARXIV-1207.0225` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
 - [2026-12-08 23:47 UTC] `ARXIV-1402.0058` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:54 UTC] `ARXIV-1610.00617` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
@@ -27,3 +26,4 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 00:40 UTC] `ARXIV-2008.03184` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 58, in <module>\nAssertionError: Small-k residual too large at K=1000: 0.5938749057833101'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:41 UTC] `ARXIV-1805.04762` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
 - [2026-12-09 00:42 UTC] `ARXIV-2202.02716` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 00:49 UTC] `ARXIV-1904.09194` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
