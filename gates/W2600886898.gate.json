@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2600886898",
+  "md_path": "streams/economics/solved/2002-does-deposit-insurance-increase-banking-system-stability-an-empirica-w2600886898.md",
+  "md_sha256": "c0942f63f9da0ad74d5e5154b5a4dc1c580411eeb12017797f6c5b762cd02c8a",
+  "source_sha256": "ac007e528a3559048692247fc9ddd1552eb1235b5aa873ce88d136366ddd76cb",
+  "canonical_title": "Does deposit insurance increase banking system stability? An empirical investigation",
+  "canonical_year": 2002,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:05:51.699408+00:00"
+}
