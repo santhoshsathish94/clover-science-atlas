@@ -13,10 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract circuit/coding/measurement bottleneck, exact neural computation or optical/molecular intervention mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:40 UTC] `W1922715780` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
-- [2026-12-09 01:40 UTC] `W2124940469` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
-- [2026-12-09 01:41 UTC] `W2093353037` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
-- [2026-12-09 01:42 UTC] `ARXIV-1904.12591` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 01:42 UTC] `W1885639605` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 01:42 UTC] `W2058046532` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:43 UTC] `PMC-3260536` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a consensus-based safety and application guidelines document, not a solved problem, discovery, mechanism, or method. Spans s:0
@@ -27,3 +23,7 @@ Extract circuit/coding/measurement bottleneck, exact neural computation or optic
 - [2026-12-09 01:46 UTC] `PMC-3880190` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:46 UTC] `PMC-3763210` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a systematic review of existing epidemiological surveys (s:002, s:006), not a solution to a specific problem. It com
 - [2026-12-09 01:46 UTC] `PMC-5655781` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 01:46 UTC] `PMC-4162310` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): ABIDE is a large-scale data-sharing consortium that aggregates 1112 existing resting-state fMRI datasets into a common open-access repositor
+- [2026-12-09 01:46 UTC] `PMC-6454898` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper reports a large-scale GWAS meta-analysis that identifies five genome-wide significant loci and seven additional shared loci for A
+- [2026-12-09 01:46 UTC] `PMC-4006295` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a narrative review proposing a theoretical framework ("we propose a biologically plausible, multilevel theory"), syn
+- [2026-12-09 01:46 UTC] `PMC-3719181` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
