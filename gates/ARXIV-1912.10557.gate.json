@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1912.10557",
+  "md_path": "streams/computer-science/solved/2021-algorithm-unrolling-interpretable-efficient-deep-learning-for-signal-arxiv-1912.10557.md",
+  "md_sha256": "4db13f431d71bb5fc6d34978f028326ffb75f074fd5083f96450b4073f15e26c",
+  "source_sha256": "d1641804e0e5afd4d9ac4c88346d9010c827b47424d85286326a1f0890c3f582",
+  "canonical_title": "Algorithm Unrolling: Interpretable, Efficient Deep Learning for Signal and Image Processing",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:19:47.124648+00:00"
+}
