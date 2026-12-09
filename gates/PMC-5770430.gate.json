@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5770430",
+  "md_path": "streams/engineering/solved/2018-skin-inspired-highly-stretchable-and-conformable-matrix-networks-for-pmc-5770430.md",
+  "md_sha256": "c31f72d6d3b73f16a66583dc6857703d412e021293685c739b1de7791bce836f",
+  "source_sha256": "1365b846c5895dae0fa8c8534d116e0969a0535e0e3d3eca14bc30644568d22e",
+  "canonical_title": "Skin-inspired highly stretchable and conformable matrix networks for multifunctional sensing",
+  "canonical_year": 2018,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:00:54.055271+00:00"
+}
