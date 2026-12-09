@@ -6,7 +6,7 @@ epistemic_status: computationally_screened
 epistemic_ladder: open_investigation -> computationally_screened -> experimentally_supported -> solved
 streams: ["medicine", "biology-genetics", "computer-science", "mathematics"]
 exact_verifier_bridge: "NEED-DIAG-POOL-2DISJUNCT-64 (Live in Arena 1 on eng-12..14)"
-updated_utc: "2026-12-09T12:03:32Z"
+updated_utc: "2026-12-09T12:09:52Z"
 ---
 
 # Single-Round Pooled Clinical Diagnostics to Cut Assay Cost >60% in Low-Resource Clinics
