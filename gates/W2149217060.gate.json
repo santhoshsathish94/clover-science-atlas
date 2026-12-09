@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2149217060",
+  "md_path": "streams/engineering/solved/1965-transition-in-circular-couette-flow-w2149217060.md",
+  "md_sha256": "a2304d2868278c9b89aa8a2ed6ea83af13cd798f30ac7c2211f70b261d26511c",
+  "source_sha256": "565f2040d0d659ea1cde4f8db22ddea10a618f54e045dffaf9a0a319c9d3b81c",
+  "canonical_title": "Transition in circular Couette flow",
+  "canonical_year": 1965,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:33:12.478416+00:00"
+}
