@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3733119",
+  "md_path": "streams/biology-genetics/solved/2009-bidirectional-transport-of-amino-acids-regulates-mtor-and-autophagy-pmc-3733119.md",
+  "md_sha256": "d55a4c4ece5bca5739d8f64474043520ee3a6f0e0649b80e7b890d6c9ac9ed34",
+  "source_sha256": "274dc49c79d7d5bf0a1d68e59fed4ca0fccdc09dde3468a85585a93e6f59dc33",
+  "canonical_title": "Bidirectional Transport of Amino Acids Regulates mTOR and Autophagy",
+  "canonical_year": 2009,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:13:50.810106+00:00"
+}
