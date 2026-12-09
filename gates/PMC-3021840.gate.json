@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3021840",
+  "md_path": "streams/neuroscience/solved/2010-fieldtrip-open-source-software-for-advanced-analysis-of-meg-eeg-and-pmc-3021840.md",
+  "md_sha256": "eda9b4d72ed96044a9cf6808a05fe38be53afbc8bbe2b4ac0c67ab5620b54cae",
+  "source_sha256": "b1c254225b044a1a7ab7be932318363f69b1dd1593c23c0614e1b3da79268c2c",
+  "canonical_title": "FieldTrip: Open Source Software for Advanced Analysis of MEG, EEG, and Invasive Electrophysiological Data",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:47:09.819905+00:00"
+}
