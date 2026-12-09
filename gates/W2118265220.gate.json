@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2118265220",
+  "md_path": "streams/physics/solved/2003-first-year-wilkinson-microwave-anisotropy-probe-wmap-observations-de-w2118265220.md",
+  "md_sha256": "b97241b3316522b43d9bfeb2606c9c6844d80a06cf756b471f3c9d91ba790b86",
+  "source_sha256": "d5587d55e4da07e58d342dbb34e03ee65b218ad704abc87761ccaadd1a2f2e99",
+  "canonical_title": "First\u2010Year Wilkinson Microwave Anisotropy Probe (WMAP) Observations: Determination of Cosmological Parameters",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:54:57.706585+00:00"
+}
