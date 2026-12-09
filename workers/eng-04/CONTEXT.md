@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/theoretical mechanism that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:17 UTC] `ARXIV-1803.01876` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:18 UTC] `PMC-5815856` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:19 UTC] `ARXIV-1507.01603` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:19 UTC] `ARXIV-2507.06286` (`rejected_triage`): eng-11 rejected (SURVEY): The document is explicitly a review paper ("We introduce and review a new complexity measure…", s:002; "In this review we give a unified per
@@ -27,3 +26,4 @@ Extract physical paradox/measurement/scale barrier, exact symmetry/experimental/
 - [2026-12-09 03:30 UTC] `ARXIV-2505.09684` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=error_correction_or_channel_polarization)
 - [2026-12-09 03:32 UTC] `W4200633241` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a data-release documentation paper for SDSS DR17. It catalogs and describes the cumulative release of spectroscopic and imaging
 - [2026-12-09 03:32 UTC] `ARXIV-1505.01385` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a colloquium/review article surveying existing proposals for defining and quantifying non-Markovianity in open quant
+- [2026-12-09 03:32 UTC] `W2073732631` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("the author provides a unified description of the properties of the superconductor-ferromagnet het
