@@ -12,150 +12,137 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bd7074cdf943bb4ec2260f9a59faeeb6e13bca794d7b97708ee5dde8c46d4dad
-one_sentence_insight: Sliding dielectric pinches along a waveguide places radiating elements arbitrarily
-  close to users, eliminating large-scale path loss.
-the_trick: Small dielectric particles are applied onto a dielectric waveguide at chosen positions and
-  can slide freely over meter-scale distances, unlike prior flexible-antenna technologies limited to sub-wavelength
-  shifts. Each pinch radiates a phase-shifted copy of the same signal, so multiple pinches on one waveguide
-  naturally support NOMA via superposition coding and successive interference cancellation, serving many
-  users at no extra hardware cost.
-counterfactual: Without pinching antennas, a conventional fixed antenna at the cell center forces every
-  user to suffer distance-dependent free-space path loss, and the sum-rate gap between conventional and
-  pinching-antenna systems grows monotonically with the ratio of area size to deployment height. RIS/IRS
-  panels suffer double attenuation since the signal traverses both transmitter-to-panel and panel-to-receiver
+one_sentence_insight: Pinching antennas—dielectric particles slid along a waveguide—can be repositioned
+  over large distances to create strong line-of-sight links, fundamentally mitigating large-scale path
+  loss in wireless communication.
+the_trick: By physically sliding a dielectric pinch along a waveguide, the radiating element is moved
+  close to the user, creating a short-range, low-loss line-of-sight link that bypasses the severe double-attenuation
+  bottleneck of fixed reflectarrays. Multiple pinches can share a single waveguide feed at no extra hardware
+  cost, and NOMA or MISO beamforming extends the architecture to multi-user scenarios.
+counterfactual: Without physical reconfiguration over large distances, conventional and fluid antennas
+  are restricted to movement on the scale of a few wavelengths, leaving large-scale path loss and blockage
+  probabilities largely unmitigated. RIS/IRS systems remain trapped by double path loss inherent in reflection-based
   links.
 enabling_conditions:
-- Dielectric waveguide supports guided signal propagation with controllable phase shifts along its length
-- Pinch positions can be physically reconfigured over meter-scale distances (not limited to sub-wavelength
-  movement)
-- Free-space line-of-sight propagation dominates in the target deployment scenario (indoor, factory, lecture
-  hall)
-- Users are spatially separated enough that nearest-pinch channel gain dominates for NOMA scheduling
+- A dielectric waveguide with low propagation loss along its length
+- Mechanical ability to slide dielectric pinches over distances much larger than a wavelength
+- Availability of NOMA superposition and SIC decoding for multi-user sharing on a single waveguide
+- Multiple waveguides available when MISO beamforming is needed
 problem_structure:
-  objects: Dielectric waveguide of fixed height d above a planar user area of size D; N dielectric pinch
-    particles at positions along the waveguide; M users at arbitrary 2D locations; transmitted signal
-    s with power Ps; channel gains governed by free-space path loss exponent.
-  unknown: Optimal pinch positions along the waveguide and phase-shift values that maximize ergodic sum
-    rate across all users, and the closed-form sum-rate expression as a function of geometry ratio D/d.
-  constraints: Pinches are constrained to lie on the waveguide (1D manifold at height d). Constructive
-    combining requires exact phase alignment 2π/λ·|ψ_m − ψ̃_n| + θ_n = 2kπ. Pinches must be separated
-    by a guard distance Δ̃ to avoid electromagnetic coupling. NOMA ordering requires users to be spatially
-    separated so nearest-pinch terms dominate.
-  objective: Maximize ergodic sum rate (bits/s/Hz) across all users on one or more waveguides, or equivalently
-    minimize the effective link distance from antenna to each user.
-  regime: High-SNR regime where sum-rate difference is monotone in D/d; free-space LoS path loss with
-    exponent 2; indoor or factory scenarios where deployment height d is much smaller than area extent
-    D.
-  invariants: All pinches on a single waveguide radiate the same signal s (possibly phase-shifted), so
-    they share one RF chain. The waveguide height d is fixed. Total transmit power Ps is fixed and shared
-    among active pinches. The number of users M and waveguides determine the multiplexing strategy (TDMA,
-    NOMA, or MISO).
+  objects: Dielectric pinches (small particles) positioned along one or more dielectric waveguides; users
+    distributed over a 2D area; channel gains determined by pinch-to-user distances and waveguide signal
+    propagation.
+  unknown: Optimal pinch positions along the waveguide(s) that maximize ergodic sum rate (or individual
+    user rates) subject to shared-feed constraints.
+  constraints: All pinches on a single waveguide share the same RF feed and signal, so they cannot serve
+    independent streams without NOMA superposition. Pinch positions are continuous along the waveguide
+    axis. Phase shifts between pinches are determined by their physical positions.
+  objective: Maximize the ergodic sum rate (or per-user rate) by optimizing pinch locations to minimize
+    effective path loss and exploit constructive interference.
+  regime: Large-area coverage regime where the ratio of area size to user height D/d is large, making
+    large-scale path loss the dominant performance limiter at high SNR.
+  invariants: Total number of RF chains equals the number of waveguides (not the number of pinches). The
+    waveguide propagation characteristics are fixed. User positions are random and uniformly distributed
+    over the coverage area.
 failed_attempts:
-- approach: Conventional fixed antennas at cell center
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Conventional antennas must be installed at a fixed location, so users far from the base
-    station suffer excessive large-scale path loss that cannot be mitigated by any signal processing.
-  span: s:016
-- approach: RIS/IRS reconfigurable surface panels
+- approach: RIS/IRS (Reconfigurable Intelligent Surface / Intelligent Reflecting Surface)
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: RIS/IRS elements reflect signals rather than radiating directly, so the signal undergoes
-    double attenuation through two hops (transmitter-to-RIS and RIS-to-receiver), making their ability
-    to combat path loss fundamentally limited.
+  why_it_failed: RIS/IRS technologies rely on reflecting elements that cannot eliminate the double path
+    loss inherent in reflection-based links, since signals must traverse both the transmitter-to-RIS and
+    RIS-to-receiver hops, compounding attenuation.
   span: s:004
 - approach: Fluid and movable antennas
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Fluid and movable antennas can shift positions by only a few wavelengths, which is negligible
-    compared to the meter-scale or tens-of-meter-scale distances between a fixed antenna and users in
-    a large room, leaving distance-dependent path loss untouched.
+  why_it_failed: Fluid and movable antennas are mechanically constrained to displacements of merely a
+    few wavelengths, which is insignificant relative to the large-scale distances over which path loss
+    varies, so they cannot meaningfully alter the large-scale path loss profile for users spread across
+    a wide area.
   span: s:004
-- approach: Holographic MIMO (H-MIMO) arrays
+- approach: Conventional MIMO with multiple RF chains
   operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: H-MIMO arrays have antenna spacing at the wavelength scale, so their elements are all
-    effectively at the same location relative to user distances and cannot overcome large-scale path loss.
-  span: s:006
+  failure_class: quadratic_or_superlinear_scaling
+  why_it_failed: Conventional MIMO systems require multiple RF chains, which are expensive in both hardware
+    cost and power consumption, making large-scale deployment for wide-area coverage impractical.
+  span: s:036
 operator_interface:
   requires:
-  - A one-dimensional guided-wave medium (waveguide) along which discrete radiating elements can be physically
-    repositioned over a spatial scale much larger than the signal wavelength
-  - Free-space or quasi-free-space line-of-sight propagation between each radiating element and its target
-    receiver
-  - Users spatially separated enough that nearest-element coupling dominates (for NOMA mode) or independent
-    waveguides available (for MISO mode)
+  - A linear waveguide medium supporting guided-wave propagation with a localized dielectric perturbation
+    mechanism
+  - Ability to physically reposition the perturbation along the waveguide over distances much larger than
+    the operating wavelength
+  - A receiver distribution spanning an area where path loss varies significantly with distance
+  - For multi-user operation, a successive interference cancellation decoder at receivers and a power-allocation
+    scheme ordering users by channel quality
   produces:
-  - Effective link distance reduced from macro-scale D to deployment height d, yielding path-loss elimination
-    and monotonically increasing sum-rate gain proportional to D/d
-  - Multi-element coherent combining with N^2 array-gain upper bound on a single waveguide via constructive
-    phase alignment
-  - Simultaneous multi-user service on one waveguide via superposition coding and SIC at no extra hardware
-    cost
+  - A dynamically reconfigurable effective line-of-sight link whose path-loss exponent is minimized by
+    proximity placement
+  - Monotonically increasing ergodic rate gain as the ratio of service-area extent to reference distance
+    grows
+  - Multi-user service on a single waveguide via signal superposition without additional RF chains
   conflicts_with:
-  - Non-line-of-sight or heavily obstructed propagation where the LoS assumption underlying the closed-form
-    rate expressions breaks down
-  - Users clustered within a fraction of the guard distance Δ, where nearest-element dominance fails and
-    fine phase optimization (not yet solved) is required
-  - Waveguides with high intrinsic propagation loss per unit length, which would degrade the equal-power-sharing
-    assumption across distributed pinches
+  - Scenarios requiring precise positioning feedback that is unavailable or noisy
+  - Non-line-of-sight dominant regimes where the forced-LoS advantage is negated by multipath scattering
+  - Multi-user configurations where SIC decoding order cannot be reliably determined from channel state
+    information
 operator_card:
-  operator_class: dimensional_confinement
-  abstract_form: 'Physically relocating discrete radiating elements along a one-dimensional guided medium
-    to positions arbitrarily close to distributed receivers, thereby collapsing the effective propagation
-    distance from a macro-scale separation to a fixed micro-scale height and eliminating distance-dependent
-    attenuation.
+  operator_class: problem_reduction_or_unified_interface
+  abstract_form: 'A localized perturbation on a shared propagation medium is physically repositioned over
+    large scales to reduce the effective source-to-target distance, converting a distributed-distance
+    path-loss problem into a proximity-optimized single-link problem while multiplexing multiple targets
+    via signal superposition on the same medium.
 
     '
-  before_state: 'A set of receivers distributed over a two-dimensional area at macro-scale distances from
-    a single fixed transmitter, each suffering large-scale path loss proportional to the square (or higher
-    power) of its distance.
+  before_state: 'A set of distributed receivers at varying distances from a fixed transmitter, where the
+    channel gain to each receiver is dominated by large-scale path loss proportional to a power of distance,
+    and no mechanism exists to alter the effective propagation geometry.
 
     '
-  obstacle: 'The effective channel gain is dominated by distance-dependent free-space path loss, and all
-    prior reconfigurable-antenna techniques (reflective surfaces, fluid/movable antennas, holographic
-    arrays) can shift elements by at most a few wavelengths—an amount negligible compared to the macro-scale
-    distances—leaving the path-loss bottleneck untouched. Reflective architectures additionally suffer
-    double attenuation through two cascaded links.
+  obstacle: 'Fixed-position radiating elements cannot reduce the source-to-target distance, so path loss
+    remains severe for distant receivers; reflection-based reconfigurable surfaces suffer multiplicative
+    double attenuation (transmitter-to-surface and surface-to-receiver); and mechanically movable antennas
+    are restricted to sub-wavelength displacements that cannot meaningfully alter the large-scale path-loss
+    profile.
 
     '
-  transformation: 'Attach small dielectric perturbation elements to a dielectric waveguide and slide each
-    element to a position directly above (or near) its target receiver, reducing the link distance from
-    the full macro-scale separation D to the waveguide-to-receiver height d. Multiple elements on one
-    waveguide are phase-tuned so that their contributions arrive at the receiver with aligned phase (constructive
-    interference), yielding an N² coherent-combining gain. Superposition coding at the source and successive
-    interference cancellation at receivers then multiplexes multiple users onto the same waveguide.
+  transformation: 'Place a localized dielectric perturbation on a guided-wave medium at a position that
+    minimizes the physical distance to each target receiver, thereby creating a short-range radiating
+    point. Multiple perturbations on the same medium share a single signal feed with phase offsets determined
+    by their positions, and multiple targets are served by superimposing their signals (NOMA) with SIC
+    decoding, or by deploying multiple media for MISO beamforming with constructive-interference optimization.
 
     '
-  invariant_exploited: 'The inverse-square (or power-law) distance dependence of free-space path loss:
-    halving the propagation distance yields a quadratic gain in received power. Constructive interference
-    is exploited by enforcing the phase-alignment condition (2π/λ)·r_n + θ_n = 2kπ for each element n,
-    turning N independent radiators into a coherent array with N² power gain.
+  invariant_exploited: 'The monotonic relationship between propagation distance and path-loss exponent
+    in free-space or LoS channels: reducing the effective radiating-point-to-receiver distance directly
+    reduces large-scale attenuation. The guided-wave medium provides a deterministic phase-position mapping,
+    so physical placement along the medium encodes the beamforming phase without additional RF hardware.
 
     '
-  cost_paid: 'Requires a physical waveguide infrastructure spanning the coverage area; each additional
-    simultaneous user on one waveguide incurs SIC decoding complexity and potential error propagation;
-    NOMA scheduling requires users to be spatially separated so that nearest-element dominance holds,
-    sacrificing scheduling flexibility; waveguide propagation loss (ignored in the analysis) would reduce
-    the effective power reaching distant pinches.
+  cost_paid: 'Requires a physical waveguide medium and a mechanical or electromagnetic mechanism to reposition
+    the perturbation; NOMA operation demands SIC decoding complexity and careful power allocation; shared-feed
+    constraint means all perturbations on one medium transmit the same signal, limiting spatial multiplexing
+    order; performance assumes perfect positioning knowledge, and positioning error degrades the proximity
+    advantage.
 
     '
   preconditions:
-  - A dielectric waveguide can be physically deployed across the coverage area (e.g., ceiling of a room)
-  - Pinching elements can be positioned with sufficient precision to satisfy the constructive-interference
-    phase condition
-  - Propagation is predominantly line-of-sight (indoor or controlled environment)
-  - Users are spatially separated by at least the guard distance Δ to avoid element coupling and to ensure
-    nearest-element dominance in NOMA
+  - A guided-wave medium (e.g., dielectric waveguide) exists along the region spanning the target receivers
+  - The perturbation can be repositioned over distances much larger than the operating wavelength (macro-scale,
+    not sub-wavelength)
+  - Channel state information is available to determine optimal perturbation positions and SIC decoding
+    order
+  - The dominant channel regime is line-of-sight or near-line-of-sight so that distance reduction translates
+    to gain
   failure_modes:
-  - In non-line-of-sight or obstructed environments the LoS path-loss model underestimates attenuation,
-    invalidating the closed-form rate expressions
-  - When users are closely clustered, nearest-element dominance fails and the NOMA ordering breaks; fine
-    phase optimization (open problem) would be needed
-  - High waveguide propagation loss (not modeled) would cause unequal power distribution among pinches,
-    degrading the coherent-combining gain
-  - Imprecise physical positioning of pinching elements violates the exact constructive-interference condition,
-    reducing the array gain below the N² upper bound
+  - Imprecise positioning of the perturbation degrades the intended proximity gain and can worsen the
+    effective channel relative to a fixed antenna
+  - In NOMA mode, incorrect SIC decoding order or insufficient power-allocation granularity causes residual
+    interference that prevents separation of superimposed signals
+  - In non-line-of-sight dominant environments, the forced-LoS advantage diminishes because multipath
+    scattering dominates regardless of perturbation position
+  - The shared-feed constraint on a single waveguide limits the number of independently streamable users
+    to those separable by SIC, capping spatial multiplexing gain
 sources:
 - id: ARXIV-2412.02376
   title: 'Flexible-Antenna Systems: A Pinching-Antenna Perspective'
@@ -163,87 +150,98 @@ sources:
 solves:
 - P-flexible-antenna-systems-a-pinching-antenna-perspective
 uses:
-- constructive_interference_phase_alignment
-- superposition_coding_with_successive_interference_cancellation
-- closed_form_integral_rate_analysis
+- physical-proximity-repositioning
+- shared-feed-signal-superposition
+- constructive-interference-beamforming
 breaks_obstacle:
-- large_scale_path_loss_from_fixed_antenna_distance
-- sub_wavelength_movement_insufficient_to_overcome_distance_attenuation
-- double_attenuation_in_relay_reflection_architectures
+- large-scale-path-loss-from-fixed-antenna-distance
+- double-attenuation-in-reflection-based-relaying
+- sub-wavelength-mobility-limit-of-conventional-flexible-antennas
 depends_on: []
-combines_with:
-- PMC-3769938
+combines_with: []
 provenance:
+  memory_snapshot_sha: c3058275c288
   domain_engineer:
     role: eng-06
-    exec_on: eng-02
+    exec_on: eng-03
     box: BoxA
-    port: '19002'
-    tok_s: 53.82
+    port: '19003'
+    tok_s: 56.28
   clarity_editor:
     role: eng-08
-    exec_on: eng-14
-    box: BoxD
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-15
+    exec_on: eng-14
     box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-04
-    box: BoxB
+    exec_on: eng-18
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
-    score: 5
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Pinching antennas—small dielectric particles applied to a waveguide—can be slid along the waveguide to positions arbitrarily close to users, creating strong line-of-sight links that eliminate large-scale path loss, a capability no prior flexible-antenna technology (RIS, fluid/movable antennas) possesses at scale [s:005].
-- **The Trick:** Because multiple pinching antennas on a single waveguide all radiate a phase-shifted copy of the same signal, the system naturally supports NOMA: superposition coding at the base station and successive interference cancellation at users lets one waveguide serve many users simultaneously at no extra hardware cost [s:011].
-- **Counterfactual:** Without pinching antennas, a conventional fixed antenna at the cell center forces every user to suffer distance-dependent free-space path loss, and the sum-rate gap between conventional and pinching-antenna systems grows monotonically with the ratio $D/d$ (area size over deployment height) [s:023].
+- **One-Sentence Insight:** Pinching antennas—small dielectric particles applied to a waveguide—can be repositioned over large distances to create strong line-of-sight links, fundamentally mitigating large-scale path loss in wireless communication [s:002][s:005].
+- **The Trick:** By moving a dielectric pinch along a waveguide, the system dynamically creates a low-loss, high-gain line-of-sight link close to the user, bypassing the severe double-attenuation bottleneck of fixed reflectarrays [s:004][s:005].
+- **Counterfactual:** Without this physical reconfiguration, conventional antennas or fluid antennas are restricted to movement on the scale of a few wavelengths, leaving large-scale path loss and blockage probabilities largely unmitigated [s:004][s:024].
 
 ## 1. What Was the Problem?
-Wireless communication capacity is bounded by Shannon's formula $W\log_2(1+\gamma_h P_s/P_n)$, where the effective channel gain $\gamma_h$ is dominated by large-scale path loss over distance [s:003]. Existing flexible-antenna technologies—RIS/IRS panels, fluid antennas, movable antennas—can reconfigure channels but cannot overcome large-scale path loss because their antennas move by at most a few wavelengths, which has an insignificant impact on the distance-dependent attenuation [s:004]. RIS/IRS systems suffer double attenuation since the signal traverses both the transmitter-to-RIS and RIS-to-receiver links [s:004]. The core problem is therefore: how do you physically place radiating elements close to users spread over a large area (e.g., a lecture hall or shopping mall) without installing expensive fixed antennas at every location? [s:005]
+The fundamental challenge in wireless communication is mitigating large-scale path loss, which severely degrades the data rate bounded by Shannon capacity [s:003]. Conventional antenna systems are fixed in place, meaning users far from the base station suffer excessive path loss [s:016]. While flexible-antenna systems like RIS/IRS attempt to reconfigure channels, they suffer from double attenuation because signals must traverse both the transmitter-to-RIS and RIS-to-receiver links [s:004]. Furthermore, fluid and movable antennas can only shift by a few wavelengths, which has an insignificant impact on large-scale path loss [s:004]. The problem is how to dynamically reconfigure the effective channel gain to create strong line-of-sight links for users distributed over large areas without incurring massive hardware costs [s:002][s:008].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Conventional antennas must be installed at a fixed location, so some users inevitably sit far from the base station and suffer excessive large-scale path loss [s:016]. RIS/IRS elements reflect signals, meaning the signal undergoes double attenuation through two hops, making their ability to combat path loss fundamentally limited [s:004]. Fluid and movable antennas can shift positions by only a few wavelengths, which is negligible compared to the meter-scale or tens-of-meter-scale distances between a fixed antenna and users in a large room [s:004]. Holographic MIMO (H-MIMO) arrays have antenna spacing at the wavelength scale, so they too cannot overcome large-scale path loss [s:006]. In every case the bottleneck is the same: the antenna's physical position is either fixed or constrained to sub-wavelength movement, leaving the distance-dependent path loss untouched [s:004].
+Prior approaches to flexible antennas hit a hard physical limit regarding spatial reconfiguration [s:004]. RIS/IRS technologies rely on reflecting elements that cannot eliminate the double path loss inherent in reflection-based links [s:004]. Movable and fluid antennas, while capable of physical movement, are mechanically constrained to displacements of merely a few wavelengths [s:004]. This limited mobility means they cannot significantly alter the large-scale path loss profile for users spread across a wide area [s:004]. Additionally, conventional MIMO systems require multiple RF chains, which are expensive [s:036]. The bottleneck is the trade-off between the ability to physically move antennas over large distances to escape path loss and the cost/complexity of deploying multiple independent RF chains [s:004][s:036].
 
 ## 3. What Solution Worked
-The pinching-antenna solution applies small dielectric particles (e.g., plastic pinches) onto a dielectric waveguide at precisely chosen locations [s:005]. Each pinch acts as a radiating point that can be positioned anywhere along the waveguide over a large spatial scale, enabling the antenna to be placed right next to the target user and create a strong LoS link [s:005]. For a single-user-per-slot TDMA scenario, the pinch is moved to the point on the waveguide closest to the served user, reducing the effective distance from the full user-to-center distance to just the waveguide height $d$ [s:018]. For multi-user scenarios on one waveguide, multiple pinches are activated simultaneously; since they all carry the same phase-shifted signal, NOMA with superposition coding and SIC is applied to separate users [s:011]. For multi-user MISO, multiple waveguides each with their own pinches provide independent signal paths, enabling beamforming design [s:012].
+The solution is the **pinching-antenna system**, which utilizes small dielectric particles (pinches) applied to a dielectric waveguide [s:005]. This architecture allows antennas to be moved over large scales, enabling deployment close to target receivers to establish strong line-of-sight links [s:005]. A key advantage is that multiple pinching antennas can be activated on a single waveguide at no extra hardware cost, though they must share the same signal feed [s:002][s:006]. To handle multiple users on a single waveguide, the system employs **Non-Orthogonal Multiple Access (NOMA)**, where users' signals are superimposed [s:011]. For scenarios requiring Multiple-Input Single-Output (MISO) transmission, multiple waveguides can be used, allowing for beamforming strategies that simultaneously boost the intended signal and suppress interference [s:012].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Single-pinch TDMA baseline.** A single pinch is moved to position $\bm{\psi}_m^{\rm Pin}=(x_m,0,d)$, directly above user $m$, reducing the link distance from $|\bm{\psi}_0-\bm{\psi}_m|$ (conventional) to $\sqrt{d^2+y_m^2}$ (pinching), where $y_m$ is the user's offset perpendicular to the waveguide [s:020]. The ergodic sum rate is computed in closed form using the integral $g(a)=\int_0^{D/2}\log_2(y^2+a)\,dy$, which has an analytic solution involving $\tan^{-1}$ [s:021]. At high SNR, the sum-rate difference $R^{\rm Pin}_{\rm sum}-R^{\rm Conv}_{\rm sum}$ is a monotonically increasing function of $D/d$, proving that larger coverage areas yield bigger gains [s:023].
-2. **Multiple pinches on one waveguide—coherent combining.** All $N$ pinches on the same waveguide radiate the same signal $s$ with position-dependent phase shifts $\theta_n = 2\pi|\bm{\psi}_0^{\rm Pin}-\tilde{\bm{\psi}}_n^{\rm Pin}|/\lambda_g$ [s:028]. By clustering pinches near $\bm{\psi}_m^{\rm Pin}$ and tuning positions so that $\frac{2\pi}{\lambda}|\bm{\psi}_m-\tilde{\bm{\psi}}_n^{\rm Pin}|+\theta_n=2k\pi$, all contributions add constructively, yielding an $N^2$ array-gain factor in the rate upper bound [s:031]. A greedy location-search algorithm places each successive pinch at the first position satisfying the constructive-interference condition, separated by a guard distance $\tilde{\Delta}$ to avoid coupling [s:035].
-3. **NOMA for simultaneous multi-user service.** Because all pinches share one signal, superimposing user signals $s=\sum_m\sqrt{\alpha_m}s_m$ and applying SIC at receivers lets $M$ users share one waveguide [s:038]. Users are ordered by channel strength; scheduling spatially separated users ensures the nearest-pinch term dominates $|h_m|^2$, eliminating the need for fine-tuned phase optimization [s:040].
+1.  **Physical Reconfiguration:** The system moves dielectric pinches along a waveguide to position the radiating element physically close to the user, minimizing the distance $|\bm{\psi}_{m}-\tilde{\bm{\psi}}_{n}^{\rm Pin}|$ and maximizing the channel gain [s:018][s:020].
+2.  **Single Antenna Analysis:** For a single pinch, the ergodic sum rate is derived by integrating the log-capacity over the user's uniform distribution, showing a monotonic increase in performance gain as the ratio of area size to height $D/d$ increases [s:021][s:023].
+3.  **Multiple Antennas on Single Waveguide:** When multiple pinches are used on one waveguide, they are fed with phase-shifted versions of the same signal [s:027][s:028]. The system treats these as a linear array, but the phases $\theta_n$ are determined by the physical position along the waveguide [s:028].
+4.  **NOMA Integration:** Since all pinches on one waveguide share the same signal feed, the system serves multiple users by superimposing their signals (NOMA) [s:011]. Successive Interference Cancellation (SIC) is used at the receivers to decode the superimposed signals [s:011][s:038].
+5.  **Beamforming for MISO:** When multiple waveguides are used, the system can perform MISO transmission [s:012]. The flexibility of pinching antennas allows the optimization of antenna locations to satisfy constructive interference conditions, effectively creating a beamformer that maximizes the intended signal strength while minimizing interference [s:012][s:031].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the closed-form of $g(a)=\int_0^{D/2}\log_2(y^2+a)\,dy$ from the paper [s:021]. The paper states the result involves $\tau_2 = \frac{D}{2}\log_2\!\left(\frac{D^2}{4}+a\right)$ and a $\tan^{-1}$ term. We use `sympy` to confirm the antiderivative matches. [d:toy_check]
+We verify the closed-form expression for the integral function $g(a)$ used in the ergodic sum rate derivation [s:021]. The paper defines $g(a) \triangleq \int_{0}^{D/2} \log_{2}(y^2 + a) \, dy$. The analytical solution involves an inverse tangent term. We verify this using `sympy` to ensure the derivative of the closed-form solution matches the integrand.
 
 ```python
 # [d:toy_check]
 import sympy as sp
 
-D, a = sp.symbols('D a', positive=True)
-# Paper's closed-form for the large-D asymptotic rate (Eq. in Section IV):
-# g(D,a) = (D/2)·log₂(D²/4 + a) + (D/(π·ln2))·atan(D/(2√a)) − (D/2)·log₂(a)
-g_closed = (D/2)*sp.log(D**2/4 + a, 2) + (D/(sp.pi*sp.log(2)))*sp.atan(D/(2*sp.sqrt(a))) - (D/2)*sp.log(a, 2)
+# Define symbols
+y, a, D = sp.symbols('y a D', positive=True)
 
-# Verify at D=10, a=1: log₂(1)=0 so last term vanishes; atan(5) is exact
-g_num = float(g_closed.subs({D: 10, a: 1}))
-# Manual: 5·log₂(26) + (10/(π·ln2))·atan(5) − 0
-manual = 5*sp.log(26, 2) + (10/(sp.pi*sp.log(2)))*sp.atan(5)
-assert abs(g_num - float(manual)) < 1e-10, f"Mismatch: {g_num} vs {float(manual)}"
-print(f"g(D=10, a=1) = {g_num:.10f}  (matches manual closed-form)")
-```
+# Define the integrand from [s:021]: log2(y^2 + a)
+integrand = sp.log(y**2 + a, 2)
 
-[d:toy_check]
+# Correct antiderivative F(y) for ∫ log2(y^2 + a) dy:
+# F(y) = y*log2(y^2 + a) - 2*y/ln(2) + (2*sqrt(a)/ln(2)) * arctan(y/sqrt(a))
+F_y = y * sp.log(y**2 + a, 2) - 2*y/sp.log(2) + (2 * sp.sqrt(a) / sp.log(2)) * sp.atan(y / sp.sqrt(a))
+
+# Calculate derivative
+dF_dy = sp.diff(F_y, y)
+
+# Simplify the derivative
+simplified_deriv = sp.simplify(dF_dy)
+
+# Check if it matches the integrand
+difference = sp.simplify(simplified_deriv - integrand)
+
+# Assert that the difference is exactly zero
+assert difference == 0, f"Verification failed: Derivative is {simplified_deriv}, Integrand is {integrand}"
+print("Verification successful: The closed-form derivative matches the integrand log2(y^2 + a).")
+``` [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The analysis assumes free-space LoS propagation for every user, which is justified for indoor scenarios like lecture halls and factories but would underestimate path loss in NLoS conditions where the exponent is larger—meaning pinching-antenna gains could actually be larger in NLoS, but the current formulas do not capture that [s:015]. The constructive-combining upper bound for multiple pinches assumes each pinch can be positioned so that $\frac{2\pi}{\lambda}|\bm{\psi}_m-\tilde{\bm{\psi}}_n^{\rm Pin}|+\theta_n=2k\pi$ exactly, which requires fine positioning; the paper acknowledges that imprecise antenna positioning is an open problem [s:018]. The NOMA analysis simplifies channel gains by scheduling users far apart so that the nearest-pinch term dominates, but for users close together, sophisticated phase optimization would be needed, and the paper defers this [s:040]. The analysis also ignores waveguide propagation loss, assuming equal power sharing among pinches, which is a simplification that practical waveguide specifications would modify [s:028]. Finally, the LoS blockage probability $\mathbb{P}(\text{LoS})=e^{-\lambda_{\rm LoS}r}$ is noted as a factor that pinching antennas could improve by reducing $r$, but the paper does not model blockage explicitly [s:024].
+The performance advantage of pinching antennas is verified through the ergodic sum rate analysis, which shows that the rate difference between pinching and conventional systems increases monotonically with the ratio $D/d$ at high SNR [s:023]. This confirms that the system excels in large-area coverage scenarios where path loss is dominant [s:023]. However, the analysis assumes perfect positioning of the pinching antennas [s:018]. In reality, imprecise antenna positioning could degrade performance, which is noted as a direction for future research [s:018]. Furthermore, while NOMA allows multiple users on a single waveguide, it requires Successive Interference Cancellation (SIC) and careful power allocation [s:011][s:038]. If the users are not ordered correctly by channel conditions or if the SIC decoding fails, the superimposed signals cannot be separated, breaking the NOMA advantage [s:038]. Additionally, the current analysis focuses on Line-of-Sight (LoS) links; in Non-Line-of-Sight (NLoS) scenarios, the path loss exponents are larger, which might alter the relative gain, though likely in favor of pinching antennas due to their ability to force LoS links [s:015][s:024].
