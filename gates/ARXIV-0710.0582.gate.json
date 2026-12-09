@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0710.0582",
+  "md_path": "streams/physics/solved/2007-quantum-spin-hall-insulator-state-in-hgte-quantum-wells-arxiv-0710.0582.md",
+  "md_sha256": "5fc9033e20c13c210a2d7f175513c09a5a84d942d430c8fb9f39c7b59c1e874e",
+  "source_sha256": "d2d860eeb09bbfea8c948f60039795f07bbdb5f224b0cf5805a0e11ad241b31a",
+  "canonical_title": "Quantum Spin Hall Insulator State in HgTe Quantum Wells",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:26:51.992851+00:00"
+}
