@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4382358671",
+  "md_path": "streams/physics/solved/2023-search-for-an-isotropic-gravitational-wave-background-with-the-parke-w4382358671.md",
+  "md_sha256": "b3ce73ebf389965366bf37b96a40539dae72fe54f45d1de5e5f5bd06be7e5974",
+  "source_sha256": "384b10036e0cb29f8e4ea075418828b00e60c70ea0bd79952770e3ea27805c59",
+  "canonical_title": "Search for an Isotropic Gravitational-wave Background with the Parkes Pulsar Timing Array",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:08:03.358735+00:00"
+}
