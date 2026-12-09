@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7095326",
+  "md_path": "streams/medicine/solved/2013-dipeptidyl-peptidase-4-is-a-functional-receptor-for-the-emerging-hum-pmc-7095326.md",
+  "md_sha256": "84801861d6b769589c6134262ead4d20e8b58ded34a1c58375aaa5c064c66c9e",
+  "source_sha256": "74a1647f47b2461b82730c455e219acf0807ef0eb16f985c45f4d17488f9efe0",
+  "canonical_title": "Dipeptidyl peptidase 4 is a functional receptor for the emerging human coronavirus-EMC",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:17:00.077031+00:00"
+}
