@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2199181",
+  "md_path": "streams/medicine/solved/1998-differential-expression-of-chemokine-receptors-and-chemotactic-respo-pmc-2199181.md",
+  "md_sha256": "4f7a08aca4b751cfc1497d7891e3fdc7c4a6b955f478d24e4e3797a0014f945d",
+  "source_sha256": "7ebea98883246ea17c0d611048c2dc85a6d79a0fe76953ac6dc0ddbcb5efe1a6",
+  "canonical_title": "Differential Expression of Chemokine Receptors and Chemotactic Responsiveness of Type 1 T Helper Cells (Th1s) and Th2s",
+  "canonical_year": 1998,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:41:16.645437+00:00"
+}
