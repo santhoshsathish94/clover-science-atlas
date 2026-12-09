@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:45 UTC] `PMC-7177629` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a retrospective descriptive cohort study reporting presenting characteristics, comorbidities, and clinical outcomes among 5,700
 - [2026-12-09 01:47 UTC] `PMC-4481136` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:47 UTC] `PMC-4734157` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:47 UTC] `PMC-10396962` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 01:48 UTC] `PMC-4231481` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale multi-omic profiling study of 230 lung adenocarcinoma tumours (TCGA). It reports somatic mutation rates, identifi
 - [2026-12-09 01:48 UTC] `W4402064302` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The document is a comprehensive clinical practice guideline (2024 ESC Guidelines) that synthesizes existing evidence into consensus recommen
 - [2026-12-09 01:48 UTC] `PMC-3704730` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a large-scale multi-platform genomic characterization of 373 endometrial carcinomas (TCGA). Its primary contribution is a desc
+- [2026-12-09 01:48 UTC] `PMC-13036842` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): This paper is the AHA's annual "Statistics Update" — a comprehensive compilation of nationally representative descriptive statistics on hear
