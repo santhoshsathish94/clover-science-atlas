@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1966716734",
+  "md_path": "streams/ai-solved-science/solved/2015-the-precision-recall-plot-is-more-informative-than-the-roc-plot-when-w1966716734.md",
+  "md_sha256": "81d66893f67de69c279ee06a382f76cd1f9cf0e5f57ef78c2fecd733275c69ed",
+  "source_sha256": "0b9f59abdb29a5464fc644f75d562fdde6016b7a87d7e6db4459d4dcbff2aee3",
+  "canonical_title": "The Precision-Recall Plot Is More Informative than the ROC Plot When Evaluating Binary Classifiers on Imbalanced Datasets",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:18:47.647975+00:00"
+}
