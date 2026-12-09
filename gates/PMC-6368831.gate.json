@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6368831",
+  "md_path": "streams/earth-climate/solved/2019-kuenm-an-r-package-for-detailed-development-of-ecological-niche-mode-pmc-6368831.md",
+  "md_sha256": "c24dbbfe9aa28db531a721d23180a24c9e2addb5a691f96b0f47be1f4bc13638",
+  "source_sha256": "1f783775e46d4a55b2877dad02e67caf4ef5a97954824b4b097e8ed95dc56c49",
+  "canonical_title": "kuenm: an R package for detailed development of ecological niche models using Maxent",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:38:18.762062+00:00"
+}
