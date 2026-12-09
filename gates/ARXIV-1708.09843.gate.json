@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1708.09843",
+  "md_path": "streams/medicine/solved/2018-prediction-of-cardiovascular-risk-factors-from-retinal-fundus-photog-arxiv-1708.09843.md",
+  "md_sha256": "b94937450e2098e413be955161cd2abf788ec29c212174dec47d3e7fed5f4a68",
+  "source_sha256": "ccfbb62784197b183b3c550adbd30ed2e8a039bf1350b51464f18aad98bb3f65",
+  "canonical_title": "Prediction of cardiovascular risk factors from retinal fundus photographs via deep learning",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:36:05.718108+00:00"
+}
