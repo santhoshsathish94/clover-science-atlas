@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2891647",
+  "md_path": "streams/neuroscience/solved/2010-the-hybrid-bci-pmc-2891647.md",
+  "md_sha256": "cb011b948762415072a4ccce3fdbbe8cf36f5a3a7d4cc5b22ce55ed20afd7a78",
+  "source_sha256": "df988d4df185e170388ccd7da383f774ed3333c14a155865746bcc23bd967938",
+  "canonical_title": "The hybrid BCI",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:15:36.041952+00:00"
+}
