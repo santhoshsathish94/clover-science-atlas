@@ -66,10 +66,11 @@ class FleetManager:
         for b in BOXES:
             host, sport, lbase = b["host"], b["ssh_port"], b["local_port_base"]
             try:
-                gw_key = subprocess.check_output(
-                    ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=10", f"root@{host}", "cat /workspace/gw_key 2>/dev/null || echo ''"],
+                _raw_gk = subprocess.check_output(
+                    ["ssh", "-n", "-i", SSH_KEY, "-p", str(sport), "-o", "StrictHostKeyChecking=no", "-o", "ConnectTimeout=10", f"root@{host}", "cat /workspace/gw_key 2>/dev/null || true"],
                     text=True,
-                ).strip().splitlines()[-1]
+                ).strip().splitlines()
+                gw_key = next((ln.strip() for ln in reversed(_raw_gk) if re.fullmatch(r"[0-9a-fA-F]{16,128}", ln.strip())), "")
             except Exception:
                 gw_key = ""
             subprocess.run(["pkill", "-f", f"127.0.0.1:{lbase}:127.0.0.1:8791"], check=False)

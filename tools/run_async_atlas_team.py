@@ -1124,7 +1124,7 @@ def main() -> None:
             time.sleep(20)
 
     threads: list[threading.Thread] = []
-    for w_i in range(24):
+    for w_i in range(28):
         t = threading.Thread(target=fair_work_stealing_loop, args=(w_i,), name=f"pipe-{w_i:02d}", daemon=True)
         t.start()
         threads.append(t)
