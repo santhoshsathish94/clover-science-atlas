@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3087801",
+  "md_path": "streams/biology-genetics/solved/2011-a-robust-simple-genotyping-by-sequencing-gbs-approach-for-high-diver-pmc-3087801.md",
+  "md_sha256": "d46aa3dbd7db6a4f13b58cd1a3fd962f1dcbab9f22c3405d98681c3511fb295c",
+  "source_sha256": "b6054a3b28fdec74ed59ed76dcdc3664781476f9952ebaf8d5a69080bf00be91",
+  "canonical_title": "A Robust, Simple Genotyping-by-Sequencing (GBS) Approach for High Diversity Species",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:03:16.896582+00:00"
+}

@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum-chemical mechanism, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:40 UTC] `ARXIV-2008.03184` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 58, in <module>\nAssertionError: Small-k residual too large at K=1000: 0.5938749057833101'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-09 00:41 UTC] `ARXIV-1805.04762` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
 - [2026-12-09 00:42 UTC] `ARXIV-2202.02716` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:49 UTC] `ARXIV-1904.09194` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:55 UTC] `ARXIV-1112.1902` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
@@ -27,3 +25,5 @@ Extract selectivity/activation-barrier bottleneck, exact catalytic/click/quantum
 - [2026-12-09 01:29 UTC] `ARXIV-1201.1563` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: beta at long times = 1.0541, expected ~1.0'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:30 UTC] `ARXIV-0705.1951` (`rejected_triage`): eng-11 rejected (SURVEY): The opening spans are entirely philosophical and literary framing: Montaigne on human variability, Descartes on methodological order, Leibni
 - [2026-12-09 02:02 UTC] `PMC-6998782` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an overview / retrospective of Mercury 4.0's evolution from a visualization tool into an analysis, design and prediction platfo
+- [2026-12-09 02:03 UTC] `PMC-11701690` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a periodic status update / resource report for the PRIDE database at its 20-year mark. It describes infrastructure improvement
+- [2026-12-09 02:03 UTC] `PMC-7339254` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale proteomics resource study: it profiles 375 CCLE cell lines by mass spectrometry, reports descriptive observations
