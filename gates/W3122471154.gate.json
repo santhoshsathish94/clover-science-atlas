@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W3122471154",
   "md_path": "streams/economics/solved/2010-inequality-and-unemployment-in-a-global-economy-w3122471154.md",
-  "md_sha256": "8f926b32c42e8a81a38f0bb3b57f0725a3ca1723df21fa4fa722c37e7b4bd1aa",
+  "md_sha256": "210076be41f7ca7a934b877ae66ebadd926e8958d2bc2bf302b679806c7c4acd",
   "source_sha256": "a2d559a361ee60752ecaff2d65f3b60f22b331eb4759b750979b6789cb074a09",
   "canonical_title": "Inequality and Unemployment in a Global Economy",
   "canonical_year": 2010,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:38:51.489529+00:00"
+  "verified_at": "2026-12-09T05:48:32.109737+00:00"
 }
