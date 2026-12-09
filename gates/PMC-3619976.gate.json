@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3619976",
+  "md_path": "streams/biology-genetics/solved/2012-de-novo-gene-disruptions-in-children-on-the-autistic-spectrum-pmc-3619976.md",
+  "md_sha256": "fcec5b1a59ef54d38ae45fbbd0d853380f0d596a380e998f3c3567e8a2ea47b7",
+  "source_sha256": "88ff07862d8186763e2f5f69b3d59930c46b86eb5ab8f1287b6714321f9c4806",
+  "canonical_title": "De Novo Gene Disruptions in Children on the Autistic Spectrum",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:32:14.369857+00:00"
+}
