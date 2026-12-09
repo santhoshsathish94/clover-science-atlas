@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4291016468",
+  "md_path": "streams/medicine/solved/2022-management-of-helicobacter-pylori-infection-the-maastricht-vi-floren-w4291016468.md",
+  "md_sha256": "1c099b644b21278fb21657cc866d671e2dea46e31d72b9685ace708533511160",
+  "source_sha256": "2122ebbcd1f62d5a41a92685cbf7517ac20b280bc64d2042196742ae052fa222",
+  "canonical_title": "Management of Helicobacter pylori infection: the Maastricht VI/Florence consensus report",
+  "canonical_year": 2022,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:08:17.673616+00:00"
+}

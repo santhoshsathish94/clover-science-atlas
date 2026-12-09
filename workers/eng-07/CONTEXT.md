@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:57 UTC] `PMC-6329973` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 03:00 UTC] `PMC-4878690` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 03:01 UTC] `PMC-3114826` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a cross-sectional biomonitoring survey of 163 chemical analytes in 268 pregnant women from NHANES 2003–2004. It reports descrip
 - [2026-12-09 03:02 UTC] `PMC-9269371` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a pilot single-centre observational prospective study that applies an already-established technique (Raman Microspectroscopy, e
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 03:07 UTC] `W7163539672` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale observational/descriptive study that uses satellite remote sensing to document a reversal in global mangrove exte
 - [2026-12-09 03:07 UTC] `W2170874734` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of previous studies on the economics of salt-induced land degradation, presenting "selected case studies" a
 - [2026-12-09 03:08 UTC] `PMC-3260500` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a long-term observational time-series study (6 years, monthly sampling at L4) that characterizes seasonal patterns in marine ba
+- [2026-12-09 03:08 UTC] `W2087153461` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a mission and science investigation overview for MSL/Curiosity. It describes the rover's payload, landing-site selection ration
