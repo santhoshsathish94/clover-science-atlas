@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "ARXIV-1812.09970",
   "md_path": "streams/mathematics/solved/2021-synthetic-difference-in-differences-arxiv-1812.09970.md",
-  "md_sha256": "f72ed4868f1da86b6080b2ce45018daab9d19d09be18926cf45a83073c10455d",
+  "md_sha256": "6e1da1f199482b0eda037a13c96396e62bd60a9f455ecaa3c5cfde70dc70a287",
   "source_sha256": "c2ac96fbea4794a6751437b21a96975ca7b0660c3e6e0ac54a1fbaf20e464531",
   "canonical_title": "Synthetic Difference-in-Differences",
   "canonical_year": 2021,
-  "epistemic_status": "replicated",
+  "epistemic_status": "proved",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 4,
-  "critic_score": 4,
+  "auditor_score": 5,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:35:39.224897+00:00"
+  "verified_at": "2026-12-09T06:20:48.071530+00:00"
 }
