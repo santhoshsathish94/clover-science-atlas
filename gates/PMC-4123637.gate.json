@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4123637",
+  "md_path": "streams/biology-genetics/solved/2014-single-cell-rna-seq-highlights-intratumoral-heterogeneity-in-primary-pmc-4123637.md",
+  "md_sha256": "5c74b133b192c42a09c317fc41d41eeaf1d14324764f19d3eceb8b2430d6e017",
+  "source_sha256": "99d4a8274f0b9f1c819531fe4a90736a6b4061cc19d8b57e410a183919938400",
+  "canonical_title": "Single-cell RNA-seq highlights intratumoral heterogeneity in primary glioblastoma",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:13:24.040315+00:00"
+}
