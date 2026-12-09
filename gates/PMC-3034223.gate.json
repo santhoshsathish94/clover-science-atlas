@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3034223",
+  "md_path": "streams/materials/solved/2010-dissolvable-films-of-silk-fibroin-for-ultrathin-conformal-bio-integr-pmc-3034223.md",
+  "md_sha256": "c7f70b29057d366793481912329cabbfc94065e9024a704a3a7595c14e77104a",
+  "source_sha256": "aab7db83314fd1261274474c3521b3028ede8f9b6213316a2da3ca6e714b9de1",
+  "canonical_title": "Dissolvable films of silk fibroin for ultrathin conformal bio-integrated electronics",
+  "canonical_year": 2010,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:47:44.746239+00:00"
+}
