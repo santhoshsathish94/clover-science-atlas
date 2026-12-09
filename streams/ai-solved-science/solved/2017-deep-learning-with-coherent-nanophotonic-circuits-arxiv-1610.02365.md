@@ -12,137 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 30779733d4f6e272af4ec785860df1040dda9ace2bfc84ad51f25728ed5c9010
-one_sentence_insight: Decomposing any real-valued weight matrix via SVD into unitary and diagonal factors
-  lets a mesh of passive Mach-Zehnder interferometers perform neural network inference at the speed of
-  light with near-zero power.
-the_trick: Every real-valued weight matrix M is decomposed as M = UΣV* via singular value decomposition,
-  where the unitary factors U and V* are mapped onto meshes of Mach-Zehnder interferometers (beam splitters
-  plus phase shifters) that natively implement unitary transformations, and the diagonal singular values
-  Σ are mapped onto optical attenuators. This turns each neural network layer into a purely passive optical
-  interference computation, consuming essentially no power during forward propagation.
-counterfactual: Without the SVD decomposition, there is no known way to map an arbitrary real-valued matrix
-  onto a mesh of passive linear-optical components, because beamsplitters and phase shifters can only
-  natively implement unitary transformations. The full expressiveness of a trained neural network would
-  be lost, restricting the optical hardware to a strict subset of possible weight matrices.
+one_sentence_insight: Decomposing neural-network weight matrices into unitary rotations and diagonal scaling
+  lets a silicon photonic chip perform matrix multiplication at the speed of light with near-zero power.
+the_trick: Every real-valued weight matrix is factored via SVD into two unitary matrices and a diagonal
+  scaling matrix; the unitary factors are encoded as meshes of Mach-Zehnder interferometers with thermo-optic
+  phase shifters on a silicon-on-insulator chip, while the diagonal singular values are realized by controlling
+  MZI splitting ratios. Forward propagation then becomes purely passive light interference — no electronic
+  computation is needed for the dominant matrix-multiply workload.
+counterfactual: Without the SVD-to-MZI mesh mapping, arbitrary real-valued weight matrices cannot be realized
+  in a purely linear optical circuit, because optical beamsplitters and phase shifters natively implement
+  only unitary transformations. The network would be restricted to orthogonal weight matrices, which cannot
+  represent the full expressiveness required for practical classification tasks.
 enabling_conditions:
-- Silicon-on-insulator integrated photonics provides phase-stable, scalable waveguide circuits (56 MZIs
-  and 213 phase-shifting elements demonstrated).
-- Givens-rotation algorithm decomposes any unitary matrix into a mesh of 2×2 rotations realizable by MZI
-  pairs.
-- Standard backpropagation training on a conventional computer produces weight matrices that are then
-  programmed onto the photonic chip for optical inference.
-- Nonlinear activation is initially handled electronically (photodetection plus saturable-absorber model),
-  with a clear path to fully optical nonlinearities via graphene saturable absorbers.
+- Silicon-on-insulator photonic integration providing phase-stable, programmable Mach-Zehnder interferometer
+  meshes with sufficient fidelity (99.8%)
+- SVD decomposition bridging the gap between arbitrary real-valued weight matrices and the unitary transformations
+  that optical hardware natively implements
+- Offline training via standard backpropagation on a conventional computer, with optimal phase settings
+  loaded onto the photonic chip post-training
+- Givens-rotation decomposition of 4×4 unitary sub-blocks into pairs of MZIs, enabling scalable mesh construction
 problem_structure:
-  objects: Real-valued weight matrices (neural network layers), unitary matrices, diagonal singular-value
-    matrices, optical amplitudes encoded in photonic waveguide modes, Mach-Zehnder interferometer meshes
-    parameterized by phase-shift angles and beamsplitter ratios.
-  unknown: A physical mapping from an arbitrary real-valued matrix M onto a configuration of passive optical
-    components (MZI phase settings and splitting ratios) that reproduces M's action on optical input amplitudes.
-  constraints: Passive linear-optical hardware natively implements only unitary transformations; phase
-    stability must be maintained across the chip; finite 16-bit voltage resolution and thermal cross-talk
-    introduce phase encoding noise; photodetection introduces shot noise.
-  objective: Maximize inference accuracy (measured as classification correctness) while minimizing power
-    consumption and latency per forward-propagation pass, with measured fidelity of the optical matrix
-    multiplication as a hardware quality metric.
-  regime: Forward propagation (inference) at scale, where the number of neurons N can reach thousands
-    with current photonic integration (up to 4096 components demonstrated); energy per operation scales
-    as 5/(mN) fJ for N nodes.
-  invariants: The SVD decomposition M = UΣV* is exact and always exists for any real-valued matrix; unitarity
-    of U and V* is preserved by construction; the total optical power through passive linear-optical stages
-    is conserved (no gain, only redistribution and attenuation).
+  objects: Real-valued weight matrices encoding neural-network layers; unitary matrices (rotations) and
+    diagonal matrices (scaling) as optical hardware primitives; coherent optical modes propagating through
+    Mach-Zehnder interferometer meshes on a silicon photonic chip.
+  unknown: The optimal set of phase-shifter settings (48 tunable parameters for a 4-layer, 4-neuron-per-layer
+    network) that program the photonic mesh to perform correct forward propagation for a given classification
+    task.
+  constraints: Optical hardware natively implements only unitary (norm-preserving) linear transformations;
+    arbitrary real-valued weight matrices must be decomposed into unitary × diagonal × unitary form. Phase
+    encoding is limited to 16-bit voltage resolution on a 240-channel control supply, introducing quantization
+    noise and thermal cross-talk between adjacent phase shifters.
+  objective: Maximize classification accuracy on a vowel-phoneme recognition task while minimizing energy
+    per matrix-multiply operation, targeting at least two orders of magnitude speed improvement and three
+    orders of magnitude power efficiency over electronic implementations.
+  regime: Small-scale proof-of-concept regime (4 layers × 4 neurons, 720 OIU/DMMC cores); scaling analysis
+    suggests feasibility up to ~1000 neurons with current photonic integration and larger with 3-D integration.
+  invariants: The SVD factorization M = UΣV* is exact for any real matrix; unitarity of U and V is preserved
+    by construction; the fidelity metric f = Σᵢ√(pᵢqᵢ) between experimental and simulated intensity distributions
+    remains above 99.8% across all 720 cores.
 failed_attempts:
-- approach: Electronic neuromorphic architectures (ASIC and FPGA chips) designed to improve speed and
-    power efficiency of neural network computation.
+- approach: Bulk optical components (fibers, lenses) for matrix operations
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Bulk optical elements like lenses can perform specific fixed transforms (e.g., Fourier
+    transform) with zero power, but they cannot be programmed to realize arbitrary weight matrices, and
+    they are a major barrier to scaling to large neuron counts due to phase-stability requirements.
+  span: s:005
+- approach: Electronic neuromorphic architectures (ASICs, FPGAs)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: These architectures still operate within the fundamental limits of electronic computing,
-    which cannot match the speed-of-light, near-zero-power matrix multiplication that optics can provide
-    for the dominant workload of neural network forward propagation.
+  why_it_failed: Electronic neuromorphic chips improve over general-purpose CPUs but remain constrained
+    by von Neumann bottlenecks — data movement between memory and processing units dominates energy cost,
+    and clock rates are fundamentally limited to GHz, leaving a large gap in parallelism and energy per
+    operation.
   span: s:004
-- approach: Bulk optical components (fibers and lenses) performing certain matrix operations such as Fourier
-    transforms without power consumption.
+- approach: Fully-optical neural networks proposed in principle (no experimental demonstration)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Scaling bulk optical components to large neuron counts proved intractable due to phase-stability
-    requirements and the inability to map arbitrary real-valued weight matrices onto passive optical hardware
-    that natively supports only unitary transformations.
-  span: s:005
-- approach: Scaling von Neumann optical computers using integrated photonics as a platform.
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: 'While integrated photonics solved the phase-stability problem, the critical unsolved
-    step remained: decomposing general real-valued weight matrices into the passive optical components
-    (beamsplitters and phase shifters) that can only natively implement unitary transformations.'
+  why_it_failed: No experimental demonstration existed of coherent, programmable, on-chip optical neuromorphic
+    computing on a real dataset; the missing piece was a scalable, phase-stable integrated photonic platform
+    capable of realizing arbitrary real-valued weight matrices — not just unitary ones — with sufficient
+    fidelity for neural network inference.
   span: s:006
 operator_interface:
   requires:
-  - A real-valued weight matrix expressible via SVD (finite dimensions, no structural constraint preventing
-    decomposition)
-  - A physical substrate supporting programmable passive linear-optical unitary transformations (MZI meshes
-    or equivalent)
-  - Inputs encodable as optical amplitudes in waveguide modes
+  - A real-valued weight matrix of dimension expressible as a product of 4×4 unitary sub-blocks (or padded
+    to such)
+  - A physical or simulated platform supporting programmable phase-shifted interferometric elements with
+    tunable splitting ratios
+  - Offline training pipeline capable of producing converged weight matrices via gradient-based optimization
   produces:
-  - Arbitrary real-valued linear transformation realized at the speed of light with near-zero static power
-    during forward propagation
-  - Fidelity-limited analog matrix multiplication output (measured 99.8% fidelity at 4×4 scale)
+  - A programmable physical mesh that performs arbitrary real-valued matrix multiplication at the speed
+    of light with near-zero static power
+  - A forward-propagation pathway where inference is passive linear interference followed by optional
+    nonlinearity
   conflicts_with:
-  - When nonlinear activation between layers cannot be performed optically, requiring electro-optic conversion
-    that negates the power advantage
-  - When analog noise (phase encoding, thermal cross-talk, photodetection) exceeds thresholds that degrade
-    accuracy below useful levels
-  - When the weight matrix requires complex-valued or non-square operations beyond the SVD-decomposable
-    real-matrix regime without extension
+  - When weight matrices require non-linear activation within the same stage without an external electronic
+    or saturable-absorber nonlinearity unit
+  - When phase-shifter resolution or thermal cross-talk exceeds the noise tolerance budget of the target
+    task accuracy
+  - When the target matrix dimension exceeds the coherent programmable component count of the fabrication
+    platform without 3-D integration
 operator_card:
   operator_class: change_of_representation
   dimension_preserving: true
   bijective: true
-  abstract_form: 'Decompose an arbitrary real-valued linear transformation into a product of unitary factors
-    (implementable as cascaded two-mode rotations) and a diagonal scaling factor (implementable as per-mode
-    attenuation), thereby mapping any dense matrix onto a hardware-native basis of passive interference
-    elements.
+  abstract_form: 'Decompose an arbitrary real-valued linear transformation into a product of unitary rotations
+    and diagonal scaling, then re-express each factor in a physical basis (interferometric mesh) where
+    the transformation is realized natively by wave interference rather than sequential arithmetic.
 
     '
-  before_state: 'A dense real-valued weight matrix M ∈ ℝ^{n×n} that must be applied as a linear transformation,
-    but the physical substrate natively supports only unitary (norm-preserving) operations on mode amplitudes.
+  before_state: 'A real-valued weight matrix M ∈ ℝ^{n×n} that must be applied as a linear map, but whose
+    entries are arbitrary reals incompatible with a physical substrate that natively implements only norm-preserving
+    (unitary) transformations and scalar gain.
 
     '
-  obstacle: 'Passive linear-optical hardware (beamsplitters + phase shifters) can only implement unitary
-    transformations; there is no direct mapping from an arbitrary real-valued matrix — which generally
-    has non-unit singular values — onto such hardware.
+  obstacle: 'The physical substrate (linear optics) can only natively realize unitary transformations
+    via cascaded beamsplitters and phase shifters; arbitrary real-valued matrices are not unitary and
+    therefore cannot be directly encoded, blocking the mapping from trained model weights to physical
+    computation.
 
     '
-  transformation: 'Apply the singular value decomposition M = UΣV†, factor the unitary matrices U and
-    V† into meshes of Givens rotations (each realized by a two-mode interferometer with tunable splitting
-    ratio and phase), and realize the diagonal Σ via controlled attenuation at each mode.
+  transformation: 'Apply the singular value decomposition M = U Σ V* to factor the real matrix into two
+    unitary factors (U, V*) and one non-negative diagonal factor (Σ). Map each unitary factor onto a mesh
+    of Givens-rotation-based interferometric cores (each 4×4 sub-block decomposed into SU(2) rotation
+    pairs). Map the diagonal factor onto a diagonal matrix multiplication core by controlling splitting
+    ratios. The composite physical mesh reproduces M exactly (up to fabrication tolerance).
 
     '
-  invariant_exploited: 'The algebraic identity that every real matrix factors as unitary × diagonal ×
-    unitary (SVD), combined with the fact that any n×n unitary matrix decomposes into O(n²) Givens rotations
-    — 2×2 unitary blocks that map one-to-one onto cascaded Mach-Zehnder interferometer meshes.
+  invariant_exploited: 'The SVD guarantees that any real matrix factors into U Σ V* with U, V unitary
+    (U†U = I) and Σ diagonal with non-negative entries; the unitary factors live in SU(n) and can be decomposed
+    into Givens rotations, which are exactly the elementary operations realizable by pairs of Mach-Zehnder
+    interferometers with tunable phase shifters.
 
     '
-  cost_paid: 'O(n²) physical interferometer elements per n×n layer (quadratic hardware scaling); O(n³)
-    classical SVD computation for programming; analog noise from finite phase-shifter resolution and thermal
-    cross-talk degrades fidelity; nonlinear activation must be performed out-of-optics (electronic bottleneck)
-    unless integrated absorbers are available.
+  cost_paid: '(1) Offline SVD computation cost O(n³) per weight matrix at training time; (2) finite phase-shifter
+    voltage resolution (16-bit, 240-channel) introduces quantization noise σ_Φ; (3) thermal cross-talk
+    between adjacent phase shifters reduces effective bit resolution; (4) photodetection noise σ_D at
+    readout; (5) nonlinearity must be applied out-of-band (electronically or via saturable absorbers),
+    breaking full optical integration; (6) experimental accuracy gap of ~15 percentage points vs. noise-free
+    simulation on the demonstrated task.
 
     '
   preconditions:
-  - Weight matrix is real-valued and finite-dimensional (complex matrices require extended decomposition)
-  - Physical substrate supports programmable cascaded two-mode unitary elements with sufficient phase-shifter
-    resolution
-  - Input signals are encodable as optical amplitudes in the substrate's waveguide modes
-  - A training pipeline exists to compute the weight matrix before optical deployment
+  - The target linear map is real-valued (or complex-valued with a compatible SVD formulation)
+  - The matrix dimension is expressible as a product of 4×4 unitary sub-blocks, or can be zero-padded
+    to such
+  - The physical platform provides sufficient phase-shifter channels and coherence length for the target
+    mesh depth
+  - Weight matrices are pre-trained offline; the physical mesh is programmed post-training (no in-situ
+    gradient computation)
   failure_modes:
-  - Phase encoding noise from finite-bit voltage resolution causes unitary factors to deviate from target,
-    accumulating error across layers
-  - Thermal cross-talk between adjacent phase shifters perturbs the Givens rotation angles, degrading
-    matrix fidelity below useful thresholds
-  - Electronic nonlinear activation between layers introduces latency and power overhead that negates
-    the optical speed/energy advantage
-  - Hardware scaling beyond demonstrated component counts (~4096) introduces fabrication yield and routing
-    complexity barriers
+  - Phase-shifter noise or thermal drift exceeds the fidelity budget, causing classification accuracy
+    to degrade below task threshold
+  - Matrix dimension exceeds the coherent programmable component count of the platform, requiring unproven
+    3-D integration
+  - The task requires strong intra-layer nonlinearity that cannot be supplied by the available nonlinearity
+    unit (electronic or saturable absorber), collapsing the optical advantage
+  - Weight matrices with extreme condition numbers (very small singular values) are poorly represented
+    because the diagonal core has finite dynamic range in splitting ratios
 sources:
 - id: ARXIV-1610.02365
   title: Deep learning with coherent nanophotonic circuits
@@ -150,111 +158,100 @@ sources:
 solves:
 - P-deep-learning-with-coherent-nanophotonic-circuits
 uses:
-- svd-decomposition-into-unitary-and-diagonal
-- givens-rotation-mesh-programming
-- optical-interference-matrix-multiplication
-- train-electronic-deploy-optical
+- svd-factorization-of-real-matrices
+- givens-rotation-decomposition-of-unitary-matrices
+- mach-zehnder-interferometer-mesh-programming
 breaks_obstacle:
-- arbitrary-real-matrix-to-passive-linear-optics-mapping
-- von-neumann-electronic-forward-propagation-power-bottleneck
-- bulk-optics-phase-stability-scaling-barrier
+- non-unitary-weight-matrix-incompatibility-with-linear-optics
+- von-neumann-bottleneck-in-matrix-multiplication-throughput
 depends_on: []
-combines_with:
-- ARXIV-1805.11711
+combines_with: []
 provenance:
+  memory_snapshot_sha: bab1aa934ec6
   domain_engineer:
     role: eng-02
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 62.23
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 65.13
   clarity_editor:
     role: eng-08
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-09
-    box: BoxC
+    exec_on: eng-01
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-14
+    exec_on: eng-15
     box: BoxD
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-12
+    exec_on: eng-13
     box: BoxD
     score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A fully-optical neural network can perform the matrix multiplications that dominate neural network computation at the speed of light with near-zero power, using integrated photonic interferometers programmed via singular value decomposition to realize arbitrary real-valued weight matrices. [s:002] [s:010]
-- **The Trick:** Decompose every real-valued weight matrix **M** into **UΣV*** via SVD, implement the unitary factors **U** and **V*** with meshes of Mach-Zehnder interferometers (beam splitters + phase shifters), and implement the diagonal singular values **Σ** with optical attenuators — turning each neural network layer into a passive optical interference computation that consumes essentially no power during forward propagation. [s:010] [s:014]
-- **Counterfactual:** Without the SVD decomposition into unitary + diagonal factors, there is no known way to map an arbitrary real-valued matrix onto a mesh of passive linear-optical components (beamsplitters and phase shifters), which can only natively implement unitary transformations. [s:010]
+- **One-Sentence Insight:** A fully-optical neural network can perform the matrix multiplications that dominate neural network computation at the speed of light with near-zero power, promising at least two orders of magnitude speed enhancement and three orders of magnitude power efficiency over electronic implementations [s:002].
+- **The Trick:** Decompose every real-valued weight matrix via singular value decomposition (SVD) into unitary rotations and diagonal scaling, then encode the unitary factors as meshes of Mach-Zehnder interferometers (MZIs) with thermo-optic phase shifters on a silicon photonic chip, so that forward propagation becomes passive light interference requiring no electronic computation [s:010][s:013].
+- **Counterfactual:** Without the SVD-to-MZI mesh mapping, arbitrary real-valued weight matrices could not be realized in a purely linear optical circuit, because optical beamsplitters and phase shifters natively implement only unitary transformations [s:010].
 
 ## 1. What Was the Problem?
-Modern computers based on the von Neumann architecture are far more power-hungry and less effective than biological neural systems for tasks like speech recognition, real-time image processing, and big-data analysis. [s:004] Neural network workloads — dominated by matrix multiplications — are typically executed in the cloud because they are too taxing for mobile hardware, and real-time image processing is even more demanding. [s:004] The central challenge is processing big data at high speeds and with low power, since a majority of data-center power and processors are spent on forward propagation (test-time prediction). [s:021] Low forward propagation speeds also limit applications such as self-driving cars that require high-speed parallel image recognition. [s:021] The problem is therefore to build a computing architecture that can execute neural network inference dramatically faster and more energy-efficiently than electronic hardware. [s:002]
+Modern von Neumann computing architectures are far more power-hungry and less effective than biological neural systems for tasks like speech recognition and real-time image processing [s:004]. As data volumes grow, processing big data quickly and efficiently becomes critical — speech recognition software is typically offloaded to the cloud because computations are too taxing for mobile hardware [s:004]. Electronic neuromorphic chips (ASICs, FPGAs) have been developed to improve speed and power efficiency, but they still face fundamental limits in parallelism and energy per operation [s:004]. The core challenge is that neural network workloads are dominated by matrix multiplications, and a majority of power in data centers is spent on forward propagation (test-time prediction) [s:021]. The problem is to build a computing architecture that performs these matrix operations intrinsically, at the speed of light, with minimal energy dissipation.
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Electronic neuromorphic architectures (ASIC and FPGA chips) have been developed to improve speed and power efficiency, but they still operate within the fundamental limits of electronic computing. [s:004] Bulk optical components like fibers and lenses can perform certain matrix operations — for example, a common lens performs a Fourier transform without any power consumption — but implementing such transformations at scale has been a major barrier because of the need for phase stability and large neuron counts. [s:005] Scaling von Neumann optical computers has proven challenging. [s:006] The key bottleneck is that while optics can perform linear transformations at the speed of light with minimal power, there is no straightforward way to map arbitrary real-valued weight matrices onto passive optical hardware, which natively supports only unitary transformations. [s:005] [s:010] Integrated photonics solves the phase-stability problem by providing a scalable platform, but the decomposition of general matrices into optical components remained the critical unsolved step. [s:005]
+Bulk optical components like fibers and lenses can perform certain matrix operations — a common lens, for instance, performs a Fourier transform with zero power consumption — but they are a major barrier to practical optical computing because of the need for phase stability and the difficulty of scaling to large neuron counts [s:005]. Electronic neuromorphic architectures (ASICs, FPGAs) improve over general-purpose CPUs but remain constrained by von Neumann bottlenecks: data movement between memory and processing units dominates energy cost, and clock rates are limited to GHz [s:004][s:022]. Fully-optical neural networks had been proposed in principle, but no experimental demonstration existed of coherent, programmable, on-chip optical neuromorphic computing on a real dataset [s:006]. The missing piece was a scalable, phase-stable integrated photonic platform capable of realizing arbitrary real-valued weight matrices — not just unitary ones — with sufficient fidelity for neural network inference.
 
 ## 3. What Solution Worked
-The authors propose and experimentally demonstrate a fully-optical neural network architecture built on a programmable nanophotonic processor. [s:002] Each layer consists of an Optical Interference Unit (OIU) that performs matrix multiplication and an Optical Nonlinearity Unit (ONU) that applies a nonlinear activation function. [s:009] The OIU implements any real-valued matrix **M** by decomposing it via SVD into **UΣV***, where the unitary matrices **U** and **V*** are realized by meshes of Mach-Zehnder interferometers (MZIs) acting as beamsplitters and phase shifters, and the diagonal matrix **Σ** is realized by optical attenuators. [s:010] The experimental device is a silicon-on-insulator photonic chip containing an array of 56 MZIs and 213 phase-shifting elements, programmed to realize an SU(4) core and a diagonal matrix multiplication core (DMMC). [s:013] [s:014] The nonlinear activation is initially implemented electronically (photodetection followed by a saturable-absorber model), with the plan to integrate optical nonlinearities like graphene saturable absorbers directly on-chip in future versions. [s:017]
+The authors built a programmable nanophotonic processor composed of an array of 56 Mach-Zehnder interferometers and 213 phase-shifting elements, fabricated on a silicon-on-insulator platform [s:013]. Each layer of the optical neural network consists of an Optical Interference Unit (OIU) that performs matrix multiplication via SVD-decomposed MZI meshes, followed by an Optical Nonlinearity Unit (ONU) for activation [s:009]. The SVD decomposition $\mathbf{M} = \mathbf{U}\bm{\Sigma}\mathbf{V}^{*}$ maps the unitary factors $\mathbf{U}$ and $\mathbf{V}^{*}$ onto Givens-rotation-based MZI meshes (implementing $SU(4)$ cores), while the diagonal $\bm{\Sigma}$ is realized by controlling MZI splitting ratios in a Diagonal Matrix Multiplication Core (DMMC) [s:010][s:014]. The measured fidelity of the 720 OIU and DMMC cores was 99.8 ± 0.003% [s:014]. Weight matrices were trained offline via standard backpropagation on a conventional computer, then programmed onto the photonic chip; forward propagation was performed entirely in the optical domain [s:012].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Encode inputs as optical amplitudes.** Signals are encoded in the amplitude of optical pulses propagating in integrated photonic waveguides. [s:009]
-2. **Decompose each weight matrix via SVD.** Any real-valued matrix **M** is decomposed as **M = UΣV***, where **U** and **V*** are unitary and **Σ** is diagonal with non-negative entries. [s:010]
-3. **Map unitary factors to MZI meshes.** The unitary matrices **U** and **V*** are implemented using a Givens-rotations algorithm that decomposes them into sets of phase shifters and beamsplitters within the MZI array. [s:014]
-4. **Map diagonal singular values to attenuators.** The diagonal matrix **Σ** is implemented by controlling the splitting ratios of DMMC interferometers to add or remove light relative to a baseline amplitude. [s:014]
-5. **Apply nonlinearity.** After each OIU stage, a nonlinear activation function is applied — modeled as saturable absorption with parameters including absorption cross section σ, radiative lifetime τ_s, and initial transmittance T₀. [s:017] [s:018]
-6. **Train on a conventional computer, deploy on-chip.** The matrix parameters are trained using standard backpropagation with stochastic gradient descent on a conventional computer, then programmed onto the nanophotonic processor for optical inference. [s:012]
-7. **Achieve measured fidelity.** The measured fidelity for the 720 OIU and DMMC cores used in the experiment was 99.8 ± 0.003%. [s:014]
-8. **Demonstrate on vowel recognition.** The ONN correctly identified 138/180 cases (76.7%) on a vowel recognition test set, compared to a simulated correctness of 165/180 (91.7%). [s:019]
+1. **Encode weights as SVD factors.** Any real-valued weight matrix $\mathbf{M}$ is decomposed as $\mathbf{M} = \mathbf{U}\bm{\Sigma}\mathbf{V}^{*}$, where $\mathbf{U}$ and $\mathbf{V}^{*}$ are unitary and $\bm{\Sigma}$ is diagonal with non-negative entries [s:010].
+2. **Map unitary factors to MZI meshes.** Each $4 \times 4$ unitary sub-block is decomposed into Givens rotations, which correspond to pairs of MZIs with tunable phase shifters and splitting ratios — realizing all rotations in the $SU(2)$ Lie group [s:013][s:014].
+3. **Map diagonal scaling to DMMC.** The singular values in $\bm{\Sigma}$ are implemented by controlling the splitting ratios of DMMC interferometers to add or remove light from the optical mode relative to a baseline amplitude [s:014].
+4. **Train offline, program onto chip.** The full neural network (4 layers of OIUs with 4 neurons each, requiring 48 phase shifter settings) is trained via backpropagation with stochastic gradient descent on a conventional computer, then the optimal phase settings are loaded onto the nanophotonic processor [s:012][s:019].
+5. **Forward propagate optically.** Input signals encoded in the amplitude of optical pulses pass through cascaded OIU stages; matrix multiplication occurs at the speed of light through passive interference, with nonlinearity applied electronically (or via saturable absorbers in future implementations) [s:009][s:017].
+6. **Detect and classify.** Photodetector arrays measure output intensities, which are classified against vowel phoneme labels — achieving 138/180 (76.7%) correct identification experimentally, compared to 165/180 (91.7%) in noise-free simulation [s:019].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core mathematical identity is the SVD decomposition **M = UΣV***, which allows any real-valued matrix to be expressed as a product of two unitary matrices and a diagonal matrix. [s:010] Unitary matrices can be further decomposed into Givens rotations — 2×2 rotations acting on pairs of modes — which map directly onto MZI meshes. [s:014] Below is a concrete toy example: we take a simple 2×2 real-valued matrix, compute its SVD, verify the decomposition, and then verify that the unitary factors can be expressed as Givens rotations (which is what the MZI mesh physically implements). [d:toy_check]
+We verify the core SVD decomposition identity used to map a real-valued weight matrix onto unitary and diagonal optical components. The paper states that any real-valued matrix $\mathbf{M}$ can be written as $\mathbf{M} = \mathbf{U}\bm{\Sigma}\mathbf{V}^{*}$, where $\mathbf{U}$ and $\mathbf{V}$ are unitary and $\bm{\Sigma}$ is diagonal with non-negative entries [s:010]. We construct a small $3 \times 3$ real matrix, compute its SVD, and verify that the reconstruction is exact and that $\mathbf{U}$ and $\mathbf{V}$ are indeed unitary (i.e., $\mathbf{U}^T\mathbf{U} = \mathbf{I}$) [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# A simple 2x2 real-valued weight matrix
-M = np.array([[3.0, 1.0],
-              [1.0, 2.0]])
+# Construct a fixed 3x3 real-valued weight matrix
+M = np.array([[1.0, 2.0, 3.0],
+              [4.0, 5.0, 6.0],
+              [7.0, 8.0, 9.0]])
 
-# SVD decomposition: M = U @ Sigma @ V*
+# SVD decomposition: M = U @ Sigma @ V^T
 U, S, Vt = np.linalg.svd(M)
-Sigma = np.diag(S)
-V_star = Vt.conj().T
 
-# Verify M = U @ Sigma @ V*
-reconstructed = U @ Sigma @ V_star
-assert np.allclose(M, reconstructed, atol=1e-12), "SVD reconstruction failed"
+# Reconstruct M from SVD factors
+M_reconstructed = U @ np.diag(S) @ Vt
 
-# Verify U and V* are unitary (U†U = I, V*†V* = I)
-assert np.allclose(U.conj().T @ U, np.eye(2), atol=1e-12), "U not unitary"
-assert np.allclose(V_star.conj().T @ V_star, np.eye(2), atol=1e-12), "V* not unitary"
+# Verify reconstruction is exact (within floating-point tolerance)
+assert np.allclose(M, M_reconstructed, atol=1e-12), "SVD reconstruction failed"
 
-# Verify Sigma is diagonal with non-negative entries
-assert np.allclose(Sigma, np.diag(np.diag(Sigma))), "Sigma not diagonal"
-assert np.all(np.diag(Sigma) >= 0), "Sigma has negative entries"
+# Verify U is unitary (orthogonal for real matrices): U^T U = I
+assert np.allclose(U.T @ U, np.eye(3), atol=1e-12), "U is not unitary"
 
-# For 2x2, U is a Givens rotation: [[cos(t), -sin(t)], [sin(t), cos(t)]]
-# Extract the rotation angle from U[0,0] = cos(theta)
-theta = np.arccos(np.clip(U[0, 0].real, -1, 1))
-Givens = np.array([[np.cos(theta), -np.sin(theta)],
-                   [np.sin(theta),  np.cos(theta)]])
-# Check U matches Givens up to a global phase (physically irrelevant)
-assert np.allclose(np.abs(U), np.abs(Givens), atol=1e-12), "Givens decomposition failed"
+# Verify V is unitary: V^T V = I
+assert np.allclose(Vt.T @ Vt, np.eye(3), atol=1e-12), "V is not unitary"
 
-print("All SVD + Givens checks passed. M =", M.tolist())
+# Verify Sigma has non-negative diagonal entries (singular values)
+assert np.all(S >= 0), "Sigma has negative entries"
+
+print("SVD decomposition M = U @ Sigma @ V* verified successfully.")
 ```
-The assertion confirms that the SVD identity **M = UΣV*** holds exactly and that the unitary factor **U** for a 2×2 matrix is indeed a single Givens rotation — the fundamental building block that each MZI physically implements on the photonic chip. [d:toy_check] [s:010] [s:014]
 
 ## 6. Verification & Where It Breaks
-The experimental ONN achieved 76.7% accuracy (138/180 correct) on vowel recognition, compared to 91.7% in simulation — a gap attributable to analog noise sources. [s:019] The dominant error sources are phase encoding noise (σ_Φ) from finite 16-bit voltage resolution and thermal cross-talk between phase shifters, and photodetection noise (σ_D). [s:015] [s:020] Numerical simulations show that correctness degrades as σ_Φ and σ_D increase, with contour maps identifying the noise thresholds at which accuracy drops below useful levels. [s:016] [s:020] The nonlinear activation was implemented electronically rather than optically, requiring photodetection and re-injection of signals — a bottleneck that would be removed by integrating saturable absorbers (e.g., graphene layers on nanophotonic waveguides) directly after each OIU stage. [s:017] Scaling beyond ~1000 neurons is feasible with current photonic integration (circuits with up to 4096 optical components have been demonstrated), and 3-D photonic integration could add another spatial degree of freedom. [s:025] The power estimate of P ≈ N mW for N nodes assumes shot-noise-limited detection and a saturable absorber threshold of ~1 MW/cm², yielding energy per operation scaling as 5/(mN) fJ — already at least 3 orders of magnitude better than conventional electronic CPUs and GPUs even for small networks. [s:023]
+The experimental vowel recognition accuracy was 138/180 (76.7%), compared to 165/180 (91.7%) in noise-free simulation, revealing a gap attributable to analog hardware imperfections [s:019]. The dominant error sources are phase encoding noise ($\sigma_{\Phi}$) from finite 16-bit voltage resolution on the 240-channel control supply, photodetection noise ($\sigma_{D}$), and thermal cross-talk between phase shifters that effectively reduces bit resolution [s:015]. Numerical simulations adding Gaussian phase and detection noise to the trained unitary matrices show that correctness degrades gracefully with increasing noise, providing a design guide for hardware improvements [s:020][s:028][s:029]. The fidelity metric $f = \sum_i \sqrt{p_i q_i}$ between experimental and simulated intensity distributions was 99.8 ± 0.003% for the 720 OIU and DMMC cores [s:014][s:027]. The architecture scales to at least 1000 neurons with current photonic integration (circuits with up to 4096 optical components have been demonstrated), and 3-D photonic integration could enable even larger networks [s:025]. Power consumption during computation is estimated at $P \approx N$ mW for $N$ nodes, yielding energy per operation of $P/R = \frac{5}{mN}$ fJ/operation — at least 3 orders of magnitude better than conventional electronic CPUs and GPUs [s:023]. The key limitation is that nonlinearity was implemented electronically in this proof-of-concept; fully-integrated saturable absorbers (e.g., graphene on waveguides) would be needed for a truly all-optical system [s:017][s:026].
