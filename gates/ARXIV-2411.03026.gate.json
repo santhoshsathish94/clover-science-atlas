@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2411.03026",
+  "md_path": "streams/economics/solved/2024-robust-market-interventions-arxiv-2411.03026.md",
+  "md_sha256": "f0dd43c26c7c4a9cee3983436b7768aac955a16157d547302ea5e8c3a04694ae",
+  "source_sha256": "8ba34a6c01dbead902f8fcdf0fadfece578352ccc03d86c945801eb20ee553ff",
+  "canonical_title": "Robust Market Interventions",
+  "canonical_year": 2024,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:22:36.800681+00:00"
+}
