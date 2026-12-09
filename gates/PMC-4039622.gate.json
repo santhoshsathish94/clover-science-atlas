@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4039622",
+  "md_path": "streams/neuroscience/solved/2014-piezo2-is-required-for-merkel-cell-mechanotransduction-pmc-4039622.md",
+  "md_sha256": "375407729b5222d09dc5e942df2e7166c2a2e87d2f15677fe73a0fe9777093e6",
+  "source_sha256": "d2949d8dc3b3fc29b0c81050d8965093f2f8d225685cf8eb62359ef8023dc53b",
+  "canonical_title": "Piezo2 is required for Merkel-cell mechanotransduction",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:28:42.716898+00:00"
+}
