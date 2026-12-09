@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9011358",
+  "md_path": "streams/chemistry/solved/2022-chemical-recycling-of-polystyrene-to-valuable-chemicals-via-selectiv-pmc-9011358.md",
+  "md_sha256": "e9161072c0467c4cde4a3aaff6b95543df5d330bc756f6c7c8dac2efdee8bdde",
+  "source_sha256": "c00a68bd7377c762284000a508042df0d4573781596cfef51b4325ff132245ce",
+  "canonical_title": "Chemical Recycling of Polystyrene to Valuable Chemicals via Selective Acid-Catalyzed Aerobic Oxidation under Visible Light",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:01:25.314947+00:00"
+}
