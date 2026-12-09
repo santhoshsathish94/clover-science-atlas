@@ -16,6 +16,3 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
 - Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
 - In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
-
-## Live Empirical Growth Log
-- [2026-12-09 03:36 UTC] `W2097040991` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.39', 'ungrounded_number_in_claim:2.564', 'ungrounded_number_in_claim:2.7'] — avoid ungrounded glosses/untagged lines!
