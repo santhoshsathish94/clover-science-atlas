@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6988269",
+  "md_path": "streams/medicine/solved/2020-detection-of-2019-novel-coronavirus-2019-ncov-by-real-time-rt-pcr-pmc-6988269.md",
+  "md_sha256": "71ac7f1c0c242f37777781c9ba292d3ff3102b871c23c2fbee7d3463538fdc3c",
+  "source_sha256": "fc8f3e5a1529614f187a1fcd880a4525738bfdbdceb6a425725de7e6946e5371",
+  "canonical_title": "Detection of 2019 novel coronavirus (2019-nCoV) by real-time RT-PCR",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:12:47.775037+00:00"
+}
