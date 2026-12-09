@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2104864237",
+  "md_path": "streams/physics/solved/2014-kwant-a-software-package-for-quantum-transport-w2104864237.md",
+  "md_sha256": "323219b204cf79ce51c17edc16f628de32c840ccfbb731918f24fb02a1d8ef68",
+  "source_sha256": "f614db0b2e04d48f82aebb68695a56d6807ef3dd392a08c68bdcfbb652e725e3",
+  "canonical_title": "Kwant: a software package for quantum transport",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:02:01.484997+00:00"
+}
