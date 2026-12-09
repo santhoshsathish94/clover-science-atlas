@@ -16,3 +16,7 @@ Extract exact mathematical problem, why prior proof methods hit a wall, the key 
 - Every paragraph and bullet (>=45 chars) MUST end with `[s:NNN]` (or `[d:toy_check]` in Section 5).
 - Quote empirical benchmark numbers verbatim from `[s:NNN]`; never insert external textbook lore absent from the spans.
 - In Section 5 `# [d:toy_check]`, write ONE ~12-line deterministic `sympy` or fixed-array `numpy` algebraic identity check (NEVER unseeded `np.random` or multi-regime ODE simulations).
+
+## The Golden Rule
+- **Look before you name.** Never force a label or decide what the answer should look like before watching what is actually happening step by step.
+- Ask first: *what is really happening here, what did everyone walk past and assume, and what never changes?* Work reveals the truth; expectation hides it.
