@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-4383874",
   "md_path": "streams/biology-genetics/solved/2014-string-v10-protein-protein-interaction-networks-integrated-over-the-pmc-4383874.md",
-  "md_sha256": "e85df75e2db4dc7f4ed43fe71a4f99a1ab764a61658e4cb8220dd6b56515bd54",
+  "md_sha256": "1623ae33318e190d544fa4716f266d67ff0983f91d845828b056348b2d3320c9",
   "source_sha256": "64c1e1e9c494c529c90cc0579ef356742237551381fa81bc45ee6ebeba394535",
   "canonical_title": "STRING v10: protein\u2013protein interaction networks, integrated over the tree of life",
   "canonical_year": 2014,
-  "epistemic_status": "replicated",
+  "epistemic_status": "benchmark",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:36:41.152846+00:00"
+  "verified_at": "2026-12-09T04:04:13.034941+00:00"
 }
