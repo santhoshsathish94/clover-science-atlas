@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5576360",
+  "md_path": "streams/neuroscience/solved/2017-precision-functional-mapping-of-individual-human-brains-pmc-5576360.md",
+  "md_sha256": "6dca60467c618e2f5a3753d38043df7795af3a8d93ccdc4234558f8a99584c3f",
+  "source_sha256": "0468ee9f2087c75a4d2daabef9634aed339b5338c2b96126125e89b3f5940b17",
+  "canonical_title": "Precision Functional Mapping of Individual Human Brains",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:02:43.867937+00:00"
+}
