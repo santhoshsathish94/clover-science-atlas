@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1504.07025",
+  "md_path": "streams/engineering/solved/2015-direct-measurement-of-the-exciton-binding-energy-and-effective-masse-arxiv-1504.07025.md",
+  "md_sha256": "48c3c83e5e1b898714b3132b8001193a64785ad1fd181067e65df159a1274d30",
+  "source_sha256": "e257f4ddf1606f5e1b76a609cc73254680e9b11db402a6bdd949ebc99ed089bd",
+  "canonical_title": "Direct measurement of the exciton binding energy and effective masses for charge carriers in organic\u2013inorganic tri-halide perovskites",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:38:07.539039+00:00"
+}
