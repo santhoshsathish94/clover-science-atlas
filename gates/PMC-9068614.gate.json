@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9068614",
+  "md_path": "streams/materials/solved/2022-e-3-equivariant-graph-neural-networks-for-data-efficient-and-accurat-pmc-9068614.md",
+  "md_sha256": "64b240a10f80062c0c0939563106568f24e183cb1377c627b2096d12c711ea84",
+  "source_sha256": "cd0419bd78b447b117de75e6ab0122595d342f0c1454842fb077f65eec5e9fed",
+  "canonical_title": "E(3)-equivariant graph neural networks for data-efficient and accurate interatomic potentials",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:53:01.948792+00:00"
+}

@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:00 UTC] `ARXIV-2007.06342` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=dimensional_confinement)
 - [2026-12-09 01:13 UTC] `ARXIV-2010.06600` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 01:15 UTC] `ARXIV-1908.06204` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a review" (s:003) that surveys low-frequency noise phenomena across quasi-2D and quasi-1D van der
 - [2026-12-09 01:21 UTC] `ARXIV-2008.01521` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:41 UTC] `ARXIV-1908.08269` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:43 UTC] `ARXIV-2410.12771` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 01:52 UTC] `PMC-4494665` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a broad review of hydrogel materials for regenerative medicine. Span s:001 explicitly frames the work as discussing "properties
+- [2026-12-09 01:53 UTC] `PMC-9068614` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=equivariant_message_passing)
