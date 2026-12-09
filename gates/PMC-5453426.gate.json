@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5453426",
+  "md_path": "streams/ai-solved-science/solved/2017-classification-of-breast-cancer-histology-images-using-convolutional-pmc-5453426.md",
+  "md_sha256": "93de9fd0c6adb94e089ec75d2285678ddc2d3a12e1b4beae78a104c0e5160d17",
+  "source_sha256": "9ec9a0c6cb772890a99eb4052d2fe05e6c2af448e7eeabbf36da26f7b0c5e3af",
+  "canonical_title": "Classification of breast cancer histology images using Convolutional Neural Networks",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:03:57.083590+00:00"
+}
