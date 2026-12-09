@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8799467",
+  "md_path": "streams/ai-solved-science/solved/2022-artificial-intelligence-for-diagnosis-and-gleason-grading-of-prostat-pmc-8799467.md",
+  "md_sha256": "1ddad68e23bf3919aff443f83e3cc371e3acc2d332cc5c60cc97cd7b6d4824b4",
+  "source_sha256": "59c289cb2fe0089eb2fe84b1b4057f380fe6be78d480b34784f18a158e352cab",
+  "canonical_title": "Artificial intelligence for diagnosis and Gleason grading of prostate cancer: the PANDA challenge",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:41:08.652710+00:00"
+}
