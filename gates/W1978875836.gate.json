@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1978875836",
+  "md_path": "streams/physics/solved/1998-the-sloan-digital-sky-survey-photometric-camera-w1978875836.md",
+  "md_sha256": "2bb8a2fb2b73c310fdb1c037acb49fb263e00d9e48096a78d3e387219cf1c5ee",
+  "source_sha256": "5f03835e2aa7307e1599187cdc33eada0fd25e40c77d0c3e356ae24d9d4ed340",
+  "canonical_title": "The Sloan Digital Sky Survey Photometric Camera",
+  "canonical_year": 1998,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:21:26.194458+00:00"
+}
