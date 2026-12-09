@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5705195",
+  "md_path": "streams/medicine/solved/2011-everolimus-in-postmenopausal-hormone-receptor-positive-advanced-brea-pmc-5705195.md",
+  "md_sha256": "ceef9ca38c60c3f47d36c4642825ea9b4bf8a61823016c392806153e839e80d6",
+  "source_sha256": "5651c19038a2656efd821d181e1d911eea174fe7ab3c9b846d8fd9061dd09f30",
+  "canonical_title": "Everolimus in Postmenopausal Hormone-Receptor\u2013Positive Advanced Breast Cancer",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:28:38.952549+00:00"
+}
