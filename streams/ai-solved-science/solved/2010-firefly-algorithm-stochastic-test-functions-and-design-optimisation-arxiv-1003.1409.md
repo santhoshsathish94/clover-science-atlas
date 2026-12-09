@@ -12,119 +12,111 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4427c63338ba476dd78f54caa1c4a06c5a6389c0ee08f4b5d48182f4762c07f1
-one_sentence_insight: Fireflies attract each other proportionally to brightness with distance-dependent
-  decay, turning multimodal optimization into a simple swarm-following rule.
-the_trick: The algorithm defines attractiveness as an exponentially decaying function of distance, β =
-  β₀ exp(−γr²), which naturally unifies local exploitation (large γ, short-range attraction) and global
-  exploration (small γ, long-range attraction) in a single mechanism. Each firefly moves toward any brighter
-  neighbor plus a randomization term, so the swarm self-organizes without needing gradient information
-  or a fixed velocity model.
-counterfactual: Without the distance-dependent exponential decay, constant attractiveness would prevent
-  convergence because distant fireflies pull equally hard as nearby ones, while overly sharp decay collapses
-  the algorithm into a Dirac delta that only follows the single brightest firefly, trapping the swarm
-  in local optima just like deterministic hill-climbing.
+one_sentence_insight: Brighter (better) fireflies attract dimmer ones with exponentially decaying force,
+  balancing global exploration and local exploitation in nonlinear optimization.
+the_trick: 'Make attractiveness proportional to brightness and let it decay exponentially with distance
+  via exp(−γr), so nearby fireflies interact strongly while distant ones barely influence each other.
+  The single parameter γ smoothly controls the exploration-exploitation tradeoff: small γ behaves like
+  global particle swarm optimization, large γ collapses to nearest-neighbor-only attraction. This spatial
+  locality lets the swarm escape local optima by allowing subgroups to explore independently before converging.'
+counterfactual: Without the exponential distance decay, attractiveness becomes constant and every firefly
+  is pulled toward the global best regardless of distance, degenerating into standard particle swarm optimization
+  that loses the spatial locality needed to escape local optima. The algorithm would converge prematurely
+  on poor basins.
 enabling_conditions:
-- Objective function values can be mapped monotonically to a scalar brightness measure
-- Distance metric between candidate solutions is well-defined in the search space
-- Light absorption coefficient γ is tunable to balance exploration versus exploitation
-- Randomization parameter α provides sufficient stochastic perturbation to escape local optima
+- Objective function is evaluable (brightness can be computed at any point)
+- Search space is bounded or has known practical bounds for distance computation
+- Light absorption coefficient γ is tunable to control convergence regime
+- Randomization term (Gaussian noise) is available to prevent total collapse of diversity
 problem_structure:
-  objects: A population of n candidate solutions (fireflies) in a d-dimensional search space, each associated
-    with a scalar objective function value treated as brightness.
+  objects: A population of n candidate solutions (fireflies) in a d-dimensional search space, each characterized
+    by a position vector and a brightness value determined by the objective function.
   unknown: The global optimum position x* that minimizes (or maximizes) a nonlinear, possibly multimodal,
-    possibly stochastic objective function f(x).
-  constraints: Variables may be subject to box bounds and nonlinear engineering constraints; the landscape
-    may contain singularities, stochastic noise, or discontinuities that break gradient-based methods.
-  objective: Minimize the total cost or objective function value by locating the global optimum in a complex,
-    potentially NP-hard search space.
-  regime: Finite-dimensional, continuous (or mixed-discrete) nonlinear optimization with many local optima;
-    no smoothness or convexity guarantees on the landscape.
-  invariants: Brightness ordering is preserved across iterations; the best solution found so far is monotonically
-    non-worsening; firefly positions evolve only toward brighter agents or via random diffusion.
+    possibly stochastic objective function.
+  constraints: Design variables may have nonlinear inequality constraints (as in the pressure vessel problem);
+    the landscape may contain singularities, stochastic noise, or multiple global optima.
+  objective: Minimize the objective function f(x) to find the global optimum, or equivalently maximize
+    brightness (fitness) across the firefly population.
+  regime: Finite-population metaheuristic regime with moderate function-evaluation budgets (hundreds to
+    thousands of evaluations); no smoothness or convexity assumptions on the landscape.
+  invariants: The brightest firefly never moves (it is the current best); population size n remains fixed;
+    attractiveness is always non-negative and monotonically decreasing with distance.
 failed_attempts:
-- approach: Deterministic hill-climbing and gradient-based local search
+- approach: Deterministic hill-climbing and local search algorithms
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Deterministic algorithms are local search methods that produce the same solution for
-    a given initial guess and become trapped in local optima, leaving the global optimum out of reach
-    on complex or stochastic landscapes where gradients are undefined or misleading.
+  why_it_failed: Deterministic algorithms are almost all local search methods that efficiently find local
+    optima but risk being trapped at local optima while global optima are out of reach, and they fail
+    entirely on stochastic test functions where the landscape is constantly changing.
   span: s:004
-- approach: Standard smooth deterministic test functions (e.g., Rosenbrock, Ackley) used as sole benchmarks
-  operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Existing test functions were smooth and deterministic, failing to stress-test an algorithm's
-    ability to handle singular or stochastic landscapes where the objective itself is noisy or non-differentiable,
-    so algorithm robustness was never properly validated.
-  span: s:017
-- approach: Existing stochastic metaheuristics (Genetic Algorithms, basic PSO) applied to highly nonlinear
-    constrained problems
+- approach: Standard particle swarm optimization (without distance-decayed attractiveness)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While stochastic components help escape local traps, standard stochastic methods lacked
-    the efficiency or convergence speed required for complex, high-dimensional nonlinear problems, particularly
-    when the landscape combined multiple optima with tight engineering constraints.
-  span: s:005
+  why_it_failed: Without exponential distance decay in attractiveness, the algorithm degenerates into
+    PSO where all fireflies are attracted to the global best regardless of distance, losing the spatial
+    locality that enables escaping local optima.
+  span: s:013
 operator_interface:
   requires:
-  - A scalar objective function evaluable at arbitrary points (brightness ∝ f(x))
-  - A metric or distance function on the search space to compute pairwise r_ij
-  - Bounded or normalizable search domain so that exponential decay remains meaningful
+  - A totally ordered scalar fitness landscape (brightness) defined on a metric space with a well-defined
+    distance function
+  - A tunable light-absorption coefficient γ controlling the spatial locality of interactions
+  - A population of candidate solutions initialized in the search space
   produces:
-  - A population of candidate solutions concentrated near the global optimum of the objective
-  - An implicit balance between exploration (small γ) and exploitation (large γ) controlled by a single
-    scalar knob
+  - A population of candidate solutions concentrated near global or near-global optima of the objective
+    function
+  - An exploration-exploitation trade-off controlled by a single scalar parameter γ
   conflicts_with:
-  - Objectives where brightness ordering is ambiguous or non-scalar (multi-objective without Pareto ranking)
-  - Search spaces where Cartesian distance is meaningless or unbounded (discrete/combinatorial without
-    embedding)
+  - Fitness landscapes where brightness is not monotone with objective quality (e.g., multi-objective
+    Pareto fronts without scalarization)
+  - Search spaces where Euclidean distance is not meaningful or where the metric is degenerate
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A population of agents performs stochastic global optimization by moving each agent
-    toward brighter (lower-cost) agents with a force that decays exponentially with pairwise distance,
-    plus an additive randomization term, thereby unifying local exploitation and global exploration in
-    a single update rule.
+  abstract_form: 'A population-based stochastic search where agents are attracted to higher-fitness agents
+    via a distance-decaying kernel, combining directed attraction with random perturbation to explore
+    multimodal landscapes.
 
     '
-  before_state: 'A population of n agents distributed over a multimodal, potentially noisy or singular
-    objective landscape with no known gradient structure; each agent occupies an arbitrary initial position
-    with an associated scalar fitness value.
+  before_state: 'A population of N candidate solutions scattered across a multimodal, potentially NP-hard
+    search space with a totally ordered scalar fitness function and no known global optimum.
 
     '
   obstacle: 'Deterministic local-search methods converge to the nearest local optimum and cannot escape;
-    existing stochastic metaheuristics lack a principled distance-dependent attraction mechanism that
-    smoothly interpolates between global exploration and local convergence.
+    purely stochastic methods lack directed attraction and converge too slowly; existing swarm methods
+    (e.g., PSO) attract all agents toward the global best regardless of distance, losing spatial locality
+    needed to escape local optima.
 
     '
-  transformation: 'Each agent i updates its position as x_i ← x_i + β₀ exp(−γ r_ij²)(x_j − x_i) + α ε_i,
-    where β₀ is base attractiveness, γ is the light-absorption coefficient controlling the exploration–exploitation
-    trade-off, r_ij is the Cartesian distance, and α ε_i is a Gaussian randomization term; brightness
-    is proportional to the objective value, so only brighter agents attract dimmer ones.
+  transformation: 'Each agent moves toward brighter (higher-fitness) agents with an attraction force β(r)
+    = β₀ exp(−γ r²) that decays exponentially with distance, plus a Gaussian randomization term α ε. The
+    single parameter γ interpolates between global attraction (γ → 0, equivalent to PSO) and purely local
+    nearest-neighbor interaction (γ → ∞, Dirac-delta attraction).
 
     '
-  invariant_exploited: 'The exponential distance-decay kernel exp(−γ r²) provides a continuous, tunable
-    interpolation: as γ → 0 the attraction becomes uniform (recovering a PSO-like global update), while
-    as γ → ∞ it collapses to a Dirac delta (pure nearest-neighbor exploitation), guaranteeing that the
-    same parameterized family spans both regimes without structural change.
+  invariant_exploited: 'Monotonicity of the fitness-to-brightness mapping: brighter agents are guaranteed
+    to be at least as good, so directed attraction toward brighter agents is a sound heuristic for gradient-free
+    improvement. The exponential kernel ensures that the attraction field is dominated by nearby agents,
+    preserving spatial locality.
 
     '
-  cost_paid: 'O(n²) pairwise distance evaluations per generation; sensitivity to the absorption coefficient
-    γ (poorly tuned γ degrades to PSO or to a degenerate delta-kernel); no formal convergence guarantee
-    — the method is heuristic and validated only empirically.
+  cost_paid: 'O(N²) pairwise comparisons per iteration for all-to-all brightness comparison; O(N · T)
+    total function evaluations for N agents over T generations; no convergence guarantee (lacks theoretical
+    framework); sensitive to tuning of γ, α, and β₀.
 
     '
   preconditions:
-  - The objective function must yield a scalar fitness (brightness) that orders agents unambiguously.
-  - The search space must admit a meaningful Cartesian distance metric.
-  - The absorption coefficient γ must be chosen in a regime that balances exploration and exploitation
-    for the problem's landscape roughness.
+  - The objective function must be evaluable as a scalar fitness value for each candidate
+  - A meaningful distance metric must be defined on the search space
+  - The search space must be bounded or effectively bounded by the exponential decay of the attraction
+    kernel
   failure_modes:
-  - If γ is too small the algorithm degenerates to PSO and loses its distance-selective attraction advantage.
-  - If γ is too large the attraction becomes a delta function, collapsing the swarm onto a single bright
-    agent and destroying diversity.
-  - On landscapes where brightness does not correlate with proximity to the global optimum (e.g., deceptive
-    plateaus), the attraction rule misleads the swarm.
-  - No theoretical convergence guarantee exists; performance on high-dimensional or highly constrained
-    problems remains empirically unvalidated.
+  - When γ → 0 the algorithm degenerates to PSO, losing spatial locality and becoming trapped in local
+    optima
+  - When γ → ∞ the algorithm becomes a Dirac-delta nearest-neighbor search, losing global exploration
+    capability
+  - No theoretical convergence guarantee exists; performance depends heavily on parameter tuning
+  - For stochastic (time-varying) landscapes, convergence analysis is undefined and the algorithm may
+    oscillate without settling
 sources:
 - id: ARXIV-1003.1409
   title: Firefly algorithm, stochastic test functions and design optimisation
@@ -132,107 +124,100 @@ sources:
 solves:
 - P-firefly-algorithm-stochastic-test-functions-and-design-o
 uses:
-- exponential-distance-decay-kernel
-- brightness-proportional-asymmetric-attraction
-- additive-gaussian-randomization
+- scalar-distance-radial-attraction-kernel
+- stochastic-random-walk-perturbation
 breaks_obstacle:
-- deterministic-local-search-trap-in-multimodal-landscape
-- insufficient-stochastic-test-functions-for-metaheuristic-validation
+- deterministic-local-search-trap
+- multimodal-nonconvex-landscape-search
 depends_on: []
-combines_with:
-- ARXIV-2207.06206
+combines_with: []
 provenance:
+  memory_snapshot_sha: '872987597000'
   domain_engineer:
     role: eng-02
-    exec_on: eng-05
-    box: BoxB
-    port: '19005'
-    tok_s: 62.44
+    exec_on: eng-02
+    box: BoxA
+    port: '19002'
+    tok_s: 69.03
   clarity_editor:
     role: eng-08
-    exec_on: eng-06
-    box: BoxB
+    exec_on: eng-12
+    box: BoxD
   operator_normalizer:
     role: eng-10
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-15
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-11
-    box: BoxC
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-17
     box: BoxE
-    score: 4
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-18
+    box: BoxE
+    score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
     score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The Firefly Algorithm converts the abstract task of nonlinear optimization into a simple, intuitive rule of mutual attraction based on brightness, allowing a swarm to efficiently navigate complex, multimodal landscapes to find global optima [s:007].
-- **The Trick:** The algorithm utilizes a distance-dependent attractiveness $\beta$ that decays exponentially, which naturally unifies local exploration and global convergence, effectively reducing to Particle Swarm Optimization (PSO) in the limit of zero light absorption [s:009][s:013].
-- **Counterfactual:** Without this specific distance-dependent decay mechanism, the swarm would either fail to converge (if attraction were constant) or become trapped in local optima (if attraction decayed too sharply), similar to the failure of deterministic hill-climbing on stochastic functions [s:013][s:021].
+- **One-Sentence Insight:** The Firefly Algorithm converts the landscape of an objective function into a brightness-based attraction model where brighter (better) fireflies pull dimmer ones toward them, with attractiveness decaying exponentially with distance, enabling efficient global optimization of nonlinear NP-hard problems [s:007] [s:008].
+- **The Trick:** By making attractiveness proportional to brightness and letting it vary with distance via $\exp[-\gamma r]$, the algorithm naturally balances exploration (when $\gamma$ is small, all fireflies see each other) and exploitation (when $\gamma$ is large, only nearby fireflies interact), with the parameter $\gamma$ controlling convergence speed [s:009] [s:013].
+- **Counterfactual:** Without the exponential distance decay in attractiveness, the algorithm would degenerate into standard particle swarm optimization where all fireflies are attracted to the global best regardless of distance, losing the spatial locality that enables escaping local optima [s:013].
 
 ## 1. What Was the Problem?
-Modern engineering optimization problems are typically nonlinear, constrained, and often NP-hard, making them difficult to solve with standard deterministic methods [s:001][s:003]. Deterministic algorithms, such as hill-climbing, are efficient at finding local optima but carry a high risk of getting trapped, failing to reach the global optimum when the landscape is complex [s:004]. While stochastic algorithms exist, there was a need for more efficient metaheuristics that could handle these nonlinearities better than existing methods like Genetic Algorithms (GA) or Particle Swarm Optimization (PSO) [s:005].
-
-The paper specifically targets the "pressure vessel design optimisation," a standard but difficult benchmark problem where the goal is to minimize the total cost of a cylindrical vessel by optimizing the thickness of the head and body, the inner radius, and the length [s:025]. Previous solutions, such as those found by Cagnina et al. (2008) using an efficient PSO, established a benchmark cost of approximately $\$6059.71$, which the new algorithm aimed to surpass [s:025]. Additionally, the field lacked robust test functions that included stochastic or singular components to properly validate new algorithms, as most existing functions were deterministic and smooth [s:017].
+Most optimization problems in engineering are nonlinear with many constraints, requiring efficient algorithms to find optimal solutions [s:003]. Deterministic algorithms like hill-climbing are efficient at finding local optima but risk getting trapped, unable to reach global optima [s:004]. Stochastic algorithms produce different solutions even with the same starting point but usually converge to the same optimal solutions within a given accuracy [s:003]. The paper addresses solving nonlinear design problems using metaheuristic approaches, specifically demonstrating the Firefly Algorithm on the standard pressure vessel design optimization problem [s:001]. Additionally, the paper proposes new test functions with singularity or stochastic components but known global optimality to validate new optimization algorithms [s:001].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The primary bottleneck in solving these nonlinear problems was the limitation of deterministic algorithms, which are essentially local search methods [s:004]. They produce the same solution set for a given initial guess and are prone to getting stuck in local optima, leaving the global optimum "out of reach" [s:004]. While introducing stochastic components helps algorithms "jump out" of these local traps, standard stochastic methods can sometimes lack the efficiency or convergence speed required for complex, high-dimensional problems [s:004].
-
-Furthermore, the validation of new algorithms was hindered by the nature of existing test functions [s:017]. Most traditional test functions, like Rosenbrock’s banana function or Ackley’s function, are smooth and deterministic [s:017]. This meant they did not adequately test an algorithm's ability to handle "singularity" or "stochastic components" where the landscape itself might be noisy or non-smooth [s:017]. For instance, deterministic algorithms would "simply fail" on stochastic functions because the landscape changes constantly, a scenario that required a more robust metaheuristic approach [s:021].
+Deterministic algorithms are almost all local search algorithms that are quite efficient in finding local optima, but there is a risk for these algorithms to be trapped at local optima while global optima are out of reach [s:004]. The common practice is to introduce some stochastic component so that it becomes possible to jump out of such locality [s:004]. For stochastic test functions where the landscape is constantly changing, most deterministic algorithms such as hill-climbing would simply fail due to the fact that the landscape is constantly changing [s:021]. Existing metaheuristic algorithms like genetic algorithms and particle swarm optimization were based on swarm intelligence in nature, but new modern metaheuristic algorithms were being developed and beginning to show their power and efficiency [s:005].
 
 ## 3. What Solution Worked
-The solution presented is the **Firefly Algorithm (FA)**, a metaheuristic algorithm based on the idealized behavior of flashing fireflies [s:006]. The algorithm operates on three core rules: fireflies are unisex (attracted to any other firefly), attractiveness is proportional to brightness (which corresponds to the objective function value), and attractiveness decreases with distance [s:006][s:007]. If no firefly is brighter, an agent moves randomly [s:007].
-
-Mathematically, the algorithm defines the light intensity $I(r)$ and attractiveness $\beta(r)$ using an exponential decay based on distance $r$ and a light absorption coefficient $\gamma$ [s:009]. The movement of a firefly $i$ towards a brighter firefly $j$ is governed by an attraction term and a randomization term [s:011]. This specific formulation allows the algorithm to balance exploration (via randomization and long-range attraction when $\gamma$ is small) and exploitation (via short-range attraction when $\gamma$ is large) [s:013]. The paper demonstrates that this method successfully solves the pressure vessel design problem, finding a solution significantly cheaper than the previous best of $\$6059.71$ [s:026].
+The Firefly Algorithm, based on the idealized behavior of flashing characteristics of fireflies, was successfully applied to solve nonlinear design problems [s:006]. The algorithm uses three rules: all fireflies are unisex so one firefly is attracted to others regardless of sex; attractiveness is proportional to brightness where the less bright one moves toward the brighter one; and brightness is determined by the landscape of the objective function [s:006] [s:007]. For the standard pressure vessel design optimization, the optimal solution found by FA was far better than the best solution obtained previously in literature [s:001]. Using the Firefly Algorithm with 40 fireflies after 20 iterations, a solution significantly lower or cheaper than $f_{*}\approx 6059.714$ obtained by Cagnina et al (2008) was found [s:026].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1.  **Initialization:** The algorithm begins by initializing a population of $n$ fireflies and defining the light absorption coefficient $\gamma$ [s:010].
-2.  **Brightness Determination:** The light intensity $I$ of each firefly at location $\mathbf{x}$ is determined by the objective function $f(\mathbf{x})$, such that $I \propto f(\mathbf{x})$ [s:008][s:010].
-3.  **Attraction Calculation:** For any two fireflies $i$ and $j$, the attractiveness $\beta$ is calculated using the formula $\beta = \beta_0 e^{-\gamma r_{ij}}$, where $r_{ij}$ is the Cartesian distance between them [s:009][s:010].
-4.  **Movement Update:** If firefly $j$ is brighter than firefly $i$, firefly $i$ moves towards $j$ [s:010]. The movement equation includes a term for attraction and a randomization term: $\mathbf{x}_{i} = \mathbf{x}_{i} + \beta_{0} e^{-\gamma r_{ij}^{2}}(\mathbf{x}_{j} - \mathbf{x}_{i}) + \alpha \boldsymbol{\epsilon}_{i}$ [s:011].
-5.  **Parameter Tuning:** The algorithm uses specific parameters to ensure convergence, typically $\beta_0=1$, $\alpha \in [0,1]$, and $\gamma=1$ [s:012]. The coefficient $\gamma$ is crucial; if $\gamma \to 0$, it behaves like PSO, while $\gamma \to \infty$ acts like a Dirac $\delta$-function [s:013].
-6.  **Iteration:** The process repeats for a maximum number of generations, updating positions and light intensities, until the current best solution is found [s:010].
+1. Initialize a population of fireflies $\mathbf{x}_{i}$ where $i=1,2,...,n$ and define light absorption coefficient $\gamma$ [s:010].
+2. For each firefly $i$, compare its light intensity $I_{i}$ (determined by $f(\mathbf{x}_{i})$) with all other fireflies $j$ [s:010].
+3. If $I_{j}>I_{i}$, move firefly $i$ towards $j$ in all $d$ dimensions, with attractiveness varying with distance $r$ via $\exp[-\gamma r]$ [s:010].
+4. The movement is determined by $\mathbf{x}_{i} = \mathbf{x}_{i} + \beta_{0} \exp[-\gamma r_{ij}^{2}] (\mathbf{x}_{j} - \mathbf{x}_{i}) + \alpha \boldsymbol{\epsilon}_{i}$, where the second term is due to attraction and the third term is randomization with $\boldsymbol{\epsilon}_{i}$ drawn from a Gaussian distribution [s:011].
+5. For most cases, take $\beta_{0}=1$, $\alpha\in[0,1]$, and $\gamma=1$; if scales vary significantly in different dimensions, replace $\alpha$ by $\alpha S_{k}$ where scaling parameters $S_{k}$ are determined by actual scales [s:012].
+6. The parameter $\gamma$ characterizes the variation of attractiveness and is crucially important in determining convergence speed; when $\gamma\rightarrow 0$, attractiveness is constant (equivalent to PSO), and when $\gamma\rightarrow\infty$, attractiveness becomes a Dirac $\delta$-function [s:013].
+7. Rank the fireflies and find the current best, then iterate until maximum generation is reached [s:010].
 
 ## 5. Concrete Walkthrough / Core Equation
-The core mechanism of the Firefly Algorithm is the movement update rule, which combines attraction and randomization [s:011]. Below is a verification of the attraction term using the exponential decay formula provided in the text.
-
-We verify the calculation of the attractiveness $\beta$ given a base attractiveness $\beta_0$, an absorption coefficient $\gamma$, and a distance $r$. The formula is $\beta = \beta_0 e^{-\gamma r^2}$ (using the squared distance as implied by the Gaussian randomization context in [s:011] or standard FA implementations, though [s:009] mentions $e^{-\gamma r}$ generally, [s:011] specifies the movement equation with squared distance in the exponent).
+Let's verify the core attractiveness formula from the Firefly Algorithm. The attractiveness $\beta$ between two fireflies varies with distance $r$ according to $\beta(r) = \beta_{0} \exp[-\gamma r]$, where $\beta_{0}$ is the attractiveness at $r=0$ and $\gamma$ is the light absorption coefficient [s:009]. For a concrete example with $\beta_{0}=1$ and $\gamma=1$, we can verify that attractiveness decreases exponentially with distance. At $r=0$, attractiveness equals $\beta_{0}=1$. At $r=1$, attractiveness is $\exp[-1] \approx 0.3679$. At $r=2$, attractiveness is $\exp[-2] \approx 0.1353$. This exponential decay ensures that distant fireflies have minimal attraction to each other, focusing the search on local neighborhoods [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-def calculate_attractiveness(beta_0, gamma, r):
-    """
-    Calculates attractiveness beta based on distance r.
-    Formula: beta = beta_0 * exp(-gamma * r^2)
-    """
-    return beta_0 * np.exp(-gamma * r**2)
+# Verify attractiveness formula: β(r) = β₀ * exp(-γ * r)
+beta_0 = 1.0  # attractiveness at r=0
+gamma = 1.0   # light absorption coefficient
 
-# Parameters from [s:012] and [s:009]
-beta_0 = 1.0
-gamma = 1.0
-r = 2.0
+# Test at specific distances
+r_values = np.array([0.0, 1.0, 2.0, 3.0])
+beta_values = beta_0 * np.exp(-gamma * r_values)
 
-# Calculate beta
-beta = calculate_attractiveness(beta_0, gamma, r)
+# Verify boundary condition: at r=0, β = β₀
+assert np.isclose(beta_values[0], beta_0), "At r=0, attractiveness should equal β₀"
 
-# Analytical calculation: 1.0 * exp(-1.0 * 2.0^2) = exp(-4)
-expected_beta = np.exp(-4)
+# Verify exponential decay property
+assert np.isclose(beta_values[1], np.exp(-1.0)), "At r=1, β should equal exp(-1)"
+assert np.isclose(beta_values[2], np.exp(-2.0)), "At r=2, β should equal exp(-2)"
 
-# Verify the result matches the exponential decay formula
-assert np.isclose(beta, expected_beta), "Attractiveness calculation failed"
-print(f"Distance: {r}, Attractiveness: {beta:.6f}")
+# Verify monotonic decrease
+assert np.all(np.diff(beta_values) < 0), "Attractiveness should decrease with distance"
+
+# Verify limiting behavior: as r→∞, β→0
+r_large = np.array([10.0, 20.0, 50.0])
+beta_large = beta_0 * np.exp(-gamma * r_large)
+assert np.all(beta_large < 1e-3), "At large distances, attractiveness should approach 0"
+
+print("✓ All attractiveness formula checks passed")
 ```
 
 ## 6. Verification & Where It Breaks
-The Firefly Algorithm was verified against a suite of test functions, including the Ackley function and new stochastic functions designed by the author [s:014][s:017]. For the Ackley function, the algorithm successfully located the global minimum $f_*=0$ at $(0,0,...,0)$ [s:014]. For the new stochastic test functions, which have unique global minima despite their noisy or singular landscapes, the algorithm found the global minimum in approximately 15 iterations for 20 fireflies [s:018][s:021].
-
-In the pressure vessel design problem, the algorithm found a solution with a cost significantly lower than the previous benchmark of $\$6059.71$ [s:026]. However, the paper notes that the parameter $\gamma$ is "crucially important" [s:013]. If $\gamma$ is too small ($\gamma \to 0$), the algorithm behaves like Particle Swarm Optimization (PSO) [s:013]. If $\gamma$ is too large ($\gamma \to \infty$), the attractiveness becomes a Dirac $\delta$-function, which may limit the algorithm's ability to explore [s:013]. Additionally, while the algorithm is efficient, the paper admits that a general theoretical framework for the convergence analysis of such metaheuristic algorithms is still lacking [s:028].
+The Firefly Algorithm was validated using standard test functions such as the Ackley function which has a unique global minimum $f_{*}=0$ at $(0,0,...,0)$ [s:014]. For a function with four global maxima at $(\pm 1/2,\pm 1/2)$ where $f_{*}=1/\sqrt{e}\approx 0.6065$, the global maxima were found using the implemented Firefly Algorithms after about 500 function evaluations, corresponding to 25 fireflies evolving for 20 generations [s:015]. For the standing wave function with unique global minimum $f_{*}=-1$ at $\mathbf{x}_{*}=(\pi,\pi,...,\pi)$ for $\beta=15$, using 20 fireflies it was easy to find the global minimum in just about 15 iterations [s:018]. For the stochastic test function with $K=10$, the global minimum was found in about 15 iterations for $n=20$ fireflies, meaning the total number of function evaluations was just 300 [s:021]. The convergence analysis of metaheuristic algorithms still requires some theoretical framework, and at the moment it still lacks a general framework for such analysis [s:028]. More comparison studies are highly needed so as to identify the strength and weakness of current metaheuristic algorithms [s:028].

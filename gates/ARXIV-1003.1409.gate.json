@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1003.1409",
   "md_path": "streams/ai-solved-science/solved/2010-firefly-algorithm-stochastic-test-functions-and-design-optimisation-arxiv-1003.1409.md",
-  "md_sha256": "5125cf04b65df9b8c3d31b53e99ad900912934b65b0f7c118bbdb0a6945e32c3",
+  "md_sha256": "ac8dc1d8bd3aa11a29b31988084996eef9af274add9d75089ade887751449228",
   "source_sha256": "4427c63338ba476dd78f54caa1c4a06c5a6389c0ee08f4b5d48182f4762c07f1",
   "canonical_title": "Firefly algorithm, stochastic test functions and design optimisation",
   "canonical_year": 2010,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 4,
+  "auditor_score": 5,
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:19:11.514734+00:00"
+  "verified_at": "2026-12-09T05:58:09.725484+00:00"
 }
