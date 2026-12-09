@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1995091554",
+  "md_path": "streams/earth-climate/solved/2014-a-non-stationary-1981-2012-avhrr-ndvi3g-time-series-w1995091554.md",
+  "md_sha256": "623fa8dcce73e42d2c8379bfb13b382f068ddf7a6407c68882387eb5298f6e4c",
+  "source_sha256": "5f7afc1b64a25c2b18e836e302f63708f286370c8f07d3922d12f2b8d0640c6a",
+  "canonical_title": "A Non-Stationary 1981\u20132012 AVHRR NDVI3g Time Series",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:20:53.125569+00:00"
+}

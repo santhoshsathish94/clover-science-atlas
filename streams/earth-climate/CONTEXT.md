@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:08 UTC] `PMC-3260500` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a long-term observational time-series study (6 years, monthly sampling at L4) that characterizes seasonal patterns in marine ba
 - [2026-12-09 03:08 UTC] `W2087153461` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a mission and science investigation overview for MSL/Curiosity. It describes the rover's payload, landing-site selection ration
 - [2026-12-09 03:08 UTC] `W3197735684` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a large-scale systematic review (169 studies) synthesising existing evidence on the relationship between Indigenous/local comm
 - [2026-12-09 03:08 UTC] `PMC-6500134` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/synthesis ("we synthesize recent progress," "This review provides a synthetic synopsis," "we synthesize rec
@@ -19,3 +18,4 @@
 - [2026-12-09 03:17 UTC] `PMC-5451287` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 03:18 UTC] `W2807145521` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is a historical and conceptual review of the term "sustainable development," tracing its evolution from 18th-century economic thou
 - [2026-12-09 03:19 UTC] `W3122145272` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale empirical assessment that calculates two biodiversity indicators (Living Planet Index and Red List Index) to docu
+- [2026-12-09 03:20 UTC] `W1995091554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=empirical_bayes_shrinkage)
