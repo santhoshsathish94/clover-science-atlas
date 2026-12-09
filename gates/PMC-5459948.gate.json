@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5459948",
+  "md_path": "streams/chemistry/solved/2017-overcoming-the-crystallization-and-designability-issues-in-the-ultra-pmc-5459948.md",
+  "md_sha256": "d8ef54b50dd7917775ba2fc6f02a126584b1b4ab3c915dd1a5ebd5c35bf11d87",
+  "source_sha256": "89a7d12eb5bd82a1000d4ddbbbaf9595e7f7c33abba2be5d2dea829a592b67c8",
+  "canonical_title": "Overcoming the crystallization and designability issues in the ultrastable zirconium phosphonate framework system",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:14:28.507952+00:00"
+}
