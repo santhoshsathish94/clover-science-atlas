@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2012.04996",
+  "md_path": "streams/earth-climate/solved/2020-nonlinear-complex-pca-for-spatio-temporal-analysis-of-global-soil-mo-arxiv-2012.04996.md",
+  "md_sha256": "e62cac08beec65b09f75a3f41efac7858f8e3a6814090648e390ce4fc172521a",
+  "source_sha256": "347b9f6c99346325e5d8c113f356ce2dad276baab11b10c8843f1c26d32ed2f7",
+  "canonical_title": "Nonlinear Complex PCA for spatio-temporal analysis of global soil moisture",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:38:55.625848+00:00"
+}
