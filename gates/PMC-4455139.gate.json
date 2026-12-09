@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-4455139",
   "md_path": "streams/materials/solved/2015-high-performance-green-flexible-electronics-based-on-biodegradable-c-pmc-4455139.md",
-  "md_sha256": "f3a6392cfbb89749a65b6e426051683f5cb48ba8fdfb472867e0d7643a15ba06",
+  "md_sha256": "8c9936a59e67b33cf61cec68a87eee66b5dbfbfd3fdce1d08a96361a4c8b2b2c",
   "source_sha256": "00372278dd78a057d8110fcccdcc95c5f9c9a34d818617ad8af329c05015aa55",
   "canonical_title": "High-performance green flexible electronics based on biodegradable cellulose nanofibril paper",
   "canonical_year": 2015,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 5,
+  "auditor_score": 4,
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:35:37.763447+00:00"
+  "verified_at": "2026-12-09T06:17:58.594432+00:00"
 }
