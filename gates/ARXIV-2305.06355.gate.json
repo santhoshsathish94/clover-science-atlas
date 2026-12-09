@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2305.06355",
+  "md_path": "streams/computer-science/solved/2025-videochat-chat-centric-video-understanding-arxiv-2305.06355.md",
+  "md_sha256": "e6ac76a273344bf049743dbde7d65ca2fa46e6d2f3ffada7c663d3bf8288d213",
+  "source_sha256": "2df3d64846ece85c2e76ba7b14e00fc886b01e511ac2f4d570163bc4170cb0e8",
+  "canonical_title": "VideoChat: chat-centric video understanding",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:15:03.061096+00:00"
+}
