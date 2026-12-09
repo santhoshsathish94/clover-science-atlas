@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:38 UTC] `W2096471541` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a comprehensive reference-data compilation: it summarizes and selects the best currently available photospheric and CI chondrit
 - [2026-12-09 01:39 UTC] `W1991308688` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:40 UTC] `W2015053255` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 01:40 UTC] `W2002570697` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 01:49 UTC] `PMC-6327027` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an observational monitoring study that measures concentrations of 2-NBA and 3-NBA in PM2.5 samples collected at specific sites
 - [2026-12-09 01:50 UTC] `PMC-7329523` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a consensus-definition / terminology proposal, not a solved problem, discovery, mechanism, or method. Spans s:002 and s:006 exp
 - [2026-12-09 01:51 UTC] `PMC-4367969` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 01:52 UTC] `PMC-7588019` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)

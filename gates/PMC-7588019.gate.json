@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7588019",
+  "md_path": "streams/earth-climate/solved/2020-agree-analytical-greenness-metric-approach-and-software-pmc-7588019.md",
+  "md_sha256": "8c7383b83ff1a51b8f2339085c8193869e631fa7b01a9ae3d06c9a911365e32a",
+  "source_sha256": "542407293a904a10072fd68e9faf14295d06fb1e6369eb6a305ee9ec9174af57",
+  "canonical_title": "AGREE\u2500Analytical GREEnness Metric Approach and Software",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:52:08.744595+00:00"
+}
