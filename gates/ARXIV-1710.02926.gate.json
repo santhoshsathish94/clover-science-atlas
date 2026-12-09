@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1710.02926",
+  "md_path": "streams/mathematics/solved/2022-when-should-you-adjust-standard-errors-for-clustering-arxiv-1710.02926.md",
+  "md_sha256": "ae3fe157826e2efc1a370cf7f7849279123a718293488ffc1678aee52b8f4d85",
+  "source_sha256": "f5662c2b68f10133aaa681b66dd20d50c5a16f73b587ba9b06094900a4ef82c6",
+  "canonical_title": "When Should You Adjust Standard Errors for Clustering?",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:16:41.779510+00:00"
+}
