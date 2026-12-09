@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5220584",
+  "md_path": "streams/neuroscience/solved/2016-gamma-and-beta-bursts-underlie-working-memory-pmc-5220584.md",
+  "md_sha256": "191be18e87aef261d04af6057e0087de8e8749ec370157b66a2f8b5a0f28fb28",
+  "source_sha256": "35daf972a18fe3f611a43c58e808ebf622ec49c2af5e3213ca8db6121432a147",
+  "canonical_title": "Gamma and Beta Bursts Underlie Working Memory",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:32:12.869611+00:00"
+}
