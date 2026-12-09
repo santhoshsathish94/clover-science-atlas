@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2014596857",
+  "md_path": "streams/computer-science/solved/2005-when-and-how-to-develop-domain-specific-languages-w2014596857.md",
+  "md_sha256": "e7d651a12f469875bfc061ff7350cc5f6ae2410d026aaf54436d8e25d8f9560c",
+  "source_sha256": "dd4b8d6abc99be715387c478669aecbe05a23042ca8694d6cf891eec78a72379",
+  "canonical_title": "When and how to develop domain-specific languages",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:20:13.042437+00:00"
+}
