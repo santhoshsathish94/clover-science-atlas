@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2485420366",
   "md_path": "streams/earth-climate/solved/2017-gleam-v3-satellite-based-land-evaporation-and-root-zone-soil-moistur-w2485420366.md",
-  "md_sha256": "988af462ac1d091d98b1dbac20db813e7df1e0b4706620c996ca0921711b6fd4",
+  "md_sha256": "20bbb4c165cb6fef3aa40dbfb437b6a1bbb25de3010efe30c377897998be0a70",
   "source_sha256": "9939deb758517557b24594447b94bff7ab285326c40d483d135bb03a9a148c11",
   "canonical_title": "GLEAM v3: satellite-based land evaporation and root-zone soil moisture",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:48:59.423295+00:00"
+  "verified_at": "2026-12-09T05:29:34.245298+00:00"
 }
