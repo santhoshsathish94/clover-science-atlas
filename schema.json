@@ -23,7 +23,10 @@
     "NAMING_CONVENTION",
     "BENCHMARK_COMPILATION",
     "OPINION_OR_PERSPECTIVE",
-    "UNVERIFIED_EXTRAORDINARY_CLAIM"
+    "UNVERIFIED_EXTRAORDINARY_CLAIM",
+    "CLINICAL_GUIDELINE_OR_CONSENSUS",
+    "MODELLED_BURDEN_ESTIMATE",
+    "ELIGIBILITY_WIDENING_ONLY"
   ],
   "operator_classes": [
     "spectral_or_eigen_relaxation",
@@ -58,7 +61,8 @@
     "symmetry_annihilation",
     "partialling_out",
     "catalytic_or_intermediate_relay",
-    "precision_instrumentation_or_calibration"
+    "precision_instrumentation_or_calibration",
+    "randomized_or_monte_carlo_sampling"
   ],
   "failure_classes": [
     "combinatorial_blowup",

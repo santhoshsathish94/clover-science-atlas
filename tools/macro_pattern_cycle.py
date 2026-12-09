@@ -71,7 +71,10 @@ def evaluate_scout_snapshot(mp: Path) -> tuple[str, str, str]:
     pid = mp.stem
 
     if not blocks:
-        rung, outc, ev = "unverified_no_test", "DID_NOT_WORK", "Proposed prose analogy without executable Python falsification script"
+        if "```python" in txt:
+            rung, outc, ev = "truncated_test", "DID_NOT_WORK", "Unclosed ```python fence (script hit max_tokens before closing fence)"
+        else:
+            rung, outc, ev = "unverified_no_test", "DID_NOT_WORK", "Proposed prose analogy without executable Python falsification script"
     else:
         block_results = []
         for idx_b, b_code in enumerate(blocks):

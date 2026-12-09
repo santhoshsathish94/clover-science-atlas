@@ -5,13 +5,13 @@ Synchronized directly from PostgreSQL `macro_pattern_outcomes`. Every candidate 
 ## Summary by Epistemic Rung
 
 - **`duplicate_of_verified_H1`**: `3`
-- **`falsified`**: `61`
-- **`invalid_test_script`**: `37`
+- **`falsified`**: `66`
+- **`invalid_test_script`**: `41`
 - **`rejected_single_stream`**: `1`
 - **`rejected_trivial_generality`**: `1`
-- **`sandbox_consistent`**: `19`
+- **`sandbox_consistent`**: `23`
 - **`structurally_verified`**: `1`
-- **`unverified_no_test`**: `36`
+- **`unverified_no_test`**: `49`
 
 ## Full Audited Pattern & Falsification Trail (Latest 45 Entries)
 
@@ -20,6 +20,11 @@ Synchronized directly from PostgreSQL `macro_pattern_outcomes`. Every candidate 
 | `scout-snapshot-0341` | `duplicate_of_verified_H1` | `WORKED_SANDBOX_CONSISTENT` | Cross-Stream Candidate Analogies — `eng-19` Report | `Deduplicated: re-proposed orthogonalization/nuisance-projection family already covered by HYP-NUISANCE-ORTHOGO` |
 | `scout-snapshot-0292` | `duplicate_of_verified_H1` | `WORKED_SANDBOX_CONSISTENT` | Cross-Stream Candidate Analogies — `eng-19` Report | `Deduplicated: re-proposed orthogonalization/nuisance-projection family already covered by HYP-NUISANCE-ORTHOGO` |
 | `scout-snapshot-0286` | `duplicate_of_verified_H1` | `WORKED_SANDBOX_CONSISTENT` | Cross-Stream Candidate Analogies — eng-19 Report | `Deduplicated: re-proposed orthogonalization/nuisance-projection family already covered by HYP-NUISANCE-ORTHOGO` |
+| `scout-snapshot-1330` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-CONSTRAINED-EXTREMAL-BOUND-I | `block0:AssertionError: Failed to converge: final dist = 3.4141225724075045e-07` |
+| `scout-snapshot-1319` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-SCALE-SEPARATION-ADiabatic-P | `block0:AssertionError: Error scaling worse than O(ε): ratio_err=2634.13, ratio_eps=50.00` |
+| `scout-snapshot-1314` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-CONCENTRATION-OF-WEAK-AGGREG | `block0:AssertionError: Stream A (corr): SNR mismatch, rel_err=0.7726` |
+| `scout-snapshot-1312` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-SCALE-FACTORIZED-ADDITIVE-PA | `block0:AssertionError: Variance additivity FAILED: empirical=1.0159, predicted=1.0698, rel_err=0.0504` |
+| `scout-snapshot-1307` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-DIFFERENTIAL-CHANNEL-ISOLATI | `block0:AssertionError: Physics: residual ratio 2.1 too low for O(eps^2) scaling (expected ~25)` |
 | `scout-snapshot-1305` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-ADDITIVE-DECOMPOSITION-INVAR | `block0:AssertionError: Fine partition should not dramatically increase estimation error` |
 | `scout-snapshot-1303` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-INVARIANT-CONDITIONED-AMORTI | `block0:AssertionError: Stream A: No degradation with violation: 0.032100822385708154 vs 0.03172131076019645` |
 | `scout-snapshot-1302` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogy: `HYP-SCALE-FACTORIZED-ADDITIVE-PA | `block0:AssertionError: Economics: residual growth ratio 1.00 too small (expected >2 for eps ratio 6x)` |
@@ -57,8 +62,3 @@ Synchronized directly from PostgreSQL `macro_pattern_outcomes`. Every candidate 
 | `scout-snapshot-0280` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogies — `eng-19` Report | `block0:AssertionError: FAIL: nuisance not cancelled in differential readout` |
 | `scout-snapshot-0272` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogies — `eng-19` Report | `block0:AssertionError: Below threshold: logical < physical` |
 | `scout-snapshot-0268` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogies — `eng-19` Report | `block0:AssertionError: FALSIFIED: nuisance leaked through Haar projection: (-0.0010673192591979987+0.003096543` |
-| `scout-snapshot-0262` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogies — `eng-19` Report | `block0:AssertionError: FAIL: projection fails for polynomial nuisance, corr=nan` |
-| `scout-snapshot-0255` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogies — `eng-19` Report | `block0:AssertionError: CPTP baseline: slope -0.003060343605455794 != expected -0.013423020332140661` |
-| `scout-snapshot-0210` | `falsified` | `DID_NOT_WORK` | Cross-Stream `candidate_analogy` Hypotheses | `block0:AssertionError: Haar average did not project onto commutant: //[avg, T]/////avg// = 0.21953799623936612` |
-| `scout-snapshot-0186` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogies — `eng-19` Report | `block0:AssertionError: Expected 0.2185, got 0.2225` |
-| `scout-snapshot-0181` | `falsified` | `DID_NOT_WORK` | Cross-Stream Candidate Analogies — eng-19 Report | `block0:AssertionError: FAIL: Symplectic kernel composition is not closed (ratio=1.0003998116834036)` |

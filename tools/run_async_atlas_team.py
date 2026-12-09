@@ -410,8 +410,13 @@ def build_markdown_v21(
         ep = "claimed_preprint"
     elif stream == "mathematics" and has_peer_doi and any(w in body.lower() for w in ("theorem", "proof", "lemma")):
         ep = "proved"
-    elif stream == "medicine" and any(w in canon["canonical_title"].lower() for w in ("trial", "randomized", "phase 2", "phase 3", "blockade", "chemoprophylaxis")):
-        ep = "trial_evidence"
+    elif stream == "medicine" and ep not in ("preclinical_in_vivo", "in_vitro_or_cellular"):
+        _low_all = (canon["canonical_title"] + " " + body[:2500]).lower()
+        _has_animal_only = any(w in _low_all for w in ("mouse model", "mice", "murine", "xenograft", "rat model")) and not any(w in _low_all for w in ("patients", "clinical trial", "phase 1", "phase 2", "phase 3", "phase i", "phase ii", "phase iii", "nct0"))
+        if _has_animal_only:
+            ep = "preclinical_in_vivo"
+        elif any(w in canon["canonical_title"].lower() for w in ("clinical trial", "randomized", "phase 1", "phase 2", "phase 3", "phase ii", "phase iii")) and "patients" in _low_all:
+            ep = "trial_evidence"
     if ep not in V0.SCHEMA["epistemic_statuses"]:
         ep = "replicated"
 
@@ -457,6 +462,12 @@ def build_markdown_v21(
         sk: str(ps_raw.get(sk) or op_card.get("before_state") or "Structured scientific state").strip()
         for sk in V0.SCHEMA["problem_structure_slots"]
     }
+    ro_raw = clar_obj.get("raw_observation") if isinstance(clar_obj.get("raw_observation"), dict) else {}
+    ro_clean = {
+        "what_was_getting_in_the_way": _ensure_complete_sentence(str(ro_raw.get("what_was_getting_in_the_way") or fa_clean[0]["why_it_failed"])),
+        "what_changed": _ensure_complete_sentence(str(ro_raw.get("what_changed") or clar_obj.get("the_trick") or "")),
+        "what_moved": _ensure_complete_sentence(str(ro_raw.get("what_moved") or clar_obj.get("one_sentence_insight") or "")),
+    }
 
     fm = {
         "schema_version": "2.1",
@@ -471,6 +482,7 @@ def build_markdown_v21(
         "source_tier": "A",
         "license": str(canon.get("license") or "OA-Verified"),
         "source_sha256": src_sha256,
+        "raw_observation": ro_clean,
         "one_sentence_insight": _ensure_complete_sentence(str(clar_obj.get("one_sentence_insight") or ""), max_words=34),
         "the_trick": _ensure_complete_sentence(str(clar_obj.get("the_trick") or "")),
         "counterfactual": _ensure_complete_sentence(str(clar_obj.get("counterfactual") or "")),
@@ -505,7 +517,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         f"Canonical Title: {canon['canonical_title']} ({canon['canonical_year']})\n"
         f"Opening Primary Spans:\n" + "\n\n".join(f"[s:{int(sp['idx']):03d}] {sp['text']}" for sp in spans[:8]) + "\n\n"
         "Decide whether these primary spans present an actual SOLVED PROBLEM / DISCOVERY / MECHANISM / METHOD / IMPOSSIBILITY THEOREM, "
-        "versus a non-solution (`SURVEY`, `DESCRIPTIVE_COHORT`, `NAMING_CONVENTION`, `BENCHMARK_COMPILATION`, `OPINION_OR_PERSPECTIVE`).\n"
+        "versus a non-solution (`SURVEY`, `DESCRIPTIVE_COHORT`, `NAMING_CONVENTION`, `BENCHMARK_COMPILATION`, `OPINION_OR_PERSPECTIVE`, `CLINICAL_GUIDELINE_OR_CONSENSUS`, `MODELLED_BURDEN_ESTIMATE`, `ELIGIBILITY_WIDENING_ONLY` — reject clinical practice guidelines/society recommendations, counterfactual disease-burden count studies with no new mathematical method, and trials that merely test an existing drug in a broader patient subgroup with no new mechanism or trial-design trick!).\n"
         "Output ONLY a ```yaml ... ``` block:\n"
         "```yaml\n"
         "contribution_type: METHOD\n"
@@ -564,8 +576,11 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "2. EVERY paragraph and bullet MUST end with at least one `[s:NNN]` citation (or `[d:toy_check]` for constructed walkthrough math in Section 5).\n"
         "3. DISTINGUISH DEMONSTRATED FINDINGS FROM PRIOR LORE: Sections 0, 3, 4, and 5 MUST cite the authors' own Methods/Results spans (NOT merely `[s:001]`-`[s:002]` introduction background or later textbook interpretations!). Never add numbers or claims absent from the cited `[s:NNN]` span! Quote benchmark numbers EXACTLY as written in the cited span.\n"
         "4. In `## 5. Concrete Walkthrough / Core Equation`, mark any constructed toy instantiation with `[d:toy_check]` AND include ONE self-contained ~12-line Python 3 block using `sympy` or small fixed `numpy` arrays starting with `# [d:toy_check]` and ending with `assert ...` that verifies ONE exact algebraic formula/identity from the paper (NEVER write stochastic Monte Carlo or fragile multi-regime ODE simulations!).\n\n"
-        "Required Headings:\n"
+        "Required Headings (follow GOLDEN RULE — observe the plain physical/mathematical setup in `[s:NNN]` BEFORE naming!):\n"
         "## 0. One-Sentence Insight & The Trick\n"
+        "- **What Was Getting In The Way:** Plain physical/mathematical thing in the setup blocking prior work (zero buzzwords) [s:NNN]\n"
+        "- **What Changed:** Plain concrete step/move the authors actually did [s:NNN]\n"
+        "- **What Moved:** Measured/proved quantity or bound that shifted [s:NNN]\n"
         "- **One-Sentence Insight:** ... [s:NNN]\n"
         "- **The Trick:** ... [s:NNN]\n"
         "- **Counterfactual:** ... [s:NNN]\n\n"
@@ -625,6 +640,13 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         f"Allowed `failure_class` values: {f_classes_str}\n"
         "Output ONLY a ```yaml ... ``` block:\n"
         "```yaml\n"
+        "raw_observation:\n"
+        "  what_was_getting_in_the_way: |\n"
+        "    1-2 plain sentences preserving the exact [s:NNN] span tag from Section 0/2 (zero taxonomy jargon).\n"
+        "  what_changed: |\n"
+        "    1-2 plain sentences preserving the exact [s:NNN] span tag from Section 0/3.\n"
+        "  what_moved: |\n"
+        "    1 plain sentence with exact numbers/theorem proved and [s:NNN] span tag from Section 0/6.\n"
         "one_sentence_insight: |\n"
         "  Complete plain-English sentence under 30 words ending with a period.\n"
         "the_trick: |\n"
@@ -664,8 +686,11 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         mem_ctx_block = ""
         recalled_valid_ids = set()
 
+    _ro_lines = [ln.strip() for ln in draft_body.split("## 1.")[0].splitlines() if any(k in ln.lower() for k in ("what was getting in the way", "what changed", "what moved"))]
+    _ro_block = "\n".join(_ro_lines) if _ro_lines else "(see Section 0 & Section 2-3 spans below)" 
     op_prompt = (
         f"Title: {canon['canonical_title']} ({canon['canonical_year']}) | Stream: {stream}\n\n"
+        f"Plain Raw Observation (GOLDEN RULE — Read what physically/mathematically happened BEFORE choosing a box!):\n{_ro_block}\n\n"
         + (f"{mem_ctx_block}\n\n" if mem_ctx_block else "") +
         f"Distilled Body:\n{draft_body}\n\n"
         "Extract the domain-noun-free `operator_card` (Step 3) and composability `operator_interface` (Step 5) in YAML.\n"
@@ -673,7 +698,7 @@ def process_one_item(state: TeamState, stream: str, dom_eid: str, tid: str, item
         "Allowed `epistemic_status` values: proved | replicated | clinical_consensus | benchmark | theoretical\n"
         "Note on taxonomy precision: scalar-distance radial filters are `invariant_radial_kernel` (NOT `equivariant_message_passing`); "
         "adding ambient dimensions is `dimensional_lifting` whereas restricting 3D->2D is `dimensional_confinement`; "
-        "residual shortcuts are `residual_or_identity_reparameterization`; genuine polynomial/algorithmic reductions or formal data IRs ONLY are `problem_reduction_or_unified_interface` (requires `formal_reduction_or_ir: true` & `target_problem_or_ir` in `operator_card`); `divide_and_conquer_or_multiscale` requires `scale_hierarchy_or_partition` in `operator_card`; dual-cycle catalysis / redox / transient relays are `catalytic_or_intermediate_relay`; new detectors / calibrated instruments breaking a missing-observable wall are `precision_instrumentation_or_calibration` (prefer `unclassified_novel` over forcing a generic label!). "
+        "residual shortcuts are `residual_or_identity_reparameterization`; genuine polynomial/algorithmic reductions or formal data IRs ONLY are `problem_reduction_or_unified_interface` (requires `formal_reduction_or_ir: true` & `target_problem_or_ir` in `operator_card`); `divide_and_conquer_or_multiscale` requires `scale_hierarchy_or_partition` in `operator_card`; dual-cycle catalysis / redox / transient relays are `catalytic_or_intermediate_relay`; new detectors / calibrated instruments breaking a missing-observable wall are `precision_instrumentation_or_calibration`; Monte Carlo / bootstrap / multiple-imputation / stochastic sampling methods are `randomized_or_monte_carlo_sampling` (prefer `unclassified_novel` ONLY when none of the 34 classes genuinely fits what happened in Plain Raw Observation above!). "
         "Use `change_of_representation` ONLY for strictly bijective, dimension-preserving coordinate/basis transforms (and ONLY then set `dimension_preserving: true` and `bijective: true` inside `operator_card`).\n"
         "Output ONLY a ```yaml ... ``` block:\n"
         "```yaml\n"
@@ -991,10 +1016,18 @@ def discovery_scout_loop(state: TeamState) -> None:
                     (f"{macro_ctx}\n\n" if macro_ctx else "") +
                     f"Focused Under-Explored Operator Family for This Cycle: `{focus_op}` (compare ONLY pairs from >=2 DISTINCT scientific streams; do NOT re-propose saturated H1 nuisance-orthogonalization!):\n{cards_summary}\n\n"
                     f"Current Candidate/Tested Hypotheses:\n{json.dumps(hyps, indent=2)}\n\n"
-                    "Propose EXACTLY 1 deeply verified cross-stream `candidate_analogy` hypothesis ONLY where all 5 operator slots align (explicitly reject false surface analogies and NEVER repeat any `[math_falsified]` analogy listed above!). "
-                    "For EACH hypothesis, include ONE self-contained ```python\n# [d:xstream_test]\nimport numpy as np\n...\nassert ...\n``` falsification script using ONLY `numpy`/`sympy`/stdlib (NO `scipy`!) that tests both the invariant AND where it breaks."
+                    "Propose EXACTLY 1 deeply verified cross-stream `candidate_analogy` hypothesis ONLY where all 5 operator slots align AND all compared streams obey the SAME mathematical functional form and scaling exponent (GOLDEN RULE: a shared English word like 'concentration' or 'damping' is NOT an isomorphism — never mix exponential e^{-cn} decay with 1/n polynomial shrinkage or a sqrt(d/n) threshold! Explicitly reject false surface analogies and NEVER repeat any `[math_falsified]` analogy listed above!). "
+                    "Include ONE concise (<=90 lines!), self-contained ```python\n# [d:xstream_test]\nimport numpy as np\n...\nassert ...\n``` falsification script using ONLY `numpy`/`sympy`/stdlib (NO `scipy`!) that numerically fits/verifies matching functional form & exponent across streams AND asserts where it breaks, ending with a closed ``` fence."
                 )
-                scout_md, _ = call_role(state, "eng-19", [{"role": "user", "content": prompt}], session_id=f"scout_{cur_t}", max_tokens=2600, pool_candidates=["eng-19"])
+                sc_msgs = [{"role": "user", "content": prompt}]
+                scout_md, _ = call_role(state, "eng-19", sc_msgs, session_id=f"scout_{cur_t}", max_tokens=4200, pool_candidates=["eng-19"])
+                if "```python" in scout_md and scout_md.count("```") % 2 == 1:
+                    cont_md, _ = call_role(
+                        state, "eng-19",
+                        sc_msgs + [{"role": "assistant", "content": scout_md}, {"role": "user", "content": "Your ```python block was cut off before closing. Output ONLY the remaining closing Python lines ending with ``` (under 25 lines)."}],
+                        session_id=f"scout_{cur_t}_cont", max_tokens=700, pool_candidates=["eng-19"]
+                    )
+                    scout_md = scout_md.rstrip() + "\n" + re.sub(r"^```python\s*\n?", "", cont_md.strip())
                 with PG.rw_conn() as _sc_conn:
                     _s_seq = _sc_conn.cursor().execute("SELECT nextval('scout_snapshot_seq')").fetchone()[0]
                     _sc_conn.commit()
