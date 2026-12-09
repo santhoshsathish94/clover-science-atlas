@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2081278763",
+  "md_path": "streams/engineering/solved/1992-job-shop-scheduling-by-simulated-annealing-w2081278763.md",
+  "md_sha256": "7cb5a6b966b3ab0a7ec23cfd09d087ad24b0f9df79ea1b714ab260bd669ad207",
+  "source_sha256": "b3cbfa7a852d1e4727a5e9e90a4fdbaf324bdeb1add9bf71889f69cadd6a5824",
+  "canonical_title": "Job Shop Scheduling by Simulated Annealing",
+  "canonical_year": 1992,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:24:11.624182+00:00"
+}
