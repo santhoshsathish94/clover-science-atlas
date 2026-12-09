@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7614604",
+  "md_path": "streams/earth-climate/solved/2023-lung-adenocarcinoma-promotion-by-air-pollutants-pmc-7614604.md",
+  "md_sha256": "64691e9939634ed440402148748bf4954bcca77c750adea7080ff536132b3501",
+  "source_sha256": "56f7261aaa0be269a24bf843de94c90b142f9db50e16a771dce592c1aac35d0f",
+  "canonical_title": "Lung adenocarcinoma promotion by air pollutants",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:58:17.775518+00:00"
+}
