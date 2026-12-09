@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2749494",
+  "md_path": "streams/biology-genetics/solved/2008-h-2-s-as-a-physiologic-vasorelaxant-hypertension-in-mice-with-deleti-pmc-2749494.md",
+  "md_sha256": "b449b6b43b028ed71e8021dfa03c1d0a3be32bbe5a6ea1ab398313f72a8cd0fb",
+  "source_sha256": "034e9b6d80072b67fbb11af8428bea8d2d051903c22ad170a6f7eb7fe0ccfee7",
+  "canonical_title": "H 2 S as a Physiologic Vasorelaxant: Hypertension in Mice with Deletion of Cystathionine \u03b3-Lyase",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:11:53.797598+00:00"
+}
