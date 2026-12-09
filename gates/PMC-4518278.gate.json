@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4518278",
+  "md_path": "streams/engineering/solved/2015-non-wetting-surface-driven-high-aspect-ratio-crystalline-grain-growt-pmc-4518278.md",
+  "md_sha256": "9815b6e5186ec6fa2ca2614ca73771c5d1cddd276e8fe7e195fa162cfc62b3f7",
+  "source_sha256": "0f7755e44aea508fb376fcc3267aee44e7aae740ed0b782344c7ff1d2f81fdee",
+  "canonical_title": "Non-wetting surface-driven high-aspect-ratio crystalline grain growth for efficient hybrid perovskite solar cells",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:07:29.027892+00:00"
+}
