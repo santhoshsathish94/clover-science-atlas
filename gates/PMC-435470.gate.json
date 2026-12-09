@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-435470",
+  "md_path": "streams/medicine/solved/1945-the-renal-clearances-of-substituted-hippuric-acid-derivatives-and-ot-pmc-435470.md",
+  "md_sha256": "f7f9959fa230e007dd02a90878281cc17b633ce8d1e887d7c28114805e225e84",
+  "source_sha256": "f23a474b876b58d64acdb5e547faec2ebf8485cf341c0687b22fe62b009dfa37",
+  "canonical_title": "THE RENAL CLEARANCES OF SUBSTITUTED HIPPURIC ACID DERIVATIVES AND OTHER AROMATIC ACIDS IN DOG AND MAN 1",
+  "canonical_year": 1945,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:03:00.387901+00:00"
+}
