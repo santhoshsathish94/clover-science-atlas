@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:59 UTC] `W3123807625` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:59 UTC] `PMC-7247971` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a literature study of 69 manuscripts on SMEs in previous crises (s:004, s:008). It synthesizes existing findings and
 - [2026-12-09 03:03 UTC] `W3123548262` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 03:04 UTC] `W2253894436` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@ Span s:001 frames the
 - [2026-12-09 03:18 UTC] `W1981936924` (`trusted`): passed 4-Pillar Gate (rev=2, faith=4/5, clar=4/5, op=convex_or_lagrangian_duality)
 - [2026-12-09 03:18 UTC] `W2809373714` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical descriptive study of arbitrage spreads across cryptocurrency exchanges. It documents stylized facts (cross-country
 - [2026-12-09 03:18 UTC] `W2975446977` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper applies existing second-generation panel data econometric methods (cross-sectional dependence tests, CCE, etc.) to a specific coho
+- [2026-12-09 03:19 UTC] `W2799918576` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical comparison study that applies existing methods (APARCH, FIAPARCH, BEKK-GARCH) to a specific dataset (Bitcoin, Gold
