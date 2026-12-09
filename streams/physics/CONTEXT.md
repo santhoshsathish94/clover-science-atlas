@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:09 UTC] `ARXIV-2303.12933` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:12 UTC] `ARXIV-2303.07346` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-08 23:16 UTC] `ARXIV-2310.00450` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-08 23:24 UTC] `ARXIV-2211.09805` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 58, in <module>\nAssertionError: Trotter error too large: 0.00015909703697757053'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 00:00 UTC] `ARXIV-2202.08802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
 - [2026-12-09 00:12 UTC] `ARXIV-2204.01718` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper's stated goal (s:002) is to "comment on a number of traditionally discussed apparent problems with quantizing gravity (only to, ul
 - [2026-12-09 00:22 UTC] `ARXIV-1102.3841` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 00:26 UTC] `ARXIV-1104.3296` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!

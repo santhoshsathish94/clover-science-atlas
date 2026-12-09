@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2006.02160",
+  "md_path": "streams/earth-climate/solved/2020-numerical-simulations-of-geomechanical-state-of-rock-mass-prior-to-s-arxiv-2006.02160.md",
+  "md_sha256": "1dc76a6ad1717183b978d32b7ca2a68a4a2cd300001891fd169e9941beb19677",
+  "source_sha256": "720608d411fa17f6327c5a2bb872a44b62d9330c829bede69d0e77e6bc271c4c",
+  "canonical_title": "Numerical Simulations of Geomechanical State of Rock Mass Prior to Seismic Events Occurrence: Case Study From a Polish Copper Mine Aided by FEM 3D Approach",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:29:45.971109+00:00"
+}

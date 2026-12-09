@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:18 UTC] `ARXIV-1801.04130` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-08 23:22 UTC] `ARXIV-2409.06182` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-08 23:30 UTC] `ARXIV-1506.05309` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 45, in <module>\nAssertionError: Prefactor mismatch: fitted C=-0.03915407613195926, theoretical C=-0.08885765876316735'] — avoid ungrounded glosses/untagge
 - [2026-12-08 23:34 UTC] `ARXIV-1606.05922` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Metal limit should give exp(-K)'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 00:17 UTC] `ARXIV-2512.06624` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 00:24 UTC] `ARXIV-2610.18653` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true', 'derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 26, in <module>\nAssertionError: Hill relation failed: tau(L)=11.305274, 1/J=1
 - [2026-12-09 00:24 UTC] `ARXIV-1806.11292` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
+- [2026-12-09 00:28 UTC] `ARXIV-1909.09180` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of theoretical and computational approaches to nonequilibrium free energy transduction in molecular machine

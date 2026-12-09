@@ -13,8 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:09 UTC] `ARXIV-1208.1760` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 43, in <module>\nAssertionError: Equilibrium T should be ~0, got 0.4715884843565469'] — avoid ungrounded glosses/untagged lines!
-- [2026-12-08 23:12 UTC] `ARXIV-1904.03919` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper explicitly identifies a paradox (cold ocean freezes too fast for tsunamis; warm ocean would have caused far more fluvial erosion t
 - [2026-12-08 23:19 UTC] `ARXIV-2102.11675` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-08 23:24 UTC] `ARXIV-0704.2571` (`quarantined`): Quarantined on ['clarity_below_4:3', 'blind_reconstruction_mismatch'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 23:26 UTC] `ARXIV-1609.08707` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +25,5 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 00:00 UTC] `ARXIV-0707.3234` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is an explicitly speculative macro-engineering proposal, not a solved problem or demonstrated mechanism. The authors themselves la
 - [2026-12-09 00:15 UTC] `ARXIV-1306.6215` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 42, in <module>\nAssertionError: Downdraft should carry negative potential temperature flux'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:24 UTC] `ARXIV-2410.16087` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 31, in <module>\n  File "<string>", line 10, in bessel_J1\n  File "/opt/clover-atlas/venv/lib/python3.12/site-packages/numpy/__init__.py", line'] — avoid u
+- [2026-12-09 00:27 UTC] `ARXIV-2502.17104` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 20, in <module>\nAssertionError: Integral 34999.99988571674 != -V -35000.0'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 00:29 UTC] `ARXIV-2006.02160` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=fixed_point_or_contraction)
