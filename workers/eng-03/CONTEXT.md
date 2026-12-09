@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract strategic/incentive/identification bottleneck, exact mechanism/theorem that solved it, toy 2-player/2-variable walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:10 UTC] `PMC-6680214` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:12 UTC] `PMC-5551483` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive compilation that estimates US health care spending by condition, age, sex, and type of care over 1996
 - [2026-12-09 03:13 UTC] `W3123190515` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 03:13 UTC] `PMC-7227524` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper applies an existing wavelet-based methodology (coherence wavelet, wavelet-based Granger causality) to a specific dataset (US daily
@@ -27,3 +26,4 @@ Span s:001 frames the
 Span s:001 frames the question "Wh
 - [2026-12-09 03:21 UTC] `W4241957989` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical analysis of subprime mortgage loan performance using loan-level data from the LoanPerformance database. It identif
 - [2026-12-09 03:23 UTC] `PMC-3635219` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:25 UTC] `W2118248224` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
