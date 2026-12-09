@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3988817",
+  "md_path": "streams/materials/solved/2014-evading-the-strength-ductility-trade-off-dilemma-in-steel-through-gr-pmc-3988817.md",
+  "md_sha256": "c534389ceb88b11523f346603694bd31b3ade067e5408e896881094afe1f5c8c",
+  "source_sha256": "da68d8b28b79383529eb927b17ddab6b47d4af5469bf0e40b31f856d75355351",
+  "canonical_title": "Evading the strength\u2013ductility trade-off dilemma in steel through gradient hierarchical nanotwins",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:05:56.610509+00:00"
+}
