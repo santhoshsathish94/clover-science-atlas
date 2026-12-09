@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3254728",
+  "md_path": "streams/neuroscience/solved/2011-spurious-but-systematic-correlations-in-functional-connectivity-mri-pmc-3254728.md",
+  "md_sha256": "e3c7366db6cca955259b86e9d867469144b141cc351e8e8f24a850c4b0d2b659",
+  "source_sha256": "9f63a42edf0d009f6f262540e1b4286be77716ab7bb19928181c683a1120ec0e",
+  "canonical_title": "Spurious but systematic correlations in functional connectivity MRI networks arise from subject motion",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:43:54.375147+00:00"
+}

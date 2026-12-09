@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 22:30 UTC] `PMC-3069738` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an explicit overview and citation guide for the CCP4 software suite. Span s:004 states the intent directly: "we give an overvie
 - [2026-12-08 22:33 UTC] `W2058317558` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-08 22:34 UTC] `PMC-3356448` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-08 22:34 UTC] `PMC-2593745` (`quarantined`): Quarantined on ['change_of_representation_requires_dimension_preserving_and_bijective_true'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 01:42 UTC] `W1885639605` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 01:42 UTC] `W2058046532` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 01:43 UTC] `PMC-3260536` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a consensus-based safety and application guidelines document, not a solved problem, discovery, mechanism, or method. Spans s:0
+- [2026-12-09 01:43 UTC] `PMC-3254728` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
