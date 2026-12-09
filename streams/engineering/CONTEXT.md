@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:00 UTC] `ARXIV-1803.00680` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly self-described as "a comprehensive tutorial" (s:002) that surveys applications, challenges, and open problems of UAV
 - [2026-12-09 02:01 UTC] `ARXIV-1105.1186` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=probabilistic_method_or_concentration)
 - [2026-12-09 02:03 UTC] `ARXIV-1608.01828` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 02:04 UTC] `ARXIV-1705.02723` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:15 UTC] `PMC-4996079` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:16 UTC] `ARXIV-2409.12514` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=sparse_or_low_rank_projection)
 - [2026-12-09 02:17 UTC] `PMC-8112605` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:18 UTC] `ARXIV-2412.04802` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
