@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1875061881",
+  "md_path": "streams/mathematics/solved/2007-bias-in-random-forest-variable-importance-measures-illustrations-sou-w1875061881.md",
+  "md_sha256": "a87bb88a7d761fd9476d71b5a9624c74bf1fb3d9f81bf75debb484f9821da802",
+  "source_sha256": "2a7a8677da4c3f02231ca6aa619a9d036d964ae1329046d66e514b23aea563eb",
+  "canonical_title": "Bias in random forest variable importance measures: Illustrations, sources and a solution",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:06.052328+00:00"
+}
