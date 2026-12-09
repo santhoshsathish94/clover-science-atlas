@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3122199124",
+  "md_path": "streams/economics/solved/2005-using-experimental-economics-to-measure-social-capital-and-predict-f-w3122199124.md",
+  "md_sha256": "3f1e3c1f2a14e84005e0bf9c721721e7bcfcf13c400d24323a001f155bf770ed",
+  "source_sha256": "227389c7810bb4434cb73051f58e05819e2420dc79e07242ef1b94ccddfac91e",
+  "canonical_title": "Using Experimental Economics to Measure Social Capital and Predict Financial Decisions",
+  "canonical_year": 2005,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:45:48.669349+00:00"
+}
