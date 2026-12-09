@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4626285",
+  "md_path": "streams/biology-genetics/solved/2015-partitioning-heritability-by-functional-annotation-using-genome-wide-pmc-4626285.md",
+  "md_sha256": "d30bb958b7dad1f0a3fc670b26d5b0cee3134ee2b277a9e6636d8eac6e1b327c",
+  "source_sha256": "8112ae762ab10a03cd18553abf3a7c9a5ae589a6341b2cd05f1fbe7d59d32767",
+  "canonical_title": "Partitioning heritability by functional annotation using genome-wide association summary statistics",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:41:50.651402+00:00"
+}
