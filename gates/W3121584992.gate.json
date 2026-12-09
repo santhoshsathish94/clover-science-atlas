@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3121584992",
+  "md_path": "streams/economics/solved/2017-political-uncertainty-and-investment-causal-evidence-from-u-s-gubern-w3121584992.md",
+  "md_sha256": "1986f3e1df2a1ed077052e1a8587a90141be895fa9e57b1c31cfe9f1f92a56c5",
+  "source_sha256": "85ff2b128763d8f7400a2424a082fc72f75e601569751d1d1817cf0c1b77ab5a",
+  "canonical_title": "Political uncertainty and investment: Causal evidence from U.S. gubernatorial elections",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:07:18.489643+00:00"
+}
