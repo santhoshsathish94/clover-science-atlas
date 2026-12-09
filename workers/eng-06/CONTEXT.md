@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/coding law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:09 UTC] `PMC-4392469` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review article ("In this review, the major materials and technology advances within the last five years…", s:002).
 - [2026-12-09 02:12 UTC] `ARXIV-1410.7809` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:14 UTC] `ARXIV-2103.04286` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=residual_or_identity_reparameterization)
 - [2026-12-09 02:15 UTC] `PMC-4996079` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract stability/noise/sensing/actuation bottleneck, exact control/estimation/c
 - [2026-12-09 02:29 UTC] `W3194620979` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is explicitly a JSAC Special Issue overview providing "a comprehensive review on the background, range of key applications and st
 - [2026-12-09 02:29 UTC] `W2020438216` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of microfluidic physics (s:001 "a review of the physics of small volumes"), surveying dimensionless numbers
 - [2026-12-09 02:30 UTC] `W2049176600` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a comprehensive review ("This review is intended to serve both, experts and newcomers in the field" [s:005]) surveyi
+- [2026-12-09 02:30 UTC] `W2982936646` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a categorical review of Digital Twin technology. Span s:002 states "the methodology for producing the categorical re
