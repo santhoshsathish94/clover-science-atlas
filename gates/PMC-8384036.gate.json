@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8384036",
+  "md_path": "streams/earth-climate/solved/2016-the-role-of-low-volatility-organic-compounds-in-initial-particle-gro-pmc-8384036.md",
+  "md_sha256": "30ac0656b4335a01cfd72c640d79c287f1e3c9c8ea982145395921b912cac62f",
+  "source_sha256": "06b95e7ad6d1d4fb112872f9a4b698675c45d64c2a193b6403eb4c8db2069b2e",
+  "canonical_title": "The role of low-volatility organic compounds in initial particle growth in the atmosphere",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:49:38.809019+00:00"
+}
