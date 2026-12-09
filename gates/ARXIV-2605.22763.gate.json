@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2605.22763",
+  "md_path": "streams/computer-science/solved/2026-advancing-mathematics-research-with-ai-driven-formal-proof-search-arxiv-2605.22763.md",
+  "md_sha256": "29435de6840fcfe7313d59310647e3a8cdb8c9683cbbc9f34f97b757f8793ad8",
+  "source_sha256": "6dc3b777c62432c724584e70c74fd69472fc18c0bde370a75e1b73fddad832c6",
+  "canonical_title": "Advancing mathematics research with AI-driven formal proof search",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:08:54.131549+00:00"
+}
