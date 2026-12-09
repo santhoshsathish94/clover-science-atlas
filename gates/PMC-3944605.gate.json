@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3944605",
+  "md_path": "streams/chemistry/solved/2014-pure-and-pseudo-pure-fluid-thermophysical-property-evaluation-and-th-pmc-3944605.md",
+  "md_sha256": "6635ee6027665d3154b18bf5d839435cf203d9678197641ba92211f4bfc2ee42",
+  "source_sha256": "9d3e0b50b18a1a572ce3a90f357bb1bab7caabb5c8c0d8a5e6063e27f107f7c0",
+  "canonical_title": "Pure and Pseudo-pure Fluid Thermophysical Property Evaluation and the Open-Source Thermophysical Property Library CoolProp",
+  "canonical_year": 2014,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:27:33.022795+00:00"
+}
