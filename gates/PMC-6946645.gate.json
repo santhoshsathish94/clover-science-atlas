@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6946645",
+  "md_path": "streams/chemistry/solved/2020-titania-supported-synergistic-palladium-single-atoms-and-nanoparticl-pmc-6946645.md",
+  "md_sha256": "53782db8e72668cede03ee0c2f83b4ec9de9fdf4b33abac049df7b6e9fd3e9c4",
+  "source_sha256": "282b3e8cdd41d0359be8a3818d58c22b125cbaacdc9fdb24a31f7bbf4dd74cf5",
+  "canonical_title": "Titania supported synergistic palladium single atoms and nanoparticles for room temperature ketone and aldehydes hydrogenation",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:41:37.284001+00:00"
+}
