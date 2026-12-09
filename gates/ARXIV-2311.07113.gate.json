@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2311.07113",
+  "md_path": "streams/computer-science/solved/2024-spectralgpt-spectral-remote-sensing-foundation-model-arxiv-2311.07113.md",
+  "md_sha256": "907227c037dd7a34f0176b91aec05636a52f011fe73775afcfa09fc95cbbeaae",
+  "source_sha256": "c33c6bcc445251d5b630e6f4a2935fcd0e9102a25d994ce1ff7f164d877930cc",
+  "canonical_title": "SpectralGPT: Spectral Remote Sensing Foundation Model",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:21:02.808817+00:00"
+}
