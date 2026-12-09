@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:37 UTC] `ARXIV-1903.03557` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:41 UTC] `ARXIV-1902.02905` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-08 23:44 UTC] `ARXIV-1902.01378` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper introduces a new procedurally generated 3D benchmark environment (Obstacle Tower) for evaluating generalization in deep RL agents.
 - [2026-12-08 23:51 UTC] `ARXIV-1805.06146` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=divide_and_conquer_or_multiscale)
@@ -19,3 +18,4 @@
 - [2026-12-09 00:40 UTC] `ARXIV-2011.08671` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:2'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:42 UTC] `ARXIV-2011.05007` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 00:47 UTC] `ARXIV-2012.07279` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 00:52 UTC] `ARXIV-1910.09260` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
