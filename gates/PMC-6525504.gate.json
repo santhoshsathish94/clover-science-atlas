@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6525504",
+  "md_path": "streams/economics/solved/2019-global-warming-has-increased-global-economic-inequality-pmc-6525504.md",
+  "md_sha256": "c0fba7378e3dfa6e8586103067b2589696e96b51a321170e398a8bf73c4a6d4e",
+  "source_sha256": "3ee4d283015d053d3456caeada4cc7a576b3298e5680536ef036e3520a94df41",
+  "canonical_title": "Global warming has increased global economic inequality",
+  "canonical_year": 2019,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T03:50:32.168585+00:00"
+}
