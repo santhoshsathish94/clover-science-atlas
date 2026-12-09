@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5549999",
+  "md_path": "streams/computer-science/solved/2017-openmm-7-rapid-development-of-high-performance-algorithms-for-molecu-pmc-5549999.md",
+  "md_sha256": "a111636de66a3d2741193fce8bcc9341d4bee0e45d9ac8c4c5c9b550eade4435",
+  "source_sha256": "da1e066c48bbf8d6284696885b6995b9bc6af8ed658cde527c531c7db63a5a4d",
+  "canonical_title": "OpenMM 7: Rapid development of high performance algorithms for molecular dynamics",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:32:26.721544+00:00"
+}
