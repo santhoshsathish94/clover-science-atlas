@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-2577301",
+  "md_path": "streams/earth-climate/solved/2008-exploring-microbial-diversity-and-taxonomy-using-ssu-rrna-hypervaria-pmc-2577301.md",
+  "md_sha256": "c6d6f4757b47ba9bc0413644c8aab0616979be9138300bda97e1d8e353039fa6",
+  "source_sha256": "af360dda8134bd12ff804a1214ad4a6b85cd035616c99415c9837ae157ad81a7",
+  "canonical_title": "Exploring Microbial Diversity and Taxonomy Using SSU rRNA Hypervariable Tag Sequencing",
+  "canonical_year": 2008,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:12:15.453595+00:00"
+}
