@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3297750",
+  "md_path": "streams/medicine/solved/2012-esur-prostate-mr-guidelines-2012-pmc-3297750.md",
+  "md_sha256": "8a99d93517c20e3d149f01cfda381ee71dbd468afd5e93c146f2f29450b6f1f6",
+  "source_sha256": "fa78320d9d5416ee2326d8bdc69b670dfde059b94547f348cc07c308e9f30946",
+  "canonical_title": "ESUR prostate MR guidelines 2012",
+  "canonical_year": 2012,
+  "epistemic_status": "clinical_consensus",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:34:38.250987+00:00"
+}
