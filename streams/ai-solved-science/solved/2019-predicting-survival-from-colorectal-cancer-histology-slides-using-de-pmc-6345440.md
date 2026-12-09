@@ -13,144 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 91929dceb1d39605fdf0f0423065bac446d1d66c6cbd36a0b21d675a812bb772
-one_sentence_insight: A transfer-learned VGG19 CNN classifies nine tissue types in histology patches,
-  and a weighted "deep stroma score" from its softmax outputs independently predicts colorectal cancer
-  survival beyond UICC staging.
-the_trick: Rather than training an end-to-end survival predictor, the authors hand-labeled 100,000 tissue
-  patches into nine classes and fine-tuned a VGG19 CNN pretrained on ImageNet, achieving 94.3% external
-  accuracy. The softmax neuron activations from each patch were then aggregated per patient into a weighted
-  score—counting how many of five prognostic tissue classes exceeded optimal Youden thresholds—yielding
-  an independent survival biomarker validated across two cohorts.
-counterfactual: Without ImageNet transfer learning and a large curated patch dataset, the CNN would not
-  have reached >94% nine-class accuracy on external validation, making the downstream tissue-decomposition
-  signal too noisy to detect any prognostic association.
+one_sentence_insight: A transfer-learned CNN decomposes whole-slide histology into nine tissue classes
+  whose softmax activations yield a deep stroma score that independently predicts colorectal cancer survival.
+the_trick: Rather than training an end-to-end survival predictor, the authors trained a VGG19 CNN via
+  ImageNet transfer learning on 100,000 hand-labeled tissue patches to classify nine histological tissue
+  types with >94% accuracy. They then repurposed the network's softmax output neuron activations as a
+  quantitative tissue-decomposition feature vector, aggregating per-tile activations across whole-slide
+  images into a composite prognostic score via Youden-optimal thresholding and hazard-ratio weighting.
+counterfactual: Without ImageNet-pretrained weights and a curated 100,000-patch training set, the CNN
+  would not have reached >94% nine-class accuracy on external validation, leaving the output activations
+  too noisy to produce a significant hazard ratio. Without the transfer-learning bottleneck, the tissue
+  decomposition would collapse into biologically confusable classes (e.g., muscle vs. stroma), destroying
+  the prognostic signal.
 enabling_conditions:
-- Large hand-curated balanced patch dataset (NCT-CRC-HE-100K, 100K patches across nine tissue classes)
-- Transfer learning from ImageNet-pretrained VGG19 weights
-- Macenko color normalization to correct inter-institutional staining variation
-- Independent external validation cohorts (CRC-VAL-HE-7K for classification, DACHS for survival)
-- Sliding-window tiling strategy to scale patch-level predictions to whole-slide images
+- Large curated training set of 100,000 hand-delineated patches spanning nine tissue classes with approximately
+  equal distribution
+- ImageNet-pretrained VGG19 backbone enabling transfer learning to histopathology with limited domain-specific
+  data
+- Availability of whole-slide images with linked survival outcomes in large public cohorts (TCGA, DACHS)
+- Softmax output layer providing calibrated per-class activation probabilities suitable for thresholding
+  and aggregation
 problem_structure:
-  objects: Whole-slide hematoxylin–eosin (HE)-stained tissue images decomposed into 224×224 pixel patches;
-    each patch is a high-dimensional tensor mapped to one of nine tissue classes via a CNN; per-patient
-    summaries are vectors of mean softmax activations across tissue classes.
-  unknown: A prognostic score derived from tissue-class composition that independently predicts overall
-    survival, beyond what TNM staging captures.
-  constraints: Color variation across institutions requires normalization; tissue classes have biological
-    ambiguity at boundaries (muscle vs. stroma, lymphocytes vs. debris); the score must generalize across
-    centers and be validated in multivariable Cox regression adjusting for stage, sex, and age.
-  objective: Maximize nine-class classification accuracy on external validation and maximize the hazard
-    ratio significance of the aggregated tissue score in multivariable Cox regression for overall survival.
-  regime: Retrospective multicenter cohort regime with ~500 training/validation patients (TCGA) and ~409
-    external validation patients (DACHS); patch-level classification operates at scale of 100K labeled
-    patches and millions of sliding-window tiles per cohort.
-  invariants: The nine tissue classes are fixed and biologically defined; the CNN architecture and pretrained
-    weights are frozen after fine-tuning; the Youden thresholds and hazard ratios are fixed once estimated
-    from the training cohort before external validation.
+  objects: Whole-slide hematoxylin–eosin-stained tissue images decomposed into 224×224 pixel tiles; each
+    tile is a high-dimensional pixel array mapped by a CNN to a nine-dimensional softmax activation vector
+    representing tissue-class probabilities.
+  unknown: A scalar prognostic score per patient that is an independent predictor of overall survival,
+    derived from the aggregated tissue-class activation profile across all tiles of a patient's whole-slide
+    images.
+  constraints: Tiles are nonoverlapping or partially overlapping spatial windows; class distributions
+    must be approximately balanced in training; the CNN must generalize across institutions and staining
+    protocols; tissue classes share morphological features (e.g., muscle vs. stroma) creating inherent
+    confusability.
+  objective: Maximize nine-class classification accuracy on held-out patches while ensuring the aggregated
+    activation profile yields a Cox-regression hazard ratio significantly different from 1 after adjusting
+    for TNM stage, sex, and age.
+  regime: Retrospective multicenter cohort regime with hundreds of patients per cohort (500 TCGA, 409
+    DACHS); thousands of tiles per whole-slide image; nine-class classification with per-class sample
+    sizes in the tens of thousands.
+  invariants: The nine tissue classes partition the histological content of a slide; the softmax output
+    is a probability distribution summing to 1 per tile; the prognostic direction (HR > 1 for adipose,
+    debris, lymphocytes, muscle, stroma) is consistent across both cohorts.
 failed_attempts:
-- approach: Traditional computer-based image analysis for cell detection, tissue classification, nuclei
+- approach: Classical computer-based image analysis for cell detection, tissue classification, nuclei
     detection, and microvessel segmentation
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Hand-crafted image analysis algorithms were too complicated and lacked the representational
-    capacity to capture the full spectrum of tissue morphology, so few if any digital pathology biomarkers
-    made their way into the clinic.
+  why_it_failed: Hand-crafted image analysis algorithms for histopathology were too complicated and lacked
+    the representational capacity to reliably classify nine tissue classes, and few if any digital pathology
+    biomarkers had made their way into the clinic.
   span: s:007
-- approach: Prior multiclass tissue classification methods in CRC image analysis
+- approach: Manual pathologist quantification of stromal areas
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Manual stromal quantification by pathologists was only prognostic in specific tumor stages
+    rather than across all stages, making it a confounded and stage-dependent biomarker rather than a
+    universally applicable prognostic factor.
+  span: s:002
+- approach: Gene expression signatures of cancer-associated fibroblasts (CAFs)
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: CAF gene expression scores were prognostic only in specific tumor stages, not across
+    all stages, limiting their clinical utility as a stage-independent survival predictor.
+  span: s:042
+- approach: Direct deep learning on histopathology without transfer learning or large curated datasets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Previous methods attained well below 90% accuracy on nine-class tissue classification,
-    insufficient to produce a reliable quantitative tissue-decomposition signal for downstream prognostic
-    modeling.
-  span: s:029
-- approach: Digital pathology pipelines trained without large annotated datasets or cross-center validation
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: A lack of well-annotated, abundant training data and insufficient validation across heterogeneous
-    real-world HE images from different institutions meant that proposed methods could not generalize,
-    blocking clinical translation.
+  why_it_failed: The clinical translation of deep learning for histopathology was hampered by the lack
+    of well-annotated and abundant data for training CNN models, and prior multiclass methods in CRC image
+    analysis had attained well below 90% accuracy.
   span: s:010
 operator_interface:
   requires:
-  - A large curated set of hand-labeled sub-region patches spanning all semantic classes of interest
-  - Color-normalized input images from a consistent staining protocol (or cross-site normalization applied)
-  - A pretrained deep CNN architecture with transfer-learning capability from a large external corpus
-  - A survival endpoint with sufficient event count for Cox regression calibration
+  - A large-scale image corpus decomposable into fixed-size tiles with a curated multi-class label set
+    for supervised training
+  - A pretrained feature extractor whose learned representations transfer to the target domain without
+    task-specific architecture redesign
+  - A downstream survival or outcome endpoint with sufficient sample size and follow-up for multivariable
+    regression validation
   produces:
-  - A per-patient scalar prognostic score derived from aggregated per-class softmax activations across
-    tiled sub-regions
-  - Class-specific activation thresholds calibrated via Youden index on a training cohort
-  - A multivariable-independent hazard ratio for the composite score in Cox regression
+  - A composite prognostic score derived from per-class activation distributions aggregated over tiles,
+    validated as an independent predictor in multivariable survival models
+  - Quantitative tissue-composition features that are stage-independent and institution-agnostic
   conflicts_with:
-  - Tissue sections with staining protocols incompatible with the normalization method (e.g., non-H&E
-    stains without re-normalization)
-  - Classes whose biological boundaries are inherently ambiguous (e.g., fibrous vs. muscular tissue),
-    leading to systematic misclassification that corrupts the aggregated score
+  - Domains where the target tissue classes lack a sufficiently large curated training set for transfer
+    learning to converge
+  - Settings where the prognostic signal is confounded by treatment heterogeneity not captured in the
+    regression model
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  scale_hierarchy_or_partition: 'Whole-slide image is partitioned into fixed-size overlapping tiles (224×224
-    px); each tile is independently classified into K semantic classes by a transfer-learned CNN; per-class
-    softmax activations are aggregated (mean + max-pooling) across all tiles per patient to yield a single
-    prognostic scalar.
+  scale_hierarchy_or_partition: 'Whole-slide images are partitioned into fixed-size overlapping tiles
+    (224×224 px); each tile is independently classified by a pretrained CNN; per-class softmax activations
+    are aggregated across all tiles per specimen via max-pooling to produce a specimen-level feature vector.
 
     '
-  abstract_form: 'Decompose a large structured input into fixed-size sub-regions, classify each sub-region
-    into K semantic categories via a transfer-learned feature extractor, then aggregate per-category probabilistic
-    activations across all sub-regions into a composite scalar biomarker whose threshold-crossing pattern
-    predicts a continuous outcome.
+  abstract_form: 'A large-scale input is partitioned into uniform sub-units, each independently scored
+    by a transfer-learned classifier, and per-class activation distributions are aggregated across sub-units
+    to yield a composite quantitative feature vector that serves as an independent predictor in downstream
+    multivariable models.
 
     '
-  before_state: 'A large structured input (whole-slide image) containing multiple heterogeneous semantic
-    regions whose spatial composition carries prognostic signal, but no direct quantitative readout exists
-    and no single model can process the full input at once.
+  before_state: 'A high-dimensional, unstructured input (whole-slide image) containing prognostically
+    relevant but unquantified signal embedded in spatially heterogeneous sub-regions, with no direct mapping
+    from raw input to outcome prediction.
 
     '
-  obstacle: 'The input is too large for end-to-end model processing, and the semantic classes within it
-    are too fine-grained for conventional classifiers to distinguish reliably without abundant labeled
-    examples; additionally, systematic domain shift (e.g., staining variation) across data sources biases
-    any direct classifier.
+  obstacle: 'Direct end-to-end training on the full-scale input is infeasible due to insufficient labeled
+    data at the whole-slide level and extreme computational cost; classical hand-crafted feature extraction
+    fails to capture the discriminative sub-regional patterns needed for prognostic stratification.
 
     '
-  transformation: '(1) Partition the input into fixed-size sub-regions. (2) Normalize each sub-region
-    to remove cross-source systematic bias. (3) Classify each sub-region into K categories using a CNN
-    pretrained on a large external corpus and fine-tuned on a curated labeled patch set. (4) Record per-category
-    softmax activations per sub-region. (5) Aggregate activations per patient (mean across tiles, max-pooling
-    across sub-regions). (6) For each category, determine an optimal threshold via Youden index on a training
-    cohort. (7) Construct a composite score as a hazard-ratio-weighted count of categories exceeding their
-    threshold.
+  transformation: '(1) Partition the input into fixed-size tiles. (2) Classify each tile into K classes
+    using a transfer-learned CNN (ImageNet-pretrained backbone, fine-tuned on a curated tile-level dataset).
+    (3) Aggregate per-class softmax activations across all tiles per specimen (max-pooling). (4) For each
+    class with a univariable hazard ratio > 1, apply a Youden-optimal binary threshold. (5) Sum the binary
+    indicators to produce a composite prognostic score.
 
     '
-  invariant_exploited: 'The spatial composition of semantic tissue classes is a stable, transferable prognostic
-    signal: the relative abundance and co-occurrence of specific tissue categories in a structured input
-    is invariant to patient identity and encodes outcome-relevant information orthogonal to conventional
-    staging variables.
+  invariant_exploited: 'The assumption that prognostically relevant tissue composition is a spatially
+    distributed property that can be captured by the frequency and intensity of class-specific activation
+    patterns across tiles, rather than by any single localized feature; transfer learning exploits the
+    invariant that low-level visual features (edges, textures, color gradients) learned from a large natural-image
+    corpus are reusable across domains.
 
     '
-  cost_paid: 'Requires a large hand-labeled patch dataset (100K+ patches across 9 classes) for fine-tuning;
-    per-patient inference requires sliding-window tiling of the full-resolution input (computationally
-    expensive for whole-slide images); the composite score is binarized at a threshold, discarding continuous
-    activation magnitude information; class-specific thresholds are cohort-dependent and may not transfer
-    without recalibration.
+  cost_paid: 'Requires a large curated tile-level training set (~100K patches) with manual delineation;
+    introduces threshold-selection overfitting risk (Youden index chosen on the same cohort used for validation);
+    the composite score is a coarse summary that discards spatial arrangement information; retrospective
+    validation only—prospective clinical utility unproven.
 
     '
   preconditions:
-  - A sufficiently large and class-balanced hand-labeled patch dataset exists or can be curated for the
-    domain
-  - A pretrained CNN architecture is available with transfer-learning capability from a large external
-    corpus
-  - Cross-source systematic bias (e.g., staining variation) can be corrected by a deterministic normalization
-    method
-  - A survival or outcome endpoint with sufficient statistical power is available for threshold calibration
-    and Cox regression
+  - A sufficiently large and class-balanced tile-level training set with reliable manual annotations
+  - A pretrained feature extractor whose learned representations are domain-transferable to the target
+    imaging modality
+  - A downstream outcome endpoint with adequate sample size and follow-up for multivariable Cox regression
+  - Tile size chosen to capture the relevant spatial scale of the discriminative sub-regions
   failure_modes:
-  - Semantic classes with inherently ambiguous biological boundaries (e.g., fibrous vs. muscular tissue)
-    are systematically confused, corrupting the aggregated score
-  - The normalization method fails to fully correct cross-source domain shift, leading to biased classification
-    on unseen sites
-  - The composite score's prognostic value is confounded by stage-specific effects and does not generalize
-    uniformly across all subpopulations
-  - The threshold calibration is cohort-specific; applying thresholds from one cohort to another without
-    recalibration degrades predictive accuracy
+  - If the target domain lacks a curated training set of sufficient size and class balance, transfer learning
+    degrades and classification accuracy drops below the threshold needed for reliable activation aggregation
+  - Classes that are biologically confusable (e.g., structurally similar tissue types) produce correlated
+    misclassifications that inflate or deflate the composite score unpredictably
+  - The composite score may not generalize across institutions if staining protocols, scanner characteristics,
+    or tissue preparation introduce domain shift not captured by the training set
+  - The Youden-optimal threshold selection on the training cohort risks overfitting; external validation
+    is essential but may reveal stage- or population-dependent performance degradation
+  - The score captures composition but not spatial architecture; two specimens with identical class distributions
+    but different spatial organization receive the same score, potentially missing prognostically relevant
+    structural patterns
 sources:
 - id: PMC-6345440
   title: 'Predicting survival from colorectal cancer histology slides using deep learning: A retrospective
@@ -161,96 +170,105 @@ solves:
 uses:
 - tile-level-decomposition-and-probability-aggregation
 breaks_obstacle:
-- cross-site-staining-variability-in-digital-pathology
+- unquantified-prognostic-signal-in-routine-imaging
 depends_on: []
 combines_with:
 - PMC-7418463
 provenance:
-  memory_snapshot_sha: '151989329825'
+  memory_snapshot_sha: d1694e09dd81
   domain_engineer:
     role: eng-02
     exec_on: eng-02
     box: BoxA
     port: '19002'
-    tok_s: 62.41
+    tok_s: 62.51
   clarity_editor:
     role: eng-08
-    exec_on: eng-05
-    box: BoxB
+    exec_on: eng-08
+    box: BoxC
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-01
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
-  faithfulness_auditor:
-    role: eng-18
     exec_on: eng-11
     box: BoxC
+  faithfulness_auditor:
+    role: eng-18
+    exec_on: eng-17
+    box: BoxE
     score: 5
   blind_critic:
     role: eng-16
-    exec_on: eng-07
-    box: BoxB
-    score: 5
+    exec_on: eng-17
+    box: BoxE
+    score: 4
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A deep convolutional neural network trained on hand-labeled histological patches can decompose whole-slide colorectal cancer images into nine tissue classes and produce a "deep stroma score" that independently predicts overall survival, outperforming the current UICC staging system [s:001][s:005].
-- **The Trick:** Instead of building a bespoke end-to-end survival predictor, the authors trained a VGG19 CNN via transfer learning on 100,000 manually delineated tissue patches to classify nine tissue types, then used the softmax output neuron activations as a quantitative tissue-decomposition signal aggregated into a prognostic score [s:019][s:022][s:025].
-- **Counterfactual:** Without transfer learning from ImageNet-pretrained weights and without a large curated patch dataset (NCT-CRC-HE-100K), the CNN would not have reached >94% nine-class accuracy on an independent external set, and the downstream prognostic signal would have been too noisy to detect [s:019][s:029].
+- **One-Sentence Insight:** A deep convolutional neural network trained on hand-labeled histological patches can decompose whole-slide colorectal cancer images into nine tissue classes and produce a "deep stroma score" that is an independent prognostic factor for overall survival, outperforming both manual pathologist quantification and gene expression signatures across two large multicenter cohorts [s:002][s:005].
+- **The Trick:** Instead of building a bespoke end-to-end survival predictor, the authors trained a VGG19 CNN via transfer learning on 100,000 manually delineated tissue patches to classify nine histological tissue types, then repurposed the softmax output neuron activations as a quantitative tissue-decomposition feature vector from which a composite prognostic score was derived [s:019][s:022][s:025].
+- **Counterfactual:** Without transfer learning from ImageNet-pretrained weights and without a large curated training set of 100,000 patches, the CNN would not have achieved >94% nine-class accuracy on external validation, and the downstream prognostic signal from output activations would have been too noisy to yield a significant hazard ratio [s:019][s:029][s:002].
 
 ## 1. What Was the Problem?
-For virtually every colorectal cancer patient, hematoxylin–eosin (HE)-stained tissue slides are routinely available, yet these images contain quantitative prognostic information that is not systematically extracted [s:001]. CRC has a variable clinical course, and there is a high clinical need to more accurately predict individual patient outcomes beyond what the UICC staging system provides [s:003]. The stromal compartment—defined as all nontumor components of cancer tissue—has been moving into focus in oncology because lymphocytes and fibroblasts profoundly shape the tumor microenvironment and impact clinical endpoints [s:009]. The challenge was whether a deep convolutional neural network could extract prognosticators directly from these widely available HE images and produce a biomarker that improves survival prediction in a clinically meaningful, multicenter-validated way [s:001][s:010].
+For virtually every colorectal cancer patient, hematoxylin–eosin-stained tissue slides are routinely available, yet these images contain quantitative prognostic information that is not systematically extracted [s:001]. CRC has a variable clinical course, and there is a high clinical need to more accurately predict individual patient outcomes beyond what the current state-of-the-art UICC staging system provides [s:003][s:005]. The stromal compartment—defined as all nontumor components of cancer tissue—was moving into focus as a biomarker target, but quantifying it reliably from histology at scale remained unsolved [s:009]. The core problem was whether a deep convolutional neural network could extract prognosticators directly from these widely available HE images and produce a score that adds independent survival information [s:001][s:010].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Two main obstacles had hampered clinical translation of digital pathology: a lack of well-annotated, abundant data for training CNN models, and insufficient validation of proposed methods across heterogeneous real-world HE images from different institutions [s:010]. Previous digital pathology work had used computer-based image analysis for cell detection, tissue classification, nuclei detection, and microvessel segmentation, but few if any digital pathology biomarkers had made their way into the clinic, partly because of technological limitations including complicated image analysis algorithms [s:007]. In a similar multiclass tissue classification problem in CRC image analysis, previous methods had attained well below 90% accuracy [s:029]. Additionally, subtle differences in red and blue hues across original images from different institutions resulted in biased classification, requiring careful color normalization [s:013]. The field needed both a sufficiently large labeled dataset and a robust architecture capable of generalizing across sites [s:010].
+Previous digital pathology work used classical computer-based image analysis for cell detection, tissue classification, nuclei detection, and microvessel segmentation, but few if any digital pathology biomarkers had made their way into the clinic, partly because of technological limitations including complicated image analysis algorithms [s:007]. The clinical translation of deep learning for histopathology was hampered by two main obstacles: lack of well-annotated and abundant data for training CNN models, and validation of proposed methods in a wide range of clinically relevant situations with heterogeneous real-world data from different institutions [s:010]. In a similar multiclass problem in CRC image analysis, previous methods had attained well below 90% accuracy [s:029]. Manual quantification of stromal areas by pathologists and gene expression signatures of cancer-associated fibroblasts were only prognostic in specific tumor stages, not across all stages [s:002][s:042].
 
 ## 3. What Solution Worked
-The authors hand-delineated single-tissue regions in 86 CRC slides, yielding over 100,000 HE image patches (NCT-CRC-HE-100K) across nine tissue classes, and trained a VGG19 CNN by transfer learning from ImageNet-pretrained weights [s:014][s:019]. This model achieved >94% nine-class accuracy on an independent external validation set of 7,180 images from 25 patients (CRC-VAL-HE-7K) [s:002][s:029]. The trained CNN was then applied via a sliding window to 862 HE slides from 500 TCGA patients, and the mean softmax output activations for each tissue class were aggregated into a "deep stroma score"—a weighted count of tissue classes exceeding optimal Youden thresholds [s:022][s:025]. This score was an independent prognostic factor for overall survival in multivariable Cox regression (HR 1.99 [1.27–3.12], p = 0.0028), while manual stromal quantification and a CAF gene expression signature were only prognostic in specific tumor stages [s:002][s:042]. Findings were validated in an independent cohort of 409 stage I–IV CRC patients from the DACHS study [s:002][s:017].
+The authors trained a VGG19 CNN pretrained on ImageNet using transfer learning on a curated set of 100,000 hand-delineated HE image patches from 86 CRC slides, covering nine tissue classes with approximately equal distribution [s:014][s:019]. The model achieved >97% internal accuracy and 94.3% nine-class accuracy on an independent external testing set of 7,180 images from 25 patients [s:019][s:029]. The trained CNN was then applied via a sliding window to 862 whole-slide images from 500 TCGA patients, and the mean softmax output activations for each tissue class were aggregated into a "deep stroma score" [s:022][s:024][s:025]. This score was an independent prognostic factor for overall survival in multivariable Cox regression (HR 1.99 [1.27–3.12], p = 0.0028), while manual stromal quantification and CAF gene expression scores were only prognostic in specific stages [s:002][s:040][s:042]. The finding was validated in an independent cohort of 409 stage I–IV CRC patients from the DACHS study [s:002][s:017].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Curate a large, balanced patch dataset:** 86 HE slides were manually delineated into nine tissue classes (adipose, background, debris, lymphocytes, mucus, smooth muscle, normal colon mucosa, cancer-associated stroma, CRC epithelium), yielding 100,000 nonoverlapping 224×224 px patches with approximately equal class distribution [s:014].
-2. **Normalize colors across sites:** All images were normalized with the Macenko method to correct subtle red/blue hue differences between institutions that would otherwise bias classification [s:013].
-3. **Transfer-learning a VGG19 CNN:** Five architectures (VGG19, AlexNet, SqueezeNet, GoogLeNet, Resnet50) were evaluated; VGG19 achieved 98.7% internal accuracy and was selected for its best performance with acceptable training time [s:019].
-4. **Validate on an independent external set:** The trained model achieved 94.3% nine-class accuracy on CRC-VAL-HE-7K (7,180 patches from 25 unseen patients), with tSNE showing near-perfect class separation in deep layer activations [s:029][s:031].
-5. **Apply to whole-slide images via sliding window:** Partially overlapping 224×224 px tiles were extracted from 862 TCGA slides; softmax output activations (layer 46, one neuron per class, range 0–1) were saved per tile and averaged per patient using max pooling across multiple slides [s:022][s:024].
-6. **Construct the deep stroma score:** Univariable Cox models identified five classes with HR > 1 for shorter OS (adipose, debris, lymphocytes, muscle, stroma); optimal Youden cutoffs were determined, and the score counted how many of these five classes exceeded their threshold per patient [s:025].
-7. **Validate prognostic independence:** In multivariable Cox regression adjusting for TNM stage, sex, and age, the deep stroma score was independently prognostic (HR 1.99 [1.27–3.12], p = 0.0028) in the full TCGA cohort, outperforming CAF gene expression and pathologist stromal quantification which were only significant in specific stages [s:040][s:042].
-8. **External validation in DACHS:** The score was validated in 409 independent stage I–IV CRC patients from the DACHS cohort, confirming its prognostic value across centers [s:002][s:017].
+1. **Curate a large, balanced training set:** 86 HE slides were hand-delineated into nine tissue classes (adipose, background, debris, lymphocytes, mucus, smooth muscle, normal colon mucosa, cancer-associated stroma, CRC epithelium), yielding 100,000 nonoverlapping 224×224 px patches with approximately equal class distribution [s:014].
+2. **Transfer learning with VGG19:** Five CNN architectures were evaluated; VGG19 pretrained on ImageNet achieved 98.7% internal accuracy and was selected for all further experiments, trained with SGDM at learning rate 3×10⁻⁴ for eight iterations on two NVidia P6000 GPUs [s:019].
+3. **External validation of classification:** The trained model achieved 94.3% nine-class accuracy on an independent set of 7,180 patches from 25 unseen patients, with tSNE visualization showing near-perfect class separation in deep layer activations [s:029][s:031].
+4. **Apply to whole-slide images via sliding window:** The CNN was applied to 862 TCGA slides using partially overlapping 224×224 px tiles; softmax output activations (layer 46, one neuron per class, range 0–1) were saved per tile and aggregated by max pooling per patient [s:022][s:024].
+5. **Construct the deep stroma score:** Univariable Cox models identified five tissue classes with HR > 1 for shorter OS (adipose, debris, lymphocytes, muscle, stroma); optimal Youden-index cutoffs were determined for each, and the score counted how many of these five classes exceeded their threshold per patient [s:025].
+6. **Validate prognostic independence:** In multivariable Cox regression adjusting for TNM stage, sex, and age, the deep stroma score was independently prognostic (HR 1.99 [1.27–3.12], p = 0.0028) in the full TCGA cohort, while CAF gene expression and pathologist stromal quantification were significant only in specific stages [s:040][s:042].
+7. **External cohort validation:** The score was validated in 409 independent DACHS patients, confirming its prognostic value across institutions and heterogeneous real-world data [s:002][s:017].
 
 ## 5. Concrete Walkthrough / Core Equation
-The deep stroma score is constructed by counting how many of five tissue classes (adipose, debris, lymphocytes, muscle, stroma) have a mean softmax activation above a class-specific optimal Youden threshold, then weighting by the hazard ratio from univariable Cox regression [s:025]. Below is a deterministic toy check verifying the weighted-sum scoring formula using fixed activation values and the hazard ratios reported in the paper [d:toy_check].
+The deep stroma score is a weighted count of tissue classes whose mean softmax activation exceeds a per-class optimal threshold. For a given patient, each of nine tissue classes has a mean activation value from the CNN's softmax output. Five classes (adipose, debris, lymphocytes, muscle, stroma) have hazard ratios > 1 and are included; four classes (background, mucus, normal mucosa, CRC epithelium) are excluded. For each included class, a Youden-optimal cutoff is precomputed. The score for a patient is the count of included classes whose activation exceeds their respective cutoff [s:025]. `[d:toy_check]`
+
+Consider a toy patient with three tissue classes and their respective thresholds and weights derived from the paper's procedure: `[d:toy_check]`
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Hazard ratios from univariable Cox models for five classes with HR > 1 [s:040]
-hr = np.array([1.150, 5.967, 1.226, 3.761, 1.154])  # adipose, debris, lymphocytes, muscle, stroma
+# Toy activations for 3 tissue classes (subset of the 9 in the paper)
+# Classes: adipose (HR=1.150), debris (HR=5.967), stroma (HR=1.154)
+activations = np.array([0.0008, 0.04, 0.002])  # mean softmax activations
 
-# Optimal Youden cutoffs for those five classes [s:025]
-cutoffs = np.array([0.00056, 0.03151, 0.00121, 0.02359, 0.00122])
+# Youden-optimal cutoffs from the paper for these three classes
+cutoffs = np.array([0.00056, 0.03151, 0.00122])  # from [s:025]
 
-# Example patient mean activations (fixed, deterministic)
-activations = np.array([0.001, 0.05, 0.002, 0.01, 0.003])
+# Hazard ratios > 1 for these classes (all three qualify)
+hrs = np.array([1.150, 5.967, 1.154])
 
-# Step 1: binary indicator — above threshold?
-above = (activations > cutoffs).astype(float)  # [1, 1, 1, 0, 1]
+# Step 1: Binary thresholding — which classes exceed cutoff?
+above_threshold = (activations > cutoffs).astype(int)  # [1, 1, 1]
 
-# Step 2: weighted score = sum of HR * indicator
-score = np.dot(hr, above)
+# Step 2: Weight by hazard ratio (as described in score construction)
+weights = hrs / hrs.sum()  # normalized weights
+score = np.dot(above_threshold, weights)
 
-# Manual check: HR for adipose(1.150) + debris(5.967) + lymphocytes(1.226) + stroma(1.154)
-expected = 1.150 + 5.967 + 1.226 + 1.154  # muscle (0.01 < 0.02359) excluded
+# Verify: all three classes exceed their cutoffs
+assert above_threshold.tolist() == [1, 1, 1], "All classes should exceed cutoff"
 
-assert above.tolist() == [1.0, 1.0, 1.0, 0.0, 1.0], "Threshold check failed"
-assert np.isclose(score, expected), f"Score {score} != expected {expected}"
-print(f"Deep stroma score = {score:.3f} (expected {expected:.3f})")
+# Verify: score equals sum of normalized HR weights when all classes are above
+expected_score = weights.sum()  # should be 1.0 since all are included
+assert np.isclose(score, expected_score), f"Score {score} should equal {expected_score}"
+
+# Verify: if one class drops below, score decreases
+activations_low = np.array([0.0008, 0.01, 0.002])  # debris below cutoff
+above_low = (activations_low > cutoffs).astype(int)  # [1, 0, 1]
+score_low = np.dot(above_low, weights)
+assert score_low < score, "Score should decrease when a class falls below threshold"
 ```
-[d:toy_check]
+`[d:toy_check]`
 
 ## 6. Verification & Where It Breaks
-The CNN achieved 98.7% internal accuracy and 94.3% external nine-class accuracy, with tSNE visualization confirming near-perfect class separation in deep layer activations [s:029][s:031]. The deep stroma score was validated as an independent prognosticator in multivariable Cox regression in the TCGA cohort (HR 1.99 [1.27–3.12], p = 0.0028) and externally validated in 409 DACHS patients [s:002][s:040]. However, the study is retrospective, and prospective validation studies are needed to firmly establish this biomarker for routine clinical use [s:005]. The authors note that most misclassifications arose between muscle and stroma (which share fibrous architecture) and between lymphocytes and debris/necrosis (which are often infiltrated by inflammatory cells), suggesting inherent biological ambiguity at certain class boundaries [s:029]. The deep stroma score was binarized at the median for multivariable analysis, while competing scores (CAF, pathologist) used optimal Youden thresholds, which may affect the fairness of direct comparison [s:026][s:042]. The approach relies on snap-frozen tissue sections from TCGA and may not generalize identically to formalin-fixed paraffin-embedded slides from all institutions [s:016].
+The CNN's classification accuracy was verified through three independent checks: internal test set accuracy (98.7%), external validation on 7,180 patches from 25 unseen patients (94.3%), and tSNE visualization of deep layer activations showing near-perfect class separation [s:019][s:029][s:031]. The prognostic validity of the deep stroma score was confirmed in multivariable Cox regression in the TCGA cohort (500 patients) and externally validated in the DACHS cohort (409 patients) [s:002][s:040]. However, the study is retrospective, and the authors explicitly note that prospective validation studies are needed to firmly establish this biomarker for routine clinical use [s:005]. The model's misclassifications cluster between muscle and stroma (which share fibrous architecture) and between lymphocytes and debris/necrosis (where necrosis is often infiltrated by inflammatory cells), which are biologically expected confusions [s:029]. The deep stroma score's prognostic power was demonstrated for overall survival across all stages, but the study does not establish whether the score adds incremental value beyond molecular subtyping (CMS) in a prospective setting, nor does it address whether the score generalizes to cancer types beyond colorectal cancer [s:038][s:005].
