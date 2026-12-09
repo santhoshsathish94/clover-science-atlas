@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W1540007258",
+  "md_path": "streams/ai-solved-science/solved/2001-soft-margins-for-adaboost-w1540007258.md",
+  "md_sha256": "8f468a10b38c1bf1f7a6d6bf9afbccc3f8f19b0178a85590876b82364cb51d00",
+  "source_sha256": "ff077ad5e0278e4ed490213e360703bddc46d4afff0c3275efaf63b5bb3eddc4",
+  "canonical_title": "Soft Margins for AdaBoost",
+  "canonical_year": 2001,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:16:36.875615+00:00"
+}
