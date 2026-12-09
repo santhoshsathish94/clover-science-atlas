@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1310.5726",
+  "md_path": "streams/mathematics/solved/2016-correlation-and-variable-importance-in-random-forests-arxiv-1310.5726.md",
+  "md_sha256": "9b8a3926c3112b05e8368126e89a0406dff46876319f67e35a3f79b1461f67c2",
+  "source_sha256": "1d0581118694315366c304d0b46407117543e5260818d3a9f99a5658de3aa2a9",
+  "canonical_title": "Correlation and variable importance in random forests",
+  "canonical_year": 2016,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:52:21.319188+00:00"
+}
