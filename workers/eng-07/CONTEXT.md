@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:37 UTC] `ARXIV-2604.26295` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-08 23:41 UTC] `ARXIV-0906.0429` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("In this paper, we review the electrification processes of a thunderstorm, lightning processes and their a
 - [2026-12-08 23:46 UTC] `ARXIV-2202.03182` (`rejected_triage`): eng-11 rejected (METHOD): The paper is a mission concept / instrument proposal (C3IEL) still at the end of Phase A. It describes a planned constellation of nanosatell
 - [2026-12-08 23:55 UTC] `ARXIV-2105.06389` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a descriptive cohort analysis of near-surface air temperature records for Poland (1781–2016) and Tbilisi (1881–2016). It applie
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 00:38 UTC] `ARXIV-2012.04996` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=change_of_representation)
 - [2026-12-09 00:45 UTC] `ARXIV-1809.06467` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
 - [2026-12-09 00:49 UTC] `ARXIV-1901.05333` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 00:52 UTC] `ARXIV-1902.01307` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is an empirical observational study that computes long-term trends and variances of sea-level atmospheric pressure across nine wor
