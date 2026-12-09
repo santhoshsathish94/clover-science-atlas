@@ -13,10 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, RCT/clinical verification status, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:07 UTC] `PMC-9021021` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=empirical_bayes_shrinkage)
-- [2026-12-09 03:07 UTC] `PMC-7478957` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a secondary analysis of existing GBD 2017 data, producing descriptive epidemiological estimates (incidence, prevalence, deaths
-- [2026-12-09 03:07 UTC] `PMC-2804874` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=causal_identification_or_iv)
-- [2026-12-09 03:07 UTC] `PMC-7140977` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a perspective/commentary piece, not a report of a solved problem, novel method, or empirical discovery. Span s:002 frames the c
 - [2026-12-09 03:08 UTC] `PMC-4552923` (`rejected_triage`): eng-11 rejected (NAMING_CONVENTION): The paper is a Delphi-based consensus report that produces classification guidelines (ICD-11 gastritis/duodenitis taxonomy), a naming conven
 - [2026-12-09 03:08 UTC] `W4291016468` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:08 UTC] `PMC-7281356` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a descriptive case series reporting clinical characteristics (fever, rash, shock prevalence, coronary artery findings) of 58 c
@@ -27,3 +23,7 @@ Extract physiological/immune/clinical bottleneck, exact therapeutic mechanism, R
 - [2026-12-09 03:12 UTC] `PMC-3322371` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=causal_identification_or_iv)
 - [2026-12-09 03:16 UTC] `PMC-7116650` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 03:17 UTC] `PMC-4374744` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 03:19 UTC] `PMC-9392466` (`quarantined`): Quarantined on ['untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 03:19 UTC] `PMC-7615984` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a large-scale descriptive epidemiological report from the Global Burden of Disease Study, presenting age-standardized mortality
+- [2026-12-09 03:19 UTC] `PMC-3132801` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a systematic clinical cohort study (37 patients) that catalogs the spectrum of acquired resistance mechanisms to EGFR TKIs in N
+- [2026-12-09 03:19 UTC] `PMC-5520228` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is a large-scale epidemiological burden estimation that applies previously established methods (explicitly stated in s:004 "Method
