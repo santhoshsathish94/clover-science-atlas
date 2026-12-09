@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:41 UTC] `PMC-4242436` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:41 UTC] `W3164800436` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a comprehensive review/survey of Digital Twin technology, not a solved problem or novel mechanism. Span s:002 explicitly frame
 - [2026-12-09 02:42 UTC] `W3201870057` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:42 UTC] `ARXIV-1905.00152` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is an overview/tutorial article, not a novel solved problem. Span s:002 explicitly states "we provide an overview of the IRS techn
@@ -19,3 +18,4 @@
 - [2026-12-09 02:49 UTC] `PMC-7468346` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:51 UTC] `W2750857672` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly labeled a "REVIEW ARTICLE" (s:001) and its stated purpose is to "assess the influence of friction and wear in energy
 - [2026-12-09 02:51 UTC] `PMC-3586565` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
+- [2026-12-09 02:52 UTC] `ARXIV-1810.06934` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
