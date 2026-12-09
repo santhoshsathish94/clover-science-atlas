@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0711.0189",
+  "md_path": "streams/computer-science/solved/2007-a-tutorial-on-spectral-clustering-arxiv-0711.0189.md",
+  "md_sha256": "1e2a9fdf1aadb97b813977c2c22e3fa94e9f43520fd3b93e7c9614573cbcfef7",
+  "source_sha256": "2a6ecacd4a2943a07a1727359fd402637a4f80b905fcddb5ab2af17cd4c1f9a5",
+  "canonical_title": "A tutorial on spectral clustering",
+  "canonical_year": 2007,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:41:33.328344+00:00"
+}
