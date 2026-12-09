@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2128870637",
+  "md_path": "streams/ai-solved-science/solved/2010-distributional-memory-a-general-framework-for-corpus-based-semantics-w2128870637.md",
+  "md_sha256": "410abd7759b2a415ee1df5efce25cd6628f50ee37f50a338a67df4a87ebd12ce",
+  "source_sha256": "93cd1570875cff4017c23de05f3588704d935a291d6e0318993f9c34879d49ef",
+  "canonical_title": "Distributional Memory: A General Framework for Corpus-Based Semantics",
+  "canonical_year": 2010,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:56:25.106334+00:00"
+}
