@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2097790641",
+  "md_path": "streams/economics/solved/1998-is-learning-by-exporting-important-micro-dynamic-evidence-from-colom-w2097790641.md",
+  "md_sha256": "789f6599fb95b8259724c7af052dea8fdcb6507c0b305d3b3b7b3e2364fdae47",
+  "source_sha256": "d7953ef9d8b345705732dc24ee109cacaee4ba7e4f33f64cb3a0aa2412dc193f",
+  "canonical_title": "Is Learning by Exporting Important? Micro-Dynamic Evidence from Colombia, Mexico, and Morocco",
+  "canonical_year": 1998,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:09:05.938843+00:00"
+}
