@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:36 UTC] `PMC-5905340` (`trusted`): passed 4-Pillar Gate (rev=2, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:36 UTC] `W2494983366` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a UNEP White Paper review ("provides a brief discussion of the class of cementing materials known as 'alkali-activat
 - [2026-12-09 02:36 UTC] `ARXIV-2505.22311` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a tutorial/survey ("This tutorial provides a systematic introduction…", s:002) that reviews the evolution from LAMs
 - [2026-12-09 02:37 UTC] `W2115424783` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 02:40 UTC] `ARXIV-1606.07360` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/survey ("This review paper presents the design goals and the techniques…", s:002) that catalogs existing LP
 - [2026-12-09 02:41 UTC] `PMC-4242436` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=unclassified_novel)
 - [2026-12-09 02:41 UTC] `W3164800436` (`rejected_triage`): eng-11 rejected (SURVEY): This paper is a comprehensive review/survey of Digital Twin technology, not a solved problem or novel mechanism. Span s:002 explicitly frame
+- [2026-12-09 02:42 UTC] `W3201870057` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=unclassified_novel)
