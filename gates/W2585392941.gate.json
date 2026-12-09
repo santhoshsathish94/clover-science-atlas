@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2585392941",
   "md_path": "streams/ai-solved-science/solved/2017-grasshopper-optimisation-algorithm-theory-and-application-w2585392941.md",
-  "md_sha256": "1051e428bb94e6aa95fbe36a63e5343db1d756139ef3d1ae009424c4af55a3a5",
+  "md_sha256": "3a2835e90ecb98bb00041a67ad5f26a20ec6756f99bb9d236940491b22fbfd2a",
   "source_sha256": "1234826e99e00f3baa465d574272a2a8d840efa1093da9f06a177d670d9553c8",
   "canonical_title": "Grasshopper Optimisation Algorithm: Theory and application",
   "canonical_year": 2017,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:06:15.578630+00:00"
+  "verified_at": "2026-12-09T05:36:39.365324+00:00"
 }

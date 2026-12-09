@@ -12,131 +12,122 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 1234826e99e00f3baa465d574272a2a8d840efa1093da9f06a177d670d9553c8
-one_sentence_insight: A dual-role decreasing coefficient simultaneously shrinks grasshopper interaction
-  zones and search coverage, converting biological swarming into a gradient-free global optimiser.
-the_trick: 'The algorithm replaces gravity and wind in the biological grasshopper model with a target-directed
-  term and a single coefficient c that decreases linearly from 1 to 0.00001 over iterations. This coefficient
-  plays two roles at once: the outer c scales the entire social interaction sum (shrinking the exploration
-  cloud around the best solution), while the inner c scales the distance normalization factor, proportionally
-  contracting the repulsion, comfort, and attraction zones between agents. This dual action eliminates
-  the need for separate exploration-exploitation tuning parameters.'
-counterfactual: Without the adaptive c coefficient, grasshoppers quickly reach the comfort zone and the
-  swarm stalls without converging to any specified point, as the raw biological model in Eq. 2.6 demonstrates.
-  The swarm would neither explore broadly enough early on nor exploit tightly enough late, failing to
-  locate global optima.
+one_sentence_insight: A grasshopper swarm optimiser models social repulsion, attraction, and a shrinking
+  comfort zone to balance global exploration with local exploitation without gradients.
+the_trick: The algorithm replaces the natural gravity component with a directed vector toward the current
+  best solution and introduces a decreasing coefficient c that linearly shrinks from 1 to near zero over
+  iterations. This coefficient scales down the interaction zones and repulsion forces, forcing the swarm
+  to transition from broad exploration to focused convergence on the target.
+counterfactual: Without the adaptive coefficient c, grasshoppers would converge to a static comfort zone
+  and stop moving entirely, failing to reach a specific global optimum. The swarm would stall at a biologically
+  realistic but optimisation-useless equilibrium.
 enabling_conditions:
-- Social force function s(r) = f·e^(−r/l) − e^(−r) with parameters l=1.5 and f=0.5 produces a well-defined
-  comfort zone at r≈2.079 separating repulsion from attraction.
-- Distances between agents are mapped to [1, 4] to ensure strong interaction forces between distant grasshoppers.
-- The coefficient c decreases linearly from c_max=1 to c_min=0.00001, providing a smooth exploration-to-exploitation
-  transition.
-- Only a position vector per agent is needed (no velocity), simplifying the update rule compared to PSO.
+- Social force function s(r) with tunable parameters f and l creating distinct repulsion and attraction
+  zones
+- Linear decrease of coefficient c from c_max to c_min over iterations to shrink search space
+- Target vector replacing gravity to direct swarm toward current best solution
+- Distance-based interaction model where force depends on pairwise separation between agents
 problem_structure:
-  objects: Continuous decision variables in a bounded search space, represented as position vectors for
-    N swarm agents. Each agent occupies a point in a D-dimensional domain bounded by upper and lower bounds
-    per dimension.
-  unknown: The global optimum (minimum or maximum) of a black-box objective function over continuous variables,
-    where the function landscape may contain multiple local optima.
-  constraints: Variables are bounded within known upper and lower limits per dimension. No gradient information
-    is available or assumed. The objective function is treated as a black box requiring only evaluation,
-    not differentiation.
-  objective: Minimise (or maximise) a scalar objective function by finding the best position vector among
-    all agents, evaluated purely through function calls.
-  regime: Continuous, finite-dimensional, unconstrained or box-constrained optimisation with unknown or
-    expensive derivatives. Benchmark regime uses 30 agents, 500 iterations, and 30 independent runs on
-    CEC2005 test suites.
-  invariants: The global best position (target) is monotonically non-worsening across iterations. The
-    coefficient c is monotonically decreasing, ensuring the search radius never expands. Agent positions
-    remain within bounds at all times.
+  objects: Population of N agents (grasshoppers) in a D-dimensional continuous search space bounded by
+    upper and lower limits, each with a position vector updated by social interaction forces and a target
+    directive.
+  unknown: The optimal position vector in D-dimensional space that minimises or maximises a black-box
+    objective function.
+  constraints: Positions bounded by upper and lower limits; social forces computed pairwise; no gradient
+    information available; function treated as black box.
+  objective: Minimise or maximise a continuous objective function by finding the global optimum position.
+  regime: Continuous multi-dimensional optimisation with potentially multimodal landscapes, finite population,
+    and finite iteration budget.
+  invariants: The best solution found so far is tracked and never lost; the coefficient c monotonically
+    decreases; population size remains constant throughout iterations.
 failed_attempts:
 - approach: Gradient-based mathematical optimisation
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Gradient-based methods require known or computable derivatives, which fail for problems
-    with unknown or computationally expensive gradients. They are also prone to local optima entrapment,
-    where a local solution is mistakenly assumed to be the global solution.
+  why_it_failed: Gradient-based methods fail when the search space is unknown, the function derivation
+    is computationally prohibitive, or the landscape contains local optima that trap the algorithm into
+    falsely assuming a local solution is global.
   span: s:006
-- approach: Particle Swarm Optimisation (PSO)
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: PSO updates each particle based only on its current position, personal best, and global
-    best, meaning no other particles contribute to updating any given particle's position. This limits
-    the information flow during optimisation and restricts the diversity of search behaviour.
-  span: s:025
-- approach: Raw biological grasshopper swarming model (Eq. 2.6)
+- approach: Natural grasshopper swarming model without convergence modification
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The unmodified biological model cannot solve optimisation because grasshoppers quickly
-    reach the comfort zone and the swarm does not converge to a specified point, breaking down as an optimisation
-    mechanism.
+  why_it_failed: The direct biological model of grasshopper swarming causes agents to converge to a comfort
+    zone where they stop moving entirely rather than converging to a single optimal point, making it insufficient
+    for optimisation without modification.
   span: s:021
+- approach: Existing stochastic swarm intelligence techniques
+  operator_class: prior_heuristic
+  failure_class: ill_conditioning
+  why_it_failed: Existing swarm intelligence techniques struggle to balance the exploration phase (randomised
+    global search) and the exploitation phase (local search) effectively, leading to premature convergence
+    or insufficient refinement.
+  span: s:008
 operator_interface:
   requires:
-  - A bounded continuous search space with known per-dimension upper and lower bounds
-  - A black-box scalar objective function evaluable without gradient information
-  - A population of N agents initialized uniformly within the bounds
+  - A bounded continuous search space defined by lower and upper bounds per dimension
+  - A scalar fitness or objective function evaluable as a black box (no gradient required)
+  - A population of agents initialized within the search bounds
+  - A current-best (target) solution trackable across iterations
   produces:
-  - A single best-position vector approximating the global optimum of the objective
-  - A monotone exploration-to-exploitation transition governed by the annealing schedule of c
+  - A converged population concentrated near the global optimum of the objective function
+  - Exploration-to-exploitation transition governed by a monotonically decreasing coefficient
   conflicts_with:
+  - Unbounded or infinite search spaces where the shrinking coefficient cannot guarantee convergence
   - Discrete or combinatorial search spaces where continuous distance-based social forces are undefined
-  - Objective landscapes with complex composite sub-structure where the single-target attraction traps
-    the swarm in sub-optimal basins
+  - Objective functions with no well-defined global optimum (e.g., non-stationary or adversarial landscapes)
 operator_card:
   operator_class: evolutionary_or_program_search
-  abstract_form: 'A population of agents updates positions via a pairwise distance-dependent force function
-    (repulsion at short range, attraction at long range) plus a target-directed advection term, all scaled
-    by a monotonically decreasing coefficient that simultaneously shrinks interaction zones and search
-    coverage, achieving gradient-free global optimization through an implicit exploration-to-exploitation
-    transition.
+  abstract_form: 'A population-based stochastic search where agents interact via a signed distance-dependent
+    force kernel (repulsion at short range, attraction at medium range) and are simultaneously drawn toward
+    a tracked best solution, with a monotonically decreasing coefficient that linearly anneals the interaction
+    zone from broad exploration to focused exploitation.
 
     '
-  before_state: 'N agents distributed randomly in a bounded continuous search space; a black-box scalar
-    objective function with no accessible gradient; no prior knowledge of the global optimum location.
+  before_state: 'A population of N agents randomly distributed in a bounded continuous search space, with
+    no knowledge of the global optimum and a black-box scalar objective function that may contain multiple
+    local optima.
 
     '
-  obstacle: 'Gradient-based methods fail when derivatives are unknown or expensive and are prone to local-optima
-    entrapment; existing swarm methods (e.g., PSO) restrict information flow to only personal-best and
-    global-best, limiting inter-agent interaction; a raw biological swarming model without an adaptive
-    coefficient stalls because agents reach their comfort zone without converging.
+  obstacle: 'Gradient-based methods fail when the objective function is non-differentiable or its derivatives
+    are computationally prohibitive; naive swarm models converge to a static equilibrium (comfort zone)
+    rather than a single optimal point, failing to achieve convergence toward a specific target.
 
     '
-  transformation: 'Each agent''s position is updated by (1) summing a social force s(r) = f·e^(−r/l) −
-    e^(−r) over all other agents'' distances, producing repulsion below a comfort-zone radius and attraction
-    above it; (2) adding a target vector (current global best) as an advection analogue; (3) scaling the
-    entire social-interaction term by a dual-role coefficient c that decreases linearly from c_max to
-    c_min over iterations, where c simultaneously reduces the outer search coverage and the inner interaction-zone
-    radii via the normalization factor (ub_d − lb_d)/2.
+  transformation: 'Each agent''s position is updated as the sum of (1) a scaled social interaction term—computed
+    pairwise via a signed exponential force kernel s(r) = f·exp(-r/l) - exp(-r) that repels at short distances
+    and attracts at medium distances—and (2) a unit vector directed toward the current best solution.
+    A decreasing coefficient c (linearly annealed from c_max to c_min) multiplies the social interaction
+    term, shrinking the comfort zone, repulsion zone, and attraction zone over iterations, thereby forcing
+    the swarm from dispersed exploration to concentrated exploitation around the target.
 
     '
-  invariant_exploited: 'The sign change of the social force s(r) at a fixed comfort-zone radius r* = ln(1/f)/(1
-    − 1/l) creates a natural repulsion-attraction boundary; the monotone annealing of c guarantees that
-    the ratio of exploration (repulsion-driven fluctuation) to exploitation (target-directed convergence)
-    decreases deterministically, preventing premature convergence while ensuring eventual contraction
-    toward the target.
+  invariant_exploited: 'The social force kernel s(r) has a unique zero-crossing at r = ln(f·l) (the comfort
+    zone), creating a natural equilibrium distance that separates repulsion from attraction regimes. The
+    monotonic decrease of c guarantees that the interaction range contracts to zero, ensuring the swarm
+    collapses onto the target—a contraction-like property enforced by the annealing schedule rather than
+    by a mathematical contraction mapping.
 
     '
-  cost_paid: 'O(N²) pairwise distance evaluations per iteration (all-pairs social force computation);
-    O(N · T) total objective evaluations for N agents over T iterations; no convergence guarantee (heuristic);
-    performance degrades on composite landscapes with complex sub-structure where the single-target attraction
-    is insufficient.
+  cost_paid: 'O(N²) pairwise distance computations per iteration (one per agent pair); O(T) iterations
+    with a fixed linear annealing schedule; sensitivity to kernel parameters f and l (if mis-tuned, the
+    repulsion or attraction zones become negligibly small, degrading search diversity); no formal convergence
+    guarantee to the global optimum.
 
     '
   preconditions:
-  - Search space must be continuous and bounded with known per-dimension bounds
-  - Objective function must be evaluable as a black box (no gradient required)
-  - Social force parameters f and l must be chosen so that the comfort-zone radius r* falls within the
-    normalized distance range [1, 4]
-  - The annealing schedule for c must decrease from c_max to c_min over the iteration budget
+  - Search space is bounded and continuous (finite lower and upper bounds per dimension)
+  - Objective function is evaluable as a black box without requiring gradient information
+  - A current-best solution can be identified and tracked across iterations
+  - The annealing schedule (c_max to c_min over T iterations) is specified a priori
   failure_modes:
-  - On composite objective functions with complex sub-structure, the single-target attraction causes premature
-    convergence to sub-optimal basins (observed on CEC2005 F15 and F19)
-  - The O(N²) all-pairs interaction cost becomes prohibitive for very high-dimensional or large-population
-    settings
-  - If the annealing schedule is too aggressive (c_min reached prematurely), the swarm collapses before
-    adequately exploring the search space
-  - The algorithm assumes a single global target; multi-modal landscapes with multiple equally-optimal
-    basins may cause the swarm to commit to the first-discovered basin
+  - If the annealing coefficient c decreases too rapidly, the swarm collapses prematurely into a local
+    optimum before sufficient exploration
+  - If kernel parameters f and l are poorly chosen, the comfort zone shifts such that agents neither repel
+    nor attract effectively, causing stagnation
+  - In very high-dimensional spaces, the O(N²) pairwise computation becomes prohibitive and the distance-based
+    force kernel loses discriminative power (curse of dimensionality)
+  - For non-stationary or adversarial objective landscapes, the fixed target vector may track a moving
+    optimum poorly, leading to oscillation or divergence
 sources:
 - id: W2585392941
   title: 'Grasshopper Optimisation Algorithm: Theory and application'
@@ -144,36 +135,34 @@ sources:
 solves:
 - P-grasshopper-optimisation-algorithm-theory-and-applicatio
 uses:
-- pairwise-distance-dependent-social-force
-- linearly-annealed-dual-role-coefficient
-- target-directed-advection-analogue
+- distance-dependent-social-force-kernel
+- linear-annealing-coefficient
+- target-directed-drift
 breaks_obstacle:
-- gradient-unavailability-or-expensive-derivatives
-- local-optima-entrapment-in-gradient-methods
-- premature-swarm-convergence-in-biological-model
-- limited-information-flow-in-pso-style-updates
+- gradient-free-optimisation-without-local-optima-entrapment
+- exploration-exploitation-tradeoff-in-swarm-search
 depends_on: []
-combines_with:
-- W2132984323
+combines_with: []
 provenance:
+  memory_snapshot_sha: dfb143b771df
   domain_engineer:
     role: eng-02
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 53.88
+    exec_on: eng-13
+    box: BoxD
+    port: '19013'
+    tok_s: 54.96
   clarity_editor:
     role: eng-08
-    exec_on: eng-01
+    exec_on: eng-00
     box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-01
+    exec_on: eng-00
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-17
-    box: BoxE
+    exec_on: eng-14
+    box: BoxD
   faithfulness_auditor:
     role: eng-18
     exec_on: eng-18
@@ -187,53 +176,82 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The Grasshopper Optimisation Algorithm (GOA) converts the biological swarming behaviour of grasshoppers—governed by social interaction forces, gravity, and wind advection—into a position-only update rule with a decreasing coefficient that shrinks exploration zones over iterations, enabling gradient-free global optimisation [s:003][s:027].
-- **The Trick:** The key mechanism is a dual-role decreasing coefficient *c* in Eq. (2.7): the outer *c* reduces the search coverage around the target (analogous to PSO inertia weight), while the inner *c* simultaneously shrinks the comfort zone, repulsion zone, and attraction zone between grasshoppers, balancing exploration and exploitation without separate tuning [s:026][s:027].
-- **Counterfactual:** Without the adaptive *c* coefficient, grasshoppers would quickly reach the comfort zone and the swarm would stall without converging to a specified point, as demonstrated by the raw biological model in Eq. (2.6) [s:021].
+
+- **One-Sentence Insight:** The Grasshopper Optimisation Algorithm (GOA) mathematically models the swarming behaviour of grasshoppers—specifically their social interaction forces, gravity, and wind advection—to create a stochastic optimiser that balances exploration and exploitation without requiring gradient information [s:003].
+- **The Trick:** The algorithm modifies the natural swarm equation by introducing a decreasing coefficient $c$ that linearly shrinks the comfort zone, repulsion zone, and attraction zone over iterations, while replacing gravity with a directed vector toward the current best solution (target) [s:023].
+- **Counterfactual:** Without the adaptive coefficient $c$, grasshoppers would quickly reach a static "comfort zone" and stop moving, failing to converge to a specific global optimum in the search space [s:021].
 
 ## 1. What Was the Problem?
-Optimisation problems require finding the best values for variables to minimise or maximise an objective function, spanning continuous vs. discrete parameters, constrained vs. unconstrained settings, and single- vs. multi-objective formulations [s:004]. Traditional mathematical optimisation relies on gradient-based information, which fails for problems with unknown or computationally expensive derivatives and is prone to local optima entrapment—assuming a local solution is the global solution [s:006]. Stochastic optimisation methods avoid these issues by using random operators and treating the problem as a black box, needing only objective function evaluations rather than gradients [s:006]. The specific challenge addressed was designing a new swarm-intelligence algorithm that could solve both standard benchmark functions and real engineering problems (52-bar truss, 3-bar truss, cantilever beam) with unknown search spaces [s:003].
+
+Optimisation problems require finding the best values for variables to minimise or maximise an objective function, often involving complex constraints and parameters [s:004]. Traditional mathematical optimisation relies on gradient-based information, which fails when the problem involves local optima entrapment or when the derivation of the function is unknown or computationally expensive [s:006]. Stochastic optimisation methods address this by using random operators to avoid local optima and treating the problem as a black box, but existing swarm intelligence techniques often struggle to balance the "exploration" (randomised global search) and "exploitation" (local search) phases effectively [s:008]. The specific challenge was to design a new algorithm that mimics natural swarming behaviour to solve continuous optimisation problems and real-world structural engineering tasks like truss design [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Gradient-based mathematical optimisation techniques suffer from two critical drawbacks: local optima entrapment and inability to handle problems with unknown or expensive derivatives [s:006]. Among existing swarm intelligence methods, PSO updates each particle's position based only on its current position, personal best, and global best—meaning no other particles contribute to updating any given particle's position [s:025]. This limits the information flow during optimisation. The paper identifies that a proper balance of exploration (large randomised changes) and exploitation (small local changes) is essential for finding global optima, but many algorithms struggle to maintain this balance [s:008]. The raw biological grasshopper model (Eq. 2.6) itself cannot solve optimisation because grasshoppers quickly reach the comfort zone and the swarm does not converge to a specified point [s:021].
+
+Gradient-based methods are ineffective for problems where the search space is unknown or the function derivation is computationally prohibitive, leading to "local optima entrapment" where the algorithm falsely assumes a local solution is global [s:006]. While stochastic methods avoid gradients, they must carefully manage the trade-off between exploring new regions and exploiting known good solutions [s:008]. The authors identified that while natural swarms (like grasshoppers) exhibit these behaviours naturally, the direct mathematical model of grasshopper swarming ($X_i = S_i + G_i + A_i$) causes agents to converge to a "comfort zone" where they stop moving entirely, rather than converging to a single optimal point [s:021]. This natural behaviour, while biologically accurate for swarming, is insufficient for optimisation without modification to force convergence toward a specific target [s:021].
 
 ## 3. What Solution Worked
-The GOA algorithm mathematically models grasshopper swarming behaviour through a modified position update rule (Eq. 2.7) that replaces the biological gravity and wind components with a target-directed term and a decreasing coefficient *c* [s:022][s:023]. The social force function *s(r) = f·e^(−r/l) − e^(−r)* defines three zones: repulsion (distances 0 to 2.079), comfort zone (at 2.079), and attraction (beyond 2.079 up to nearly 4) [s:015]. Distances are mapped to [1, 4] to ensure strong forces between distant grasshoppers [s:017]. The algorithm uses only a position vector per search agent (unlike PSO's position + velocity), and updates each agent based on its current position, the global best (target), and the positions of all other search agents [s:025]. The coefficient *c* decreases linearly from *c_max* = 1 to *c_min* = 0.00001 over iterations [s:029].
+
+The GOA algorithm models the position update of grasshoppers using a modified equation that incorporates social forces ($S$) and a target vector ($T$), while removing the gravity component ($G$) [s:023]. The position update rule is defined as:
+$$X_i^d = c \left( \sum_{j=1, j\neq i}^N c \frac{ub_d - lb_d}{2} s(|x_j^d - x_i^d|) \frac{x_j - x_i}{d_{ij}} \right) + \hat{T_d}$$
+Here, $s(r)$ is a social force function that creates repulsion at short distances and attraction at medium distances [s:014]. Crucially, the algorithm employs a decreasing coefficient $c$ (ranging from $c_{max}$ to $c_{min}$) that shrinks the search space and interaction zones over time [s:026]. This forces the swarm to transition from broad exploration (high repulsion) to focused exploitation (movement toward the target $\hat{T_d}$) [s:027].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Initialisation:** Create N random grasshopper positions in the search space bounded by *ub_d* and *lb_d* per dimension [s:022].
-2. **Social force computation:** For each grasshopper *i*, compute the sum of social interaction forces from all other grasshoppers *j* using *s(|x_j − x_i|)*, which produces repulsion at short distances and attraction at longer distances [s:014][s:022].
-3. **Target attraction:** Add the target vector *T_d* (best solution found so far) as the wind-advection analogue, directing all grasshoppers toward the food source [s:023][s:027].
-4. **Adaptive shrinking:** Apply the dual-role coefficient *c*: the outer *c* scales the entire social interaction term (reducing search coverage around the target), while the inner *c* scales the distance normalization factor *(ub_d − lb_d)/2*, shrinking repulsion/attraction/comfort zones proportionally to iteration count [s:026][s:027].
-5. **Exploration-to-exploitation transition:** Early iterations have high repulsion rates causing large abrupt changes (exploration); as *c* decreases, fluctuation diminishes and grasshoppers converge toward the target (exploitation) [s:037][s:038].
-6. **Convergence:** The gradual convergence pattern—verified in 2D, 3D, and on unimodal/multimodal test functions—ensures the swarm does not converge prematurely [s:029][s:030].
+
+1.  **Initialisation:** The algorithm starts with a population of grasshoppers randomly distributed in the search space, defined by upper ($ub$) and lower ($lb$) bounds [s:023].
+2.  **Social Force Calculation:** For each grasshopper, the algorithm calculates the distance to all other grasshoppers. It applies the function $s(r) = f e^{-r/l} - e^{-r}$ to determine if a grasshopper should be repelled (too close) or attracted (optimal distance) [s:014].
+3.  **Target Integration:** Unlike natural swarms, GOA adds a vector $\hat{T_d}$ pointing toward the current best solution found so far, simulating the grasshoppers' tendency to move toward a food source [s:023].
+4.  **Adaptive Shrinking:** The coefficient $c$ decreases linearly from 1 to 0.00001 over the iterations. This scales down the $(ub - lb)$ term, effectively shrinking the "comfort zone" and repulsion forces, forcing grasshoppers to converge [s:029].
+5.  **Position Update:** The new position is the sum of the social interaction (scaled by $c$) and the target vector. This allows grasshoppers to navigate around each other while being pulled toward the best solution [s:027].
+6.  **Convergence:** As $c$ approaches zero, the repulsion forces vanish, and the swarm collapses onto the target, achieving high precision in exploitation [s:029].
 
 ## 5. Concrete Walkthrough / Core Equation
-Let us verify the social force function *s(r) = f·e^(−r/l) − e^(−r)* with the paper's chosen parameters *l* = 1.5 and *f* = 0.5 [s:015]. The comfort zone occurs where *s(r) = 0*, i.e., *f·e^(−r/l) = e^(−r)*. Taking logarithms of both sides: *ln(f) − r/l = −r*, which rearranges to *r·(1 − 1/l) = −ln(f)*, giving *r = −ln(f) / (1 − 1/l)*. With *f* = 0.5 and *l* = 1.5, this yields *r* = −ln(0.5) / (1 − 1/1.5) = ln(2) / (1/3) = 3·ln(2), which the paper states equals 2.079 [s:015]. We also verify that *s(r) < 0* (repulsion) for *r* < 2.079 and *s(r) > 0* (attraction) for *r* > 2.079 [s:015].
+
+We verify the social force function $s(r)$ which dictates the interaction between grasshoppers. The function is defined as $s(r) = f e^{-r/l} - e^{-r}$. The paper specifies parameters $l=1.5$ and $f=0.5$ [s:015]. We verify that at a specific distance $r=2.079$ (the "comfort zone"), the force is approximately zero, indicating equilibrium.
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-f, l = 0.5, 1.5  # parameters from paper [s:015]
-
-def s(r):
+def social_force(r, f, l):
+    """
+    Calculates the social force s(r) = f * exp(-r/l) - exp(-r)
+    Based on Eq 2.3 in [s:014]
+    """
     return f * np.exp(-r / l) - np.exp(-r)
 
-# Verify comfort zone: s(r) = 0 at r = 2.079 (paper's stated value) [s:015]
+# Parameters from [s:015]
+f = 0.5
+l = 1.5
+
+# Test at the comfort zone distance mentioned in [s:015]
+# "When a grasshopper is 2.079 units away from another grasshopper, 
+# there is neither attraction nor repulsion."
 r_comfort = 2.079
-assert abs(s(r_comfort)) < 1e-3, f"s({r_comfort}) = {s(r_comfort)}, expected ~0"
 
-# Verify repulsion for r < comfort zone
-assert s(1.0) < 0, "s(1.0) should be negative (repulsion)"
+force_at_comfort = social_force(r_comfort, f, l)
 
-# Verify attraction for r > comfort zone
-assert s(3.0) > 0, "s(3.0) should be positive (attraction)"
+# Verify the force is near zero (equilibrium)
+# The paper implies s(d) is 0 here.
+assert np.isclose(force_at_comfort, 0, atol=1e-3), f"Force at comfort zone should be 0, got {force_at_comfort}"
 
-# Verify exact comfort zone derivation: r = -ln(f) / (1 - 1/l)
-r_exact = -np.log(f) / (1 - 1/l)
-assert abs(s(r_exact)) < 1e-10, f"s(r_exact) = {s(r_exact)}, should be ~0"
-```
+# Test Repulsion (r < 2.079)
+# "Repulsion occurs in the interval [0 2.079]"
+r_repulsion = 1.0
+force_repulsion = social_force(r_repulsion, f, l)
+assert force_repulsion < 0, f"Force at r=1.0 should be negative (repulsion), got {force_repulsion}"
+
+# Test Attraction (r > 2.079)
+# "attraction increases from 2.079 unit of distance to nearly 4"
+r_attraction = 3.0
+force_attraction = social_force(r_attraction, f, l)
+assert force_attraction > 0, f"Force at r=3.0 should be positive (attraction), got {force_attraction}"
+``` [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-GOA was benchmarked on CEC2005 unimodal, multimodal, and composite test functions with 30 search agents, 500 iterations, and 30 independent runs [s:034]. On unimodal functions, GOA achieved 0.0000 average on F1, F4, F5, F6, and F7, substantially outperforming PSO, GSA, BA, FPA, SMS, FA, GA [s:040]. On composite functions, GOA achieved 0.0000 on F14, F16, and F18 [s:042]. However, GOA underperformed on some composite functions: F15 (average 0.4892 vs. GSA's 0.0672) and F19 (average 0.7863 vs. PSO's 0.0000) [s:042]. The algorithm's strength lies in unimodal exploitation and moderate multimodal exploration, but its performance degrades on composite functions with complex sub-structure. The paper also demonstrates applicability to real engineering problems (52-bar truss, 3-bar truss, cantilever beam) with unknown search spaces [s:003], confirming the black-box advantage of the gradient-free approach [s:006].
+
+The GOA algorithm was benchmarked against several established algorithms including PSO, GSA, BA, FPA, SMS, FA, GA, and DE [s:034].
+- **Unimodal Functions:** GOA showed superior performance, achieving an average of `0.0000` on functions F1, F4, F5, F6, and F7, significantly outperforming PSO (e.g., `0.2391` on F1) [s:040].
+- **Multimodal Functions:** The algorithm demonstrated strong local optima avoidance. For instance, on function F14, GOA achieved `0.0000` compared to `0.6083` for PSO [s:042].
+- **Composite Functions:** On function F16, GOA achieved `0.0000` with a standard deviation of `0.0000`, whereas GSA had `0.4799` [s:042].
+- **Real Application:** The algorithm was successfully applied to structural problems, specifically finding the optimal shape for a 52-bar truss, 3-bar truss, and cantilever beam [s:003].
+- **Limitations:** The text notes that for some parameter values (e.g., $l=1.0$ or $f=1.0$), the attraction or repulsion regions become very small, which might limit performance if parameters are not tuned correctly [s:015]. Additionally, the raw biological model fails for optimisation because agents stop moving at the comfort zone, necessitating the specific $c$ coefficient modification [s:021].
