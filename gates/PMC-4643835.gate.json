@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4643835",
+  "md_path": "streams/biology-genetics/solved/2015-stringtie-enables-improved-reconstruction-of-a-transcriptome-from-rn-pmc-4643835.md",
+  "md_sha256": "0b20ed291b3f45d22e8093c79c76c0c62c2fa763b47684bf14cfe7a790479907",
+  "source_sha256": "f2b83ce138a122668666a48475fc557c586fd700b7f6d6324efae504d9d67186",
+  "canonical_title": "StringTie enables improved reconstruction of a transcriptome from RNA-seq reads",
+  "canonical_year": 2015,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:48:07.722223+00:00"
+}
