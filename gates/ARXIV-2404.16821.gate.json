@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2404.16821",
+  "md_path": "streams/computer-science/solved/2024-how-far-are-we-to-gpt-4v-closing-the-gap-to-commercial-multimodal-mo-arxiv-2404.16821.md",
+  "md_sha256": "647d54a5788d37fc4c2c238aadf81019346c918b7b80b16d361b5b460e9b0cef",
+  "source_sha256": "1ef0a07035b1d8018ecf5cec12741ff1336cf818b3def3dfac6df8a645188733",
+  "canonical_title": "How far are we to GPT-4V? Closing the gap to commercial multimodal models with open-source suites",
+  "canonical_year": 2024,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:05:56.605191+00:00"
+}
