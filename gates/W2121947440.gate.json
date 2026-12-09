@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2121947440",
+  "md_path": "streams/computer-science/solved/2000-normalized-cuts-and-image-segmentation-w2121947440.md",
+  "md_sha256": "06e0e80425c0d54bdb4cde9d43138f015ebd0c4d3235ab6a69227371c7c9c996",
+  "source_sha256": "46f417c07fffedf23fe0ae3b9fceae9d6f20f386ba1e4cfa497e6aa04bdcd4b2",
+  "canonical_title": "Normalized cuts and image segmentation",
+  "canonical_year": 2000,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:36:52.615832+00:00"
+}
