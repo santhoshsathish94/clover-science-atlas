@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3740999",
+  "md_path": "streams/economics/solved/2008-inequality-in-landownership-the-emergence-of-human-capital-promoting-pmc-3740999.md",
+  "md_sha256": "c459547f5a0d5e3a72b66dcfeb850eb044a7f1c428e1bbd259e8a92b0128e2d1",
+  "source_sha256": "2b936c7e122fbb848fb40794f01432d748f653973c784a21827549f5a99bf20d",
+  "canonical_title": "Inequality in Landownership, the Emergence of Human-Capital Promoting Institutions, and the Great Divergence",
+  "canonical_year": 2008,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:22:34.653977+00:00"
+}
