@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5510739",
+  "md_path": "streams/neuroscience/solved/2017-orexin-activation-counteracts-decreases-in-nonexercise-activity-ther-pmc-5510739.md",
+  "md_sha256": "4c87c6a7f172cb469b39d410c3b57dc013a30b614595f72dd355cc31c9566a51",
+  "source_sha256": "ae115e8721aa442cb1ffffeb7a713b1ddb70e1510e1eaa983e6817d6eacd4e69",
+  "canonical_title": "Orexin activation counteracts decreases in nonexercise activity thermogenesis (NEAT) caused by high-fat diet",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:50:44.718465+00:00"
+}
