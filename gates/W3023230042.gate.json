@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3023230042",
+  "md_path": "streams/economics/solved/2015-the-economics-of-density-evidence-from-the-berlin-wall-w3023230042.md",
+  "md_sha256": "1c245cdf128f056520163a56ee470d5118d12a216e41e246ed3596bcc11db921",
+  "source_sha256": "8f4a23e935b98d9e9abd0b6c0b2393e616d5d3ba417f479a69f92fab109730cc",
+  "canonical_title": "The Economics of Density: Evidence From the Berlin Wall",
+  "canonical_year": 2015,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:31:51.713509+00:00"
+}
