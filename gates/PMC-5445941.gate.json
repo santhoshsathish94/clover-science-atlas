@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5445941",
+  "md_path": "streams/economics/solved/2017-optimal-financial-knowledge-and-wealth-inequality-pmc-5445941.md",
+  "md_sha256": "b56319eda282af0086fb56af1c56125dcab86a5095103f0e3b03d85edc39f4e5",
+  "source_sha256": "9f6e3e4e2e204806d19de2fc72b096a26d8d1261a02a98a6c65f292a18af15f0",
+  "canonical_title": "Optimal Financial Knowledge and Wealth Inequality",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:02:45.666841+00:00"
+}
