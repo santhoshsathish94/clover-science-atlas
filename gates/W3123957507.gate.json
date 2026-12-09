@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W3123957507",
+  "md_path": "streams/economics/solved/2001-resurrecting-the-c-capm-a-cross-sectional-test-when-risk-premia-are-w3123957507.md",
+  "md_sha256": "25ffd6e363c9df7c39a24a207dca50190dd0b30fecbdcd07da85f61a323e1c32",
+  "source_sha256": "a314528a2d4ad274ee9123df1bfbce02cdd59b419dc5f7f0ae9e3ce68f968b5c",
+  "canonical_title": "Resurrecting the (C)CAPM: A Cross\u2010Sectional Test When Risk Premia Are Time\u2010Varying",
+  "canonical_year": 2001,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:11:03.566668+00:00"
+}
