@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "ARXIV-1301.2812",
   "md_path": "streams/materials/solved/2013-vapour-phase-growth-and-grain-boundary-structure-of-molybdenum-disul-arxiv-1301.2812.md",
-  "md_sha256": "cceac2c922f1c8b9930e3983e036f012c6040c15c4037f389c9b35994cee0a90",
+  "md_sha256": "f72995047c76970b748ef265324608f01113f6b36a01587516c57a6fcc3a16aa",
   "source_sha256": "c4e79728061cef9e1b0ce12cd2dd3dfce20b1142169fbc0b4a5c2b2e778f1516",
   "canonical_title": "Vapour phase growth and grain boundary structure of molybdenum disulphide atomic layers",
   "canonical_year": 2013,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 4,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:54:12.278462+00:00"
+  "verified_at": "2026-12-09T05:22:16.201961+00:00"
 }

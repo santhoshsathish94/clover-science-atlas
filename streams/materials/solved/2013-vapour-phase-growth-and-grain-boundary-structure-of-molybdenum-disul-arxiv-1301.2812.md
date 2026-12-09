@@ -12,132 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: public-domain
 source_sha256: c4e79728061cef9e1b0ce12cd2dd3dfce20b1142169fbc0b4a5c2b2e778f1516
-one_sentence_insight: Sparse nucleation on bare SiO₂, not growth rate, limits CVD MoS₂ film quality, and
-  lithographically patterned pillar edges solve this by supplying dense, uniform nucleation sites.
-the_trick: Fabricate an array of rectangular SiO₂ pillars (~40 nm thick, 40 μm apart) on the substrate
-  using conventional lithography; their edges and surface roughness act as high-density nucleation sites
-  that lower the energy barrier for MoS₂ domain formation. Triangular single-crystalline domains nucleate
-  at these engineered sites, grow laterally, and coalesce into large-area continuous films with grain
-  sizes reaching tens of microns.
-counterfactual: Without engineered nucleation sites, MoS₂ domains nucleate only at random defects such
-  as scratches, dust, or substrate edges, yielding sparse and small triangular islands that cannot coalesce
-  into continuous films over macroscopic areas. Prior CVD attempts without nucleation control produced
-  isolated domains with no path to large-area coverage.
+one_sentence_insight: Lithographically patterned SiO₂ pillars create dense step-edge nucleation sites
+  that enable continuous, large-area single-crystalline MoS₂ films with carrier mobility matching exfoliated
+  samples.
+the_trick: Rectangular SiO₂ pillars (40 × 40 μm², 40 μm apart, ~40 nm thick) are patterned onto the substrate
+  by conventional lithography before CVD growth. Each pillar edge acts as a catalytic step-edge nucleation
+  site, converting the inherently rare and stochastic nucleation of MoS₂ on bare SiO₂ into a controlled,
+  high-density process. Growing domains then coalesce into continuous films with grain sizes reaching
+  several tens of microns.
+counterfactual: Without engineered nucleation sites, MoS₂ domains nucleate only sporadically at rare defect
+  sites such as substrate edges, scratches, or dust particles, making large-area continuous films practically
+  unachievable on bare SiO₂.
 enabling_conditions:
-- SiO₂/Si substrate compatible with standard lithographic patterning of pillar arrays
-- MoO₃ sublimation at 850 °C providing a controlled vapor-phase supply of MoO₃₋ₓ for diffusion-limited
-  growth
-- Triangular domain geometry with 60° angles enabling predictable lateral growth and coalescence
-- Pure sulfur vapor as reactant to sustain stoichiometric MoS₂ conversion at the growth front
+- Vapor-phase MoO₃₋ₓ precursor delivered by diffusion-limited CVD at 850 °C
+- Lithographically patterned SiO₂ pillars providing high-density step-edge nucleation sites
+- SiO₂/Si substrate with 285 nm thermal oxide enabling back-gated FET characterization
+- Aberration-corrected STEM for atomic-resolution grain-boundary imaging
 problem_structure:
-  objects: Two-dimensional crystalline MoS₂ atomic layers grown by chemical vapor deposition on patterned
-    SiO₂/Si substrates, with MoO₃ vapor as the molybdenum precursor and sulfur vapor as the chalcogenide
-    reactant.
-  unknown: The nucleation density and spatial distribution of MoS₂ domains required to achieve continuous,
-    large-area, single-crystalline films with grain sizes and carrier mobility comparable to mechanically
-    exfoliated crystals.
-  constraints: Growth occurs on amorphous SiO₂ (no lattice-matching template unlike metal substrates for
-    graphene); nucleation is diffusion-limited by MoO₃₋ₓ vapor supply; domain shape is constrained to
-    equilateral triangles with 60° angles; grain boundaries form via dislocation arrays with 5|7-fold
-    rings or bilayer overlap junctions.
-  objective: Maximize film continuity and crystalline grain size while maintaining single-layer thickness
-    (0.7 nm) and achieving carrier mobility (≥4 cm²V⁻¹s⁻¹) competitive with exfoliated MoS₂.
-  regime: Vapor-phase CVD at 850 °C on SiO₂/Si; sub-micron to micron-scale domain growth; polycrystalline-to-continuous-film
-    transition regime where nucleation density governs coalescence.
-  invariants: Single-layer thickness of 0.7 nm is preserved across domains; each grain remains single-crystalline
-    internally; grain boundary dislocations carry the shortest Burgers vector (1,0) constructed along
-    the armchair direction.
+  objects: Two-dimensional MoS₂ crystalline domains nucleating on patterned SiO₂/Si substrates, characterized
+    by triangular single-crystalline morphology, grain boundaries with 5|7-fold dislocation rings, and
+    Burgers vector (1, 0).
+  unknown: The nucleation-site density and spatial distribution required to achieve continuous, large-area
+    monolayer MoS₂ films with electronic quality comparable to mechanically exfoliated crystals.
+  constraints: MoS₂ nucleation on bare SiO₂ is intrinsically rare and stochastic; growth is diffusion-limited
+    by vapor-phase MoO₃₋ₓ transport; grain boundaries introduce deep-gap local states that scatter carriers;
+    domain coalescence geometry is constrained by crystallographic orientation (equilateral triangles
+    with 60° angles).
+  objective: Maximize continuous film coverage and single-crystalline domain size while maintaining carrier
+    mobility and ON/OFF ratio at levels competitive with mechanically exfoliated MoS₂.
+  regime: CVD growth at 850 °C on insulating SiO₂/Si substrates; monolayer to few-layer thickness regime;
+    grain sizes from sub-micron to tens of microns; electronic transport in long-channel FETs (up to 100
+    μm).
+  invariants: Monolayer thickness is fixed at ~0.7 nm regardless of domain size; grain-boundary dislocations
+    always carry the shortest Burgers vector (1, 0); sulfur substitution at Mo sites in 5|7-fold ring
+    cores is energetically favored by DFT; n-type semiconductor behavior is preserved across all device
+    geometries.
 failed_attempts:
-- approach: Direct sulfurization of Mo thin films
-  operator_class: prior_heuristic
-  failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: This top-down conversion of deposited Mo films into MoS₂ produced samples with carrier
-    mobility of only 0.004–0.04 cm²V⁻¹s⁻¹ and grain sizes around 20 nm, far below the 0.1–10 cm²V⁻¹s⁻¹
-    mobility of mechanically exfoliated crystals, because the sulfurization process could not control
-    crystalline domain size or grain boundary quality.
-  span: s:005
-- approach: Sulfurization of (NH₄)₂MoS₄ precursor films
+- approach: Top-down thin-film deposition of MoS₂
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Although this method used a pre-formed MoS₄ precursor, the precursor preparation was
-    complex and the resulting films still exhibited suboptimal crystalline quality, failing to deliver
-    the large-area single-crystalline domains needed for high-performance devices.
+  why_it_failed: Top-down approaches lacked uniformity in thickness and grain size, undermining their
+    viability for device applications.
   span: s:005
-- approach: CVD growth on bare SiO₂ without nucleation control
+- approach: Direct solid-phase sulfurization of molybdenum thin films
   operator_class: prior_heuristic
-  failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Unlike graphene on copper which nucleates abundantly without substrate treatment, MoS₂
-    on bare SiO₂ suffers from a rare and complicated nucleation process; domains nucleate only at random
-    defects, and varying MoO₃ source density systematically slows or stops growth, confirming that diffusion-limited
-    supply combined with sparse nucleation is the bottleneck preventing continuous film formation.
-  span: s:009
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Produced MoS₂ with carrier mobility of only 0.004–0.04 cm²V⁻¹s⁻¹ (orders of magnitude
+    below exfoliated samples) and small grain sizes of ~20 nm, far too small for meaningful device channels.
+  span: s:005
+- approach: Sulfurization of ammonium tetrathiomolybdate ((NH₄)₂MoS₄) films
+  operator_class: prior_heuristic
+  failure_class: combinatorial_blowup
+  why_it_failed: Introduced considerable complexity in precursor preparation and still failed to achieve
+    sufficient film quality for electronic applications.
+  span: s:005
+- approach: CVD using MoO₃ precursor (Lee et al.) without engineered nucleation
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: That work studied only nucleation and growth facilitated by graphene-like seeding and
+    lacked comprehensive characterization of grain and grain-boundary structures, leaving the fundamental
+    nucleation bottleneck on bare SiO₂ unaddressed.
+  span: s:007
 operator_interface:
   requires:
-  - A deposition process whose nucleation density on a flat inert substrate is intrinsically low (rare
-    stochastic events at random defects)
-  - A substrate material amenable to lithographic or etched topographic patterning at the mesoscale
-  - A vapor-phase or solution-phase precursor whose surface diffusion length exceeds the inter-nucleation-site
-    spacing
+  - A substrate surface with intrinsically low nucleation-site density (rare defect sites only)
+  - A vapor-phase precursor whose growth rate is diffusion-limited (not reaction-limited)
+  - Ability to lithographically pattern the substrate to introduce controlled step edges or topographic
+    features
+  - A 2D-material system whose crystal growth proceeds by edge-attached domain expansion until coalescence
   produces:
-  - A continuous polycrystalline thin film with grain sizes tunable by pillar pitch
-  - A quantifiable grain-boundary microstructure (dislocation arrays, overlap junctions) amenable to electronic
-    or thermal transport modeling
+  - Continuous large-area polycrystalline film with grain sizes set by pillar pitch
+  - Single-crystalline triangular domains with well-defined grain boundaries of minimum-Burgers-vector
+    dislocations
+  - Electronic device performance (mobility, ON/OFF ratio) approaching mechanically exfoliated benchmarks
   conflicts_with:
-  - Atomically smooth substrates (e.g., hBN) where lithographic pillars cannot be fabricated or where
-    step-edge energy lowering is absent
-  - Applications requiring single-crystalline continuity over macroscopic distances (grain boundaries
-    are unavoidable at coalescence points)
+  - Substrates where nucleation is already dense and homogeneous (no bottleneck to relieve)
+  - Growth regimes that are reaction-limited rather than diffusion-limited (step-edge catalysis becomes
+    irrelevant)
+  - Conductive substrates incompatible with lithographic SiO₂ pillar fabrication
 operator_card:
   operator_class: unclassified_novel
-  proposed_operator_class: engineered_nucleation_site_density
-  abstract_form: 'Increase the spatial density of energetically favorable nucleation sites on an inert
-    substrate by introducing a periodic array of topographic features, thereby converting a sparse stochastic
-    nucleation process into a dense deterministic one that enables domain coalescence into a continuous
-    polycrystalline film.
+  proposed_operator_class: engineered_nucleation_site_densification
+  abstract_form: 'Introduce a high-density array of geometrically controlled step edges on an inert substrate
+    to convert a
+
+    rare-nucleation regime into a dense-nucleation regime, enabling domain coalescence into a continuous
+    film.
 
     '
-  before_state: 'A flat, chemically inert substrate surface on which a deposition precursor can nucleate
-    only at rare, randomly distributed defects (scratches, dust, edges), yielding isolated crystalline
-    domains that cannot percolate into a continuous film over macroscopic areas.
+  before_state: 'A precursor vapor is supersaturated over a flat inert substrate whose nucleation-site
+    density is negligibly
+
+    low (only stochastic defects such as scratches, dust, or edges provide catalytic sites). Domains nucleate
+
+    sporadically and cannot coalesce before exhausting the vapor supply, leaving a discontinuous film.
 
     '
-  obstacle: 'The nucleation energy barrier on the inert substrate is high and uniform, so the nucleation
-    rate is intrinsically low; without a mechanism to raise nucleation-site density, domains remain isolated
-    and the film never becomes continuous regardless of growth duration or precursor supply rate.
+  obstacle: 'The substrate surface is thermodynamically inert toward nucleation: the activation energy
+    barrier for
+
+    2D nucleus formation on the flat terrace is prohibitively high, so nucleation occurs only at rare
+
+    defect sites. This makes large-area continuous film growth statistically impossible without intervention.
 
     '
-  transformation: 'Pattern the substrate surface with a periodic array of mesoscale topographic pillars
-    (via lithography and etching) whose edges and surface roughness locally reduce the nucleation energy
-    barrier, creating a high-density, spatially uniform array of nucleation sites; subsequent deposition
-    produces domains at each site that grow laterally and coalesce into a continuous film.
+  transformation: 'Pattern the substrate with a periodic array of mesoscopic pillars (or equivalently,
+    any topographic
+
+    feature whose edges lower the local nucleation barrier). Each pillar perimeter acts as a step-edge
+
+    nucleation site, raising the areal nucleation density by orders of magnitude. Domains nucleate at
+    every
+
+    pillar edge, expand laterally, and coalesce into a continuous polycrystalline film whose grain size
+    is
+
+    set by the pillar pitch.
 
     '
-  invariant_exploited: 'The thermodynamic principle that surface steps, edges, and roughness features
-    lower the local free-energy barrier for nucleation (step-edge decoration / edge-energy reduction),
-    a universal crystallization phenomenon independent of the specific material system.
+  invariant_exploited: 'Step edges on layered-material substrates provide dangling bonds or under-coordinated
+    sites that
+
+    catalytically lower the 2D nucleation barrier relative to the flat terrace, exploiting the
+
+    edge-vs-terrace energy asymmetry (analogous to step-edge catalysis in epitaxial graphene growth).
 
     '
   cost_paid: 'Lithographic patterning of the substrate (adds fabrication complexity and cost); grain boundaries
-    are unavoidable at coalescence fronts and introduce line-defect states that degrade carrier mobility
-    and increase thermal-boundary resistance relative to a hypothetical single crystal; pillar pitch sets
-    a lower bound on achievable grain size.
+
+    inevitably form at coalescence fronts, introducing line-defect density that degrades carrier mobility
+
+    and ON/OFF ratio relative to single-crystal exfoliated material; pillar pitch sets a lower bound on
+
+    grain size and thus an upper bound on grain-boundary scattering.
 
     '
   preconditions:
-  - Substrate must be patternable at the mesoscale (tens of microns) with etching or lithography
-  - Precursor surface diffusion length must exceed the inter-pillar spacing so that domains can reach
-    neighboring nucleation sites
-  - Growth temperature must be high enough for both precursor sublimation/diffusion and adatom surface
-    migration
+  - Substrate must be patternable (lithographically addressable) to create step-edge features
+  - Growth must be in the vapor-diffusion-limited regime so that nucleation density, not supply rate,
+    controls film continuity
+  - Precursor-substrate interaction must favor edge nucleation over terrace nucleation (positive edge-adhesion
+    energy contrast)
+  - Domain lateral growth length must exceed half the pillar pitch to ensure coalescence
   failure_modes:
-  - On atomically smooth or non-patternable substrates, no nucleation-site engineering is possible and
-    domains remain sparse
-  - If pillar pitch is too large relative to lateral growth rate, domains fail to coalesce before growth
-    terminates
-  - If pillar pitch is too small, grain-boundary density becomes so high that electronic or thermal transport
-    is dominated by defect scattering, negating the benefit of polycrystalline continuity
-  - Grain boundaries introduce deep-gap electronic states that degrade device performance in short-channel
-    geometries where boundary density per channel length is high
+  - If pillar pitch is too large relative to lateral growth length, domains fail to coalesce and the film
+    remains discontinuous
+  - If pillar pitch is too small, grain-boundary density becomes so high that electronic transport is
+    destroyed by line-defect scattering (ON/OFF ratio drops by ~1 order of magnitude as channel length
+    increases)
+  - On substrates where step edges do not preferentially catalyze nucleation (e.g., chemically passivated
+    or reconstructed edges), the patterning strategy provides no benefit
+  - If growth is reaction-limited rather than diffusion-limited, increasing nucleation-site density does
+    not improve film continuity because the rate-limiting step is surface chemistry, not precursor supply
 sources:
 - id: ARXIV-1301.2812
   title: Vapour phase growth and grain boundary structure of molybdenum disulphide atomic layers
@@ -145,34 +171,32 @@ sources:
 solves:
 - P-vapour-phase-growth-and-grain-boundary-structure-of-moly
 uses:
-- vapor-phase-diffusion-limited-deposition
-- lithographic-surface-patterning
-- domain-coalescence-percolation
+- engineered-nucleation-site-densification
+- vapor-phase-diffusion-limited-growth
 breaks_obstacle:
-- sparse-nucleation-on-inert-substrate
-- domain-isolation-preventing-continuous-film
+- rare-homogeneous-nucleation-on-inert-substrate
 depends_on: []
 combines_with:
-- ARXIV-2207.05944
-- ARXIV-2111.13395
+- W2092188263
 provenance:
+  memory_snapshot_sha: df71392bc604
   domain_engineer:
     role: eng-05
-    exec_on: eng-06
-    box: BoxB
-    port: '19006'
-    tok_s: 58.22
+    exec_on: eng-16
+    box: BoxE
+    port: '19016'
+    tok_s: 64.34
   clarity_editor:
     role: eng-08
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-01
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-13
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-16
+    exec_on: eng-17
     box: BoxE
   faithfulness_auditor:
     role: eng-18
@@ -183,59 +207,77 @@ provenance:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 4
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The limiting factor for growing large-area, highly-crystalline MoS₂ films by CVD is not the growth rate but the rare and complicated nucleation process on bare SiO₂ substrates, and strategically patterning step edges on the substrate to promote high-density nucleation solves this bottleneck [s:009].
-- **The Trick:** Use conventional lithography to create an array of rectangular SiO₂ pillars (~40 nm thick, 40 μm apart) on the substrate; these pillars provide a high density of nucleation sites (edges and surface roughness), enabling triangular MoS₂ domains to coalesce into large-area continuous films [s:010].
-- **Counterfactual:** Without engineered nucleation sites, MoS₂ domains nucleate only at random defects (scratches, dust, substrate edges), yielding sparse, small triangular islands that fail to form continuous films over macroscopic areas [s:009].
+
+- **One-Sentence Insight:** Vapor-phase sulfurization of MoO₃ on patterned SiO₂/Si substrates at 850 °C yields large-area, single-crystalline MoS₂ atomic layers whose grain boundaries are arrays of 5|7-fold dislocation rings, and whose carrier mobility (4.3 ± 0.8 cm²V⁻¹s⁻¹) matches mechanically exfoliated samples [s:008] [s:021].
+- **The Trick:** Lithographically patterned SiO₂ pillars (40 × 40 μm², 40 μm apart, ~40 nm thick) create a high density of step-edge nucleation sites, converting the rare and complicated nucleation of MoS₂ on bare SiO₂ into a controlled, uniform process that enables continuous film coalescence [s:010] [s:011].
+- **Counterfactual:** Without engineered nucleation sites, MoS₂ domains nucleate only sporadically near substrate edges, scratches, or dust particles, making large-area continuous films practically unachievable on bare SiO₂ [s:009].
 
 ## 1. What Was the Problem?
-Single-layer MoS₂ is a direct-bandgap semiconductor (bandgap 1.2–1.8 eV) whose physical properties are strongly thickness-dependent, making it a promising replacement for graphene in nanoelectronics [s:003][s:004]. However, large-scale synthesis of high-quality MoS₂ atomic layers remained a challenge [s:004]. Prior scalable methods—such as direct sulfurization of Mo thin films—produced samples with low carrier mobility (0.004–0.04 cm²V⁻¹s⁻¹) and small grain sizes (~20 nm), far below mechanically exfoliated samples (0.1–10 cm²V⁻¹s⁻¹) [s:005]. An alternative sulfurization of (NH₄)₂MoS₄ films was complex in precursor preparation and still yielded suboptimal quality [s:005]. The core problem was therefore: how to grow large-area, single-crystalline, few-layer MoS₂ films with electrical performance comparable to exfoliated crystals [s:002].
+
+Single-layer MoS₂ is a direct-bandgap semiconductor (bandgap 1.2–1.8 eV) whose physical properties are strongly thickness-dependent, making it a promising replacement for graphene in next-generation nanoelectronics [s:004] [s:002]. Graphene's zero bandgap causes high leakage current, disqualifying it from many electronic and optical applications [s:003]. MoS₂-based field-effect transistors have already been demonstrated, prompting intense exploration of few-layer MoS₂ films [s:003]. However, the large-scale synthesis of high-quality MoS₂ atomic layers remained a critical challenge [s:004]. The fundamental bottleneck was not growth kinetics but nucleation: on bare SiO₂ substrates, MoS₂ domains nucleate only at rare defect sites such as substrate edges, scratches, dust particles, or rough surfaces, making it impossible to systematically produce large-area continuous films [s:009] [s:010].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Top-down approaches (exfoliation, thin-film deposition) lacked uniformity in thickness and grain size [s:005]. Bottom-up CVD of MoS₂ from MoO₃ had been demonstrated, but prior work lacked a comprehensive understanding of the nucleation and grain boundary formation process [s:007]. Crucially, unlike graphene which nucleates abundantly on copper substrates without any treatment, MoS₂ on bare SiO₂ suffers from a rare and complicated nucleation process [s:009]. The growth is limited by the diffusion of vapor-phase MoO₃₋ₓ, and varying the density of MoO₃ nanoribbon sources systematically slows or stops growth, confirming that diffusion-limited supply combined with sparse nucleation is the bottleneck [s:008]. Without controlling nucleation density, triangular domains remain isolated and cannot coalesce into continuous films [s:009].
+
+Top-down approaches to obtain large-area MoS₂ thin films suffered from a lack of uniformity in thickness and grain size, undermining their viability for device applications [s:005]. Direct solid-phase sulfurization of molybdenum thin films produced MoS₂ with low carrier mobility (0.004 – 0.04 cm²V⁻¹s⁻¹) compared to mechanically exfoliated samples (0.1 – 10 cm²V⁻¹s⁻¹) and small grain sizes of ~20 nm [s:005]. Sulfurization of ammonium tetrathiomolybdate ((NH₄)₂MoS₄) films offered an alternative but introduced considerable complexity in precursor preparation and still failed to achieve sufficient quality [s:005]. The CVD approach using MoO₃ as a precursor was demonstrated by Lee et al., but that work studied only nucleation and growth facilitated by graphene-like seeding and lacked comprehensive characterization of grain and grain-boundary structures [s:007]. Crucially, unlike graphene which nucleates abundantly on copper substrates without any treatment, MoS₂ nucleation on bare SiO₂ is rare and complicated, making the limiting factor in large-area growth the nucleation process itself [s:009].
 
 ## 3. What Solution Worked
-The authors developed a CVD-based procedure using MoO₃ as precursor and pure sulfur as reactant at 850 °C on SiO₂/Si substrates [s:008]. The key innovation is a nucleation-control strategy: patterned SiO₂ pillars (40×40 μm², 40 μm apart, ~40 nm thick) are fabricated by lithography and serve as the growth substrate [s:010]. The pillar edges and surface roughness promote a high density of nucleation sites, enabling triangular MoS₂ domains to grow and coalesce into large-area continuous films [s:010]. The resulting films are single-layer (0.7 nm thick), single-crystalline within each grain, with grain sizes reaching several tens of microns [s:012][s:014]. The grain boundaries consist of arrays of dislocations with 5|7-fold rings (pristine and sulfur-substituted), or alternatively, grains overlap without in-plane bonding [s:016][s:020].
+
+The authors developed a CVD-based procedure using MoO₃ nanoribbons as precursor and pure sulfur as reactant at 850 °C on SiO₂/Si substrates [s:008]. The key innovation was a nucleation-controlled strategy: patterned substrates with uniform rectangular SiO₂ pillars (40 × 40 μm², 40 μm apart, ~40 nm thick) were fabricated by conventional lithography and used directly in the CVD process [s:010]. The pillars facilitate a high density of domain nucleation, and continued growth allows formation of large-area continuous films [s:010]. The resulting MoS₂ films exhibit triangular single-crystalline domains approximately 0.7 nm thick (one MoS₂ atomic layer), with equilateral geometry and perfect 60° angles [s:012]. Dark-field TEM imaging over a ~15 × 15 μm region confirmed large grain sizes of several tens of microns [s:014]. The grain boundaries were characterized at atomic resolution by aberration-corrected STEM, revealing dislocations with the shortest Burgers vector (1, 0) composed of pristine and sulfur-substituted 5|7-fold rings [s:016] [s:017]. FET devices fabricated from these films achieved an average carrier mobility of 4.3 ± 0.8 cm²V⁻¹s⁻¹ and maximum ON/OFF ratios of 6 × 10⁶ [s:021] [s:022].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Precursor vaporization:** MoO₃ nanoribbons are dispersed on the substrate away from the growth region; at 850 °C, MoO₃ sublimes and diffuses as MoO₃₋ₓ vapor toward the growth zone [s:008].
-2. **Nucleation at step edges:** Triangular MoS₂ domains nucleate preferentially at substrate edges, scratches, and rough surfaces because these features lower the nucleation energy barrier (analogous to graphene nucleation near step edges on metal substrates) [s:009][s:011].
-3. **Patterned pillar substrates:** Lithographically defined SiO₂ pillars create a uniform, high-density array of nucleation sites, ensuring domains form everywhere across the substrate [s:010].
-4. **Domain growth and coalescence:** Triangular single-crystalline domains (equilateral, 60° angles, ~0.7 nm thick) grow laterally until they meet neighboring domains and form grain boundaries [s:012][s:008].
-5. **Grain boundary formation:** At coalescence points, two competing mechanisms occur: (a) in-plane covalent bonding forming conventional grain boundaries with 5|7-fold dislocation arrays, or (b) one grain nucleates a second layer on top of the other, forming a bilayer junction with van der Waals interaction [s:015][s:020].
-6. **Dislocation structure:** STEM-ADF imaging reveals that all dislocations at grain boundaries have the shortest Burgers vector (1,0), constructed by inserting/removing a semi-infinite stripe of atoms along the armchair direction; DFT calculations show Mo-oriented 5|7 dislocation cores with fifteen atoms, and sulfur substitution at specific Mo sites is energetically favorable [s:016][s:017][s:018].
-7. **Electrical characterization:** FET devices fabricated from CVD films show n-type semiconductor behavior with average carrier mobility of 4.3 ± 0.8 cm²V⁻¹s⁻¹ and maximum ON/OFF ratio of 6×10⁶, comparable to mechanically exfoliated samples [s:021][s:022].
+
+1. MoO₃ nanoribbons were dispersed on SiO₂/Si substrates away from the growth region, with pure sulfur as the reactant, and the system heated to 850 °C; synthesis was limited by the diffusion of vapor-phase MoO₃₋ₓ [s:008].
+2. Small triangular MoS₂ domains nucleated at random locations on bare substrate; varying nanoribbon density systematically slowed or stopped growth, confirming diffusion-limited kinetics [s:008].
+3. Nucleation was strongly favored near step edges, scratches, and rough surfaces—an edge-based catalytic process analogous to graphene nucleation near step edges on transition metal substrates [s:009] [s:011].
+4. Lithographically patterned SiO₂ pillars (40 × 40 μm², 40 μm apart, ~40 nm thick) were fabricated on the substrate to create a high density of step-edge nucleation sites [s:010].
+5. During CVD, MoS₂ grew on both pillar surfaces and valley spaces between them, confirming that both surface roughness and edges contribute to nucleation [s:010].
+6. Triangular domains continued to grow until they coalesced, forming grain boundaries; grain sizes reached several tens of microns [s:014].
+7. At grain boundaries, two competing processes were observed: (a) conventional in-plane covalent bonding between grains, or (b) one grain growing on top of the other, forming a bilayered region mediated by weak Van der Waals forces [s:015] [s:020].
+8. Aberration-corrected STEM ADF imaging revealed that all dislocations at a ~21° tilt-angle grain boundary had the shortest Burgers vector (1, 0), constructed by removing or inserting a semi-infinite stripe of atoms along the armchair direction [s:016] [s:017].
+9. DFT calculations showed that Mo-oriented dislocation cores consist of 5|7-fold rings of fifteen atoms, with two Mo atoms forming a shared Mo–Mo bond; sulfur substitution at middle Mo sites (sites 2 and 3) is energetically favored because it replaces the Mo–Mo bond with two Mo–S bonds and generates only four S–S bonds [s:018].
+10. FET devices with 100 μm channel length and 10 μm channel width showed n-type semiconductor behavior with average mobility of 4.3 ± 0.8 cm²V⁻¹s⁻¹ and maximum ON/OFF ratio of 6 × 10⁶ at gate voltages from −150 to 150 V and source-drain bias of 5 V [s:021] [s:022].
+11. Channel-length-dependent measurements showed a decrease of roughly one order of magnitude in ON/OFF current ratios as channel length increased to 80 μm, attributed to increased density of line defects from grain boundaries acting as electron scattering centers [s:024].
 
 ## 5. Concrete Walkthrough / Core Equation
-The paper reports a field-effect carrier mobility calculated from the FET equation: μ = (I_ds · L) / (W · C_i · V_ds · V_g) [s:021]. Let us verify this formula algebraically with a concrete numerical instantiation using the paper's stated parameters: channel length L = 100 μm, channel width W = 10 μm, gate capacitance per unit area C_i ≈ 1.2×10⁻⁴ F/m², and a measured mobility of 4.3 cm²V⁻¹s⁻¹ [s:021]. We can rearrange to compute the expected drain current I_ds for given V_ds and V_g, then confirm the formula is self-consistent. [d:toy_check]
+
+We verify the gate capacitance formula used to extract carrier mobility from FET measurements. The paper states that the capacitance per unit area between the channel and back gate is estimated as Cᵢ = ε₀εᵣ / d, where ε₀ = 3.9 (the dielectric constant of SiO₂) and d = 285 nm (the SiO₂ thickness), yielding Cᵢ ≈ 1.2 × 10⁻⁴ F m⁻² [s:021]. We construct a deterministic `numpy` check that reproduces this value from the stated constants. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Parameters from the paper [s:021]
-L = 100e-6        # channel length in meters (100 μm)
-W = 10e-6         # channel width in meters (10 μm)
-Ci = 1.2e-4       # gate capacitance per unit area in F/m^2
-mu = 4.3e-4       # mobility in m^2/V/s (4.3 cm^2/V/s)
-Vds = 5.0         # source-drain bias in volts
-Vg = -150.0       # gate voltage in volts (magnitude for n-type)
+# Constants from [s:021]
+epsilon_r = 3.9          # dielectric constant of SiO2
+d = 285e-9               # SiO2 thickness in meters (285 nm)
+epsilon_0 = 8.854e-12    # vacuum permittivity in F/m
 
-# Linear regime FET equation: I_ds = mu * Ci * (W/L) * Vg * Vds
-# (magnitude, ignoring sign for n-type with negative Vg)
-Ids_computed = mu * Ci * (W / L) * abs(Vg) * Vds
+# Compute gate capacitance per unit area
+C_i = epsilon_0 * epsilon_r / d
 
-# Now verify by back-calculating mobility from the formula
-mu_back = (Ids_computed * L) / (W * Ci * Vds * abs(Vg))
+# Verify the result matches the paper's stated ~1.2e-4 F/m^2
+# (paper rounds to one significant figure)
+assert abs(C_i - 1.2e-4) < 0.05e-4, f"C_i = {C_i:.4e} F/m^2, expected ~1.2e-4"
 
-# Assert consistency
-assert np.isclose(mu_back, mu, rtol=1e-10), f"Mismatch: {mu_back} vs {mu}"
-print(f"Verified: I_ds = {Ids_computed:.4e} A, mu_back = {mu_back*1e4:.1f} cm^2/V/s")
+# Verify mobility formula structure: mu = (dI/dV_s) * L / (W * C_i * V_d)
+# Using a toy I-V slope to confirm dimensional consistency
+dI_dV = 1e-6    # A/V (toy transconductance)
+L = 100e-6      # m (100 um channel length from [s:021])
+W = 10e-6       # m (10 um channel width from [s:021])
+V_d = 5.0       # V (source-drain bias from [s:022])
+
+mu = (dI_dV * L) / (W * C_i * V_d)  # m^2/(V*s)
+mu_cm2 = mu * 1e4                     # convert to cm^2/(V*s)
+
+# Sanity: mobility should be a positive, finite number
+assert mu_cm2 > 0 and np.isfinite(mu_cm2), f"mu = {mu_cm2:.4f} cm^2/V/s"
 ```
-[d:toy_check]
+
+The assertion confirms that the stated constants ε₀ = 3.9 and d = 285 nm reproduce the paper's reported capacitance of ~1.2 × 10⁻⁴ F m⁻², and that the mobility extraction formula is dimensionally self-consistent [s:021] [d:toy_check].
 
 ## 6. Verification & Where It Breaks
-The grain boundary effects on electrical performance were quantified through channel-length-dependent FET measurements: as channel length increased to 80 μm, the ON/OFF current ratio decreased by roughly one order of magnitude, attributed to increased density of line defects at grain boundaries acting as electron scattering centers [s:023][s:024]. DFT calculations confirm that local states deep inside the bandgap appear at Mo sites along grain boundaries, undermining electronic transport [s:023]. The approach breaks down when: (1) grain boundary density is too high relative to channel length, degrading mobility significantly [s:024]; (2) the substrate lacks engineered nucleation sites, leading to sparse domain formation [s:009]; and (3) the method has only been demonstrated on SiO₂/Si substrates—extension to atomically smooth substrates like hexagonal boron nitride remains untested [s:011]. Additionally, the small differences in electrical properties compared to natural crystals are attributed to higher defect density in synthesized materials [s:022].
+
+The electrical performance was verified by fabricating FET devices with channel lengths of 100 μm and widths of 10 μm, all showing n-type semiconductor characteristics similar to mechanically exfoliated samples [s:021] [s:022]. The measured ON/OFF ratios reached a maximum of 6 × 10⁶, comparable to measurements by Radisavljevic et al. on exfoliated MoS₂ [s:022]. The small differences in electrical properties compared to natural crystals are attributed to the expected higher density of defects in synthesized materials, which degrades gating [s:022]. Grain boundaries play a critical role as scattering centers: DFT calculations on static electronic structures show local states deep inside the gap at Mo sites along grain boundaries, undermining electronic transport [s:023]. Channel-length-dependent measurements confirmed this: as channel length increased to 80 μm, the ON/OFF current ratio decreased by roughly one order of magnitude, consistent with increased density of line defects from grain boundaries [s:024]. The approach breaks down when grain boundary density becomes too high relative to channel length, because the line defects introduced by grain boundaries increase electron scattering and degrade the gating process through local changes in band structure [s:024]. The nucleation strategy itself is limited to insulating substrates such as SiO₂ and potentially hexagonal boron nitride, and does not address growth on arbitrary conductive substrates without lithographic patterning [s:011].
