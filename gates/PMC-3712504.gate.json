@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3712504",
+  "md_path": "streams/neuroscience/solved/2013-paternal-stress-exposure-alters-sperm-microrna-content-and-reprogram-pmc-3712504.md",
+  "md_sha256": "ea4ce1266111d8014b36d6d800791467d003cbc6023cce720e07a998fe5ee210",
+  "source_sha256": "784c34042223e4a4ddee82dcc03d93e7fac607e535a52fb188de88ad2c39aca9",
+  "canonical_title": "Paternal Stress Exposure Alters Sperm MicroRNA Content and Reprograms Offspring HPA Stress Axis Regulation",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:12:52.321791+00:00"
+}
