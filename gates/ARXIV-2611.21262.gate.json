@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2611.21262",
+  "md_path": "streams/economics/solved/2026-strategic-repayment-and-latent-fragility-in-financial-networks-why-b-arxiv-2611.21262.md",
+  "md_sha256": "9f6f4e60615dc6670173bbb445847f9df65980feb4242fad4958446273a6d11e",
+  "source_sha256": "f714f93e7b7b47923da3a78b0156b801d954e69d27895ed139e16631a352e63e",
+  "canonical_title": "Strategic Repayment and Latent Fragility in Financial Networks: Why Banks Delay Payments They Can Make",
+  "canonical_year": 2026,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:30:49.018166+00:00"
+}

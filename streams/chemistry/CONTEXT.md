@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 00:24 UTC] `ARXIV-1806.11292` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 00:28 UTC] `ARXIV-1909.09180` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review of theoretical and computational approaches to nonequilibrium free energy transduction in molecular machine
 - [2026-12-09 00:40 UTC] `ARXIV-2008.03184` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 58, in <module>\nAssertionError: Small-k residual too large at K=1000: 0.5938749057833101'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:41 UTC] `ARXIV-1805.04762` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=spectral_or_eigen_relaxation)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:19 UTC] `ARXIV-1105.2263` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review ("We review the differences…" [s:002], "This paper describes the differences…" [s:003]). It summarises know
 - [2026-12-09 01:28 UTC] `ARXIV-2311.05886` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=dimensional_confinement)
 - [2026-12-09 01:29 UTC] `ARXIV-1201.1563` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 27, in <module>\nAssertionError: beta at long times = 1.0541, expected ~1.0'] — avoid ungrounded glosses/untagged lines!
+- [2026-12-09 01:30 UTC] `ARXIV-0705.1951` (`rejected_triage`): eng-11 rejected (SURVEY): The opening spans are entirely philosophical and literary framing: Montaigne on human variability, Descartes on methodological order, Leibni
