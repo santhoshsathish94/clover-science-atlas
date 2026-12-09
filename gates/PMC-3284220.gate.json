@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3284220",
+  "md_path": "streams/chemistry/solved/2011-mass-spectrometry-based-proteomics-using-q-exactive-a-high-performan-pmc-3284220.md",
+  "md_sha256": "158159c12401615a5a1867a388376ddc7101f1090c0f77948ad11b8320a2dd6b",
+  "source_sha256": "54af6ad8f9b5d3ccfa3beec1f69f5f45304882509beda17174860a6fbd75ed22",
+  "canonical_title": "Mass Spectrometry-based Proteomics Using Q Exactive, a High-performance Benchtop Quadrupole Orbitrap Mass Spectrometer",
+  "canonical_year": 2011,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:23:16.906645+00:00"
+}
