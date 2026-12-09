@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:04 UTC] `W2842089854` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:05 UTC] `ARXIV-2311.01453` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=orthogonalization_or_nuisance_cancellation)
 - [2026-12-09 02:06 UTC] `ARXIV-1106.1596` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a survey/review article. Span s:003 states "The purpose of this survey is to explain the context for, as well as the
 - [2026-12-09 02:08 UTC] `W2009951639` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:0.000014', 'ungrounded_number_in_claim:1.75', 'weak_lexical_grounding:13'] — avoid ungrounded glosses/untagged lines!
@@ -19,3 +18,4 @@
 - [2026-12-09 02:13 UTC] `PMC-6350423` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a pedagogical tutorial/review that restates well-known descriptive statistics (mean, median, mode, SD, CV) and standard normali
 - [2026-12-09 02:14 UTC] `W2126692863` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:15 UTC] `ARXIV-1510.04342` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
+- [2026-12-09 02:15 UTC] `W2577537660` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=change_of_representation)

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2577537660",
+  "md_path": "streams/mathematics/solved/2017-stan-a-probabilistic-programming-language-w2577537660.md",
+  "md_sha256": "6dc1914c497f9d9e466236765ad4cda2548114ab7935c00a620fb02267d4905d",
+  "source_sha256": "5f7401c836160632f18d2c2594e78a8d9c55ed6781de73bb924d53837e7e0bca",
+  "canonical_title": "Stan: A Probabilistic Programming Language",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T02:15:43.825535+00:00"
+}
