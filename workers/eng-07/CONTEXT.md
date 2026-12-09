@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling law that solved it, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:08 UTC] `PMC-6500134` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a review/synthesis ("we synthesize recent progress," "This review provides a synthetic synopsis," "we synthesize rec
 - [2026-12-09 03:08 UTC] `PMC-5062567` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents a national-scale spatial analysis (UCMR3, 2013–2015) correlating PFAS detection frequencies and concentrations with indus
 - [2026-12-09 03:11 UTC] `ARXIV-0911.3184` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:11 UTC] `W3026378761` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=unclassified_novel)
@@ -27,3 +26,4 @@ Extract multi-scale planetary/atmospheric bottleneck, physical balance/coupling 
 - [2026-12-09 03:20 UTC] `W1995091554` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=empirical_bayes_shrinkage)
 - [2026-12-09 03:22 UTC] `PMC-7181833` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=variational_or_energy_minimization)
 - [2026-12-09 03:22 UTC] `W1965571022` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=orthogonalization_or_nuisance_cancellation)
+- [2026-12-09 03:29 UTC] `PMC-12240805` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:1.4', 'untagged_explanation_paragraphs:1'] — avoid ungrounded glosses/untagged lines!
