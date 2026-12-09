@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W4253905503",
+  "md_path": "streams/mathematics/solved/2009-hypocoercivity-w4253905503.md",
+  "md_sha256": "eafa079fad095b7af3372c6754d772c3cd2c5a0a28902d5d7efa5fd453ca4a22",
+  "source_sha256": "514bb79450b9c3e801d12d8a645e94aed20e07bddc2cec8aaecff409e96b8223",
+  "canonical_title": "Hypocoercivity",
+  "canonical_year": 2009,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:47:22.025138+00:00"
+}
