@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5924922",
+  "md_path": "streams/neuroscience/solved/2018-amyloid-accumulation-in-the-human-brain-after-one-night-of-sleep-dep-pmc-5924922.md",
+  "md_sha256": "9d69d969f63f8fbbea056e463aafc0b7c3c605ed5763ae7f71db7478a664f8fd",
+  "source_sha256": "c80f83bab653d345831cba274dd9b3c69311993d83b4d155fe34f0b716654d2c",
+  "canonical_title": "\u03b2-Amyloid accumulation in the human brain after one night of sleep deprivation",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:45:52.915187+00:00"
+}
