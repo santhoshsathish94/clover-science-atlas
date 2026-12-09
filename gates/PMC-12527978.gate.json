@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-12527978",
+  "md_path": "streams/biology-genetics/solved/2025-fastp-1-0-an-ultra-fast-all-round-tool-for-fastq-data-quality-contro-pmc-12527978.md",
+  "md_sha256": "463d1ceeef216023a79e901dc5014a9b8b153a01a9abe32ba5d223de6b5c5809",
+  "source_sha256": "954d3aaff62ff0384889095902371f05aa99d46bb1e3e5ea4edcde062f7a78a8",
+  "canonical_title": "fastp 1.0: An ultra\u2010fast all\u2010round tool for FASTQ data quality control and preprocessing",
+  "canonical_year": 2025,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:06:07.738126+00:00"
+}
