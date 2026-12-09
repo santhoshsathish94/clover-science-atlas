@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4265475",
+  "md_path": "streams/biology-genetics/solved/2014-crispr-cas9-knockin-mice-for-genome-editing-and-cancer-modeling-pmc-4265475.md",
+  "md_sha256": "4a5b02345f744b686e86fe9b689d874cb2d815108d6c256ebf92adbb2ef062f2",
+  "source_sha256": "23519ec6347e3d07d1d9bed1d25c941600fe444b42b7fafc7bb666e6f5cfa561",
+  "canonical_title": "CRISPR-Cas9 Knockin Mice for Genome Editing and Cancer Modeling",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:33:53.103530+00:00"
+}
