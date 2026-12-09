@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2410.22657",
+  "md_path": "streams/engineering/solved/2026-automatic-programming-via-large-language-models-with-population-self-arxiv-2410.22657.md",
+  "md_sha256": "73bbbaf4bd143b22b56dc3ff7324b51b648113df347f3b1dfd94ba49a31a834a",
+  "source_sha256": "b47466ac70fca2a913d1eb57c913580633a33983a1e12504f54b7c6ea615844a",
+  "canonical_title": "Automatic Programming via Large Language Models With Population Self-Evolution for Dynamic Fuzzy Job Shop Scheduling Problem",
+  "canonical_year": 2026,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:44:37.788649+00:00"
+}
