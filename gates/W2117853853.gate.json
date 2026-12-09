@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W2117853853",
   "md_path": "streams/computer-science/solved/2005-the-contourlet-transform-an-efficient-directional-multiresolution-im-w2117853853.md",
-  "md_sha256": "6cbc1e050db0cab8aa053f56a3da3003621bb618a60a86276103cc50517c1f75",
+  "md_sha256": "4893974375855137209e7603b0db63e5a3bf134561189508388f4f514be95c47",
   "source_sha256": "dea0f3fb1933c0fc39da7684c3d3df44fe437f7bcc70988194bfe28b2526492e",
   "canonical_title": "The contourlet transform: an efficient directional multiresolution image representation",
   "canonical_year": 2005,
@@ -15,8 +15,8 @@
     "explanation_verified": true
   },
   "auditor_score": 5,
-  "critic_score": 5,
+  "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T06:35:01.245892+00:00"
+  "verified_at": "2026-12-09T06:56:09.949865+00:00"
 }
