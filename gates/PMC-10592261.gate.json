@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-10592261",
+  "md_path": "streams/chemistry/solved/2023-a-wireless-patch-for-the-monitoring-of-c-reactive-protein-in-sweat-pmc-10592261.md",
+  "md_sha256": "af2ebc911e354f2053271553aac27786d4037ef76d0cff276d8ac0a6d3f8d034",
+  "source_sha256": "50d74f7d6f62283508bb0b95b17fb8871f694b57e0259e847e1c647787c495aa",
+  "canonical_title": "A wireless patch for the monitoring of C-reactive protein in sweat",
+  "canonical_year": 2023,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:53:01.516702+00:00"
+}
