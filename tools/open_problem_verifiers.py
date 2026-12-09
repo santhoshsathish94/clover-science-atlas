@@ -154,6 +154,68 @@ def verify_covering_design(blocks: list[list[int]], v: int, k: int, t: int) -> t
     return True, (uncov_b == 0), float(len(clean_blocks)), w_sha, f"Valid C({v},{k},{t}) covering with {len(clean_blocks)} blocks (0 uncovered {t}-subsets)"
 
 
+
+# ==============================================================================
+# HUMANITY'S NEED BRIDGE (ARENA 1C): Exact d-Disjunct Pooled Clinical Screening
+# Minimize assay tests T for N patient samples with 100% single-round identification up to d=2 positives!
+# ==============================================================================
+def verify_disjunct_pooling(M_rows: list[list[int]], N: int, d: int = 2) -> tuple[bool, bool, float, str, str]:
+    if not isinstance(M_rows, list) or len(M_rows) < 4 or len(M_rows) > N:
+        return False, False, 9999.0, "invalid", f"Pooling matrix must have 4..{N} test rows (got {len(M_rows) if isinstance(M_rows, list) else 'bad'})"
+    T = len(M_rows)
+    for r_i, row in enumerate(M_rows):
+        if not isinstance(row, list) or len(row) != N or any(x not in (0, 1) for x in row):
+            return False, False, 9999.0, "invalid", f"Test row {r_i} is not a 0/1 list of length N={N}"
+    w_sha = _canon_sha(M_rows)
+
+    # Verifier A: NumPy vectorized column bitmasks over all (j, k) pairs vs target patient i
+    M = np.array(M_rows, dtype=np.uint8)
+    col_masks = [sum((int(M[t_i, col]) << t_i) for t_i in range(T)) for col in range(N)]
+    viols = []
+    if d == 2:
+        for a in range(N):
+            ma = col_masks[a]
+            if ma == 0:
+                viols.append(f"patient {a} is in 0 pools")
+                if len(viols) >= 5: break
+                continue
+            for b in range(N):
+                if b == a: continue
+                mb = col_masks[b]
+                for c in range(b + 1, N):
+                    if c == a: continue
+                    union_bc = mb | col_masks[c]
+                    if (ma & ~union_bc) == 0:
+                        viols.append(f"patient {a} masked by positive pair ({b},{c})")
+                        break
+                if len(viols) >= 5:
+                    break
+            if len(viols) >= 5:
+                break
+    else:
+        return False, False, float(T), w_sha, "Only d=2 supported in exact fast verifier"
+
+    if viols:
+        return False, False, float(T), w_sha, f"[min_viol={len(viols)}+] {T}x{N} pooling matrix is NOT {d}-disjunct: {'; '.join(viols[:3])}"
+
+    # Verifier B: Independent row-support set check (every col i has at least one row r where M[r,i]==1 and M[r,b]==0 and M[r,c]==0)
+    col_sets = [{r for r in range(T) if M_rows[r][col] == 1} for col in range(N)]
+    ok_b = True
+    for a in range(N):
+        sa = col_sets[a]
+        for b in range(N):
+            if b == a: continue
+            for c in range(b + 1, N):
+                if c == a: continue
+                if sa.issubset(col_sets[b] | col_sets[c]):
+                    ok_b = False
+                    break
+            if not ok_b: break
+        if not ok_b: break
+
+    savings_pct = 100.0 * (1.0 - T / float(N))
+    return True, ok_b, float(T), w_sha, f"Exact {d}-disjunct clinical pooling matrix: {T} assays screen {N} patients in 1 round ({savings_pct:.1f}% reagent reduction, 0 false masks)"
+
 # ==============================================================================
 # ARENA 2: Exact Matrix Multiplication Tensor Rank <n x m x p> over Z or Q
 # ==============================================================================

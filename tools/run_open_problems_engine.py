@@ -116,6 +116,13 @@ SEED_PROBLEMS: list[dict[str, Any]] = [
         "known_best_bound": 12.0, "target_goal_bound": 13.0, "sense": "max",
         "spec": {"kind": "bklc_gf2", "n": 36, "k": 11},
     },
+    {
+        "problem_id": "NEED-DIAG-POOL-2DISJUNCT-64", "arena": "covering_and_codes", "gate_stage": "gate2_open_world_gap",
+        "title": "HUMANITY NEED: 2-Disjunct Single-Round Clinical Pooling Matrix for N=64 Patients (Minimize Assays T < 24)",
+        "source_table": "problems/humanity_needs/NEED-01-LOW-COST-NONADAPTIVE-CLINICAL-POOLING.md (GF(8) projective=24; open <=21)", "source_sha256": SHA_DMGORDON,
+        "known_best_bound": 24.0, "target_goal_bound": 21.0, "sense": "min",
+        "spec": {"kind": "disjunct_pool", "N": 64, "d": 2},
+    },
 
     # --- ARENA 2: Small Exact Matrix Multiplication Tensor Rank Schemes (fmm.univ-lille.fr) ---
     {
@@ -407,6 +414,8 @@ def evaluate_witness(spec: dict[str, Any], witness: Any) -> tuple[bool, bool, fl
         return V.verify_bklc_gf2(witness, int(spec["n"]), int(spec["k"]))
     if kind == "covering_design":
         return V.verify_covering_design(witness, int(spec["v"]), int(spec["k"]), int(spec["t"]))
+    if kind == "disjunct_pool":
+        return V.verify_disjunct_pooling(witness, int(spec["N"]), int(spec.get("d", 2)))
     if kind == "fmm_scheme":
         return V.verify_fmm_scheme(witness, int(spec["n"]), int(spec["m"]), int(spec["p"]), bool(spec.get("require_integers", False)))
     if kind == "capset":
@@ -452,6 +461,7 @@ def build_cycle_prompt(prob: dict[str, Any], recent_attempts: list[tuple[Any, ..
     io_spec = {
         "bklc_gf2": f"`witness.json` MUST be a JSON list of `k={spec.get('k')}` rows, each a list of `n={spec.get('n')}` ints in `{{0, 1}}`, forming a FULL-RANK generator matrix G over GF(2) maximizing exact minimum Hamming weight across all 2^k - 1 nonzero codewords.",
         "covering_design": f"`witness.json` MUST be a JSON list of blocks, each a list of `k={spec.get('k')}` distinct ints in `0..{spec.get('v',0)-1}`, covering EVERY `t={spec.get('t',0)}`-subset with as FEW blocks as possible.",
+        "disjunct_pool": f"`witness.json` MUST be a `T x {spec.get('N',64)}` binary 0/1 matrix (list of T rows, each length {spec.get('N',64)}) that is EXACTLY `{spec.get('d',2)}`-disjunct (every column i has at least one row r=1 where any two other columns j,k both have 0), minimizing test count T below 24!",
         "fmm_scheme": f"`witness.json` MUST be a JSON list of R rank-1 dicts `{{\"U\": {spec.get('n')}x{spec.get('m')}, \"V\": {spec.get('m')}x{spec.get('p')}, \"W\": {spec.get('n')}x{spec.get('p')}}}` using ONLY exact Python `int`s (or `'p/q'` rational strings like `'1/2'` if rationals allowed — NEVER raw floats! If you use float ALS/gradient search, round/snap entries via `int(round(x))` or `str(Fraction(x).limit_denominator(8))` and ALWAYS write your lowest-error R={int(prob['target_goal_bound'])} tensor to `witness.json` even if >0 Brent equations remain!).",
         "capset": f"`witness.json` MUST be a JSON list of distinct points in `{{0,1,2}}^{spec.get('d')}` containing NO three distinct collinear points `x + y + z == 0 (mod 3)`, maximizing set size.",
         "sidon": f"`witness.json` MUST be a JSON list of distinct ints in `1..{spec.get('N_max')}` whose pairwise sums `a + b` (`a <= b`, INCLUDING `a + a`!) are ALL distinct, maximizing set size.",
