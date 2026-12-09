@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1312.7377",
+  "md_path": "streams/engineering/solved/2014-designing-fully-distributed-consensus-protocols-for-linear-multi-age-arxiv-1312.7377.md",
+  "md_sha256": "a0c81cd652bc5ed1b4e2ef9a6ce1edca461f8704e4bc82c6491a1b280d049691",
+  "source_sha256": "430084c05b68d38f7489ce9ec319b3052dd7d90eeae98304962a3afffca69403",
+  "canonical_title": "Designing Fully Distributed Consensus Protocols for Linear Multi-Agent Systems With Directed Graphs",
+  "canonical_year": 2014,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:50:09.653623+00:00"
+}
