@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-7787219",
+  "md_path": "streams/medicine/solved/2020-efficacy-and-safety-of-the-mrna-1273-sars-cov-2-vaccine-pmc-7787219.md",
+  "md_sha256": "72ceaf6cf70f6e7f90e6cfe6461e94cf08d14567196867ff3c75c524da3317a6",
+  "source_sha256": "2c0028125f92803db5d112bf028fc48373cdd575a763cb95268029054ac7f58e",
+  "canonical_title": "Efficacy and Safety of the mRNA-1273 SARS-CoV-2 Vaccine",
+  "canonical_year": 2020,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:50:37.877796+00:00"
+}
