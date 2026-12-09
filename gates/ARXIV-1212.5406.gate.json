@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1212.5406",
+  "md_path": "streams/engineering/solved/2013-relaying-protocols-for-wireless-energy-harvesting-and-information-pr-arxiv-1212.5406.md",
+  "md_sha256": "219ce8f0a9b0a2858198146d9bfa8064fe0ebbba01b5b505ef1d02be5e17d5d1",
+  "source_sha256": "9cb3cae1017a1aa2bdb0e05407ecbf4c39e99ad1cc3099e537729daef1a470f8",
+  "canonical_title": "Relaying Protocols for Wireless Energy Harvesting and Information Processing",
+  "canonical_year": 2013,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:15:04.955373+00:00"
+}
