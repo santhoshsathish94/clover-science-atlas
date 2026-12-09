@@ -12,126 +12,145 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: cb9045f62a8ebd0ef10ca4fff2e7d41d00e05bbbe5f06b45217573bad080105f
-one_sentence_insight: Bayesian neural networks attach probability distributions to weights, turning deterministic
-  predictors into stochastic models that formally quantify prediction uncertainty.
-the_trick: Variational inference with the ELBO replaces intractable posterior sampling with an optimization
-  problem solvable by mini-batch gradient descent, making BNN training compatible with standard deep learning
-  pipelines. The ELBO can be evaluated on a single mini-batch at each iteration, so the expensive MCMC
-  burn-in and autocorrelation overhead is entirely bypassed.
-counterfactual: Without variational inference, exact posterior sampling via MCMC requires large sample
-  sets with burn-in periods and suffers from autocorrelation between successive draws, making it computationally
-  impractical for networks with millions of parameters. Storing the final posterior sample collection
-  after training becomes prohibitively expensive at deep-learning scale.
+one_sentence_insight: Bayesian neural networks attach probability distributions to
+  weights, turning deterministic predictors into stochastic models that formally quantify
+  prediction uncertainty.
+the_trick: Variational inference with the ELBO replaces intractable posterior sampling
+  with an optimization problem solvable by mini-batch gradient descent, making BNN
+  training compatible with standard deep learning pipelines. The ELBO can be evaluated
+  on a single mini-batch at each iteration, so the expensive MCMC burn-in and autocorrelation
+  overhead is entirely bypassed.
+counterfactual: Without variational inference, exact posterior sampling via MCMC requires
+  large sample sets with burn-in periods and suffers from autocorrelation between
+  successive draws, making it computationally impractical for networks with millions
+  of parameters. Storing the final posterior sample collection after training becomes
+  prohibitively expensive at deep-learning scale.
 enabling_conditions:
-- Reparameterization trick allowing weight sampling to be expressed as a differentiable function of variational
-  parameters and independent noise
+- Reparameterization trick allowing weight sampling to be expressed as a differentiable
+  function of variational parameters and independent noise
 - ELBO decomposability over mini-batches enabling stochastic gradient estimation
-- Gaussian variational family with structured covariance (block-diagonal or low-rank plus diagonal) to
-  handle high-dimensional weight correlations
+- Gaussian variational family with structured covariance (block-diagonal or low-rank
+  plus diagonal) to handle high-dimensional weight correlations
 problem_structure:
-  objects: Neural network weights treated as random variables with probability distributions, a probabilistic
-    graphical model encoding dependencies between stochastic units, and a variational distribution parameterized
-    by learnable mean and covariance parameters.
-  unknown: The posterior distribution over network weights given observed data, approximated by optimizing
-    variational parameters that define a tractable proposal distribution.
-  constraints: Weights must follow distributions from a tractable family (e.g., Gaussian); covariance
-    structure must be approximated (block-diagonal or low-rank) to remain feasible at scale; predictions
-    must average over sampled models to yield calibrated uncertainty.
-  objective: Maximize the ELBO, which is a lower bound on the log marginal likelihood of the data, thereby
-    jointly fitting predictive accuracy and posterior approximation quality.
-  regime: High-dimensional parameter regime typical of deep networks with millions of weights, where exact
-    inference is intractable and only stochastic, mini-batch-compatible approximations are viable.
-  invariants: The ELBO remains a valid lower bound on log-likelihood regardless of the number of mini-batch
-    samples used; the average prediction across sampled models preserves the class-probability interpretation
-    of the output layer.
+  objects: Neural network weights treated as random variables with probability distributions,
+    a probabilistic graphical model encoding dependencies between stochastic units,
+    and a variational distribution parameterized by learnable mean and covariance
+    parameters.
+  unknown: The posterior distribution over network weights given observed data, approximated
+    by optimizing variational parameters that define a tractable proposal distribution.
+  constraints: Weights must follow distributions from a tractable family (e.g., Gaussian);
+    covariance structure must be approximated (block-diagonal or low-rank) to remain
+    feasible at scale; predictions must average over sampled models to yield calibrated
+    uncertainty.
+  objective: Maximize the ELBO, which is a lower bound on the log marginal likelihood
+    of the data, thereby jointly fitting predictive accuracy and posterior approximation
+    quality.
+  regime: High-dimensional parameter regime typical of deep networks with millions
+    of weights, where exact inference is intractable and only stochastic, mini-batch-compatible
+    approximations are viable.
+  invariants: The ELBO remains a valid lower bound on log-likelihood regardless of
+    the number of mini-batch samples used; the average prediction across sampled models
+    preserves the class-probability interpretation of the output layer.
 failed_attempts:
 - approach: MCMC sampling from the exact posterior distribution
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: MCMC methods require an initial burn-in period before Markov chains converge, and successive
-    samples are autocorrelated, forcing generation of large sample sets that must be stored after training—an
-    approach that breaks down computationally for deep learning models with millions of parameters.
+  why_it_failed: MCMC methods require an initial burn-in period before Markov chains
+    converge, and successive samples are autocorrelated, forcing generation of large
+    sample sets that must be stored after training—an approach that breaks down computationally
+    for deep learning models with millions of parameters.
   span: s:010
-- approach: Traditional variational inference using exponential-family distributions (multivariate normal,
-    Gamma, Dirichlet)
+- approach: Traditional variational inference using exponential-family distributions
+    (multivariate normal, Gamma, Dirichlet)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Accounting for correlations between the large number of parameters in deep networks requires
-    specific structural approximations such as block-diagonal or low-rank-plus-diagonal covariance matrices,
-    limiting the flexibility of standard exponential-family choices.
+  why_it_failed: Accounting for correlations between the large number of parameters
+    in deep networks requires specific structural approximations such as block-diagonal
+    or low-rank-plus-diagonal covariance matrices, limiting the flexibility of standard
+    exponential-family choices.
   span: s:011
 - approach: MCMC methods used alone for uncertainty detection
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: MCMC methods cannot detect local uncertainty when used alone and struggle with multimodal
-    posterior landscapes, while variational inference focusing on a single mode may suffer from mode collapse,
-    leaving multi-modal structure undetected.
+  why_it_failed: MCMC methods cannot detect local uncertainty when used alone and
+    struggle with multimodal posterior landscapes, while variational inference focusing
+    on a single mode may suffer from mode collapse, leaving multi-modal structure
+    undetected.
   span: s:013
 operator_interface:
   requires:
-  - A deterministic parametric model whose weights can be reinterpreted as random variables with tractable
-    variational families (e.g., diagonal Gaussian)
+  - A deterministic parametric model whose weights can be reinterpreted as random
+    variables with tractable variational families (e.g., diagonal Gaussian)
   - A differentiable loss or log-likelihood computable on a single mini-batch
-  - Sufficient data volume that posterior concentration is meaningful (i.e., the model is not grossly
-    over-parameterized relative to data)
+  - Sufficient data volume that posterior concentration is meaningful (i.e., the model
+    is not grossly over-parameterized relative to data)
   produces:
-  - A posterior approximation q(θ|ξ) parameterized by variational parameters ξ, enabling both point predictions
-    and calibrated uncertainty estimates
+  - A posterior approximation q(θ|ξ) parameterized by variational parameters ξ, enabling
+    both point predictions and calibrated uncertainty estimates
   - Per-prediction uncertainty scores derived from the spread of sampled-model outputs
   conflicts_with:
-  - Multimodal posteriors where a single-mode variational family cannot capture distinct modes (mode collapse)
-  - Settings requiring exact posterior expectations rather than Monte Carlo estimates (e.g., exact Bayesian
-    model evidence)
+  - Multimodal posteriors where a single-mode variational family cannot capture distinct
+    modes (mode collapse)
+  - Settings requiring exact posterior expectations rather than Monte Carlo estimates
+    (e.g., exact Bayesian model evidence)
 operator_card:
   operator_class: variational_or_energy_minimization
-  abstract_form: 'Replace an intractable posterior distribution over high-dimensional parameters with
-    a tractable variational family by minimizing a divergence (via an ELBO surrogate) that decomposes
-    into per-mini-batch stochastic gradients, converting exact Bayesian inference into a constrained optimization
-    problem compatible with first-order methods.
+  abstract_form: 'Replace an intractable posterior distribution over high-dimensional
+    parameters with a tractable variational family by minimizing a divergence (via
+    an ELBO surrogate) that decomposes into per-mini-batch stochastic gradients, converting
+    exact Bayesian inference into a constrained optimization problem compatible with
+    first-order methods.
 
     '
-  before_state: 'A deterministic parametric model with point-estimate weights θ ∈ ℝ^d and no mechanism
-    to express prediction uncertainty; the true posterior p(θ|D) is analytically intractable due to high
-    dimensionality and nonlinearity.
+  before_state: 'A deterministic parametric model with point-estimate weights θ ∈
+    ℝ^d and no mechanism to express prediction uncertainty; the true posterior p(θ|D)
+    is analytically intractable due to high dimensionality and nonlinearity.
 
     '
-  obstacle: 'Exact posterior sampling (e.g., MCMC) requires storing large autocorrelated sample sets,
-    suffers from burn-in, and scales poorly with parameter dimensionality d, making it computationally
-    prohibitive for models with millions of parameters.
+  obstacle: 'Exact posterior sampling (e.g., MCMC) requires storing large autocorrelated
+    sample sets, suffers from burn-in, and scales poorly with parameter dimensionality
+    d, making it computationally prohibitive for models with millions of parameters.
 
     '
-  transformation: 'Introduce a parameterized variational distribution q_φ(θ) (e.g., diagonal Gaussian),
-    sample θ̃ ∼ q_φ during forward passes, and optimize the ELBO L(φ) = E_{q_φ}[log p(D|θ)] − KL(q_φ ‖
-    p(θ)) via mini-batch stochastic gradient ascent, replacing exact integration with noisy single-sample
-    Monte Carlo estimates at each iteration.
+  transformation: 'Introduce a parameterized variational distribution q_φ(θ) (e.g.,
+    diagonal Gaussian), sample θ̃ ∼ q_φ during forward passes, and optimize the ELBO
+    L(φ) = E_{q_φ}[log p(D|θ)] − KL(q_φ ‖ p(θ)) via mini-batch stochastic gradient
+    ascent, replacing exact integration with noisy single-sample Monte Carlo estimates
+    at each iteration.
 
     '
-  invariant_exploited: 'The ELBO provides a rigorous lower bound on log p(D) (Jensen''s inequality on
-    the log of an expectation), guaranteeing that minimizing KL divergence is equivalent to maximizing
-    a tractable surrogate; the reparameterization trick preserves the gradient path through stochastic
-    nodes by expressing θ = g(φ, ε) with ε ∼ fixed base distribution.
+  invariant_exploited: 'The ELBO provides a rigorous lower bound on log p(D) (Jensen''s
+    inequality on the log of an expectation), guaranteeing that minimizing KL divergence
+    is equivalent to maximizing a tractable surrogate; the reparameterization trick
+    preserves the gradient path through stochastic nodes by expressing θ = g(φ, ε)
+    with ε ∼ fixed base distribution.
 
     '
-  cost_paid: '(1) Variational approximation gap: the chosen family q_φ may not capture the true posterior
-    shape, introducing bias (mode collapse for multimodal posteriors). (2) Noisy gradient estimates: using
-    a single sample per mini-batch makes the ELBO gradient high-variance, slowing convergence relative
-    to deterministic gradient descent. (3) Additional memory for variational parameters (mean + variance
-    per weight).
+  cost_paid: '(1) Variational approximation gap: the chosen family q_φ may not capture
+    the true posterior shape, introducing bias (mode collapse for multimodal posteriors).
+    (2) Noisy gradient estimates: using a single sample per mini-batch makes the ELBO
+    gradient high-variance, slowing convergence relative to deterministic gradient
+    descent. (3) Additional memory for variational parameters (mean + variance per
+    weight).
 
     '
   preconditions:
-  - The model must be differentiable with respect to variational parameters (enabling reparameterized
-    gradient estimation).
-  - A factorizable or structured variational family must be chosen that balances expressiveness against
-    tractable KL computation.
-  - The likelihood must be computable (or estimable) on individual data points or mini-batches.
+  - The model must be differentiable with respect to variational parameters (enabling
+    reparameterized gradient estimation).
+  - A factorizable or structured variational family must be chosen that balances expressiveness
+    against tractable KL computation.
+  - The likelihood must be computable (or estimable) on individual data points or
+    mini-batches.
   failure_modes:
-  - Multimodal posteriors collapse to a single mode when the variational family is unimodal (e.g., diagonal
-    Gaussian), yielding overconfident and biased uncertainty estimates.
-  - Extremely high-variance ELBO gradients in very deep networks cause unstable or stalled optimization
-    without careful learning-rate scheduling or variance-reduction techniques.
-  - When the true posterior is far from the chosen family (severe misspecification), the ELBO bound is
-    loose and the resulting uncertainty calibration degrades, producing systematically overconfident predictions.
+  - Multimodal posteriors collapse to a single mode when the variational family is
+    unimodal (e.g., diagonal Gaussian), yielding overconfident and biased uncertainty
+    estimates.
+  - Extremely high-variance ELBO gradients in very deep networks cause unstable or
+    stalled optimization without careful learning-rate scheduling or variance-reduction
+    techniques.
+  - When the true posterior is far from the chosen family (severe misspecification),
+    the ELBO bound is loose and the resulting uncertainty calibration degrades, producing
+    systematically overconfident predictions.
 sources:
 - id: W3043426275
   title: Hands-On Bayesian Neural Networks—A Tutorial for Deep Learning Users
@@ -146,12 +165,7 @@ uses:
 breaks_obstacle:
 - intractable-posterior-sampling
 - overconfident-deterministic-prediction
-depends_on:
-- id: W2095705004
-  span: s:003
-  reason: Span s:003 describes stochastic neural networks simulating multiple models θ with probability
-    distribution p(θ), directly building on the dropout paper's insight that random unit perturbation
-    approximates averaging an ensemble of models.
+depends_on: []
 combines_with:
 - ARXIV-1512.03385
 provenance:

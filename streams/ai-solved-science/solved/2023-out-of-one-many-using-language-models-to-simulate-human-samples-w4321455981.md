@@ -180,9 +180,7 @@ uses:
 breaks_obstacle:
 - monolithic-bias-assumption
 - single-distribution-averaging
-depends_on:
-- id: ARXIV-2106.09685
-  span: s:001
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 5267dabc9a63

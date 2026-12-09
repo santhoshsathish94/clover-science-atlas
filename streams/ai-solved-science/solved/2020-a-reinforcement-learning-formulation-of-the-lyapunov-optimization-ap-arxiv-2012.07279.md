@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2012.07279
 kind: solved_problem
-title: 'A Reinforcement Learning Formulation of the Lyapunov Optimization: Application to Edge Computing
-  Systems with Queue Stability'
+title: 'A Reinforcement Learning Formulation of the Lyapunov Optimization: Application
+  to Edge Computing Systems with Queue Stability'
 year: 2020
 streams:
 - ai-solved-science
@@ -13,126 +13,145 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: cdaba6ff9d0898b7a95fff48df83ef8293dfa10a78c553e51654998e8ade8c49
-one_sentence_insight: Encoding the queue-stability condition directly into the RL reward lets a model-free
-  continuous-action agent replace per-step convex optimization while guaranteeing bounded queues.
-the_trick: The queue-stability constraint (bounded time-average queue length) is mathematically linked
-  to the RL objective of maximizing expected accumulated reward, so the drift-plus-penalty structure can
-  be recast as a one-step-difference reward function. This lets a model-free SAC agent learn a policy
-  that simultaneously minimizes cost and stabilizes queues without solving any optimization at execution
-  time.
-counterfactual: Without the stability-encoded reward, a naive RL agent optimizing only instantaneous cost
-  would under-serve queues, causing unbounded queue growth and system collapse. The fallback to per-step
-  DPP optimization becomes infeasible when the penalty function is non-convex or discontinuous.
+one_sentence_insight: Encoding the queue-stability condition directly into the RL
+  reward lets a model-free continuous-action agent replace per-step convex optimization
+  while guaranteeing bounded queues.
+the_trick: The queue-stability constraint (bounded time-average queue length) is mathematically
+  linked to the RL objective of maximizing expected accumulated reward, so the drift-plus-penalty
+  structure can be recast as a one-step-difference reward function. This lets a model-free
+  SAC agent learn a policy that simultaneously minimizes cost and stabilizes queues
+  without solving any optimization at execution time.
+counterfactual: Without the stability-encoded reward, a naive RL agent optimizing
+  only instantaneous cost would under-serve queues, causing unbounded queue growth
+  and system collapse. The fallback to per-step DPP optimization becomes infeasible
+  when the penalty function is non-convex or discontinuous.
 enabling_conditions:
-- System feasibility — average service rate must strictly exceed average arrival rate under some constant
-  control policy
-- State includes queue-plus-arrival (q_i + a_i) with one-step delay to ensure deterministic reward given
-  state and action
-- Continuous-action DRL algorithm (SAC) capable of learning high-granularity resource allocation without
-  model knowledge
-- Reward function derived from Lyapunov drift-plus-penalty structure cast in one-step-difference form
-  compatible with discounted RL
+- System feasibility — average service rate must strictly exceed average arrival rate
+  under some constant control policy
+- State includes queue-plus-arrival (q_i + a_i) with one-step delay to ensure deterministic
+  reward given state and action
+- Continuous-action DRL algorithm (SAC) capable of learning high-granularity resource
+  allocation without model knowledge
+- Reward function derived from Lyapunov drift-plus-penalty structure cast in one-step-difference
+  form compatible with discounted RL
 problem_structure:
-  objects: N task queues at an edge computing node, each with Poisson arrivals; continuous CPU allocation
-    α_i(t) and bandwidth allocation β_i(t) per queue; cubic edge cost C_E(t) and linear cloud cost C_C(t);
-    queue dynamics q_i(t+1) = [q_i(t) + a_i(t) − b_i(t)]⁺.
-  unknown: A stationary policy π mapping queue-plus-arrival state to continuous resource allocation vectors
-    (α, β) that minimizes time-averaged penalty cost while maintaining strong stability of all queues.
-  constraints: Simplex constraints Σ α_i(t) ≤ 1 and Σ β_i(t) ≤ 1; non-negativity of queue lengths; causality
-    enforced by one-step delay; system feasibility (service rate exceeds arrival rate).
-  objective: Minimize the time-averaged expected penalty cost (edge CPU power plus cloud offloading cost)
-    subject to strong stability of all N queues.
-  regime: Finite N queues, continuous action space, single edge node serving multiple application types;
-    no asymptotic regime — operates in steady-state stochastic system with Poisson arrivals.
-  invariants: Total CPU allocation bounded by 1; total bandwidth bounded by 1; queue lengths remain non-negative;
-    under feasibility, a stabilizing policy exists keeping time-average queue length bounded.
+  objects: N task queues at an edge computing node, each with Poisson arrivals; continuous
+    CPU allocation α_i(t) and bandwidth allocation β_i(t) per queue; cubic edge cost
+    C_E(t) and linear cloud cost C_C(t); queue dynamics q_i(t+1) = [q_i(t) + a_i(t)
+    − b_i(t)]⁺.
+  unknown: A stationary policy π mapping queue-plus-arrival state to continuous resource
+    allocation vectors (α, β) that minimizes time-averaged penalty cost while maintaining
+    strong stability of all queues.
+  constraints: Simplex constraints Σ α_i(t) ≤ 1 and Σ β_i(t) ≤ 1; non-negativity of
+    queue lengths; causality enforced by one-step delay; system feasibility (service
+    rate exceeds arrival rate).
+  objective: Minimize the time-averaged expected penalty cost (edge CPU power plus
+    cloud offloading cost) subject to strong stability of all N queues.
+  regime: Finite N queues, continuous action space, single edge node serving multiple
+    application types; no asymptotic regime — operates in steady-state stochastic
+    system with Poisson arrivals.
+  invariants: Total CPU allocation bounded by 1; total bandwidth bounded by 1; queue
+    lengths remain non-negative; under feasibility, a stabilizing policy exists keeping
+    time-average queue length bounded.
 failed_attempts:
 - approach: Drift-plus-penalty (DPP) algorithm from Lyapunov optimization
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: DPP requires solving a constrained optimization problem at every single time step, which
-    becomes difficult or infeasible when the penalty function is non-convex, discontinuous, or otherwise
-    complicated — as is the case with cubic CPU power cost across multiple cores.
+  why_it_failed: DPP requires solving a constrained optimization problem at every
+    single time step, which becomes difficult or infeasible when the penalty function
+    is non-convex, discontinuous, or otherwise complicated — as is the case with cubic
+    CPU power cost across multiple cores.
   span: s:006
-- approach: Prior RL works on edge computing using DQN with small discrete action sets
+- approach: Prior RL works on edge computing using DQN with small discrete action
+    sets
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: DQN with only 24 discrete actions severely limits the granularity of resource allocation
-    decisions, making it impossible to finely tune continuous CPU and bandwidth splits across queues.
+  why_it_failed: DQN with only 24 discrete actions severely limits the granularity
+    of resource allocation decisions, making it impossible to finely tune continuous
+    CPU and bandwidth splits across queues.
   span: s:015
 operator_interface:
   requires:
-  - A system with N queues whose dynamics are first-order difference equations driven by controllable
-    departure rates
-  - A feasibility condition that average service rate strictly exceeds average arrival rate under some
-    constant control policy
-  - A penalty (cost) function that may be non-convex or discontinuous in the control variables
+  - A system with N queues whose dynamics are first-order difference equations driven
+    by controllable departure rates
+  - A feasibility condition that average service rate strictly exceeds average arrival
+    rate under some constant control policy
+  - A penalty (cost) function that may be non-convex or discontinuous in the control
+    variables
   - A one-step-delayed observation of queue-plus-arrival state for causality
   produces:
-  - A continuous-action policy that achieves near-optimal time-average penalty cost while guaranteeing
-    strong stability of all queues
+  - A continuous-action policy that achieves near-optimal time-average penalty cost
+    while guaranteeing strong stability of all queues
   - A model-free deployment mode requiring no per-step optimization at execution time
   conflicts_with:
-  - Systems where the feasibility condition (average service rate exceeds average arrival rate) is violated,
-    making stability impossible regardless of policy
-  - Reward functions not carefully designed to encode the queue-stability condition, which can fail to
-    stabilize queues
+  - Systems where the feasibility condition (average service rate exceeds average
+    arrival rate) is violated, making stability impossible regardless of policy
+  - Reward functions not carefully designed to encode the queue-stability condition,
+    which can fail to stabilize queues
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A constrained sequential decision problem with a stability constraint on accumulated
-    state variables is reduced to an unconstrained model-free reinforcement learning problem by encoding
-    the stability condition into the reward function via a one-step-difference form derived from a drift-plus-penalty
-    decomposition, then solving the resulting MDP with a continuous-action DRL algorithm.
+  abstract_form: 'A constrained sequential decision problem with a stability constraint
+    on accumulated state variables is reduced to an unconstrained model-free reinforcement
+    learning problem by encoding the stability condition into the reward function
+    via a one-step-difference form derived from a drift-plus-penalty decomposition,
+    then solving the resulting MDP with a continuous-action DRL algorithm.
 
     '
-  before_state: 'A sequential decision problem over N coupled queues with simplex-constrained continuous
-    actions, a non-convex or discontinuous penalty function, and a hard requirement that all queues remain
-    strongly stable (bounded time-average length). The conventional solver requires per-step convex optimization
-    of a drift-plus-penalty upper bound, which is infeasible when the penalty is non-convex.
+  before_state: 'A sequential decision problem over N coupled queues with simplex-constrained
+    continuous actions, a non-convex or discontinuous penalty function, and a hard
+    requirement that all queues remain strongly stable (bounded time-average length).
+    The conventional solver requires per-step convex optimization of a drift-plus-penalty
+    upper bound, which is infeasible when the penalty is non-convex.
 
     '
-  obstacle: 'The per-step optimization of the drift-plus-penalty bound becomes intractable or infeasible
-    when the penalty function is non-convex, discontinuous, or otherwise complex, and prior RL approaches
-    are limited to small discrete action spaces that cannot express fine-grained continuous resource allocations.
+  obstacle: 'The per-step optimization of the drift-plus-penalty bound becomes intractable
+    or infeasible when the penalty function is non-convex, discontinuous, or otherwise
+    complex, and prior RL approaches are limited to small discrete action spaces that
+    cannot express fine-grained continuous resource allocations.
 
     '
-  transformation: '(1) Construct an MDP whose state includes queue-plus-arrival values (ensuring deterministic
-    reward given state-action pair), whose action space is continuous, and whose reward function is derived
-    from the drift-plus-penalty structure but cast as a one-step difference linking the queue-stability
-    condition to the RL maximization objective. (2) Apply a model-free continuous-action DRL algorithm
-    (SAC) to learn a policy that directly outputs continuous control actions without any per-step optimization
-    at execution time.
+  transformation: '(1) Construct an MDP whose state includes queue-plus-arrival values
+    (ensuring deterministic reward given state-action pair), whose action space is
+    continuous, and whose reward function is derived from the drift-plus-penalty structure
+    but cast as a one-step difference linking the queue-stability condition to the
+    RL maximization objective. (2) Apply a model-free continuous-action DRL algorithm
+    (SAC) to learn a policy that directly outputs continuous control actions without
+    any per-step optimization at execution time.
 
     '
-  invariant_exploited: 'The equivalence between the queue-stability condition (bounded expected time-average
-    queue length) and the RL objective of maximizing expected accumulated reward, mediated by the Lyapunov
-    drift-plus-penalty decomposition cast in one-step-difference form.
+  invariant_exploited: 'The equivalence between the queue-stability condition (bounded
+    expected time-average queue length) and the RL objective of maximizing expected
+    accumulated reward, mediated by the Lyapunov drift-plus-penalty decomposition
+    cast in one-step-difference form.
 
     '
-  cost_paid: 'Offline training cost of the DRL agent through environment interaction (potentially substantial
-    for complex systems); the learned policy is approximate rather than exact; the reward function must
-    be carefully designed to encode stability, adding a design burden; the one-step-delay assumption for
-    causality may not capture all real-time constraints.
+  cost_paid: 'Offline training cost of the DRL agent through environment interaction
+    (potentially substantial for complex systems); the learned policy is approximate
+    rather than exact; the reward function must be carefully designed to encode stability,
+    adding a design burden; the one-step-delay assumption for causality may not capture
+    all real-time constraints.
 
     '
   preconditions:
-  - System feasibility — average service rate strictly exceeds average arrival rate under some constant
-    control policy
-  - Queue dynamics are first-order difference equations with controllable departure rates
+  - System feasibility — average service rate strictly exceeds average arrival rate
+    under some constant control policy
+  - Queue dynamics are first-order difference equations with controllable departure
+    rates
   - A one-step-delayed observation of queue-plus-arrival state is available for causality
-  - The reward function is carefully designed to encode the queue-stability condition in one-step-difference
-    form
+  - The reward function is carefully designed to encode the queue-stability condition
+    in one-step-difference form
   failure_modes:
-  - If the system is infeasible (average arrival rate exceeds maximum service rate), no policy can maintain
-    stability regardless of the learning algorithm
-  - A poorly designed reward function that fails to properly encode the stability condition can lead to
-    unbounded queue growth
-  - Model-free learning may require substantial training time for high-dimensional or complex systems
+  - If the system is infeasible (average arrival rate exceeds maximum service rate),
+    no policy can maintain stability regardless of the learning algorithm
+  - A poorly designed reward function that fails to properly encode the stability
+    condition can lead to unbounded queue growth
+  - Model-free learning may require substantial training time for high-dimensional
+    or complex systems
   - The one-step-delay assumption may not capture all real-time constraints in practice
 sources:
 - id: ARXIV-2012.07279
-  title: 'A Reinforcement Learning Formulation of the Lyapunov Optimization: Application to Edge Computing
-    Systems with Queue Stability'
+  title: 'A Reinforcement Learning Formulation of the Lyapunov Optimization: Application
+    to Edge Computing Systems with Queue Stability'
   url: https://arxiv.org/abs/2012.07279
 solves:
 - P-a-reinforcement-learning-formulation-of-the-lyapunov-opt
@@ -143,12 +162,7 @@ uses:
 breaks_obstacle:
 - per-step-convex-optimization-infeasibility
 - discrete-action-granularity-limitation
-depends_on:
-- id: ARXIV-1010.4820
-  span: s:005
-  reason: The drift-plus-penalty framework used as the baseline DPP algorithm is built on the Lyapunov
-    drift inequality for stochastic network stability, which traces to the stochastic drift methodology
-    established in that node.
+depends_on: []
 combines_with:
 - ARXIV-2311.17836
 - ARXIV-2303.10243

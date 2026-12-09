@@ -187,8 +187,6 @@ breaks_obstacle:
 - cell-line-culture-artifacts-confounding-signal
 - false-positive-swamping-without-calibration
 depends_on:
-- id: W2168909179
-  span: s:006
 - id: W2612812586
   span: s:006
 combines_with:

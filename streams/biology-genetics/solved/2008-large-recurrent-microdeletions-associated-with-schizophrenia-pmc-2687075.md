@@ -186,11 +186,7 @@ uses:
 breaks_obstacle:
 - negative-selection-dilutes-rare-variant-signal
 - genome-wide-multiplicity-destroys-power-for-rare-variants
-depends_on:
-- id: PMC-2719288
-  span: s:007
-- id: W2168909179
-  span: s:010
+depends_on: []
 combines_with: []
 provenance:
   memory_snapshot_sha: 4d1a1ec02707

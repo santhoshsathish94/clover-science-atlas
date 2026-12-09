@@ -12,17 +12,19 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7831922066c3d40a964b206116a085fab4bacd8acb08070ed3ae85e3df214fcf
-one_sentence_insight: Adding calibrated Gaussian noise to client parameters before aggregation in federated
-  learning satisfies differential privacy while yielding a provable convergence bound.
-the_trick: The NbAFL scheme computes exact noise scales for uplink and downlink channels from global sensitivity,
-  then proves a closed-form convergence upper bound showing the optimal number of aggregation rounds T
-  and participating clients K under a given privacy budget. The key mechanism is reducing both uplink
-  and downlink noise into a single equivalent noise variance σ_A² = σ_D² + σ_U²/N that appears directly
-  in the convergence bound, making the privacy–utility tradeoff analytically tractable.
-counterfactual: Without the noise-calibration and convergence analysis, prior DP-based FL designs offered
-  only empirical simulations with no theoretical guarantee on how privacy level ε, client count N, or
-  aggregation rounds T jointly affect model accuracy. Practitioners would have no principled way to choose
-  noise scales or system parameters.
+one_sentence_insight: Adding calibrated Gaussian noise to client parameters before
+  aggregation in federated learning satisfies differential privacy while yielding
+  a provable convergence bound.
+the_trick: The NbAFL scheme computes exact noise scales for uplink and downlink channels
+  from global sensitivity, then proves a closed-form convergence upper bound showing
+  the optimal number of aggregation rounds T and participating clients K under a given
+  privacy budget. The key mechanism is reducing both uplink and downlink noise into
+  a single equivalent noise variance σ_A² = σ_D² + σ_U²/N that appears directly in
+  the convergence bound, making the privacy–utility tradeoff analytically tractable.
+counterfactual: Without the noise-calibration and convergence analysis, prior DP-based
+  FL designs offered only empirical simulations with no theoretical guarantee on how
+  privacy level ε, client count N, or aggregation rounds T jointly affect model accuracy.
+  Practitioners would have no principled way to choose noise scales or system parameters.
 enabling_conditions:
 - Loss functions satisfy the Polyak-Łojasiewicz condition with parameter l
 - Gradients are β-Lipschitz and ρ-smooth
@@ -30,116 +32,131 @@ enabling_conditions:
 - Server is honest and uplink channels are more secure than downlink broadcast
 - At most L ≤ T exposures of individual parameters occur
 problem_structure:
-  objects: Distributed client parameter vectors w_i, Gaussian noise vectors n_U and n_D, clipped parameter
-    norms, data-proportional aggregation weights p_i, and a global loss function F(w) over the federated
-    model.
-  unknown: A closed-form convergence upper bound on F(w̃^(T)) − F(w*) as a function of privacy budget
-    ε, client count N, aggregation rounds T, and participating clients K, plus the optimal T and K that
-    minimize this bound.
-  constraints: Each client clips parameters to ‖w_i‖ ≤ C and trains on datasets of minimum size m, yielding
-    global sensitivity Δs_U = 2C/m. Noise must satisfy (ε,δ)-differential privacy over L uplink exposures.
-    The Polyak-Łojasiewicz condition, β-Lipschitz gradients, and ρ-smoothness must hold. Convexity in
-    T requires N and ε sufficiently large.
-  objective: Minimize the expected loss gap F(w̃^(T)) − F(w*) over T and K subject to the differential
-    privacy constraint, identifying the optimal number of aggregation rounds and participating clients.
-  regime: Finite-client federated learning with Gaussian noise mechanisms under (ε,δ)-DP; the analysis
-    holds for ε ∈ (0,1) and moderate N where the convexity condition on T is satisfied. Highly non-i.i.d.
-    data distributions weaken the bound.
-  invariants: The equivalent noise variance σ_A² = σ_D² + σ_U²/N is invariant across the convergence bound
-    decomposition. The global sensitivity Δs_U = 2C/m is fixed by the clipping threshold and minimum dataset
-    size. The data-proportional aggregation weights p_i = |D_i|/|D| sum to one.
+  objects: Distributed client parameter vectors w_i, Gaussian noise vectors n_U and
+    n_D, clipped parameter norms, data-proportional aggregation weights p_i, and a
+    global loss function F(w) over the federated model.
+  unknown: A closed-form convergence upper bound on F(w̃^(T)) − F(w*) as a function
+    of privacy budget ε, client count N, aggregation rounds T, and participating clients
+    K, plus the optimal T and K that minimize this bound.
+  constraints: Each client clips parameters to ‖w_i‖ ≤ C and trains on datasets of
+    minimum size m, yielding global sensitivity Δs_U = 2C/m. Noise must satisfy (ε,δ)-differential
+    privacy over L uplink exposures. The Polyak-Łojasiewicz condition, β-Lipschitz
+    gradients, and ρ-smoothness must hold. Convexity in T requires N and ε sufficiently
+    large.
+  objective: Minimize the expected loss gap F(w̃^(T)) − F(w*) over T and K subject
+    to the differential privacy constraint, identifying the optimal number of aggregation
+    rounds and participating clients.
+  regime: Finite-client federated learning with Gaussian noise mechanisms under (ε,δ)-DP;
+    the analysis holds for ε ∈ (0,1) and moderate N where the convexity condition
+    on T is satisfied. Highly non-i.i.d. data distributions weaken the bound.
+  invariants: The equivalent noise variance σ_A² = σ_D² + σ_U²/N is invariant across
+    the convergence bound decomposition. The global sensitivity Δs_U = 2C/m is fixed
+    by the clipping threshold and minimum dataset size. The data-proportional aggregation
+    weights p_i = |D_i|/|D| sum to one.
 failed_attempts:
 - approach: FL algorithm from reference [31] without uplink parameter protection
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: This approach did not protect clients' private information during the parameter uploading
-    stage, leaving adversaries able to intercept training results in transit and recover sensitive data
-    via model-inversion attacks.
+  why_it_failed: This approach did not protect clients' private information during
+    the parameter uploading stage, leaving adversaries able to intercept training
+    results in transit and recover sensitive data via model-inversion attacks.
   span: s:007
 - approach: DP+SMC approach from reference [32] with empirical-only evaluation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: This approach only showed empirical results by simulation and lacked any theoretical
-    analysis of the FL system, providing no formal tradeoff between privacy level, convergence performance,
-    and convergence rate, leaving practitioners unable to choose noise scales or system parameters with
-    any guarantee.
+  why_it_failed: This approach only showed empirical results by simulation and lacked
+    any theoretical analysis of the FL system, providing no formal tradeoff between
+    privacy level, convergence performance, and convergence rate, leaving practitioners
+    unable to choose noise scales or system parameters with any guarantee.
   span: s:007
 operator_interface:
   requires:
-  - Distributed iterative aggregation loop with a central coordinator and multiple local workers
-  - Bounded local contribution (clipping or sensitivity bound) on each worker's update vector
+  - Distributed iterative aggregation loop with a central coordinator and multiple
+    local workers
+  - Bounded local contribution (clipping or sensitivity bound) on each worker's update
+    vector
   - Smoothness and Lipschitz conditions on the local objective functions
   - A privacy budget specification (epsilon, delta) for the aggregate output
   produces:
-  - Closed-form convergence upper bound as a function of privacy budget, worker count, and iteration count
+  - Closed-form convergence upper bound as a function of privacy budget, worker count,
+    and iteration count
   - Provably (epsilon,delta)-differentially-private aggregate output
-  - Optimal iteration count T* and optimal participant count K* under the given privacy budget
+  - Optimal iteration count T* and optimal participant count K* under the given privacy
+    budget
   conflicts_with:
-  - Highly heterogeneous local data distributions where the gradient divergence metric grows unboundedly,
-    weakening the convergence bound
-  - Regimes where N or epsilon are too small for the convergence bound to be convex in T, eliminating
-    a unique optimum
-  - Adversarial server model where the coordinator itself is untrusted (analysis assumes honest-but-curious
-    server)
+  - Highly heterogeneous local data distributions where the gradient divergence metric
+    grows unboundedly, weakening the convergence bound
+  - Regimes where N or epsilon are too small for the convergence bound to be convex
+    in T, eliminating a unique optimum
+  - Adversarial server model where the coordinator itself is untrusted (analysis assumes
+    honest-but-curious server)
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Adding calibrated random noise to each participant''s contribution before aggregation
-    in a distributed iterative process, then deriving a closed-form convergence bound that explicitly
-    trades privacy strength against solution quality as a function of noise scale, participant count,
-    and iteration count.
+  abstract_form: 'Adding calibrated random noise to each participant''s contribution
+    before aggregation in a distributed iterative process, then deriving a closed-form
+    convergence bound that explicitly trades privacy strength against solution quality
+    as a function of noise scale, participant count, and iteration count.
 
     '
-  before_state: 'A distributed iterative process where N local agents each compute a local update and
-    send it to a central aggregator, with no formal guarantee that the aggregate output conceals any individual
-    agent''s contribution, and no theoretical bound linking noise magnitude to convergence quality.
+  before_state: 'A distributed iterative process where N local agents each compute
+    a local update and send it to a central aggregator, with no formal guarantee that
+    the aggregate output conceals any individual agent''s contribution, and no theoretical
+    bound linking noise magnitude to convergence quality.
 
     '
-  obstacle: 'Without a rigorous link between the noise magnitude required for a formal privacy guarantee
-    and the resulting degradation of the convergence bound over T iterations, practitioners cannot choose
-    noise scales, participant counts, or iteration counts with any guarantee — prior approaches offered
-    only empirical simulations with no theoretical tradeoff analysis.
+  obstacle: 'Without a rigorous link between the noise magnitude required for a formal
+    privacy guarantee and the resulting degradation of the convergence bound over
+    T iterations, practitioners cannot choose noise scales, participant counts, or
+    iteration counts with any guarantee — prior approaches offered only empirical
+    simulations with no theoretical tradeoff analysis.
 
     '
-  transformation: '(1) Compute global sensitivity of each local update from a clipping bound and minimum
-    local dataset size. (2) Set noise scale proportional to sensitivity divided by privacy budget, scaled
-    by the number of exposures. (3) Compose uplink and downlink noise into a single equivalent noise variance
-    sigma_A^2 = sigma_D^2 + sigma_U^2/N. (4) Derive a closed-form convergence upper bound under smoothness
-    and Lipschitz conditions, decomposing into a decreasing signal term and an increasing noise term,
-    then optimize over iteration count T and participant count K.
+  transformation: '(1) Compute global sensitivity of each local update from a clipping
+    bound and minimum local dataset size. (2) Set noise scale proportional to sensitivity
+    divided by privacy budget, scaled by the number of exposures. (3) Compose uplink
+    and downlink noise into a single equivalent noise variance sigma_A^2 = sigma_D^2
+    + sigma_U^2/N. (4) Derive a closed-form convergence upper bound under smoothness
+    and Lipschitz conditions, decomposing into a decreasing signal term and an increasing
+    noise term, then optimize over iteration count T and participant count K.
 
     '
-  invariant_exploited: 'Additive composition of independent Gaussian noise variances: the equivalent noise
-    variance sigma_A^2 combines uplink and downlink contributions into a single scalar, enabling a clean
-    convex optimization over T. The Gaussian mechanism''s sensitivity-to-noise scaling law provides the
-    exact proportionality needed for the closed-form bound.
+  invariant_exploited: 'Additive composition of independent Gaussian noise variances:
+    the equivalent noise variance sigma_A^2 combines uplink and downlink contributions
+    into a single scalar, enabling a clean convex optimization over T. The Gaussian
+    mechanism''s sensitivity-to-noise scaling law provides the exact proportionality
+    needed for the closed-form bound.
 
     '
-  cost_paid: 'Convergence floor proportional to sigma_A^2 = sigma_D^2 + sigma_U^2/N that never vanishes;
-    tighter privacy (smaller epsilon) increases noise variance quadratically, raising the floor. Convexity
-    in T (guaranteeing a unique optimum) holds only when N and epsilon are sufficiently large. Heterogeneous
-    local data inflates the gradient divergence metric, loosening the bound.
+  cost_paid: 'Convergence floor proportional to sigma_A^2 = sigma_D^2 + sigma_U^2/N
+    that never vanishes; tighter privacy (smaller epsilon) increases noise variance
+    quadratically, raising the floor. Convexity in T (guaranteeing a unique optimum)
+    holds only when N and epsilon are sufficiently large. Heterogeneous local data
+    inflates the gradient divergence metric, loosening the bound.
 
     '
   preconditions:
-  - Each local update vector must be clipped to a bounded norm C, yielding a finite global sensitivity
-    Delta_s = 2C/m
-  - Local objective functions must satisfy Polyak-Łojasiewicz condition, beta-Lipschitz gradients, and
-    rho-smoothness
-  - The gradient divergence metric between local and global gradients must be bounded (captures data heterogeneity)
+  - Each local update vector must be clipped to a bounded norm C, yielding a finite
+    global sensitivity Delta_s = 2C/m
+  - Local objective functions must satisfy Polyak-Łojasiewicz condition, beta-Lipschitz
+    gradients, and rho-smoothness
+  - The gradient divergence metric between local and global gradients must be bounded
+    (captures data heterogeneity)
   - The central aggregator must be honest-but-curious (does not deviate from the protocol)
-  - Privacy budget epsilon must lie in (0,1) for the Gaussian mechanism calibration used
+  - Privacy budget epsilon must lie in (0,1) for the Gaussian mechanism calibration
+    used
   failure_modes:
-  - Highly non-i.i.d. local data distributions cause the divergence metric to grow, making the convergence
-    bound vacuously loose
-  - When N or epsilon are too small, the convergence bound is non-convex in T, eliminating a unique optimal
-    iteration count
-  - If the clipping threshold C is set too aggressively relative to true update magnitudes, the sensitivity
-    bound underestimates leakage, breaking the privacy guarantee
-  - The analysis does not extend to a fully adversarial server that actively manipulates aggregation weights
-    or broadcasts corrupted parameters
+  - Highly non-i.i.d. local data distributions cause the divergence metric to grow,
+    making the convergence bound vacuously loose
+  - When N or epsilon are too small, the convergence bound is non-convex in T, eliminating
+    a unique optimal iteration count
+  - If the clipping threshold C is set too aggressively relative to true update magnitudes,
+    the sensitivity bound underestimates leakage, breaking the privacy guarantee
+  - The analysis does not extend to a fully adversarial server that actively manipulates
+    aggregation weights or broadcasts corrupted parameters
 sources:
 - id: ARXIV-1911.00222
-  title: 'Federated Learning With Differential Privacy: Algorithms and Performance Analysis'
+  title: 'Federated Learning With Differential Privacy: Algorithms and Performance
+    Analysis'
   url: https://doi.org/10.1109/tifs.2020.2988575
 solves:
 - P-federated-learning-with-differential-privacy-algorithms-
@@ -151,11 +168,7 @@ uses:
 breaks_obstacle:
 - empirical-only-privacy-utility-tradeoff
 - unbounded-parameter-leakage-in-distributed-aggregation
-depends_on:
-- id: ARXIV-1605.02065
-  span: s:019
-  reason: Gaussian mechanism noise scale formula sigma = cL*Delta_s/epsilon with (epsilon,delta)-DP guarantee
-    is the concentrated-DP Gaussian mechanism from concentrated differential privacy.
+depends_on: []
 combines_with:
 - ARXIV-2010.05867
 - ARXIV-2110.03620

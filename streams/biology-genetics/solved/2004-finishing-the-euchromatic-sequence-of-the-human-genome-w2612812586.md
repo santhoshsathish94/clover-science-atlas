@@ -184,8 +184,6 @@ depends_on:
   reason: Span s:001 explicitly states the finishing phase converted the draft sequence
     produced by the initial sequencing effort into a near-complete reference, directly
     building on that prior work.
-- id: PMC-126239
-  span: s:001
 combines_with:
 - W2168909179
 provenance:
