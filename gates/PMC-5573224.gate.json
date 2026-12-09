@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5573224",
+  "md_path": "streams/neuroscience/solved/2017-trem2-maintains-microglial-metabolic-fitness-in-alzheimer-s-disease-pmc-5573224.md",
+  "md_sha256": "3b394ed1e593ac3f8f5dd157126f9f383abefbf860019170c4bb2dd1caa13f10",
+  "source_sha256": "aebe5ca3387c7887d83188b26e5406a29feaeafbc20bd734256b3654ad991eab",
+  "canonical_title": "TREM2 Maintains Microglial Metabolic Fitness in Alzheimer\u2019s Disease",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:37:15.456490+00:00"
+}
