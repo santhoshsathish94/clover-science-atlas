@@ -2,11 +2,11 @@
   "schema_version": "2.1",
   "id": "PMC-7365738",
   "md_path": "streams/biology-genetics/solved/2020-picrust2-for-prediction-of-metagenome-functions-pmc-7365738.md",
-  "md_sha256": "11a7eb18b53fe11fdf67369a3c1e4d400f4056350269c5cd6beb4f9c16be720a",
+  "md_sha256": "c08c14d337d2c4d3c3a39306cd5efb861915985c3225d23128e01cf1fe387460",
   "source_sha256": "51ebf0319b8cbd1610bfd0657fe7b4a17831f6703bdeb5a5680265e2c8107207",
   "canonical_title": "PICRUSt2 for prediction of metagenome functions",
   "canonical_year": 2020,
-  "epistemic_status": "benchmark",
+  "epistemic_status": "replicated",
   "passed": true,
   "pillars": {
     "identity_verified": true,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:59:10.231004+00:00"
+  "verified_at": "2026-12-09T04:35:45.603802+00:00"
 }
