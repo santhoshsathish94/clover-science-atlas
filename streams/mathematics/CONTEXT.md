@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 03:10 UTC] `PMC-3144483` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 12, in <module>\nAssertionError: Subject 0: weight identity failed'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 03:11 UTC] `ARXIV-1804.03515` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=unclassified_novel)
 - [2026-12-09 03:13 UTC] `PMC-4741409` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:14 UTC] `ARXIV-1507.07356` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:22 UTC] `PMC-6409418` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 03:23 UTC] `ARXIV-2107.02637` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=causal_identification_or_iv)
 - [2026-12-09 03:25 UTC] `ARXIV-1503.05133` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)
+- [2026-12-09 03:27 UTC] `PMC-7094100` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=fixed_point_or_contraction)
