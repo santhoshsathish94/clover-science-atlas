@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3154022",
+  "md_path": "streams/neuroscience/solved/2011-amygdala-circuitry-mediating-reversible-and-bidirectional-control-of-pmc-3154022.md",
+  "md_sha256": "b31f54a6d56e68ca16c803310016caa10e3d14feda97e189394d0d4bfd555f7c",
+  "source_sha256": "df3f2f22cf796fa333c6a3b114b45fdb6a423936d4680436906e3a31da324930",
+  "canonical_title": "Amygdala circuitry mediating reversible and bidirectional control of anxiety",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:12:11.218054+00:00"
+}
