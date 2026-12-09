@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3558739",
+  "md_path": "streams/earth-climate/solved/2012-plant-species-richness-and-ecosystem-multifunctionality-in-global-dr-pmc-3558739.md",
+  "md_sha256": "53f74a49eba9540431bde25d7be50224215d4cbddf3ee87a4ae92e5068c12009",
+  "source_sha256": "cc2bbadc0cf63cffc93868fbb138e1ad086bfc62c04879a974ac46ea68f7ca2d",
+  "canonical_title": "Plant Species Richness and Ecosystem Multifunctionality in Global Drylands",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T10:41:07.203737+00:00"
+}
