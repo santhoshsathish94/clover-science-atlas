@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4215190",
+  "md_path": "streams/neuroscience/solved/2014-the-arcuate-nucleus-mediates-glp-1-receptor-agonist-liraglutide-depe-pmc-4215190.md",
+  "md_sha256": "0fcfed23fee4c944d9c1cc421e623aeaaa6a41ab045a4905475f2f70030edcd4",
+  "source_sha256": "692d1493e443826c8cc0e4279779733282c0b4ff119140514f1cd68145701430",
+  "canonical_title": "The arcuate nucleus mediates GLP-1 receptor agonist liraglutide-dependent weight loss",
+  "canonical_year": 2014,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:27:31.519865+00:00"
+}
