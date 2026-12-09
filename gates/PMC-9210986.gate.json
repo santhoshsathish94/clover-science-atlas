@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-9210986",
+  "md_path": "streams/chemistry/solved/2022-a-tissue-like-neurotransmitter-sensor-for-the-brain-and-gut-pmc-9210986.md",
+  "md_sha256": "86e9abc7fd65b6917d9a2f78a59d221b0d06b9a75c91a5fe04f2beee805b413b",
+  "source_sha256": "bd907dc943a123c2ef72fd7ae2769618fba608a5151003a37f2110d7a4a09407",
+  "canonical_title": "A tissue-like neurotransmitter sensor for the brain and gut",
+  "canonical_year": 2022,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:59:42.999965+00:00"
+}
