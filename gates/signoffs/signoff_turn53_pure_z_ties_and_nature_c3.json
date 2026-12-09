@@ -1,0 +1,47 @@
+{
+  "batch_id": "turn53_pure_z_ties_and_nature_c3",
+  "lead_reviewer": "copilot-lead",
+  "final_reviewer": "claude-opus-5.5",
+  "opus_turn_ref": "agent_f195ae69-b32d-4a6d-8684-41ec12a62e8d:turn_52_53",
+  "review_scope": "Copilot Lead verified all 6 witness JSONs deterministically via both Verifier A (Fraction cubic Brent) and Verifier B (SymPy) with require_integers=True (0 Brent errors) and verified live https://fmm.univ-lille.fr/ bounds at promotion time. Claude Opus 5.5 (Turns 52 & 53) reviewed packet descriptions, hashes, and governance conditions (not line-by-line JSON/C++ source); milestone dossier edited per Turn-52 conditions (hash 07701c... -> 2205b2...) and approved on Turn 53; witness JSONs contain raw [{U,V,W}] factor arrays while role/ring labels are carried in MILESTONE-FMM-NATURE-C3-AND-WAVE-SLICING.md.",
+  "live_fmm_univ_lille_check": {
+    "checked_at_utc": "2026-12-09T16:30:41.594571+00:00",
+    "url": "https://fmm.univ-lille.fr/",
+    "live_html_sha256": "60d5a1d7e7d5ebd4daf0502b2de93e9005dafe64d8dd5f8540c72d4a8ccec51a",
+    "verified_ranks": {
+      "3x3x3": 23,
+      "3x3x4": 29,
+      "3x3x5": 36,
+      "3x4x4": 38,
+      "3x4x5": 47,
+      "4x6x6": 105,
+      "3x5x5": 58
+    }
+  },
+  "approved_item_ids": [
+    "FMM-3x3x4-r29",
+    "FMM-3x3x5-r36",
+    "FMM-3x4x4-r38",
+    "FMM-3x4x5-r47",
+    "FMM-4x6x6-r105"
+  ],
+  "rejected_items": {
+    "OPEN-FMM-3x3x4-Q:e8647d8206": "Rejected by Lead & Opus 5.5: naive schoolbook rank 36, strictly superseded by FMM-3x3x4-Z-r29.",
+    "OPEN-CAPSET-F3-8:1687b253d8": "Rejected by Lead & Opus 5.5: size 400 cap-set in F_3^8 is below product construction 405 and known bound 512."
+  },
+  "approved_files": {
+    "open_problems/witnesses/FMM-3x3x3-Z-r23_954b3777a6.json": "954b3777a61569b48887f7831cd2e33c126c45a184d4594aad9af70d69be325a",
+    "open_problems/witnesses/FMM-3x3x4-Z-r29_c5f2114a76.json": "c5f2114a768dac472b631bf0178929f62ffb6084326e69065bc5073fad568973",
+    "open_problems/witnesses/FMM-3x3x5-Z-r36_0a2e65d1fe.json": "0a2e65d1fe1a8d44e94b23cac83c4d1cbc32820eae2752951cff12d03ae8587e",
+    "open_problems/witnesses/FMM-3x4x4-Z-r38_b512babe39.json": "b512babe39aae4c2e90bf6ae680c4df79ddd4c5451d34a5ab27d1f25490b9345",
+    "open_problems/witnesses/FMM-3x4x5-Z-r47_34c19e87c6.json": "34c19e87c6c4036dc2f63cb6548a0f86b71c97397fb493e851910ca3c3f15108",
+    "open_problems/witnesses/FMM-4x6x6-Z-r105_50d825d2a8.json": "50d825d2a8d2bae6a00e34ce1d52c0ade9dc82eb3a883240db8597644fde60c6",
+    "tools/fmm_flip_engine.cpp": "3e9efe9b65e62f74be7e1c7e4a7a573b1c006136b4537392d44f5f8f2912b1e9",
+    "tools/fmm_c3_nature_engine.cpp": "b06ae9ec977016457d35197cd34645bb5d46f0d4a76a8e8b8f68ca790f7ab972",
+    "tools/hensel_lift_fmm.py": "ba64245794f6d0ad1969a2bebc7361d574ad3be369d73c3eadc6fa4945c85da6",
+    "problems/open/MILESTONE-FMM-NATURE-C3-AND-WAVE-SLICING.md": "2205b25d079261ad6693c94802ce1935bb1ee1bd8b92b76b1008106fc0a7ff66"
+  },
+  "lead_summary": "Dual-verified 6 pure-Z witnesses (1 calibration + 5 characteristic-0 world-bound ties), live-checked fmm.univ-lille.fr, omitted suboptimal 3x5x5:59 from witnesses.",
+  "opus_summary": "SIGN-OFF APPROVED (Turns 52 & 53) with explicit calibration/ring labels, experimental tool scope, and live table verification.",
+  "promoted_at_utc": "2026-12-09T16:30:41.720306+00:00"
+}
