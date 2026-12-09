@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-11426200",
   "md_path": "streams/chemistry/solved/2021-plastic-waste-to-fuels-by-hydrocracking-at-mild-conditions-pmc-11426200.md",
-  "md_sha256": "f7a9195b02810cb704a61780ef734554ac6fb069aa52ed80d4186942886c0a68",
+  "md_sha256": "a1bb607b117e93a5151936ce280fd4297839929622dc26357b453ea63f8e9f9b",
   "source_sha256": "cc9cd34389ab96d72167cf471839366f33b427c864313f04ec83438b3e2a4dfa",
   "canonical_title": "Plastic waste to fuels by hydrocracking at mild conditions",
   "canonical_year": 2021,
@@ -14,9 +14,9 @@
     "findings_verified": true,
     "explanation_verified": true
   },
-  "auditor_score": 4,
-  "critic_score": 4,
+  "auditor_score": 5,
+  "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:17:23.008006+00:00"
+  "verified_at": "2026-12-09T06:15:12.026117+00:00"
 }

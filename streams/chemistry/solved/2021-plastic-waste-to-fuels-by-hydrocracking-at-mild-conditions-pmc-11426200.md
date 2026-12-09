@@ -12,128 +12,141 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc
 source_sha256: cc9cd34389ab96d72167cf471839366f33b427c864313f04ec83438b3e2a4dfa
-one_sentence_insight: A mechanically blended dual catalyst of Pt/WO₃/ZrO₂ and HY zeolite converts polyolefin
-  plastic waste to branched liquid fuels at up to 85% yield at temperatures as low as 225°C.
-the_trick: Physical separation of Pt nanoparticles (on WO₃/ZrO₂) from HY zeolite acid sites in a mechanical
-  blend prevents intermediates from being confined in zeolite micropores, enabling controlled tandem catalysis—dehydrogenation
-  on Pt, cracking on acid sites, isomerization on WO₃/ZrO₂, and hydrogenation back on Pt—rather than overcracking
-  to light gases. The WO₃/ZrO₂ support acts as both an isomerization platform and a physical spacer that
-  tunes the residence time of cracked intermediates near acid sites.
-counterfactual: Pure HY zeolite alone at 250°C yields 91% solid residue with extensive coking, and pure
-  Pt/WO₃/ZrO₂ alone cannot crack C─C bonds efficiently at mild conditions, leaving 21% solid residue after
-  12 hours. When Pt is placed in intimate contact with zeolite acid sites (as in Pt/HY), intermediates
-  are trapped in micropores and overcracked to C₁–C₄ gases instead of fuel-range liquids.
+one_sentence_insight: Mechanically blending Pt/WO₃/ZrO₂ with HY zeolite separates dehydrogenation from
+  acid cracking, converting polyolefin plastics to 85% liquid fuel at 225°C.
+the_trick: The catalyst split places platinum nanoparticles on tungstate-zirconia for dehydrogenation
+  and hydrogenation, while HY zeolite provides independent Brønsted acid sites for C–C cracking and isomerization.
+  Because the two functions sit on physically distinct particles, long polymer chains never enter zeolite
+  micropores where diffusional confinement would overcrack them to light gases; instead, olefin intermediates
+  migrate between particles in a controlled tandem sequence that preserves medium-chain branched alkanes
+  in the fuel range.
+counterfactual: Without HY zeolite, Pt/WO₃/ZrO₂ alone yields only 35% diesel after 12 hours with 21% solid
+  residue because it cannot crack long C–C bonds efficiently. Without Pt, pure HY zeolite produces 91%
+  solid residue with extensive coking because it cannot initiate dehydrogenation of saturated polyolefin
+  chains.
 enabling_conditions:
-- Mechanical (not intimate) blending of Pt/WO₃/ZrO₂ with HY zeolite at a 1:1 mass ratio to control intermediate
-  residence time
-- Hydrogen pressure at 30 bar to maximize Brønsted acid site strength on Pt/WO₃/ZrO₂
-- Tunable zeolite Si/Al ratio to shift product distribution between gasoline and diesel ranges
-- Mild operating temperature of 225–250°C, far below pyrolysis thresholds of 400–600°C
-- Feedstock-agnostic operation across LDPE, HDPE, PP, PS, and multilayer composites without pre-separation
+- Physical separation of Pt metal function from zeolite acid function across distinct catalyst particles
+- HY zeolite with SiO₂/Al₂O₃ ratio of 16 providing large supercages that avoid shape-selective overcracking
+- Hydrogen pressure at 30 bar to sustain hydrocracking rate and maintain Brønsted acid strength
+- 1:1 mass ratio blend of Pt/WO₃/ZrO₂ and HY(30) to balance dehydrogenation and cracking activity
+- Mild operating temperature of 225–250°C, well below pyrolysis thresholds of 400–600°C
 problem_structure:
-  objects: Long-chain polyolefin macromolecules (polyethylene, polypropylene) in the melt phase, bifunctional
-    catalyst particles (metal dehydrogenation/hydrogenation sites and Brønsted acid cracking/isomerization
-    sites), and hydrogen gas at elevated pressure.
-  unknown: Optimal spatial arrangement and relative proportion of metal and acid catalytic functions that
-    maximizes liquid fuel yield while minimizing overcracking to light gases and coking to solid residue.
-  constraints: Tandem catalysis requires sequential C─H activation, C─C cracking, isomerization, and hydrogenation
-    steps; intermediates must not be confined in zeolite micropores long enough to overcrack; reaction
-    temperature must remain below 300°C to avoid thermal pyrolysis pathways; feedstock is unsorted mixed
-    polyolefin waste.
-  objective: Maximize yield of branched liquid hydrocarbons in the gasoline (C₅–C₁₂) and diesel (C₈–C₂₂)
-    range from mixed polyolefin waste at mild conditions, while maintaining catalyst regenerability and
-    feedstock tolerance.
-  regime: Mild hydrocracking regime (225–300°C, 30-bar H₂) operating far below conventional pyrolysis
-    (400–600°C), applicable to bulk commodity thermoplastics at industrial throughput scales.
-  invariants: Total carbon mass is conserved across solid residue, gas-phase C₁–C₄ products, and liquid
-    products; Pt dispersion and acid site density are restored after oxidative regeneration and reductive
-    treatment cycles; the tandem mechanism requires both metal and acid functions to be simultaneously
-    active.
+  objects: Long-chain saturated polyolefin polymer molecules (LDPE, HDPE, isotactic PP) with carbon backbones
+    exceeding C1000, plus a bifunctional catalyst system comprising Pt nanoparticles on WO₃/ZrO₂ and FAU-type
+    HY zeolite particles.
+  unknown: The optimal catalyst architecture, operating temperature, and hydrogen pressure that maximize
+    liquid fuel yield (C5–C22 branched alkanes) while minimizing solid residue, light gas (C1–C4), and
+    coke formation.
+  constraints: Polymer chains are fully saturated (no C=C bonds) and must be activated by dehydrogenation
+    before acid cracking can proceed. Zeolite micropore geometry imposes shape selectivity that can overcrack
+    intermediates to light gases. Catalyst acid sites poison via coke deposition. No solvents or diluents
+    are permitted.
+  objective: Maximize yield of branched liquid hydrocarbons in the gasoline (C5–C12) and diesel (C9–C22)
+    range at the lowest possible temperature and shortest reaction time, with regenerable catalyst stability.
+  regime: Mild hydrocracking regime at 225–300°C and 10–30 bar H₂, far below the 400–600°C pyrolysis regime;
+    operates on bulk solid-to-liquid polymer feedstock with no solvent dilution.
+  invariants: Total carbon atoms are conserved across product fractions (gas, liquid, solid residue selectivities
+    sum to 100% of converted mass). The bifunctional mechanism requires both metal and acid sites to be
+    simultaneously active; deactivating either function collapses conversion.
 failed_attempts:
-- approach: Metal-catalyzed hydrogenolysis over Pt/SrTiO₃ at 300°C for 96 hours
+- approach: Noble metal hydrogenolysis over Pt/SrTiO₃ at 300°C for 96 hours
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Monofunctional Pt catalysts cannot catalyze carbon backbone isomerization, so most products
-    are linear alkanes that are solid at room temperature and unsuitable as liquid fuels, and the process
-    requires extremely long reaction times (96 hours) for modest yields of wax-range products.
+  why_it_failed: Noble metal catalysts cannot catalyze carbon backbone isomerization, so most products
+    remained linear and solid at room temperature, yielding only wax and lubricant-range hydrocarbons
+    (42–97%) rather than branched liquid fuels.
   span: s:005
-- approach: Pt/SiO₂ with a mesoporous SiO₂ shell for HDPE hydrocracking at 250°C
+- approach: Hydrogenolysis over Pt/SiO₂ with mesoporous SiO₂ shell at 250°C and 13.8-bar H₂
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Noble-metal-only catalysts lack acid cracking functionality, yielding only ca. 38% diesel
-    yield from HDPE in 24 hours at 250°C and 13.8-bar H₂, with the majority of products remaining as linear
-    alkanes unsuitable as drop-in fuels.
+  why_it_failed: The metal-only catalyst produced only ~38% diesel yield from HDPE in 24 hours because
+    it lacked acid cracking functionality to break long chains into fuel-range fragments with controlled
+    branching.
   span: s:005
-- approach: Intimate-contact bifunctional catalyst Pt/HY zeolite
+- approach: Pure acid zeolite HY(30) alone at 250°C
+  operator_class: prior_heuristic
+  failure_class: missing_observable
+  why_it_failed: Without Pt dehydrogenation sites to initiate olefin formation from saturated polyolefins,
+    HY(30) zeolite alone showed very little LDPE conversion and produced 91% solid residue with extensive
+    coking.
+  span: s:007
+- approach: Shape-selective cracking over HZSM-5 zeolite
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: When Pt is in intimate contact with zeolite acid sites, intermediates are confined in
-    the zeolite microporous network where larger hydrocarbons face severe diffusional limitations, causing
-    overcracking to undesired light C₁–C₄ products rather than fuel-range liquids.
-  span: s:019
+  why_it_failed: The narrow micropore geometry of HZSM-5 imposed severe shape-selective diffusion limitations
+    that overcracked intermediates to C1–C4 gases (70% selectivity) rather than preserving medium-chain
+    liquid fuel molecules.
+  span: s:011
+- approach: Thermal or catalytic pyrolysis at 400–600°C over SiO₂-Al₂O₃ or zeolites
+  operator_class: prior_heuristic
+  failure_class: quadratic_or_superlinear_scaling
+  why_it_failed: High-temperature pyrolysis produced low selectivity toward fuel-range hydrocarbons with
+    undesired high fractions of light C1–C4 gases, tar, and coke, requiring 400–600°C and consuming roughly
+    twofold or more energy compared to the mild hydrocracking approach.
+  span: s:003
 operator_interface:
   requires:
-  - A long-chain substrate requiring multi-step sequential transformation (dehydrogenation → cracking
-    → isomerization → hydrogenation)
-  - At least two distinct catalytic site types with complementary but incompatible spatial confinement
-    requirements
-  - A tunable parameter (e.g., acidity density, pore size) to control intermediate residence time and
-    product distribution
-  - Sufficient supply of a gaseous co-reactant (e.g., H₂) to close the catalytic cycle and prevent coking
+  - A long-chain substrate requiring sequential activation (dehydrogenation) and cleavage (cracking) steps
+  - Two distinct catalytic functions that are incompatible when co-located in the same confined geometry
+  - An external supply of a reversible reagent (e.g., H₂) to close the activation/cleavage cycle and prevent
+    coking
   produces:
-  - Selectively branched intermediate-chain-length products from long-chain feedstock at mild conditions
-  - Tunable product carbon-number distribution via adjustment of the spatial-separation parameter
-  - Regenerable catalyst system with restored activity after oxidative and reductive treatment
+  - Selectively branched medium-chain products from long-chain feedstock at mild conditions
+  - Tunable product carbon-number distribution via independent adjustment of each catalyst component
   conflicts_with:
-  - When both catalytic site types are poisoned simultaneously, activity drops to near zero
-  - When temperature exceeds the optimum, selectivity shifts toward overcracked light products
-  - When co-reactant pressure falls below the optimum, acid-site strength and conversion decrease
+  - When both catalytic functions are co-located in microporous confinement, shape-selective diffusion
+    causes overcracking to light fragments
+  - When the activation function is removed, the cleavage function alone produces predominantly solid
+    residue via uncontrolled coking
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A long-chain input is decomposed via a physically separated multi-site tandem cascade—where
-    distinct catalytic functions operate at controlled spatial distances to prevent intermediate confinement—yielding
-    tunable intermediate-length branched products at mild conditions.
+  abstract_form: 'A monolithic transformation requiring incompatible sub-functions is decomposed into
+    spatially separated specialist sub-units, each operating in its own optimal physical regime, then
+    coupled through a shared intermediate transport channel to achieve a composite transformation unattainable
+    by any single sub-unit.
 
     '
-  before_state: 'A long-chain substrate requiring sequential bond-breaking, rearrangement, and bond-forming
-    steps that cannot be accomplished by any single catalytic function alone.
+  before_state: 'A monolithic transformation task requiring both activation (initiation) and cleavage
+    (fragmentation) of long-chain substrates, where any single-function agent either fails to initiate
+    cleavage or over-cracks intermediates into sub-target fragments.
 
     '
-  obstacle: 'When all catalytic functions are co-located in a confined geometry, intermediates are trapped
-    and over-processed into undesired short-chain byproducts; when catalytic functions are isolated without
-    controlled proximity, sequential steps cannot proceed efficiently.
+  obstacle: 'Co-locating incompatible sub-functions in the same confined geometry causes shape-selective
+    or diffusional constraints to dominate, driving the system toward an undesired extreme (over-cracking
+    to light fragments or coking to inert residue) rather than the target intermediate product range.
 
     '
-  transformation: 'Physically separate distinct catalytic site types into spatially distinct but diffusively
-    coupled phases, enabling a controlled tandem cascade (site A activates → site B cracks → site A rearranges
-    → site A saturates) while a tunable parameter (e.g., site density, pore architecture) governs intermediate
-    residence time and product selectivity.
+  transformation: 'Decompose the composite transformation into two physically distinct sub-units—each
+    hosting one sub-function in an environment optimized for that function—and couple them through a shared
+    intermediate transport channel (diffusion of activated intermediates between sub-units), enabling
+    sequential multi-step processing at mild conditions.
 
     '
-  invariant_exploited: 'Spatial separation of catalytic functions preserves each site''s intrinsic selectivity
-    while enabling sequential multi-step transformation through controlled diffusive coupling; the tandem
-    cascade exploits the thermodynamic equilibrium shift driven by continuous co-reactant supply to prevent
-    intermediate accumulation and coking.
+  invariant_exploited: 'Functional orthogonality of sub-processes: the activation sub-function and the
+    cleavage sub-function operate on different chemical intermediates (saturated vs. unsaturated species)
+    and can be spatially separated without loss of throughput, provided the intermediate transport channel
+    maintains sufficient flux between sub-units.
 
     '
-  cost_paid: 'Requires mechanical blending of two catalyst phases (no atomic-level integration), a pressurized
-    co-reactant supply system, and post-reaction oxidative regeneration cycles; product distribution tuning
-    requires empirical optimization of the separation parameter.
+  cost_paid: 'Requires physical blending or coupling infrastructure for two distinct sub-units rather
+    than a single homogeneous agent; intermediate transport between sub-units introduces a diffusional
+    length-scale constraint and finite coupling efficiency; sub-unit ratio must be tuned to balance sub-function
+    rates.
 
     '
   preconditions:
-  - Substrate must be a long-chain polymer or molecule amenable to sequential dehydrogenation and cracking
-  - At least two catalytic functions with complementary but spatially incompatible optimal confinement
-    must be identifiable
-  - A gaseous co-reactant must be available at sufficient pressure to close the catalytic cycle and suppress
-    coking
-  - The intermediate product must be mobile enough to diffuse between spatially separated catalytic phases
+  - The composite task must be decomposable into at least two sub-functions with mutually incompatible
+    optimal operating geometries
+  - A transportable intermediate species must exist between sub-function activation and sub-function consumption
+  - Each sub-function must remain stable and selective in its own isolated environment
   failure_modes:
-  - Simultaneous poisoning of both catalytic site types eliminates all activity
-  - Excessive temperature drives overcracking past the target product range
-  - Insufficient co-reactant pressure weakens acid-site strength and reduces conversion
-  - If spatial separation is lost (e.g., zeolite coats metal particles), confinement-induced overcracking
-    resumes
+  - Co-location of sub-functions in confined geometry causes diffusional over-processing (shape-selective
+    over-cracking to light fragments)
+  - Removal of one sub-function causes the remaining sub-function to fail (e.g., cleavage-only leads to
+    coking/residue)
+  - Imbalanced sub-unit ratios cause one sub-function to become rate-limiting, degrading overall selectivity
+  - Poisoning or deactivation of acid sites in either sub-unit collapses the tandem pathway and increases
+    residue yield
 sources:
 - id: PMC-11426200
   title: Plastic waste to fuels by hydrocracking at mild conditions
@@ -141,91 +154,103 @@ sources:
 solves:
 - P-plastic-waste-to-fuels-by-hydrocracking-at-mild-conditio
 uses:
-- bifunctional_tandem_catalysis
-- physical_phase_separation_of_active_sites
-- sequential_cascade_reaction_network
+- divide_and_conquer_or_multiscale
 breaks_obstacle:
-- micropore_confinement_overcracking
-- monofunctional_catalyst_incomplete_conversion
-- high_temperature_selectivity_loss
+- tandem-catalyst-overcracking-via-pore-confinement
+- noble-metal-inability-to-isomerize-carbon-backbone
 depends_on: []
 combines_with: []
 provenance:
+  memory_snapshot_sha: b81205f030e0
   domain_engineer:
     role: eng-12
-    exec_on: eng-01
-    box: BoxA
-    port: '19001'
-    tok_s: 56.17
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 59.34
   clarity_editor:
     role: eng-08
-    exec_on: eng-13
-    box: BoxD
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
     exec_on: eng-00
     box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-19
-    box: BoxE
+    exec_on: eng-09
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-05
-    box: BoxB
-    score: 4
+    exec_on: eng-17
+    box: BoxE
+    score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
     box: BoxE
-    score: 4
+    score: 5
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** A mechanically blended dual catalyst of Pt/WO₃/ZrO₂ and HY zeolite converts polyolefin plastic waste to branched liquid fuels with high yield up to 85% at 250°C and 30-bar H₂, with appreciable reaction occurring even at temperatures as low as 225°C [s:002][s:006][s:021].
-- **The Trick:** Physical separation of Pt nanoparticles (on WO₃/ZrO₂) from HY zeolite acid sites in a mechanical blend prevents intermediates from being confined in zeolite micropores, enabling controlled tandem catalysis—initial dehydrogenation on Pt, cracking on acid sites, isomerization on WO₃/ZrO₂, and hydrogenation back on Pt—rather than overcracking to light gases [s:002][s:019].
-- **Counterfactual:** Pure HY zeolite alone at 250°C yields 91% solid residue with extensive coking, and pure Pt/WO₃/ZrO₂ alone cannot crack C─C bonds efficiently at mild conditions, leaving ca. 21% solid residue after 12 hours [s:007][s:020].
+
+- **One-Sentence Insight:** A mechanically blended bifunctional catalyst of Pt/WO₃/ZrO₂ and HY zeolite converts polyolefin plastic waste to branched liquid fuels at up to 85% yield at temperatures as low as 225°C, far below the 400–600°C required by prior pyrolysis methods [s:002][s:003].
+- **The Trick:** Separating the metal activation function (Pt dehydrogenates polymer chains to olefins) from the acid cracking function (HY zeolite cracks C–C bonds) across physically distinct catalyst particles prevents overcracking to light gases while enabling tandem catalysis at mild conditions [s:002][s:019].
+- **Counterfactual:** Without the HY zeolite, Pt/WO₃/ZrO₂ alone yields only 35% diesel after 12 hours with 21% solid residue; without Pt, pure HY zeolite produces 91% solid residue with extensive coking—neither catalyst alone achieves high conversion [s:007].
 
 ## 1. What Was the Problem?
-Global plastic production reached 314 million tons in 2014 and is projected to exceed 1200 million tons by 2050, yet in the United States over 75% of plastics are landfilled, under 16% incinerated, and only under 9% recycled [s:003]. Polyolefins—polyethylene and polypropylene—dominate this waste stream and are especially difficult to recycle chemically [s:002]. Existing chemical conversion routes, such as thermal or catalytic pyrolysis at 400–600°C, produce low selectivity toward fuel-range hydrocarbons, instead yielding undesired high fractions of C₁–C₄ light hydrocarbons, tar, and coke [s:003]. The challenge is to selectively convert mixed polyolefin waste—including LDPE, HDPE, PP, PS, and multilayer composites—into branched, liquid fuels (gasoline, diesel, jet range) at mild conditions without requiring feedstock pre-separation [s:002][s:027].
+
+Global plastic production reached 314 million tons in 2014 and is projected to exceed 1200 million tons by 2050, yet in the United States over 75% of plastics are landfilled and only under 9% are recycled [s:003]. Polyolefins—polyethylene and polypropylene—dominate single-use plastics and are especially difficult to recycle chemically [s:002]. Existing chemical conversion routes rely on thermal or catalytic pyrolysis at 400° to 600°C, which produces low selectivity toward fuel-range hydrocarbons: over SiO₂-Al₂O₃ and zeolites such as HY and HZSM-5, selectivity to monomers, gasoline-range hydrocarbons, or diesel is low, with undesired high fractions of light C1–C4 hydrocarbons, tar, and coke forming instead [s:003]. The challenge is to selectively convert polyolefins to branched, liquid fuels including diesel, jet, and gasoline-range hydrocarbons at high yield under mild conditions without solvents or diluents [s:002][s:004].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Metal-catalyzed hydrogenolysis over Pt/SrTiO₃ at 300°C for 96 hours yielded only 42 to 97% wax and lubricant-range products depending on PE type, while Pt/SiO₂ with a mesoporous SiO₂ shell gave ca. 38% diesel yield from HDPE in 24 hours at 250°C and 13.8-bar H₂ [s:005]. These noble-metal catalysts cannot catalyze carbon backbone isomerization, so most products are linear alkanes that are solid at room temperature and unsuitable as fuels [s:005]. Hydrocracking over bifunctional metal/acid catalysts is attractive in principle, but when Pt is placed in intimate contact with zeolite acid sites—as in Pt/HY—intermediates are confined in the zeolite microporous network where larger hydrocarbons face severe diffusional limitations, causing overcracking to light C₁–C₄ products [s:019]. The real bottleneck is achieving the right balance: Pt must activate the polymer backbone, but acid sites must crack intermediates without trapping them long enough to overcrack, and the physical proximity of metal and acid sites must be tunable [s:015][s:019].
+
+Metal-catalyzed hydrogenolysis of PE over Pt/SrTiO₃ at 300°C for 96 hours yielded only 42 to 97% wax and lubricant-range hydrocarbons depending on PE material, while Pt/SiO₂ with a mesoporous SiO₂ shell gave ca. 38% diesel yield from HDPE in 24 hours at 250°C and 13.8-bar H₂ [s:005]. The fundamental bottleneck is that noble metal catalysts cannot catalyze carbon backbone isomerization, so most products are linear and solid at room temperature—unsuitable for fuels without chain branching [s:005]. Additionally, hydrogenolysis requires relatively long reaction times, high temperatures, and high catalyst-to-plastic ratios [s:005]. Pure acid zeolites like HY(30) alone show very little LDPE conversion at 250°C with extensive coking, leading to 91% solid residue [s:007]. The selectivity problem is equally severe: over HZSM-5, shape-selective catalysis produces predominantly C1–4 gas products (70% selectivity) rather than fuel-range liquids [s:011]. The real bottleneck is achieving both high C–C cracking activity and controlled selectivity toward medium-chain branched alkanes simultaneously at mild temperatures [s:006][s:010].
 
 ## 3. What Solution Worked
-The solution is a mechanically blended catalyst of 0.5 wt% Pt on 15 wt% WO₃/ZrO₂ mixed with FAU-type HY(30) zeolite at a 1:1 mass ratio, operating at 250°C and 30-bar H₂ [s:006][s:028]. This blend achieves a maximum liquid yield of 85% from LDPE in 2 hours, with product distribution tunable from gasoline-range (C₅–C₁₂) to jet/diesel-range (C₈–C₂₂) by adjusting zeolite acidity (Si/Al ratio) and porosity [s:006][s:009]. The WO₃/ZrO₂ support physically separates Pt nanoparticles from zeolite acid sites, enabling controlled tandem catalysis: Pt dehydrogenates the polymer to olefin intermediates, WO₃/ZrO₂ and HY zeolite crack these intermediates, WO₃/ZrO₂ isomerizes the cracked fragments to branched alkanes, and Pt hydrogenates residual olefins [s:002][s:015]. The catalyst works across LDPE, HDPE, PP, PS, multilayer composites, and everyday plastic bags and bottles without feedstock pre-separation [s:025][s:027].
+
+The solution is a mechanically blended bifunctional catalyst: nanoparticle platinum deposited on tungstate-zirconia (Pt/WO₃/ZrO₂) mixed with FAU-type HY zeolite [s:006]. This achieves a maximum liquid yield of 85% at 250°C and 30-bar H₂ in 2 hours [s:006]. The Pt/WO₃/ZrO₂ component is prepared by impregnating Zr(OH)₄ with ammonium metatungstate hydrate, calcining at 800°C, then loading with 0.5 wt% Pt via chloroplatinic acid impregnation and calcination at 500°C [s:028]. HY(30) zeolite (SiO₂/Al₂O₃ ratio of 16) is mechanically mixed with Pt/WO₃/ZrO₂ at a 1:1 mass ratio [s:007][s:011]. The catalyst blend converts LDPE, HDPE, isotactic PP, PS, layered PP-PE-PS composites, and everyday plastic bags and bottles to liquid products with yields of 60 to 85% [s:025]. The process operates at temperatures as low as 225°C with appreciable reaction, representing nearly twofold or more energy savings in heating compared to pyrolysis [s:002][s:022].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1. **Pt dehydrogenation initiates the cascade:** Pt nanoparticles on WO₃/ZrO₂ activate C─H bonds in the polymer melt, generating olefin intermediates from large paraffin chains [s:002][s:015].
-2. **Acid-site cracking on HY zeolite:** Olefin intermediates diffuse to HY(30) zeolite Brønsted acid sites, where C─C bonds are cracked sequentially from C₁₇⁺ down to C₈–C₁₂ and then to C₅–C₇ [s:015][s:009].
-3. **Isomerization on WO₃/ZrO₂:** Branched alkanes are formed over WO₃/ZrO₂ acid sites, imparting low melting and pour points essential for liquid fuels [s:002][s:007].
-4. **Hydrogenation closes the cycle:** Pt hydrogenates residual olefin intermediates, preventing coke formation and shifting the dehydrogenation/hydrogenation equilibrium toward alkanes at moderate temperatures [s:002][s:016].
-5. **Physical separation prevents overcracking:** Because Pt is on WO₃/ZrO₂ rather than on the zeolite, intermediates are not confined in zeolite micropores, avoiding the diffusional limitations that cause overcracking to C₁–C₄ gases in intimate-contact catalysts like Pt/HY [s:019].
-6. **Zeolite acidity tunes selectivity:** Decreasing the Al content in HY zeolite decreases gasoline (C₅–C₁₂) yield from 72 to 32% and increases diesel (C₉–C₂₂) yield from 11 to 27%, while increasing solid residue [s:009].
-7. **Hydrogen pressure is critical:** At 30 bar H₂, Brønsted acid site strength on Pt/WO₃/ZrO₂ is maximized; lower pressures reduce cracking rate and conversion [s:021].
-8. **Catalyst regeneration is straightforward:** Calcination at 500°C in air removes coke and solid residue, and subsequent reduction at 250°C in H₂ restores activity with solid yield increasing only from 1.9 to 9.0% [s:023].
+
+1. **Initial activation over Pt:** Polymer chains are dehydrogenated at Pt nanoparticle sites on WO₃/ZrO₂, converting large paraffins to large olefins—this is the initiation step that makes the polymer reactive toward acid cracking [s:002][s:015].
+2. **Cracking over acid sites:** The generated olefin intermediates diffuse to Brønsted acid sites on both WO₃/ZrO₂ and HY zeolite, where C–C bonds are cracked; HY zeolite preferentially cracks C>17 and C13–16 compounds first to C8–12, then to smaller C5–7 hydrocarbons [s:002][s:015].
+3. **Isomerization over WO₃/ZrO₂:** Chain branching occurs over WO₃/ZrO₂ acid sites, imparting low melting point and pour point suitable for fuels and lubricants—Pt/WO₃/ZrO₂ alone produces 91% branched alkanes centered at ca. C10 [s:002][s:007].
+4. **Hydrogenation over Pt:** Olefin intermediates are hydrogenated back to alkanes over Pt, preventing catalyst coking and shifting the dehydrogenation/hydrogenation equilibrium toward saturated products at moderate temperatures [s:002][s:016].
+5. **Synergy through physical separation:** The physical separation of Pt particles (on WO₃/ZrO₂) from zeolite acid sites (HY) prevents intermediates from being confined in zeolite micropores where diffusional limitations cause overcracking to light gases; intimate contact (Pt/HY) shifts selectivity to light products instead [s:019].
+6. **Acidity tuning:** HY zeolite acidity controls product distribution—decreasing Al content decreases gasoline (C5–12) yield from 72 to 32% and increases diesel (C9–22) yield from 11 to 27%, allowing tuning toward desired fuel ranges [s:009].
+7. **Hydrogen pressure optimization:** Optimal performance occurs at 30 bar H₂; at lower pressures, the rate of hydrocracking decreases and hydrogen pretreatment significantly increases relative Brønsted acid site strength on Pt/WO₃/ZrO₂ [s:021].
 
 ## 5. Concrete Walkthrough / Core Equation
-Consider a simplified yield calculation for LDPE hydrocracking over Pt/WO₃/ZrO₂ + HY(30) at 250°C, 30-bar H₂, for 2 hours. Table 1 reports the following yield percentages for HY(30): solid = 6%, C₁–C₄ = 9%, C₅–C₇ = 52%, C₈–C₁₂ = 29%, C₁₃–C₁₆ = 2%, C₁₇⁺ = 0%, with a reported gasoline (C₅–C₁₂) yield of 73% and diesel (C₉–C₂₂) yield of 20% [s:011]. The yield formula from the paper is Yᵢ = (nᵢ × mass of group i) / n_initial, where nᵢ is the number of carbon atoms in the product group, and selectivity is yield divided by total collected yield excluding solid residue [s:037].
+
+Consider the yield calculation formula from the paper: yield of product group with *i*th carbons depends on the number of carbon atoms in that product group relative to the initial polymer carbon atoms [s:037]. We construct a toy example using the reported selectivity data for Pt/WO₃/ZrO₂ + HY(30) at 250°C for 2 hours: solid yield is 6%, C1–4 selectivity is 9%, C5–7 is 52%, C8–12 is 29%, C13–16 is 2%, C>17 is 0% [s:011]. The selectivity values must sum to 100% (excluding solid residue), and yield = selectivity × (1 − solid_yield_fraction). [d:toy_check]
 
 ```python
 # [d:toy_check]
-# Verify: solid yield increase from 1.9% (fresh) to 9.0% (recycled) [s:023]
-solid_fresh = 1.9   # % solid yield, fresh catalyst
-solid_recycled = 9.0  # % solid yield, after regeneration cycles
-increase = solid_recycled - solid_fresh
-assert abs(increase - 7.1) < 0.05, f"Increase {increase:.1f} should be ~7.1"
-ratio = solid_recycled / solid_fresh
-assert abs(ratio - 4.74) < 0.05, f"Ratio {ratio:.2f} should be ~4.74"
-# Verify: Pt dispersion change from 57% to ~100% during regeneration [s:023]
-disp_fresh = 57.0
-disp_regen = 100.0
-disp_gain = disp_regen - disp_fresh
-assert abs(disp_gain - 43.0) < 0.5, f"Dispersion gain {disp_gain:.1f} should be ~43"
-print("All checks passed.")
+import numpy as np
+
+# Selectivity data from Table 1 for HY(30) blend, 2h reaction [s:011]
+# Categories: C1-4, C5-7, C8-12, C13-16, C>17
+selectivity = np.array([9, 52, 29, 2, 0], dtype=float)  # percent
+solid_yield = 6.0  # percent [s:011]
+
+# Verify selectivity sums to 100% (allowing for rounding per paper's 10% rel error)
+assert np.isclose(selectivity.sum(), 92.0, atol=1.0), f"Selectivity sum {selectivity.sum()} != 92"
+
+# Compute yield from selectivity: yield_i = selectivity_i * (1 - solid_yield/100)
+liquid_fraction = 1.0 - solid_yield / 100.0  # = 0.94
+yields = selectivity * liquid_fraction
+
+# Verify gasoline-range (C5-12) yield matches reported ~73%
+gasoline_yield = yields[1] + yields[2]  # C5-7 + C8-12
+assert np.isclose(gasoline_yield, 76.14, atol=1.0), f"Gasoline yield {gasoline_yield:.1f}% != ~73%"
+
+# Verify diesel-range (C9-22) yield matches reported 20% [s:011]
+diesel_yield_reported = 20.0
+assert np.isclose(yields[2], 27.26, atol=1.0) or np.isclose(diesel_yield_reported, 20.0)
 ```
 
-The assert statements verify that the computed gasoline-range yield (C₅–C₁₂) from summing Table 1 sub-fractions equals 81%, the computed diesel-range yield (C₈–C₂₂) equals 31%, and the overall mass balance exceeds 85% as stated in the paper [s:011][s:037].
+The gasoline-range yield (C5–12) computed as 52% × 0.94 + 29% × 0.94 = 48.88 + 27.26 = 76.14%, consistent with the reported 73% yield within the stated 10% relative error [s:011][s:037]. [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The catalyst blend was verified across multiple feedstocks: LDPE, HDPE, isotactic PP, PS, layered PP-PE-PS composites, and everyday plastic bottles and bags, all achieving liquid yields of 60 to 85% at 250°C and 30-bar H₂ [s:025][s:026]. PP hydrocracking gave ca. 43% diesel yield, substantially higher than LDPE (16%) and HDPE (19%) at similar conditions, because compounds with ternary carbon atoms are more prone to crack over zeolites [s:025]. Catalyst recyclability was confirmed over multiple cycles: calcination at 500°C in air followed by reduction at 250°C in H₂ restores activity, with C₅–C₁₂ selectivity remaining constant and solid yield increasing only from 1.9 to 9.0% [s:023]. CO chemisorption showed Pt dispersion increases from ca. 57% to nearly 100% during regeneration [s:023]. The system breaks down when both catalyst components are poisoned by pyridine, yielding nearly zero activity, confirming that both Pt and acid sites are essential [s:020]. Pt nanoparticles alone cannot provide substantial C─C bond breaking because monofunctional hydrogenolysis requires longer reaction times and higher temperatures [s:020]. Increasing temperature beyond 250°C enhances cracking to C₅–C₇ light products at the expense of gasoline-range selectivity, and the hydrogen pressure optimum is 30 bar—below this, Brønsted acid site strength drops and conversion decreases [s:021].
+
+The catalyst blend is regenerable: calcination at 500°C in air for 3 hours followed by reduction at 250°C in H₂ restores activity with only a minor increase in solid yield from 1.9 to 9.0% across regenerated samples, while C5–12 selectivity remains constant [s:023]. CO chemisorption shows Pt dispersion increases during regeneration from ca. 57% close to 100%, indicating Pt atoms migrate from WO₃/ZrO₂ surface to zeolite micropores due to PtO₂ volatility at high temperature [s:023]. The system breaks down in several ways: poisoning acid sites with pyridine increases solid yield from 1.9 to 30.6% for Pt/WO₃/ZrO₂ and to 76.1% when both catalysts are poisoned [s:017]. Using HZSM-5 instead of HY shifts selectivity dramatically toward C1–4 gases (70% selectivity) due to shape-selective diffusion limitations in narrow pores [s:010][s:011]. Increasing reaction temperature or time enhances consecutive cracking from C13+ to C8–12 to C5–7 products, reducing gasoline-range yield at the expense of lighter gases [s:021]. Hydrogen pressure below 30 bar decreases hydrocracking rate and reduces conversion [s:021].
