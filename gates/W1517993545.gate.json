@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "W1517993545",
   "md_path": "streams/ai-solved-science/solved/1995-learning-bayesian-networks-the-combination-of-knowledge-and-statisti-w1517993545.md",
-  "md_sha256": "6a79a785b791f4a66854535f78396e108a6fb13bb486238c2df8a2da6f5a84c7",
+  "md_sha256": "fa46bc87a2b082c08bdbad78ca008f42439cbaa050ab31c7e09ef261560d373d",
   "source_sha256": "cbc8f794518e7c559bcec127adda5780ff8daec6b261e942b1d6546b1a9ce529",
   "canonical_title": "Learning Bayesian Networks: The Combination of Knowledge and Statistical Data",
   "canonical_year": 1995,
@@ -18,5 +18,5 @@
   "critic_score": 5,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T03:05:15.699598+00:00"
+  "verified_at": "2026-12-09T05:35:38.052303+00:00"
 }
