@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract strategic/incentive/identification bottleneck, exact mechanism/theorem that solved it, toy 2-player/2-variable walkthrough, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-08 23:45 UTC] `ARXIV-2403.17515` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 23:48 UTC] `ARXIV-2008.12032` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 23:53 UTC] `ARXIV-2108.02547` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-08 23:58 UTC] `ARXIV-2407.05460` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=probabilistic_method_or_concentration)
@@ -27,3 +26,4 @@ Extract strategic/incentive/identification bottleneck, exact mechanism/theorem t
 - [2026-12-09 00:39 UTC] `ARXIV-2305.11381` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)
 - [2026-12-09 00:45 UTC] `ARXIV-1907.03643` (`quarantined`): Quarantined on ['ungrounded_number_in_claim:3578999101010'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 00:48 UTC] `ARXIV-2008.08991` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=game_theoretic_or_mechanism_design)
+- [2026-12-09 00:54 UTC] `ARXIV-1810.08243` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=game_theoretic_or_mechanism_design)

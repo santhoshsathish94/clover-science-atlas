@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1810.08243",
+  "md_path": "streams/economics/solved/2018-fair-cake-cutting-in-practice-arxiv-1810.08243.md",
+  "md_sha256": "7247e85fb26120f23dc5ca367be8e330cb30d86fdd0a0d305e8736d7d1de7452",
+  "source_sha256": "f167211cd9973f374fd40bf0a5007e5a031a65cd01b246b012774104ce8f3335",
+  "canonical_title": "Fair Cake-Cutting in Practice",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T00:54:21.796819+00:00"
+}
