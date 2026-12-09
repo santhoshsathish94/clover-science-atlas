@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-3615424",
+  "md_path": "streams/neuroscience/solved/2012-autistic-like-behaviour-and-cerebellar-dysfunction-in-purkinje-cell-pmc-3615424.md",
+  "md_sha256": "9b5b92eed5cc12a128057cf31e1da2230fbdfd652409ddee16698a72847bd503",
+  "source_sha256": "b38625bf9fa549f0e557fac2cf1eef0a572e620622c361dc4ed87a220027a0a7",
+  "canonical_title": "Autistic-like behaviour and cerebellar dysfunction in Purkinje cell Tsc1 mutant mice",
+  "canonical_year": 2012,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T11:35:43.260217+00:00"
+}
