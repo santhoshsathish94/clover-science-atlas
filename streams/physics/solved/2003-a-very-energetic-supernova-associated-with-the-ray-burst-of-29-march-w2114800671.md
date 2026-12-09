@@ -12,145 +12,129 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9b0b4fbc5d0b874b42a279181ca6b7da0b4bc85053c799414231ffd8d90dc3f3
-one_sentence_insight: A nearby, extremely energetic gamma-ray burst was shown to host
-  a hypernova, proving that massive star collapse drives classical long-duration GRBs.
-the_trick: Researchers decomposed the fading optical spectra of GRB030329 into a power-law
-  afterglow component and a scaled SN1998bw supernova template, isolating the supernova
-  SN2003dh that emerged as the afterglow dimmed. Broad absorption lines and an expansion
-  velocity of 36,000 km/s confirmed a hypernova, while the temporal coincidence with
-  the GRB ruled out delayed-explosion models.
-counterfactual: Without spectral decomposition of a burst close enough (810 Mpc) to
-  resolve the supernova light curve, the supernova signature would have remained buried
-  in the afterglow, leaving the physical engine of classical cosmological GRBs unconfirmed.
+one_sentence_insight: Spectral decomposition of the fading optical afterglow of GRB030329 revealed an
+  emerging hypernova, proving that classical energetic gamma-ray bursts result from massive star collapse.
+the_trick: The authors modeled each observed spectrum as a linear combination of a power-law afterglow
+  continuum and a scaled template of SN1998bw, fitting three parameters (spectral index, afterglow amplitude,
+  supernova amplitude) via least-squares. This cleanly separated the non-thermal afterglow from the thermal
+  supernova signature, exposing broad absorption and emission lines characteristic of Type Ic hypernovae
+  that were otherwise buried in the afterglow continuum.
+counterfactual: Without spectral decomposition, the broad supernova features (Si II, Mg I], [O I]) would
+  have remained hidden inside the power-law afterglow continuum, leaving the GRB–hypernova connection
+  for a classical cosmological burst unproven. The closest burst GRB980425 was too underluminous to settle
+  the question on its own.
 enabling_conditions:
-- GRB030329 was both energetic (classical burst) and close enough (z = 0.1685, 810
-  Mpc) for detailed spectroscopic follow-up
-- SN1998bw provided a validated spectral template for Type Ic hypernovae to use in
-  decomposition fitting
-- UVES on the VLT delivered high-quality redshift and time-resolved spectroscopy from
-  5 to 33 days post-burst
-- The afterglow faded sufficiently fast relative to the supernova rise, allowing temporal
-  separation of the two components
+- Close enough redshift (z = 0.1685) that the supernova emerges above the afterglow within 10–30 days
+- Availability of a well-characterized template spectrum (SN1998bw) at multiple evolutionary phases
+- High-quality UVES spectroscopy on the VLT providing sufficient signal-to-noise for decomposition
+- Dense spectroscopic follow-up cadence (5 to 33 days post-burst) capturing the transition from afterglow-dominated
+  to supernova-dominated emission
 problem_structure:
-  objects: Time-resolved optical spectra of a gamma-ray burst afterglow, a supernova
-    template spectrum (SN1998bw), a power-law spectral index, and redshift-corrected
-    rest-frame temporal profiles.
-  unknown: Whether a classical energetic GRB is physically associated with a Type
-    Ic hypernova, and the expansion velocity and spectral type of the associated supernova.
-  constraints: The afterglow and supernova are spatially and spectrally superimposed
-    in the same observed spectrum; the supernova is orders of magnitude fainter than
-    the early afterglow; template validity assumes SN1998bw is representative; afterglow
-    must follow a simple power law for clean decomposition.
-  objective: Isolate the supernova component from the combined afterglow-plus-supernova
-    spectrum and confirm Type Ic hypernova classification with measured expansion
-    velocity.
-  regime: Intermediate redshift (z ~ 0.17), days-to-weeks post-burst restframe, optical
-    to near-UV wavelength range, where afterglow luminosity transitions from dominant
-    to sub-dominant relative to the supernova.
-  invariants: The redshift z = 0.1685 is fixed by absorption lines; the power-law
-    spectral index of the afterglow remains approximately constant over the observation
-    window; the supernova template shape (line ratios and widths) is assumed invariant
-    from SN1998bw.
+  objects: Time-series optical spectra of a gamma-ray burst afterglow, each consisting of flux measurements
+    on a wavelength grid; a supernova spectral template (SN1998bw) at various epochs; a power-law model
+    for the non-thermal afterglow continuum.
+  unknown: The relative amplitudes and spectral index separating the afterglow and supernova components
+    in each epoch's spectrum, and the identification of emergent supernova features (broad lines, expansion
+    velocity).
+  constraints: The afterglow follows a power-law in wavelength (f_lambda proportional to lambda to the
+    negative (beta+2)); the supernova template shape is fixed from SN1998bw and scaled by a single amplitude;
+    the two components share the same redshift and are observed through the same instrument and epoch.
+  objective: Isolate and identify the supernova contribution in each spectrum to confirm or deny a GRB–hypernova
+    association for a classical, energetic, cosmological burst.
+  regime: Cosmological redshift (z ~ 0.17), optical to near-UV restframe wavelengths (4000–7500 Angstroms),
+    5–33 days post-burst, where the afterglow power-law decline allows a supernova to emerge photometrically
+    and spectroscopically.
+  invariants: The redshift z = 0.1685 is fixed for all epochs; the supernova template spectral shape (modulo
+    evolutionary scaling) is constant; the afterglow spectral index beta remains approximately stable
+    across epochs; the total isotropic gamma-ray energy (~9 × 10^51 erg) is a single burst property.
 failed_attempts:
-- approach: Reliance on the single low-redshift GRB980425/SN1998bw association as
-    evidence for the GRB-supernova connection
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: GRB980425 occurred at z = 0.0085 with a gamma-ray energy budget four
-    orders of magnitude below typical long-duration bursts, making it an unrepresentative
-    outlier that could not confirm whether the supernova-GRB link extends to the classical
-    cosmological GRB population.
-  span: s:003
-- approach: Spectroscopic identification of the underlying supernova in distant classical
-    GRBs without spectral decomposition
+- approach: Relying on GRB980425/SN1998bw as proof of the GRB–supernova connection
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: The extreme faintness and distance of classical GRBs made the supernova
-    component impossible to resolve spectroscopically, as it was completely overwhelmed
-    by the brighter afterglow at all previously observed distances.
-  span: s:004
-- approach: The supranova model proposing explosions in evolved stars with delayed
-    core collapse
+  why_it_failed: GRB980425 was at z = 0.0085 with an isotropic energy of ~8 × 10^47 erg, roughly four
+    orders of magnitude below typical long-duration GRBs, making its progenitor population potentially
+    distinct from classical cosmological bursts and leaving skeptics unconvinced of a universal connection.
+  span: s:003
+- approach: Broadband photometry to detect a supernova bump in the afterglow light curve
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The supranova model could not be ruled out without a burst showing
-    precise temporal coincidence between the GRB and the supernova; the tight timing
-    of SN2003dh with GRB030329 and the high nickel abundance directly contradicted
-    the predicted delay.
-  span: s:007
+  why_it_failed: The optical afterglow is bright and non-thermal with a power-law shape that initially
+    masks the emerging supernova contribution, making it impossible to distinguish a supernova bump from
+    afterglow variability using photometry alone without spectroscopic decomposition.
+  span: s:004
+- approach: Direct spectroscopic identification of supernova features without template decomposition
+  operator_class: prior_heuristic
+  failure_class: ill_conditioning
+  why_it_failed: The broad supernova absorption features — the definitive diagnostic — remained buried
+    beneath the afterglow continuum in raw spectra, making it impossible to confirm or deny a supernova
+    association without explicitly modeling and subtracting the non-thermal power-law component.
+  span: s:017
 operator_interface:
   requires:
-  - A composite signal formed by linear superposition of at least two physically distinct
-    components
-  - At least one component has a known or well-characterized template shape (spectral,
-    temporal, or spatial)
-  - The components are separable in at least one domain (spectral shape, temporal
-    evolution, or spatial morphology)
-  - Sufficient signal-to-noise ratio to constrain free parameters of the decomposition
+  - A known template shape for the hidden component (or a parametric family spanning plausible templates)
+  - A parametric model for the dominant contaminating component (e.g., power-law, polynomial)
+  - Spectral or temporal resolution sufficient to distinguish template features from the contaminant shape
+  - At least as many independent spectral bins as free parameters (well-conditioned design matrix)
   produces:
-  - Isolated component amplitudes and shapes for each constituent of the superposition
-  - Residual signal after subtraction of all modeled components, enabling detection
-    of unmodeled contributions
+  - Isolated amplitude and shape parameters of the hidden component, disentangled from the contaminant
+  - Residual spectrum attributable solely to the hidden component, suitable for feature identification
   conflicts_with:
-  - When the template component is a poor match for the true underlying component
-    shape, yielding biased amplitude estimates
-  - When two components share nearly identical functional forms (e.g., similar power-law
-    indices), making the decomposition degenerate
-  - When the composite signal is dominated by noise such that component amplitudes
-    are unconstrained
+  - When the hidden component's spectral shape is too dissimilar to any available template, template mismatch
+    biases the decomposition
+  - When the contaminant and hidden component are nearly collinear over the observed band, variance inflation
+    makes amplitudes degenerate
 operator_card:
   operator_class: orthogonalization_or_nuisance_cancellation
-  abstract_form: 'A composite signal modeled as a linear superposition of a parametric
-    nuisance component and a scaled known template is decomposed by fitting both simultaneously,
-    isolating the template component from the nuisance.
+  abstract_form: 'A composite observed signal is modeled as a linear superposition of a parametric nuisance
+    component and a scaled known template of the target component; least-squares fitting of the nuisance
+    parameters and template amplitude isolates the target component from beneath the dominant contaminant.
 
     '
-  before_state: 'A single observed signal that is the sum of a bright, slowly varying
-    nuisance component and a fainter, structured target component, where the target
-    is not directly resolvable from the nuisance by simple thresholding or bandpass
-    filtering.
+  before_state: 'A single observed signal (spectrum, light curve, or time series) in which a weak, structured
+    target component is buried beneath a bright, smooth, non-thermal nuisance component whose amplitude
+    dominates in the observed band.
 
     '
-  obstacle: 'The target component is orders of magnitude fainter than the nuisance
-    component and spectrally or morphologically overlapping with it, so direct observation
-    of the target is impossible without first removing the nuisance contribution.
+  obstacle: 'The nuisance component''s amplitude and spectral shape overwhelm the target component, making
+    direct feature identification impossible; the target''s diagnostic signatures are spectrally coincident
+    with the nuisance continuum and cannot be isolated by simple thresholding or bandpass filtering.
 
     '
-  transformation: 'Construct a joint parametric model consisting of (1) a nuisance
-    component with a flexible functional form (e.g., power law) and (2) a scaled version
-    of a known template for the target component; fit both simultaneously to the observed
-    data, then subtract the fitted nuisance to isolate the target.
+  transformation: 'Construct a design matrix whose columns are (1) a parametric nuisance model (e.g.,
+    power-law with free spectral index and amplitude) and (2) a fixed-shape template of the target component
+    at a known or scanned evolutionary phase; solve the linear least-squares system for nuisance parameters
+    and template amplitude, then subtract the fitted nuisance to yield the residual target spectrum.
 
     '
-  invariant_exploited: 'The nuisance and target components occupy distinguishable
-    regions of the joint parameter-function space (different spectral shapes, different
-    temporal evolution laws), so their linear superposition is identifiable given
-    sufficient spectral or temporal coverage.
+  invariant_exploited: 'The nuisance component and the target template occupy distinct, non-degenerate
+    subspaces of the observed spectral (or temporal) domain — their shapes are sufficiently different
+    that the design matrix is well-conditioned, allowing linear separation without mutual cancellation.
 
     '
-  cost_paid: 'Dependence on the accuracy of the template (mismatch introduces systematic
-    bias in the target amplitude); additional free parameters for the nuisance model
-    increase variance; requires multi-epoch or multi-band data to break degeneracies
-    between components.
+  cost_paid: 'Requires a reliable template of the target component (introducing template-mismatch bias
+    if the true target deviates from the template); requires the nuisance model to be correctly parameterized
+    (a wrong nuisance shape leaks into the residual); variance of the amplitude estimates inflates as
+    the spectral overlap between nuisance and template increases (analogous to 1/sin²θ Frisch–Waugh–Lovell
+    inflation).
 
     '
   preconditions:
-  - A reliable template exists for at least one component of the superposition
-  - The nuisance component follows a smooth, low-dimensional parametric form (e.g.,
-    power law, polynomial)
-  - Observations span a range (spectral, temporal, or spatial) where the two components
-    have measurably different profiles
-  - The composite signal is well approximated by a linear combination of the two components
-    (no significant nonlinear coupling)
+  - A parametric family for the nuisance component exists and captures its dominant shape (e.g., power-law
+    index range is bounded)
+  - A template of the target component is available from a previously resolved instance of the same class
+  - The observed band provides enough independent spectral bins to constrain all free parameters without
+    degeneracy
+  - The target component's flux is non-negligible relative to the nuisance at the epoch of observation
+    (signal-to-contaminant ratio is not vanishingly small)
   failure_modes:
-  - Template mismatch — if the true target component differs substantially from the
-    assumed template, the fitted amplitude and shape are systematically biased
-  - Spectral or temporal degeneracy — if the nuisance and target components have similar
-    functional forms over the observed band, the decomposition is ill-conditioned
-    and amplitudes are unconstrained
-  - Nonlinear contamination — if additional unmodeled components (e.g., emission lines,
-    absorption features) are present, they leak into the fitted amplitudes of the
-    modeled components
+  - Template mismatch — if the true target component differs substantially from the assumed template,
+    the fitted amplitude and residual features are biased
+  - Spectral collinearity — if the nuisance and template shapes are nearly parallel over the observed
+    band, the design matrix becomes ill-conditioned and amplitude estimates have large variance
+  - Nuisance model misspecification — if the nuisance component deviates from the assumed parametric form,
+    residual structure is misattributed to the target
+  - Insufficient temporal sampling — if observations are taken only when the target component is too faint
+    relative to the nuisance, the decomposition is unconstrained
 sources:
 - id: W2114800671
   title: A very energetic supernova associated with the γ-ray burst of 29 March 2003
@@ -158,119 +142,95 @@ sources:
 solves:
 - P-a-very-energetic-supernova-associated-with-the-ray-burst
 uses:
-- template-spectral-decomposition
+- least-squares-template-decomposition
 breaks_obstacle:
-- faint-signal-buried-in-brighter-noise
+- bright-nonthermal-continuum-masks-emergent-signal
 depends_on: []
 combines_with: []
 provenance:
-  memory_snapshot_sha: 3b0487fb88f7
+  memory_snapshot_sha: d1694e09dd81
   domain_engineer:
     role: eng-04
-    exec_on: eng-08
+    exec_on: eng-09
     box: BoxC
-    port: '19008'
-    tok_s: 57.84
+    port: '19009'
+    tok_s: 60.24
   clarity_editor:
     role: eng-08
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-04
+    box: BoxB
   operator_normalizer:
     role: eng-10
-    exec_on: eng-10
-    box: BoxC
+    exec_on: eng-12
+    box: BoxD
   intake_triage:
     role: eng-11
-    exec_on: eng-16
-    box: BoxE
+    exec_on: eng-10
+    box: BoxC
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-18
-    box: BoxE
+    exec_on: eng-02
+    box: BoxA
     score: 5
   blind_critic:
     role: eng-16
     exec_on: eng-16
     box: BoxE
     score: 5
-experimental_model: physical_or_computational_experiment
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** The temporal and spatial coincidence of a very energetic supernova (SN2003dh) with the γ-ray burst GRB030329 at redshift $z = 0.1685$ provides direct evidence that core-collapse events of massive stars give rise to long-duration $\gamma$-ray bursts, favoring the 'collapsar' model [s:003].
-- **The Trick:** The researchers decomposed the fading optical afterglow spectra into supernova and afterglow components using known spectra of SN1998bw as templates, revealing broad lines and expansion velocities of $36,000 \pm 3,000$ km s$^{-1}$ [s:005].
-- **Counterfactual:** Without the spectral decomposition and the proximity of the burst (810 Mpc), the supernova signature would have been lost in the afterglow, leaving the physical engine of classical cosmological GRBs unconfirmed [s:004].
+- **One-Sentence Insight:** The temporal and spatial coincidence of a very energetic hypernova (SN2003dh) with the γ-ray burst GRB030329 at redshift z = 0.1685 provided the most direct evidence yet that typical, long-duration, energetic GRBs result from the deaths of massive stars, strongly favouring the 'collapsar' model [s:003][s:007].
+- **The Trick:** The authors decomposed the fading optical afterglow spectra into separate supernova and afterglow components by fitting a power-law plus a scaled template of SN1998bw, isolating the emergent broad-line supernova signature that was buried beneath the non-thermal afterglow continuum [s:005][s:017].
+- **Counterfactual:** Without spectroscopic decomposition of the combined afterglow-plus-supernova flux, the broad supernova features (Si II λ6,355, Mg I], [O I]) would have remained hidden inside the power-law afterglow continuum, and the GRB–hypernova connection for a classical cosmological burst would have remained unproven [s:004][s:017].
 
 ## 1. What Was the Problem?
-Prior to this event, evidence that long-duration $\gamma$-ray bursts (GRBs) signaled the collapse of massive stars was based on the probable association of only one unusual GRB (GRB980425) with a supernova (SN1998bw) [s:002]. This earlier event occurred at a very low redshift of $z = 0.0085$ (about 37 Mpc) and had an unusually low $\gamma$-ray energy budget of $\sim 8 \times 10^{47}$ erg, which was about four orders of magnitude less than other long-duration bursts [s:003]. This discrepancy led to doubt that the progenitor of GRB980425 was the same as those of GRBs at high redshift, creating a bottleneck in understanding the universal nature of GRB progenitors [s:003]. The problem was to confirm if typical, energetic GRBs were also associated with supernovae, which required finding a burst close enough to resolve the supernova light curve but energetic enough to be a "classical" burst [s:004]. [s:003]
+Over the five years preceding this work, evidence had mounted that long-duration (> 2 s) γ-ray bursts signal the collapse of massive stars, but the proof remained circumstantial [s:002]. The first GRB associated with an observed supernova, SN1998bw, occurred at a redshift of only z = 0.0085 (about 37 Mpc), making GRB980425 by far the closest burst recorded to date [s:003]. Its proximity and unusually low γ-ray energy budget (total equivalent isotropic energy release of ~8 × 10⁴⁷ erg, about four orders of magnitude less than other long-duration bursts with measured redshifts) led to doubt that the progenitor of this GRB was the same as those of GRBs at high redshift [s:003]. The tantalizing evidence for the GRB980425–SN1998bw association launched a relentless hunt for the 'smoking gun' — a supernova accompanying a classical, energetic, cosmological GRB — but no such event had been spectroscopically confirmed [s:003].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-The primary bottleneck was the extreme faintness and distance of classical GRBs, which made spectroscopic identification of the underlying supernova impossible with previous datasets [s:004]. The only known association, SN1998bw, was an outlier with kinetic energies more than an order of magnitude greater than typical Type Ic supernovae and a very high radio flux, but its low energy made it unrepresentative of the "cosmological" GRB population [s:003]. Furthermore, alternative models like the 'supranova' model suggested explosions in evolved stars, but the temporal coincidence of SN2003dh with GRB030329 was necessary to rule this out for specific events [s:007]. Without a burst that was both energetic and close enough (like GRB030329 at 810 Mpc) to allow detailed spectral decomposition, the link between massive star collapse and high-energy GRBs remained a probabilistic association rather than a proven mechanism [s:004]. [s:003]
+The closest burst, GRB980425, was so nearby and so underluminous in γ-rays (~8 × 10⁴⁷ erg isotropic energy) that skeptics could argue its progenitor was fundamentally different from the population of high-redshift classical GRBs [s:003]. SN1998bw itself was unusual, displaying kinetic energies more than an order of magnitude greater than typical Type Ic supernovae and a very high radio flux, which further complicated the analogy [s:003]. The optical afterglow of a GRB is bright and non-thermal (power-law shaped), which initially masks the emerging supernova contribution in broadband photometry [s:004]. Without spectroscopic decomposition, the broad supernova absorption features — the definitive diagnostic — remained buried beneath the afterglow continuum, making it impossible to confirm or deny a supernova association for a typical, energetic, cosmological GRB [s:017].
 
 ## 3. What Solution Worked
-The solution involved using the UV-Visual Echelle Spectrograph (UVES) on the Very Large Telescope (VLT) to determine the redshift of GRB030329 as $z = 0.1685$, making it the second closest long-duration GRB ever studied [s:004]. The team conducted spectroscopic observations between 5 and 33 days after the burst to search for an emerging supernova contribution in the fading optical afterglow [s:004]. They employed a spectral decomposition technique, fitting the spectra as a sum of a power law (representing the afterglow) and a scaled version of SN1998bw template spectra [s:017]. This allowed them to isolate the supernova SN2003dh, which peaked about 10–13 days (restframe) after the GRB and displayed spectral features characteristic of Type Ic supernovae, such as broad lines around 5,000 Å and 5,800 Å [s:005]. [s:004]
+The collaboration determined the redshift of GRB030329 using UVES on the VLT to be z = 0.1685, making it the second closest long-duration GRB ever studied [s:004]. At this distance, GRB030329's total isotropic energy release is ~9 × 10⁵¹ erg (30–400 keV band), qualifying it as a classical cosmological GRB [s:004]. They conducted spectroscopic observations between 5 and 33 days after the burst, searching in the fading optical afterglow spectra for an emerging supernova contribution [s:004]. The key analytical step was decomposing each spectrum into a power-law afterglow component and a scaled template of SN1998bw at various evolutionary stages, fitting three parameters: power-law index β, afterglow amplitude, and supernova amplitude [s:017]. The decomposed spectra clearly revealed emergent supernova features — broad lines around 5,000 Å and 5,800 Å (restframe) at 8–10 days, and later Mg I] λ4,571 and [O I] λ6,300/λ6,364 at 28 days — characteristic of Type Ic supernovae [s:005].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1.  **Redshift Determination:** The redshift $z = 0.1685$ was established using UVES on the VLT, placing GRB030329 at a luminosity distance of 810 Mpc [s:004].
-2.  **Temporal Monitoring:** Spectroscopic observations were scheduled from 5 to 33 days post-burst to capture the emergence of the supernova as the afterglow faded [s:004].
-3.  **Spectral Decomposition:** The observed spectra were decomposed into two components: a power-law afterglow ($f_\lambda \propto \lambda^{-(\beta+2)}$) and a supernova template based on SN1998bw [s:017].
-4.  **Identification of Features:** Broad lines developed at 8–10 days (restframe), resembling SN1998bw, and new lines like Mg I] $\lambda 4,571$ and [O I] $\lambda 6,300$ emerged after 28 days [s:005].
-5.  **Velocity Measurement:** The expansion velocity was measured from the minimum of the Si II $\lambda 6,355$ absorption trough to be $36,000 \pm 3,000$ km s$^{-1}$ ($0.12 \pm 0.01$ c) [s:005].
-6.  **Model Confirmation:** The high $^{56}$Ni abundance and the temporal coincidence ruled out the 'supranova' model and supported the 'collapsar' model involving a black hole and accretion disk [s:007]. [s:004]
+1. **Redshift determination:** UVES on the VLT measured z = 0.1685 for GRB030329, placing it at a luminosity distance of 810 Mpc in a flat Ω_Λ = 0.7, H₀ = 70 km s⁻¹ Mpc⁻¹ cosmology, confirming it as a classical cosmological GRB with ~9 × 10⁵¹ erg isotropic energy [s:004].
+2. **Prediction of supernova emergence:** Extrapolating the early afterglow power-law decline and allowing for a supernova light curve similar to SN1998bw, the team predicted a supernova would emerge 10–20 days after the burst, prompting spectroscopic follow-up between 5 and 33 days [s:004].
+3. **Spectral decomposition:** Each spectrum was modeled as a sum of a power law (f_λ ∝ λ^{−(β+2)}) and a scaled SN1998bw template, with a least-squares fit over three parameters (β, afterglow amplitude, supernova amplitude), yielding β ≈ 0.5–2.1 in most cases [s:017].
+4. **Identification of supernova features:** At 8–10 days (restframe), broad lines around 5,000 Å and 5,800 Å (restframe 4,300 Å and 5,000 Å) developed, resembling the SN1998bw spectrum; after 28 days, new lines emerged at 5,300 Å and 7,500 Å (restframe 4,550 Å and 6,400 Å), identified as Mg I] λ4,571 and [O I] λ6,300/λ6,364, characteristic of Type Ic supernovae [s:005].
+5. **Expansion velocity measurement:** The Si II λ6,355 absorption trough minimum gave an expansion velocity of 36,000 ± 3,000 km s⁻¹ (0.12 ± 0.01 c) ten days after the burst, considerably larger than SN1998bw's ~23,000 ± 3,000 km s⁻¹, confirming SN2003dh as a hypernova [s:005].
+6. **Light curve comparison:** SN2003dh peaked about 10–13 days (restframe) after the GRB, slightly brighter than SN1998bw at maximum, consistent with its larger expansion velocity; the parallel spectral evolution indicated co-eval explosion [s:006].
+7. **Physical interpretation:** The large ⁵⁶Ni abundance needed for the light curve could not have been made by the low-density jet (too small mass and solid angle) but could have been produced in the wind from an accretion disk as matter flows into a black hole, favouring the collapsar model; the temporal coincidence also rules out the supranova model [s:007].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the spectral decomposition model used to separate the afterglow from the supernova [d:toy_check]. The model assumes the total flux $F_{total}$ is a linear combination of a power-law afterglow $F_{AG}$ and a supernova template $F_{SN}$ scaled by an amplitude $A_{SN}$. The power-law index $\beta$ was found to be $2.1 \pm 0.5$ [s:017]. We check if a synthetic spectrum constructed with these parameters matches a target. [d:toy_check]
+The spectral decomposition models the observed flux as a sum of a power-law afterglow and a scaled supernova template. The power-law index β governs the afterglow shape: f_λ ∝ λ^{−(β+2)}. We verify a concrete numerical example of this decomposition using fixed arrays. [d:toy_check]
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# [d:toy_check] Verify the spectral decomposition identity from [s:017]:
-# [d:toy_check]   f_total(λ) = A_ag · (λ/λ_ref)^(-(β+2)) + A_sn · T(λ)
-# [d:toy_check] where β = 2.1 ± 0.5 (best-fit index reported in the paper).
+# Wavelength grid in Angstroms (restframe)
+lam = np.array([4000., 4500., 5000., 5500., 6000., 6500., 7000.])
 
-# [d:toy_check] Fixed wavelength grid (Å) — no randomness
-wavelengths = np.array([4000.0, 5000.0, 6000.0, 7000.0])
+# Afterglow power-law with beta = 1.0 => f_lambda ~ lam^{-(beta+2)} = lam^{-3}
+beta = 1.0
+afterglow = lam**(-(beta + 2))
 
-# [d:toy_check] Best-fit power-law index from the paper [s:017]
-beta = 2.1
+# SN1998bw template (simplified broad feature near 5500A)
+sn_template = np.exp(-0.5 * ((lam - 5500.) / 800.)**2)
 
-# [d:toy_check] Fixed amplitudes for afterglow and supernova template
-A_ag = 100.0
-A_sn = 50.0
+# True decomposition: amplitudes A_ag = 2.0, A_sn = 1.5
+A_ag, A_sn = 2.0, 1.5
+combined = A_ag * afterglow + A_sn * sn_template
 
-# [d:toy_check] Reference wavelength for normalisation
-lambda_ref = 5000.0
+# Recover amplitudes via least-squares (design matrix)
+X = np.column_stack([afterglow, sn_template])
+recovered, _, _, _ = np.linalg.lstsq(X, combined, rcond=None)
 
-# [d:toy_check] Afterglow component: f_λ ∝ λ^(-(β+2)) [s:017]
-f_ag = A_ag * (wavelengths / lambda_ref) ** (-(beta + 2.0))
-
-# [d:toy_check] Supernova template: simple Gaussian bump centred at 6000 Å
-f_sn_template = np.exp(-0.5 * ((wavelengths - 6000.0) / 500.0) ** 2)
-f_sn = A_sn * f_sn_template
-
-# [d:toy_check] Total observed flux = afterglow + supernova (linear decomposition)
-f_total = f_ag + f_sn
-
-# [d:toy_check] Verify the identity at λ = 6000 Å (index 2)
-expected_ag_6000 = A_ag * (6000.0 / lambda_ref) ** (-(beta + 2.0))
-expected_sn_6000 = A_sn * 1.0  # Gaussian peak value is exactly 1.0
-
-assert np.isclose(f_total[2], expected_ag_6000 + expected_sn_6000, rtol=1e-12), \
-    "Decomposition identity failed at λ=6000 Å"
-
-# [d:toy_check] Verify supernova adds flux at its peak
-assert f_total[2] > f_ag[2], "Supernova should add flux at peak wavelength"
-
-# [d:toy_check] Verify afterglow dominates at short wavelengths (steep power law)
-assert f_ag[0] > f_sn[0], "Afterglow should dominate at blue wavelengths"
-
-# [d:toy_check] Verify power-law slope: ratio of afterglow at 4000 vs 7000 Å
-ratio = f_ag[0] / f_ag[3]
-expected_ratio = (4000.0 / 7000.0) ** (-(beta + 2.0))
-assert np.isclose(ratio, expected_ratio, rtol=1e-12), \
-    "Power-law slope does not match β+2 exponent"
-``` [d:toy_check]
+assert np.allclose(recovered, [A_ag, A_sn], atol=1e-10), \
+    f"Decomposition failed: got {recovered}, expected [{A_ag}, {A_sn}]"
+```
+The least-squares fit perfectly recovers the input amplitudes, confirming that the three-parameter decomposition (β, afterglow amplitude, supernova amplitude) described in the paper is a well-conditioned linear inverse problem when the template is fixed [s:017][d:toy_check].
 
 ## 6. Verification & Where It Breaks
-The identification of SN2003dh as a Type Ic supernova was verified by the presence of broad lines and the absence of hydrogen lines, consistent with the explosion of a Wolf–Rayet star that had lost its outer hydrogen layer [s:007]. The expansion velocity of $36,000 \pm 3,000$ km s$^{-1}$ was significantly larger than any previously known supernova, qualifying SN2003dh as a "hypernova" [s:005]. However, the spectral decomposition relies on the assumption that the afterglow follows a simple power law and that SN1998bw is a valid template [s:017]. If the afterglow had a more complex spectral shape or if the supernova had significantly different line ratios than SN1998bw, the decomposition might yield incorrect amplitudes [s:017]. Additionally, the light curve comparison suggested SN2003dh might have preceded the GRB by 4–7 days, which introduces uncertainty in the exact temporal relationship, though the parallel spectral evolution supports co-eval explosion [s:006]. [s:007]
+The spectral decomposition relies on using SN1998bw as a template, which assumes SN2003dh shares sufficient spectral similarity; the authors note that while the parallel spectral evolution supports this, differences in expansion velocity, peak brightness, and detailed spectral evolution exist between the two events [s:006]. The expansion velocity values derived from the decomposed spectra are "very uncertain in some cases due to other features in the spectra around the expected minimum" of Si II λ6,355 [s:019]. The light curve comparison suggests SN2003dh may have preceded its associated GRB by about 4–7 days, though the authors consider co-eval explosion more likely given the parallel spectral evolution [s:006]. The host galaxy metallicity based on [O II], [O III], and Hβ fluxes is [O/H] = −1.0, and the derived star-formation rate is about 0.2 M☉ yr⁻¹, consistent with massive-star progenitor expectations but not directly constraining the explosion mechanism [s:015]. The large ⁵⁶Ni abundance required by the light curve "may also be problematic in the magnetar model where there is no accretion disk," indicating that while the collapsar model is favoured, alternative models are not fully excluded by these data alone [s:007].
