@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-6642641",
+  "md_path": "streams/biology-genetics/solved/2018-single-cell-transcriptomics-of-20-mouse-organs-creates-a-tabula-muri-pmc-6642641.md",
+  "md_sha256": "37b5fde07eaf1069cf7ffe8d872cd8f26748047b199a40eb2d8d1487de0b1c11",
+  "source_sha256": "72f97d128462a185edab366e327fd4fcd84debf22d3cd8c4434520dc9f33a71c",
+  "canonical_title": "Single-cell transcriptomics of 20 mouse organs creates a Tabula Muris",
+  "canonical_year": 2018,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:57:29.403975+00:00"
+}
