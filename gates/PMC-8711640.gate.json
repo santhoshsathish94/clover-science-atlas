@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-8711640",
+  "md_path": "streams/ai-solved-science/solved/2021-data-efficient-and-weakly-supervised-computational-pathology-on-whol-pmc-8711640.md",
+  "md_sha256": "4bb29fb01567acd4c3136ba7466c1b863e4cfe26416f644dde4ec77e10499d00",
+  "source_sha256": "578d9c3d4c5af4e5550248009f2cd5636cc298f65b5f9443c68058b168ff5a21",
+  "canonical_title": "Data-efficient and weakly supervised computational pathology on whole-slide images",
+  "canonical_year": 2021,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:30:20.264117+00:00"
+}
