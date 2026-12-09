@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2781604507",
+  "md_path": "streams/economics/solved/2007-structural-change-in-a-multisector-model-of-growth-w2781604507.md",
+  "md_sha256": "7a83d626e1a73ead018c33c5a4e11879b2f0784a31ae514d02cbe8c13030afe9",
+  "source_sha256": "79cbc74aa3d2e71c355b7d0756abb5c161fad477d49965e0273ebaf52955bb58",
+  "canonical_title": "Structural Change in a Multisector Model of Growth",
+  "canonical_year": 2007,
+  "epistemic_status": "theoretical",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:23:02.999265+00:00"
+}
