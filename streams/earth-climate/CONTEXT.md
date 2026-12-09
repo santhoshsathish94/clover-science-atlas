@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:50 UTC] `PMC-6347714` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a comprehensive observational measurement campaign that quantifies Antarctic Ice Sheet mass balance over four decades using the
 - [2026-12-09 02:50 UTC] `W2915841000` (`rejected_triage`): eng-11 rejected (BENCHMARK_COMPILATION): The paper is an annual compilation and reconciliation of global CO2 emission and sink estimates (EFF, ELUC, GATM, SOCEAN, SLAND, BIM) for a
 - [2026-12-09 02:51 UTC] `PMC-3382057` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper presents an ecological regression analysis linking county-level PM2.5 reductions to life expectancy changes across 51 U.S. metro a
 - [2026-12-09 02:53 UTC] `PMC-518999` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -19,3 +18,4 @@
 - [2026-12-09 03:02 UTC] `PMC-9269371` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a pilot single-centre observational prospective study that applies an already-established technique (Raman Microspectroscopy, e
 - [2026-12-09 03:02 UTC] `PMC-9407216` (`rejected_triage`): eng-11 rejected (OPINION_OR_PERSPECTIVE): The paper is a perspective/agenda-setting article that proposes a research agenda ("Climate Endgame") for studying catastrophic climate chan
 - [2026-12-09 03:02 UTC] `PMC-3242773` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a multi-site observational compilation of high-frequency pH time-series data across 15 marine locations. It does not solve a sp
+- [2026-12-09 03:05 UTC] `PMC-3597245` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
