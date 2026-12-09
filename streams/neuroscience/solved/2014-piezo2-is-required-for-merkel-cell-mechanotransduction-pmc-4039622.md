@@ -12,134 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: d2949d8dc3b3fc29b0c81050d8965093f2f8d225685cf8eb62359ef8023dc53b
-one_sentence_insight: Merkel cells in the skin are themselves mechanosensitive via the Piezo2 cation channel,
-  and this cellular mechanotransduction is required for proper slowly-adapting touch responses.
-the_trick: The authors engineered a skin-specific conditional knockout (Krt14Cre;Piezo2fl/fl) that ablates
-  Piezo2 only in the epithelial lineage—including Merkel cells—while leaving Piezo2 intact in sensory
-  neurons, thereby isolating the Merkel cell's contribution from that of the innervating afferent fiber.
-  This genetic separation, combined with FACS-purified patch-clamp recordings and ex vivo skin-nerve assays,
-  allowed unambiguous attribution of mechanosensitive currents to one cell type at a time.
-counterfactual: Without the skin-specific knockout, one could not distinguish whether SA touch responses
-  depend on Merkel cell Piezo2 or on Piezo2 expressed in the co-expressing Aβ afferent fibers, since both
-  cell types express the same channel. Any whole-body or neuron-wide knockout would confound the two sources,
-  making causal attribution impossible.
+one_sentence_insight: Merkel cells in the skin are themselves mechanosensitive via
+  the Piezo2 cation channel, and this cellular mechanotransduction is required for
+  proper slowly-adapting touch responses.
+the_trick: The authors engineered a skin-specific conditional knockout (Krt14Cre;Piezo2fl/fl)
+  that ablates Piezo2 only in the epithelial lineage—including Merkel cells—while
+  leaving Piezo2 intact in sensory neurons, thereby isolating the Merkel cell's contribution
+  from that of the innervating afferent fiber. This genetic separation, combined with
+  FACS-purified patch-clamp recordings and ex vivo skin-nerve assays, allowed unambiguous
+  attribution of mechanosensitive currents to one cell type at a time.
+counterfactual: Without the skin-specific knockout, one could not distinguish whether
+  SA touch responses depend on Merkel cell Piezo2 or on Piezo2 expressed in the co-expressing
+  Aβ afferent fibers, since both cell types express the same channel. Any whole-body
+  or neuron-wide knockout would confound the two sources, making causal attribution
+  impossible.
 enabling_conditions:
-- Availability of a Cre-lox system with an epithelial-specific driver (Krt14Cre) that does not act on
-  neural tissue
-- Floxed Piezo2 allele with loxP sites flanking exons 43–45 enabling conditional frameshift knockout
-- Piezo2-GFP-IRES-Cre knock-in reporter to confirm Piezo2 expression in Merkel cells in vivo
-- FACS purification of GFP+ Merkel cells for cell-type-resolved qPCR and patch-clamp recordings
-- Ex vivo skin-nerve preparation enabling targeted single-afferent recordings from touch dome structures
+- Availability of a Cre-lox system with an epithelial-specific driver (Krt14Cre) that
+  does not act on neural tissue
+- Floxed Piezo2 allele with loxP sites flanking exons 43–45 enabling conditional frameshift
+  knockout
+- Piezo2-GFP-IRES-Cre knock-in reporter to confirm Piezo2 expression in Merkel cells
+  in vivo
+- FACS purification of GFP+ Merkel cells for cell-type-resolved qPCR and patch-clamp
+  recordings
+- Ex vivo skin-nerve preparation enabling targeted single-afferent recordings from
+  touch dome structures
 problem_structure:
-  objects: Two co-expressing cell types (Merkel cells and Aβ sensory afferent fibers) sharing a candidate
-    mechanotransduction channel (Piezo2), plus their composite output (SA afferent firing and behavioral
-    gentle-touch perception).
-  unknown: Which cell type's Piezo2 is necessary and sufficient for slowly-adapting mechanotransduction
-    in the Merkel cell-neurite complex, and whether Merkel cells are intrinsically mechanosensitive.
-  constraints: Both Merkel cells and their innervating afferents co-express Piezo2, making selective ablation
-    impossible without a cell-type-specific genetic tool. The close physical apposition of the two cell
-    types prevents clean optical or imaging-based separation.
-  objective: Causal attribution of mechanosensitive current generation to one cell type versus the other,
-    validated across molecular, electrophysiological, circuit, and behavioral levels.
-  regime: Mammalian somatosensory system at the single-cell and single-afferent resolution level; gentle,
-    low-force mechanical stimuli (1–1.5 g von Frey) probing SA fiber function.
-  invariants: Piezo2 expression in DRG sensory neurons remains intact in the cKO; the anatomical Merkel
-    cell-neurite complex structure is preserved; high-force mechanosensation via other afferent populations
-    is unaffected.
+  objects: Two co-expressing cell types (Merkel cells and Aβ sensory afferent fibers)
+    sharing a candidate mechanotransduction channel (Piezo2), plus their composite
+    output (SA afferent firing and behavioral gentle-touch perception).
+  unknown: Which cell type's Piezo2 is necessary and sufficient for slowly-adapting
+    mechanotransduction in the Merkel cell-neurite complex, and whether Merkel cells
+    are intrinsically mechanosensitive.
+  constraints: Both Merkel cells and their innervating afferents co-express Piezo2,
+    making selective ablation impossible without a cell-type-specific genetic tool.
+    The close physical apposition of the two cell types prevents clean optical or
+    imaging-based separation.
+  objective: Causal attribution of mechanosensitive current generation to one cell
+    type versus the other, validated across molecular, electrophysiological, circuit,
+    and behavioral levels.
+  regime: Mammalian somatosensory system at the single-cell and single-afferent resolution
+    level; gentle, low-force mechanical stimuli (1–1.5 g von Frey) probing SA fiber
+    function.
+  invariants: Piezo2 expression in DRG sensory neurons remains intact in the cKO;
+    the anatomical Merkel cell-neurite complex structure is preserved; high-force
+    mechanosensation via other afferent populations is unaffected.
 failed_attempts:
-- approach: Whole-body or neuron-wide Piezo2 knockout to test mechanotransduction role
+- approach: Whole-body or neuron-wide Piezo2 knockout to test mechanotransduction
+    role
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Because Piezo2 is co-expressed in both Merkel cells and DRG sensory neurons, ablating
-    it globally or in all neurons removes the channel from both candidate mechanosensor populations simultaneously,
-    making it impossible to determine which cell type's Piezo2 is required for SA responses.
+  why_it_failed: Because Piezo2 is co-expressed in both Merkel cells and DRG sensory
+    neurons, ablating it globally or in all neurons removes the channel from both
+    candidate mechanosensor populations simultaneously, making it impossible to determine
+    which cell type's Piezo2 is required for SA responses.
   span: s:005
 - approach: Imaging-based colocalization of Piezo2 with Merkel cell markers
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The close physical proximity of Merkel cells and their innervating afferent fibers made
-    it difficult to convincingly conclude from imaging alone that Piezo2 signal originated from Merkel
-    cells rather than from adjacent nerve terminals.
+  why_it_failed: The close physical proximity of Merkel cells and their innervating
+    afferent fibers made it difficult to convincingly conclude from imaging alone
+    that Piezo2 signal originated from Merkel cells rather than from adjacent nerve
+    terminals.
   span: s:006
 operator_interface:
   requires:
-  - A composite system with at least two co-expressing components that share a molecular or functional
-    mediator
-  - A lineage- or compartment-specific regulatory element (e.g., promoter, Cre driver) that activates
-    exclusively in one target component but not the other
-  - A molecular mediator whose ablation in one component can be validated (transcript, protein, or functional
-    assay) without cross-contamination from the other component
+  - A composite system with at least two co-expressing components that share a molecular
+    or functional mediator
+  - A lineage- or compartment-specific regulatory element (e.g., promoter, Cre driver)
+    that activates exclusively in one target component but not the other
+  - A molecular mediator whose ablation in one component can be validated (transcript,
+    protein, or functional assay) without cross-contamination from the other component
   - A downstream readout sensitive to the mediator's function in at least one component
   produces:
-  - Causal attribution of the mediator's functional contribution to each individual component
-  - Quantitative partitioning of total system output into per-component fractional contributions
+  - Causal attribution of the mediator's functional contribution to each individual
+    component
+  - Quantitative partitioning of total system output into per-component fractional
+    contributions
   conflicts_with:
-  - When the regulatory element's expression domain overlaps both components (incomplete spatial segregation)
-  - When the mediator is functionally redundant within the ablated component (other isoforms or paralogs
-    compensate)
-  - When the two components are so tightly coupled that ablation in one triggers compensatory upregulation
-    in the other
+  - When the regulatory element's expression domain overlaps both components (incomplete
+    spatial segregation)
+  - When the mediator is functionally redundant within the ablated component (other
+    isoforms or paralogs compensate)
+  - When the two components are so tightly coupled that ablation in one triggers compensatory
+    upregulation in the other
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively ablate a shared molecular mediator in one component of a composite system
-    using a compartment-restricted perturbation, thereby isolating each component''s causal contribution
-    to a joint functional output.
+  abstract_form: 'Selectively ablate a shared molecular mediator in one component
+    of a composite system using a compartment-restricted perturbation, thereby isolating
+    each component''s causal contribution to a joint functional output.
 
     '
-  before_state: 'A composite system in which two or more components co-express the same molecular mediator
-    M, and a joint output O is observed. It is unknown which component(s) mediate M''s contribution to
-    O, because ablating M globally removes it from all components simultaneously.
+  before_state: 'A composite system in which two or more components co-express the
+    same molecular mediator M, and a joint output O is observed. It is unknown which
+    component(s) mediate M''s contribution to O, because ablating M globally removes
+    it from all components simultaneously.
 
     '
-  obstacle: 'Co-expression ambiguity: the mediator M is present in multiple components of the system,
-    so a global ablation of M cannot distinguish which component''s copy of M is necessary for output
-    O. The components are physically or functionally coupled, compounding the attribution problem.
+  obstacle: 'Co-expression ambiguity: the mediator M is present in multiple components
+    of the system, so a global ablation of M cannot distinguish which component''s
+    copy of M is necessary for output O. The components are physically or functionally
+    coupled, compounding the attribution problem.
 
     '
-  transformation: 'Apply a compartment-restricted perturbation that ablates M only in component A (via
-    a regulatory element active exclusively in A''s lineage) while leaving M intact in component B. Measure
-    output O before and after. The difference ΔO = O(WT) − O(cKO_A) isolates A''s contribution; the residual
-    O(cKO_A) − O(global_cKO) isolates B''s contribution.
+  transformation: 'Apply a compartment-restricted perturbation that ablates M only
+    in component A (via a regulatory element active exclusively in A''s lineage) while
+    leaving M intact in component B. Measure output O before and after. The difference
+    ΔO = O(WT) − O(cKO_A) isolates A''s contribution; the residual O(cKO_A) − O(global_cKO)
+    isolates B''s contribution.
 
     '
-  invariant_exploited: 'Differential regulatory-element specificity: the perturbation element (e.g., promoter
-    or recombinase driver) is active in component A''s lineage but transcriptionally silent in component
-    B, creating an orthogonal partition of the mediator''s expression space. This exploits the algebraic
-    identity that if M_A and M_B are independently necessary, then removing only M_A yields a strictly
+  invariant_exploited: 'Differential regulatory-element specificity: the perturbation
+    element (e.g., promoter or recombinase driver) is active in component A''s lineage
+    but transcriptionally silent in component B, creating an orthogonal partition
+    of the mediator''s expression space. This exploits the algebraic identity that
+    if M_A and M_B are independently necessary, then removing only M_A yields a strictly
     intermediate phenotype between WT and global-null.
 
     '
-  cost_paid: 'Requires generation and validation of a genetically engineered perturbation line with confirmed
-    spatial segregation of ablation; incomplete Cre/excision efficiency introduces a floor of residual
-    mediator in the ablated component (here ~5% transcript remaining), which attenuates the measured effect
-    size and biases fractional contribution estimates downward.
+  cost_paid: 'Requires generation and validation of a genetically engineered perturbation
+    line with confirmed spatial segregation of ablation; incomplete Cre/excision efficiency
+    introduces a floor of residual mediator in the ablated component (here ~5% transcript
+    remaining), which attenuates the measured effect size and biases fractional contribution
+    estimates downward.
 
     '
   preconditions:
-  - The mediator M is expressed in at least two anatomically or functionally distinct components of the
-    system
-  - A regulatory element exists that drives perturbation exclusively in at least one target component
-  - The perturbation (ablation, inactivation, or knockdown) is validated to be near-complete in the target
-    component and near-zero in the non-target component
-  - A quantitative functional readout of output O is available at a level sensitive to partial loss of
-    M
+  - The mediator M is expressed in at least two anatomically or functionally distinct
+    components of the system
+  - A regulatory element exists that drives perturbation exclusively in at least one
+    target component
+  - The perturbation (ablation, inactivation, or knockdown) is validated to be near-complete
+    in the target component and near-zero in the non-target component
+  - A quantitative functional readout of output O is available at a level sensitive
+    to partial loss of M
   failure_modes:
-  - Incomplete spatial segregation of the regulatory element causes off-target ablation in the non-target
-    component, collapsing the attribution contrast
-  - Functional redundancy within the ablated component (paralogs, alternative isoforms) compensates for
-    M loss, yielding a false-negative attribution
-  - Compensatory upregulation of M or parallel pathways in the non-target component after ablation in
-    the target component masks the true contribution, yielding a false-positive for the non-target component
-  - The composite system is so tightly coupled that ablation in one component destabilizes the other,
-    producing non-additive phenotypes that violate the independent-contribution assumption
+  - Incomplete spatial segregation of the regulatory element causes off-target ablation
+    in the non-target component, collapsing the attribution contrast
+  - Functional redundancy within the ablated component (paralogs, alternative isoforms)
+    compensates for M loss, yielding a false-negative attribution
+  - Compensatory upregulation of M or parallel pathways in the non-target component
+    after ablation in the target component masks the true contribution, yielding a
+    false-positive for the non-target component
+  - The composite system is so tightly coupled that ablation in one component destabilizes
+    the other, producing non-additive phenotypes that violate the independent-contribution
+    assumption
 sources:
 - id: PMC-4039622
   title: Piezo2 is required for Merkel-cell mechanotransduction
   url: https://doi.org/10.1038/nature13251
 solves:
 - P-piezo2-is-required-for-merkel-cell-mechanotransduction
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - coexpressed_signal_source_ambiguity
 depends_on: []

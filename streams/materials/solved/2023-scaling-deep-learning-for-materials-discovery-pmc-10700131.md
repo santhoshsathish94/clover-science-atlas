@@ -12,159 +12,187 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: ef037fa6505c0b64a8149566652e01763969dc1644275391ecf3cb197fdb8b64
-one_sentence_insight: Graph neural networks trained via iterative active learning predict crystal stability
-  at 11 meV/atom accuracy, enabling discovery of 381,000 new stable materials.
-the_trick: 'A data flywheel couples GNN-based candidate filtration with DFT verification: each round''s
-  DFT results become training data for the next round, so prediction accuracy and hit rate improve as
-  a power law with data scale. Symmetry-aware partial substitutions (SAPS) and relaxed oxidation-state
-  constraints generate structurally diverse candidates that avoid combinatorial blow-up while enabling
-  genuinely novel compositions.'
-counterfactual: Without the active-learning loop, machine-learning models were ineffective at estimating
-  stability relative to the convex hull, leaving researchers to rely on chemical intuition that biased
-  searches toward known chemistry. Without SAPS and relaxed oxidation constraints, candidate generation
-  either exploded combinatorially or missed entire structural families like double perovskites and exotic
-  compositions like Li₁₅Si₄.
+one_sentence_insight: Graph neural networks trained via iterative active learning
+  predict crystal stability at 11 meV/atom accuracy, enabling discovery of 381,000
+  new stable materials.
+the_trick: 'A data flywheel couples GNN-based candidate filtration with DFT verification:
+  each round''s DFT results become training data for the next round, so prediction
+  accuracy and hit rate improve as a power law with data scale. Symmetry-aware partial
+  substitutions (SAPS) and relaxed oxidation-state constraints generate structurally
+  diverse candidates that avoid combinatorial blow-up while enabling genuinely novel
+  compositions.'
+counterfactual: Without the active-learning loop, machine-learning models were ineffective
+  at estimating stability relative to the convex hull, leaving researchers to rely
+  on chemical intuition that biased searches toward known chemistry. Without SAPS
+  and relaxed oxidation constraints, candidate generation either exploded combinatorially
+  or missed entire structural families like double perovskites and exotic compositions
+  like Li₁₅Si₄.
 enabling_conditions:
-- Initial GNN trained on ~69,000 Materials Project structures achieving 21 meV/atom MAE as flywheel seed
-- DFT verification pipeline (PAW-PBE) to generate ground-truth labels each active-learning round
-- Symmetry-aware partial substitution (SAPS) at Wyckoff positions for diverse candidate generation
+- Initial GNN trained on ~69,000 Materials Project structures achieving 21 meV/atom
+  MAE as flywheel seed
+- DFT verification pipeline (PAW-PBE) to generate ground-truth labels each active-learning
+  round
+- Symmetry-aware partial substitution (SAPS) at Wyckoff positions for diverse candidate
+  generation
 - Relaxed oxidation-state balancing allowing up to two elements between ordered states
-- Message-passing graph neural network architecture with one-hot element embeddings and normalized edge-to-node
-  messages
-- Power-law scaling regime where test loss decreases predictably with training data volume
+- Message-passing graph neural network architecture with one-hot element embeddings
+  and normalized edge-to-node messages
+- Power-law scaling regime where test loss decreases predictably with training data
+  volume
 problem_structure:
-  objects: Inorganic crystal structures represented as periodic graphs (nodes = atoms with element identity,
-    edges = interatomic bonds), compositional candidates defined by element sets and stoichiometries,
-    and convex hulls mapping compositions to thermodynamic stability.
-  unknown: The decomposition energy of each candidate crystal relative to the convex hull (i.e., whether
-    it is thermodynamically stable), and the set of all stable structures within a vast compositional
-    and structural search space.
-  constraints: Crystal structures must satisfy charge neutrality and physical bonding geometry; DFT energy
-    calculations scale poorly with electron count; candidate generation must avoid combinatorial explosion
-    while maintaining structural diversity; stability is defined relative to competing phases on the convex
-    hull.
-  objective: Minimize prediction error (MAE in meV/atom) of crystal decomposition energy while maximizing
-    the number of discovered stable materials and structural novelty across the search space.
-  regime: Large-scale computational materials discovery regime with tens of thousands to millions of candidate
-    structures, where DFT is affordable for verification but not for exhaustive search, and GNN training
-    data grows iteratively via active learning.
-  invariants: Charge neutrality of crystal compositions; crystal symmetry constraints at Wyckoff positions;
-    the convex hull definition of thermodynamic stability (negative phase-separation energy); power-law
-    relationship between training data size and prediction loss.
+  objects: Inorganic crystal structures represented as periodic graphs (nodes = atoms
+    with element identity, edges = interatomic bonds), compositional candidates defined
+    by element sets and stoichiometries, and convex hulls mapping compositions to
+    thermodynamic stability.
+  unknown: The decomposition energy of each candidate crystal relative to the convex
+    hull (i.e., whether it is thermodynamically stable), and the set of all stable
+    structures within a vast compositional and structural search space.
+  constraints: Crystal structures must satisfy charge neutrality and physical bonding
+    geometry; DFT energy calculations scale poorly with electron count; candidate
+    generation must avoid combinatorial explosion while maintaining structural diversity;
+    stability is defined relative to competing phases on the convex hull.
+  objective: Minimize prediction error (MAE in meV/atom) of crystal decomposition
+    energy while maximizing the number of discovered stable materials and structural
+    novelty across the search space.
+  regime: Large-scale computational materials discovery regime with tens of thousands
+    to millions of candidate structures, where DFT is affordable for verification
+    but not for exhaustive search, and GNN training data grows iteratively via active
+    learning.
+  invariants: Charge neutrality of crystal compositions; crystal symmetry constraints
+    at Wyckoff positions; the convex hull definition of thermodynamic stability (negative
+    phase-separation energy); power-law relationship between training data size and
+    prediction loss.
 failed_attempts:
 - approach: Prior machine-learning models for crystal stability prediction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Prior ML models could not accurately predict crystal stability (decomposition energy
-    relative to the convex hull), making them useless for guiding discovery of new stable materials.
+  why_it_failed: Prior ML models could not accurately predict crystal stability (decomposition
+    energy relative to the convex hull), making them useless for guiding discovery
+    of new stable materials.
   span: s:004
-- approach: Chemical-intuition-based candidate generation (substituting similar ions, enumerating known
-    prototypes)
+- approach: Chemical-intuition-based candidate generation (substituting similar ions,
+    enumerating known prototypes)
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Without a reliable energy predictor, researchers relied on chemical intuition to restrict
-    candidate generation, which fundamentally limited structural diversity and biased searches toward
-    known chemistry rather than novel discovery.
+  why_it_failed: Without a reliable energy predictor, researchers relied on chemical
+    intuition to restrict candidate generation, which fundamentally limited structural
+    diversity and biased searches toward known chemistry rather than novel discovery.
   span: s:008
-- approach: Original probabilistic substitution model with element-frequency-based probabilities
+- approach: Original probabilistic substitution model with element-frequency-based
+    probabilities
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The original probabilistic substitution model assigned smaller probabilities to uncommon
-    elements, systematically biasing searches toward well-known chemistry and away from genuinely novel
-    compositions.
+  why_it_failed: The original probabilistic substitution model assigned smaller probabilities
+    to uncommon elements, systematically biasing searches toward well-known chemistry
+    and away from genuinely novel compositions.
   span: s:035
 - approach: Full ionic substitutions without probability biases
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Full ionic substitutions without probability biases caused combinatorial blow-ups, generating
-    an unmanageable number of candidates that overwhelmed downstream evaluation.
+  why_it_failed: Full ionic substitutions without probability biases caused combinatorial
+    blow-ups, generating an unmanageable number of candidates that overwhelmed downstream
+    evaluation.
   span: s:036
 - approach: Strict oxidation-state balancing for compositional enumeration
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Oxidation-state balancing for compositional enumeration was too restrictive, failing
-    to allow discovery of materials like Li₁₅Si₄ that require compositions between ordered oxidation states.
+  why_it_failed: Oxidation-state balancing for compositional enumeration was too restrictive,
+    failing to allow discovery of materials like Li₁₅Si₄ that require compositions
+    between ordered oxidation states.
   span: s:041
 - approach: Density functional theory (DFT) as primary discovery engine
   operator_class: prior_heuristic
   failure_class: quadratic_or_superlinear_scaling
-  why_it_failed: DFT scales poorly with electron count, limiting routine simulations to hundreds of atoms
-    and small compositional search spaces, making it impractical to scale as a brute-force discovery strategy.
+  why_it_failed: DFT scales poorly with electron count, limiting routine simulations
+    to hundreds of atoms and small compositional search spaces, making it impractical
+    to scale as a brute-force discovery strategy.
   span: s:028
 operator_interface:
   requires:
-  - A discrete candidate space parameterizable by graph-structured representations with per-node categorical
-    features
-  - An expensive ground-truth verifier whose cost scales superlinearly with candidate complexity
-  - An initial training set sufficient to bootstrap a rough predictor (power-law regime entry point)
-  - A candidate generation strategy that can produce structurally diverse proposals spanning known and
-    unknown regions
+  - A discrete candidate space parameterizable by graph-structured representations
+    with per-node categorical features
+  - An expensive ground-truth verifier whose cost scales superlinearly with candidate
+    complexity
+  - An initial training set sufficient to bootstrap a rough predictor (power-law regime
+    entry point)
+  - A candidate generation strategy that can produce structurally diverse proposals
+    spanning known and unknown regions
   produces:
-  - A scalar energy predictor with accuracy following a power law in training-set size, enabling cheap
-    pre-filtering of candidates before expensive verification
-  - A self-improving data flywheel where each verification round expands the training distribution, monotonically
-    improving hit rate
-  - Emergent generalization to higher-dimensional feature spaces (e.g., more unique element types) than
-    seen in training data
+  - A scalar energy predictor with accuracy following a power law in training-set
+    size, enabling cheap pre-filtering of candidates before expensive verification
+  - A self-improving data flywheel where each verification round expands the training
+    distribution, monotonically improving hit rate
+  - Emergent generalization to higher-dimensional feature spaces (e.g., more unique
+    element types) than seen in training data
   conflicts_with:
-  - When the ground-truth verifier uses a different accuracy tier than the training verifier (e.g., PBE
-    vs r²SCAN), discovered optima may be artifacts of the cheaper functional and lose validity under the
-    more accurate one
-  - When candidate generation is dominated by a single substitution strategy, the discovered set over-represents
-    that strategy's structural bias and under-explores alternative topologies
+  - When the ground-truth verifier uses a different accuracy tier than the training
+    verifier (e.g., PBE vs r²SCAN), discovered optima may be artifacts of the cheaper
+    functional and lose validity under the more accurate one
+  - When candidate generation is dominated by a single substitution strategy, the
+    discovered set over-represents that strategy's structural bias and under-explores
+    alternative topologies
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: iterative_predict_verify_data_flywheel
-  abstract_form: 'An iterative loop couples a learned surrogate predictor with an expensive ground-truth
-    verifier, where each round''s verification results augment the training set, causing predictor accuracy
-    to improve as a power law with data scale and enabling discovery of optima in a combinatorially large
-    search space that was previously inaccessible.
+  abstract_form: 'An iterative loop couples a learned surrogate predictor with an
+    expensive ground-truth verifier, where each round''s verification results augment
+    the training set, causing predictor accuracy to improve as a power law with data
+    scale and enabling discovery of optima in a combinatorially large search space
+    that was previously inaccessible.
 
     '
-  before_state: 'A large discrete search space with a known expensive verifier but no accurate cheap surrogate;
-    candidate generation is restricted by heuristic biases (e.g., similarity to known solutions), and
-    the set of discovered optima is small and limited by the heuristic''s coverage.
+  before_state: 'A large discrete search space with a known expensive verifier but
+    no accurate cheap surrogate; candidate generation is restricted by heuristic biases
+    (e.g., similarity to known solutions), and the set of discovered optima is small
+    and limited by the heuristic''s coverage.
 
     '
-  obstacle: 'The surrogate predictor''s initial accuracy is insufficient to reliably distinguish true
-    optima from false positives, creating a chicken-and-egg problem: better data requires better predictions
-    to filter candidates, but better predictions require more data.
+  obstacle: 'The surrogate predictor''s initial accuracy is insufficient to reliably
+    distinguish true optima from false positives, creating a chicken-and-egg problem:
+    better data requires better predictions to filter candidates, but better predictions
+    require more data.
 
     '
-  transformation: 'Bootstrap a GNN surrogate on an initial dataset, use it to pre-filter a diverse candidate
-    pool, verify filtered candidates with the expensive oracle, add verified results to the training set,
-    retrain, and iterate—each round expanding both the training distribution and the prediction accuracy,
-    following a power-law scaling relationship L(N) ∝ N^{-α}.
+  transformation: 'Bootstrap a GNN surrogate on an initial dataset, use it to pre-filter
+    a diverse candidate pool, verify filtered candidates with the expensive oracle,
+    add verified results to the training set, retrain, and iterate—each round expanding
+    both the training distribution and the prediction accuracy, following a power-law
+    scaling relationship L(N) ∝ N^{-α}.
 
     '
-  invariant_exploited: 'The power-law scaling of prediction loss with training-set size, which guarantees
-    that sufficient data accumulation yields monotonically improving accuracy and hit rates, eventually
-    crossing the threshold where the surrogate is reliable enough to guide discovery into unexplored regions.
+  invariant_exploited: 'The power-law scaling of prediction loss with training-set
+    size, which guarantees that sufficient data accumulation yields monotonically
+    improving accuracy and hit rates, eventually crossing the threshold where the
+    surrogate is reliable enough to guide discovery into unexplored regions.
 
     '
-  cost_paid: 'Multiple rounds of expensive ground-truth verification (DFT in this domain), retraining
-    of the surrogate at each round, and a candidate generation strategy that must produce sufficient diversity
-    to avoid converging to a single structural motif; the total cost is the sum of all verification rounds
-    plus the compute for GNN training.
+  cost_paid: 'Multiple rounds of expensive ground-truth verification (DFT in this
+    domain), retraining of the surrogate at each round, and a candidate generation
+    strategy that must produce sufficient diversity to avoid converging to a single
+    structural motif; the total cost is the sum of all verification rounds plus the
+    compute for GNN training.
 
     '
   preconditions:
-  - The search space must be representable as graph-structured inputs with per-node categorical features
-    amenable to message-passing architectures
-  - A non-trivial initial training set must exist to bootstrap the first surrogate (even if inaccurate)
-  - The expensive verifier must be deterministic or have low variance so that added training labels are
-    reliable
-  - The candidate generation strategy must produce structurally diverse proposals, not just perturbations
-    of known solutions
+  - The search space must be representable as graph-structured inputs with per-node
+    categorical features amenable to message-passing architectures
+  - A non-trivial initial training set must exist to bootstrap the first surrogate
+    (even if inaccurate)
+  - The expensive verifier must be deterministic or have low variance so that added
+    training labels are reliable
+  - The candidate generation strategy must produce structurally diverse proposals,
+    not just perturbations of known solutions
   failure_modes:
-  - If the verifier's accuracy tier changes (e.g., a more precise functional), previously discovered optima
-    may become invalid, requiring re-verification and potentially restarting the flywheel
-  - If candidate generation is dominated by a single strategy, the flywheel amplifies that strategy's
-    bias, producing a large but structurally narrow discovery set
-  - If the power-law exponent α is too small, the data cost to reach a useful accuracy threshold becomes
-    prohibitive
-  - Emergent generalization beyond the training feature space (e.g., predicting compositions with more
-    element types than seen in training) is not guaranteed and may fail silently
+  - If the verifier's accuracy tier changes (e.g., a more precise functional), previously
+    discovered optima may become invalid, requiring re-verification and potentially
+    restarting the flywheel
+  - If candidate generation is dominated by a single strategy, the flywheel amplifies
+    that strategy's bias, producing a large but structurally narrow discovery set
+  - If the power-law exponent α is too small, the data cost to reach a useful accuracy
+    threshold becomes prohibitive
+  - Emergent generalization beyond the training feature space (e.g., predicting compositions
+    with more element types than seen in training) is not guaranteed and may fail
+    silently
 sources:
 - id: PMC-10700131
   title: Scaling deep learning for materials discovery
@@ -172,7 +200,6 @@ sources:
 solves:
 - P-scaling-deep-learning-for-materials-discovery
 uses:
-- equivariant_message_passing
 - active_learning_data_flywheel
 - power_law_data_scaling
 - symmetry_aware_partial_substitution

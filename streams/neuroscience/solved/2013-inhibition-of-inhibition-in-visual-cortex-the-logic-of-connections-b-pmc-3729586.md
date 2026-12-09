@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-3729586
 kind: solved_problem
-title: 'Inhibition of inhibition in visual cortex: the logic of connections between molecularly distinct
-  interneurons'
+title: 'Inhibition of inhibition in visual cortex: the logic of connections between
+  molecularly distinct interneurons'
 year: 2013
 streams:
 - neuroscience
@@ -13,151 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 7f1c2e7ac06db68a9e6135adac911dbc6774945e1f59cc8120fc8c31cfc57ee4
-one_sentence_insight: Three major interneuron classes in visual cortex form a complementary inhibitory
-  circuit where Pvalb cells inhibit each other, Sst cells inhibit all others, and VIP cells selectively
-  target Sst cells.
-the_trick: Cre-driver optogenetic stimulation of genetically defined presynaptic populations combined
-  with post-hoc single-cell RT-PCR molecular profiling of postsynaptic interneurons enables systematic
-  pairwise connectivity mapping. Normalizing all connection strengths to the individual neuronal contribution
-  (INC) from Pvalb cells onto pyramidal cells allows quantitative cross-class comparison.
-counterfactual: Without this dual genetic-physiological approach, morphology-based classification alone
-  cannot reliably predict molecular identity or connectivity, and paired recordings alone cannot systematically
-  survey all pairwise combinations among molecularly distinct types.
+one_sentence_insight: Three major interneuron classes in visual cortex form a complementary
+  inhibitory circuit where Pvalb cells inhibit each other, Sst cells inhibit all others,
+  and VIP cells selectively target Sst cells.
+the_trick: Cre-driver optogenetic stimulation of genetically defined presynaptic populations
+  combined with post-hoc single-cell RT-PCR molecular profiling of postsynaptic interneurons
+  enables systematic pairwise connectivity mapping. Normalizing all connection strengths
+  to the individual neuronal contribution (INC) from Pvalb cells onto pyramidal cells
+  allows quantitative cross-class comparison.
+counterfactual: Without this dual genetic-physiological approach, morphology-based
+  classification alone cannot reliably predict molecular identity or connectivity,
+  and paired recordings alone cannot systematically survey all pairwise combinations
+  among molecularly distinct types.
 enabling_conditions:
-- Cre-driver mouse lines (Pvalb-Cre, Sst-Cre, VIP-Cre) crossed with ChR2 for optogenetic activation of
-  non-overlapping presynaptic populations
-- Post-hoc single-cell RT-PCR using 21 marker genes to categorize harvested postsynaptic interneurons
-  into molecular classes
-- Normalization of connection strengths to Pvalb→pyramid individual neuronal contribution (INC) for cross-class
-  quantitative comparison
-- Validation of Cre-line specificity through antibody staining and genetic labeling controls
+- Cre-driver mouse lines (Pvalb-Cre, Sst-Cre, VIP-Cre) crossed with ChR2 for optogenetic
+  activation of non-overlapping presynaptic populations
+- Post-hoc single-cell RT-PCR using 21 marker genes to categorize harvested postsynaptic
+  interneurons into molecular classes
+- Normalization of connection strengths to Pvalb→pyramid individual neuronal contribution
+  (INC) for cross-class quantitative comparison
+- Validation of Cre-line specificity through antibody staining and genetic labeling
+  controls
 problem_structure:
-  objects: Molecularly distinct interneuron classes (Pvalb, Sst, VIP, Tnfaip8l3, L1, undefined) in cortical
-    layers 2/3 and 5, each characterized by gene expression profiles and subcellular targeting patterns.
-  unknown: Complete connectivity matrix specifying connection probability and strength between all pairwise
-    combinations of molecularly defined interneuron classes.
-  constraints: Interneuron classes are molecularly non-overlapping (Pvalb-Cre, Sst-Cre, VIP-Cre populations
-    are mutually exclusive). Each class targets distinct subcellular compartments on pyramidal cells.
-    Full-field photostimulation prevents inference of presynaptic location relative to recorded cells.
-  objective: Quantify normalized individual neuronal contribution (nINC) for each presynaptic→postsynaptic
-    class pair to establish the regulatory logic of cortical inhibition.
-  regime: In vivo-like slice preparation, layers 2/3 and 5 of mouse primary visual cortex, whole-cell
-    voltage-clamp recordings with simultaneous optogenetic stimulation.
-  invariants: Cre-line specificity validated (Pvalb-Cre cells express Pvalb 99±0.2%, no overlap with Sst-Cre
-    or VIP-Cre). Three Cre-lines cover ~80% of GAD67-GFP interneuron population. Unitary IPSP charge and
-    connection probability measured independently of photostimulation protocol.
+  objects: Molecularly distinct interneuron classes (Pvalb, Sst, VIP, Tnfaip8l3, L1,
+    undefined) in cortical layers 2/3 and 5, each characterized by gene expression
+    profiles and subcellular targeting patterns.
+  unknown: Complete connectivity matrix specifying connection probability and strength
+    between all pairwise combinations of molecularly defined interneuron classes.
+  constraints: Interneuron classes are molecularly non-overlapping (Pvalb-Cre, Sst-Cre,
+    VIP-Cre populations are mutually exclusive). Each class targets distinct subcellular
+    compartments on pyramidal cells. Full-field photostimulation prevents inference
+    of presynaptic location relative to recorded cells.
+  objective: Quantify normalized individual neuronal contribution (nINC) for each
+    presynaptic→postsynaptic class pair to establish the regulatory logic of cortical
+    inhibition.
+  regime: In vivo-like slice preparation, layers 2/3 and 5 of mouse primary visual
+    cortex, whole-cell voltage-clamp recordings with simultaneous optogenetic stimulation.
+  invariants: Cre-line specificity validated (Pvalb-Cre cells express Pvalb 99±0.2%,
+    no overlap with Sst-Cre or VIP-Cre). Three Cre-lines cover ~80% of GAD67-GFP interneuron
+    population. Unitary IPSP charge and connection probability measured independently
+    of photostimulation protocol.
 failed_attempts:
-- approach: Anatomical studies categorizing interneurons by morphology or protein expression
+- approach: Anatomical studies categorizing interneurons by morphology or protein
+    expression
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Morphological classification was subjective and did not reliably predict molecular identity
-    or connectivity, and the lack of a clear relationship between morphological and molecular characteristics
-    precluded a general overview of interneuron-to-interneuron connectivity.
+  why_it_failed: Morphological classification was subjective and did not reliably
+    predict molecular identity or connectivity, and the lack of a clear relationship
+    between morphological and molecular characteristics precluded a general overview
+    of interneuron-to-interneuron connectivity.
   span: s:004
 - approach: Paired electrophysiological recordings between identified interneurons
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Paired recordings were labor-intensive and had only addressed specific pairs (e.g., fast-spiking
-    cells in L2/3 and L4), leaving the full connectivity matrix unmapped across all molecularly distinct
-    types.
+  why_it_failed: Paired recordings were labor-intensive and had only addressed specific
+    pairs (e.g., fast-spiking cells in L2/3 and L4), leaving the full connectivity
+    matrix unmapped across all molecularly distinct types.
   span: s:034
 - approach: Morphological classification without molecular validation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The absence of a method to consistently activate a genetically defined presynaptic population
-    while simultaneously categorizing postsynaptic interneurons by molecular markers in the same experiment
-    prevented systematic connectivity mapping.
+  why_it_failed: The absence of a method to consistently activate a genetically defined
+    presynaptic population while simultaneously categorizing postsynaptic interneurons
+    by molecular markers in the same experiment prevented systematic connectivity
+    mapping.
   span: s:006
 operator_interface:
   requires:
-  - A set of mutually exclusive genetic markers that partition the target population into non-overlapping
-    classes
-  - A controllable external actuator (e.g., optogenetic or pharmacological) to selectively activate each
-    presynaptic class
-  - A post-hoc molecular profiling assay capable of categorizing each recorded postsynaptic cell by marker
-    expression
-  - A reference connection (class A → class B) with known unitary strength and connection probability
-    to serve as normalization anchor
+  - A set of mutually exclusive genetic markers that partition the target population
+    into non-overlapping classes
+  - A controllable external actuator (e.g., optogenetic or pharmacological) to selectively
+    activate each presynaptic class
+  - A post-hoc molecular profiling assay capable of categorizing each recorded postsynaptic
+    cell by marker expression
+  - A reference connection (class A → class B) with known unitary strength and connection
+    probability to serve as normalization anchor
   produces:
-  - A normalized directed connectivity matrix across all pairwise class combinations, expressed in units
-    of the reference connection
-  - Quantitative per-class connection probabilities and unitary synaptic strengths for each presynaptic–postsynaptic
-    pair
+  - A normalized directed connectivity matrix across all pairwise class combinations,
+    expressed in units of the reference connection
+  - Quantitative per-class connection probabilities and unitary synaptic strengths
+    for each presynaptic–postsynaptic pair
   conflicts_with:
-  - When presynaptic classes are not mutually exclusive (overlapping expression), activation specificity
-    is lost
-  - When postsynaptic cells cannot be molecularly profiled post-recording, the connectivity matrix cannot
-    be resolved by class
-  - When the reference connection is absent or unmeasurable, normalization anchor is undefined
-  - When subcellular targeting differences introduce spatial measurement bias (e.g., dendritic vs. somatic
-    targets under whole-cell clamp)
+  - When presynaptic classes are not mutually exclusive (overlapping expression),
+    activation specificity is lost
+  - When postsynaptic cells cannot be molecularly profiled post-recording, the connectivity
+    matrix cannot be resolved by class
+  - When the reference connection is absent or unmeasurable, normalization anchor
+    is undefined
+  - When subcellular targeting differences introduce spatial measurement bias (e.g.,
+    dendritic vs. somatic targets under whole-cell clamp)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively activate each element of a partitioned set via exclusive molecular tags,
-    profile each receiver element by the same tag system post-hoc, then normalize all measured pairwise
-    interaction strengths to a single reference pair to produce a dimensionless cross-class interaction
-    matrix.
+  abstract_form: 'Selectively activate each element of a partitioned set via exclusive
+    molecular tags, profile each receiver element by the same tag system post-hoc,
+    then normalize all measured pairwise interaction strengths to a single reference
+    pair to produce a dimensionless cross-class interaction matrix.
 
     '
-  before_state: 'A heterogeneous population of interacting elements whose class memberships are known
-    only through ambiguous or subjective morphological criteria; pairwise interaction strengths between
-    classes are unmeasured and the full interaction matrix is unknown.
+  before_state: 'A heterogeneous population of interacting elements whose class memberships
+    are known only through ambiguous or subjective morphological criteria; pairwise
+    interaction strengths between classes are unmeasured and the full interaction
+    matrix is unknown.
 
     '
-  obstacle: 'No single existing method simultaneously (a) selectively activates a molecularly defined
-    subset of elements, (b) categorizes each recorded receiver by molecular identity, and (c) scales to
-    all pairwise class combinations—morphological classification is subjective and does not predict molecular
-    identity, while direct pairwise measurement is combinatorially expensive and has covered only a few
-    pairs.
+  obstacle: 'No single existing method simultaneously (a) selectively activates a
+    molecularly defined subset of elements, (b) categorizes each recorded receiver
+    by molecular identity, and (c) scales to all pairwise class combinations—morphological
+    classification is subjective and does not predict molecular identity, while direct
+    pairwise measurement is combinatorially expensive and has covered only a few pairs.
 
     '
-  transformation: '(1) Assign each element class an exclusive molecular tag and couple it to a controllable
-    actuator (genetic driver + effector). (2) Activate each presynaptic class selectively via the actuator.
-    (3) Post-hoc molecularly profile every recorded postsynaptic element to assign its class. (4) Measure
-    interaction strength (charge × probability) for each presynaptic–postsynaptic pair. (5) Divide all
-    strengths by the strength of a designated reference pair to yield a dimensionless normalized matrix
-    enabling cross-class comparison.
+  transformation: '(1) Assign each element class an exclusive molecular tag and couple
+    it to a controllable actuator (genetic driver + effector). (2) Activate each presynaptic
+    class selectively via the actuator. (3) Post-hoc molecularly profile every recorded
+    postsynaptic element to assign its class. (4) Measure interaction strength (charge
+    × probability) for each presynaptic–postsynaptic pair. (5) Divide all strengths
+    by the strength of a designated reference pair to yield a dimensionless normalized
+    matrix enabling cross-class comparison.
 
     '
-  invariant_exploited: 'Mutually exclusive molecular expression: each element belongs to exactly one tagged
-    class (validated by zero or near-zero cross-class marker overlap), ensuring that activating one tag
-    activates a non-overlapping subset and that post-hoc profiling assigns each receiver to a unique class.
+  invariant_exploited: 'Mutually exclusive molecular expression: each element belongs
+    to exactly one tagged class (validated by zero or near-zero cross-class marker
+    overlap), ensuring that activating one tag activates a non-overlapping subset
+    and that post-hoc profiling assigns each receiver to a unique class.
 
     '
-  cost_paid: 'Requires generation and validation of exclusive genetic driver lines (cost of cross-breeding
-    and antibody validation); post-hoc profiling is destructive to the recorded cell (single-cell RT-PCR
-    terminates recording); full-field activation sacrifices spatial resolution of presynaptic origin;
-    whole-cell voltage-clamp introduces space-clamp errors that differentially affect cells targeting
-    different subcellular compartments.
+  cost_paid: 'Requires generation and validation of exclusive genetic driver lines
+    (cost of cross-breeding and antibody validation); post-hoc profiling is destructive
+    to the recorded cell (single-cell RT-PCR terminates recording); full-field activation
+    sacrifices spatial resolution of presynaptic origin; whole-cell voltage-clamp
+    introduces space-clamp errors that differentially affect cells targeting different
+    subcellular compartments.
 
     '
   preconditions:
-  - Elements can be partitioned into mutually exclusive classes by molecular markers with validated zero
-    or near-zero cross-class overlap
-  - Each class can be selectively activated by an external actuator coupled to its molecular tag without
-    activating other classes
-  - Each recorded receiver can be molecularly profiled post-recording to determine its class membership
-  - A reference pair with measurable unitary strength and connection probability exists to serve as normalization
-    anchor
+  - Elements can be partitioned into mutually exclusive classes by molecular markers
+    with validated zero or near-zero cross-class overlap
+  - Each class can be selectively activated by an external actuator coupled to its
+    molecular tag without activating other classes
+  - Each recorded receiver can be molecularly profiled post-recording to determine
+    its class membership
+  - A reference pair with measurable unitary strength and connection probability exists
+    to serve as normalization anchor
   failure_modes:
-  - If molecular tags overlap between classes, selective activation becomes ambiguous and the connectivity
-    matrix is confounded
-  - If a class is too small or too sparse, insufficient postsynaptic cells are profiled for reliable statistics
-  - If the reference pair cannot be measured (e.g., no direct connection exists), normalization is undefined
-  - If subcellular compartmentalization of synaptic targets differs systematically between classes, voltage-clamp
-    space-clamp errors introduce class-dependent measurement bias in interaction strengths
-  - If molecular profiling markers are incomplete or a novel class is unaccounted for, a fraction of postsynaptic
-    cells remain unclassified, reducing matrix coverage
+  - If molecular tags overlap between classes, selective activation becomes ambiguous
+    and the connectivity matrix is confounded
+  - If a class is too small or too sparse, insufficient postsynaptic cells are profiled
+    for reliable statistics
+  - If the reference pair cannot be measured (e.g., no direct connection exists),
+    normalization is undefined
+  - If subcellular compartmentalization of synaptic targets differs systematically
+    between classes, voltage-clamp space-clamp errors introduce class-dependent measurement
+    bias in interaction strengths
+  - If molecular profiling markers are incomplete or a novel class is unaccounted
+    for, a fraction of postsynaptic cells remain unclassified, reducing matrix coverage
 sources:
 - id: PMC-3729586
-  title: 'Inhibition of inhibition in visual cortex: the logic of connections between molecularly distinct
-    interneurons'
+  title: 'Inhibition of inhibition in visual cortex: the logic of connections between
+    molecularly distinct interneurons'
   url: https://doi.org/10.1038/nn.3446
 solves:
 - P-inhibition-of-inhibition-in-visual-cortex-the-logic-of-c
-uses:
-- targeted_molecular_or_genetic_perturbation
-- change_of_representation
+uses: []
 breaks_obstacle:
 - morphological_classification_ambiguity
 - pairwise_recording_scalability_barrier

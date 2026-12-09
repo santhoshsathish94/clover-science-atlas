@@ -12,138 +12,158 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 6b4395a2480238c0fab0b7e92ea6d63796ff0ffbca06f849d4357c33cd3972c9
-one_sentence_insight: Optogenetic activation of direct-pathway striatal neurons drives persistent reinforcement
-  while indirect-pathway activation drives only transient punishment, proving these circuits are functionally
-  dissociable.
-the_trick: The authors used Cre-dependent viral vectors to express channelrhodopsin-2 selectively in either
-  D1-receptor or A2A-receptor-expressing striatal projection neurons, bypassing endogenous dopamine entirely.
-  By pairing laser stimulation with operant touch-sensor triggers in a two-choice task, they could isolate
-  the causal behavioral contribution of each pathway without confounding co-released dopamine or simultaneous
-  activation of both circuits.
-counterfactual: Without pathway-specific optogenetic targeting, dopamine manipulation would activate both
-  D1 and D2 receptors simultaneously, making it impossible to attribute reinforcement and punishment to
-  distinct neural substrates. The temporal dissociation—persistent versus transient behavioral effects—would
-  remain conflated under a single "dopamine signaling" umbrella.
+one_sentence_insight: Optogenetic activation of direct-pathway striatal neurons drives
+  persistent reinforcement while indirect-pathway activation drives only transient
+  punishment, proving these circuits are functionally dissociable.
+the_trick: The authors used Cre-dependent viral vectors to express channelrhodopsin-2
+  selectively in either D1-receptor or A2A-receptor-expressing striatal projection
+  neurons, bypassing endogenous dopamine entirely. By pairing laser stimulation with
+  operant touch-sensor triggers in a two-choice task, they could isolate the causal
+  behavioral contribution of each pathway without confounding co-released dopamine
+  or simultaneous activation of both circuits.
+counterfactual: Without pathway-specific optogenetic targeting, dopamine manipulation
+  would activate both D1 and D2 receptors simultaneously, making it impossible to
+  attribute reinforcement and punishment to distinct neural substrates. The temporal
+  dissociation—persistent versus transient behavioral effects—would remain conflated
+  under a single "dopamine signaling" umbrella.
 enabling_conditions:
-- Cre-dependent DIO-ChR2 viral constructs achieving virtually exclusive expression in transgenically defined
-  neuron populations (D1-Cre or A2A-Cre mice)
-- Capacitive touch sensors far more sensitive than lever-press or nose-poke devices, enabling detection
-  of both increments and decrements in responding
-- Bilateral fiber optic implants targeting the dorsomedial striatum for precise, temporally controlled
-  optogenetic activation
-- Pharmacological dopamine blockade (combined D1 and D2 antagonists) to confirm that behavioral effects
-  are driven by direct striatal activation rather than endogenous dopamine release
+- Cre-dependent DIO-ChR2 viral constructs achieving virtually exclusive expression
+  in transgenically defined neuron populations (D1-Cre or A2A-Cre mice)
+- Capacitive touch sensors far more sensitive than lever-press or nose-poke devices,
+  enabling detection of both increments and decrements in responding
+- Bilateral fiber optic implants targeting the dorsomedial striatum for precise, temporally
+  controlled optogenetic activation
+- Pharmacological dopamine blockade (combined D1 and D2 antagonists) to confirm that
+  behavioral effects are driven by direct striatal activation rather than endogenous
+  dopamine release
 problem_structure:
-  objects: Two populations of striatal projection neurons (dMSNs expressing D1 receptors, iMSNs expressing
-    A2A/D2 receptors) in the dorsomedial striatum, each optogenetically addressable via Cre-dependent
-    ChR2 expression.
-  unknown: The causal mapping from selective activation of one striatal pathway to specific behavioral
-    output (reinforcement vs. punishment), including temporal profile and dopamine independence.
-  constraints: Dopamine naturally co-releases and acts on both D1 and D2 receptors simultaneously, confounding
-    any manipulation of dopamine itself. Motor artifacts from optogenetic stimulation (stereotypies, freezing)
-    must be controlled to avoid misattributing motor effects to reinforcement or punishment.
-  objective: Identify which striatal projection neuron population is necessary and sufficient for reinforcement
-    versus punishment, and determine whether these roles are temporally and mechanistically dissociable.
-  regime: In vivo rodent operant conditioning with acute optogenetic stimulation; behavioral readouts
-    measured in seconds post-stimulus across acquisition and extinction sessions.
-  invariants: Baseline contact probability (P₀ ≈ 0.5) in a two-choice task is conserved across sessions.
-    Motor velocity changes are bounded (<2 seconds) and cannot account for behavioral effects persisting
-    beyond 30 seconds. ChR2 expression is restricted to the transgenically defined population, verified
-    by electrophysiological criteria (>3× baseline SD firing within 10 ms of laser onset).
+  objects: Two populations of striatal projection neurons (dMSNs expressing D1 receptors,
+    iMSNs expressing A2A/D2 receptors) in the dorsomedial striatum, each optogenetically
+    addressable via Cre-dependent ChR2 expression.
+  unknown: The causal mapping from selective activation of one striatal pathway to
+    specific behavioral output (reinforcement vs. punishment), including temporal
+    profile and dopamine independence.
+  constraints: Dopamine naturally co-releases and acts on both D1 and D2 receptors
+    simultaneously, confounding any manipulation of dopamine itself. Motor artifacts
+    from optogenetic stimulation (stereotypies, freezing) must be controlled to avoid
+    misattributing motor effects to reinforcement or punishment.
+  objective: Identify which striatal projection neuron population is necessary and
+    sufficient for reinforcement versus punishment, and determine whether these roles
+    are temporally and mechanistically dissociable.
+  regime: In vivo rodent operant conditioning with acute optogenetic stimulation;
+    behavioral readouts measured in seconds post-stimulus across acquisition and extinction
+    sessions.
+  invariants: Baseline contact probability (P₀ ≈ 0.5) in a two-choice task is conserved
+    across sessions. Motor velocity changes are bounded (<2 seconds) and cannot account
+    for behavioral effects persisting beyond 30 seconds. ChR2 expression is restricted
+    to the transgenically defined population, verified by electrophysiological criteria
+    (>3× baseline SD firing within 10 ms of laser onset).
 failed_attempts:
-- approach: Direct manipulation of dopamine signaling (e.g., dopamine agonists/antagonists or optogenetic
-    stimulation of dopaminergic afferents)
+- approach: Direct manipulation of dopamine signaling (e.g., dopamine agonists/antagonists
+    or optogenetic stimulation of dopaminergic afferents)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Dopamine signaling affects both D1 and D2 receptor pathways simultaneously under natural
-    conditions, making it impossible to determine which downstream striatal circuit mediates reinforcement
-    versus punishment when dopamine itself is manipulated.
+  why_it_failed: Dopamine signaling affects both D1 and D2 receptor pathways simultaneously
+    under natural conditions, making it impossible to determine which downstream striatal
+    circuit mediates reinforcement versus punishment when dopamine itself is manipulated.
   span: s:001
-- approach: Non-selective electrical or optical stimulation of the striatum without cell-type specificity
+- approach: Non-selective electrical or optical stimulation of the striatum without
+    cell-type specificity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without Cre-dependent viral targeting, stimulation activates both dMSNs and iMSNs together,
-    conflating their opposing behavioral contributions and preventing attribution of reinforcement or
-    punishment to a specific pathway.
+  why_it_failed: Without Cre-dependent viral targeting, stimulation activates both
+    dMSNs and iMSNs together, conflating their opposing behavioral contributions and
+    preventing attribution of reinforcement or punishment to a specific pathway.
   span: s:011
 - approach: Behavioral assays using standard lever-press or nose-poke manipulanda
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Standard manipulanda lack the sensitivity to detect both increments and decrements in
-    responding, making it impossible to observe the full range of reinforcement (increased contact) and
-    punishment (decreased contact) behavioral signatures.
+  why_it_failed: Standard manipulanda lack the sensitivity to detect both increments
+    and decrements in responding, making it impossible to observe the full range of
+    reinforcement (increased contact) and punishment (decreased contact) behavioral
+    signatures.
   span: s:004
 operator_interface:
   requires:
-  - A mixed-output system where two or more functionally opposing subpopulations share a common upstream
-    signal or anatomical region
-  - A molecular marker (receptor, enzyme, or transcription factor) that uniquely labels each subpopulation
-  - A selective expression tool (e.g., Cre-dependent vector) that restricts an effector to one subpopulation
-    without activating endogenous signaling
-  - A behavioral or functional readout sensitive to both increments and decrements in the measured variable
+  - A mixed-output system where two or more functionally opposing subpopulations share
+    a common upstream signal or anatomical region
+  - A molecular marker (receptor, enzyme, or transcription factor) that uniquely labels
+    each subpopulation
+  - A selective expression tool (e.g., Cre-dependent vector) that restricts an effector
+    to one subpopulation without activating endogenous signaling
+  - A behavioral or functional readout sensitive to both increments and decrements
+    in the measured variable
   produces:
-  - Causal attribution of a specific output function (e.g., reinforcement, punishment) to one subpopulation,
-    dissociated from the other
-  - Temporal profile characterization (persistent vs. transient) of each subpopulation's contribution
+  - Causal attribution of a specific output function (e.g., reinforcement, punishment)
+    to one subpopulation, dissociated from the other
+  - Temporal profile characterization (persistent vs. transient) of each subpopulation's
+    contribution
   - Confirmation that the effect is independent of the shared upstream signal
   conflicts_with:
-  - Systems where the two subpopulations are not molecularly distinguishable by available markers
+  - Systems where the two subpopulations are not molecularly distinguishable by available
+    markers
   - Contexts where the effector cannot bypass endogenous co-activation of both pathways
-  - Systems where motor or behavioral artifacts are temporally coextensive with the measured effect
+  - Systems where motor or behavioral artifacts are temporally coextensive with the
+    measured effect
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively activate or inhibit one subpopulation within a mixed-output system using
-    a molecularly targeted effector, thereby isolating each subpopulation''s causal contribution to a
-    shared functional readout while bypassing the common upstream signal that normally co-activates both.
+  abstract_form: 'Selectively activate or inhibit one subpopulation within a mixed-output
+    system using a molecularly targeted effector, thereby isolating each subpopulation''s
+    causal contribution to a shared functional readout while bypassing the common
+    upstream signal that normally co-activates both.
 
     '
-  before_state: 'A mixed-output system in which two or more subpopulations are simultaneously activated
-    by a shared upstream signal, making it impossible to attribute specific output functions to individual
-    subpopulations.
+  before_state: 'A mixed-output system in which two or more subpopulations are simultaneously
+    activated by a shared upstream signal, making it impossible to attribute specific
+    output functions to individual subpopulations.
 
     '
-  obstacle: 'The shared upstream signal activates all downstream subpopulations concurrently, so any manipulation
-    of the upstream signal produces mixed effects that cannot be decomposed into subpopulation-specific
-    contributions.
+  obstacle: 'The shared upstream signal activates all downstream subpopulations concurrently,
+    so any manipulation of the upstream signal produces mixed effects that cannot
+    be decomposed into subpopulation-specific contributions.
 
     '
-  transformation: 'Express a selective effector (e.g., ion channel, receptor, enzyme) exclusively in one
-    subpopulation via a molecular marker, then apply a targeted stimulus that activates only that subpopulation
-    while leaving the other intact and bypassing the shared upstream signal entirely.
+  transformation: 'Express a selective effector (e.g., ion channel, receptor, enzyme)
+    exclusively in one subpopulation via a molecular marker, then apply a targeted
+    stimulus that activates only that subpopulation while leaving the other intact
+    and bypassing the shared upstream signal entirely.
 
     '
-  invariant_exploited: 'Molecular marker specificity: each subpopulation expresses a unique receptor or
-    transcription factor that is absent in the other, enabling exclusive viral or genetic targeting without
-    cross-talk.
+  invariant_exploited: 'Molecular marker specificity: each subpopulation expresses
+    a unique receptor or transcription factor that is absent in the other, enabling
+    exclusive viral or genetic targeting without cross-talk.
 
     '
-  cost_paid: 'Requires transgenic animal lines or molecular tools for each subpopulation; effector expression
-    must be verified to exclude off-target cells; bypassing the endogenous signal means results may not
-    generalize to natural conditions where the upstream signal coordinates both subpopulations.
+  cost_paid: 'Requires transgenic animal lines or molecular tools for each subpopulation;
+    effector expression must be verified to exclude off-target cells; bypassing the
+    endogenous signal means results may not generalize to natural conditions where
+    the upstream signal coordinates both subpopulations.
 
     '
   preconditions:
-  - Each subpopulation is identifiable by a unique molecular marker with no overlap between populations
+  - Each subpopulation is identifiable by a unique molecular marker with no overlap
+    between populations
   - A selective expression tool exists that restricts effector expression to one subpopulation
-  - The effector can be activated or inhibited independently of the shared upstream signal
-  - The functional readout is sensitive enough to detect both increases and decreases in the measured
-    variable
+  - The effector can be activated or inhibited independently of the shared upstream
+    signal
+  - The functional readout is sensitive enough to detect both increases and decreases
+    in the measured variable
   failure_modes:
-  - Effector expression leaks into the non-target subpopulation, reintroducing the confound
-  - Motor or behavioral artifacts from effector activation are temporally coextensive with the measured
-    effect, making causal attribution ambiguous
-  - The shared upstream signal is necessary for the natural expression of the function, so bypassing it
-    yields results that do not generalize to physiological conditions
-  - The two subpopulations are not molecularly distinguishable with available markers, preventing selective
-    targeting
+  - Effector expression leaks into the non-target subpopulation, reintroducing the
+    confound
+  - Motor or behavioral artifacts from effector activation are temporally coextensive
+    with the measured effect, making causal attribution ambiguous
+  - The shared upstream signal is necessary for the natural expression of the function,
+    so bypassing it yields results that do not generalize to physiological conditions
+  - The two subpopulations are not molecularly distinguishable with available markers,
+    preventing selective targeting
 sources:
 - id: PMC-3410042
   title: Distinct roles for direct and indirect pathway striatal neurons in reinforcement
   url: https://doi.org/10.1038/nn.3100
 solves:
 - P-distinct-roles-for-direct-and-indirect-pathway-striatal-
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - concurrent_pathway_activation_confounding
 depends_on: []

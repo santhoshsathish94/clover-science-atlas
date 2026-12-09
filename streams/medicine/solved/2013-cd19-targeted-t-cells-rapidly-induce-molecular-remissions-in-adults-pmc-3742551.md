@@ -13,140 +13,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 45aac6c5a4025fb23d8924335d19d96168ce46a87edb0533a6c4ebf3a4cde096
-one_sentence_insight: Genetically re-engineered autologous T cells expressing a CD19-targeting synthetic
-  receptor can eradicate chemotherapy-refractory B-ALL and induce MRD-negative remissions in adults.
-the_trick: A patient's own T cells are harvested and retrovirally transduced to express a second-generation
-  chimeric antigen receptor (19-28z) that combines a CD19-binding extracellular domain with intracellular
-  CD28 and CD3ζ signaling modules. This synthetic receptor redirects the T cells to recognize CD19 on
-  leukemic B cells independently of the patient's exhausted or bypassed native immune recognition, thereby
-  circumventing the intrinsic chemotherapy resistance that blocks conventional salvage regimens. After
-  lymphodepleting cyclophosphamide conditioning, the infused CAR T cells rapidly expand in vivo in proportion
-  to tumor burden, achieving deep molecular clearance detectable as loss of clonal IgH rearrangements.
-counterfactual: Without the engineered CD19-targeting receptor, a patient's T cells cannot reliably identify
-  and kill chemotherapy-resistant leukemic blasts, so the patient never achieves a second complete remission
-  and remains ineligible for curative allogeneic stem cell transplantation. The disease persists in an
-  MRD-positive state with a prognosis that is effectively fatal.
+one_sentence_insight: Genetically re-engineered autologous T cells expressing a CD19-targeting
+  synthetic receptor can eradicate chemotherapy-refractory B-ALL and induce MRD-negative
+  remissions in adults.
+the_trick: A patient's own T cells are harvested and retrovirally transduced to express
+  a second-generation chimeric antigen receptor (19-28z) that combines a CD19-binding
+  extracellular domain with intracellular CD28 and CD3ζ signaling modules. This synthetic
+  receptor redirects the T cells to recognize CD19 on leukemic B cells independently
+  of the patient's exhausted or bypassed native immune recognition, thereby circumventing
+  the intrinsic chemotherapy resistance that blocks conventional salvage regimens.
+  After lymphodepleting cyclophosphamide conditioning, the infused CAR T cells rapidly
+  expand in vivo in proportion to tumor burden, achieving deep molecular clearance
+  detectable as loss of clonal IgH rearrangements.
+counterfactual: Without the engineered CD19-targeting receptor, a patient's T cells
+  cannot reliably identify and kill chemotherapy-resistant leukemic blasts, so the
+  patient never achieves a second complete remission and remains ineligible for curative
+  allogeneic stem cell transplantation. The disease persists in an MRD-positive state
+  with a prognosis that is effectively fatal.
 enabling_conditions:
-- CD19 is expressed on the surface of B-ALL blasts and is absent from hematopoietic stem cells, providing
-  a safe tumor-specific target.
-- Retroviral transduction efficiency is sufficient to generate a clinically adequate dose of 19-28z CAR-modified
-  T cells (1.5–3 × 10⁶ cells/kg).
-- Lymphodepleting cyclophosphamide conditioning (1.5–3.0 gm/m²) creates immunological space and a cytokine
-  environment that supports in vivo CAR T cell expansion.
-- Deep sequencing PCR is available to verify MRD-negative status at molecular resolution, enabling objective
-  remission assessment.
-- Allogeneic hematopoietic stem cell transplantation is available as a downstream consolidation to convert
-  molecular remission into durable cure.
+- CD19 is expressed on the surface of B-ALL blasts and is absent from hematopoietic
+  stem cells, providing a safe tumor-specific target.
+- Retroviral transduction efficiency is sufficient to generate a clinically adequate
+  dose of 19-28z CAR-modified T cells (1.5–3 × 10⁶ cells/kg).
+- Lymphodepleting cyclophosphamide conditioning (1.5–3.0 gm/m²) creates immunological
+  space and a cytokine environment that supports in vivo CAR T cell expansion.
+- Deep sequencing PCR is available to verify MRD-negative status at molecular resolution,
+  enabling objective remission assessment.
+- Allogeneic hematopoietic stem cell transplantation is available as a downstream
+  consolidation to convert molecular remission into durable cure.
 problem_structure:
-  objects: Autologous T lymphocytes, CD19-expressing B-ALL blasts, a synthetic chimeric antigen receptor
-    (extracellular anti-CD19 scFv fused to CD28 costimulatory and CD3ζ signaling domains), and the patient's
-    bone-marrow and peripheral-blood compartments.
-  unknown: Whether the engineered CAR T cells can achieve MRD-negative complete remission in adults whose
-    disease has already proven refractory to conventional salvage chemotherapy, and whether the associated
-    cytokine-mediated toxicities can be managed safely.
-  constraints: Patients must have relapsed B-ALL that is unresponsive to prior chemotherapy; T cells must
-    be harvested and re-engineered ex vivo; cyclophosphamide conditioning is required before infusion;
-    cytokine release syndrome (CRS) imposes a dose-dependent toxicity ceiling; and steroid administration
-    to manage CRS may abrogate CAR T cell persistence.
-  objective: Induce MRD-negative complete remission (loss of detectable clonal IgH rearrangements by deep
-    sequencing PCR) in all treated patients, thereby bridging them to optimal conditions for curative
-    allo-HSCT.
-  regime: Small-cohort first-in-human clinical trial (N = 5) in adults with heavily pretreated, chemotherapy-refractory
-    B-ALL — a regime where prior response rates approach zero and the therapeutic window is narrow.
-  invariants: CD19 surface expression on B-ALL blasts is maintained across patients; the 19-28z CAR structure
-    (CD28/CD3ζ second-generation signaling) is fixed across all infusions; in vivo CAR T cell expansion
-    correlates positively with pre-infusion tumor burden; and cytokine elevation magnitude (sIL2Rα, IFNγ,
-    IL6, IP10) scales with tumor burden at infusion.
+  objects: Autologous T lymphocytes, CD19-expressing B-ALL blasts, a synthetic chimeric
+    antigen receptor (extracellular anti-CD19 scFv fused to CD28 costimulatory and
+    CD3ζ signaling domains), and the patient's bone-marrow and peripheral-blood compartments.
+  unknown: Whether the engineered CAR T cells can achieve MRD-negative complete remission
+    in adults whose disease has already proven refractory to conventional salvage
+    chemotherapy, and whether the associated cytokine-mediated toxicities can be managed
+    safely.
+  constraints: Patients must have relapsed B-ALL that is unresponsive to prior chemotherapy;
+    T cells must be harvested and re-engineered ex vivo; cyclophosphamide conditioning
+    is required before infusion; cytokine release syndrome (CRS) imposes a dose-dependent
+    toxicity ceiling; and steroid administration to manage CRS may abrogate CAR T
+    cell persistence.
+  objective: Induce MRD-negative complete remission (loss of detectable clonal IgH
+    rearrangements by deep sequencing PCR) in all treated patients, thereby bridging
+    them to optimal conditions for curative allo-HSCT.
+  regime: Small-cohort first-in-human clinical trial (N = 5) in adults with heavily
+    pretreated, chemotherapy-refractory B-ALL — a regime where prior response rates
+    approach zero and the therapeutic window is narrow.
+  invariants: CD19 surface expression on B-ALL blasts is maintained across patients;
+    the 19-28z CAR structure (CD28/CD3ζ second-generation signaling) is fixed across
+    all infusions; in vivo CAR T cell expansion correlates positively with pre-infusion
+    tumor burden; and cytokine elevation magnitude (sIL2Rα, IFNγ, IL6, IP10) scales
+    with tumor burden at infusion.
 failed_attempts:
 - approach: Conventional salvage chemotherapy for relapsed B-ALL in adults
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Many adult patients with relapsed B-ALL fail to achieve a second complete remission following
-    salvage chemotherapy, meaning they never become eligible for potentially curative allogeneic hematopoietic
-    stem cell transplantation, and those who do undergo transplant with MRD-positive disease face significantly
-    worse outcomes.
+  why_it_failed: Many adult patients with relapsed B-ALL fail to achieve a second
+    complete remission following salvage chemotherapy, meaning they never become eligible
+    for potentially curative allogeneic hematopoietic stem cell transplantation, and
+    those who do undergo transplant with MRD-positive disease face significantly worse
+    outcomes.
   span: s:003
-- approach: CD19-targeted autologous T cell therapy applied to low-grade B cell malignancies (CLL, B cell
-    NHL) and extrapolated to aggressive B-ALL
+- approach: CD19-targeted autologous T cell therapy applied to low-grade B cell malignancies
+    (CLL, B cell NHL) and extrapolated to aggressive B-ALL
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: While prior clinical trials showed promising anti-tumor responses in indolent B cell
-    malignancies like CLL and B cell NHL, these outcomes did not translate to aggressive diseases, and
-    it remained entirely unknown whether the approach could overcome the far more aggressive and often
-    fatal nature of relapsed B-ALL in adults.
+  why_it_failed: While prior clinical trials showed promising anti-tumor responses
+    in indolent B cell malignancies like CLL and B cell NHL, these outcomes did not
+    translate to aggressive diseases, and it remained entirely unknown whether the
+    approach could overcome the far more aggressive and often fatal nature of relapsed
+    B-ALL in adults.
   span: s:014
 operator_interface:
   requires:
-  - A constitutively expressed, lineage-restricted surface antigen uniquely present on target cells and
-    absent (or at low density) on critical healthy cells
+  - A constitutively expressed, lineage-restricted surface antigen uniquely present
+    on target cells and absent (or at low density) on critical healthy cells
   - Autologous effector cells retrievable and expandable ex vivo for genetic modification
-  - Lymphodepletive conditioning to create niche space and reduce homeostatic cytokine competition before
-    effector infusion
-  - A validated molecular assay (e.g., deep-sequencing PCR) capable of detecting residual disease below
-    morphological threshold
+  - Lymphodepletive conditioning to create niche space and reduce homeostatic cytokine
+    competition before effector infusion
+  - A validated molecular assay (e.g., deep-sequencing PCR) capable of detecting residual
+    disease below morphological threshold
   produces:
-  - MRD-negative complete remission in patients with previously refractory disease, confirmed by loss
-    of detectable clonal molecular markers
-  - A remission bridge enabling subsequent curative consolidation (e.g., transplant) under optimized conditions
+  - MRD-negative complete remission in patients with previously refractory disease,
+    confirmed by loss of detectable clonal molecular markers
+  - A remission bridge enabling subsequent curative consolidation (e.g., transplant)
+    under optimized conditions
   conflicts_with:
-  - Concomitant high-dose immunosuppressive (steroid) therapy administered before durable effector persistence
-    is established, which abrogates the engineered effector population
-  - Target-cell antigen loss or downregulation (antigen escape) under selective immune pressure
+  - Concomitant high-dose immunosuppressive (steroid) therapy administered before
+    durable effector persistence is established, which abrogates the engineered effector
+    population
+  - Target-cell antigen loss or downregulation (antigen escape) under selective immune
+    pressure
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Genetically re-engineer a host''s own effector cells to express a synthetic receptor
-    that redirects them against a specific molecular marker on resistant target cells, thereby bypassing
-    pre-existing resistance mechanisms and inducing rapid eradication of the target population.
+  abstract_form: 'Genetically re-engineer a host''s own effector cells to express
+    a synthetic receptor that redirects them against a specific molecular marker on
+    resistant target cells, thereby bypassing pre-existing resistance mechanisms and
+    inducing rapid eradication of the target population.
 
     '
-  before_state: 'A target population of cells expressing a specific surface marker, resistant to all available
-    systemic interventions; host effector cells are present but lack the molecular machinery to recognize
-    or eliminate the target.
+  before_state: 'A target population of cells expressing a specific surface marker,
+    resistant to all available systemic interventions; host effector cells are present
+    but lack the molecular machinery to recognize or eliminate the target.
 
     '
-  obstacle: 'The target population has evolved or acquired resistance to all existing pharmacological
-    and cytotoxic interventions, and the host''s native immune recognition pathways are insufficient to
-    detect or destroy the target, leaving no path to remission.
+  obstacle: 'The target population has evolved or acquired resistance to all existing
+    pharmacological and cytotoxic interventions, and the host''s native immune recognition
+    pathways are insufficient to detect or destroy the target, leaving no path to
+    remission.
 
     '
-  transformation: 'Introduce a synthetic receptor construct (combining an extracellular antigen-binding
-    domain with intracellular costimulatory and primary signaling domains) into host effector cells ex
-    vivo, expand the modified cells, and reinfuse them after conditioning to create a permissive environment
-    for in vivo expansion and target engagement.
+  transformation: 'Introduce a synthetic receptor construct (combining an extracellular
+    antigen-binding domain with intracellular costimulatory and primary signaling
+    domains) into host effector cells ex vivo, expand the modified cells, and reinfuse
+    them after conditioning to create a permissive environment for in vivo expansion
+    and target engagement.
 
     '
-  invariant_exploited: 'Lineage-restricted antigen specificity: the target marker is constitutively expressed
-    on target cells but absent or minimal on critical healthy tissue, providing a therapeutic window where
-    engineered effector recognition does not cause unacceptable collateral damage.
+  invariant_exploited: 'Lineage-restricted antigen specificity: the target marker
+    is constitutively expressed on target cells but absent or minimal on critical
+    healthy tissue, providing a therapeutic window where engineered effector recognition
+    does not cause unacceptable collateral damage.
 
     '
-  cost_paid: 'Lymphodepletive conditioning toxicity; cytokine-release syndrome requiring immunosuppressive
-    rescue (which itself can abrogate effector persistence); requirement for a single non-mutable surface
-    antigen target; small-cohort evidence with limited follow-up duration.
+  cost_paid: 'Lymphodepletive conditioning toxicity; cytokine-release syndrome requiring
+    immunosuppressive rescue (which itself can abrogate effector persistence); requirement
+    for a single non-mutable surface antigen target; small-cohort evidence with limited
+    follow-up duration.
 
     '
   preconditions:
-  - Target cells express a stable, lineage-restricted surface antigen at sufficient density for effector
-    engagement
-  - Host effector cells are retrievable, viable, and expandable ex vivo for genetic modification
-  - Conditioning regimen successfully creates immunological niche without precluding effector engraftment
-  - A sensitive molecular assay exists to confirm eradication below morphological detection threshold
+  - Target cells express a stable, lineage-restricted surface antigen at sufficient
+    density for effector engagement
+  - Host effector cells are retrievable, viable, and expandable ex vivo for genetic
+    modification
+  - Conditioning regimen successfully creates immunological niche without precluding
+    effector engraftment
+  - A sensitive molecular assay exists to confirm eradication below morphological
+    detection threshold
   failure_modes:
-  - Antigen escape — target cells downregulate or lose the recognition marker under selective pressure,
-    rendering engineered effectors blind to the surviving population
-  - Effector abrogation by rescue immunosuppression — high-dose steroids administered for cytokine toxicity
-    eliminate the engineered effector population before durable remission is established
-  - Insufficient in vivo expansion — low tumor burden or poor effector fitness fails to drive adequate
-    proliferation, leaving residual disease
+  - Antigen escape — target cells downregulate or lose the recognition marker under
+    selective pressure, rendering engineered effectors blind to the surviving population
+  - Effector abrogation by rescue immunosuppression — high-dose steroids administered
+    for cytokine toxicity eliminate the engineered effector population before durable
+    remission is established
+  - Insufficient in vivo expansion — low tumor burden or poor effector fitness fails
+    to drive adequate proliferation, leaving residual disease
 sources:
 - id: PMC-3742551
-  title: CD19-Targeted T Cells Rapidly Induce Molecular Remissions in Adults with Chemotherapy-Refractory
-    Acute Lymphoblastic Leukemia
+  title: CD19-Targeted T Cells Rapidly Induce Molecular Remissions in Adults with
+    Chemotherapy-Refractory Acute Lymphoblastic Leukemia
   url: https://doi.org/10.1126/scitranslmed.3005930
 solves:
 - P-cd19-targeted-t-cells-rapidly-induce-molecular-remission
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 depends_on: []

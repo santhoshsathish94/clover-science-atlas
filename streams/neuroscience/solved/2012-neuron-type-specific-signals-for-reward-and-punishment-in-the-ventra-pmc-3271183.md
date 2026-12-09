@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3271183
 kind: solved_problem
-title: Neuron-type-specific signals for reward and punishment in the ventral tegmental area
+title: Neuron-type-specific signals for reward and punishment in the ventral tegmental
+  area
 year: 2012
 streams:
 - neuroscience
@@ -12,157 +13,176 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 35f3ec90bb4489fa1de82abb7072d063d24c92f56c64bc263ffdef75258d8de6
-one_sentence_insight: VTA dopaminergic neurons compute reward prediction error while GABAergic neurons
-  encode reward expectation via persistent delay-period activity, creating a subtractive circuit.
-the_trick: Cre-dependent optogenetic tagging (DAT-Cre for dopaminergic, Vgat-Cre for GABAergic) combined
-  with a waveform-correlation criterion (>0.9) allowed unambiguous identification of neuron type during
-  a naturalistic conditioning task. PCA and hierarchical clustering of auROC response profiles then separated
-  three functionally distinct neuron types, directly linking sustained delay-period activity to GABAergic
-  identity and phasic outcome responses to dopaminergic identity.
-counterfactual: Without optogenetic cell-type identification, waveform-based classification alone would
-  have conflated the three response types, leaving the circuit mechanism — GABAergic inhibition counteracting
-  dopaminergic RPE drive — invisible. Researchers could observe heterogeneous VTA responses but could
-  never map them onto specific cell types or circuit interactions.
+one_sentence_insight: VTA dopaminergic neurons compute reward prediction error while
+  GABAergic neurons encode reward expectation via persistent delay-period activity,
+  creating a subtractive circuit.
+the_trick: Cre-dependent optogenetic tagging (DAT-Cre for dopaminergic, Vgat-Cre for
+  GABAergic) combined with a waveform-correlation criterion (>0.9) allowed unambiguous
+  identification of neuron type during a naturalistic conditioning task. PCA and hierarchical
+  clustering of auROC response profiles then separated three functionally distinct
+  neuron types, directly linking sustained delay-period activity to GABAergic identity
+  and phasic outcome responses to dopaminergic identity.
+counterfactual: Without optogenetic cell-type identification, waveform-based classification
+  alone would have conflated the three response types, leaving the circuit mechanism
+  — GABAergic inhibition counteracting dopaminergic RPE drive — invisible. Researchers
+  could observe heterogeneous VTA responses but could never map them onto specific
+  cell types or circuit interactions.
 enabling_conditions:
-- Cre-driver mouse lines (DAT-Cre and Vgat-Cre) enabling genetically targeted optogenetic tagging of dopaminergic
-  versus GABAergic neurons
-- AAV-FLEX-ChR2 viral construct restricting channelrhodopsin expression to Cre-defined neuron populations
-- Stringent waveform-correlation criterion (r > 0.9 between light-evoked and spontaneous spike) for unambiguous
-  in vivo cell-type identification
-- Classical conditioning paradigm with odour cues predicting graded appetitive and aversive outcomes,
-  producing rich response profiles for clustering
-- PCA followed by unsupervised hierarchical clustering of auROC response profiles to discover functional
-  neuron types without a priori labels
+- Cre-driver mouse lines (DAT-Cre and Vgat-Cre) enabling genetically targeted optogenetic
+  tagging of dopaminergic versus GABAergic neurons
+- AAV-FLEX-ChR2 viral construct restricting channelrhodopsin expression to Cre-defined
+  neuron populations
+- Stringent waveform-correlation criterion (r > 0.9 between light-evoked and spontaneous
+  spike) for unambiguous in vivo cell-type identification
+- Classical conditioning paradigm with odour cues predicting graded appetitive and
+  aversive outcomes, producing rich response profiles for clustering
+- PCA followed by unsupervised hierarchical clustering of auROC response profiles
+  to discover functional neuron types without a priori labels
 problem_structure:
-  objects: Populations of VTA neurons (dopaminergic, GABAergic, and unidentified) recorded extracellularly
-    during a cued conditioning task with graded reward and punishment outcomes. Each neuron is characterized
-    by its spike-rate response profile across task events (CS onset, delay period, US delivery, US omission).
-  unknown: The mapping from neuron type (dopaminergic vs. GABAergic) to computational role in reward processing
-    — specifically which cells encode reward prediction error versus reward expectation — and the circuit-level
-    interaction (subtractive RPE computation) that generates the population signal.
-  constraints: Cell-type identity must be determined in vivo during behavior; conventional waveform classification
-    is unreliable. Dopaminergic neurons constitute ~55–65% of VTA population. The optogenetic identification
-    criterion is binary (correlation > 0.9), leaving many neurons unidentified. PCA clustering parameters
-    are transferred across genotypes, assuming taxonomic consistency.
-  objective: Identify which VTA neuron types carry reward prediction error signals versus expectation
-    signals, and establish the local circuit mechanism (dopaminergic RPE minus GABAergic expectation)
-    that explains the canonical dopamine response pattern.
-  regime: In vivo extracellular single-unit recording in mice performing a discrete-trial olfactory conditioning
-    task with 1-second CS, 1-second delay, and defined US outcomes (big reward, small reward, nothing,
-    airpuff). Sample sizes are modest (95 neurons in DAT-Cre, 92 in Vgat-Cre), with 26 and 17 identified
-    respectively.
-  invariants: Dopaminergic neurons consistently show phasic excitation to unpredicted rewards and suppression
-    on omission (RPE coding). GABAergic neurons consistently show persistent delay-period activity that
-    scales parametrically with expected outcome value but is unmodulated by actual outcome delivery or
-    omission (expectation coding). These two response signatures are mutually exclusive across identified
+  objects: Populations of VTA neurons (dopaminergic, GABAergic, and unidentified)
+    recorded extracellularly during a cued conditioning task with graded reward and
+    punishment outcomes. Each neuron is characterized by its spike-rate response profile
+    across task events (CS onset, delay period, US delivery, US omission).
+  unknown: The mapping from neuron type (dopaminergic vs. GABAergic) to computational
+    role in reward processing — specifically which cells encode reward prediction
+    error versus reward expectation — and the circuit-level interaction (subtractive
+    RPE computation) that generates the population signal.
+  constraints: Cell-type identity must be determined in vivo during behavior; conventional
+    waveform classification is unreliable. Dopaminergic neurons constitute ~55–65%
+    of VTA population. The optogenetic identification criterion is binary (correlation
+    > 0.9), leaving many neurons unidentified. PCA clustering parameters are transferred
+    across genotypes, assuming taxonomic consistency.
+  objective: Identify which VTA neuron types carry reward prediction error signals
+    versus expectation signals, and establish the local circuit mechanism (dopaminergic
+    RPE minus GABAergic expectation) that explains the canonical dopamine response
+    pattern.
+  regime: In vivo extracellular single-unit recording in mice performing a discrete-trial
+    olfactory conditioning task with 1-second CS, 1-second delay, and defined US outcomes
+    (big reward, small reward, nothing, airpuff). Sample sizes are modest (95 neurons
+    in DAT-Cre, 92 in Vgat-Cre), with 26 and 17 identified respectively.
+  invariants: Dopaminergic neurons consistently show phasic excitation to unpredicted
+    rewards and suppression on omission (RPE coding). GABAergic neurons consistently
+    show persistent delay-period activity that scales parametrically with expected
+    outcome value but is unmodulated by actual outcome delivery or omission (expectation
+    coding). These two response signatures are mutually exclusive across identified
     cell types.
 failed_attempts:
-- approach: Conventional spike waveform classification to distinguish dopaminergic from GABAergic neurons
-    during in vivo recording.
+- approach: Conventional spike waveform classification to distinguish dopaminergic
+    from GABAergic neurons during in vivo recording.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Waveform-based classification had been questioned as unreliable for distinguishing dopaminergic
-    from GABAergic neurons, making it impossible to map heterogeneous VTA response patterns onto specific
-    cell types or circuit mechanisms.
+  why_it_failed: Waveform-based classification had been questioned as unreliable for
+    distinguishing dopaminergic from GABAergic neurons, making it impossible to map
+    heterogeneous VTA response patterns onto specific cell types or circuit mechanisms.
   span: s:004
-- approach: Postulated models of value-dependent inhibitory input to dopaminergic neurons without direct
-    cell-type identification.
+- approach: Postulated models of value-dependent inhibitory input to dopaminergic
+    neurons without direct cell-type identification.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Models had postulated the existence of value-dependent inhibitory input persisting during
-    the CS–US delay, but there was no direct evidence identifying which neurons provided this inhibition,
-    leaving the circuit mechanism speculative.
+  why_it_failed: Models had postulated the existence of value-dependent inhibitory
+    input persisting during the CS–US delay, but there was no direct evidence identifying
+    which neurons provided this inhibition, leaving the circuit mechanism speculative.
   span: s:014
-- approach: Prior studies in non-human primates noting response variability among dopaminergic neurons
-    without genetic identification.
+- approach: Prior studies in non-human primates noting response variability among
+    dopaminergic neurons without genetic identification.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without genetic identification of neuron subtypes, the functional segregation between
-    dopaminergic and GABAergic populations remained speculative, and observed response heterogeneity could
-    not be attributed to distinct cell classes.
+  why_it_failed: Without genetic identification of neuron subtypes, the functional
+    segregation between dopaminergic and GABAergic populations remained speculative,
+    and observed response heterogeneity could not be attributed to distinct cell classes.
   span: s:010
 operator_interface:
   requires:
-  - A heterogeneous population of functionally similar elements whose individual types cannot be distinguished
-    by passive observation alone
-  - A genetically addressable marker system enabling selective activation of subpopulations via an exogenous
-    probe
-  - A behavioral or task paradigm eliciting differential response profiles across outcome conditions
+  - A heterogeneous population of functionally similar elements whose individual types
+    cannot be distinguished by passive observation alone
+  - A genetically addressable marker system enabling selective activation of subpopulations
+    via an exogenous probe
+  - A behavioral or task paradigm eliciting differential response profiles across
+    outcome conditions
   produces:
-  - Unambiguous type assignment for each recorded element, enabling partition of a mixed response ensemble
-    into functionally distinct subpopulations
-  - Identification of which subpopulation carries a specific computational signal (e.g., error-driven
-    vs. expectation-driven)
+  - Unambiguous type assignment for each recorded element, enabling partition of a
+    mixed response ensemble into functionally distinct subpopulations
+  - Identification of which subpopulation carries a specific computational signal
+    (e.g., error-driven vs. expectation-driven)
   - A validated clustering taxonomy transferable across genotype conditions
   conflicts_with:
-  - Populations lacking a genetically addressable marker for selective optogenetic tagging
-  - Elements whose response dynamic range is near-zero at the critical measurement epoch, preventing discrimination
-    of sign-flip responses
-  - Cases where the response-type taxonomy is not consistent across genotype conditions, invalidating
-    cross-genotype cluster transfer
+  - Populations lacking a genetically addressable marker for selective optogenetic
+    tagging
+  - Elements whose response dynamic range is near-zero at the critical measurement
+    epoch, preventing discrimination of sign-flip responses
+  - Cases where the response-type taxonomy is not consistent across genotype conditions,
+    invalidating cross-genotype cluster transfer
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selective exogenous activation of genetically tagged subpopulations within a heterogeneous
-    ensemble, combined with unsupervised clustering of response profiles, resolves which subpopulation
-    carries which computational signal.
+  abstract_form: 'Selective exogenous activation of genetically tagged subpopulations
+    within a heterogeneous ensemble, combined with unsupervised clustering of response
+    profiles, resolves which subpopulation carries which computational signal.
 
     '
-  before_state: 'A heterogeneous population of elements exhibiting mixed response patterns to stimuli,
-    where passive observation (e.g., waveform shape, firing rate) cannot reliably distinguish element
-    types or map response patterns onto specific subpopulations or circuit mechanisms.
+  before_state: 'A heterogeneous population of elements exhibiting mixed response
+    patterns to stimuli, where passive observation (e.g., waveform shape, firing rate)
+    cannot reliably distinguish element types or map response patterns onto specific
+    subpopulations or circuit mechanisms.
 
     '
-  obstacle: 'Without a reliable identity tag, heterogeneous response patterns remain conflated — different
-    computational signals (e.g., error-driven vs. expectation-driven) are entangled in a single undifferentiated
-    recording, making it impossible to assign specific functions to specific subpopulations or to identify
-    local interactions between them.
+  obstacle: 'Without a reliable identity tag, heterogeneous response patterns remain
+    conflated — different computational signals (e.g., error-driven vs. expectation-driven)
+    are entangled in a single undifferentiated recording, making it impossible to
+    assign specific functions to specific subpopulations or to identify local interactions
+    between them.
 
     '
-  transformation: '(1) Genetically restrict an exogenous activator (e.g., light-sensitive ion channel)
-    to a target subpopulation via Cre-dependent expression; (2) apply the exogenous probe to each element
-    and verify identity by correlating evoked response with spontaneous response (threshold > 0.9); (3)
-    compute auROC response profiles across experimental conditions; (4) apply PCA + hierarchical clustering
-    to partition the full population into response-type clusters; (5) cross-reference cluster membership
-    with genetically confirmed identity to assign computational roles to subpopulations.
+  transformation: '(1) Genetically restrict an exogenous activator (e.g., light-sensitive
+    ion channel) to a target subpopulation via Cre-dependent expression; (2) apply
+    the exogenous probe to each element and verify identity by correlating evoked
+    response with spontaneous response (threshold > 0.9); (3) compute auROC response
+    profiles across experimental conditions; (4) apply PCA + hierarchical clustering
+    to partition the full population into response-type clusters; (5) cross-reference
+    cluster membership with genetically confirmed identity to assign computational
+    roles to subpopulations.
 
     '
-  invariant_exploited: 'Genetic specificity of Cre recombinase lines ensures that the exogenous probe
-    activates only the intended subpopulation, providing a ground-truth identity label independent of
-    response shape. The invariant is that the evoked waveform of a tagged element must correlate with
-    its own spontaneous waveform — a within-element consistency check that is invariant to population-level
-    response heterogeneity.
+  invariant_exploited: 'Genetic specificity of Cre recombinase lines ensures that
+    the exogenous probe activates only the intended subpopulation, providing a ground-truth
+    identity label independent of response shape. The invariant is that the evoked
+    waveform of a tagged element must correlate with its own spontaneous waveform
+    — a within-element consistency check that is invariant to population-level response
+    heterogeneity.
 
     '
-  cost_paid: 'Requires transgenic animal lines (or equivalent genetic addressing), viral vector injection
-    with expression waiting period, and simultaneous electrophysiology + optical stimulation hardware.
-    Only a fraction of recorded elements meet the stringent identification threshold (e.g., 26/95 and
-    17/92 in the source study), leaving many elements unidentified. Cross-genotype cluster transfer assumes
-    taxonomic consistency without independent validation.
+  cost_paid: 'Requires transgenic animal lines (or equivalent genetic addressing),
+    viral vector injection with expression waiting period, and simultaneous electrophysiology
+    + optical stimulation hardware. Only a fraction of recorded elements meet the
+    stringent identification threshold (e.g., 26/95 and 17/92 in the source study),
+    leaving many elements unidentified. Cross-genotype cluster transfer assumes taxonomic
+    consistency without independent validation.
 
     '
   preconditions:
-  - At least two genetically addressable subpopulations exist within the heterogeneous ensemble
+  - At least two genetically addressable subpopulations exist within the heterogeneous
+    ensemble
   - A Cre (or equivalent) driver line exists for each subpopulation of interest
-  - The exogenous activator produces a measurable response that can be correlated with spontaneous activity
-  - The experimental paradigm elicits differential response profiles across conditions sufficient for
-    clustering
+  - The exogenous activator produces a measurable response that can be correlated
+    with spontaneous activity
+  - The experimental paradigm elicits differential response profiles across conditions
+    sufficient for clustering
   failure_modes:
-  - Elements with near-zero baseline firing at the critical epoch lack dynamic range to exhibit sign-flip
-    responses, causing false negatives in signal assignment
-  - If the response-type taxonomy differs across genotype conditions, cross-genotype cluster transfer
-    is invalid
-  - Elements that fail the correlation threshold remain unidentified, reducing coverage and potentially
-    biasing population-level inferences
-  - Some elements assigned to a cluster by response profile may not belong to the genetically tagged subpopulation,
-    introducing misclassification at cluster boundaries
+  - Elements with near-zero baseline firing at the critical epoch lack dynamic range
+    to exhibit sign-flip responses, causing false negatives in signal assignment
+  - If the response-type taxonomy differs across genotype conditions, cross-genotype
+    cluster transfer is invalid
+  - Elements that fail the correlation threshold remain unidentified, reducing coverage
+    and potentially biasing population-level inferences
+  - Some elements assigned to a cluster by response profile may not belong to the
+    genetically tagged subpopulation, introducing misclassification at cluster boundaries
 sources:
 - id: PMC-3271183
-  title: Neuron-type-specific signals for reward and punishment in the ventral tegmental area
+  title: Neuron-type-specific signals for reward and punishment in the ventral tegmental
+    area
   url: https://doi.org/10.1038/nature10754
 solves:
 - P-neuron-type-specific-signals-for-reward-and-punishment-i
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - heterogeneous_population_response_conflation
 depends_on: []

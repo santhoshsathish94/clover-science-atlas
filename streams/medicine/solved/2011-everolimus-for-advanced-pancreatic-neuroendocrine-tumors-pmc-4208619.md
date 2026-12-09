@@ -12,150 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ea6838f9e88d0d7972ff103270f753e9d10b552cc3024c177138edc26183127b
-one_sentence_insight: Everolimus, an oral mTOR inhibitor, doubled median progression-free survival from
-  4.6 to 11.0 months in advanced pancreatic neuroendocrine tumors, cutting progression risk by 65%.
-the_trick: The trial exploited the autocrine activation of the mTOR signaling pathway, mediated through
-  insulin-like growth factor 1, which had been shown to drive proliferation of pancreatic neuroendocrine
-  tumor cells. Rather than using conventional cytotoxic chemotherapy, the investigators targeted this
-  specific molecular pathway with a daily oral mTOR inhibitor, converting a poorly understood tumor biology
-  into a tractable pharmacological bottleneck.
-counterfactual: Without everolimus, the only approved therapy in the United States was streptozocin, whose
-  role in advanced cases remained debated, and patients with distant metastatic disease faced a median
-  survival of only 24 months with no evidence-based targeted option.
+one_sentence_insight: Everolimus, an oral mTOR inhibitor, doubled median progression-free
+  survival from 4.6 to 11.0 months in advanced pancreatic neuroendocrine tumors, cutting
+  progression risk by 65%.
+the_trick: The trial exploited the autocrine activation of the mTOR signaling pathway,
+  mediated through insulin-like growth factor 1, which had been shown to drive proliferation
+  of pancreatic neuroendocrine tumor cells. Rather than using conventional cytotoxic
+  chemotherapy, the investigators targeted this specific molecular pathway with a
+  daily oral mTOR inhibitor, converting a poorly understood tumor biology into a tractable
+  pharmacological bottleneck.
+counterfactual: Without everolimus, the only approved therapy in the United States
+  was streptozocin, whose role in advanced cases remained debated, and patients with
+  distant metastatic disease faced a median survival of only 24 months with no evidence-based
+  targeted option.
 enabling_conditions:
-- Identification of mTOR pathway as a druggable autocrine growth signal in pancreatic neuroendocrine tumors
-  via IGF-1
-- Double-blind, placebo-controlled, multicenter phase 3 design with 410 patients stratified by prior chemotherapy
-  and WHO performance status
-- Central radiologic adjudication of tumor measurements every 12 weeks by triphasic CT or MRI
-- Oral dosing at 10 mg daily enabling long-term treatment (median exposure 38 weeks) with manageable grade
-  1-2 toxicity
+- Identification of mTOR pathway as a druggable autocrine growth signal in pancreatic
+  neuroendocrine tumors via IGF-1
+- Double-blind, placebo-controlled, multicenter phase 3 design with 410 patients stratified
+  by prior chemotherapy and WHO performance status
+- Central radiologic adjudication of tumor measurements every 12 weeks by triphasic
+  CT or MRI
+- Oral dosing at 10 mg daily enabling long-term treatment (median exposure 38 weeks)
+  with manageable grade 1-2 toxicity
 problem_structure:
-  objects: Advanced, low-grade or intermediate-grade pancreatic neuroendocrine tumor cells with radiologic
-    progression; mTOR serine-threonine kinase signaling pathway activated autocrinely through insulin-like
-    growth factor 1; patient-level survival and tumor-measurement trajectories from a randomized controlled
-    trial.
-  unknown: Whether a targeted oral mTOR inhibitor prolongs progression-free survival relative to placebo
-    in patients with advanced pancreatic neuroendocrine tumors, quantified as a hazard ratio for disease
-    progression or death.
-  constraints: Patients must have advanced, low-grade or intermediate-grade tumors with radiologic progression
-    within the prior 12 months; stratification by prior chemotherapy status and WHO performance status;
-    intention-to-treat analysis required; tumor assessment by blinded central adjudication at fixed 12-week
-    intervals.
-  objective: Demonstrate a statistically significant and clinically meaningful prolongation of progression-free
-    survival (primary endpoint) with everolimus versus placebo, with a prespecified 33% risk reduction
-    as the minimum detectable effect.
-  regime: Phase 3 randomized controlled trial in a rare tumor type (1.3% of pancreatic cancers); approximately
-    65% of patients present with unresectable or metastatic disease; median survival for distant metastatic
-    disease is 24 months, placing the problem in a palliative, late-stage clinical regime.
-  invariants: Tumor grade (low or intermediate) is held constant across arms; best supportive care is
-    given to both arms; randomization preserves balance on prior chemotherapy, performance status, age,
-    sex, race, region, somatostatin analogue use, and tumor grade; Ki-67 labeling index in paired biopsies
-    provides a direct proliferation readout independent of imaging.
+  objects: Advanced, low-grade or intermediate-grade pancreatic neuroendocrine tumor
+    cells with radiologic progression; mTOR serine-threonine kinase signaling pathway
+    activated autocrinely through insulin-like growth factor 1; patient-level survival
+    and tumor-measurement trajectories from a randomized controlled trial.
+  unknown: Whether a targeted oral mTOR inhibitor prolongs progression-free survival
+    relative to placebo in patients with advanced pancreatic neuroendocrine tumors,
+    quantified as a hazard ratio for disease progression or death.
+  constraints: Patients must have advanced, low-grade or intermediate-grade tumors
+    with radiologic progression within the prior 12 months; stratification by prior
+    chemotherapy status and WHO performance status; intention-to-treat analysis required;
+    tumor assessment by blinded central adjudication at fixed 12-week intervals.
+  objective: Demonstrate a statistically significant and clinically meaningful prolongation
+    of progression-free survival (primary endpoint) with everolimus versus placebo,
+    with a prespecified 33% risk reduction as the minimum detectable effect.
+  regime: Phase 3 randomized controlled trial in a rare tumor type (1.3% of pancreatic
+    cancers); approximately 65% of patients present with unresectable or metastatic
+    disease; median survival for distant metastatic disease is 24 months, placing
+    the problem in a palliative, late-stage clinical regime.
+  invariants: Tumor grade (low or intermediate) is held constant across arms; best
+    supportive care is given to both arms; randomization preserves balance on prior
+    chemotherapy, performance status, age, sex, race, region, somatostatin analogue
+    use, and tumor grade; Ki-67 labeling index in paired biopsies provides a direct
+    proliferation readout independent of imaging.
 failed_attempts:
 - approach: Streptozocin-based chemotherapy as the sole approved therapy
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Streptozocin was the only approved therapy in the United States, but its role in advanced
-    pancreatic neuroendocrine tumors continued to be debated, and no prospective randomized evidence established
-    its efficacy with validated endpoints, leaving a critical gap in evidence-based treatment.
+  why_it_failed: Streptozocin was the only approved therapy in the United States,
+    but its role in advanced pancreatic neuroendocrine tumors continued to be debated,
+    and no prospective randomized evidence established its efficacy with validated
+    endpoints, leaving a critical gap in evidence-based treatment.
   span: s:006
-- approach: Cytotoxic chemotherapy regimens with improved response rates but high toxicity
+- approach: Cytotoxic chemotherapy regimens with improved response rates but high
+    toxicity
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: A substantial number of adverse events were seen with regimens that showed improved response
-    rates, making the risk-benefit tradeoff unacceptable and failing to establish a tolerable therapeutic
-    option for advanced disease.
+  why_it_failed: A substantial number of adverse events were seen with regimens that
+    showed improved response rates, making the risk-benefit tradeoff unacceptable
+    and failing to establish a tolerable therapeutic option for advanced disease.
   span: s:006
 - approach: Phase 2 studies of everolimus without randomized phase 3 confirmation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Two phase 2 studies had shown promising antitumor activity for everolimus in pancreatic
-    neuroendocrine tumors, but no prospective, randomized, phase 3 evidence existed to confirm efficacy
-    with validated endpoints, leaving the true treatment effect unquantified and confounded by small sample
-    sizes.
+  why_it_failed: Two phase 2 studies had shown promising antitumor activity for everolimus
+    in pancreatic neuroendocrine tumors, but no prospective, randomized, phase 3 evidence
+    existed to confirm efficacy with validated endpoints, leaving the true treatment
+    effect unquantified and confounded by small sample sizes.
   span: s:007
-- approach: Reliance on earlier trial outcome criteria considered unacceptable by modern standards
+- approach: Reliance on earlier trial outcome criteria considered unacceptable by
+    modern standards
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The criteria used to determine outcome measures in many earlier trials were considered
-    unacceptable by modern standards, meaning that prior positive results could not be reliably compared
-    or pooled, and large prospective randomized trials using validated criteria were required.
+  why_it_failed: The criteria used to determine outcome measures in many earlier trials
+    were considered unacceptable by modern standards, meaning that prior positive
+    results could not be reliably compared or pooled, and large prospective randomized
+    trials using validated criteria were required.
   span: s:006
 operator_interface:
   requires:
-  - A molecular signaling pathway (e.g., kinase cascade) demonstrably dysregulated in the target disease
-    with autocrine or constitutive activation
-  - A small-molecule or biologic inhibitor with known selectivity for the identified pathway node
-  - A validated, centrally adjudicated progression endpoint (e.g., PFS by RECIST) with adequate statistical
-    power (>=80%) to detect a pre-specified hazard-ratio threshold
-  - Patient population with documented radiologic progression within a defined lookback window
+  - A molecular signaling pathway (e.g., kinase cascade) demonstrably dysregulated
+    in the target disease with autocrine or constitutive activation
+  - A small-molecule or biologic inhibitor with known selectivity for the identified
+    pathway node
+  - A validated, centrally adjudicated progression endpoint (e.g., PFS by RECIST)
+    with adequate statistical power (>=80%) to detect a pre-specified hazard-ratio
+    threshold
+  - Patient population with documented radiologic progression within a defined lookback
+    window
   produces:
-  - Statistically significant prolongation of progression-free survival (hazard ratio < 1, P < 0.001)
-    via pathway-specific growth inhibition
-  - Disease stabilization as the dominant benefit mode (high stable-disease fraction, low objective response
-    rate)
-  - A manageable but distinct adverse-event profile characteristic of the targeted pathway (e.g., mucositis,
-    rash, metabolic disturbances)
+  - Statistically significant prolongation of progression-free survival (hazard ratio
+    < 1, P < 0.001) via pathway-specific growth inhibition
+  - Disease stabilization as the dominant benefit mode (high stable-disease fraction,
+    low objective response rate)
+  - A manageable but distinct adverse-event profile characteristic of the targeted
+    pathway (e.g., mucositis, rash, metabolic disturbances)
   conflicts_with:
-  - When the target pathway is not the dominant driver of tumor proliferation in the specific histology
-    (pathway heterogeneity)
-  - When high crossover from control to treatment arm confounds overall-survival endpoint interpretation
-  - When the inhibitor triggers organ-specific toxicity (e.g., pneumonitis, interstitial lung disease)
-    that limits dosing or discontinues therapy
+  - When the target pathway is not the dominant driver of tumor proliferation in the
+    specific histology (pathway heterogeneity)
+  - When high crossover from control to treatment arm confounds overall-survival endpoint
+    interpretation
+  - When the inhibitor triggers organ-specific toxicity (e.g., pneumonitis, interstitial
+    lung disease) that limits dosing or discontinues therapy
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Identify a constitutively or autocrinically activated signaling node in a disease-specific
-    proliferative system, then apply a selective small-molecule inhibitor to that node, converting uncontrolled
-    growth signaling into sustained disease stabilization rather than cytotoxic tumor shrinkage.
+  abstract_form: 'Identify a constitutively or autocrinically activated signaling
+    node in a disease-specific proliferative system, then apply a selective small-molecule
+    inhibitor to that node, converting uncontrolled growth signaling into sustained
+    disease stabilization rather than cytotoxic tumor shrinkage.
 
     '
-  before_state: 'A proliferative system driven by a dysregulated molecular signaling cascade (e.g., constitutive
-    kinase activation via upstream growth-factor or tumor-suppressor loss), with no approved targeted
-    therapy and only non-specific cytotoxic agents whose efficacy is debated.
+  before_state: 'A proliferative system driven by a dysregulated molecular signaling
+    cascade (e.g., constitutive kinase activation via upstream growth-factor or tumor-suppressor
+    loss), with no approved targeted therapy and only non-specific cytotoxic agents
+    whose efficacy is debated.
 
     '
-  obstacle: 'The proliferative driver is a specific molecular pathway node whose constitutive activation
-    sustains growth; prior therapies were non-selective cytotoxic agents with debated efficacy and substantial
-    toxicity, and no phase 3 evidence with validated endpoints existed for pathway-targeted intervention.
+  obstacle: 'The proliferative driver is a specific molecular pathway node whose constitutive
+    activation sustains growth; prior therapies were non-selective cytotoxic agents
+    with debated efficacy and substantial toxicity, and no phase 3 evidence with validated
+    endpoints existed for pathway-targeted intervention.
 
     '
-  transformation: 'Apply a selective oral inhibitor of the identified kinase node (mTOR), blocking downstream
-    proliferative and angiogenic signaling. The inhibitor converts a growth-promoting autocrine loop into
-    a growth-arrest signal, achieving disease stabilization (reduced proliferation index, decreased progression
-    rate) rather than direct tumor cytolysis.
+  transformation: 'Apply a selective oral inhibitor of the identified kinase node
+    (mTOR), blocking downstream proliferative and angiogenic signaling. The inhibitor
+    converts a growth-promoting autocrine loop into a growth-arrest signal, achieving
+    disease stabilization (reduced proliferation index, decreased progression rate)
+    rather than direct tumor cytolysis.
 
     '
-  invariant_exploited: 'The causal dependency of tumor proliferation on a single, druggable kinase node
-    within a conserved intracellular signaling cascade; inhibition of that node propagates antiproliferative
-    effect across heterogeneous upstream genetic lesions (e.g., TSC2, PTEN loss) that converge on the
-    same pathway.
+  invariant_exploited: 'The causal dependency of tumor proliferation on a single,
+    druggable kinase node within a conserved intracellular signaling cascade; inhibition
+    of that node propagates antiproliferative effect across heterogeneous upstream
+    genetic lesions (e.g., TSC2, PTEN loss) that converge on the same pathway.
 
     '
-  cost_paid: 'Chronic daily systemic exposure producing a characteristic toxicity profile (mucositis ~64%,
-    rash ~49%, infections ~23%, pneumonitis ~12%); low objective tumor response rate (~5%) indicating
-    the benefit is cytostatic rather than cytoreductive; high crossover rate (73%) from control to treatment
-    arm confounding overall-survival endpoint; risk of atypical infections and organ-specific inflammation
-    (interstitial lung disease).
+  cost_paid: 'Chronic daily systemic exposure producing a characteristic toxicity
+    profile (mucositis ~64%, rash ~49%, infections ~23%, pneumonitis ~12%); low objective
+    tumor response rate (~5%) indicating the benefit is cytostatic rather than cytoreductive;
+    high crossover rate (73%) from control to treatment arm confounding overall-survival
+    endpoint; risk of atypical infections and organ-specific inflammation (interstitial
+    lung disease).
 
     '
   preconditions:
-  - The target signaling node is demonstrably activated in the disease tissue (e.g., via autocrine growth-factor
-    signaling or tumor-suppressor loss converging on the node)
-  - The inhibitor has demonstrated antiproliferative effect in relevant in vitro cell-line models
-  - A validated, centrally adjudicated progression endpoint with sufficient event count for adequate power
-    (>=80%) to detect a pre-specified hazard-ratio threshold
-  - Patient population with documented radiologic progression within a defined temporal window to ensure
-    active disease
+  - The target signaling node is demonstrably activated in the disease tissue (e.g.,
+    via autocrine growth-factor signaling or tumor-suppressor loss converging on the
+    node)
+  - The inhibitor has demonstrated antiproliferative effect in relevant in vitro cell-line
+    models
+  - A validated, centrally adjudicated progression endpoint with sufficient event
+    count for adequate power (>=80%) to detect a pre-specified hazard-ratio threshold
+  - Patient population with documented radiologic progression within a defined temporal
+    window to ensure active disease
   failure_modes:
-  - Pathway heterogeneity — tumors lacking activation of the target node (e.g., alternative proliferative
-    drivers) do not respond, diluting population-level effect
-  - Organ-specific toxicity (e.g., pneumonitis, interstitial lung disease) forces dose reduction or discontinuation,
-    undermining sustained pathway inhibition
-  - High crossover from control to treatment arm renders overall-survival endpoint uninterpretable, limiting
-    regulatory and clinical confidence to progression-based endpoints only
-  - Cytostatic-only benefit (disease stabilization without tumor shrinkage) may not translate to overall-survival
-    improvement in aggressive histologies where rapid tumor burden reduction is required
+  - Pathway heterogeneity — tumors lacking activation of the target node (e.g., alternative
+    proliferative drivers) do not respond, diluting population-level effect
+  - Organ-specific toxicity (e.g., pneumonitis, interstitial lung disease) forces
+    dose reduction or discontinuation, undermining sustained pathway inhibition
+  - High crossover from control to treatment arm renders overall-survival endpoint
+    uninterpretable, limiting regulatory and clinical confidence to progression-based
+    endpoints only
+  - Cytostatic-only benefit (disease stabilization without tumor shrinkage) may not
+    translate to overall-survival improvement in aggressive histologies where rapid
+    tumor burden reduction is required
 sources:
 - id: PMC-4208619
   title: Everolimus for Advanced Pancreatic Neuroendocrine Tumors
@@ -163,7 +186,6 @@ sources:
 solves:
 - P-everolimus-for-advanced-pancreatic-neuroendocrine-tumors
 uses:
-- targeted_molecular_or_genetic_perturbation
 - randomized-double-blind-placebo-controlled-trial-design
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent

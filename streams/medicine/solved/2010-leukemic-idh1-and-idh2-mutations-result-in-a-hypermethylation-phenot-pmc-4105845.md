@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-4105845
 kind: solved_problem
-title: Leukemic IDH1 and IDH2 Mutations Result in a Hypermethylation Phenotype, Disrupt TET2 Function,
-  and Impair Hematopoietic Differentiation
+title: Leukemic IDH1 and IDH2 Mutations Result in a Hypermethylation Phenotype, Disrupt
+  TET2 Function, and Impair Hematopoietic Differentiation
 year: 2010
 streams:
 - medicine
@@ -13,153 +13,174 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: c02c4b9b2e42e83d11542bed57539061314bf3f692cc1a5bd6d4205fd689067e
-one_sentence_insight: Oncogenic IDH1/2 mutations produce 2HG, which competitively inhibits TET2-mediated
-  DNA demethylation, causing hypermethylation that silences myeloid differentiation genes in AML.
-the_trick: The neomorphic gain-of-function mutations in IDH1/2 convert α-ketoglutarate to the oncometabolite
-  2-hydroxyglutarate, whose hydroxyl group structurally mimics αKG's keto group, allowing 2HG to occupy
-  TET2's αKG-binding site and block 5-methylcytosine hydroxylation. The mutual exclusivity of IDH1/2 and
-  TET2 mutations (0/57 co-occurrence, p=0.009) proves both lesions converge on the same epigenetic disruption
-  pathway, confirming 2HG accumulation as the causal link between metabolic mutation and hypermethylation.
-counterfactual: Without the neomorphic 2HG production, TET2 would retain full αKG-dependent dioxygenase
-  activity, converting 5-methylcytosine to 5-hydroxymethylcytosine and maintaining normal DNA demethylation
-  and myeloid differentiation programs. The hypermethylation phenotype and its downstream silencing of
-  GATA1/GATA2/EVI1 differentiation genes would not arise from IDH1/2 mutations alone.
+one_sentence_insight: Oncogenic IDH1/2 mutations produce 2HG, which competitively
+  inhibits TET2-mediated DNA demethylation, causing hypermethylation that silences
+  myeloid differentiation genes in AML.
+the_trick: The neomorphic gain-of-function mutations in IDH1/2 convert α-ketoglutarate
+  to the oncometabolite 2-hydroxyglutarate, whose hydroxyl group structurally mimics
+  αKG's keto group, allowing 2HG to occupy TET2's αKG-binding site and block 5-methylcytosine
+  hydroxylation. The mutual exclusivity of IDH1/2 and TET2 mutations (0/57 co-occurrence,
+  p=0.009) proves both lesions converge on the same epigenetic disruption pathway,
+  confirming 2HG accumulation as the causal link between metabolic mutation and hypermethylation.
+counterfactual: Without the neomorphic 2HG production, TET2 would retain full αKG-dependent
+  dioxygenase activity, converting 5-methylcytosine to 5-hydroxymethylcytosine and
+  maintaining normal DNA demethylation and myeloid differentiation programs. The hypermethylation
+  phenotype and its downstream silencing of GATA1/GATA2/EVI1 differentiation genes
+  would not arise from IDH1/2 mutations alone.
 enabling_conditions:
-- 2HG is a structural analogue of α-ketoglutarate differing only by keto-to-hydroxyl substitution, enabling
-  competitive binding to αKG-dependent enzymes like TET2.
-- IDH1/2 mutations are heterozygous gain-of-function (neomorphic), not loss-of-function, so tumors retain
-  one wild-type allele while accumulating 2HG.
-- TET2 is an Fe(II) and αKG-dependent dioxygenase whose catalytic cycle can be competitively inhibited
-  by substrate-analogous molecules.
-- Large patient cohorts (398-patient ECOG E1900 plus 344-patient validation) provide statistical power
-  to detect mutual exclusivity and epigenetic clustering.
-- HELP assay on ~14,000 promoters (~50,000 CpG sites) enables genome-wide methylation profiling to identify
-  differentially methylated regions.
+- 2HG is a structural analogue of α-ketoglutarate differing only by keto-to-hydroxyl
+  substitution, enabling competitive binding to αKG-dependent enzymes like TET2.
+- IDH1/2 mutations are heterozygous gain-of-function (neomorphic), not loss-of-function,
+  so tumors retain one wild-type allele while accumulating 2HG.
+- TET2 is an Fe(II) and αKG-dependent dioxygenase whose catalytic cycle can be competitively
+  inhibited by substrate-analogous molecules.
+- Large patient cohorts (398-patient ECOG E1900 plus 344-patient validation) provide
+  statistical power to detect mutual exclusivity and epigenetic clustering.
+- HELP assay on ~14,000 promoters (~50,000 CpG sites) enables genome-wide methylation
+  profiling to identify differentially methylated regions.
 problem_structure:
-  objects: Somatic point mutations in IDH1 (R132) and IDH2 (R140, R172) encoding NADPH-dependent enzymes;
-    the oncometabolite 2-hydroxyglutarate (2HG); TET2 dioxygenase; 5-methylcytosine (5mC) and 5-hydroxymethylcytosine
-    (5hmC) DNA marks; promoter CpG methylation profiles across ~14,000 genes.
-  unknown: The causal mechanism linking IDH1/2 mutations to global DNA hypermethylation and impaired hematopoietic
-    differentiation, and whether this pathway functionally converges with TET2 loss-of-function mutations.
-  constraints: IDH1/2 mutations are heterozygous and selected for gain-of-function, not loss-of-function.
-    2HG competes with αKG at TET2's active site. TET2 requires both Fe(II) and αKG as cofactors. The methylation
-    phenotype must be distinguishable from normal bone marrow and from other AML subtypes.
-  objective: Identify the enzymatic mechanism by which IDH1/2 mutations cause hypermethylation, demonstrate
-    functional convergence with TET2 dysfunction, and link the epigenetic phenotype to silencing of myeloid
-    differentiation genes.
-  regime: Clinical genomics regime with 398-patient primary cohort and 344-patient validation cohort;
-    cellular-level enzymology in 293T transfection systems and murine bone marrow; genome-wide methylation
-    profiling at ~50,000 CpG sites.
-  invariants: IDH1/2 and TET2 mutations are mutually exclusive across the cohort (0/57 co-occurrence).
-    The hypermethylation signature is reproducible across two independent cohorts. 61% of TET2-mutant
-    DMRs overlap with IDH1/2-mutant DMRs (Fisher p < 0.0001), indicating a shared epigenetic endpoint.
+  objects: Somatic point mutations in IDH1 (R132) and IDH2 (R140, R172) encoding NADPH-dependent
+    enzymes; the oncometabolite 2-hydroxyglutarate (2HG); TET2 dioxygenase; 5-methylcytosine
+    (5mC) and 5-hydroxymethylcytosine (5hmC) DNA marks; promoter CpG methylation profiles
+    across ~14,000 genes.
+  unknown: The causal mechanism linking IDH1/2 mutations to global DNA hypermethylation
+    and impaired hematopoietic differentiation, and whether this pathway functionally
+    converges with TET2 loss-of-function mutations.
+  constraints: IDH1/2 mutations are heterozygous and selected for gain-of-function,
+    not loss-of-function. 2HG competes with αKG at TET2's active site. TET2 requires
+    both Fe(II) and αKG as cofactors. The methylation phenotype must be distinguishable
+    from normal bone marrow and from other AML subtypes.
+  objective: Identify the enzymatic mechanism by which IDH1/2 mutations cause hypermethylation,
+    demonstrate functional convergence with TET2 dysfunction, and link the epigenetic
+    phenotype to silencing of myeloid differentiation genes.
+  regime: Clinical genomics regime with 398-patient primary cohort and 344-patient
+    validation cohort; cellular-level enzymology in 293T transfection systems and
+    murine bone marrow; genome-wide methylation profiling at ~50,000 CpG sites.
+  invariants: IDH1/2 and TET2 mutations are mutually exclusive across the cohort (0/57
+    co-occurrence). The hypermethylation signature is reproducible across two independent
+    cohorts. 61% of TET2-mutant DMRs overlap with IDH1/2-mutant DMRs (Fisher p < 0.0001),
+    indicating a shared epigenetic endpoint.
 failed_attempts:
-- approach: Prior glioma studies linking IDH mutations to methylator phenotype without assessing IDH2
+- approach: Prior glioma studies linking IDH mutations to methylator phenotype without
+    assessing IDH2
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies in glioma suggested IDH-mutant brain tumors had a methylator phenotype,
-    but mutations of the mitochondrial IDH2 enzyme were not detected in that study, so the relationship
-    between IDH2 mutations and epigenetic state could not be assessed, leaving a critical gap in understanding
-    the full scope of IDH-driven hypermethylation.
+  why_it_failed: Prior studies in glioma suggested IDH-mutant brain tumors had a methylator
+    phenotype, but mutations of the mitochondrial IDH2 enzyme were not detected in
+    that study, so the relationship between IDH2 mutations and epigenetic state could
+    not be assessed, leaving a critical gap in understanding the full scope of IDH-driven
+    hypermethylation.
   span: s:005
-- approach: Hypothetical competitive inhibition of TET2 by 2HG without functional demonstration
+- approach: Hypothetical competitive inhibition of TET2 by 2HG without functional
+    demonstration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While 2HG is a structural analogue of αKG, it was not established whether 2HG accumulation
-    directly causes hypermethylation or how it relates to known DNA demethylation machinery; whether 2HG
-    could inhibit TET2 through competitive substrate binding remained purely hypothetical without direct
-    enzymatic or cohort-level evidence.
+  why_it_failed: While 2HG is a structural analogue of αKG, it was not established
+    whether 2HG accumulation directly causes hypermethylation or how it relates to
+    known DNA demethylation machinery; whether 2HG could inhibit TET2 through competitive
+    substrate binding remained purely hypothetical without direct enzymatic or cohort-level
+    evidence.
   span: s:026
-- approach: Linking metabolic enzyme mutations to DNA methylation dysregulation without large-scale patient
-    cohorts
+- approach: Linking metabolic enzyme mutations to DNA methylation dysregulation without
+    large-scale patient cohorts
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without large-scale patient cohorts linking IDH1/2 mutations to specific epigenetic signatures
-    and demonstrating functional convergence with TET2 dysfunction, the mechanistic connection between
-    metabolic enzyme mutations and DNA methylation dysregulation remained speculative and could not be
-    distinguished from confounding somatic lesions.
+  why_it_failed: Without large-scale patient cohorts linking IDH1/2 mutations to specific
+    epigenetic signatures and demonstrating functional convergence with TET2 dysfunction,
+    the mechanistic connection between metabolic enzyme mutations and DNA methylation
+    dysregulation remained speculative and could not be distinguished from confounding
+    somatic lesions.
   span: s:038
 operator_interface:
   requires:
-  - A wild-type enzyme whose substrate and a structurally analogous inhibitor share a single competitive
-    binding site
-  - A downstream effector whose function depends on the same cofactor pool as the competing substrate
-  - A measurable phenotypic readout sensitive to partial loss of effector activity (not all-or-none)
+  - A wild-type enzyme whose substrate and a structurally analogous inhibitor share
+    a single competitive binding site
+  - A downstream effector whose function depends on the same cofactor pool as the
+    competing substrate
+  - A measurable phenotypic readout sensitive to partial loss of effector activity
+    (not all-or-none)
   produces:
-  - A gain-of-function mutation that phenocopies loss-of-function of a distinct downstream effector via
-    cofactor-site competition
-  - Mutual exclusivity between the upstream neomorphic mutation and direct effector mutations as a diagnostic
-    signature of pathway convergence
+  - A gain-of-function mutation that phenocopies loss-of-function of a distinct downstream
+    effector via cofactor-site competition
+  - Mutual exclusivity between the upstream neomorphic mutation and direct effector
+    mutations as a diagnostic signature of pathway convergence
   conflicts_with:
-  - When the downstream effector has redundant parallel pathways that compensate for partial cofactor
-    depletion
-  - When the inhibitor analogue accumulates below the threshold needed to meaningfully shift the substrate/inhibitor
-    binding equilibrium
-  - When multiple downstream effectors share the same cofactor, making it impossible to attribute the
-    phenotype to a single effector
+  - When the downstream effector has redundant parallel pathways that compensate for
+    partial cofactor depletion
+  - When the inhibitor analogue accumulates below the threshold needed to meaningfully
+    shift the substrate/inhibitor binding equilibrium
+  - When multiple downstream effectors share the same cofactor, making it impossible
+    to attribute the phenotype to a single effector
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A gain-of-function mutation in one enzyme produces a structural analogue of a cofactor
-    that competitively inhibits a distinct downstream enzyme sharing the same cofactor, thereby phenocopying
-    loss-of-function of that downstream enzyme and creating a convergent pathway signature detectable
-    as mutual exclusivity with direct mutations in the downstream target.
+  abstract_form: 'A gain-of-function mutation in one enzyme produces a structural
+    analogue of a cofactor that competitively inhibits a distinct downstream enzyme
+    sharing the same cofactor, thereby phenocopying loss-of-function of that downstream
+    enzyme and creating a convergent pathway signature detectable as mutual exclusivity
+    with direct mutations in the downstream target.
 
     '
-  before_state: 'A wild-type enzyme catalyzes a reaction consuming cofactor C to produce product P; a
-    separate downstream enzyme also requires C as a co-substrate for its own catalytic cycle; both enzymes
-    operate at normal substrate/cofactor ratios maintaining homeostatic output levels.
+  before_state: 'A wild-type enzyme catalyzes a reaction consuming cofactor C to produce
+    product P; a separate downstream enzyme also requires C as a co-substrate for
+    its own catalytic cycle; both enzymes operate at normal substrate/cofactor ratios
+    maintaining homeostatic output levels.
 
     '
-  obstacle: 'A point mutation in the upstream enzyme creates a neomorphic active-site geometry that binds
-    cofactor C but reduces it to a structural analogue (differing by a single functional-group substitution)
-    rather than producing the normal product; the analogue accumulates because it is not further metabolized
-    by the normal pathway.
+  obstacle: 'A point mutation in the upstream enzyme creates a neomorphic active-site
+    geometry that binds cofactor C but reduces it to a structural analogue (differing
+    by a single functional-group substitution) rather than producing the normal product;
+    the analogue accumulates because it is not further metabolized by the normal pathway.
 
     '
-  transformation: 'The accumulated analogue competes with cofactor C for the active site of the downstream
-    enzyme, reducing the fraction of downstream enzyme molecules engaged in catalysis in proportion to
-    the analogue-to-cofactor concentration ratio; this partial loss of downstream activity propagates
-    through the downstream pathway, silencing its target genes and producing a phenotype indistinguishable
-    from direct loss-of-function mutations in that downstream enzyme.
+  transformation: 'The accumulated analogue competes with cofactor C for the active
+    site of the downstream enzyme, reducing the fraction of downstream enzyme molecules
+    engaged in catalysis in proportion to the analogue-to-cofactor concentration ratio;
+    this partial loss of downstream activity propagates through the downstream pathway,
+    silencing its target genes and producing a phenotype indistinguishable from direct
+    loss-of-function mutations in that downstream enzyme.
 
     '
-  invariant_exploited: 'Structural analogy: the neomorphic product retains near-identical molecular geometry
-    to the native cofactor (differing only in one functional group), enabling competitive binding at the
-    same active site; this exploits the enzyme''s inability to discriminate between the two structurally
-    similar ligands.
+  invariant_exploited: 'Structural analogy: the neomorphic product retains near-identical
+    molecular geometry to the native cofactor (differing only in one functional group),
+    enabling competitive binding at the same active site; this exploits the enzyme''s
+    inability to discriminate between the two structurally similar ligands.
 
     '
-  cost_paid: 'The neomorphic enzyme consumes cofactor C in a side reaction that yields no useful product,
-    wasting metabolic flux; the downstream enzyme retains partial (not complete) activity, so the phenotypic
-    effect is graded rather than complete loss, requiring sufficient analogue accumulation to cross a
-    functional threshold; off-target effects on other cofactor-C-dependent enzymes cannot be excluded.
+  cost_paid: 'The neomorphic enzyme consumes cofactor C in a side reaction that yields
+    no useful product, wasting metabolic flux; the downstream enzyme retains partial
+    (not complete) activity, so the phenotypic effect is graded rather than complete
+    loss, requiring sufficient analogue accumulation to cross a functional threshold;
+    off-target effects on other cofactor-C-dependent enzymes cannot be excluded.
 
     '
   preconditions:
-  - The upstream enzyme must harbor a heterozygous gain-of-function mutation (wild-type allele retained)
-  - The neomorphic product must be a close structural analogue of the cofactor used by the downstream
-    enzyme
-  - The downstream enzyme must lack redundant parallel pathways that fully compensate for partial cofactor
-    competition
-  - The phenotypic readout must be sensitive enough to detect graded (not binary) loss of downstream activity
+  - The upstream enzyme must harbor a heterozygous gain-of-function mutation (wild-type
+    allele retained)
+  - The neomorphic product must be a close structural analogue of the cofactor used
+    by the downstream enzyme
+  - The downstream enzyme must lack redundant parallel pathways that fully compensate
+    for partial cofactor competition
+  - The phenotypic readout must be sensitive enough to detect graded (not binary)
+    loss of downstream activity
   failure_modes:
-  - If the analogue is cleared rapidly or does not accumulate above the competitive threshold, downstream
-    enzyme activity remains near-normal and no phenotype emerges
-  - If multiple downstream enzymes share the same cofactor, the resulting multi-pathway dysregulation
-    may produce a distinct phenotype not attributable to any single downstream target
-  - If the downstream pathway has strong feedback or redundancy (e.g., parallel enzymes with different
-    cofactor requirements), partial inhibition may be buffered and the mutual-exclusivity signature disappears
-  - Additional somatic mutations in other loci may modify or mask the methylation phenotype, causing cases
-    to fall outside the expected epigenetic cluster
+  - If the analogue is cleared rapidly or does not accumulate above the competitive
+    threshold, downstream enzyme activity remains near-normal and no phenotype emerges
+  - If multiple downstream enzymes share the same cofactor, the resulting multi-pathway
+    dysregulation may produce a distinct phenotype not attributable to any single
+    downstream target
+  - If the downstream pathway has strong feedback or redundancy (e.g., parallel enzymes
+    with different cofactor requirements), partial inhibition may be buffered and
+    the mutual-exclusivity signature disappears
+  - Additional somatic mutations in other loci may modify or mask the methylation
+    phenotype, causing cases to fall outside the expected epigenetic cluster
 sources:
 - id: PMC-4105845
-  title: Leukemic IDH1 and IDH2 Mutations Result in a Hypermethylation Phenotype, Disrupt TET2 Function,
-    and Impair Hematopoietic Differentiation
+  title: Leukemic IDH1 and IDH2 Mutations Result in a Hypermethylation Phenotype,
+    Disrupt TET2 Function, and Impair Hematopoietic Differentiation
   url: https://doi.org/10.1016/j.ccr.2010.11.015
 solves:
 - P-leukemic-idh1-and-idh2-mutations-result-in-a-hypermethyl
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 depends_on: []

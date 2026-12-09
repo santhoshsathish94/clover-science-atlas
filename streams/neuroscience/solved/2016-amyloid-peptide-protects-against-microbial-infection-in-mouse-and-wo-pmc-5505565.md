@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: PMC-5505565
 kind: solved_problem
-title: Amyloid-β peptide protects against microbial infection in mouse and worm models of Alzheimer’s
-  disease
+title: Amyloid-β peptide protects against microbial infection in mouse and worm models
+  of Alzheimer’s disease
 year: 2016
 streams:
 - neuroscience
@@ -13,152 +13,170 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ca194bbb2f8c9ab070e70c9bd9bb6ed2eb5a814d4b3a10da4caad0a0e46fe462
-one_sentence_insight: Amyloid-beta peptide is an antimicrobial peptide whose oligomerization and fibrillization
-  protect hosts from infection rather than causing disease.
-the_trick: A short heparin-binding domain (VHHQKL, residues 12–17) on soluble Aβ oligomers anchors them
-  to carbohydrate motifs on microbial cell walls, converting oligomers into targeted pathogen-binding
-  agents. Once anchored, bound oligomers nucleate protofibril growth that blocks microbial adhesion to
-  host cells, and propagating β-amyloid fibrils then agglutinate and physically entrap the microbes—all
-  at physiological concentrations as low as 1–5 ng/ml.
-counterfactual: Without Aβ expression, APP-knockout mice showed increased infection-driven mortality after
-  Salmonella injection, and BACE-knockout mice lacking all Aβ-family peptides exhibited dramatic immunodeficiency
-  with up to half of pups dying from infections in non-sterile environments.
+one_sentence_insight: Amyloid-beta peptide is an antimicrobial peptide whose oligomerization
+  and fibrillization protect hosts from infection rather than causing disease.
+the_trick: A short heparin-binding domain (VHHQKL, residues 12–17) on soluble Aβ oligomers
+  anchors them to carbohydrate motifs on microbial cell walls, converting oligomers
+  into targeted pathogen-binding agents. Once anchored, bound oligomers nucleate protofibril
+  growth that blocks microbial adhesion to host cells, and propagating β-amyloid fibrils
+  then agglutinate and physically entrap the microbes—all at physiological concentrations
+  as low as 1–5 ng/ml.
+counterfactual: Without Aβ expression, APP-knockout mice showed increased infection-driven
+  mortality after Salmonella injection, and BACE-knockout mice lacking all Aβ-family
+  peptides exhibited dramatic immunodeficiency with up to half of pups dying from
+  infections in non-sterile environments.
 enabling_conditions:
-- Recognition that oligomerization and fibrillization are shared AMP behaviors, not exclusively pathological
-  processes
-- Use of cell-derived Aβ oligomers rather than synthetic preparations depleted of high-molecular-weight
-  species
-- Availability of genetically modified infection models (5XFAD mice, APP-KO mice, Aβ42-expressing C. elegans,
-  Aβ-overexpressing human cell lines)
-- Immunodepletion assays with anti-Aβ antibodies to confirm specificity of antimicrobial activity
-- Identification of the VHHQKL heparin-binding domain as the microbial-targeting motif on oligomeric Aβ
+- Recognition that oligomerization and fibrillization are shared AMP behaviors, not
+  exclusively pathological processes
+- Use of cell-derived Aβ oligomers rather than synthetic preparations depleted of
+  high-molecular-weight species
+- Availability of genetically modified infection models (5XFAD mice, APP-KO mice,
+  Aβ42-expressing C. elegans, Aβ-overexpressing human cell lines)
+- Immunodepletion assays with anti-Aβ antibodies to confirm specificity of antimicrobial
+  activity
+- Identification of the VHHQKL heparin-binding domain as the microbial-targeting motif
+  on oligomeric Aβ
 problem_structure:
-  objects: Amyloid-beta peptide in multiple conformational states (monomer, soluble oligomer of 2–30 units,
-    protofibril, mature fibril); microbial cell wall carbohydrates (mannan, glucan); host cell surfaces;
-    pathogen species (S. Typhimurium, C. albicans).
-  unknown: Whether Aβ oligomerization and fibrillization serve a protective innate immune function, which
-    conformational species is the active antimicrobial effector, and the molecular mechanism by which
-    Aβ binds and neutralizes pathogens.
-  constraints: Aβ sequence is conserved across 400 million years of evolution; physiological CSF concentrations
-    are 1–5 ng/ml (leptomeningeal 10–50 ng/ml); oligomer conformation—not just concentration—governs AMP
-    activity; synthetic Aβ depleted of species >6 kDa is two orders of magnitude less potent than cell-derived
-    Aβ.
-  objective: Demonstrate that Aβ functions as an antimicrobial peptide, identify the active oligomeric
-    species, and establish the three-stage mechanism (targeting, adhesion blocking, entrapment) of microbial
-    neutralization.
-  regime: Physiological aqueous environment at nanogram-per-milliliter peptide concentrations; in vivo
-    (mouse brain, nematode pseudocoelom) and in vitro (cultured human neuroglioma and CHO cells) infection
-    challenge assays.
-  invariants: The VHHQKL heparin-binding domain (residues 12–17) is conserved and mediates microbial carbohydrate
-    binding; oligomeric Aβ is consistently more potent than monomeric Aβ in adhesion inhibition and agglutination;
-    immunodepletion of Aβ abolishes antimicrobial activity, confirming specificity.
+  objects: Amyloid-beta peptide in multiple conformational states (monomer, soluble
+    oligomer of 2–30 units, protofibril, mature fibril); microbial cell wall carbohydrates
+    (mannan, glucan); host cell surfaces; pathogen species (S. Typhimurium, C. albicans).
+  unknown: Whether Aβ oligomerization and fibrillization serve a protective innate
+    immune function, which conformational species is the active antimicrobial effector,
+    and the molecular mechanism by which Aβ binds and neutralizes pathogens.
+  constraints: Aβ sequence is conserved across 400 million years of evolution; physiological
+    CSF concentrations are 1–5 ng/ml (leptomeningeal 10–50 ng/ml); oligomer conformation—not
+    just concentration—governs AMP activity; synthetic Aβ depleted of species >6 kDa
+    is two orders of magnitude less potent than cell-derived Aβ.
+  objective: Demonstrate that Aβ functions as an antimicrobial peptide, identify the
+    active oligomeric species, and establish the three-stage mechanism (targeting,
+    adhesion blocking, entrapment) of microbial neutralization.
+  regime: Physiological aqueous environment at nanogram-per-milliliter peptide concentrations;
+    in vivo (mouse brain, nematode pseudocoelom) and in vitro (cultured human neuroglioma
+    and CHO cells) infection challenge assays.
+  invariants: The VHHQKL heparin-binding domain (residues 12–17) is conserved and
+    mediates microbial carbohydrate binding; oligomeric Aβ is consistently more potent
+    than monomeric Aβ in adhesion inhibition and agglutination; immunodepletion of
+    Aβ abolishes antimicrobial activity, confirming specificity.
 failed_attempts:
-- approach: Interpreting Aβ oligomerization and fibrillization exclusively through the neurodegeneration
-    lens, treating all oligomeric species as pathological by default.
+- approach: Interpreting Aβ oligomerization and fibrillization exclusively through
+    the neurodegeneration lens, treating all oligomeric species as pathological by
+    default.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Aβ's oligomerization and fibrillization were never considered as functional AMP behaviors
-    despite sharing these activities with classical AMPs like LL-37, leaving the protective dimension
-    of Aβ biology completely invisible.
+  why_it_failed: Aβ's oligomerization and fibrillization were never considered as
+    functional AMP behaviors despite sharing these activities with classical AMPs
+    like LL-37, leaving the protective dimension of Aβ biology completely invisible.
   span: s:003
-- approach: Using synthetic Aβ preparations optimized for neurotoxic oligomer populations (ADDLs) rather
-    than antimicrobial ones.
+- approach: Using synthetic Aβ preparations optimized for neurotoxic oligomer populations
+    (ADDLs) rather than antimicrobial ones.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Synthetic Aβ was pre-treated to remove oligomer species >6 kDa, making it two orders
-    of magnitude less potent than cell-derived Aβ in antimicrobial assays, so the active antimicrobial
-    species could not be identified or characterized with these reagents.
+  why_it_failed: Synthetic Aβ was pre-treated to remove oligomer species >6 kDa, making
+    it two orders of magnitude less potent than cell-derived Aβ in antimicrobial assays,
+    so the active antimicrobial species could not be identified or characterized with
+    these reagents.
   span: s:016
 - approach: Studying Aβ in isolation without in vivo infection challenge models.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without in vivo infection models and without recognizing that oligomer conformation—not
-    just concentration—governs AMP activity, the protective function of Aβ remained undetectable regardless
-    of in vitro characterization.
+  why_it_failed: Without in vivo infection models and without recognizing that oligomer
+    conformation—not just concentration—governs AMP activity, the protective function
+    of Aβ remained undetectable regardless of in vitro characterization.
   span: s:017
 operator_interface:
   requires:
-  - A molecular species whose oligomeric/fibrillar assembly was previously classified as purely pathological
-    or non-functional
-  - A conserved surface-binding motif on the species capable of recognizing a class of pathogen surface
-    ligands
-  - At least one loss-of-expression and one gain-of-expression model system to bracket the dose-response
-  - An immunodepletion or affinity-capture tool to confirm specificity of the active species
+  - A molecular species whose oligomeric/fibrillar assembly was previously classified
+    as purely pathological or non-functional
+  - A conserved surface-binding motif on the species capable of recognizing a class
+    of pathogen surface ligands
+  - At least one loss-of-expression and one gain-of-expression model system to bracket
+    the dose-response
+  - An immunodepletion or affinity-capture tool to confirm specificity of the active
+    species
   produces:
-  - A demonstrated protective (antimicrobial) function for a previously pathological oligomeric species
-  - A three-stage mechanism (targeting → adhesion blocking → entrapment) decomposable into testable sub-assays
-  - A dose-dependent saturable binding curve characterizing the active oligomeric conformation
+  - A demonstrated protective (antimicrobial) function for a previously pathological
+    oligomeric species
+  - A three-stage mechanism (targeting → adhesion blocking → entrapment) decomposable
+    into testable sub-assays
+  - A dose-dependent saturable binding curve characterizing the active oligomeric
+    conformation
   conflicts_with:
-  - Systems where redundant parallel defense molecules fully compensate for loss of the species, masking
-    its individual contribution
-  - Contexts where the species is constitutively overexpressed beyond physiological range, confounding
-    natural regulatory inference
+  - Systems where redundant parallel defense molecules fully compensate for loss of
+    the species, masking its individual contribution
+  - Contexts where the species is constitutively overexpressed beyond physiological
+    range, confounding natural regulatory inference
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: pathological_to_functional_reclassification
-  abstract_form: 'A molecular species previously classified as a non-functional or purely pathological
-    byproduct is reclassified as a functional effector by demonstrating that its self-assembled oligomeric
-    conformation—rather than its monomeric form—serves as a recognition-and-entrapment module against
-    external threats, mediated by a conserved surface-binding motif.
+  abstract_form: 'A molecular species previously classified as a non-functional or
+    purely pathological byproduct is reclassified as a functional effector by demonstrating
+    that its self-assembled oligomeric conformation—rather than its monomeric form—serves
+    as a recognition-and-entrapment module against external threats, mediated by a
+    conserved surface-binding motif.
 
     '
-  before_state: 'A molecular species S is produced constitutively, undergoes spontaneous oligomerization
-    and fibrillization, and is classified exclusively as a pathological byproduct with no known physiological
-    function; its oligomeric assemblies are assumed to be stochastic misfolding artifacts.
+  before_state: 'A molecular species S is produced constitutively, undergoes spontaneous
+    oligomerization and fibrillization, and is classified exclusively as a pathological
+    byproduct with no known physiological function; its oligomeric assemblies are
+    assumed to be stochastic misfolding artifacts.
 
     '
-  obstacle: 'The species'' oligomerization and fibrillization were interpreted solely through a pathological
-    lens, making the protective dimension invisible; synthetic preparations optimized for the pathological
-    context (removing higher-order oligomers) were two orders of magnitude less potent than the native
-    form, further obscuring the functional role.
+  obstacle: 'The species'' oligomerization and fibrillization were interpreted solely
+    through a pathological lens, making the protective dimension invisible; synthetic
+    preparations optimized for the pathological context (removing higher-order oligomers)
+    were two orders of magnitude less potent than the native form, further obscuring
+    the functional role.
 
     '
-  transformation: 'Re-examine the species'' known biophysical properties (oligomerization, fibrillization,
-    carbohydrate binding) against a structurally analogous class of functional molecules (evolutionarily
-    conserved defense peptides); then systematically vary expression levels (knockout, overexpression,
-    transgenic) across multiple model organisms and challenge with pathogen exposure to establish a dose-dependent
-    protective phenotype; confirm specificity by immunodepletion and identify the active conformational
-    species (low-order oligomers) via fractionation.
+  transformation: 'Re-examine the species'' known biophysical properties (oligomerization,
+    fibrillization, carbohydrate binding) against a structurally analogous class of
+    functional molecules (evolutionarily conserved defense peptides); then systematically
+    vary expression levels (knockout, overexpression, transgenic) across multiple
+    model organisms and challenge with pathogen exposure to establish a dose-dependent
+    protective phenotype; confirm specificity by immunodepletion and identify the
+    active conformational species (low-order oligomers) via fractionation.
 
     '
-  invariant_exploited: 'Deep evolutionary conservation of sequence and biophysical behavior (oligomerization
-    propensity, carbohydrate-binding motif) across hundreds of millions of years implies functional constraint;
-    the same self-assembly properties that cause pathology in one context (neural tissue) are the mechanistic
-    basis of function in another (pathogen recognition and entrapment), exploiting the invariant that
-    oligomeric conformation—not monomeric concentration—governs surface-binding avidity.
+  invariant_exploited: 'Deep evolutionary conservation of sequence and biophysical
+    behavior (oligomerization propensity, carbohydrate-binding motif) across hundreds
+    of millions of years implies functional constraint; the same self-assembly properties
+    that cause pathology in one context (neural tissue) are the mechanistic basis
+    of function in another (pathogen recognition and entrapment), exploiting the invariant
+    that oligomeric conformation—not monomeric concentration—governs surface-binding
+    avidity.
 
     '
-  cost_paid: 'Requires constitutive overexpression models that exceed physiological concentrations, limiting
-    inference about natural regulatory upregulation; synthetic reconstitution of the active oligomeric
-    species remains incomplete (post-translational modifications or specific conformations may be required);
-    redundancy among parallel defense molecules partially masks individual contributions in knockout models.
+  cost_paid: 'Requires constitutive overexpression models that exceed physiological
+    concentrations, limiting inference about natural regulatory upregulation; synthetic
+    reconstitution of the active oligomeric species remains incomplete (post-translational
+    modifications or specific conformations may be required); redundancy among parallel
+    defense molecules partially masks individual contributions in knockout models.
 
     '
   preconditions:
-  - The molecular species must undergo spontaneous oligomerization with a conserved surface-binding motif
+  - The molecular species must undergo spontaneous oligomerization with a conserved
+    surface-binding motif
   - At least one loss-of-expression and one gain-of-expression model must be available
   - A pathogen challenge system must exist in at least one model organism
   - Immunodepletion or affinity-capture reagents must be available to confirm specificity
   failure_modes:
-  - If redundant parallel defense molecules fully compensate, loss-of-expression models show no phenotype,
-    masking the species' contribution
-  - If synthetic oligomer preparations cannot reproduce the active conformation (due to missing post-translational
-    modifications), reconstitution assays underestimate potency and may falsely suggest the native context
-    is irrelevant
-  - If the species is only active at supra-physiological concentrations found in overexpression models,
-    the protective function may not operate under normal conditions
-  - Spatial compartmentalization (e.g., concentration gradients between tissue layers) may restrict the
-    functional domain to a narrow anatomical zone, limiting generalizability
+  - If redundant parallel defense molecules fully compensate, loss-of-expression models
+    show no phenotype, masking the species' contribution
+  - If synthetic oligomer preparations cannot reproduce the active conformation (due
+    to missing post-translational modifications), reconstitution assays underestimate
+    potency and may falsely suggest the native context is irrelevant
+  - If the species is only active at supra-physiological concentrations found in overexpression
+    models, the protective function may not operate under normal conditions
+  - Spatial compartmentalization (e.g., concentration gradients between tissue layers)
+    may restrict the functional domain to a narrow anatomical zone, limiting generalizability
 sources:
 - id: PMC-5505565
-  title: Amyloid-β peptide protects against microbial infection in mouse and worm models of Alzheimer’s
-    disease
+  title: Amyloid-β peptide protects against microbial infection in mouse and worm
+    models of Alzheimer’s disease
   url: https://doi.org/10.1126/scitranslmed.aaf1059
 solves:
 - P-amyloid-peptide-protects-against-microbial-infection-in-
-uses:
-- targeted_molecular_or_genetic_perturbation
-- divide_and_conquer_or_multiscale
+uses: []
 breaks_obstacle:
 - oligomeric_assembly_misclassified_as_pathological
 - synthetic_preparations_miss_active_species

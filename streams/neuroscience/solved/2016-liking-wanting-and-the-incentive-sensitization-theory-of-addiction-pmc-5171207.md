@@ -12,144 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: other-oa
 source_sha256: a21ebc8aa519e44c2a92487f00685dbac009ad02736d97cc236d4455ecc63387
-one_sentence_insight: The brain's wanting and liking are mediated by entirely separate neural systems,
-  and addiction is a pathological amplification of wanting without corresponding pleasure.
-the_trick: The Berridge lab measured hedonic impact directly via ethological facial-expression assays
-  in rats — conserved orofacial reactions homologous across species — rather than inferring pleasure from
-  consumption or motivation behavior. This allowed dopamine depletion experiments to reveal that removing
-  all motivation (aphagia) left sweetness-liking reactions completely intact, proving dopamine drives
-  incentive salience (wanting), not hedonic pleasure (liking).
-counterfactual: 'Without the dissociated facial-expression assay, every dopamine manipulation remains
-  confounded: changes in consumption could reflect either altered pleasure or altered motivation, making
-  it impossible to falsify the dopamine-pleasure hypothesis. Rats would still appear to "like less" simply
-  because they lack the motivation to eat, masking the true dissociation.'
+one_sentence_insight: The brain's wanting and liking are mediated by entirely separate
+  neural systems, and addiction is a pathological amplification of wanting without
+  corresponding pleasure.
+the_trick: The Berridge lab measured hedonic impact directly via ethological facial-expression
+  assays in rats — conserved orofacial reactions homologous across species — rather
+  than inferring pleasure from consumption or motivation behavior. This allowed dopamine
+  depletion experiments to reveal that removing all motivation (aphagia) left sweetness-liking
+  reactions completely intact, proving dopamine drives incentive salience (wanting),
+  not hedonic pleasure (liking).
+counterfactual: 'Without the dissociated facial-expression assay, every dopamine manipulation
+  remains confounded: changes in consumption could reflect either altered pleasure
+  or altered motivation, making it impossible to falsify the dopamine-pleasure hypothesis.
+  Rats would still appear to "like less" simply because they lack the motivation to
+  eat, masking the true dissociation.'
 enabling_conditions:
-- Ethological facial-expression assays that measure hedonic impact independently of motivation, exploiting
-  conserved affective expressions across species
-- Ability to selectively deplete mesolimbic dopamine in rats while leaving opioid/endocannabinoid hedonic
-  hotspots intact
-- Repeated high-dose drug administration protocols spaced apart to induce and observe long-lasting mesolimbic
-  sensitization
-- Human neuroimaging (PET, fMRI) capable of measuring cue-induced dopamine release and ventral striatal
-  responses to drug cues
+- Ethological facial-expression assays that measure hedonic impact independently of
+  motivation, exploiting conserved affective expressions across species
+- Ability to selectively deplete mesolimbic dopamine in rats while leaving opioid/endocannabinoid
+  hedonic hotspots intact
+- Repeated high-dose drug administration protocols spaced apart to induce and observe
+  long-lasting mesolimbic sensitization
+- Human neuroimaging (PET, fMRI) capable of measuring cue-induced dopamine release
+  and ventral striatal responses to drug cues
 problem_structure:
-  objects: Two dissociable neural systems — mesolimbic dopamine projections (wanting/incentive salience)
-    and small opioid/endocannabinoid hedonic hotspots (liking/hedonic impact) — plus drug-associated cues,
-    contexts, and repeated drug exposure histories.
-  unknown: The causal mapping between dopamine system state and each of wanting and liking independently,
-    and the conditions under which wanting becomes pathologically amplified relative to liking.
-  constraints: Wanting and liking must be measured independently (no single behavioral proxy can capture
-    both); hedonic hotspots are tiny (~1 cubic millimeter, ~10% of NAc volume) and respond only to opioid/endocannabinoid
-    stimulation, never dopamine; sensitization requires specific dosing regimens (high doses spaced apart).
-  objective: Explain compulsive drug-seeking despite diminished pleasure, persistent cue-triggered craving
-    after abstinence, and the dissociation between intense wanting and reduced liking in addiction.
-  regime: Mammalian mesolimbic reward circuitry under conditions of repeated drug exposure, spanning acute
-    dopamine depletion experiments through chronic sensitization states in both animal models and human
-    addicts.
-  invariants: Hedonic liking reactions to primary rewards (e.g., sweetness) remain stable under dopamine
-    depletion; opioid/endocannabinoid hedonic hotspot location and neurochemistry are conserved across
-    species; sensitization of wanting persists long after drug cessation independent of liking changes.
+  objects: Two dissociable neural systems — mesolimbic dopamine projections (wanting/incentive
+    salience) and small opioid/endocannabinoid hedonic hotspots (liking/hedonic impact)
+    — plus drug-associated cues, contexts, and repeated drug exposure histories.
+  unknown: The causal mapping between dopamine system state and each of wanting and
+    liking independently, and the conditions under which wanting becomes pathologically
+    amplified relative to liking.
+  constraints: Wanting and liking must be measured independently (no single behavioral
+    proxy can capture both); hedonic hotspots are tiny (~1 cubic millimeter, ~10%
+    of NAc volume) and respond only to opioid/endocannabinoid stimulation, never dopamine;
+    sensitization requires specific dosing regimens (high doses spaced apart).
+  objective: Explain compulsive drug-seeking despite diminished pleasure, persistent
+    cue-triggered craving after abstinence, and the dissociation between intense wanting
+    and reduced liking in addiction.
+  regime: Mammalian mesolimbic reward circuitry under conditions of repeated drug
+    exposure, spanning acute dopamine depletion experiments through chronic sensitization
+    states in both animal models and human addicts.
+  invariants: Hedonic liking reactions to primary rewards (e.g., sweetness) remain
+    stable under dopamine depletion; opioid/endocannabinoid hedonic hotspot location
+    and neurochemistry are conserved across species; sensitization of wanting persists
+    long after drug cessation independent of liking changes.
 failed_attempts:
-- approach: Assuming dopamine mediates hedonic pleasure and that wanting is proportional to liking, then
-    interpreting changes in reward consumption or work behavior as reflecting changes in pleasure.
+- approach: Assuming dopamine mediates hedonic pleasure and that wanting is proportional
+    to liking, then interpreting changes in reward consumption or work behavior as
+    reflecting changes in pleasure.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Researchers observed that dopamine systems activated by rewards and that manipulating
-    dopamine altered consumption, but they naturally interpreted these wanting-behavior changes as reflecting
-    corresponding changes in liking; no one had measured hedonic impact independently of motivation, so
-    every dopamine manipulation was confounded — changes in consumption could reflect either altered pleasure
-    or altered motivation, and the two were inseparable.
+  why_it_failed: Researchers observed that dopamine systems activated by rewards and
+    that manipulating dopamine altered consumption, but they naturally interpreted
+    these wanting-behavior changes as reflecting corresponding changes in liking;
+    no one had measured hedonic impact independently of motivation, so every dopamine
+    manipulation was confounded — changes in consumption could reflect either altered
+    pleasure or altered motivation, and the two were inseparable.
   span: s:004
-- approach: Prevailing neuroscience framework that dopamine mediates reward pleasure, predicting addiction
-    should reflect a blunted pleasure response.
+- approach: Prevailing neuroscience framework that dopamine mediates reward pleasure,
+    predicting addiction should reflect a blunted pleasure response.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The dominant assumption that dopamine mediates hedonic pleasure could not account for
-    why addicts continue to crave and use drugs intensely even when they no longer enjoy them, nor for
-    the persistent relapse vulnerability that outlasts withdrawal; the framework lacked any observable
-    measure that could separate pleasure from desire.
+  why_it_failed: The dominant assumption that dopamine mediates hedonic pleasure could
+    not account for why addicts continue to crave and use drugs intensely even when
+    they no longer enjoy them, nor for the persistent relapse vulnerability that outlasts
+    withdrawal; the framework lacked any observable measure that could separate pleasure
+    from desire.
   span: s:003
 operator_interface:
   requires:
-  - A single observable channel that is assumed to reflect two or more distinct latent processes
-  - An independent ethological or behavioral assay capable of measuring at least one latent process without
-    the other
-  - A targeted perturbation tool that selectively manipulates one candidate latent process
+  - A single observable channel that is assumed to reflect two or more distinct latent
+    processes
+  - An independent ethological or behavioral assay capable of measuring at least one
+    latent process without the other
+  - A targeted perturbation tool that selectively manipulates one candidate latent
+    process
   produces:
-  - A proven dissociation between two latent processes previously conflated under one observable
-  - A sensitization mechanism where one latent process is amplified independently of the other over repeated
-    exposure
+  - A proven dissociation between two latent processes previously conflated under
+    one observable
+  - A sensitization mechanism where one latent process is amplified independently
+    of the other over repeated exposure
   conflicts_with:
-  - When the two latent processes are genuinely coupled (no independent assay exists to separate them)
-  - When the perturbation tool is non-selective and affects both latent processes simultaneously
+  - When the two latent processes are genuinely coupled (no independent assay exists
+    to separate them)
+  - When the perturbation tool is non-selective and affects both latent processes
+    simultaneously
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: latent_process_dissociation_via_selective_perturbation
-  abstract_form: 'Two latent processes conflated under a single observable are separated by (1) introducing
-    an independent measurement channel for one process via a conserved behavioral assay, then (2) selectively
-    perturbing the candidate driver of the other process and observing which latent process is abolished
-    and which remains intact, thereby proving independent mediation.
+  abstract_form: 'Two latent processes conflated under a single observable are separated
+    by (1) introducing an independent measurement channel for one process via a conserved
+    behavioral assay, then (2) selectively perturbing the candidate driver of the
+    other process and observing which latent process is abolished and which remains
+    intact, thereby proving independent mediation.
 
     '
-  before_state: 'A single observable channel (e.g., consumption behavior) is assumed to reflect a unified
-    latent process. Two candidate sub-processes (motivation vs. pleasure) are conflated because no independent
-    assay exists to measure them separately. All manipulations of the candidate driver produce ambiguous
-    changes in the single observable.
+  before_state: 'A single observable channel (e.g., consumption behavior) is assumed
+    to reflect a unified latent process. Two candidate sub-processes (motivation vs.
+    pleasure) are conflated because no independent assay exists to measure them separately.
+    All manipulations of the candidate driver produce ambiguous changes in the single
+    observable.
 
     '
-  obstacle: 'The confounded-single-channel-measurement problem: two distinct latent processes share one
-    observable, so any perturbation of the candidate driver produces changes that cannot be attributed
-    to either sub-process. Without an orthogonal measurement, the hypothesis that the driver controls
-    only one sub-process is unfalsifiable.
+  obstacle: 'The confounded-single-channel-measurement problem: two distinct latent
+    processes share one observable, so any perturbation of the candidate driver produces
+    changes that cannot be attributed to either sub-process. Without an orthogonal
+    measurement, the hypothesis that the driver controls only one sub-process is unfalsifiable.
 
     '
-  transformation: 'Step 1 — Introduce an independent measurement channel for one latent process using
-    a conserved ethological assay (facial expressions, behavioral markers) that is orthogonal to the original
-    observable. Step 2 — Selectively perturb the candidate driver of the other latent process (e.g., deplete
-    a specific neuromodulator). Step 3 — Observe dissociation: if the perturbation abolishes behavior
-    on the original channel but leaves the independent assay intact, the two latent processes are independently
-    mediated. Step 4 — Demonstrate that repeated exposure to a stimulus can selectively amplify one latent
-    process (sensitization) while the other remains stable or diminishes, producing a growing divergence
-    between the two.
+  transformation: 'Step 1 — Introduce an independent measurement channel for one latent
+    process using a conserved ethological assay (facial expressions, behavioral markers)
+    that is orthogonal to the original observable. Step 2 — Selectively perturb the
+    candidate driver of the other latent process (e.g., deplete a specific neuromodulator).
+    Step 3 — Observe dissociation: if the perturbation abolishes behavior on the original
+    channel but leaves the independent assay intact, the two latent processes are
+    independently mediated. Step 4 — Demonstrate that repeated exposure to a stimulus
+    can selectively amplify one latent process (sensitization) while the other remains
+    stable or diminishes, producing a growing divergence between the two.
 
     '
-  invariant_exploited: 'Cross-species conservation of the independent measurement channel (homologous
-    affective expressions) guarantees that the new assay taps the same latent process across perturbation
-    conditions, enabling valid before/after comparison. The selective specificity of the perturbation
-    tool ensures that only one latent process is causally implicated.
+  invariant_exploited: 'Cross-species conservation of the independent measurement
+    channel (homologous affective expressions) guarantees that the new assay taps
+    the same latent process across perturbation conditions, enabling valid before/after
+    comparison. The selective specificity of the perturbation tool ensures that only
+    one latent process is causally implicated.
 
     '
-  cost_paid: 'Requires development of a novel, non-obvious measurement assay (ethological facial coding)
-    that is not derivable from the original observable. The independent assay is coarse-grained (categorical
-    expressions, not continuous valence). Sensitization is demonstrated behaviorally and neurochemically
-    but the exact molecular mechanism of permanent synaptic tagging remains partially unresolved.
+  cost_paid: 'Requires development of a novel, non-obvious measurement assay (ethological
+    facial coding) that is not derivable from the original observable. The independent
+    assay is coarse-grained (categorical expressions, not continuous valence). Sensitization
+    is demonstrated behaviorally and neurochemically but the exact molecular mechanism
+    of permanent synaptic tagging remains partially unresolved.
 
     '
   preconditions:
   - At least two latent processes must be hypothesized to underlie a single observable
-  - A conserved, measurable behavioral or physiological marker must exist for at least one latent process,
-    independent of the original observable
-  - A selective perturbation tool must be available that targets the candidate driver of one latent process
-    without affecting the other
-  - The independent assay must be validated as tapping the same latent construct across perturbation conditions
-    (cross-species or cross-condition conservation)
+  - A conserved, measurable behavioral or physiological marker must exist for at least
+    one latent process, independent of the original observable
+  - A selective perturbation tool must be available that targets the candidate driver
+    of one latent process without affecting the other
+  - The independent assay must be validated as tapping the same latent construct across
+    perturbation conditions (cross-species or cross-condition conservation)
   failure_modes:
-  - If the perturbation tool is non-selective and affects both latent processes, dissociation cannot be
-    established
-  - If the independent assay is not conserved across perturbation conditions (e.g., the marker changes
-    due to the perturbation itself), the comparison is invalid
-  - If the two latent processes are genuinely coupled in the system under study (no true dissociation
-    exists), the method will find no separation and the hypothesis of independence is falsified
-  - Sensitization of one latent process may not generalize if the amplification mechanism is stimulus-specific
-    and does not transfer to the conflated observable
+  - If the perturbation tool is non-selective and affects both latent processes, dissociation
+    cannot be established
+  - If the independent assay is not conserved across perturbation conditions (e.g.,
+    the marker changes due to the perturbation itself), the comparison is invalid
+  - If the two latent processes are genuinely coupled in the system under study (no
+    true dissociation exists), the method will find no separation and the hypothesis
+    of independence is falsified
+  - Sensitization of one latent process may not generalize if the amplification mechanism
+    is stimulus-specific and does not transfer to the conflated observable
 sources:
 - id: PMC-5171207
   title: Liking, wanting, and the incentive-sensitization theory of addiction
   url: https://doi.org/10.1037/amp0000059
 solves:
 - P-liking-wanting-and-the-incentive-sensitization-theory-of
-uses:
-- targeted-molecular-or-genetic-perturbation
+uses: []
 breaks_obstacle:
 - confounded-single-channel-measurement
 depends_on: []

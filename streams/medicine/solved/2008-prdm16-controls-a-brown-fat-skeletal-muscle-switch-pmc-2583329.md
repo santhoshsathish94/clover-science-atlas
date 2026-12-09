@@ -12,147 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9447269333f071e2e1c27fe6ef94d4306c57e846ee9555e94f0a4c4b21e25df4
-one_sentence_insight: PRDM16 is a master transcriptional switch that determines whether a bipotent progenitor
-  becomes brown fat or skeletal muscle by coactivating PPARγ.
-the_trick: 'The authors used Myf5-Cre lineage tracing to reveal that brown fat, but not white fat, arises
-  from Myf5-expressing myogenic progenitors, overturning the assumption that brown and white fat share
-  a common adipogenic precursor. They then showed that PRDM16 levels alone dictate lineage choice: knocking
-  down PRDM16 in brown fat precursors causes them to become skeletal myocytes, while ectopic PRDM16 in
-  myoblasts converts them into brown adipocytes via PPARγ coactivation.'
-counterfactual: Without PRDM16, brown fat precursors lose their thermogenic identity and default into
-  skeletal myocytes, demonstrating that PRDM16 is not merely a brown fat enhancer but the decisive switch
-  actively suppressing the myogenic program. Without the lineage-tracing tool, the shared progenitor relationship
-  between brown fat and skeletal muscle would have remained speculative and untestable.
+one_sentence_insight: PRDM16 is a master transcriptional switch that determines whether
+  a bipotent progenitor becomes brown fat or skeletal muscle by coactivating PPARγ.
+the_trick: 'The authors used Myf5-Cre lineage tracing to reveal that brown fat, but
+  not white fat, arises from Myf5-expressing myogenic progenitors, overturning the
+  assumption that brown and white fat share a common adipogenic precursor. They then
+  showed that PRDM16 levels alone dictate lineage choice: knocking down PRDM16 in
+  brown fat precursors causes them to become skeletal myocytes, while ectopic PRDM16
+  in myoblasts converts them into brown adipocytes via PPARγ coactivation.'
+counterfactual: Without PRDM16, brown fat precursors lose their thermogenic identity
+  and default into skeletal myocytes, demonstrating that PRDM16 is not merely a brown
+  fat enhancer but the decisive switch actively suppressing the myogenic program.
+  Without the lineage-tracing tool, the shared progenitor relationship between brown
+  fat and skeletal muscle would have remained speculative and untestable.
 enabling_conditions:
-- Myf5-Cre:R26R3-YFP lineage-tracing mouse system enabling in vivo fate mapping of myogenic progenitors
-- shRNA-mediated knockdown of PRDM16 in primary brown fat preadipocytes to test loss-of-function fate
-- Ectopic PRDM16 expression in C2C12 myoblasts and primary myogenic cells for gain-of-function conversion
-- Mass spectrometry identification of PPARγ as a near-stoichiometric PRDM16 binding partner
-- GST pull-down and luciferase reporter assays confirming ligand-independent PRDM16–PPARγ interaction
-  and 15-fold transcriptional coactivation
+- Myf5-Cre:R26R3-YFP lineage-tracing mouse system enabling in vivo fate mapping of
+  myogenic progenitors
+- shRNA-mediated knockdown of PRDM16 in primary brown fat preadipocytes to test loss-of-function
+  fate
+- Ectopic PRDM16 expression in C2C12 myoblasts and primary myogenic cells for gain-of-function
+  conversion
+- Mass spectrometry identification of PPARγ as a near-stoichiometric PRDM16 binding
+  partner
+- GST pull-down and luciferase reporter assays confirming ligand-independent PRDM16–PPARγ
+  interaction and 15-fold transcriptional coactivation
 problem_structure:
-  objects: Bipotent mesenchymal progenitor cells expressing Myf5, transcription factors PRDM16 and PPARγ,
-    and their downstream target genes (UCP1, CIDEA, PGC-1α, MyHC).
-  unknown: The molecular switch and its mechanism that determines whether a Myf5⁺ progenitor differentiates
-    into brown adipocytes or skeletal myocytes.
-  constraints: PRDM16 acts cell-autonomically; its pro-adipogenic effect requires PPARγ and is context-dependent
-    on myogenic cellular environment; PRDM16 knockout mice die at birth precluding full in vivo analysis.
-  objective: Identify the transcriptional regulator that controls a bidirectional cell fate decision between
-    brown fat and skeletal muscle lineages and elucidate its molecular mechanism.
-  regime: Mammalian developmental biology in vivo (mouse interscapular and perirenal BAT depots) combined
-    with in vitro primary culture and immortalized cell line assays.
-  invariants: Myf5 expression marks a shared progenitor pool for skeletal muscle and brown fat but not
-    white fat; PRDM16–PPARγ binding is ligand-independent; PRDM16 cannot drive adipogenesis without PPARγ.
+  objects: Bipotent mesenchymal progenitor cells expressing Myf5, transcription factors
+    PRDM16 and PPARγ, and their downstream target genes (UCP1, CIDEA, PGC-1α, MyHC).
+  unknown: The molecular switch and its mechanism that determines whether a Myf5⁺
+    progenitor differentiates into brown adipocytes or skeletal myocytes.
+  constraints: PRDM16 acts cell-autonomically; its pro-adipogenic effect requires
+    PPARγ and is context-dependent on myogenic cellular environment; PRDM16 knockout
+    mice die at birth precluding full in vivo analysis.
+  objective: Identify the transcriptional regulator that controls a bidirectional
+    cell fate decision between brown fat and skeletal muscle lineages and elucidate
+    its molecular mechanism.
+  regime: Mammalian developmental biology in vivo (mouse interscapular and perirenal
+    BAT depots) combined with in vitro primary culture and immortalized cell line
+    assays.
+  invariants: Myf5 expression marks a shared progenitor pool for skeletal muscle and
+    brown fat but not white fat; PRDM16–PPARγ binding is ligand-independent; PRDM16
+    cannot drive adipogenesis without PPARγ.
 failed_attempts:
-- approach: Assuming brown and white fat cells share a common adipogenic precursor based on their shared
-    adipocyte markers.
+- approach: Assuming brown and white fat cells share a common adipogenic precursor
+    based on their shared adipocyte markers.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Lineage tracing revealed that brown fat arises from Myf5-expressing myogenic progenitors
-    while white fat does not, proving the two fat types have distinct developmental origins and that the
-    shared-precursor model could not explain brown fat specification.
+  why_it_failed: Lineage tracing revealed that brown fat arises from Myf5-expressing
+    myogenic progenitors while white fat does not, proving the two fat types have
+    distinct developmental origins and that the shared-precursor model could not explain
+    brown fat specification.
   span: s:003
-- approach: Treating Myf5 as exclusively a myogenic lineage marker and ignoring its expression in brown
-    fat progenitors.
+- approach: Treating Myf5 as exclusively a myogenic lineage marker and ignoring its
+    expression in brown fat progenitors.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without Cre-lox lineage-tracing tools, the expression of Myf5 in brown fat precursors
-    was invisible, so the possibility that brown fat and skeletal muscle shared a common progenitor was
-    never considered.
+  why_it_failed: Without Cre-lox lineage-tracing tools, the expression of Myf5 in
+    brown fat precursors was invisible, so the possibility that brown fat and skeletal
+    muscle shared a common progenitor was never considered.
   span: s:009
-- approach: Viewing PRDM16 merely as a brown fat enhancer that activates BAT-selective genes through PGC-1α
-    and PGC-1β interactions in white fat precursors.
+- approach: Viewing PRDM16 merely as a brown fat enhancer that activates BAT-selective
+    genes through PGC-1α and PGC-1β interactions in white fat precursors.
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: PRDM16 was known to turn on BAT genes but its ability to control a bidirectional fate
-    switch—actively suppressing myogenic identity while promoting brown adipogenesis via PPARγ coactivation—had
-    not been demonstrated, leaving its mechanistic role incomplete.
+  why_it_failed: PRDM16 was known to turn on BAT genes but its ability to control
+    a bidirectional fate switch—actively suppressing myogenic identity while promoting
+    brown adipogenesis via PPARγ coactivation—had not been demonstrated, leaving its
+    mechanistic role incomplete.
   span: s:005
-- approach: Studying brown adipose tissue as metabolically relevant only in small mammals and infant humans,
-    limiting motivation to dissect its developmental program.
+- approach: Studying brown adipose tissue as metabolically relevant only in small
+    mammals and infant humans, limiting motivation to dissect its developmental program.
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: PET scanning revealed that adult humans harbor metabolically active BAT depots, demonstrating
-    that BAT is far more significant in human metabolism than previously appreciated and demanding a detailed
-    understanding of its developmental regulation.
+  why_it_failed: PET scanning revealed that adult humans harbor metabolically active
+    BAT depots, demonstrating that BAT is far more significant in human metabolism
+    than previously appreciated and demanding a detailed understanding of its developmental
+    regulation.
   span: s:004
 operator_interface:
   requires:
-  - A bipotent progenitor population whose two alternative fates are both accessible in culture or in
-    vivo
-  - A master regulator whose expression level can be experimentally titrated (knockdown and ectopic overexpression)
-  - A downstream transcriptional coactivator or effector whose activity can be independently modulated
-    (agonist/antagonist)
-  - A lineage-tracing reporter system to distinguish developmental origin from terminal phenotype
+  - A bipotent progenitor population whose two alternative fates are both accessible
+    in culture or in vivo
+  - A master regulator whose expression level can be experimentally titrated (knockdown
+    and ectopic overexpression)
+  - A downstream transcriptional coactivator or effector whose activity can be independently
+    modulated (agonist/antagonist)
+  - A lineage-tracing reporter system to distinguish developmental origin from terminal
+    phenotype
   produces:
-  - A binary cell-fate decision gate where a single regulator's expression level determines which of two
-    distinct terminal fates a progenitor adopts
-  - A mechanistic coactivation model in which the regulator amplifies a downstream effector's transcriptional
-    output by a quantifiable fold-change factor
-  - A developmental lineage map distinguishing shared-progenitor from de-novo-origin subpopulations within
-    the same tissue
+  - A binary cell-fate decision gate where a single regulator's expression level determines
+    which of two distinct terminal fates a progenitor adopts
+  - A mechanistic coactivation model in which the regulator amplifies a downstream
+    effector's transcriptional output by a quantifiable fold-change factor
+  - A developmental lineage map distinguishing shared-progenitor from de-novo-origin
+    subpopulations within the same tissue
   conflicts_with:
-  - In cell types lacking the required downstream effector, the regulator cannot drive the alternative
-    fate (context-dependent failure)
-  - When compensatory family members partially substitute for the regulator, the fate switch becomes leaky
-    and incomplete
+  - In cell types lacking the required downstream effector, the regulator cannot drive
+    the alternative fate (context-dependent failure)
+  - When compensatory family members partially substitute for the regulator, the fate
+    switch becomes leaky and incomplete
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A single master regulator acts as a binary fate gate: its expression level determines
-    which of two mutually exclusive terminal differentiation programs a bipotent progenitor activates,
-    by coactivating a downstream effector whose transcriptional output is amplified multiplicatively,
-    while simultaneously suppressing the competing lineage program.
+  abstract_form: 'A single master regulator acts as a binary fate gate: its expression
+    level determines which of two mutually exclusive terminal differentiation programs
+    a bipotent progenitor activates, by coactivating a downstream effector whose transcriptional
+    output is amplified multiplicatively, while simultaneously suppressing the competing
+    lineage program.
 
     '
-  before_state: 'A bipotent progenitor population exists with two accessible terminal fates. The developmental
-    relationship between the two fates is unknown; the master regulator''s role is suspected but its sufficiency,
-    necessity, and molecular mechanism of action are uncharacterized.
+  before_state: 'A bipotent progenitor population exists with two accessible terminal
+    fates. The developmental relationship between the two fates is unknown; the master
+    regulator''s role is suspected but its sufficiency, necessity, and molecular mechanism
+    of action are uncharacterized.
 
     '
-  obstacle: 'Two distinct terminal fates share a common progenitor, but no known regulator has been shown
-    to control the binary choice between them in vivo. The progenitor''s default differentiation path
-    is toward one fate, and the alternative fate requires active specification, not merely de-repression.
+  obstacle: 'Two distinct terminal fates share a common progenitor, but no known regulator
+    has been shown to control the binary choice between them in vivo. The progenitor''s
+    default differentiation path is toward one fate, and the alternative fate requires
+    active specification, not merely de-repression.
 
     '
-  transformation: '(1) Loss-of-function perturbation (knockdown) of the master regulator causes progenitors
-    to abandon the specified fate and adopt the alternative fate, proving necessity. (2) Gain-of-function
-    perturbation (ectopic expression) of the master regulator in cells committed to the alternative fate
-    forces near-complete conversion to the specified fate, proving sufficiency. (3) The master regulator
-    binds a downstream effector at near-stoichiometric ratio and amplifies its transcriptional output
-    by a large fold-change, establishing a coactivation mechanism. (4) Lineage tracing with a fate-specific
-    reporter reveals which tissues derive from the shared progenitor, mapping the developmental topology.
+  transformation: '(1) Loss-of-function perturbation (knockdown) of the master regulator
+    causes progenitors to abandon the specified fate and adopt the alternative fate,
+    proving necessity. (2) Gain-of-function perturbation (ectopic expression) of the
+    master regulator in cells committed to the alternative fate forces near-complete
+    conversion to the specified fate, proving sufficiency. (3) The master regulator
+    binds a downstream effector at near-stoichiometric ratio and amplifies its transcriptional
+    output by a large fold-change, establishing a coactivation mechanism. (4) Lineage
+    tracing with a fate-specific reporter reveals which tissues derive from the shared
+    progenitor, mapping the developmental topology.
 
     '
-  invariant_exploited: 'The two terminal fates are mutually exclusive and each is actively suppressed
-    by the other''s master regulator; the master regulator exploits a downstream effector as an obligate
-    coactivator partner, making the fate switch multiplicative (regulator × effector) rather than additive,
-    so that neither component alone suffices to drive the full program.
+  invariant_exploited: 'The two terminal fates are mutually exclusive and each is
+    actively suppressed by the other''s master regulator; the master regulator exploits
+    a downstream effector as an obligate coactivator partner, making the fate switch
+    multiplicative (regulator × effector) rather than additive, so that neither component
+    alone suffices to drive the full program.
 
     '
-  cost_paid: 'The master regulator''s pro-differentiation activity is context-dependent: it requires the
-    presence of specific cofactors or permissive chromatin states found only in the relevant progenitor
-    lineage, and fails in unrelated cell types. Additionally, the knockout phenotype may be incomplete
-    due to partial compensation by family members, and the lethal phenotype of complete loss prevents
-    full in vivo characterization of the downstream consequences.
+  cost_paid: 'The master regulator''s pro-differentiation activity is context-dependent:
+    it requires the presence of specific cofactors or permissive chromatin states
+    found only in the relevant progenitor lineage, and fails in unrelated cell types.
+    Additionally, the knockout phenotype may be incomplete due to partial compensation
+    by family members, and the lethal phenotype of complete loss prevents full in
+    vivo characterization of the downstream consequences.
 
     '
   preconditions:
-  - A bipotent progenitor must exist in which both alternative fates are epigenetically accessible
-  - The master regulator must have a high-affinity binding partner (downstream effector) whose transcriptional
-    program overlaps with the specified fate
-  - The competing fate's program must be actively suppressible by the master regulator (not merely fail
-    to activate)
-  - A lineage-tracing system must be available to distinguish shared-progenitor derivatives from de-novo-origin
-    cells in vivo
+  - A bipotent progenitor must exist in which both alternative fates are epigenetically
+    accessible
+  - The master regulator must have a high-affinity binding partner (downstream effector)
+    whose transcriptional program overlaps with the specified fate
+  - The competing fate's program must be actively suppressible by the master regulator
+    (not merely fail to activate)
+  - A lineage-tracing system must be available to distinguish shared-progenitor derivatives
+    from de-novo-origin cells in vivo
   failure_modes:
-  - In cell types lacking the obligate downstream effector or required cofactors, the master regulator
-    cannot drive the alternative fate program
-  - Partial compensation by structurally related family members can produce a leaky or incomplete fate
-    switch in vivo
-  - The binary switch may not be truly binary at single-cell resolution; separate progenitor subpopulations
-    could exist within the Myf5-positive compartment without being resolved by bulk lineage tracing
-  - If the downstream effector is itself absent or non-functional, the master regulator's transcriptional
-    amplification collapses to zero output regardless of its own expression level
+  - In cell types lacking the obligate downstream effector or required cofactors,
+    the master regulator cannot drive the alternative fate program
+  - Partial compensation by structurally related family members can produce a leaky
+    or incomplete fate switch in vivo
+  - The binary switch may not be truly binary at single-cell resolution; separate
+    progenitor subpopulations could exist within the Myf5-positive compartment without
+    being resolved by bulk lineage tracing
+  - If the downstream effector is itself absent or non-functional, the master regulator's
+    transcriptional amplification collapses to zero output regardless of its own expression
+    level
 sources:
 - id: PMC-2583329
   title: PRDM16 controls a brown fat/skeletal muscle switch
@@ -160,7 +185,6 @@ sources:
 solves:
 - P-prdm16-controls-a-brown-fat-skeletal-muscle-switch
 uses:
-- targeted_molecular_or_genetic_perturbation
 - lineage_tracing_fate_mapping
 breaks_obstacle:
 - shared_progenitor_ambiguity

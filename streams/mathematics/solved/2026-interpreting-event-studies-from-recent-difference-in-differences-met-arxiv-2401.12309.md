@@ -12,149 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: aee35c27fd6941094ab6c8aaee134d2cd6b4aa17eec0ed7351ca3236b788243f
-one_sentence_insight: Modern DiD event-study methods construct pre-treatment coefficients asymmetrically
-  from post-treatment coefficients, creating spurious kinks or jumps at the treatment date even without
-  any treatment effect.
-the_trick: The asymmetry arises because CS uses short-differences (consecutive-period comparisons) for
-  pre-treatment coefficients but long-differences (comparison to the period before treatment) for post-treatment
-  coefficients, while BJS uses the earliest pre-treatment period as baseline for pre-treatment but the
-  average of all pre-treatment periods for post-treatment. Deriving population-level formulas under a
-  controlled DGP with a known linear parallel-trends violation exposes the structural mismatch, and switching
-  to symmetric baselines (universal base period for CS, pre-treatment average for both sides in BJS) restores
-  equivalence with TWFE.
-counterfactual: Without recognizing this asymmetry, researchers apply visual heuristics familiar from
-  TWFE event-studies—interpreting discontinuities at the treatment date as evidence of genuine treatment
-  effects—and reach misleading conclusions about parallel trends validity.
+one_sentence_insight: Modern DiD event-study methods construct pre-treatment coefficients
+  asymmetrically from post-treatment coefficients, creating spurious kinks or jumps
+  at the treatment date even without any treatment effect.
+the_trick: The asymmetry arises because CS uses short-differences (consecutive-period
+  comparisons) for pre-treatment coefficients but long-differences (comparison to
+  the period before treatment) for post-treatment coefficients, while BJS uses the
+  earliest pre-treatment period as baseline for pre-treatment but the average of all
+  pre-treatment periods for post-treatment. Deriving population-level formulas under
+  a controlled DGP with a known linear parallel-trends violation exposes the structural
+  mismatch, and switching to symmetric baselines (universal base period for CS, pre-treatment
+  average for both sides in BJS) restores equivalence with TWFE.
+counterfactual: Without recognizing this asymmetry, researchers apply visual heuristics
+  familiar from TWFE event-studies—interpreting discontinuities at the treatment date
+  as evidence of genuine treatment effects—and reach misleading conclusions about
+  parallel trends validity.
 enabling_conditions:
-- Non-staggered (single-cohort) treatment timing so that all units share the same treatment period
-- A controlled DGP with known ground-truth (no treatment effect, linear parallel-trends violation) enabling
-  population-level coefficient derivation
-- Software support for alternative base-period specifications (e.g., base_period='universal' in did, long2
-  in csdid)
+- Non-staggered (single-cohort) treatment timing so that all units share the same
+  treatment period
+- A controlled DGP with known ground-truth (no treatment effect, linear parallel-trends
+  violation) enabling population-level coefficient derivation
+- Software support for alternative base-period specifications (e.g., base_period='universal'
+  in did, long2 in csdid)
 problem_structure:
-  objects: Event-study coefficient vectors {β_r} indexed by relative time r, estimated from panel data
-    with treated and control groups observed over calendar periods t = −T̲, …, T̄. Each coefficient is
-    a weighted combination of group-mean outcome differences across periods.
-  unknown: The population-level value of each event-study coefficient β_r under a known DGP, and whether
-    the resulting plot faithfully reflects parallel-trends violations versus genuine treatment effects.
-  constraints: Pre-treatment coefficients must use a baseline period; the choice of baseline (consecutive
-    vs. universal vs. earliest vs. average) is a free parameter that differs across methods and across
-    pre/post treatment sides, creating structural asymmetry. No treatment effects are present by construction
-    in the diagnostic DGP.
-  objective: Ensure that event-study plots from modern DiD methods are numerically equivalent to dynamic
-    TWFE event-studies in the non-staggered setting, so that visual heuristics for detecting parallel-trends
-    violations remain valid.
-  regime: Finite-sample panel with a single treatment cohort (non-staggered), balanced calendar-time panel,
-    iid errors, and a linear parallel-trends violation parameterized by γ.
-  invariants: Under the null of no treatment effect and a linear parallel-trends violation, the true TWFE
-    coefficient β_r = γ·(r+1) is linear in r for all r regardless of sign; any deviation from linearity
-    in a method's event-study plot is an artifact of the baseline-period asymmetry, not a treatment effect.
+  objects: Event-study coefficient vectors {β_r} indexed by relative time r, estimated
+    from panel data with treated and control groups observed over calendar periods
+    t = −T̲, …, T̄. Each coefficient is a weighted combination of group-mean outcome
+    differences across periods.
+  unknown: The population-level value of each event-study coefficient β_r under a
+    known DGP, and whether the resulting plot faithfully reflects parallel-trends
+    violations versus genuine treatment effects.
+  constraints: Pre-treatment coefficients must use a baseline period; the choice of
+    baseline (consecutive vs. universal vs. earliest vs. average) is a free parameter
+    that differs across methods and across pre/post treatment sides, creating structural
+    asymmetry. No treatment effects are present by construction in the diagnostic
+    DGP.
+  objective: Ensure that event-study plots from modern DiD methods are numerically
+    equivalent to dynamic TWFE event-studies in the non-staggered setting, so that
+    visual heuristics for detecting parallel-trends violations remain valid.
+  regime: Finite-sample panel with a single treatment cohort (non-staggered), balanced
+    calendar-time panel, iid errors, and a linear parallel-trends violation parameterized
+    by γ.
+  invariants: Under the null of no treatment effect and a linear parallel-trends violation,
+    the true TWFE coefficient β_r = γ·(r+1) is linear in r for all r regardless of
+    sign; any deviation from linearity in a method's event-study plot is an artifact
+    of the baseline-period asymmetry, not a treatment effect.
 failed_attempts:
-- approach: Applying TWFE visual heuristics (looking for kinks or jumps at the treatment date as evidence
-    of treatment effects) to event-study plots produced by CS and BJS methods.
+- approach: Applying TWFE visual heuristics (looking for kinks or jumps at the treatment
+    date as evidence of treatment effects) to event-study plots produced by CS and
+    BJS methods.
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Researchers implicitly assumed that event-study plots from CS and BJS could be interpreted
-    using the same visual heuristics as TWFE plots, but nobody recognized the structural asymmetry in
-    how these methods construct pre-treatment versus post-treatment coefficients, causing spurious kinks
-    (CS) or jumps (BJS) at the treatment date even when no treatment effect exists.
+  why_it_failed: Researchers implicitly assumed that event-study plots from CS and
+    BJS could be interpreted using the same visual heuristics as TWFE plots, but nobody
+    recognized the structural asymmetry in how these methods construct pre-treatment
+    versus post-treatment coefficients, causing spurious kinks (CS) or jumps (BJS)
+    at the treatment date even when no treatment effect exists.
   span: s:002
-- approach: Adopting CS and BJS as replacements for TWFE to avoid contamination of event-study coefficients
-    under heterogeneous effects and staggered timing.
+- approach: Adopting CS and BJS as replacements for TWFE to avoid contamination of
+    event-study coefficients under heterogeneous effects and staggered timing.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While Sun and Abraham (2021) showed TWFE coefficients can be contaminated by treatment
-    effects at different relative times, the new methods were adopted without verifying that their default
-    event-study plots preserve the same interpretive properties, leaving researchers unable to distinguish
-    genuine treatment effects from baseline-period artifacts.
+  why_it_failed: While Sun and Abraham (2021) showed TWFE coefficients can be contaminated
+    by treatment effects at different relative times, the new methods were adopted
+    without verifying that their default event-study plots preserve the same interpretive
+    properties, leaving researchers unable to distinguish genuine treatment effects
+    from baseline-period artifacts.
   span: s:004
 operator_interface:
   requires:
-  - A panel DGP with a known or hypothesized baseline period for each coefficient construction
-  - A clear distinction between pre-treatment and post-treatment coefficient construction rules in the
-    estimator
-  - A controlled DGP or analytical derivation to expose the structural asymmetry before applying visual
-    heuristics
+  - A panel DGP with a known or hypothesized baseline period for each coefficient
+    construction
+  - A clear distinction between pre-treatment and post-treatment coefficient construction
+    rules in the estimator
+  - A controlled DGP or analytical derivation to expose the structural asymmetry before
+    applying visual heuristics
   produces:
-  - Symmetrically constructed event-study coefficients whose pre/post-treatment patterns are comparable
-    to a reference specification
-  - A diagnostic criterion (kink or jump at treatment date) that correctly distinguishes genuine treatment
-    effects from baseline-construction artifacts
+  - Symmetrically constructed event-study coefficients whose pre/post-treatment patterns
+    are comparable to a reference specification
+  - A diagnostic criterion (kink or jump at treatment date) that correctly distinguishes
+    genuine treatment effects from baseline-construction artifacts
   conflicts_with:
-  - Staggered treatment timing where the composition of units contributing to each coefficient changes
-    across relative-time periods
-  - In-sample imputation approaches that systematically attenuate pre-trend magnitudes by a factor of
-    N₀/N
+  - Staggered treatment timing where the composition of units contributing to each
+    coefficient changes across relative-time periods
+  - In-sample imputation approaches that systematically attenuate pre-trend magnitudes
+    by a factor of N₀/N
 operator_card:
   operator_class: causal_identification_or_iv
-  abstract_form: 'Two estimators of the same population quantity construct their pre-treatment and post-treatment
-    coefficients using structurally asymmetric baseline references (short-differences vs. long-differences,
-    or earliest-period vs. average-of-pre-periods), producing spurious discontinuities at the treatment
-    boundary that are indistinguishable from genuine effects under standard visual heuristics.
+  abstract_form: 'Two estimators of the same population quantity construct their pre-treatment
+    and post-treatment coefficients using structurally asymmetric baseline references
+    (short-differences vs. long-differences, or earliest-period vs. average-of-pre-periods),
+    producing spurious discontinuities at the treatment boundary that are indistinguishable
+    from genuine effects under standard visual heuristics.
 
     '
-  before_state: 'A panel dataset with treated and control units observed over multiple time periods, where
-    an estimator produces event-study coefficients by comparing each unit''s outcome trajectory to a chosen
-    baseline period, with the baseline choice differing between pre-treatment and post-treatment coefficient
-    construction.
+  before_state: 'A panel dataset with treated and control units observed over multiple
+    time periods, where an estimator produces event-study coefficients by comparing
+    each unit''s outcome trajectory to a chosen baseline period, with the baseline
+    choice differing between pre-treatment and post-treatment coefficient construction.
 
     '
-  obstacle: 'The asymmetry in baseline-period selection between pre-treatment and post-treatment coefficients
-    creates a structural kink or jump at the treatment date even when no treatment effect exists, which
-    researchers misread as evidence of a genuine effect using visual heuristics calibrated to a symmetric
-    reference specification.
+  obstacle: 'The asymmetry in baseline-period selection between pre-treatment and
+    post-treatment coefficients creates a structural kink or jump at the treatment
+    date even when no treatment effect exists, which researchers misread as evidence
+    of a genuine effect using visual heuristics calibrated to a symmetric reference
+    specification.
 
     '
-  transformation: 'Derive the population-level formula for each estimator''s event-study coefficients
-    under a controlled DGP with a known violation of the identifying assumption and zero treatment effect;
-    identify the specific baseline asymmetry (short-diff vs. long-diff, or earliest-period vs. average)
-    responsible for the artifact; apply a symmetric baseline rule (e.g., universal pre-treatment baseline)
+  transformation: 'Derive the population-level formula for each estimator''s event-study
+    coefficients under a controlled DGP with a known violation of the identifying
+    assumption and zero treatment effect; identify the specific baseline asymmetry
+    (short-diff vs. long-diff, or earliest-period vs. average) responsible for the
+    artifact; apply a symmetric baseline rule (e.g., universal pre-treatment baseline)
     to restore equivalence with the reference specification.
 
     '
   invariant_exploited: 'The algebraic identity that a two-group, two-period difference-in-differences
-    coefficient is symmetric in the relative-time index r regardless of sign, so that any asymmetry in
-    the constructed coefficients must originate from the baseline-period choice rather than from the data-generating
-    process.
+    coefficient is symmetric in the relative-time index r regardless of sign, so that
+    any asymmetry in the constructed coefficients must originate from the baseline-period
+    choice rather than from the data-generating process.
 
     '
-  cost_paid: 'Using a universal baseline for pre-treatment coefficients discards the efficiency gain of
-    short-differences (which have lower variance under spherical errors); using the pre-treatment average
-    as baseline forces pre-treatment coefficients to average to zero by construction, which can mask genuine
-    pre-trends.
+  cost_paid: 'Using a universal baseline for pre-treatment coefficients discards the
+    efficiency gain of short-differences (which have lower variance under spherical
+    errors); using the pre-treatment average as baseline forces pre-treatment coefficients
+    to average to zero by construction, which can mask genuine pre-trends.
 
     '
   preconditions:
-  - A panel with a clearly defined treatment timing (single or staggered) and a designated pre-treatment
-    period
-  - The estimator's coefficient construction rule must be derivable in closed form or simulable under
-    a controlled DGP
-  - The researcher must distinguish between visual heuristics calibrated to one specification and those
-    applied to another
+  - A panel with a clearly defined treatment timing (single or staggered) and a designated
+    pre-treatment period
+  - The estimator's coefficient construction rule must be derivable in closed form
+    or simulable under a controlled DGP
+  - The researcher must distinguish between visual heuristics calibrated to one specification
+    and those applied to another
   failure_modes:
-  - In staggered settings the composition of units contributing to each event-study coefficient changes
-    across relative-time periods, so symmetric baseline rules do not restore equivalence with the reference
-    specification
-  - In-sample imputation approaches attenuate pre-trend magnitudes by a factor of N₀/N, producing coefficients
-    that still exhibit jumps at the treatment date even after baseline correction
-  - When the pre-treatment average is used as baseline, the constraint that pre-treatment coefficients
-    sum to zero can mislead researchers comparing pre- and post-treatment averages
+  - In staggered settings the composition of units contributing to each event-study
+    coefficient changes across relative-time periods, so symmetric baseline rules
+    do not restore equivalence with the reference specification
+  - In-sample imputation approaches attenuate pre-trend magnitudes by a factor of
+    N₀/N, producing coefficients that still exhibit jumps at the treatment date even
+    after baseline correction
+  - When the pre-treatment average is used as baseline, the constraint that pre-treatment
+    coefficients sum to zero can mislead researchers comparing pre- and post-treatment
+    averages
 sources:
 - id: ARXIV-2401.12309
   title: Interpreting event-studies from recent difference-in-differences methods
   url: https://doi.org/10.1007/s42973-026-00235-x
 solves:
 - P-interpreting-event-studies-from-recent-difference-in-dif
-uses:
-- causal_identification_or_iv
+uses: []
 breaks_obstacle:
 - asymmetric_baseline_artifact_in_event_study_coefficients
 depends_on:
 - id: ARXIV-2107.02637
   span: s:004
-  reason: '[s:004] cites Sun and Abraham (2021) showing TWFE event-study coefficients are contaminated
-    under heterogeneous effects and staggered timing, which is the motivating problem for the methods
-    whose asymmetry this paper diagnoses.'
+  reason: '[s:004] cites Sun and Abraham (2021) showing TWFE event-study coefficients
+    are contaminated under heterogeneous effects and staggered timing, which is the
+    motivating problem for the methods whose asymmetry this paper diagnoses.'
 combines_with: []
 provenance:
   memory_snapshot_sha: 248e53d96471

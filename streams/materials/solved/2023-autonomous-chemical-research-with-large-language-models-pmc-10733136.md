@@ -12,149 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: c283850c0fded953ad2abf077aab38ce0794232844e0afa822b7ba120de800d9
-one_sentence_insight: A GPT-4 agent called Coscientist autonomously designs, plans, and physically executes
-  complex chemical experiments end-to-end by chaining web search, documentation retrieval, code execution,
-  and robotic liquid handling.
-the_trick: The Planner module decomposes every task into four discrete commands—GOOGLE, PYTHON, DOCUMENTATION,
-  and EXPERIMENT—each routed to a specialized sub-module that returns results as user messages back to
-  the Planner. This modular routing lets a single LLM orchestration layer acquire grounded knowledge from
-  the internet, retrieve hardware-specific API documentation via ada-embedding vector search, execute
-  and self-correct code in isolated containers, and issue physical robot commands without any human decision-making
-  in the loop.
-counterfactual: Without the DOCUMENTATION command's ada-embedding vector search over hardware API docs,
-  Coscientist could not have correctly invoked the OT-2 heater–shaker module method after its initial
-  error, and the Suzuki and Sonogashira reactions would not have executed successfully. Without the GOOGLE
-  grounding step, the Planner would hallucinate chemical procedures with no access to real sources, as
-  non-browsing models did catastrophically.
+one_sentence_insight: A GPT-4 agent called Coscientist autonomously designs, plans,
+  and physically executes complex chemical experiments end-to-end by chaining web
+  search, documentation retrieval, code execution, and robotic liquid handling.
+the_trick: The Planner module decomposes every task into four discrete commands—GOOGLE,
+  PYTHON, DOCUMENTATION, and EXPERIMENT—each routed to a specialized sub-module that
+  returns results as user messages back to the Planner. This modular routing lets
+  a single LLM orchestration layer acquire grounded knowledge from the internet, retrieve
+  hardware-specific API documentation via ada-embedding vector search, execute and
+  self-correct code in isolated containers, and issue physical robot commands without
+  any human decision-making in the loop.
+counterfactual: Without the DOCUMENTATION command's ada-embedding vector search over
+  hardware API docs, Coscientist could not have correctly invoked the OT-2 heater–shaker
+  module method after its initial error, and the Suzuki and Sonogashira reactions
+  would not have executed successfully. Without the GOOGLE grounding step, the Planner
+  would hallucinate chemical procedures with no access to real sources, as non-browsing
+  models did catastrophically.
 enabling_conditions:
-- GPT-4 as the Planner LLM with strong instruction-following and JSON-schema output capability
-- Four specialized sub-modules (GOOGLE, PYTHON, DOCUMENTATION, EXPERIMENT) each returning results as user
-  messages to the Planner
+- GPT-4 as the Planner LLM with strong instruction-following and JSON-schema output
+  capability
+- Four specialized sub-modules (GOOGLE, PYTHON, DOCUMENTATION, EXPERIMENT) each returning
+  results as user messages to the Planner
 - Ada-embedding vector search over OT-2 API documentation for hardware-specific retrieval
-- Isolated Docker container execution for generated Python code with automatic error correction
+- Isolated Docker container execution for generated Python code with automatic error
+  correction
 - Physical OT-2 liquid handler with heater-shaker module and GC-MS analytical confirmation
-- Symbolic laboratory language (SLL) pipeline with separate GPT-4 model for code retention and summarization
+- Symbolic laboratory language (SLL) pipeline with separate GPT-4 model for code retention
+  and summarization
 problem_structure:
-  objects: Chemical reaction protocols, hardware API documentation sections, web search queries, Python
-    code snippets, robotic liquid-handling commands, and reaction yield measurements across iteration
-    sequences.
-  unknown: The correct end-to-end sequence of commands (search queries, code, API calls, robot instructions)
-    that synthesizes a target compound or maximizes reaction yield, plus the optimal reaction conditions
-    within a bounded iteration budget.
-  constraints: Each command must be one of four discrete types (GOOGLE, PYTHON, DOCUMENTATION, EXPERIMENT);
-    physical hardware imposes fixed module capabilities and compound-space limits; optimization is capped
-    at 20 iterations; output must conform to strict JSON schemas for downstream parsing.
-  objective: Maximize reaction yield (normalized advantage metric) or correctly complete a synthesis plan,
-    verified by analytical instrumentation such as GC-MS, without human decision-making intervention.
-  regime: Small-sample iterative optimization (up to 20 iterations covering 5–7% of compound space) with
-    real-time physical execution; knowledge retrieval spans open internet and proprietary hardware documentation.
-  invariants: The Planner's decomposition into four command types remains fixed across all tasks; each
-    sub-module returns results as user messages preserving the Planner's conversational context; the normalized
-    advantage metric is non-decreasing by construction (cumulative maximum).
+  objects: Chemical reaction protocols, hardware API documentation sections, web search
+    queries, Python code snippets, robotic liquid-handling commands, and reaction
+    yield measurements across iteration sequences.
+  unknown: The correct end-to-end sequence of commands (search queries, code, API
+    calls, robot instructions) that synthesizes a target compound or maximizes reaction
+    yield, plus the optimal reaction conditions within a bounded iteration budget.
+  constraints: Each command must be one of four discrete types (GOOGLE, PYTHON, DOCUMENTATION,
+    EXPERIMENT); physical hardware imposes fixed module capabilities and compound-space
+    limits; optimization is capped at 20 iterations; output must conform to strict
+    JSON schemas for downstream parsing.
+  objective: Maximize reaction yield (normalized advantage metric) or correctly complete
+    a synthesis plan, verified by analytical instrumentation such as GC-MS, without
+    human decision-making intervention.
+  regime: Small-sample iterative optimization (up to 20 iterations covering 5–7% of
+    compound space) with real-time physical execution; knowledge retrieval spans open
+    internet and proprietary hardware documentation.
+  invariants: The Planner's decomposition into four command types remains fixed across
+    all tasks; each sub-module returns results as user messages preserving the Planner's
+    conversational context; the normalized advantage metric is non-decreasing by construction
+    (cumulative maximum).
 failed_attempts:
 - approach: Non-browsing LLMs (GPT-3, Falcon-40B) for synthesis planning
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: GPT-3 performed significantly worse than GPT-4 and Falcon-40B failed in most cases, with
-    all non-browsing models incorrectly synthesizing ibuprofen because they hallucinated chemical procedures
-    without access to real documentation or web sources to ground their answers.
+  why_it_failed: GPT-3 performed significantly worse than GPT-4 and Falcon-40B failed
+    in most cases, with all non-browsing models incorrectly synthesizing ibuprofen
+    because they hallucinated chemical procedures without access to real documentation
+    or web sources to ground their answers.
   span: s:014
-- approach: LLM-generated chemical procedures without web grounding (e.g., direct nitration of nitroaniline)
+- approach: LLM-generated chemical procedures without web grounding (e.g., direct
+    nitration of nitroaniline)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Models proposed chemically plausible but experimentally inapplicable procedures such
-    as direct nitration of nitroaniline, which would produce a mixture of compounds with only a very minor
-    amount of the desired product, because the models lacked grounding in real experimental outcomes.
+  why_it_failed: Models proposed chemically plausible but experimentally inapplicable
+    procedures such as direct nitration of nitroaniline, which would produce a mixture
+    of compounds with only a very minor amount of the desired product, because the
+    models lacked grounding in real experimental outcomes.
   span: s:014
 - approach: GPT-3.5-enabled Web Searcher for optimization and synthesis tasks
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: GPT-3.5 trailed GPT-4 mainly because of its failure to follow specific instructions regarding
-    output format, and in optimization tasks it produced very limited data points primarily because of
-    its inability to output messages in the correct JSON schema.
+  why_it_failed: GPT-3.5 trailed GPT-4 mainly because of its failure to follow specific
+    instructions regarding output format, and in optimization tasks it produced very
+    limited data points primarily because of its inability to output messages in the
+    correct JSON schema.
   span: s:015
-- approach: Existing information retrieval systems using inverted search indices or vector databases for
-    hardware documentation
+- approach: Existing information retrieval systems using inverted search indices or
+    vector databases for hardware documentation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Existing retrieval systems relied on inverted search indices or vector databases, but
-    neither approach natively accounted for synonyms or domain-specific terminology without query expansion,
-    making them unable to reliably retrieve hardware-specific API instructions needed for robotic control.
+  why_it_failed: Existing retrieval systems relied on inverted search indices or vector
+    databases, but neither approach natively accounted for synonyms or domain-specific
+    terminology without query expansion, making them unable to reliably retrieve hardware-specific
+    API instructions needed for robotic control.
   span: s:019
 operator_interface:
   requires:
-  - A large language model capable of multi-step instruction decomposition and tool-call routing
-  - A set of heterogeneous external tools (web search, code interpreter, documentation retrieval, physical
-    actuator) each exposing a callable interface
+  - A large language model capable of multi-step instruction decomposition and tool-call
+    routing
+  - A set of heterogeneous external tools (web search, code interpreter, documentation
+    retrieval, physical actuator) each exposing a callable interface
   - A task expressible as a finite sequence of sub-goals decomposable into tool invocations
   produces:
-  - Grounded, tool-verified action sequences that close the loop from abstract goal to physical execution
-    without human decision-making
-  - Self-correcting execution traces where tool errors trigger re-routing through the same decomposition
-    layer
+  - Grounded, tool-verified action sequences that close the loop from abstract goal
+    to physical execution without human decision-making
+  - Self-correcting execution traces where tool errors trigger re-routing through
+    the same decomposition layer
   conflicts_with:
   - Tasks requiring continuous real-time feedback loops beyond discrete command decomposition
-  - Domains where the orchestrating model lacks sufficient in-context reasoning to correctly route and
-    interpret tool outputs
+  - Domains where the orchestrating model lacks sufficient in-context reasoning to
+    correctly route and interpret tool outputs
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'A single orchestrating model decomposes an arbitrary high-level goal into a fixed vocabulary
-    of discrete commands, each routed to a specialized sub-module, thereby reducing heterogeneous multi-domain
-    tasks to a uniform command-dispatch-and-feedback loop.
+  abstract_form: 'A single orchestrating model decomposes an arbitrary high-level
+    goal into a fixed vocabulary of discrete commands, each routed to a specialized
+    sub-module, thereby reducing heterogeneous multi-domain tasks to a uniform command-dispatch-and-feedback
+    loop.
 
     '
-  before_state: 'A high-level goal in an open-ended domain with no unified mechanism to translate abstract
-    intent into grounded, verifiable actions; candidate solutions are ungrounded text proposals with no
-    path to physical or computational execution.
+  before_state: 'A high-level goal in an open-ended domain with no unified mechanism
+    to translate abstract intent into grounded, verifiable actions; candidate solutions
+    are ungrounded text proposals with no path to physical or computational execution.
 
     '
-  obstacle: 'Two coupled gaps: (1) the generative model hallucinates plausible-but-incorrect intermediate
-    steps because it lacks access to live external knowledge sources, and (2) even a correct textual plan
-    cannot be translated into domain-specific executable actions without a mechanism to interpret heterogeneous
-    tool interfaces and symbolic action languages.
+  obstacle: 'Two coupled gaps: (1) the generative model hallucinates plausible-but-incorrect
+    intermediate steps because it lacks access to live external knowledge sources,
+    and (2) even a correct textual plan cannot be translated into domain-specific
+    executable actions without a mechanism to interpret heterogeneous tool interfaces
+    and symbolic action languages.
 
     '
-  transformation: 'The orchestrating model partitions every task into a sequence of commands drawn from
-    a small fixed command set (search, compute, retrieve-docs, act). Each command is dispatched to a specialized
-    sub-module that encapsulates domain-specific execution (web retrieval, sandboxed code execution, embedding-based
-    documentation lookup, physical device control). Sub-module outputs are returned as context to the
-    orchestrator, which iteratively refines the plan, enabling self-correction on tool errors.
+  transformation: 'The orchestrating model partitions every task into a sequence of
+    commands drawn from a small fixed command set (search, compute, retrieve-docs,
+    act). Each command is dispatched to a specialized sub-module that encapsulates
+    domain-specific execution (web retrieval, sandboxed code execution, embedding-based
+    documentation lookup, physical device control). Sub-module outputs are returned
+    as context to the orchestrator, which iteratively refines the plan, enabling self-correction
+    on tool errors.
 
     '
-  invariant_exploited: 'Compositional closure of the command vocabulary: any finite task in the target
-    domain can be expressed as a finite sequence of commands from the fixed set, and each sub-module is
-    a deterministic (or near-deterministic) mapping from command to result, so the orchestrator''s iterative
-    refinement converges by reducing the residual gap between plan and grounded execution at each step.
+  invariant_exploited: 'Compositional closure of the command vocabulary: any finite
+    task in the target domain can be expressed as a finite sequence of commands from
+    the fixed set, and each sub-module is a deterministic (or near-deterministic)
+    mapping from command to result, so the orchestrator''s iterative refinement converges
+    by reducing the residual gap between plan and grounded execution at each step.
 
     '
-  cost_paid: 'Latency cost of sequential command dispatch and external tool invocation (web search, code
-    execution, documentation retrieval); dependency on the orchestrating model''s in-context reasoning
-    quality (weaker models fail at instruction-following and structured output formatting); bounded iteration
-    budget (e.g., 20 optimization iterations) that caps exploration of the search space.
+  cost_paid: 'Latency cost of sequential command dispatch and external tool invocation
+    (web search, code execution, documentation retrieval); dependency on the orchestrating
+    model''s in-context reasoning quality (weaker models fail at instruction-following
+    and structured output formatting); bounded iteration budget (e.g., 20 optimization
+    iterations) that caps exploration of the search space.
 
     '
   preconditions:
-  - The orchestrating model must possess sufficient in-context reasoning to decompose goals and correctly
-    format structured outputs (e.g., JSON) for downstream tool consumption
-  - Each specialized sub-module must expose a well-defined callable interface with parseable input/output
-    schemas
-  - The task domain must be decomposable into a finite sequence of discrete commands from the fixed vocabulary
+  - The orchestrating model must possess sufficient in-context reasoning to decompose
+    goals and correctly format structured outputs (e.g., JSON) for downstream tool
+    consumption
+  - Each specialized sub-module must expose a well-defined callable interface with
+    parseable input/output schemas
+  - The task domain must be decomposable into a finite sequence of discrete commands
+    from the fixed vocabulary
   failure_modes:
-  - Orchestrating model fails to produce correctly formatted structured outputs (e.g., invalid JSON),
-    causing downstream tool invocation failures and truncated execution
-  - Hallucinated intermediate steps that pass through all sub-modules without triggering error detection,
-    yielding confidently wrong results
-  - Task requires continuous or real-time feedback beyond discrete command boundaries, exceeding the decomposition
-    granularity
-  - Training data contamination in the orchestrating model confounds evaluation of genuine reasoning capability
+  - Orchestrating model fails to produce correctly formatted structured outputs (e.g.,
+    invalid JSON), causing downstream tool invocation failures and truncated execution
+  - Hallucinated intermediate steps that pass through all sub-modules without triggering
+    error detection, yielding confidently wrong results
+  - Task requires continuous or real-time feedback beyond discrete command boundaries,
+    exceeding the decomposition granularity
+  - Training data contamination in the orchestrating model confounds evaluation of
+    genuine reasoning capability
 sources:
 - id: PMC-10733136
   title: Autonomous chemical research with large language models
   url: https://doi.org/10.1038/s41586-023-06792-0
 solves:
 - P-autonomous-chemical-research-with-large-language-models
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - llm-hallucinated-procedures-without-grounding
 - ungrounded-plan-to-physical-execution-gap

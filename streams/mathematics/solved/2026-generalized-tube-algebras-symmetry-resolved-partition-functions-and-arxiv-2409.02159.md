@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-2409.02159
 kind: solved_problem
-title: Generalized Tube Algebras, Symmetry-Resolved Partition Functions, and Twisted Boundary States
+title: Generalized Tube Algebras, Symmetry-Resolved Partition Functions, and Twisted
+  Boundary States
 year: 2026
 streams:
 - mathematics
@@ -12,149 +13,171 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: ea533df555463f82bfe9ac28a9e1895f28c3d42d837c2bb156895fe5cc8ecf83
-one_sentence_insight: Generalized tube algebras capture how finite global symmetries act on operators
-  at boundary and interface junctions in 1+1d QFTs, with their representation theory fully determined
-  by topological line junctions in a 2+1d symmetry topological.
-the_trick: Inflate each boundary or interface into a topological surface inside the SymTFT bulk (a Turaev-Viro
-  theory), so that irreducible representations of the generalized tube algebra are labeled by topological
-  line junctions between these surfaces—objects of a relative center category. This converts a hard algebraic
-  diagonalization problem into a geometric one where representation-theoretic quantities become computable
+one_sentence_insight: Generalized tube algebras capture how finite global symmetries
+  act on operators at boundary and interface junctions in 1+1d QFTs, with their representation
+  theory fully determined by topological line junctions in a 2+1d symmetry topological.
+the_trick: Inflate each boundary or interface into a topological surface inside the
+  SymTFT bulk (a Turaev-Viro theory), so that irreducible representations of the generalized
+  tube algebra are labeled by topological line junctions between these surfaces—objects
+  of a relative center category. This converts a hard algebraic diagonalization problem
+  into a geometric one where representation-theoretic quantities become computable
   SymTFT partition functions evaluated via generalized half-linking numbers.
-counterfactual: Without the SymTFT lift, one would need to directly diagonalize the tube algebra acting
-  on the extended Hilbert space, which does not leverage the modular tensor category structure of the
-  bulk and offers no closed-form expressions for twisted boundary states. Prior approaches also required
-  rationality assumptions or an extended chiral algebra, excluding many physically relevant theories.
+counterfactual: Without the SymTFT lift, one would need to directly diagonalize the
+  tube algebra acting on the extended Hilbert space, which does not leverage the modular
+  tensor category structure of the bulk and offers no closed-form expressions for
+  twisted boundary states. Prior approaches also required rationality assumptions
+  or an extended chiral algebra, excluding many physically relevant theories.
 enabling_conditions:
-- The global symmetry is described by a unitary fusion category (finite, possibly non-invertible)
+- The global symmetry is described by a unitary fusion category (finite, possibly
+  non-invertible)
 - A SymTFT of Turaev-Viro type exists for the symmetry category
-- Boundary and interface lines close into multiplets under fusion with the symmetry category, forming
-  (C,C)-bimodule categories
-- The bulk modular tensor category structure (F-symbols, R-matrices, S-matrix) is available for computing
-  partition functions
+- Boundary and interface lines close into multiplets under fusion with the symmetry
+  category, forming (C,C)-bimodule categories
+- The bulk modular tensor category structure (F-symbols, R-matrices, S-matrix) is
+  available for computing partition functions
 problem_structure:
-  objects: Topological line operators in a fusion category C, boundary and interface conditions (lines
-    I, K, J), multiplets of boundaries/interfaces closed under symmetry fusion, and junction operators
-    at meeting points of multiple boundaries and interfaces in 1+1d QFTs.
-  unknown: The irreducible representations of the generalized tube algebra Tube(I_1|...|I_n), the symmetry-resolved
-    torus and annulus partition functions, and the twisted sector boundary state coefficients in the Cardy
-    basis.
-  constraints: The symmetry must be a unitary fusion category; the SymTFT must be Turaev-Viro type; multiplets
-    must carry consistent (C,C)-bimodule structure with well-defined fusion coefficients and associators
-    satisfying pentagon coherence.
-  objective: Classify all irreducible representations of the generalized tube algebra, derive closed-form
-    symmetry-resolved partition functions, and construct twisted boundary states satisfying open-closed
-    duality via a generalized Verlinde formula.
-  regime: 1+1d quantum field theories with finite (possibly non-invertible) global symmetries described
-    by unitary fusion categories, lifted to 2+1d Turaev-Viro SymTFT; no rationality or extended chiral
-    algebra assumption required.
-  invariants: The bimodule category structure of multiplets (fusion coefficients and associators) is invariant
-    under the physical realization; the Drinfeld center Z(C) classifies irreps in the regular case; generalized
-    half-linking numbers are topological invariants of the SymTFT; open-closed duality constrains boundary
+  objects: Topological line operators in a fusion category C, boundary and interface
+    conditions (lines I, K, J), multiplets of boundaries/interfaces closed under symmetry
+    fusion, and junction operators at meeting points of multiple boundaries and interfaces
+    in 1+1d QFTs.
+  unknown: The irreducible representations of the generalized tube algebra Tube(I_1|...|I_n),
+    the symmetry-resolved torus and annulus partition functions, and the twisted sector
+    boundary state coefficients in the Cardy basis.
+  constraints: The symmetry must be a unitary fusion category; the SymTFT must be
+    Turaev-Viro type; multiplets must carry consistent (C,C)-bimodule structure with
+    well-defined fusion coefficients and associators satisfying pentagon coherence.
+  objective: Classify all irreducible representations of the generalized tube algebra,
+    derive closed-form symmetry-resolved partition functions, and construct twisted
+    boundary states satisfying open-closed duality via a generalized Verlinde formula.
+  regime: 1+1d quantum field theories with finite (possibly non-invertible) global
+    symmetries described by unitary fusion categories, lifted to 2+1d Turaev-Viro
+    SymTFT; no rationality or extended chiral algebra assumption required.
+  invariants: The bimodule category structure of multiplets (fusion coefficients and
+    associators) is invariant under the physical realization; the Drinfeld center
+    Z(C) classifies irreps in the regular case; generalized half-linking numbers are
+    topological invariants of the SymTFT; open-closed duality constrains boundary
     state coefficients.
 failed_attempts:
-- approach: Standard tube algebra Tube(C) acting on twisted sectors of topological lines alone
+- approach: Standard tube algebra Tube(C) acting on twisted sectors of topological
+    lines alone
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The standard tube algebra acts on the extended Hilbert space built from twisted sectors
-    of topological lines alone and cannot handle junction operators at boundaries or interfaces, because
-    those operators live at endpoints of non-topological lines belonging to multiplets that are not elements
-    of C.
+  why_it_failed: The standard tube algebra acts on the extended Hilbert space built
+    from twisted sectors of topological lines alone and cannot handle junction operators
+    at boundaries or interfaces, because those operators live at endpoints of non-topological
+    lines belonging to multiplets that are not elements of C.
   span: s:012
 - approach: Prior boundary tube algebras restricted to identical boundary conditions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing boundary tube algebra constructions were largely restricted to the case where
-    both boundaries are identical (B_1 = B_2), leaving the general multi-boundary and multi-interface
-    junction problem unaddressed.
+  why_it_failed: Existing boundary tube algebra constructions were largely restricted
+    to the case where both boundaries are identical (B_1 = B_2), leaving the general
+    multi-boundary and multi-interface junction problem unaddressed.
   span: s:021
-- approach: Symmetry-resolved partition functions via rationality or extended chiral algebra assumptions
+- approach: Symmetry-resolved partition functions via rationality or extended chiral
+    algebra assumptions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Existing approaches to symmetry-resolved partition functions relied on rationality assumptions
-    or the existence of an extended chiral algebra, which excludes many physically relevant theories such
-    as those with non-invertible symmetries or non-rational symmetry categories.
+  why_it_failed: Existing approaches to symmetry-resolved partition functions relied
+    on rationality assumptions or the existence of an extended chiral algebra, which
+    excludes many physically relevant theories such as those with non-invertible symmetries
+    or non-rational symmetry categories.
   span: s:003
-- approach: Direct diagonalization of the tube algebra on the extended Hilbert space without SymTFT lift
+- approach: Direct diagonalization of the tube algebra on the extended Hilbert space
+    without SymTFT lift
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Without the SymTFT geometric framework connecting boundary and interface data to bulk
-    topological data, the representation theory of generalized tube algebras was opaque—direct diagonalization
-    does not leverage the modular tensor category structure and offers no closed-form expressions.
+  why_it_failed: Without the SymTFT geometric framework connecting boundary and interface
+    data to bulk topological data, the representation theory of generalized tube algebras
+    was opaque—direct diagonalization does not leverage the modular tensor category
+    structure and offers no closed-form expressions.
   span: s:022
 operator_interface:
   requires:
-  - A symmetry structure described by a unitary fusion category (finite, possibly non-invertible)
-  - Boundary or interface data organized into multiplets closed under left/right fusion with the symmetry
-    category
-  - Existence of a SymTFT (Turaev-Viro type) realizing the symmetry category as bulk topological order
+  - A symmetry structure described by a unitary fusion category (finite, possibly
+    non-invertible)
+  - Boundary or interface data organized into multiplets closed under left/right fusion
+    with the symmetry category
+  - Existence of a SymTFT (Turaev-Viro type) realizing the symmetry category as bulk
+    topological order
   produces:
-  - A finite-dimensional semisimple algebra whose irreducible representations are labeled by topological
-    line junctions in the SymTFT bulk
-  - Closed-form expressions for symmetry-resolved partition functions via generalized half-linking numbers
+  - A finite-dimensional semisimple algebra whose irreducible representations are
+    labeled by topological line junctions in the SymTFT bulk
+  - Closed-form expressions for symmetry-resolved partition functions via generalized
+    half-linking numbers
   - Twisted boundary state coefficients determined by a generalized Verlinde formula
   conflicts_with:
   - Continuous (non-finite-group) symmetries lacking a unitary fusion category description
   - Anomalous symmetries without a suitable SymTFT realization
-  - Cases where the symmetry category is not unitary or the fusion category axioms are violated
+  - Cases where the symmetry category is not unitary or the fusion category axioms
+    are violated
 operator_card:
   operator_class: dimensional_lifting
-  abstract_form: 'Lift a boundary/interface algebra problem from a lower-dimensional system into a higher-dimensional
-    topological field theory, where the algebra''s irreducible representations become labeled by topological
-    defect junctions between inflated surfaces, converting an opaque representation-theoretic computation
-    into a tractable topological counting problem.
+  abstract_form: 'Lift a boundary/interface algebra problem from a lower-dimensional
+    system into a higher-dimensional topological field theory, where the algebra''s
+    irreducible representations become labeled by topological defect junctions between
+    inflated surfaces, converting an opaque representation-theoretic computation into
+    a tractable topological counting problem.
 
     '
-  before_state: 'A collection of boundary or interface operators in a lower-dimensional system with a
-    finite (possibly non-invertible) global symmetry, where the algebra governing their transformation
-    properties is defined abstractly via "lasso" generators but its irreducible representations are unknown
-    and inaccessible by direct diagonalization.
+  before_state: 'A collection of boundary or interface operators in a lower-dimensional
+    system with a finite (possibly non-invertible) global symmetry, where the algebra
+    governing their transformation properties is defined abstractly via "lasso" generators
+    but its irreducible representations are unknown and inaccessible by direct diagonalization.
 
     '
-  obstacle: 'The algebra acting on junction operators cannot be diagonalized directly because its generators
-    are non-topological line operators that do not belong to the symmetry category itself; prior approaches
-    are restricted to invertible symmetries or require rationality/extended-chiral-algebra assumptions
-    that exclude many physically relevant cases.
+  obstacle: 'The algebra acting on junction operators cannot be diagonalized directly
+    because its generators are non-topological line operators that do not belong to
+    the symmetry category itself; prior approaches are restricted to invertible symmetries
+    or require rationality/extended-chiral-algebra assumptions that exclude many physically
+    relevant cases.
 
     '
-  transformation: 'Inflate each boundary or interface into a topological surface in a higher-dimensional
-    symmetry topological field theory (SymTFT); identify irreducible representations of the boundary/interface
-    algebra with topological line junctions between these surfaces, equivalently objects of a relative
-    center category; compute partition functions and state coefficients as SymTFT observables via generalized
+  transformation: 'Inflate each boundary or interface into a topological surface in
+    a higher-dimensional symmetry topological field theory (SymTFT); identify irreducible
+    representations of the boundary/interface algebra with topological line junctions
+    between these surfaces, equivalently objects of a relative center category; compute
+    partition functions and state coefficients as SymTFT observables via generalized
     half-linking numbers and a generalized Verlinde formula.
 
     '
-  invariant_exploited: 'The modular tensor category structure of the SymTFT bulk: topological invariance
-    of line junctions ensures that the representation labels are well-defined and that open-closed duality
-    is automatically respected; the pentagon and hexagon coherence identities of the fusion category guarantee
-    consistency of the inflated surface data.
+  invariant_exploited: 'The modular tensor category structure of the SymTFT bulk:
+    topological invariance of line junctions ensures that the representation labels
+    are well-defined and that open-closed duality is automatically respected; the
+    pentagon and hexagon coherence identities of the fusion category guarantee consistency
+    of the inflated surface data.
 
     '
-  cost_paid: 'Requires construction and classification of the SymTFT (Turaev-Viro type) for the given
-    symmetry category, which may be non-trivial for large or complex fusion categories; the lift to one
-    higher dimension increases the computational overhead of evaluating partition functions, though closed-form
-    expressions via linking numbers mitigate this.
+  cost_paid: 'Requires construction and classification of the SymTFT (Turaev-Viro
+    type) for the given symmetry category, which may be non-trivial for large or complex
+    fusion categories; the lift to one higher dimension increases the computational
+    overhead of evaluating partition functions, though closed-form expressions via
+    linking numbers mitigate this.
 
     '
   preconditions:
-  - The global symmetry must be described by a unitary fusion category (finite, possibly non-invertible)
-  - Boundary or interface data must form multiplets closed under left and right fusion with the symmetry
-    category, yielding a bimodule category structure
+  - The global symmetry must be described by a unitary fusion category (finite, possibly
+    non-invertible)
+  - Boundary or interface data must form multiplets closed under left and right fusion
+    with the symmetry category, yielding a bimodule category structure
   - A SymTFT of Turaev-Viro type must exist for the given symmetry category
   failure_modes:
-  - Continuous symmetries (e.g., Lie group symmetries) that do not admit a unitary fusion category description
-  - Anomalous symmetries where no SymTFT realization exists in the required Turaev-Viro framework
-  - Non-unitary fusion categories where the modular data and Verlinde formula break down
-  - Fusion categories too complex for explicit SymTFT construction, rendering the lift computationally
-    intractable
+  - Continuous symmetries (e.g., Lie group symmetries) that do not admit a unitary
+    fusion category description
+  - Anomalous symmetries where no SymTFT realization exists in the required Turaev-Viro
+    framework
+  - Non-unitary fusion categories where the modular data and Verlinde formula break
+    down
+  - Fusion categories too complex for explicit SymTFT construction, rendering the
+    lift computationally intractable
 sources:
 - id: ARXIV-2409.02159
-  title: Generalized Tube Algebras, Symmetry-Resolved Partition Functions, and Twisted Boundary States
+  title: Generalized Tube Algebras, Symmetry-Resolved Partition Functions, and Twisted
+    Boundary States
   url: https://doi.org/10.1007/s00220-025-05543-8
 solves:
 - P-generalized-tube-algebras-symmetry-resolved-partition-fu
-uses:
-- dimensional_lifting
-- change_of_representation
+uses: []
 breaks_obstacle:
 - noninvertible_symmetry_algebra_inaccessibility
 - junction_operator_representation_theory_opaqueness

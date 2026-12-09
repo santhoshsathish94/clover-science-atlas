@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5063500
 kind: solved_problem
-title: A shared neural ensemble links distinct contextual memories encoded close in time
+title: A shared neural ensemble links distinct contextual memories encoded close in
+  time
 year: 2016
 streams:
 - neuroscience
@@ -12,178 +13,210 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 69588c76f3dfd4dafb71415b56a6707826c07e233bb618ab3f01ea5a71ba571f
-one_sentence_insight: Two distinct contextual memories encoded within hours share an overlapping population
-  of hippocampal CA1 neurons, and this overlap causally links the memories.
-the_trick: The authors built a miniature head-mounted fluorescent microscope that allowed them to image
-  calcium transients in the same freely moving mice's CA1 neurons across multiple days and distinct contexts,
-  directly measuring ensemble overlap between temporally close (5-hour) and distant (7-day) memories.
-  They then confirmed the functional consequence by showing that fear transfer and memory enhancement
-  occurred only at the short interval, and rescued the deficit in aged mice by artificially boosting CA1
-  excitability via DREADD activation.
-counterfactual: Without longitudinal single-cell imaging in freely moving animals, the overlap between
-  neural ensembles encoding temporally close versus distant memories could not be measured, leaving the
-  memory-allocation hypothesis untestable at the neuronal level. Without the DREADD rescue, one could
-  not distinguish reduced excitability as the causal gate from general age-related memory impairment.
+one_sentence_insight: Two distinct contextual memories encoded within hours share
+  an overlapping population of hippocampal CA1 neurons, and this overlap causally
+  links the memories.
+the_trick: The authors built a miniature head-mounted fluorescent microscope that
+  allowed them to image calcium transients in the same freely moving mice's CA1 neurons
+  across multiple days and distinct contexts, directly measuring ensemble overlap
+  between temporally close (5-hour) and distant (7-day) memories. They then confirmed
+  the functional consequence by showing that fear transfer and memory enhancement
+  occurred only at the short interval, and rescued the deficit in aged mice by artificially
+  boosting CA1 excitability via DREADD activation.
+counterfactual: Without longitudinal single-cell imaging in freely moving animals,
+  the overlap between neural ensembles encoding temporally close versus distant memories
+  could not be measured, leaving the memory-allocation hypothesis untestable at the
+  neuronal level. Without the DREADD rescue, one could not distinguish reduced excitability
+  as the causal gate from general age-related memory impairment.
 enabling_conditions:
-- Open-source head-mounted miniature fluorescent microscope enabling longitudinal calcium imaging in freely
-  moving mice
-- GCaMP6f expression in dorsal CA1 neurons for calcium-transient readout of ensemble membership
-- TetTag transgenic system providing an independent genetic-labeling confirmation of ensemble overlap
+- Open-source head-mounted miniature fluorescent microscope enabling longitudinal
+  calcium imaging in freely moving mice
+- GCaMP6f expression in dorsal CA1 neurons for calcium-transient readout of ensemble
+  membership
+- TetTag transgenic system providing an independent genetic-labeling confirmation
+  of ensemble overlap
 - Ex vivo slice electrophysiology to measure CA1 neuronal excitability changes post-learning
-- DREADD (hM3Dq/CNO) chemogenetic tool to causally manipulate CA1 excitability in aged mice
-- Distinct novel contexts (A, B, C) with controlled temporal intervals (5 hours vs 7 days)
+- DREADD (hM3Dq/CNO) chemogenetic tool to causally manipulate CA1 excitability in
+  aged mice
+- Distinct novel contexts (A, B, C) with controlled temporal intervals (5 hours vs
+  7 days)
 problem_structure:
-  objects: Sparse populations of hippocampal CA1 neurons (ensembles) activated by distinct contextual
-    experiences, each ensemble being a set of cells whose calcium activity marks participation in a memory
-    trace.
-  unknown: Whether and how much the neural ensemble activated by a second context overlaps with the ensemble
-    from a first context as a function of the temporal interval between the two learning episodes, and
-    whether that overlap causally binds the memories.
-  constraints: Neuronal excitability is transiently elevated after learning and decays over time; only
-    neurons within the elevated-excitability window can be recruited into a subsequent memory; the total
-    number of active cells per context is approximately constant, so overlap differences cannot be explained
-    by ensemble-size differences.
-  objective: Demonstrate that ensemble overlap decreases with increasing inter-learning interval, that
-    this overlap is necessary and sufficient for memory linking (fear transfer and enhancement), and that
-    the underlying mechanism is transient excitability.
-  regime: Young adult mice (8–12 weeks) versus aged mice (14–18 months); temporal intervals ranging from
-    5 hours to 7 days between two contextual learning episodes; dorsal CA1 in freely behaving mice.
-  invariants: Total number of active CA1 cells per context remains approximately constant regardless of
-    interval; single-context recall remains intact in aged mice; the two memories remain distinct (extinction
-    of one does not erase the other) even when linked.
+  objects: Sparse populations of hippocampal CA1 neurons (ensembles) activated by
+    distinct contextual experiences, each ensemble being a set of cells whose calcium
+    activity marks participation in a memory trace.
+  unknown: Whether and how much the neural ensemble activated by a second context
+    overlaps with the ensemble from a first context as a function of the temporal
+    interval between the two learning episodes, and whether that overlap causally
+    binds the memories.
+  constraints: Neuronal excitability is transiently elevated after learning and decays
+    over time; only neurons within the elevated-excitability window can be recruited
+    into a subsequent memory; the total number of active cells per context is approximately
+    constant, so overlap differences cannot be explained by ensemble-size differences.
+  objective: Demonstrate that ensemble overlap decreases with increasing inter-learning
+    interval, that this overlap is necessary and sufficient for memory linking (fear
+    transfer and enhancement), and that the underlying mechanism is transient excitability.
+  regime: Young adult mice (8–12 weeks) versus aged mice (14–18 months); temporal
+    intervals ranging from 5 hours to 7 days between two contextual learning episodes;
+    dorsal CA1 in freely behaving mice.
+  invariants: Total number of active CA1 cells per context remains approximately constant
+    regardless of interval; single-context recall remains intact in aged mice; the
+    two memories remain distinct (extinction of one does not erase the other) even
+    when linked.
 failed_attempts:
-- approach: Viral-vector manipulation of excitability without longitudinal single-cell imaging
+- approach: Viral-vector manipulation of excitability without longitudinal single-cell
+    imaging
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Previous studies that manipulated excitability could not observe whether two naturally
-    encoded memories actually shared neurons because no method existed to image the same population of
-    CA1 neurons across multiple novel contexts on different days.
+  why_it_failed: Previous studies that manipulated excitability could not observe
+    whether two naturally encoded memories actually shared neurons because no method
+    existed to image the same population of CA1 neurons across multiple novel contexts
+    on different days.
   span: s:003
 - approach: Standard head-fixed two-photon microscopy
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Standard head-fixed two-photon microscopy restricts animals to a fixed position, preventing
-    free exploration of multiple distinct contexts, making it impossible to measure ensemble overlap across
-    different environments.
+  why_it_failed: Standard head-fixed two-photon microscopy restricts animals to a
+    fixed position, preventing free exploration of multiple distinct contexts, making
+    it impossible to measure ensemble overlap across different environments.
   span: s:004
 - approach: Observation of overlap without causal behavioral assays
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Even if overlap were observed, establishing a causal link—showing that the overlap functionally
-    binds memories rather than merely correlating with them—required behavioral assays that could dissociate
-    linked from unlinked memories.
+  why_it_failed: Even if overlap were observed, establishing a causal link—showing
+    that the overlap functionally binds memories rather than merely correlating with
+    them—required behavioral assays that could dissociate linked from unlinked memories.
   span: s:006
 operator_interface:
   requires:
-  - A sparse, discrete population of active units identifiable per condition via calcium-transient or
-    equivalent activity thresholding
-  - A controllable excitability parameter (genetic, pharmacological, or optogenetic) that can be raised
-    or lowered to gate ensemble overlap
-  - At least two distinct conditions encodable within a tunable temporal window, with the ability to vary
-    inter-condition interval
-  - A behavioral or functional assay capable of dissociating linked from unlinked memory representations
-    (e.g., transfer or enhancement test)
+  - A sparse, discrete population of active units identifiable per condition via calcium-transient
+    or equivalent activity thresholding
+  - A controllable excitability parameter (genetic, pharmacological, or optogenetic)
+    that can be raised or lowered to gate ensemble overlap
+  - At least two distinct conditions encodable within a tunable temporal window, with
+    the ability to vary inter-condition interval
+  - A behavioral or functional assay capable of dissociating linked from unlinked
+    memory representations (e.g., transfer or enhancement test)
   produces:
-  - A quantified overlap ratio between two condition-specific ensembles as a function of inter-condition
-    interval
-  - A causal demonstration that ensemble overlap mediates cross-condition memory linkage (transfer and
-    enhancement) via excitability manipulation
+  - A quantified overlap ratio between two condition-specific ensembles as a function
+    of inter-condition interval
+  - A causal demonstration that ensemble overlap mediates cross-condition memory linkage
+    (transfer and enhancement) via excitability manipulation
   - A temporal window boundary beyond which overlap and linkage vanish
   conflicts_with:
-  - Conditions where the excitability window is permanently elevated (no temporal gating, overlap becomes
-    constitutive rather than transient)
-  - Populations where active-cell counts differ drastically between conditions (overlap ratio confounded
-    by base-rate differences)
-  - Systems where memories are encoded in fully non-overlapping dedicated modules by architecture (no
-    shared substrate to exploit)
+  - Conditions where the excitability window is permanently elevated (no temporal
+    gating, overlap becomes constitutive rather than transient)
+  - Populations where active-cell counts differ drastically between conditions (overlap
+    ratio confounded by base-rate differences)
+  - Systems where memories are encoded in fully non-overlapping dedicated modules
+    by architecture (no shared substrate to exploit)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A transient, condition-triggered increase in unit excitability causes a second sparse
+  abstract_form: 'A transient, condition-triggered increase in unit excitability causes
+    a second sparse
 
     activation event to preferentially recruit a subset of units from the first event''s
 
-    ensemble, creating a measurable overlap whose magnitude decays with inter-event interval;
+    ensemble, creating a measurable overlap whose magnitude decays with inter-event
+    interval;
 
     targeted pharmacogenetic elevation of excitability restores overlap when the natural
 
     transient is absent.
 
     '
-  before_state: 'Two distinct conditions are each encoded by a sparse population of units in a shared
+  before_state: 'Two distinct conditions are each encoded by a sparse population of
+    units in a shared
 
-    substrate. Without intervention, the overlap between the two ensembles is at chance level
+    substrate. Without intervention, the overlap between the two ensembles is at chance
+    level
 
-    when conditions are separated by a long interval, and no functional linkage exists between
+    when conditions are separated by a long interval, and no functional linkage exists
+    between
 
     the two representations.
 
     '
-  obstacle: 'The substrate''s excitability returns to baseline after each activation event, so a second
+  obstacle: 'The substrate''s excitability returns to baseline after each activation
+    event, so a second
 
-    condition encoded after the transient window has closed cannot preferentially reuse units
+    condition encoded after the transient window has closed cannot preferentially
+    reuse units
 
-    from the first ensemble. In systems with chronically reduced excitability (e.g., aged),
+    from the first ensemble. In systems with chronically reduced excitability (e.g.,
+    aged),
 
-    even temporally proximal conditions fail to share units, blocking any natural linkage.
+    even temporally proximal conditions fail to share units, blocking any natural
+    linkage.
 
     '
-  transformation: '(1) Measure ensemble overlap as a function of inter-condition interval using longitudinal
+  transformation: '(1) Measure ensemble overlap as a function of inter-condition interval
+    using longitudinal
 
-    single-unit imaging. (2) Demonstrate that overlap is high at short intervals and at chance
+    single-unit imaging. (2) Demonstrate that overlap is high at short intervals and
+    at chance
 
-    at long intervals. (3) Show functional linkage (transfer, enhancement) only at short
+    at long intervals. (3) Show functional linkage (transfer, enhancement) only at
+    short
 
-    intervals. (4) Apply targeted excitability elevation (e.g., DREADD + ligand) to restore
+    intervals. (4) Apply targeted excitability elevation (e.g., DREADD + ligand) to
+    restore
 
     overlap and linkage in a system where natural excitability is insufficient, confirming
 
     excitability as the causal gate rather than a correlate.
 
     '
-  invariant_exploited: 'The transient excitability window creates a time-limited bias in unit recruitment
-    probability:
+  invariant_exploited: 'The transient excitability window creates a time-limited bias
+    in unit recruitment probability:
 
     units activated in a prior event have a temporarily elevated probability of reactivation,
 
-    producing a non-random overlap that decays as the excitability transient decays. The
+    producing a non-random overlap that decays as the excitability transient decays.
+    The
 
     algebraic identity overlap(short) / overlap(long) > 1 quantifies the excess recruitment.
 
     '
-  cost_paid: 'Head-mounted microscopy imposes a mass and tether constraint on the subject, limiting
+  cost_paid: 'Head-mounted microscopy imposes a mass and tether constraint on the
+    subject, limiting
 
-    behavioral repertoire. Calcium imaging is an indirect proxy for spiking activity, introducing
+    behavioral repertoire. Calcium imaging is an indirect proxy for spiking activity,
+    introducing
 
-    temporal smoothing and potential false negatives. The excitability manipulation (DREADD)
+    temporal smoothing and potential false negatives. The excitability manipulation
+    (DREADD)
 
-    is non-specific across the injected region and cannot resolve cell-type-specific contributions.
+    is non-specific across the injected region and cannot resolve cell-type-specific
+    contributions.
 
-    The temporal window is finite (~hours), so the operator cannot link arbitrarily distant events.
+    The temporal window is finite (~hours), so the operator cannot link arbitrarily
+    distant events.
 
     '
   preconditions:
   - Units are sparse and identifiable individually (not a dense continuum)
   - A shared substrate exists where two distinct conditions can both be encoded
-  - Excitability is modifiable by an external intervention (pharmacogenetic, optogenetic, or pharmacological)
+  - Excitability is modifiable by an external intervention (pharmacogenetic, optogenetic,
+    or pharmacological)
   - The inter-condition interval is tunable and can be set to probe the decay of overlap
   - A functional readout exists that distinguishes linked from unlinked representations
   failure_modes:
-  - If excitability is permanently elevated, the temporal gating is lost and overlap becomes constitutive
-    rather than interval-dependent
-  - If the two conditions activate entirely disjoint anatomical subpopulations (e.g., different subregions),
-    no overlap can occur regardless of excitability
-  - If the excitability transient is too brief relative to the minimum encoding time, even proximal conditions
-    fail to share units
-  - If the functional assay cannot dissociate linked from unlinked memories (e.g., both conditions produce
-    identical behavioral output), the causal link is undetectable
+  - If excitability is permanently elevated, the temporal gating is lost and overlap
+    becomes constitutive rather than interval-dependent
+  - If the two conditions activate entirely disjoint anatomical subpopulations (e.g.,
+    different subregions), no overlap can occur regardless of excitability
+  - If the excitability transient is too brief relative to the minimum encoding time,
+    even proximal conditions fail to share units
+  - If the functional assay cannot dissociate linked from unlinked memories (e.g.,
+    both conditions produce identical behavioral output), the causal link is undetectable
 sources:
 - id: PMC-5063500
-  title: A shared neural ensemble links distinct contextual memories encoded close in time
+  title: A shared neural ensemble links distinct contextual memories encoded close
+    in time
   url: https://doi.org/10.1038/nature17955
 solves:
 - P-a-shared-neural-ensemble-links-distinct-contextual-memor
-uses:
-- targeted-molecular-or-genetic-perturbation
+uses: []
 breaks_obstacle:
 - longitudinal-single-unit-tracking-across-discrete-conditions
 - correlational-overlap-to-causal-linking

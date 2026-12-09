@@ -12,141 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: b91fe3b1c2f702f7ae704b2ee5297b0f418b6676cd6cd83b7ac452e0e42eb1ac
-one_sentence_insight: The brain segments continuous narrative into a nested hierarchy of discrete events
-  across cortical regions, and event boundaries trigger hippocampal encoding that predicts later memory
-  reinstatement.
-the_trick: A modified Hidden Markov Model is fitted directly to fMRI time-series, treating each event
-  as a hidden state with a stable multi-voxel activity pattern, so the model discovers the optimal number
-  of events, their mean patterns, and transition timings purely from brain data without any external annotations.
-  An annealed fitting procedure scales the model to long paradigms (50-minute movies) and large numbers
-  of latent states, and cross-modal fitting constrains the same sequence of patterns while allowing transition
-  timings to vary freely.
-counterfactual: Without the data-driven HMM, researchers would remain stuck using hand-labeled boundaries
-  from human raters, which impose a single segmentation and cannot reveal region-specific timescales or
-  detect anticipatory reinstatement driven by internal cognitive dynamics rather than external stimulus
-  features.
+one_sentence_insight: The brain segments continuous narrative into a nested hierarchy
+  of discrete events across cortical regions, and event boundaries trigger hippocampal
+  encoding that predicts later memory reinstatement.
+the_trick: A modified Hidden Markov Model is fitted directly to fMRI time-series,
+  treating each event as a hidden state with a stable multi-voxel activity pattern,
+  so the model discovers the optimal number of events, their mean patterns, and transition
+  timings purely from brain data without any external annotations. An annealed fitting
+  procedure scales the model to long paradigms (50-minute movies) and large numbers
+  of latent states, and cross-modal fitting constrains the same sequence of patterns
+  while allowing transition timings to vary freely.
+counterfactual: Without the data-driven HMM, researchers would remain stuck using
+  hand-labeled boundaries from human raters, which impose a single segmentation and
+  cannot reveal region-specific timescales or detect anticipatory reinstatement driven
+  by internal cognitive dynamics rather than external stimulus features.
 enabling_conditions:
-- fMRI time-series with sufficient spatial coverage across the cortical hierarchy to resolve region-specific
-  event timescales
-- Annealed fitting procedure that scales HMM estimation to long continuous paradigms (50+ minutes) with
-  many latent states
-- Synthetic and narrative validation data with known ground-truth boundaries to verify boundary count
-  and location recovery
-- Cross-modal dataset design (movie viewing vs. audio narration) enabling shared-pattern, variable-timing
-  model fitting
+- fMRI time-series with sufficient spatial coverage across the cortical hierarchy
+  to resolve region-specific event timescales
+- Annealed fitting procedure that scales HMM estimation to long continuous paradigms
+  (50+ minutes) with many latent states
+- Synthetic and narrative validation data with known ground-truth boundaries to verify
+  boundary count and location recovery
+- Cross-modal dataset design (movie viewing vs. audio narration) enabling shared-pattern,
+  variable-timing model fitting
 problem_structure:
-  objects: Continuous fMRI time-series from multiple cortical regions during naturalistic narrative perception,
-    modeled as sequences of discrete hidden states each associated with a stable multi-voxel activity
-    pattern.
-  unknown: The optimal number of discrete events, the mean multi-voxel activity pattern for each event,
-    and the transition timings between events — all discoverable without external annotations.
-  constraints: Each event must have a static multi-voxel pattern throughout its duration; the same sequence
-    of patterns must generalize across modalities (e.g., viewing vs. listening) while transition timings
-    are allowed to vary; boundaries in higher-level regions must be a superset of those in lower-level
-    regions (nested hierarchy).
-  objective: Maximize likelihood of observed fMRI data under a piecewise-stationary hidden-state model,
-    recovering event boundaries that are consistent across regions, modalities, and memory tasks.
-  regime: Long continuous narratives (50+ minutes) with hundreds of candidate event boundaries, requiring
-    scalable inference over large numbers of latent states in high-dimensional fMRI voxel space.
-  invariants: The nested hierarchy property — finer event boundaries in sensory regions are contained
-    within coarser boundaries in high-order regions — and the coupling between cortical event boundaries
-    and hippocampal encoding peaks at event end rather than event start.
+  objects: Continuous fMRI time-series from multiple cortical regions during naturalistic
+    narrative perception, modeled as sequences of discrete hidden states each associated
+    with a stable multi-voxel activity pattern.
+  unknown: The optimal number of discrete events, the mean multi-voxel activity pattern
+    for each event, and the transition timings between events — all discoverable without
+    external annotations.
+  constraints: Each event must have a static multi-voxel pattern throughout its duration;
+    the same sequence of patterns must generalize across modalities (e.g., viewing
+    vs. listening) while transition timings are allowed to vary; boundaries in higher-level
+    regions must be a superset of those in lower-level regions (nested hierarchy).
+  objective: Maximize likelihood of observed fMRI data under a piecewise-stationary
+    hidden-state model, recovering event boundaries that are consistent across regions,
+    modalities, and memory tasks.
+  regime: Long continuous narratives (50+ minutes) with hundreds of candidate event
+    boundaries, requiring scalable inference over large numbers of latent states in
+    high-dimensional fMRI voxel space.
+  invariants: The nested hierarchy property — finer event boundaries in sensory regions
+    are contained within coarser boundaries in high-order regions — and the coupling
+    between cortical event boundaries and hippocampal encoding peaks at event end
+    rather than event start.
 failed_attempts:
 - approach: Human-rater event boundary annotation
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Hand-labeled boundaries from human raters impose a single set of annotations across all
-    brain regions, making it impossible to discover whether different regions segment at different timescales
-    or to detect anticipatory reinstatement driven by internal cognitive dynamics rather than external
-    stimulus features.
+  why_it_failed: Hand-labeled boundaries from human raters impose a single set of
+    annotations across all brain regions, making it impossible to discover whether
+    different regions segment at different timescales or to detect anticipatory reinstatement
+    driven by internal cognitive dynamics rather than external stimulus features.
   span: s:029
-- approach: Existing HMM-based temporal latent variable models (e.g., applied to mathematical problem
-    solving)
+- approach: Existing HMM-based temporal latent variable models (e.g., applied to mathematical
+    problem solving)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Prior HMM approaches were limited to short paradigms under 30 seconds with only a few
-    latent states, making them unable to scale to long continuous narratives (50-minute movies) requiring
-    discovery of many event boundaries.
+  why_it_failed: Prior HMM approaches were limited to short paradigms under 30 seconds
+    with only a few latent states, making them unable to scale to long continuous
+    narratives (50-minute movies) requiring discovery of many event boundaries.
   span: s:036
 - approach: Dynamic time warping for time-series alignment
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Dynamic time warping can align two time-series but does not explicitly model event boundaries,
-    making it unable to identify where discrete events start and stop within a continuous narrative.
+  why_it_failed: Dynamic time warping can align two time-series but does not explicitly
+    model event boundaries, making it unable to identify where discrete events start
+    and stop within a continuous narrative.
   span: s:037
 operator_interface:
   requires:
-  - A continuous multivariate time-series observable with approximately stationary mean patterns within
-    each latent segment
-  - A latent-state count large enough to span the longest expected segment duration at the target temporal
-    resolution
-  - An annealed or multi-start fitting procedure to avoid local optima when the number of latent states
-    is large
+  - A continuous multivariate time-series observable with approximately stationary
+    mean patterns within each latent segment
+  - A latent-state count large enough to span the longest expected segment duration
+    at the target temporal resolution
+  - An annealed or multi-start fitting procedure to avoid local optima when the number
+    of latent states is large
   produces:
-  - A discrete partition of the time-series into segments with estimated boundaries, mean patterns per
-    segment, and a nested hierarchy of segment counts across channels
-  - Cross-modal alignment of segment sequences by constraining mean patterns while freeing transition
-    timings
+  - A discrete partition of the time-series into segments with estimated boundaries,
+    mean patterns per segment, and a nested hierarchy of segment counts across channels
+  - Cross-modal alignment of segment sequences by constraining mean patterns while
+    freeing transition timings
   conflicts_with:
-  - Regimes where within-segment dynamics are non-stationary and carry signal (static-pattern assumption
-    violated)
+  - Regimes where within-segment dynamics are non-stationary and carry signal (static-pattern
+    assumption violated)
   - Segments shorter than the sampling resolution or observation noise floor
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'A continuous multivariate time-series is segmented into a nested hierarchy of discrete
-    intervals by fitting a latent-state sequence model whose number of states, mean patterns, and transition
-    timings are all estimated from the data, with each channel or region admitting its own optimal granularity.
+  abstract_form: 'A continuous multivariate time-series is segmented into a nested
+    hierarchy of discrete intervals by fitting a latent-state sequence model whose
+    number of states, mean patterns, and transition timings are all estimated from
+    the data, with each channel or region admitting its own optimal granularity.
 
     '
-  before_state: 'A continuous, unsegmented multivariate time-series with no known breakpoints, no externally
-    supplied labels for segment boundaries, and no prior knowledge of how many segments exist or at what
-    timescale each channel resolves them.
+  before_state: 'A continuous, unsegmented multivariate time-series with no known
+    breakpoints, no externally supplied labels for segment boundaries, and no prior
+    knowledge of how many segments exist or at what timescale each channel resolves
+    them.
 
     '
-  obstacle: 'Imposing a single externally annotated set of breakpoints prevents discovery of region-specific
-    or channel-specific segmentation timescales; existing temporal latent-variable methods are restricted
-    to short horizons and few states, making them inapplicable to long continuous streams.
+  obstacle: 'Imposing a single externally annotated set of breakpoints prevents discovery
+    of region-specific or channel-specific segmentation timescales; existing temporal
+    latent-variable methods are restricted to short horizons and few states, making
+    them inapplicable to long continuous streams.
 
     '
-  transformation: 'Fit a Hidden Markov Model with an annealed optimization schedule directly to the multivariate
-    time-series, treating each latent state as a discrete event with a stable multi-voxel (or multi-channel)
-    mean pattern; the model jointly estimates the optimal number of events, their mean activity patterns,
-    and transition timings without external annotations. For cross-modal alignment, constrain the sequence
-    of mean patterns to be identical across datasets while allowing transition timings to vary freely.
+  transformation: 'Fit a Hidden Markov Model with an annealed optimization schedule
+    directly to the multivariate time-series, treating each latent state as a discrete
+    event with a stable multi-voxel (or multi-channel) mean pattern; the model jointly
+    estimates the optimal number of events, their mean activity patterns, and transition
+    timings without external annotations. For cross-modal alignment, constrain the
+    sequence of mean patterns to be identical across datasets while allowing transition
+    timings to vary freely.
 
     '
-  invariant_exploited: 'Nested temporal containment: boundaries discovered at a coarser timescale in one
-    channel are also present at finer timescales in other channels, so the hierarchy of segmentations
-    is self-consistent across scales rather than imposed externally.
+  invariant_exploited: 'Nested temporal containment: boundaries discovered at a coarser
+    timescale in one channel are also present at finer timescales in other channels,
+    so the hierarchy of segmentations is self-consistent across scales rather than
+    imposed externally.
 
     '
-  cost_paid: 'The static-pattern-within-segment assumption discards all within-segment temporal dynamics;
-    annealed fitting is computationally expensive and scales poorly with very large state counts; the
-    model cannot distinguish genuine sub-event dynamics from noise within a single segment.
+  cost_paid: 'The static-pattern-within-segment assumption discards all within-segment
+    temporal dynamics; annealed fitting is computationally expensive and scales poorly
+    with very large state counts; the model cannot distinguish genuine sub-event dynamics
+    from noise within a single segment.
 
     '
   preconditions:
-  - The observable must exhibit approximately stationary mean patterns within each latent segment (piecewise-stationarity
-    assumption)
-  - The number of latent states must be large enough to accommodate the longest expected segment at the
-    sampling resolution
-  - The signal-to-noise ratio must be sufficient to distinguish distinct mean patterns across adjacent
-    segments
+  - The observable must exhibit approximately stationary mean patterns within each
+    latent segment (piecewise-stationarity assumption)
+  - The number of latent states must be large enough to accommodate the longest expected
+    segment at the sampling resolution
+  - The signal-to-noise ratio must be sufficient to distinguish distinct mean patterns
+    across adjacent segments
   failure_modes:
-  - When within-segment dynamics are non-stationary and informative, the static-pattern assumption produces
-    a lossy approximation that misses critical temporal structure
-  - When segments are shorter than the sampling interval or below the noise floor, boundaries are undetectable
-    and the model merges adjacent events
-  - When the true generative process does not have a piecewise-constant mean structure, the HMM imposes
-    spurious boundaries at points of gradual change
+  - When within-segment dynamics are non-stationary and informative, the static-pattern
+    assumption produces a lossy approximation that misses critical temporal structure
+  - When segments are shorter than the sampling interval or below the noise floor,
+    boundaries are undetectable and the model merges adjacent events
+  - When the true generative process does not have a piecewise-constant mean structure,
+    the HMM imposes spurious boundaries at points of gradual change
 sources:
 - id: PMC-5558154
   title: Discovering Event Structure in Continuous Narrative Perception and Memory
   url: https://doi.org/10.1016/j.neuron.2017.06.041
 solves:
 - P-discovering-event-structure-in-continuous-narrative-perc
-uses:
-- divide_and_conquer_or_multiscale
+uses: []
 breaks_obstacle:
 - annotation_dependent_segmentation
 - fixed_granularity_temporal_discretization

@@ -12,144 +12,165 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3578a9b49798535875c7e307b46e90a6498e7ad255f126f242ae997269410baf
-one_sentence_insight: The right inferior frontal gyrus responds to detecting behaviourally important cues,
-  not to inhibiting motor responses as decades of research had claimed.
-the_trick: The authors held the entire visual stimulus stream identical across three blocks while varying
-  only the instructed response to a critical up-arrow cue—count silently, press a button, or withhold
-  a press—so any RIFG activation common to all three blocks must reflect cue detection rather than inhibition.
-  This cleanly dissociated two processes that every prior paradigm had conflated into a single inseparable
+one_sentence_insight: The right inferior frontal gyrus responds to detecting behaviourally
+  important cues, not to inhibiting motor responses as decades of research had claimed.
+the_trick: The authors held the entire visual stimulus stream identical across three
+  blocks while varying only the instructed response to a critical up-arrow cue—count
+  silently, press a button, or withhold a press—so any RIFG activation common to all
+  three blocks must reflect cue detection rather than inhibition. This cleanly dissociated
+  two processes that every prior paradigm had conflated into a single inseparable
   event.
-counterfactual: Without the three-block design that varies only the response requirement while keeping
-  stimuli constant, RIFG activation during a stop-signal task remains equally consistent with a cue-detection
-  account and an inhibition account, making the two hypotheses empirically indistinguishable. The field
-  would still lack any design capable of adjudicating between them.
+counterfactual: Without the three-block design that varies only the response requirement
+  while keeping stimuli constant, RIFG activation during a stop-signal task remains
+  equally consistent with a cue-detection account and an inhibition account, making
+  the two hypotheses empirically indistinguishable. The field would still lack any
+  design capable of adjudicating between them.
 enabling_conditions:
-- Identical visual stimulus sequence (arrows and up-arrow timing) replicated across all three blocks to
-  isolate the cognitive demand of the instructed response
-- Block order fixed with INHIBIT last to prevent participants from pre-associating up arrows with inhibition
-  during earlier blocks
-- Regions of interest defined orthogonally from an independent dataset of 81 participants to avoid circular
-  selection bias
-- A deliberate difficulty gradient (COUNT < RESPOND < INHIBIT in error rate) that would have produced
-  graded RIFG activation if inhibition-specific
+- Identical visual stimulus sequence (arrows and up-arrow timing) replicated across
+  all three blocks to isolate the cognitive demand of the instructed response
+- Block order fixed with INHIBIT last to prevent participants from pre-associating
+  up arrows with inhibition during earlier blocks
+- Regions of interest defined orthogonally from an independent dataset of 81 participants
+  to avoid circular selection bias
+- A deliberate difficulty gradient (COUNT < RESPOND < INHIBIT in error rate) that
+  would have produced graded RIFG activation if inhibition-specific
 problem_structure:
-  objects: Three experimental blocks sharing an identical visual stimulus stream but differing in the
-    motor response instructed upon a critical up-arrow cue (count, respond, or inhibit). BOLD fMRI signals
-    from predefined ROIs including the RIFG, bilateral IFG, preSMA, and IPC.
-  unknown: Whether RIFG activation is specific to motor inhibition or generalises to any behaviourally
-    salient cue detection, independent of the response requirement.
-  constraints: The stop cue and the motor-cancellation instruction are inherently coupled in all prior
-    paradigms, making cue detection and inhibition non-separable within a single task design. Block order
-    cannot be freely counterbalanced without risking pre-association of the up-arrow with inhibition.
-  objective: Determine whether RIFG BOLD activation scales with inhibitory demand (inhibition-specific)
-    or is invariant across response conditions (cue-detection-general).
-  regime: Small-sample (n = 14) block-design fMRI regime with fixed stop-signal delays, moderate spatial
-    resolution, and ROI-level analysis rather than whole-brain inference.
-  invariants: The low-level sensory input, temporal structure, and number of up-arrow events are held
-    constant across all three blocks; only the instructed cognitive-motor response to the up arrow varies.
+  objects: Three experimental blocks sharing an identical visual stimulus stream but
+    differing in the motor response instructed upon a critical up-arrow cue (count,
+    respond, or inhibit). BOLD fMRI signals from predefined ROIs including the RIFG,
+    bilateral IFG, preSMA, and IPC.
+  unknown: Whether RIFG activation is specific to motor inhibition or generalises
+    to any behaviourally salient cue detection, independent of the response requirement.
+  constraints: The stop cue and the motor-cancellation instruction are inherently
+    coupled in all prior paradigms, making cue detection and inhibition non-separable
+    within a single task design. Block order cannot be freely counterbalanced without
+    risking pre-association of the up-arrow with inhibition.
+  objective: Determine whether RIFG BOLD activation scales with inhibitory demand
+    (inhibition-specific) or is invariant across response conditions (cue-detection-general).
+  regime: Small-sample (n = 14) block-design fMRI regime with fixed stop-signal delays,
+    moderate spatial resolution, and ROI-level analysis rather than whole-brain inference.
+  invariants: The low-level sensory input, temporal structure, and number of up-arrow
+    events are held constant across all three blocks; only the instructed cognitive-motor
+    response to the up arrow varies.
 failed_attempts:
-- approach: Standard Stop Signal Task (SST) and go/no-go (GNG) paradigms used to localise an inhibitory-specific
-    RIFG signal by comparing successful stop trials against go-trial baselines.
+- approach: Standard Stop Signal Task (SST) and go/no-go (GNG) paradigms used to localise
+    an inhibitory-specific RIFG signal by comparing successful stop trials against
+    go-trial baselines.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Every SST and GNG paradigm inherently couples cue detection with response cancellation—the
-    stop cue is always followed by an instruction to withhold a motor act—so any RIFG activation observed
-    is equally consistent with a cue-detection account and an inhibition account, making the two hypotheses
-    empirically indistinguishable within a single task design.
+  why_it_failed: Every SST and GNG paradigm inherently couples cue detection with
+    response cancellation—the stop cue is always followed by an instruction to withhold
+    a motor act—so any RIFG activation observed is equally consistent with a cue-detection
+    account and an inhibition account, making the two hypotheses empirically indistinguishable
+    within a single task design.
   span: s:004
-- approach: Prior fMRI studies noting RIFG recruitment across sustained-attention tasks with no inhibitory
-    component, treated as incidental observations rather than tested within a controlled manipulation.
+- approach: Prior fMRI studies noting RIFG recruitment across sustained-attention
+    tasks with no inhibitory component, treated as incidental observations rather
+    than tested within a controlled manipulation.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These incidental observations had not been tested within a controlled manipulation that
-    held stimulus events constant while varying the response requirement, so they could not rule out the
-    competing inhibition hypothesis within the same experimental framework.
+  why_it_failed: These incidental observations had not been tested within a controlled
+    manipulation that held stimulus events constant while varying the response requirement,
+    so they could not rule out the competing inhibition hypothesis within the same
+    experimental framework.
   span: s:004
-- approach: Hypothesis that sub-populations of RIFG neurons might code for cue detection and inhibition
-    separately, producing a disproportionately larger BOLD response in the INHIBIT block.
+- approach: Hypothesis that sub-populations of RIFG neurons might code for cue detection
+    and inhibition separately, producing a disproportionately larger BOLD response
+    in the INHIBIT block.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: A sub-population model would predict a disproportionately larger BOLD response in the
-    INHIBIT block relative to COUNT and RESPOND, but no significant difference appeared between RESPOND
-    and INHIBIT despite INHIBIT being behaviourally far more difficult (13.93 errors vs. 0.86), and whole-brain
-    voxel-wise analysis found no significant voxels for block type within the RIFG even at an uncorrected
+  why_it_failed: A sub-population model would predict a disproportionately larger
+    BOLD response in the INHIBIT block relative to COUNT and RESPOND, but no significant
+    difference appeared between RESPOND and INHIBIT despite INHIBIT being behaviourally
+    far more difficult (13.93 errors vs. 0.86), and whole-brain voxel-wise analysis
+    found no significant voxels for block type within the RIFG even at an uncorrected
     threshold.
   span: s:026
 operator_interface:
   requires:
-  - A stimulus stream whose low-level sensory features and temporal structure can be held constant across
-    conditions
-  - At least two conditions that vary only in the instructed response mapping while sharing identical
-    perceptual input
-  - An independent dataset or orthogonal criterion for defining regions of interest (avoiding circular
-    selection)
+  - A stimulus stream whose low-level sensory features and temporal structure can
+    be held constant across conditions
+  - At least two conditions that vary only in the instructed response mapping while
+    sharing identical perceptual input
+  - An independent dataset or orthogonal criterion for defining regions of interest
+    (avoiding circular selection)
   produces:
-  - A dissociation between stimulus-driven activation and response-specific activation, isolating which
-    brain regions (or system components) respond to cue detection versus response execution/inhibition
-  - A null result or differential result that adjudicates between competing functional hypotheses about
-    a shared component
+  - A dissociation between stimulus-driven activation and response-specific activation,
+    isolating which brain regions (or system components) respond to cue detection
+    versus response execution/inhibition
+  - A null result or differential result that adjudicates between competing functional
+    hypotheses about a shared component
   conflicts_with:
-  - Designs where stimulus features co-vary with response condition (re-introducing confound)
-  - Situations where the component under test operates below the spatial or temporal resolution of the
-    measurement
+  - Designs where stimulus features co-vary with response condition (re-introducing
+    confound)
+  - Situations where the component under test operates below the spatial or temporal
+    resolution of the measurement
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: constant_stimulus_contrast_dissociation
-  abstract_form: 'Hold all input features constant across multiple conditions while varying only the instructed
-    transformation applied to the input, then compare system output across conditions to isolate which
-    components respond to input detection versus which respond to the specific transformation demanded.
+  abstract_form: 'Hold all input features constant across multiple conditions while
+    varying only the instructed transformation applied to the input, then compare
+    system output across conditions to isolate which components respond to input detection
+    versus which respond to the specific transformation demanded.
 
     '
-  before_state: 'A single experimental condition in which stimulus detection and a downstream cognitive
-    operation are temporally and structurally coupled, making it impossible to attribute observed system
-    activation to either process independently.
+  before_state: 'A single experimental condition in which stimulus detection and a
+    downstream cognitive operation are temporally and structurally coupled, making
+    it impossible to attribute observed system activation to either process independently.
 
     '
-  obstacle: 'Two hypothesised processes (input detection vs. transformation-specific processing) are perfectly
-    collinear within the existing design: every trial that requires the transformation also presents the
-    critical stimulus, so any activation is equally consistent with either hypothesis.
+  obstacle: 'Two hypothesised processes (input detection vs. transformation-specific
+    processing) are perfectly collinear within the existing design: every trial that
+    requires the transformation also presents the critical stimulus, so any activation
+    is equally consistent with either hypothesis.
 
     '
-  transformation: 'Construct N conditions sharing an identical stimulus stream but differing only in the
-    instructed response mapping (e.g., count silently, execute a mapped response, withhold response).
-    Compare activation across conditions: components active equally in all conditions reflect stimulus
-    detection; components active only in specific conditions reflect transformation-specific processing.
+  transformation: 'Construct N conditions sharing an identical stimulus stream but
+    differing only in the instructed response mapping (e.g., count silently, execute
+    a mapped response, withhold response). Compare activation across conditions: components
+    active equally in all conditions reflect stimulus detection; components active
+    only in specific conditions reflect transformation-specific processing.
 
     '
-  invariant_exploited: 'The stimulus stream is held invariant across conditions, so any variance in activation
-    that tracks condition identity (rather than stimulus identity) must reflect the instructed transformation,
-    not low-level perception. The design exploits the logical independence of stimulus features from response-mapping
+  invariant_exploited: 'The stimulus stream is held invariant across conditions, so
+    any variance in activation that tracks condition identity (rather than stimulus
+    identity) must reflect the instructed transformation, not low-level perception.
+    The design exploits the logical independence of stimulus features from response-mapping
     rules.
 
     '
-  cost_paid: 'Requires multiple experimental blocks (increasing scan time and participant burden); fixed
-    block order prevents counterbalancing of order effects; inability to use adaptive difficulty tracking
-    (e.g., dynamic stop-signal delay) across conditions; reduced statistical power from small N needed
-    to maintain within-subject design sensitivity.
+  cost_paid: 'Requires multiple experimental blocks (increasing scan time and participant
+    burden); fixed block order prevents counterbalancing of order effects; inability
+    to use adaptive difficulty tracking (e.g., dynamic stop-signal delay) across conditions;
+    reduced statistical power from small N needed to maintain within-subject design
+    sensitivity.
 
     '
   preconditions:
   - The stimulus stream must be physically and temporally identical across all conditions
   - The response mapping must be the sole factor varying between conditions
-  - The measurement resolution must be sufficient to detect activation in the component under test
-  - An independent ROI definition (or equivalent orthogonal criterion) must be available to avoid circular
-    analysis
+  - The measurement resolution must be sufficient to detect activation in the component
+    under test
+  - An independent ROI definition (or equivalent orthogonal criterion) must be available
+    to avoid circular analysis
   failure_modes:
-  - If a sub-population of neurons within the measured region codes for the transformation at a finer
-    spatial scale than the measurement resolution, the null result is a false negative (spatial averaging
-    masks sub-regional specificity)
-  - If participants form cross-condition associations (e.g., learning that a stimulus predicts inhibition
-    from a prior block), the manipulation check fails and conditions are no longer psychologically independent
-  - If the transformation-specific condition is substantially harder, general task difficulty or arousal
-    differences may confound the comparison even with identical stimuli
+  - If a sub-population of neurons within the measured region codes for the transformation
+    at a finer spatial scale than the measurement resolution, the null result is a
+    false negative (spatial averaging masks sub-regional specificity)
+  - If participants form cross-condition associations (e.g., learning that a stimulus
+    predicts inhibition from a prior block), the manipulation check fails and conditions
+    are no longer psychologically independent
+  - If the transformation-specific condition is substantially harder, general task
+    difficulty or arousal differences may confound the comparison even with identical
+    stimuli
 sources:
 - id: PMC-2845804
-  title: 'The role of the right inferior frontal gyrus: inhibition and attentional control'
+  title: 'The role of the right inferior frontal gyrus: inhibition and attentional
+    control'
   url: https://doi.org/10.1016/j.neuroimage.2009.12.109
 solves:
 - P-the-role-of-the-right-inferior-frontal-gyrus-inhibition-
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - confounded_process_dissociation_via_constant_stimulus_contrast
 depends_on: []

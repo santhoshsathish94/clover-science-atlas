@@ -12,145 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 4e4f57951b0bd6389119d4c6ff9c5f545e1cce9cc4b04140a676f2b25c3e6f4e
-one_sentence_insight: Oxytocin enables maternal pup retrieval by rapidly disinhibiting left auditory cortex,
-  then rebalancing excitation and inhibition over hours to produce reliable spiking to pup calls.
-the_trick: 'The authors discovered that oxytocin acts on two timescales simultaneously: within seconds
-  it reduces inhibitory postsynaptic currents (disinhibition), and over 45–60 minutes it potentiates both
-  excitatory and inhibitory currents so their temporal profiles match. This dual-timescale rebalancing
-  converts unreliable virgin-state cortical responses into precise, temporally aligned E-I responses that
-  support reliable spiking to pup distress calls.'
-counterfactual: Without the delayed inhibitory rebalancing, pup calls would continue to evoke temporally
-  mismatched excitation and inhibition, producing unreliable spiking and failed pup retrieval even if
-  the initial rapid disinhibition occurred.
+one_sentence_insight: Oxytocin enables maternal pup retrieval by rapidly disinhibiting
+  left auditory cortex, then rebalancing excitation and inhibition over hours to produce
+  reliable spiking to pup calls.
+the_trick: 'The authors discovered that oxytocin acts on two timescales simultaneously:
+  within seconds it reduces inhibitory postsynaptic currents (disinhibition), and
+  over 45–60 minutes it potentiates both excitatory and inhibitory currents so their
+  temporal profiles match. This dual-timescale rebalancing converts unreliable virgin-state
+  cortical responses into precise, temporally aligned E-I responses that support reliable
+  spiking to pup distress calls.'
+counterfactual: Without the delayed inhibitory rebalancing, pup calls would continue
+  to evoke temporally mismatched excitation and inhibition, producing unreliable spiking
+  and failed pup retrieval even if the initial rapid disinhibition occurred.
 enabling_conditions:
-- Generation of a specific oxytocin receptor antibody (OXTR-2) enabling cell-type-resolved mapping of
-  receptor expression
-- In vivo voltage-clamp recordings capable of simultaneously measuring call-evoked EPSCs and IPSCs in
-  the same neurons
-- Optogenetic stimulation of paraventricular nucleus oxytocin neurons paired with pup call playback to
-  establish causal sufficiency
-- Discovery of lateralized oxytocin receptor expression (left > right auditory cortex) narrowing the search
-  space to a specific circuit
+- Generation of a specific oxytocin receptor antibody (OXTR-2) enabling cell-type-resolved
+  mapping of receptor expression
+- In vivo voltage-clamp recordings capable of simultaneously measuring call-evoked
+  EPSCs and IPSCs in the same neurons
+- Optogenetic stimulation of paraventricular nucleus oxytocin neurons paired with
+  pup call playback to establish causal sufficiency
+- Discovery of lateralized oxytocin receptor expression (left > right auditory cortex)
+  narrowing the search space to a specific circuit
 problem_structure:
-  objects: Cortical neurons in left and right primary auditory cortex (AI), their excitatory and inhibitory
-    synaptic inputs, oxytocin receptor-expressing interneurons (PV+ and SOM+ subtypes), and pup ultrasonic
-    distress calls as natural social stimuli.
-  unknown: The synaptic mechanism by which oxytocin transforms virgin auditory cortex into a maternal-state
-    circuit—specifically, how the temporal relationship between call-evoked EPSCs and IPSCs changes to
-    enable reliable spiking and pup retrieval behavior.
-  constraints: Oxytocin receptor expression is lateralized (left > right auditory cortex). Receptors are
-    required only during initial learning, not maintenance. Recordings are performed under isoflurane
-    anesthesia. The system involves only female mice and left-hemisphere auditory circuits.
-  objective: Identify the circuit-level synaptic modification that converts unreliable virgin-state responses
-    to pup calls into robust, temporally precise maternal-state responses, and demonstrate that oxytocin
-    pairing with pup calls is sufficient to induce this transformation.
-  regime: In vivo mammalian auditory cortex under anesthesia; single-neuron resolution of synaptic currents
-    evoked by natural ultrasonic vocalizations; timescales ranging from seconds (rapid disinhibition)
-    to hours (consolidation of balanced E-I).
-  invariants: Left auditory cortex is necessary for pup retrieval regardless of oxytocin state. The identity
-    of best-frequency tuning for pup calls is preserved across maternal and virgin states. Oxytocin receptor
-    expression remains lateralized in both mothers and virgins.
+  objects: Cortical neurons in left and right primary auditory cortex (AI), their
+    excitatory and inhibitory synaptic inputs, oxytocin receptor-expressing interneurons
+    (PV+ and SOM+ subtypes), and pup ultrasonic distress calls as natural social stimuli.
+  unknown: The synaptic mechanism by which oxytocin transforms virgin auditory cortex
+    into a maternal-state circuit—specifically, how the temporal relationship between
+    call-evoked EPSCs and IPSCs changes to enable reliable spiking and pup retrieval
+    behavior.
+  constraints: Oxytocin receptor expression is lateralized (left > right auditory
+    cortex). Receptors are required only during initial learning, not maintenance.
+    Recordings are performed under isoflurane anesthesia. The system involves only
+    female mice and left-hemisphere auditory circuits.
+  objective: Identify the circuit-level synaptic modification that converts unreliable
+    virgin-state responses to pup calls into robust, temporally precise maternal-state
+    responses, and demonstrate that oxytocin pairing with pup calls is sufficient
+    to induce this transformation.
+  regime: In vivo mammalian auditory cortex under anesthesia; single-neuron resolution
+    of synaptic currents evoked by natural ultrasonic vocalizations; timescales ranging
+    from seconds (rapid disinhibition) to hours (consolidation of balanced E-I).
+  invariants: Left auditory cortex is necessary for pup retrieval regardless of oxytocin
+    state. The identity of best-frequency tuning for pup calls is preserved across
+    maternal and virgin states. Oxytocin receptor expression remains lateralized in
+    both mothers and virgins.
 failed_attempts:
-- approach: Prior work comparing pup call responses in auditory cortex between maternal and pup-naive
-    females without resolving synaptic mechanisms
+- approach: Prior work comparing pup call responses in auditory cortex between maternal
+    and pup-naive females without resolving synaptic mechanisms
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies showed higher signal-to-noise ratios in maternal mice but could not simultaneously
-    measure excitatory and inhibitory synaptic responses to the same natural social stimulus in vivo,
-    making it impossible to determine whether reliable spiking resulted from stronger excitation, weaker
-    inhibition, or precise temporal alignment.
+  why_it_failed: Prior studies showed higher signal-to-noise ratios in maternal mice
+    but could not simultaneously measure excitatory and inhibitory synaptic responses
+    to the same natural social stimulus in vivo, making it impossible to determine
+    whether reliable spiking resulted from stronger excitation, weaker inhibition,
+    or precise temporal alignment.
   span: s:004
-- approach: Attempts to identify circuit modifications enabled by oxytocin based on behavioral observations
-    of virgin females beginning retrieval after co-housing or central oxytocin administration
+- approach: Attempts to identify circuit modifications enabled by oxytocin based on
+    behavioral observations of virgin females beginning retrieval after co-housing
+    or central oxytocin administration
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Behavioral rescue after co-housing or central oxytocin administration demonstrated that
-    some circuit change occurred, but the specific synaptic modifications—whether excitatory potentiation,
-    inhibitory suppression, or temporal rebalancing—could not be identified without direct electrophysiological
-    measurement of both E and I currents.
+  why_it_failed: Behavioral rescue after co-housing or central oxytocin administration
+    demonstrated that some circuit change occurred, but the specific synaptic modifications—whether
+    excitatory potentiation, inhibitory suppression, or temporal rebalancing—could
+    not be identified without direct electrophysiological measurement of both E and
+    I currents.
   span: s:004
-- approach: Attempts to map oxytocin receptor distribution without a specific, validated antibody
+- approach: Attempts to map oxytocin receptor distribution without a specific, validated
+    antibody
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Without a specific antibody to the oxytocin receptor, researchers could not resolve which
-    cell types express the receptor or detect the lateralized expression pattern in auditory cortex, leaving
-    the anatomical substrate of oxytocin's circuit action unmapped.
+  why_it_failed: Without a specific antibody to the oxytocin receptor, researchers
+    could not resolve which cell types express the receptor or detect the lateralized
+    expression pattern in auditory cortex, leaving the anatomical substrate of oxytocin's
+    circuit action unmapped.
   span: s:009
 operator_interface:
   requires:
-  - A neural circuit where a neuromodulator acts on both excitatory and inhibitory synaptic populations
-    with distinct receptor kinetics
-  - Ability to independently measure excitatory and inhibitory synaptic currents evoked by a naturalistic
-    stimulus in vivo
-  - A behavioral readout sensitive to the circuit's output (e.g., a retrieval or approach behavior)
-  - A method to temporally pair a specific stimulus with neuromodulator release (pharmacological or optogenetic)
+  - A neural circuit where a neuromodulator acts on both excitatory and inhibitory
+    synaptic populations with distinct receptor kinetics
+  - Ability to independently measure excitatory and inhibitory synaptic currents evoked
+    by a naturalistic stimulus in vivo
+  - A behavioral readout sensitive to the circuit's output (e.g., a retrieval or approach
+    behavior)
+  - A method to temporally pair a specific stimulus with neuromodulator release (pharmacological
+    or optogenetic)
   produces:
-  - A temporally balanced E-I conductance profile in the target circuit, converting unreliable stimulus
-    responses into precise, stimulus-locked spiking
-  - A transient critical-period window during which receptor activation is required for plasticity induction
-    but not for maintenance of the balanced state
-  - Lateralized or side-specific functional asymmetry in the target circuit if receptor expression is
-    asymmetric
+  - A temporally balanced E-I conductance profile in the target circuit, converting
+    unreliable stimulus responses into precise, stimulus-locked spiking
+  - A transient critical-period window during which receptor activation is required
+    for plasticity induction but not for maintenance of the balanced state
+  - Lateralized or side-specific functional asymmetry in the target circuit if receptor
+    expression is asymmetric
   conflicts_with:
-  - Circuits where E-I balance is already established and neuromodulator receptors are absent or downregulated
-    (post-critical-period)
-  - Stimuli that do not co-activate both excitatory and inhibitory pathways in the target region
-  - Conditions where anesthesia or pharmacological blockade alters the native E-I operating point, invalidating
-    the balance measurement
+  - Circuits where E-I balance is already established and neuromodulator receptors
+    are absent or downregulated (post-critical-period)
+  - Stimuli that do not co-activate both excitatory and inhibitory pathways in the
+    target region
+  - Conditions where anesthesia or pharmacological blockade alters the native E-I
+    operating point, invalidating the balance measurement
 operator_card:
   operator_class: feedback_or_homeostatic_control
-  abstract_form: 'A neuromodulatory signal induces a biphasic homeostatic adjustment—rapid suppression
-    followed by slower potentiation—of inhibitory drive to match the temporal profile of excitatory drive,
-    converting an unbalanced input-output mapping into a temporally precise one.
+  abstract_form: 'A neuromodulatory signal induces a biphasic homeostatic adjustment—rapid
+    suppression followed by slower potentiation—of inhibitory drive to match the temporal
+    profile of excitatory drive, converting an unbalanced input-output mapping into
+    a temporally precise one.
 
     '
-  before_state: 'A neural circuit in which excitatory and inhibitory synaptic responses to a salient stimulus
-    are temporally mismatched (low correlation), producing unreliable, imprecise spiking and no downstream
-    behavioral output.
+  before_state: 'A neural circuit in which excitatory and inhibitory synaptic responses
+    to a salient stimulus are temporally mismatched (low correlation), producing unreliable,
+    imprecise spiking and no downstream behavioral output.
 
     '
-  obstacle: 'The circuit cannot distinguish or respond to a behaviorally critical stimulus because inhibitory
-    conductance arrives with the wrong temporal offset relative to excitatory conductance, canceling or
-    smearing the net driving force and preventing reliable spike generation.
+  obstacle: 'The circuit cannot distinguish or respond to a behaviorally critical
+    stimulus because inhibitory conductance arrives with the wrong temporal offset
+    relative to excitatory conductance, canceling or smearing the net driving force
+    and preventing reliable spike generation.
 
     '
-  transformation: 'Apply a neuromodulator that (1) rapidly reduces inhibitory synaptic current within
-    seconds (disinhibition window), then (2) over tens of minutes potentiates both excitatory and inhibitory
-    currents such that their temporal profiles become co-tuned (high correlation), yielding a narrower,
-    temporally precise net driving-force window that supports reliable stimulus-locked spiking.
+  transformation: 'Apply a neuromodulator that (1) rapidly reduces inhibitory synaptic
+    current within seconds (disinhibition window), then (2) over tens of minutes potentiates
+    both excitatory and inhibitory currents such that their temporal profiles become
+    co-tuned (high correlation), yielding a narrower, temporally precise net driving-force
+    window that supports reliable stimulus-locked spiking.
 
     '
-  invariant_exploited: 'Temporal correlation between excitatory and inhibitory conductance profiles is
-    the invariant that determines spike reliability; the homeostatic adjustment drives this correlation
-    toward a high value, exploiting the principle that matched E-I timing preserves temporal precision
-    of the excitatory window even when net amplitude is reduced by shunting inhibition.
+  invariant_exploited: 'Temporal correlation between excitatory and inhibitory conductance
+    profiles is the invariant that determines spike reliability; the homeostatic adjustment
+    drives this correlation toward a high value, exploiting the principle that matched
+    E-I timing preserves temporal precision of the excitatory window even when net
+    amplitude is reduced by shunting inhibition.
 
     '
-  cost_paid: 'A transient critical-period window (hours) during which receptor activation is required
-    for plasticity induction; after this window, the balanced state is maintained independently of continued
-    receptor signaling, meaning the mechanism cannot be re-engaged or reversed by the same neuromodulator
-    in the mature state. Additionally, the rapid disinhibition phase transiently reduces overall inhibition,
+  cost_paid: 'A transient critical-period window (hours) during which receptor activation
+    is required for plasticity induction; after this window, the balanced state is
+    maintained independently of continued receptor signaling, meaning the mechanism
+    cannot be re-engaged or reversed by the same neuromodulator in the mature state.
+    Additionally, the rapid disinhibition phase transiently reduces overall inhibition,
     creating a brief window of circuit hyperexcitability.
 
     '
   preconditions:
-  - Neuromodulator receptors must be expressed on both excitatory and inhibitory neuronal populations
-    (or on presynaptic terminals controlling both) in the target circuit
-  - The target stimulus must reliably activate both excitatory and inhibitory synaptic pathways in the
-    recorded population
-  - The circuit must be in a plastic, pre-critical-period state where receptor-mediated plasticity can
-    be induced
-  - In vivo recording or equivalent measurement must resolve both excitatory and inhibitory components
-    of the synaptic response to the naturalistic stimulus
+  - Neuromodulator receptors must be expressed on both excitatory and inhibitory neuronal
+    populations (or on presynaptic terminals controlling both) in the target circuit
+  - The target stimulus must reliably activate both excitatory and inhibitory synaptic
+    pathways in the recorded population
+  - The circuit must be in a plastic, pre-critical-period state where receptor-mediated
+    plasticity can be induced
+  - In vivo recording or equivalent measurement must resolve both excitatory and inhibitory
+    components of the synaptic response to the naturalistic stimulus
   failure_modes:
-  - If the neuromodulator is applied without pairing to the specific stimulus, the slow potentiation phase
-    may not co-tune E-I to the correct stimulus, producing balanced but non-selective responses
-  - If receptor expression is absent or downregulated before the critical period closes, the transformation
-    cannot be induced and the circuit remains in the unbalanced state
-  - If the stimulus does not engage both E and I pathways (e.g., subthreshold or non-preferred stimulus),
-    the homeostatic adjustment has no signal to balance and the circuit does not transition
-  - If anesthesia or other pharmacological agents alter the baseline E-I operating point, the measured
-    balance may not reflect the awake-state circuit dynamics
+  - If the neuromodulator is applied without pairing to the specific stimulus, the
+    slow potentiation phase may not co-tune E-I to the correct stimulus, producing
+    balanced but non-selective responses
+  - If receptor expression is absent or downregulated before the critical period closes,
+    the transformation cannot be induced and the circuit remains in the unbalanced
+    state
+  - If the stimulus does not engage both E and I pathways (e.g., subthreshold or non-preferred
+    stimulus), the homeostatic adjustment has no signal to balance and the circuit
+    does not transition
+  - If anesthesia or other pharmacological agents alter the baseline E-I operating
+    point, the measured balance may not reflect the awake-state circuit dynamics
 sources:
 - id: PMC-4409554
   title: Oxytocin enables maternal behaviour by balancing cortical inhibition
@@ -158,7 +180,6 @@ sources:
 solves:
 - P-oxytocin-enables-maternal-behaviour-by-balancing-cortica
 uses:
-- targeted_molecular_or_genetic_perturbation
 - in_vivo_dual_synaptic_recording
 - optogenetic_circuit_stimulation
 breaks_obstacle:

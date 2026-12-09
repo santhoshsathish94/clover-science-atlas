@@ -12,146 +12,167 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: bd071adfc1d0b06f4c3f2d1a726991d0ffd78652d4bfd3abebc4e8ae685fa351
-one_sentence_insight: Cooling Aβ42 at low salt freezes homogeneous pentameric oligomers that lack β-sheet
-  structure yet retain a key hydrophobic contact, enabling atomic-resolution comparison with fibrils.
-the_trick: Incubating pure Aβ42 at 4 °C in 5–10 mM NaCl kinetically arrests aggregation, yielding uniform
-  disc-shaped pentamers (10–15 nm wide, ∼2 nm tall) that remain on-pathway for fibril formation. Warming
-  to 37 °C triggers a rapid, synchronous structural conversion to β-sheet fibrils, allowing solid-state
-  NMR to directly compare inter-strand packing and intra-peptide contacts between the toxic oligomer state
-  and the mature fibril state.
-counterfactual: Without low-temperature and low-salt stabilization, Aβ42 immediately forms heterogeneous
-  mixtures of oligomers, protofibrils, and fibrils at 25 °C, making it impossible to isolate a single
-  homogeneous species for structural characterization. Detergent-based alternatives (SDS) produce off-pathway
-  conformations that never convert to fibrils, severing the structural link between toxic intermediates
-  and mature plaques.
+one_sentence_insight: Cooling Aβ42 at low salt freezes homogeneous pentameric oligomers
+  that lack β-sheet structure yet retain a key hydrophobic contact, enabling atomic-resolution
+  comparison with fibrils.
+the_trick: Incubating pure Aβ42 at 4 °C in 5–10 mM NaCl kinetically arrests aggregation,
+  yielding uniform disc-shaped pentamers (10–15 nm wide, ∼2 nm tall) that remain on-pathway
+  for fibril formation. Warming to 37 °C triggers a rapid, synchronous structural
+  conversion to β-sheet fibrils, allowing solid-state NMR to directly compare inter-strand
+  packing and intra-peptide contacts between the toxic oligomer state and the mature
+  fibril state.
+counterfactual: Without low-temperature and low-salt stabilization, Aβ42 immediately
+  forms heterogeneous mixtures of oligomers, protofibrils, and fibrils at 25 °C, making
+  it impossible to isolate a single homogeneous species for structural characterization.
+  Detergent-based alternatives (SDS) produce off-pathway conformations that never
+  convert to fibrils, severing the structural link between toxic intermediates and
+  mature plaques.
 enabling_conditions:
 - Chemically synthesized pure Aβ42 (no heterogeneous mixture from brain homogenate)
 - Low temperature (4 °C) to kinetically arrest aggregation
 - Low salt (5–10 mM NaCl) to prevent nonspecific hydrophobic clustering
-- Solid-state DARR NMR with site-specific ¹³C labeling for inter-strand and intra-peptide distance measurements
+- Solid-state DARR NMR with site-specific ¹³C labeling for inter-strand and intra-peptide
+  distance measurements
 - Reversibility of oligomer state upon warming to 37 °C (on-pathway confirmation)
 problem_structure:
-  objects: Aβ42 peptide monomers assembling into oligomeric intermediates (pentamers, protofibrils) and
-    mature fibrils; each species characterized by secondary structure (β-sheet vs. disordered), inter-strand
-    packing (parallel in-register vs. absent), and intra-peptide contacts (e.g., Phe19–Leu34).
-  unknown: Atomic-resolution structural map of the toxic Aβ42 oligomer — specifically its secondary structure
-    content, inter-strand alignment, and key hydrophobic contacts — and how these differ from the mature
-    fibril.
-  constraints: Oligomers must be homogeneous (single species) for any structural measurement; they must
-    remain on-pathway (convertible to fibrils) to be biologically relevant; solid-state NMR distance measurements
-    require parallel in-register β-strand alignment, which oligomers may lack.
-  objective: Determine the secondary structure, inter-strand packing geometry, and intra-peptide hydrophobic
-    contacts of the toxic Aβ42 pentamer, and correlate structural features with neurotoxicity across the
-    oligomer-to-fibril transition.
-  regime: Dilute aqueous solution at low temperature (4 °C) and low ionic strength (5–10 mM NaCl), far
-    from physiological aggregation conditions, to kinetically trap a metastable homogeneous oligomer state.
-  invariants: The Phe19–Leu34 intra-peptide contact is conserved in both oligomers and fibrils; the C-terminal
-    hydrophobic core remains compact and solvent-protected in both states; total peptide sequence and
-    covalent structure are unchanged across all aggregation states.
+  objects: Aβ42 peptide monomers assembling into oligomeric intermediates (pentamers,
+    protofibrils) and mature fibrils; each species characterized by secondary structure
+    (β-sheet vs. disordered), inter-strand packing (parallel in-register vs. absent),
+    and intra-peptide contacts (e.g., Phe19–Leu34).
+  unknown: Atomic-resolution structural map of the toxic Aβ42 oligomer — specifically
+    its secondary structure content, inter-strand alignment, and key hydrophobic contacts
+    — and how these differ from the mature fibril.
+  constraints: Oligomers must be homogeneous (single species) for any structural measurement;
+    they must remain on-pathway (convertible to fibrils) to be biologically relevant;
+    solid-state NMR distance measurements require parallel in-register β-strand alignment,
+    which oligomers may lack.
+  objective: Determine the secondary structure, inter-strand packing geometry, and
+    intra-peptide hydrophobic contacts of the toxic Aβ42 pentamer, and correlate structural
+    features with neurotoxicity across the oligomer-to-fibril transition.
+  regime: Dilute aqueous solution at low temperature (4 °C) and low ionic strength
+    (5–10 mM NaCl), far from physiological aggregation conditions, to kinetically
+    trap a metastable homogeneous oligomer state.
+  invariants: The Phe19–Leu34 intra-peptide contact is conserved in both oligomers
+    and fibrils; the C-terminal hydrophobic core remains compact and solvent-protected
+    in both states; total peptide sequence and covalent structure are unchanged across
+    all aggregation states.
 failed_attempts:
 - approach: Physiological-temperature aggregation at 25 °C with standard salt
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Aβ42 rapidly forms heterogeneous mixtures of oligomers, protofibrils, and fibrils within
-    hours at 25 °C, making it impossible to isolate a single homogeneous species for high-resolution structural
-    determination.
+  why_it_failed: Aβ42 rapidly forms heterogeneous mixtures of oligomers, protofibrils,
+    and fibrils within hours at 25 °C, making it impossible to isolate a single homogeneous
+    species for high-resolution structural determination.
   span: s:005
-- approach: SDS detergent solubilization to stabilize Aβ42 globulomers for solution NMR
+- approach: SDS detergent solubilization to stabilize Aβ42 globulomers for solution
+    NMR
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: SDS-stabilized globulomers adopt off-pathway conformations that cannot convert to fibrils,
-    breaking the structural connection between the toxic oligomer and the aggregation pathway it follows
-    in vivo.
+  why_it_failed: SDS-stabilized globulomers adopt off-pathway conformations that cannot
+    convert to fibrils, breaking the structural connection between the toxic oligomer
+    and the aggregation pathway it follows in vivo.
   span: s:006
-- approach: Standard solid-state NMR fibril-structure methods applied directly to oligomers
+- approach: Standard solid-state NMR fibril-structure methods applied directly to
+    oligomers
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Solid-state NMR distance measurements for inter-strand packing require parallel in-register
-    β-strand alignment, which Aβ42 oligomers lack entirely, rendering standard fibril-structure methods
-    inapplicable to the toxic species.
+  why_it_failed: Solid-state NMR distance measurements for inter-strand packing require
+    parallel in-register β-strand alignment, which Aβ42 oligomers lack entirely, rendering
+    standard fibril-structure methods inapplicable to the toxic species.
   span: s:022
 operator_interface:
   requires:
-  - A system whose components rapidly self-assemble into heterogeneous aggregates at ambient conditions
-  - A thermodynamic or kinetic handle (e.g., temperature, ionic strength) that can suppress off-pathway
-    branching while preserving on-pathway intermediates
-  - A spectroscopic or diffusive probe capable of resolving inter-component contacts at sub-nanometer
-    resolution
+  - A system whose components rapidly self-assemble into heterogeneous aggregates
+    at ambient conditions
+  - A thermodynamic or kinetic handle (e.g., temperature, ionic strength) that can
+    suppress off-pathway branching while preserving on-pathway intermediates
+  - A spectroscopic or diffusive probe capable of resolving inter-component contacts
+    at sub-nanometer resolution
   produces:
-  - A homogeneous population of metastable intermediates that are structurally characterized and kinetically
-    connected to the final endpoint
-  - Atomic-resolution distance constraints (intra- and inter-component) for both the metastable intermediate
-    and the endpoint structure
+  - A homogeneous population of metastable intermediates that are structurally characterized
+    and kinetically connected to the final endpoint
+  - Atomic-resolution distance constraints (intra- and inter-component) for both the
+    metastable intermediate and the endpoint structure
   conflicts_with:
-  - Systems where the metastable intermediate is an off-pathway dead end (no kinetic route to endpoint)
-  - Systems where the structural probe requires a periodic repeating arrangement absent in the intermediate
+  - Systems where the metastable intermediate is an off-pathway dead end (no kinetic
+    route to endpoint)
+  - Systems where the structural probe requires a periodic repeating arrangement absent
+    in the intermediate
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Suppress the kinetic rate of heterogeneous self-assembly by lowering temperature and
-    ionic strength to stabilize a homogeneous metastable intermediate, then apply a controlled trigger
-    (warming) to drive on-pathway conversion while probing structural differences between the intermediate
-    and the endpoint via site-specific distance measurements.
+  abstract_form: 'Suppress the kinetic rate of heterogeneous self-assembly by lowering
+    temperature and ionic strength to stabilize a homogeneous metastable intermediate,
+    then apply a controlled trigger (warming) to drive on-pathway conversion while
+    probing structural differences between the intermediate and the endpoint via site-specific
+    distance measurements.
 
     '
-  before_state: 'A population of identical subunits that, under ambient conditions, rapidly and irreversibly
-    aggregate into a heterogeneous mixture of kinetically trapped species of varying size and structure,
-    preventing isolation of any single species for characterization.
+  before_state: 'A population of identical subunits that, under ambient conditions,
+    rapidly and irreversibly aggregate into a heterogeneous mixture of kinetically
+    trapped species of varying size and structure, preventing isolation of any single
+    species for characterization.
 
     '
-  obstacle: 'The aggregation energy landscape is dominated by a large number of competing off-pathway
-    nucleation channels at ambient conditions, producing a kinetically heterogeneous ensemble whose structural
-    variance exceeds the resolution of any single probe; detergent-based isolation collapses the system
-    into off-pathway conformations that cannot reach the endpoint.
+  obstacle: 'The aggregation energy landscape is dominated by a large number of competing
+    off-pathway nucleation channels at ambient conditions, producing a kinetically
+    heterogeneous ensemble whose structural variance exceeds the resolution of any
+    single probe; detergent-based isolation collapses the system into off-pathway
+    conformations that cannot reach the endpoint.
 
     '
-  transformation: '(1) Quench the system to a low-temperature, low-ionic-strength regime that kinetically
-    arrests branching nucleation, yielding a homogeneous metastable intermediate of defined stoichiometry.
-    (2) Verify homogeneity via size-exclusion and electrophoretic mobility. (3) Confirm on-pathway connectivity
-    by triggering conversion (warming) and monitoring endpoint formation. (4) Apply site-specific isotopic
-    labeling and solid-state distance-recoupling NMR to extract intra- and inter-subunit contact maps
-    for both the intermediate and the endpoint, revealing shared and divergent structural motifs.
+  transformation: '(1) Quench the system to a low-temperature, low-ionic-strength
+    regime that kinetically arrests branching nucleation, yielding a homogeneous metastable
+    intermediate of defined stoichiometry. (2) Verify homogeneity via size-exclusion
+    and electrophoretic mobility. (3) Confirm on-pathway connectivity by triggering
+    conversion (warming) and monitoring endpoint formation. (4) Apply site-specific
+    isotopic labeling and solid-state distance-recoupling NMR to extract intra- and
+    inter-subunit contact maps for both the intermediate and the endpoint, revealing
+    shared and divergent structural motifs.
 
     '
-  invariant_exploited: 'The on-pathway intermediate retains a specific long-range intra-subunit contact
-    (e.g., a hydrophobic anchor pair) that is also present in the endpoint, establishing a structural
-    continuity invariant across the conversion despite global secondary-structure rearrangement; the kinetic
-    arrest at low temperature preserves the native aggregation pathway by suppressing entropically favored
-    off-pathway channels.
+  invariant_exploited: 'The on-pathway intermediate retains a specific long-range
+    intra-subunit contact (e.g., a hydrophobic anchor pair) that is also present in
+    the endpoint, establishing a structural continuity invariant across the conversion
+    despite global secondary-structure rearrangement; the kinetic arrest at low temperature
+    preserves the native aggregation pathway by suppressing entropically favored off-pathway
+    channels.
 
     '
-  cost_paid: 'Low-temperature incubation requires extended time (hours) and tight temperature control;
-    the stabilized intermediate is metastable and reverts to heterogeneous aggregation if conditions drift;
-    solid-state NMR distance measurements require isotopic enrichment and yield only sparse pairwise constraints
-    (not full structures); the method is limited to systems where a kinetically arrested intermediate
+  cost_paid: 'Low-temperature incubation requires extended time (hours) and tight
+    temperature control; the stabilized intermediate is metastable and reverts to
+    heterogeneous aggregation if conditions drift; solid-state NMR distance measurements
+    require isotopic enrichment and yield only sparse pairwise constraints (not full
+    structures); the method is limited to systems where a kinetically arrested intermediate
     exists and is on-pathway.
 
     '
   preconditions:
-  - The system must possess a metastable on-pathway intermediate that is kinetically accessible at reduced
-    temperature and ionic strength
-  - Subunit identity must be chemically uniform (synthetic or recombinant) to ensure homogeneous oligomerization
-  - A site-specific labeling strategy must exist to place isotopic probes at residue-level resolution
-    for distance measurements
-  - The endpoint structure must be amenable to solid-state NMR (i.e., capable of forming aligned fibrils
-    or periodic assemblies)
+  - The system must possess a metastable on-pathway intermediate that is kinetically
+    accessible at reduced temperature and ionic strength
+  - Subunit identity must be chemically uniform (synthetic or recombinant) to ensure
+    homogeneous oligomerization
+  - A site-specific labeling strategy must exist to place isotopic probes at residue-level
+    resolution for distance measurements
+  - The endpoint structure must be amenable to solid-state NMR (i.e., capable of forming
+    aligned fibrils or periodic assemblies)
   failure_modes:
-  - If the metastable intermediate is an off-pathway dead end, warming will not produce the endpoint and
-    the structural comparison is meaningless
-  - If the intermediate is too heterogeneous even at low temperature (e.g., multiple stoichiometries coexist),
-    size-exclusion cannot isolate a single species for structural analysis
-  - If the key structural probe requires parallel in-register periodicity (absent in the intermediate),
-    inter-subunit distance measurements yield only null results, limiting structural inference to intra-subunit
-    contacts
-  - At higher concentrations or physiological salt, the stabilized intermediate associates into larger
-    assemblies, breaking the homogeneity assumption
+  - If the metastable intermediate is an off-pathway dead end, warming will not produce
+    the endpoint and the structural comparison is meaningless
+  - If the intermediate is too heterogeneous even at low temperature (e.g., multiple
+    stoichiometries coexist), size-exclusion cannot isolate a single species for structural
+    analysis
+  - If the key structural probe requires parallel in-register periodicity (absent
+    in the intermediate), inter-subunit distance measurements yield only null results,
+    limiting structural inference to intra-subunit contacts
+  - At higher concentrations or physiological salt, the stabilized intermediate associates
+    into larger assemblies, breaking the homogeneity assumption
 sources:
 - id: PMC-2922021
   title: Structural conversion of neurotoxic amyloid-β1–42 oligomers to fibrils
   url: https://doi.org/10.1038/nsmb.1799
 solves:
 - P-structural-conversion-of-neurotoxic-amyloid-1-42-oligome
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - kinetic-trapping-of-heterogeneous-intermediates
 - detergent-induced-off-pathway-conformation

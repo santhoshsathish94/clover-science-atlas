@@ -12,142 +12,161 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 154fc20b07fd5a5aa9ee79565b3c433e521f4c65052456b9781d6ced76aa589c
-one_sentence_insight: Optogenetically isolating a single input to the lateral amygdala lets you bidirectionally
-  switch a specific fear memory on and off by controlling LTP and LTD at that input.
-the_trick: Express the fast light-gated cation channel oChIEF at axon terminals of a single anatomical
-  input (auditory cortex / MGN → lateral amygdala), so that any synapse on that pathway can be selectively
-  driven by light. Pair optical stimulation with foot-shock to induce LTP at only those synapses, then
-  reverse the memory with a low-frequency optical LTD protocol (900 pulses at 1 Hz) and restore it with
-  a high-frequency optical LTP protocol (5 trains of 100 pulses at 100 Hz), demonstrating multiple rounds
-  of bidirectional plasticity control over the same memory.
-counterfactual: Without optogenetic isolation of the specific input used during conditioning, you cannot
-  selectively potentiate or depress only the synapses that encode the memory — pharmacological or genetic
-  manipulations hit all synapses in the region indiscriminately, leaving only correlational evidence.
-  Random sampling of synapses in the lateral amygdala detects biochemical changes but cannot establish
-  that those specific changes at those specific synapses are necessary or sufficient for the memory.
+one_sentence_insight: Optogenetically isolating a single input to the lateral amygdala
+  lets you bidirectionally switch a specific fear memory on and off by controlling
+  LTP and LTD at that input.
+the_trick: Express the fast light-gated cation channel oChIEF at axon terminals of
+  a single anatomical input (auditory cortex / MGN → lateral amygdala), so that any
+  synapse on that pathway can be selectively driven by light. Pair optical stimulation
+  with foot-shock to induce LTP at only those synapses, then reverse the memory with
+  a low-frequency optical LTD protocol (900 pulses at 1 Hz) and restore it with a
+  high-frequency optical LTP protocol (5 trains of 100 pulses at 100 Hz), demonstrating
+  multiple rounds of bidirectional plasticity control over the same memory.
+counterfactual: Without optogenetic isolation of the specific input used during conditioning,
+  you cannot selectively potentiate or depress only the synapses that encode the memory
+  — pharmacological or genetic manipulations hit all synapses in the region indiscriminately,
+  leaving only correlational evidence. Random sampling of synapses in the lateral
+  amygdala detects biochemical changes but cannot establish that those specific changes
+  at those specific synapses are necessary or sufficient for the memory.
 enabling_conditions:
-- AAV-mediated expression of oChIEF (fast ChR2 variant tolerating 50–100 Hz stimulation) at axonal terminals
-  of a single anatomical input in the lateral amygdala
-- Optic fiber cannula implanted above the lateral amygdala to deliver spatially targeted light to those
-  specific terminals
-- Associative pairing protocol (optical CS + foot-shock) that induces NMDA-receptor-dependent LTP only
-  at the optically driven inputs
-- Bidirectional optical stimulation protocols — low-frequency (1 Hz, 900 pulses) for LTD and high-frequency
-  (100 Hz, 5×100 pulses) for LTP — deliverable on demand to the same identified pathway
-- AMPA/NMDA ratio as a quantitative electrophysiological readout confirming synaptic potentiation and
-  depression at the targeted inputs
+- AAV-mediated expression of oChIEF (fast ChR2 variant tolerating 50–100 Hz stimulation)
+  at axonal terminals of a single anatomical input in the lateral amygdala
+- Optic fiber cannula implanted above the lateral amygdala to deliver spatially targeted
+  light to those specific terminals
+- Associative pairing protocol (optical CS + foot-shock) that induces NMDA-receptor-dependent
+  LTP only at the optically driven inputs
+- Bidirectional optical stimulation protocols — low-frequency (1 Hz, 900 pulses) for
+  LTD and high-frequency (100 Hz, 5×100 pulses) for LTP — deliverable on demand to
+  the same identified pathway
+- AMPA/NMDA ratio as a quantitative electrophysiological readout confirming synaptic
+  potentiation and depression at the targeted inputs
 problem_structure:
-  objects: Individual synaptic connections from a single identified anatomical input (auditory cortex
-    or MGN) onto lateral amygdala projection neurons, each characterized by its AMPA/NMDA receptor ratio
-    as a proxy for synaptic strength.
-  unknown: Whether bidirectional manipulation of synaptic strength (LTP vs LTD) at a specific identified
-    input is both necessary and sufficient for the formation, erasure, and restoration of an associative
-    fear memory.
-  constraints: Only the synapses on the optogenetically tagged input pathway can be selectively perturbed;
-    NMDA receptor activation is required for memory formation; extinction is mechanistically distinct
-    from LTD; non-specific potentiation of all auditory inputs is insufficient to create a conditioned
-    response without prior associative pairing.
-  objective: Establish a causal (not merely correlational) link between LTP/LTD at specific synapses and
-    the behavioral expression of a specific associative memory, by demonstrating that reversing synaptic
-    potentiation eliminates the memory and re-inducing it restores the memory.
-  regime: In vivo rodent fear conditioning at the single-synapse-to-microcircuit level; synaptic changes
-    are rapid (detectable 20 min post-induction) and long-lasting (≥3 days), within the physiological
-    frequency range of natural stimulation (1–100 Hz).
-  invariants: The AMPA/NMDA ratio at the optically driven inputs tracks the behavioral memory state across
-    cycles — potentiation corresponds to memory presence, depression to memory absence — and this correspondence
-    holds across multiple rounds of bidirectional manipulation in the same animal.
+  objects: Individual synaptic connections from a single identified anatomical input
+    (auditory cortex or MGN) onto lateral amygdala projection neurons, each characterized
+    by its AMPA/NMDA receptor ratio as a proxy for synaptic strength.
+  unknown: Whether bidirectional manipulation of synaptic strength (LTP vs LTD) at
+    a specific identified input is both necessary and sufficient for the formation,
+    erasure, and restoration of an associative fear memory.
+  constraints: Only the synapses on the optogenetically tagged input pathway can be
+    selectively perturbed; NMDA receptor activation is required for memory formation;
+    extinction is mechanistically distinct from LTD; non-specific potentiation of
+    all auditory inputs is insufficient to create a conditioned response without prior
+    associative pairing.
+  objective: Establish a causal (not merely correlational) link between LTP/LTD at
+    specific synapses and the behavioral expression of a specific associative memory,
+    by demonstrating that reversing synaptic potentiation eliminates the memory and
+    re-inducing it restores the memory.
+  regime: In vivo rodent fear conditioning at the single-synapse-to-microcircuit level;
+    synaptic changes are rapid (detectable 20 min post-induction) and long-lasting
+    (≥3 days), within the physiological frequency range of natural stimulation (1–100
+    Hz).
+  invariants: The AMPA/NMDA ratio at the optically driven inputs tracks the behavioral
+    memory state across cycles — potentiation corresponds to memory presence, depression
+    to memory absence — and this correspondence holds across multiple rounds of bidirectional
+    manipulation in the same animal.
 failed_attempts:
-- approach: Pharmacological or genetic manipulation of synaptic plasticity molecules (e.g., NMDA receptor
-    antagonists, knockouts) applied systemically or region-wide
+- approach: Pharmacological or genetic manipulation of synaptic plasticity molecules
+    (e.g., NMDA receptor antagonists, knockouts) applied systemically or region-wide
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: These manipulations affect all synapses in a brain region indiscriminately, making it
-    impossible to determine whether the specific synaptic changes at the specific synapses encoding a
-    given memory are necessary or sufficient for that memory.
+  why_it_failed: These manipulations affect all synapses in a brain region indiscriminately,
+    making it impossible to determine whether the specific synaptic changes at the
+    specific synapses encoding a given memory are necessary or sufficient for that
+    memory.
   span: s:010
-- approach: Electrophysiological recording of randomly sampled synapses in a brain region required for
-    memory formation, measuring changes after learning
+- approach: Electrophysiological recording of randomly sampled synapses in a brain
+    region required for memory formation, measuring changes after learning
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Random sampling detects biochemical and synaptic transmission changes following memory
-    formation but cannot establish a causal link — the sampled synapses may not be the ones that encode
-    the memory, so the relationship remains correlational rather than causal.
+  why_it_failed: Random sampling detects biochemical and synaptic transmission changes
+    following memory formation but cannot establish a causal link — the sampled synapses
+    may not be the ones that encode the memory, so the relationship remains correlational
+    rather than causal.
   span: s:010
 operator_interface:
   requires:
-  - A tagged subset of elements within a larger population, distinguishable by an external addressing
-    signal
-  - A bidirectional actuation protocol with at least one up-regulation and one down-regulation mode
-  - A measurable readout that tracks the state of the tagged subset independently of the bulk population
+  - A tagged subset of elements within a larger population, distinguishable by an
+    external addressing signal
+  - A bidirectional actuation protocol with at least one up-regulation and one down-regulation
+    mode
+  - A measurable readout that tracks the state of the tagged subset independently
+    of the bulk population
   produces:
-  - Causal attribution of a specific state change to a specific tagged subset, demonstrated by reversible
-    toggling
-  - Multi-round bidirectional control (up → down → up) of the tagged subset's contribution to system output
+  - Causal attribution of a specific state change to a specific tagged subset, demonstrated
+    by reversible toggling
+  - Multi-round bidirectional control (up → down → up) of the tagged subset's contribution
+    to system output
   conflicts_with:
-  - When the system output depends on a distributed code across many subsets rather than the tagged subset
-    alone, toggling one subset does not reverse the output
-  - When the down-regulation protocol induces a qualitatively different state (e.g., active erasure) rather
-    than a reversal to baseline, the reversibility guarantee fails
+  - When the system output depends on a distributed code across many subsets rather
+    than the tagged subset alone, toggling one subset does not reverse the output
+  - When the down-regulation protocol induces a qualitatively different state (e.g.,
+    active erasure) rather than a reversal to baseline, the reversibility guarantee
+    fails
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively tag a subset of elements within a larger population via an external addressing
-    signal, then apply bidirectional actuation protocols to reversibly toggle the tagged subset''s contribution
-    to system output, establishing causal attribution through reversible perturbation.
+  abstract_form: 'Selectively tag a subset of elements within a larger population
+    via an external addressing signal, then apply bidirectional actuation protocols
+    to reversibly toggle the tagged subset''s contribution to system output, establishing
+    causal attribution through reversible perturbation.
 
     '
-  before_state: 'A heterogeneous population of interacting elements with a specific subset encoding a
-    particular system state; the subset is indistinguishable from the bulk, so any perturbation affects
-    the entire population indiscriminately, leaving only correlational evidence linking element-level
-    changes to system-level state.
+  before_state: 'A heterogeneous population of interacting elements with a specific
+    subset encoding a particular system state; the subset is indistinguishable from
+    the bulk, so any perturbation affects the entire population indiscriminately,
+    leaving only correlational evidence linking element-level changes to system-level
+    state.
 
     '
-  obstacle: 'Without a mechanism to selectively address and bidirectionally actuate a specific tagged
-    subset, perturbations are non-selective (affecting all elements) or measurements are random samples
-    (unable to establish necessity or sufficiency), so the causal chain from individual element state
-    to system output remains unproven.
+  obstacle: 'Without a mechanism to selectively address and bidirectionally actuate
+    a specific tagged subset, perturbations are non-selective (affecting all elements)
+    or measurements are random samples (unable to establish necessity or sufficiency),
+    so the causal chain from individual element state to system output remains unproven.
 
     '
-  transformation: '(1) Tag a specific subset by expressing an externally addressable actuator at those
-    elements. (2) Apply an up-regulation protocol to potentiate the tagged subset, confirming system-state
-    change. (3) Apply a down-regulation protocol to depress the same subset, confirming system-state reversal.
-    (4) Repeat bidirectional cycles to demonstrate multi-round reversibility.
+  transformation: '(1) Tag a specific subset by expressing an externally addressable
+    actuator at those elements. (2) Apply an up-regulation protocol to potentiate
+    the tagged subset, confirming system-state change. (3) Apply a down-regulation
+    protocol to depress the same subset, confirming system-state reversal. (4) Repeat
+    bidirectional cycles to demonstrate multi-round reversibility.
 
     '
-  invariant_exploited: 'Bidirectional plasticity: the same tagged subset can be driven in both potentiation
-    and depression directions by distinct protocols, and the system output tracks the tagged subset''s
-    state monotonically, enabling causal attribution through reversible toggling.
+  invariant_exploited: 'Bidirectional plasticity: the same tagged subset can be driven
+    in both potentiation and depression directions by distinct protocols, and the
+    system output tracks the tagged subset''s state monotonically, enabling causal
+    attribution through reversible toggling.
 
     '
-  cost_paid: 'Requires exogenous expression of an actuator in the tagged subset (invasive tagging), precise
-    spatiotemporal addressing to avoid stimulating untagged elements, and calibration of bidirectional
-    protocols to achieve genuine reversal rather than a qualitatively distinct state.
+  cost_paid: 'Requires exogenous expression of an actuator in the tagged subset (invasive
+    tagging), precise spatiotemporal addressing to avoid stimulating untagged elements,
+    and calibration of bidirectional protocols to achieve genuine reversal rather
+    than a qualitatively distinct state.
 
     '
   preconditions:
-  - A specific subset of elements can be individually tagged with an externally addressable actuator without
-    affecting neighboring elements
-  - The system output is measurably sensitive to the state of the tagged subset (not solely determined
-    by other subsets)
-  - Bidirectional actuation protocols exist that drive the tagged subset toward potentiation and depression
-    respectively
-  - The tagged subset's contribution to system output is distinguishable from the bulk population's baseline
-    contribution
+  - A specific subset of elements can be individually tagged with an externally addressable
+    actuator without affecting neighboring elements
+  - The system output is measurably sensitive to the state of the tagged subset (not
+    solely determined by other subsets)
+  - Bidirectional actuation protocols exist that drive the tagged subset toward potentiation
+    and depression respectively
+  - The tagged subset's contribution to system output is distinguishable from the
+    bulk population's baseline contribution
   failure_modes:
-  - If the system output depends on a distributed code across many subsets, toggling one subset does not
-    reverse the output (demonstrated when non-specific potentiation of all inputs fails to produce the
-    target state)
-  - If the down-regulation protocol induces a qualitatively different state (e.g., active erasure or extinction)
-    rather than a reversal to baseline, the reversibility guarantee fails
-  - If the actuator cannot follow the required temporal frequency of the actuation protocol, selective
-    bidirectional control is lost
+  - If the system output depends on a distributed code across many subsets, toggling
+    one subset does not reverse the output (demonstrated when non-specific potentiation
+    of all inputs fails to produce the target state)
+  - If the down-regulation protocol induces a qualitatively different state (e.g.,
+    active erasure or extinction) rather than a reversal to baseline, the reversibility
+    guarantee fails
+  - If the actuator cannot follow the required temporal frequency of the actuation
+    protocol, selective bidirectional control is lost
 sources:
 - id: PMC-4210354
   title: Engineering a memory with LTD and LTP
   url: https://doi.org/10.1038/nature13294
 solves:
 - P-engineering-a-memory-with-ltd-and-ltp
-uses:
-- targeted-molecular-or-genetic-perturbation
+uses: []
 breaks_obstacle:
 - non-selective-population-perturbation-prevents-causal-attribution
 depends_on: []

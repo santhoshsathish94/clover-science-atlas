@@ -2,8 +2,8 @@
 schema_version: '2.1'
 id: ARXIV-1904.08287
 kind: solved_problem
-title: Higher dimensional connectivity and minimal degree of random graphs with an eye towards minimal
-  free resolutions
+title: Higher dimensional connectivity and minimal degree of random graphs with an
+  eye towards minimal free resolutions
 year: 2019
 streams:
 - mathematics
@@ -13,143 +13,168 @@ distillation_status: trusted
 source_tier: A
 license: arXiv-OA
 source_sha256: 5494e5a4618a8e1457044eeb288663bd0dedd36b2d4ca2aa371ab2d18ec0d087
-one_sentence_insight: In middling-density random graphs, a greedy cross-polytope construction inside the
-  clique complex certifies that homological connectivity is bounded by minimum simplex degree.
-the_trick: The proof greedily selects vertices b_0, ..., b_i from carefully chosen neighborhood differences
-  around any i-face A, building an induced subcomplex isomorphic to the boundary of an (i+1)-dimensional
-  cross polytope. This boundary carries a canonical homology cycle that pairs nontrivially with the cohomology
-  class of A, certifying nontrivial i-th homology after removing N(A). The greedy selection succeeds because
-  concentration of neighborhood sizes guarantees each neighborhood difference is nonempty at every step.
-counterfactual: Without the middling-density condition ensuring np_n^k diverges for all k < 2i, the neighborhood
-  differences |N(C) - N(v)| could vanish, making the greedy cross-polytope construction fail at some step
-  and leaving no guaranteed homology cycle to certify the inequality.
+one_sentence_insight: In middling-density random graphs, a greedy cross-polytope construction
+  inside the clique complex certifies that homological connectivity is bounded by
+  minimum simplex degree.
+the_trick: The proof greedily selects vertices b_0, ..., b_i from carefully chosen
+  neighborhood differences around any i-face A, building an induced subcomplex isomorphic
+  to the boundary of an (i+1)-dimensional cross polytope. This boundary carries a
+  canonical homology cycle that pairs nontrivially with the cohomology class of A,
+  certifying nontrivial i-th homology after removing N(A). The greedy selection succeeds
+  because concentration of neighborhood sizes guarantees each neighborhood difference
+  is nonempty at every step.
+counterfactual: Without the middling-density condition ensuring np_n^k diverges for
+  all k < 2i, the neighborhood differences |N(C) - N(v)| could vanish, making the
+  greedy cross-polytope construction fail at some step and leaving no guaranteed homology
+  cycle to certify the inequality.
 enabling_conditions:
-- 'Middling density: p_n -> 0 and n * p_n^k -> infinity for all k <= 2i (exponent condition)'
-- Chernoff-Hoeffding concentration of neighborhood sizes and interconnection counts within (1 +/- epsilon)
-  factors
-- 'Neighborhood difference lemma: |N(C)| >> |N({v} cup C)| for small sets C, guaranteed by p_n -> 0'
-- Cross-polytope boundary carries a fundamental homology cycle pairing nontrivially with the cohomology
-  class of the i-face
+- 'Middling density: p_n -> 0 and n * p_n^k -> infinity for all k <= 2i (exponent
+  condition)'
+- Chernoff-Hoeffding concentration of neighborhood sizes and interconnection counts
+  within (1 +/- epsilon) factors
+- 'Neighborhood difference lemma: |N(C)| >> |N({v} cup C)| for small sets C, guaranteed
+  by p_n -> 0'
+- Cross-polytope boundary carries a fundamental homology cycle pairing nontrivially
+  with the cohomology class of the i-face
 problem_structure:
-  objects: Erdos-Renyi random graphs G(n, p_n) and their clique complexes Cl(Gamma), with i-faces (i-simplices),
-    neighborhoods N(A) of face sets, and homology/cohomology groups over field K (typically F_2).
-  unknown: The almost-sure relationship between kappa^i_K(Gamma) (minimum vertex deletion leaving nontrivial
-    i-th homology) and delta^i(Gamma) (minimum neighborhood size of any i-simplex).
-  constraints: p_n must be middling of exponent w (p_n -> 0 and n * p_n^k -> infinity for k <= w). The
-    inequality kappa^i <= delta^i requires exponent 2i; the equality for i=1 requires exponent >= 10.
-    Coefficients are over F_2 or Z.
-  objective: Prove kappa^i_F2(Gamma) <= delta^i(Gamma) almost surely, and for i=1 prove equality, translating
-    a topological invariant into a purely combinatorial one via Hochster's formula.
-  regime: Asymptotic regime n -> infinity with p_n = p_n(n) decaying polynomially but slowly enough that
-    n * p_n^k diverges for all relevant k. The middling-density regime sits between dense (p constant)
-    and sparse (p = c/n).
-  invariants: The clique complex functor Cl maps graphs to simplicial complexes preserving face structure.
-    Hochster's formula links graded Betti numbers of Stanley-Reisner rings to homology of induced subcomplexes,
-    making strand length lambda^i = n - kappa^{i-1}.
+  objects: Erdos-Renyi random graphs G(n, p_n) and their clique complexes Cl(Gamma),
+    with i-faces (i-simplices), neighborhoods N(A) of face sets, and homology/cohomology
+    groups over field K (typically F_2).
+  unknown: The almost-sure relationship between kappa^i_K(Gamma) (minimum vertex deletion
+    leaving nontrivial i-th homology) and delta^i(Gamma) (minimum neighborhood size
+    of any i-simplex).
+  constraints: p_n must be middling of exponent w (p_n -> 0 and n * p_n^k -> infinity
+    for k <= w). The inequality kappa^i <= delta^i requires exponent 2i; the equality
+    for i=1 requires exponent >= 10. Coefficients are over F_2 or Z.
+  objective: Prove kappa^i_F2(Gamma) <= delta^i(Gamma) almost surely, and for i=1
+    prove equality, translating a topological invariant into a purely combinatorial
+    one via Hochster's formula.
+  regime: Asymptotic regime n -> infinity with p_n = p_n(n) decaying polynomially
+    but slowly enough that n * p_n^k diverges for all relevant k. The middling-density
+    regime sits between dense (p constant) and sparse (p = c/n).
+  invariants: The clique complex functor Cl maps graphs to simplicial complexes preserving
+    face structure. Hochster's formula links graded Betti numbers of Stanley-Reisner
+    rings to homology of induced subcomplexes, making strand length lambda^i = n -
+    kappa^{i-1}.
 failed_attempts:
-- approach: Direct topological certificate via cohomology class nontriviality for i >= 2
+- approach: Direct topological certificate via cohomology class nontriviality for
+    i >= 2
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: For i >= 2, verifying that the cohomology class [chi_{A}] survives in H^i(Cl(Gamma -
-    N(A)); K) requires finding an explicit homology cycle that pairs nontrivially with it, but no direct
-    probabilistic method was known to construct such cycles inside random clique complexes.
+  why_it_failed: For i >= 2, verifying that the cohomology class [chi_{A}] survives
+    in H^i(Cl(Gamma - N(A)); K) requires finding an explicit homology cycle that pairs
+    nontrivially with it, but no direct probabilistic method was known to construct
+    such cycles inside random clique complexes.
   span: s:014
-- approach: Bridging combinatorial delta^i to topological kappa^i without explicit cycle construction
+- approach: Bridging combinatorial delta^i to topological kappa^i without explicit
+    cycle construction
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: delta^i is defined purely combinatorially as a minimum neighborhood size, while kappa^i
-    requires a topological certificate of nontrivial homology after vertex deletion; no existing framework
-    connected these two worlds for random graphs beyond i=0.
+  why_it_failed: delta^i is defined purely combinatorially as a minimum neighborhood
+    size, while kappa^i requires a topological certificate of nontrivial homology
+    after vertex deletion; no existing framework connected these two worlds for random
+    graphs beyond i=0.
   span: s:021
 - approach: Extending the i=0 neighborhood-removal argument to higher dimensions
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: For i=0, removing the neighborhood of a minimum-degree vertex deterministically disconnects
-    the graph, but for i=1 the nontriviality condition requires the edge to not be an isthmus, and for
-    i >= 2 the condition becomes substantially more complex with no deterministic analogue.
+  why_it_failed: For i=0, removing the neighborhood of a minimum-degree vertex deterministically
+    disconnects the graph, but for i=1 the nontriviality condition requires the edge
+    to not be an isthmus, and for i >= 2 the condition becomes substantially more
+    complex with no deterministic analogue.
   span: s:014
 operator_interface:
   requires:
-  - A random combinatorial structure whose local neighborhood sizes concentrate around their expectations
-    (i.e., a density parameter ensuring all relevant moment conditions hold)
-  - A target invariant defined via a topological or global certificate (e.g., nontrivial homology, connectivity)
-    that is conjectured to equal a purely local combinatorial minimum
-  - A greedy or inductive construction scheme where each step's feasibility depends on a set-difference
-    of concentrated quantities remaining nonempty
+  - A random combinatorial structure whose local neighborhood sizes concentrate around
+    their expectations (i.e., a density parameter ensuring all relevant moment conditions
+    hold)
+  - A target invariant defined via a topological or global certificate (e.g., nontrivial
+    homology, connectivity) that is conjectured to equal a purely local combinatorial
+    minimum
+  - A greedy or inductive construction scheme where each step's feasibility depends
+    on a set-difference of concentrated quantities remaining nonempty
   produces:
-  - An almost-sure upper bound on a global topological invariant by a local combinatorial minimum
-  - A deterministic geometric witness (e.g., a cross-polytope boundary) certifying the bound, constructible
-    in polynomial expected time
+  - An almost-sure upper bound on a global topological invariant by a local combinatorial
+    minimum
+  - A deterministic geometric witness (e.g., a cross-polytope boundary) certifying
+    the bound, constructible in polynomial expected time
   conflicts_with:
-  - Density parameters decaying too rapidly so that neighborhood differences vanish, breaking the greedy
-    construction
-  - Cases where the reverse inequality (lower bound on the global invariant) requires arguments beyond
-    the geometric witness, leaving a gap between upper and lower bounds
+  - Density parameters decaying too rapidly so that neighborhood differences vanish,
+    breaking the greedy construction
+  - Cases where the reverse inequality (lower bound on the global invariant) requires
+    arguments beyond the geometric witness, leaving a gap between upper and lower
+    bounds
 operator_card:
   operator_class: probabilistic_method_or_concentration
-  abstract_form: 'Concentration of local neighborhood sizes in a random structure enables a greedy inductive
-    construction of a geometric witness (a cross-polytope boundary) that certifies an almost-sure upper
-    bound on a global topological invariant by a local combinatorial minimum.
+  abstract_form: 'Concentration of local neighborhood sizes in a random structure
+    enables a greedy inductive construction of a geometric witness (a cross-polytope
+    boundary) that certifies an almost-sure upper bound on a global topological invariant
+    by a local combinatorial minimum.
 
     '
-  before_state: 'A random combinatorial structure (e.g., a random graph) with a density parameter, together
-    with two candidate invariants—one defined globally via a topological certificate (minimum deletion
-    set leaving nontrivial homology) and one defined locally as a minimum neighborhood size—whose equality
-    is conjectured but unproven.
+  before_state: 'A random combinatorial structure (e.g., a random graph) with a density
+    parameter, together with two candidate invariants—one defined globally via a topological
+    certificate (minimum deletion set leaving nontrivial homology) and one defined
+    locally as a minimum neighborhood size—whose equality is conjectured but unproven.
 
     '
-  obstacle: 'The global invariant requires exhibiting a nontrivial homology class after vertex deletion,
-    which demands constructing an explicit topological cycle inside a complex derived from a random structure;
-    direct probabilistic analysis of homology is intractable, and the gap between the combinatorial definition
-    of the local invariant and the topological definition of the global invariant resists direct comparison.
+  obstacle: 'The global invariant requires exhibiting a nontrivial homology class
+    after vertex deletion, which demands constructing an explicit topological cycle
+    inside a complex derived from a random structure; direct probabilistic analysis
+    of homology is intractable, and the gap between the combinatorial definition of
+    the local invariant and the topological definition of the global invariant resists
+    direct comparison.
 
     '
-  transformation: '(1) Apply concentration inequalities to show all neighborhood sizes of small vertex
-    sets concentrate around their expected values within a (1±ε) factor almost surely. (2) Prove a neighborhood-difference
-    lemma: for any set C of size k below a threshold and any vertex v, the set-difference |N(C) \ N(v)|
-    is nonempty almost surely, because |N(C)| grows polynomially faster than |N(C∪{v})| when the density
-    parameter decays sub-polynomially at the relevant rate. (3) Greedily select witnesses b_0,…,b_i inductively,
-    each drawn from a nonempty neighborhood difference, to build a cross-polytope boundary inside the
-    complex. (4) The cross-polytope boundary carries a canonical homology cycle that pairs nontrivially
-    with the cohomology class of the original face, certifying the upper bound.
+  transformation: '(1) Apply concentration inequalities to show all neighborhood sizes
+    of small vertex sets concentrate around their expected values within a (1±ε) factor
+    almost surely. (2) Prove a neighborhood-difference lemma: for any set C of size
+    k below a threshold and any vertex v, the set-difference |N(C) \ N(v)| is nonempty
+    almost surely, because |N(C)| grows polynomially faster than |N(C∪{v})| when the
+    density parameter decays sub-polynomially at the relevant rate. (3) Greedily select
+    witnesses b_0,…,b_i inductively, each drawn from a nonempty neighborhood difference,
+    to build a cross-polytope boundary inside the complex. (4) The cross-polytope
+    boundary carries a canonical homology cycle that pairs nontrivially with the cohomology
+    class of the original face, certifying the upper bound.
 
     '
-  invariant_exploited: 'The concentration of neighborhood sizes ensures that set-differences of neighborhoods
-    remain nonempty with high probability, which is the key feasibility condition for the greedy construction;
-    additionally, the fundamental homology class of a cross-polytope boundary provides a universal topological
-    witness that is independent of the specific random structure.
+  invariant_exploited: 'The concentration of neighborhood sizes ensures that set-differences
+    of neighborhoods remain nonempty with high probability, which is the key feasibility
+    condition for the greedy construction; additionally, the fundamental homology
+    class of a cross-polytope boundary provides a universal topological witness that
+    is independent of the specific random structure.
 
     '
-  cost_paid: 'The density parameter must satisfy a polynomial decay constraint (exponent ≥ 2i for the
-    inequality, ≥ 10 for the equality in dimension 1), restricting the result to a middling-density regime;
-    the reverse inequality (lower bound) requires separate, more involved arguments that do not follow
-    from the geometric witness alone, leaving a gap for general dimension i.
+  cost_paid: 'The density parameter must satisfy a polynomial decay constraint (exponent
+    ≥ 2i for the inequality, ≥ 10 for the equality in dimension 1), restricting the
+    result to a middling-density regime; the reverse inequality (lower bound) requires
+    separate, more involved arguments that do not follow from the geometric witness
+    alone, leaving a gap for general dimension i.
 
     '
   preconditions:
-  - The density parameter p_n must satisfy n·p_n^k → ∞ for all k up to 2i (middling-density of exponent
-    2i)
-  - The structure must be a clique complex (or at least closed under taking faces of cliques) so that
-    neighborhood differences translate into induced subcomplexes
-  - Concentration inequalities (e.g., Chernoff-Hoeffding) must apply to the relevant binomial tail bounds
-    on neighborhood sizes
+  - The density parameter p_n must satisfy n·p_n^k → ∞ for all k up to 2i (middling-density
+    of exponent 2i)
+  - The structure must be a clique complex (or at least closed under taking faces
+    of cliques) so that neighborhood differences translate into induced subcomplexes
+  - Concentration inequalities (e.g., Chernoff-Hoeffding) must apply to the relevant
+    binomial tail bounds on neighborhood sizes
   failure_modes:
-  - If the density parameter decays too rapidly (exponent ≥ 2i), neighborhood differences may vanish,
-    causing the greedy cross-polytope construction to fail at some step
-  - The method certifies only the upper bound κ^i ≤ δ^i; the reverse inequality δ^i ≤ κ^i requires fundamentally
-    different arguments and is unproven for general i
-  - The construction is specific to the clique-complex setting; for more general simplicial complexes
-    without the clique-closure property, neighborhood differences do not directly yield induced subcomplexes
-    with the required topology
+  - If the density parameter decays too rapidly (exponent ≥ 2i), neighborhood differences
+    may vanish, causing the greedy cross-polytope construction to fail at some step
+  - The method certifies only the upper bound κ^i ≤ δ^i; the reverse inequality δ^i
+    ≤ κ^i requires fundamentally different arguments and is unproven for general i
+  - The construction is specific to the clique-complex setting; for more general simplicial
+    complexes without the clique-closure property, neighborhood differences do not
+    directly yield induced subcomplexes with the required topology
 sources:
 - id: ARXIV-1904.08287
-  title: Higher dimensional connectivity and minimal degree of random graphs with an eye towards minimal
-    free resolutions
+  title: Higher dimensional connectivity and minimal degree of random graphs with
+    an eye towards minimal free resolutions
   url: https://arxiv.org/abs/1904.08287
 solves:
 - P-higher-dimensional-connectivity-and-minimal-degree-of-ra
 uses:
-- probabilistic_method_or_concentration
 - greedy_inductive_construction
 breaks_obstacle:
 - topological_to_combinatorial_gap

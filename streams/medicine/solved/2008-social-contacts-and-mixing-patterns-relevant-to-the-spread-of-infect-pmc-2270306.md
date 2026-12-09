@@ -12,156 +12,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3256a0c0ab0b6f4a657484f6bf1b327c4706bf08bbee47db068f25218e128c0c
-one_sentence_insight: Direct diary surveys of social contacts across eight European countries reveal highly
-  assortative, remarkably similar mixing patterns, providing the first empirically grounded contact matrix
-  for epidemic models.
-the_trick: Replace assumed contact structures with a common paper-diary methodology applied to 7,290 participants
-  who recorded 97,904 real contacts over one full day, then feed the observed contact matrix directly
-  into a next-generation epidemic model. This yields an empirically calibrated next-generation matrix
-  K whose elements are proportional to observed contacts between age classes, enabling prediction of age-specific
+one_sentence_insight: Direct diary surveys of social contacts across eight European
+  countries reveal highly assortative, remarkably similar mixing patterns, providing
+  the first empirically grounded contact matrix for epidemic models.
+the_trick: Replace assumed contact structures with a common paper-diary methodology
+  applied to 7,290 participants who recorded 97,904 real contacts over one full day,
+  then feed the observed contact matrix directly into a next-generation epidemic model.
+  This yields an empirically calibrated next-generation matrix K whose elements are
+  proportional to observed contacts between age classes, enabling prediction of age-specific
   incidence during the initial epidemic phase without circular calibration.
-counterfactual: Without direct contact data, modellers would continue calibrating proxy measures (household
-  size, class size, transport statistics) against serological or case-notification data, leaving the contact
-  structure for respiratory pathogens essentially unverified and potentially misleading for intervention
-  planning.
+counterfactual: Without direct contact data, modellers would continue calibrating
+  proxy measures (household size, class size, transport statistics) against serological
+  or case-notification data, leaving the contact structure for respiratory pathogens
+  essentially unverified and potentially misleading for intervention planning.
 enabling_conditions:
-- A standardized paper-diary instrument translated into local languages and administered via multiple
-  recruitment modes (random digit dialling, face-to-face interview, population registers) across eight
-  countries
-- Deliberate oversampling of children and adolescents to capture their epidemiologically critical role
-  in pathogen spread
-- A clear operational definition of contact (skin-to-skin or two-way conversation of three or more words
-  in physical presence) enabling consistent recording across sites
-- Sampling weights derived from Eurostat 2000 census data to correct demographic biases toward population
-  representativeness
+- A standardized paper-diary instrument translated into local languages and administered
+  via multiple recruitment modes (random digit dialling, face-to-face interview, population
+  registers) across eight countries
+- Deliberate oversampling of children and adolescents to capture their epidemiologically
+  critical role in pathogen spread
+- A clear operational definition of contact (skin-to-skin or two-way conversation
+  of three or more words in physical presence) enabling consistent recording across
+  sites
+- Sampling weights derived from Eurostat 2000 census data to correct demographic biases
+  toward population representativeness
 problem_structure:
-  objects: A population of individuals partitioned into discrete age classes (15 five-year bands plus
-    70+), each characterized by demographic attributes (age, sex) and contact events with other individuals,
-    where each contact carries attributes of location, duration, frequency, and physicality.
-  unknown: The age-structured contact matrix K (next-generation matrix) whose elements k_ij give the expected
-    number of contacts between individuals in age class i and age class j, and the resulting age-specific
-    distribution of new infections during the initial epidemic phase.
-  constraints: Contacts are strongly assortative by age (dominant diagonal in the matrix), with secondary
-    diagonals offset by 30–35 years at an order of magnitude lower rate; the population is assumed completely
-    susceptible; contact data are collected over a single day per participant; diary entries are right-censored
+  objects: A population of individuals partitioned into discrete age classes (15 five-year
+    bands plus 70+), each characterized by demographic attributes (age, sex) and contact
+    events with other individuals, where each contact carries attributes of location,
+    duration, frequency, and physicality.
+  unknown: The age-structured contact matrix K (next-generation matrix) whose elements
+    k_ij give the expected number of contacts between individuals in age class i and
+    age class j, and the resulting age-specific distribution of new infections during
+    the initial epidemic phase.
+  constraints: Contacts are strongly assortative by age (dominant diagonal in the
+    matrix), with secondary diagonals offset by 30–35 years at an order of magnitude
+    lower rate; the population is assumed completely susceptible; contact data are
+    collected over a single day per participant; diary entries are right-censored
     at 29 contacts in some countries.
-  objective: Construct an empirically grounded contact matrix from observed diary data and use it to predict
-    which age groups suffer the highest incidence during the initial exponential growth phase of a respiratory
-    or close-contact pathogen.
-  regime: Initial epidemic phase in a completely susceptible population, with contact patterns observed
-    in a mid-2000s European snapshot (May 2005–September 2006) across eight countries with diverse but
-    not randomly selected recruitment infrastructure.
-  invariants: The strong diagonal dominance of the age-assortativity matrix and the overall similarity
-    of contact structure across all eight countries are robust invariants; the mean contact rate of 13.4
-    per participant per day and the location distribution (home 23%, work 21%, school 14%, leisure 16%,
-    travel 3%, other 23%) hold consistently across sites.
+  objective: Construct an empirically grounded contact matrix from observed diary
+    data and use it to predict which age groups suffer the highest incidence during
+    the initial exponential growth phase of a respiratory or close-contact pathogen.
+  regime: Initial epidemic phase in a completely susceptible population, with contact
+    patterns observed in a mid-2000s European snapshot (May 2005–September 2006) across
+    eight countries with diverse but not randomly selected recruitment infrastructure.
+  invariants: The strong diagonal dominance of the age-assortativity matrix and the
+    overall similarity of contact structure across all eight countries are robust
+    invariants; the mean contact rate of 13.4 per participant per day and the location
+    distribution (home 23%, work 21%, school 14%, leisure 16%, travel 3%, other 23%)
+    hold consistently across sites.
 failed_attempts:
-- approach: Indirect calibration of contact structure using proxy measures (household size, class size,
-    transport statistics, workplace size distribution) tuned against serological or case-notification
-    data
+- approach: Indirect calibration of contact structure using proxy measures (household
+    size, class size, transport statistics, workplace size distribution) tuned against
+    serological or case-notification data
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The contact assumptions were tuned to fit disease data, but the disease data itself was
-    shaped by the assumed contact patterns, creating a circular dependency that made it impossible to
-    independently identify the true contact structure.
+  why_it_failed: The contact assumptions were tuned to fit disease data, but the disease
+    data itself was shaped by the assumed contact patterns, creating a circular dependency
+    that made it impossible to independently identify the true contact structure.
   span: s:006
-- approach: Small-scale or nonrepresentative direct contact studies conducted in isolated populations
+- approach: Small-scale or nonrepresentative direct contact studies conducted in isolated
+    populations
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: The few direct contact studies that existed were conducted in small or nonrepresentative
-    populations, leaving open whether their observed mixing patterns could generalize across geographic
-    areas or age distributions.
+  why_it_failed: The few direct contact studies that existed were conducted in small
+    or nonrepresentative populations, leaving open whether their observed mixing patterns
+    could generalize across geographic areas or age distributions.
   span: s:014
-- approach: Reliance on a small number of parameters estimated indirectly from seroepidemiological data
-    to define contact structure for respiratory pathogens
+- approach: Reliance on a small number of parameters estimated indirectly from seroepidemiological
+    data to define contact structure for respiratory pathogens
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Contact structure for respiratory pathogens had been assumed to follow predetermined
-    patterns governed by a small number of parameters estimated indirectly, but these parameters were
-    never validated against direct observation and could not capture the full richness of age, location,
-    duration, and physicality dimensions.
+  why_it_failed: Contact structure for respiratory pathogens had been assumed to follow
+    predetermined patterns governed by a small number of parameters estimated indirectly,
+    but these parameters were never validated against direct observation and could
+    not capture the full richness of age, location, duration, and physicality dimensions.
   span: s:014
 operator_interface:
   requires:
-  - A population-representative sampling frame with demographic weights (census-based) to correct recruitment
-    bias
-  - A well-defined interaction event (binary or graded) that participants can retrospectively enumerate
-    over a bounded time window
-  - A stratification variable (e.g., age band) whose cross-strata interaction rates are hypothesized to
-    differ from within-strata rates
+  - A population-representative sampling frame with demographic weights (census-based)
+    to correct recruitment bias
+  - A well-defined interaction event (binary or graded) that participants can retrospectively
+    enumerate over a bounded time window
+  - A stratification variable (e.g., age band) whose cross-strata interaction rates
+    are hypothesized to differ from within-strata rates
   produces:
-  - An empirical cross-strata interaction-rate matrix whose dominant diagonal encodes assortativity, directly
-    substitutable into any next-generation or compartmental model in place of assumed contact structure
-  - Per-stratum incidence ranking for the initial exponential phase of a spreading process on a fully
-    susceptible population
+  - An empirical cross-strata interaction-rate matrix whose dominant diagonal encodes
+    assortativity, directly substitutable into any next-generation or compartmental
+    model in place of assumed contact structure
+  - Per-stratum incidence ranking for the initial exponential phase of a spreading
+    process on a fully susceptible population
   conflicts_with:
-  - When the spreading process has a long latency relative to the observation window, single-day diary
-    capture misses recurrent or delayed interaction patterns
-  - When the target population is not reachable by the recruitment modality (e.g., highly mobile, institutionalized,
-    or non-literate populations), demographic representativeness collapses
+  - When the spreading process has a long latency relative to the observation window,
+    single-day diary capture misses recurrent or delayed interaction patterns
+  - When the target population is not reachable by the recruitment modality (e.g.,
+    highly mobile, institutionalized, or non-literate populations), demographic representativeness
+    collapses
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: empirical_interaction_matrix_substitution
-  abstract_form: 'Replace an assumed parametric interaction-rate structure in a dynamical model with a
-    directly observed, stratification-resolved interaction-rate matrix obtained from a population-representative
-    diary survey, then propagate the observed matrix through the model to yield empirically grounded predictions.
+  abstract_form: 'Replace an assumed parametric interaction-rate structure in a dynamical
+    model with a directly observed, stratification-resolved interaction-rate matrix
+    obtained from a population-representative diary survey, then propagate the observed
+    matrix through the model to yield empirically grounded predictions.
 
     '
-  before_state: 'A dynamical model of a spreading process whose interaction-rate structure is parameterized
-    by a small number of free parameters calibrated indirectly against outcome data (e.g., seroprevalence,
-    case counts), creating a circular dependency between assumed interaction structure and fitted disease
-    dynamics.
+  before_state: 'A dynamical model of a spreading process whose interaction-rate structure
+    is parameterized by a small number of free parameters calibrated indirectly against
+    outcome data (e.g., seroprevalence, case counts), creating a circular dependency
+    between assumed interaction structure and fitted disease dynamics.
 
     '
-  obstacle: 'The interaction-rate structure is unobserved and must be inferred from outcome data, but
-    the outcome data is itself shaped by the assumed interaction structure, making the inference circular
-    and the resulting contact matrix unvalidated.
+  obstacle: 'The interaction-rate structure is unobserved and must be inferred from
+    outcome data, but the outcome data is itself shaped by the assumed interaction
+    structure, making the inference circular and the resulting contact matrix unvalidated.
 
     '
-  transformation: 'Conduct a standardized, population-representative diary survey across multiple sites
-    to directly enumerate pairwise interaction events stratified by demographic band, location, duration,
-    and physicality; aggregate the enumerated events into a cross-strata interaction-rate matrix; substitute
-    this matrix into the next-generation operator of the dynamical model in place of the assumed parametric
+  transformation: 'Conduct a standardized, population-representative diary survey
+    across multiple sites to directly enumerate pairwise interaction events stratified
+    by demographic band, location, duration, and physicality; aggregate the enumerated
+    events into a cross-strata interaction-rate matrix; substitute this matrix into
+    the next-generation operator of the dynamical model in place of the assumed parametric
     form.
 
     '
-  invariant_exploited: 'Cross-site structural invariance of the interaction matrix: despite geographic,
-    cultural, and demographic diversity, the normalized interaction-rate matrix exhibits a consistent
-    dominant-diagonal (assortative) structure across all surveyed sites, implying that the matrix captures
-    a robust social-organizational invariant rather than a site-specific artifact.
+  invariant_exploited: 'Cross-site structural invariance of the interaction matrix:
+    despite geographic, cultural, and demographic diversity, the normalized interaction-rate
+    matrix exhibits a consistent dominant-diagonal (assortative) structure across
+    all surveyed sites, implying that the matrix captures a robust social-organizational
+    invariant rather than a site-specific artifact.
 
     '
-  cost_paid: 'Single-day observation window per participant (misses seasonal and longitudinal variation);
-    right-censoring of high-interaction individuals due to finite diary capacity; recruitment bias requiring
-    post-hoc demographic weighting; geographic coverage limited to surveyed sites, requiring extrapolation
-    for unsurveyed regions.
+  cost_paid: 'Single-day observation window per participant (misses seasonal and longitudinal
+    variation); right-censoring of high-interaction individuals due to finite diary
+    capacity; recruitment bias requiring post-hoc demographic weighting; geographic
+    coverage limited to surveyed sites, requiring extrapolation for unsurveyed regions.
 
     '
   preconditions:
-  - A stratification variable exists whose cross-strata interaction rates are hypothesized to differ materially
-    from within-strata rates
-  - Participants can reliably recall and enumerate interaction events over the observation window
-  - A common data-collection instrument can be standardized across sites while accommodating local recruitment
-    infrastructure
+  - A stratification variable exists whose cross-strata interaction rates are hypothesized
+    to differ materially from within-strata rates
+  - Participants can reliably recall and enumerate interaction events over the observation
+    window
+  - A common data-collection instrument can be standardized across sites while accommodating
+    local recruitment infrastructure
   - Demographic census data are available to construct post-stratification weights
   failure_modes:
-  - If the interaction process is dominated by rare long-range events (e.g., travel-driven superspreading),
-    a single-day local diary systematically undercounts the relevant tail
-  - If the population is partially non-susceptible at the time of measurement (e.g., pre-existing immunity),
-    the next-generation matrix derived from raw contacts overestimates early-phase growth
-  - If cross-site structural invariance does not hold (e.g., during rapid social change or policy-driven
-    behavioral shifts), the matrix from one site cannot be projected to another without re-survey
-  - If the interaction definition (e.g., "three or more words in physical presence") excludes the actual
-    transmission-relevant interaction modality (e.g., aerosol exposure without conversation), the matrix
-    is structurally biased
+  - If the interaction process is dominated by rare long-range events (e.g., travel-driven
+    superspreading), a single-day local diary systematically undercounts the relevant
+    tail
+  - If the population is partially non-susceptible at the time of measurement (e.g.,
+    pre-existing immunity), the next-generation matrix derived from raw contacts overestimates
+    early-phase growth
+  - If cross-site structural invariance does not hold (e.g., during rapid social change
+    or policy-driven behavioral shifts), the matrix from one site cannot be projected
+    to another without re-survey
+  - If the interaction definition (e.g., "three or more words in physical presence")
+    excludes the actual transmission-relevant interaction modality (e.g., aerosol
+    exposure without conversation), the matrix is structurally biased
 sources:
 - id: PMC-2270306
-  title: Social Contacts and Mixing Patterns Relevant to the Spread of Infectious Diseases
+  title: Social Contacts and Mixing Patterns Relevant to the Spread of Infectious
+    Diseases
   url: https://doi.org/10.1371/journal.pmed.0050074
 solves:
 - P-social-contacts-and-mixing-patterns-relevant-to-the-spre
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - unvalidated-proxy-contact-assumption
 depends_on: []

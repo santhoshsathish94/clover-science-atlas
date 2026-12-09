@@ -175,9 +175,7 @@ sources:
   url: https://doi.org/10.1038/s41586-020-2012-7
 solves:
 - P-a-pneumonia-outbreak-associated-with-a-new-coronavirus-o
-uses:
-- orthogonalization-or-nuisance-cancellation
-- problem-reduction-or-unified-interface
+uses: []
 breaks_obstacle:
 - hypothesis-free-unknown-target-identification
 depends_on: []

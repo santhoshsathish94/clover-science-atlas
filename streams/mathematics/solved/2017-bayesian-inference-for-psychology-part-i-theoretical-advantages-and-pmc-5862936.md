@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-5862936
 kind: solved_problem
-title: 'Bayesian inference for psychology. Part I: Theoretical advantages and practical ramifications'
+title: 'Bayesian inference for psychology. Part I: Theoretical advantages and practical
+  ramifications'
 year: 2017
 streams:
 - mathematics
@@ -12,126 +13,153 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 3361d488c4abd5110948365e7439ea7332f59d5ceb3b7a0a7def715374b2997b
-one_sentence_insight: Bayesian inference replaces the logically invalid leap from a p value to hypothesis
-  acceptance with coherent, continuous evidence quantification via Bayes factors and posterior distributions.
-the_trick: Combine a prior distribution encoding pre-data knowledge with the likelihood of the observed
-  data to produce a posterior distribution that directly answers "how likely is parameter θ given these
-  data?" rather than averaging over hypothetical unobserved datasets. A Bayes factor then compares predictive
-  adequacy of two competing models on a continuous evidence scale, allowing quantification of evidence
-  in favor of both the alternative and the null hypothesis.
-counterfactual: Without Bayesian machinery, researchers are locked into p-value NHST whose central quantity
-  — the probability of data given the null — is routinely misread as the probability of the null given
-  the data, a transition that is logically invalid because it ignores prior plausibility. Confidence intervals,
-  offered as a reform, are pre-data constructs defined by average performance across hypothetical repeated
+one_sentence_insight: Bayesian inference replaces the logically invalid leap from
+  a p value to hypothesis acceptance with coherent, continuous evidence quantification
+  via Bayes factors and posterior distributions.
+the_trick: Combine a prior distribution encoding pre-data knowledge with the likelihood
+  of the observed data to produce a posterior distribution that directly answers "how
+  likely is parameter θ given these data?" rather than averaging over hypothetical
+  unobserved datasets. A Bayes factor then compares predictive adequacy of two competing
+  models on a continuous evidence scale, allowing quantification of evidence in favor
+  of both the alternative and the null hypothesis.
+counterfactual: Without Bayesian machinery, researchers are locked into p-value NHST
+  whose central quantity — the probability of data given the null — is routinely misread
+  as the probability of the null given the data, a transition that is logically invalid
+  because it ignores prior plausibility. Confidence intervals, offered as a reform,
+  are pre-data constructs defined by average performance across hypothetical repeated
   samples and cannot guarantee coherence or condition on what is actually known.
 enabling_conditions:
-- A prior distribution must be specified over the parameter of interest, even if a default uniform prior
-  is used.
-- Bayes' theorem provides the coherent update rule from prior through likelihood to posterior.
-- Bayes factors are computed as the ratio of prior to posterior ordinate at the null value, yielding a
-  continuous evidence scale.
-- Sequential updating (posterior becomes next prior) guarantees coherence across batch and sequential
-  analyses.
-- Free open-source software (JASP) makes posterior computation accessible without specialized expertise.
+- A prior distribution must be specified over the parameter of interest, even if a
+  default uniform prior is used.
+- Bayes' theorem provides the coherent update rule from prior through likelihood to
+  posterior.
+- Bayes factors are computed as the ratio of prior to posterior ordinate at the null
+  value, yielding a continuous evidence scale.
+- Sequential updating (posterior becomes next prior) guarantees coherence across batch
+  and sequential analyses.
+- Free open-source software (JASP) makes posterior computation accessible without
+  specialized expertise.
 problem_structure:
-  objects: A parameter θ (e.g., a population correlation ρ), a prior distribution over θ, a likelihood
-    function for observed data, a posterior distribution, and a Bayes factor comparing two competing models
-    (H₀ vs. H₁).
-  unknown: The posterior distribution of θ given observed data, and the Bayes factor quantifying relative
-    predictive adequacy of H₁ versus H₀.
-  constraints: The inferential framework must condition on the actually observed data (not hypothetical
-    repetitions), must be coherent (sequential and batch analyses yield identical conclusions), and must
-    allow evidence in favor of both H₀ and H₁ on a continuous scale.
-  objective: Produce a direct probability statement about the parameter given the data, and a continuous
-    evidence ratio that overcomes the logical invalidity of p-value-to-hypothesis leaps.
-  regime: Standard parametric inference with moderate sample sizes in psychology; the framework is designed
-    to work without asymptotic approximations and remains valid regardless of the researcher's sampling
-    plan or stopping rule.
-  invariants: Coherence — the posterior after datum i becomes the prior for datum i+1, guaranteeing that
-    sequential and batch analyses converge to the same conclusion. The Bayes factor identity (ratio of
-    Bayes factors equals ratio of prior densities at the null) holds as a structural invariant of the
-    framework.
+  objects: A parameter θ (e.g., a population correlation ρ), a prior distribution
+    over θ, a likelihood function for observed data, a posterior distribution, and
+    a Bayes factor comparing two competing models (H₀ vs. H₁).
+  unknown: The posterior distribution of θ given observed data, and the Bayes factor
+    quantifying relative predictive adequacy of H₁ versus H₀.
+  constraints: The inferential framework must condition on the actually observed data
+    (not hypothetical repetitions), must be coherent (sequential and batch analyses
+    yield identical conclusions), and must allow evidence in favor of both H₀ and
+    H₁ on a continuous scale.
+  objective: Produce a direct probability statement about the parameter given the
+    data, and a continuous evidence ratio that overcomes the logical invalidity of
+    p-value-to-hypothesis leaps.
+  regime: Standard parametric inference with moderate sample sizes in psychology;
+    the framework is designed to work without asymptotic approximations and remains
+    valid regardless of the researcher's sampling plan or stopping rule.
+  invariants: Coherence — the posterior after datum i becomes the prior for datum
+    i+1, guaranteeing that sequential and batch analyses converge to the same conclusion.
+    The Bayes factor identity (ratio of Bayes factors equals ratio of prior densities
+    at the null) holds as a structural invariant of the framework.
 failed_attempts:
 - approach: p-value null hypothesis significance testing (NHST)
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: The p value is defined as the probability of obtaining results at least as extreme as
-    those observed given that the null hypothesis is true, but researchers routinely misinterpret it as
-    the probability of the null given the data — a logically invalid transition because the p value does
-    not account for the prior plausibility of the null hypothesis.
+  why_it_failed: The p value is defined as the probability of obtaining results at
+    least as extreme as those observed given that the null hypothesis is true, but
+    researchers routinely misinterpret it as the probability of the null given the
+    data — a logically invalid transition because the p value does not account for
+    the prior plausibility of the null hypothesis.
   span: s:005
 - approach: Confidence intervals (the 'new statistics' reform)
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Confidence intervals are pre-data constructs defined by average performance across hypothetical
-    repeated samples, not by the specific data at hand; they are prone to the same fallacies and misinterpretations
-    as p values, presume the effect exists, and cannot guarantee coherence when combining information
-    from different sources.
+  why_it_failed: Confidence intervals are pre-data constructs defined by average performance
+    across hypothetical repeated samples, not by the specific data at hand; they are
+    prone to the same fallacies and misinterpretations as p values, presume the effect
+    exists, and cannot guarantee coherence when combining information from different
+    sources.
   span: s:008
 - approach: Relevant-subsets averaging in classical inference
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: Averaging across fundamentally different hypothetical datasets can produce conclusions
-    that are meaningless for the actual observed data, as illustrated by the scale example where a malfunctioning
-    scale still yields a classical confidence of 95% because the procedure is defined over repetitions,
-    not the data at hand.
+  why_it_failed: Averaging across fundamentally different hypothetical datasets can
+    produce conclusions that are meaningless for the actual observed data, as illustrated
+    by the scale example where a malfunctioning scale still yields a classical confidence
+    of 95% because the procedure is defined over repetitions, not the data at hand.
   span: s:036
 operator_interface:
   requires:
-  - A parameterized statistical model with a well-defined likelihood function over observed data
+  - A parameterized statistical model with a well-defined likelihood function over
+    observed data
   - A prior distribution specified over the parameter(s) of interest (may be default/uninformative)
   - Observed data conditioned upon (not hypothetical repeated samples)
   produces:
-  - A posterior distribution giving direct probability statements about the parameter given observed data
+  - A posterior distribution giving direct probability statements about the parameter
+    given observed data
   - A Bayes factor quantifying continuous evidence ratio between two competing models
-  - Coherent sequential updating where posterior after datum i becomes prior for datum i+1
+  - Coherent sequential updating where posterior after datum i becomes prior for datum
+    i+1
   conflicts_with:
   - When no agreed prior exists and prior sensitivity dominates conclusions
   - When posterior computation is analytically intractable without approximation software
-  - When Bayes factors are misread as direct hypothesis probabilities rather than evidence ratios
+  - When Bayes factors are misread as direct hypothesis probabilities rather than
+    evidence ratios
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a logically invalid inferential leap (from a data-extremity statistic to hypothesis
+  abstract_form: 'Replace a logically invalid inferential leap (from a data-extremity
+    statistic to hypothesis
 
-    acceptance) with a coherent, continuous evidence quantification by combining a prior
+    acceptance) with a coherent, continuous evidence quantification by combining a
+    prior
 
-    distribution over parameters with the likelihood of observed data via Bayes'' theorem,
+    distribution over parameters with the likelihood of observed data via Bayes''
+    theorem,
 
     yielding a posterior that directly answers the actual inferential question.
 
     '
-  before_state: 'A scalar test statistic computed under a null model, routinely misinterpreted as the
+  before_state: 'A scalar test statistic computed under a null model, routinely misinterpreted
+    as the
 
     probability of the null given data — a logically invalid inversion — with no mechanism
 
-    to incorporate pre-data knowledge, no ability to quantify evidence in favor of the null,
+    to incorporate pre-data knowledge, no ability to quantify evidence in favor of
+    the null,
 
-    and conclusions defined by averaging over hypothetical unobserved datasets rather than
+    and conclusions defined by averaging over hypothetical unobserved datasets rather
+    than
 
     conditioning on the actual observed data.
 
     '
-  obstacle: 'The inferential quantity available (probability of data given null) is not the quantity
+  obstacle: 'The inferential quantity available (probability of data given null) is
+    not the quantity
 
-    needed (probability of hypothesis given data); the gap cannot be bridged by any monotone
+    needed (probability of hypothesis given data); the gap cannot be bridged by any
+    monotone
 
-    transformation of the test statistic because the needed quantity depends on prior plausibility
+    transformation of the test statistic because the needed quantity depends on prior
+    plausibility
 
-    and the specific observed data, neither of which enters the frequentist sampling distribution.
+    and the specific observed data, neither of which enters the frequentist sampling
+    distribution.
 
     '
-  transformation: '(1) Specify a prior distribution π(θ) encoding pre-data plausibility over the parameter
-    space.
+  transformation: '(1) Specify a prior distribution π(θ) encoding pre-data plausibility
+    over the parameter space.
 
     (2) Compute the likelihood L(data | θ) of the observed data under the model.
 
-    (3) Apply Bayes'' theorem to obtain the posterior p(θ | data) ∝ π(θ) · L(data | θ),
+    (3) Apply Bayes'' theorem to obtain the posterior p(θ | data) ∝ π(θ) · L(data
+    | θ),
 
-    which is a direct probability distribution over the parameter conditioned on observed data.
+    which is a direct probability distribution over the parameter conditioned on observed
+    data.
 
-    (4) For hypothesis comparison, compute the Bayes factor as the ratio of marginal likelihoods
+    (4) For hypothesis comparison, compute the Bayes factor as the ratio of marginal
+    likelihoods
 
-    (or equivalently the ratio of prior-to-posterior ordinates at the null point), yielding a
+    (or equivalently the ratio of prior-to-posterior ordinates at the null point),
+    yielding a
 
     continuous evidence scale rather than a binary reject/fail-to-reject decision.
 
@@ -140,47 +168,57 @@ operator_card:
     coherence between batch and sequential analyses.
 
     '
-  invariant_exploited: 'Coherence under sequential updating: the posterior after observing a subset of
-    data is
+  invariant_exploited: 'Coherence under sequential updating: the posterior after observing
+    a subset of data is
 
-    guaranteed to be a valid prior for subsequent data, ensuring that the order of data
+    guaranteed to be a valid prior for subsequent data, ensuring that the order of
+    data
 
-    collection does not affect the final conclusion — an algebraic consistency property of
+    collection does not affect the final conclusion — an algebraic consistency property
+    of
 
     conditional probability that has no frequentist analogue.
 
     '
-  cost_paid: '(1) A prior distribution must be specified, introducing a subjective element whose
+  cost_paid: '(1) A prior distribution must be specified, introducing a subjective
+    element whose
 
     sensitivity must be checked; (2) posterior computation may be analytically intractable,
 
     requiring numerical approximation (MCMC, variational methods, or specialized software);
 
-    (3) model comparison via Bayes factors requires marginal likelihood integration over the
+    (3) model comparison via Bayes factors requires marginal likelihood integration
+    over the
 
-    full parameter space, which is computationally more expensive than computing a point test statistic.
+    full parameter space, which is computationally more expensive than computing a
+    point test statistic.
 
     '
   preconditions:
-  - A well-defined parametric or semi-parametric likelihood function exists for the observed data
-  - A prior distribution (informative or default) can be specified over the parameter space
-  - The observed data are treated as fixed and conditioned upon (not averaged over hypothetical replications)
+  - A well-defined parametric or semi-parametric likelihood function exists for the
+    observed data
+  - A prior distribution (informative or default) can be specified over the parameter
+    space
+  - The observed data are treated as fixed and conditioned upon (not averaged over
+    hypothetical replications)
   failure_modes:
-  - When the choice of prior is genuinely contentious and no default is agreed upon, different priors
-    yield materially different posteriors and Bayes factors
-  - When the model is so complex that posterior computation is intractable without specialized numerical
-    methods
-  - When Bayes factors are misinterpreted as direct probabilities of hypotheses rather than as evidence
-    ratios, replicating the same misinterpretation error identified in p-value usage
-  - When the prior is so concentrated that it overwhelms the likelihood, making the data effectively irrelevant
+  - When the choice of prior is genuinely contentious and no default is agreed upon,
+    different priors yield materially different posteriors and Bayes factors
+  - When the model is so complex that posterior computation is intractable without
+    specialized numerical methods
+  - When Bayes factors are misinterpreted as direct probabilities of hypotheses rather
+    than as evidence ratios, replicating the same misinterpretation error identified
+    in p-value usage
+  - When the prior is so concentrated that it overwhelms the likelihood, making the
+    data effectively irrelevant
 sources:
 - id: PMC-5862936
-  title: 'Bayesian inference for psychology. Part I: Theoretical advantages and practical ramifications'
+  title: 'Bayesian inference for psychology. Part I: Theoretical advantages and practical
+    ramifications'
   url: https://doi.org/10.3758/s13423-017-1343-3
 solves:
 - P-bayesian-inference-for-psychology-part-i-theoretical-adv
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - p_value_to_hypothesis_acceptance_fallacy
 - predata_frequentist_averaging_incoherence

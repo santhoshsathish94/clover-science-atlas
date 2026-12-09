@@ -12,145 +12,162 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-nd
 source_sha256: 007824568ba7f62e77e011de5de7e3c42e9f7947d78aa9619c17c5836811bb35
-one_sentence_insight: Adult-born oligodendrocytes in the optic nerve remodel existing myelin by producing
-  many more but much shorter internodes than developmentally born oligodendrocytes.
-the_trick: The authors compared oligodendrocyte production rates in the almost fully myelinated optic
-  nerve versus the corpus callosum, which contains over 70% unmyelinated axons; if adult-born oligodendrocytes
-  only myelinated naked axons, the optic nerve should show minimal genesis, but it showed robust production.
-  They then used Pdgfra-CreERT2 fate-mapping combined with Tau-mGFP morphology reporters to show that
-  adult-born oligodendrocytes produce roughly three times more internodes at less than one-third the length,
-  while total myelin sheath length per cell remains approximately conserved.
-counterfactual: Without the optic nerve as a near-complete myelination test case, there is no way to distinguish
-  de novo myelination from remodeling using birthdate alone. Without the CreERT2 fate-mapping system,
-  adult-born oligodendrocytes cannot be distinguished from developmentally born ones, making internode-length
-  scaling by birthdate impossible to measure.
+one_sentence_insight: Adult-born oligodendrocytes in the optic nerve remodel existing
+  myelin by producing many more but much shorter internodes than developmentally born
+  oligodendrocytes.
+the_trick: The authors compared oligodendrocyte production rates in the almost fully
+  myelinated optic nerve versus the corpus callosum, which contains over 70% unmyelinated
+  axons; if adult-born oligodendrocytes only myelinated naked axons, the optic nerve
+  should show minimal genesis, but it showed robust production. They then used Pdgfra-CreERT2
+  fate-mapping combined with Tau-mGFP morphology reporters to show that adult-born
+  oligodendrocytes produce roughly three times more internodes at less than one-third
+  the length, while total myelin sheath length per cell remains approximately conserved.
+counterfactual: Without the optic nerve as a near-complete myelination test case,
+  there is no way to distinguish de novo myelination from remodeling using birthdate
+  alone. Without the CreERT2 fate-mapping system, adult-born oligodendrocytes cannot
+  be distinguished from developmentally born ones, making internode-length scaling
+  by birthdate impossible to measure.
 enabling_conditions:
-- EdU cumulative labeling replaces BrdU, eliminating antigen-retrieval artifacts that caused a 50% underestimate
-  of the growth fraction
-- Pdgfra-CreERT2 transgenic mice with Cre-sensitive reporters (R26R-YFP for fate mapping, Tau-mGFP for
-  morphology) enable unambiguous birthdate tracking of adult-born oligodendrocytes
-- Optic nerve serves as a near-complete myelination baseline (98.8% myelinated by P112), providing a clean
-  contrast to corpus callosum
-- Electron microscopy confirms structural normality and g-ratio differences of postnatal myelin formed
-  after P120
+- EdU cumulative labeling replaces BrdU, eliminating antigen-retrieval artifacts that
+  caused a 50% underestimate of the growth fraction
+- Pdgfra-CreERT2 transgenic mice with Cre-sensitive reporters (R26R-YFP for fate mapping,
+  Tau-mGFP for morphology) enable unambiguous birthdate tracking of adult-born oligodendrocytes
+- Optic nerve serves as a near-complete myelination baseline (98.8% myelinated by
+  P112), providing a clean contrast to corpus callosum
+- Electron microscopy confirms structural normality and g-ratio differences of postnatal
+  myelin formed after P120
 problem_structure:
-  objects: Oligodendrocyte precursor cells (OPs) and their differentiated oligodendrocyte progeny across
-    CNS regions (optic nerve, corpus callosum, spinal cord, cortex), characterized by birthdate, internode
-    count, internode length, and total myelin sheath length per cell.
-  unknown: The functional role of adult-born oligodendrocytes — whether they perform de novo myelination
-    of naked axons or remodel existing myelin sheaths — and how internode morphology scales with oligodendrocyte
-    birthdate.
-  constraints: By P112 approximately 98.8% of optic nerve axons are already myelinated, leaving only ~1%
-    naked axons available for de novo myelination. Total myelin sheath length per oligodendrocyte is approximately
-    conserved (~1600–1700 μm) regardless of birthdate, constraining the product of internode number and
-    length.
-  objective: Determine whether adult-born oligodendrocyte genesis is driven by de novo myelination or
-    myelin remodeling, and quantify how internode number and length depend on oligodendrocyte birthdate.
-  regime: Postnatal adult CNS (P60 onward) in mice, across multiple white-matter and gray-matter regions,
-    with cumulative labeling windows up to 320 days post-tamoxifen.
-  invariants: Total myelin sheath length per oligodendrocyte is approximately conserved between early-born
-    and late-born cells (~1600 μm vs ~1700 μm). Internode length is determined by birthdate, not by elapsed
-    time after birth — comparing P50+30 versus P50+65 shows no significant change.
+  objects: Oligodendrocyte precursor cells (OPs) and their differentiated oligodendrocyte
+    progeny across CNS regions (optic nerve, corpus callosum, spinal cord, cortex),
+    characterized by birthdate, internode count, internode length, and total myelin
+    sheath length per cell.
+  unknown: The functional role of adult-born oligodendrocytes — whether they perform
+    de novo myelination of naked axons or remodel existing myelin sheaths — and how
+    internode morphology scales with oligodendrocyte birthdate.
+  constraints: By P112 approximately 98.8% of optic nerve axons are already myelinated,
+    leaving only ~1% naked axons available for de novo myelination. Total myelin sheath
+    length per oligodendrocyte is approximately conserved (~1600–1700 μm) regardless
+    of birthdate, constraining the product of internode number and length.
+  objective: Determine whether adult-born oligodendrocyte genesis is driven by de
+    novo myelination or myelin remodeling, and quantify how internode number and length
+    depend on oligodendrocyte birthdate.
+  regime: Postnatal adult CNS (P60 onward) in mice, across multiple white-matter and
+    gray-matter regions, with cumulative labeling windows up to 320 days post-tamoxifen.
+  invariants: Total myelin sheath length per oligodendrocyte is approximately conserved
+    between early-born and late-born cells (~1600 μm vs ~1700 μm). Internode length
+    is determined by birthdate, not by elapsed time after birth — comparing P50+30
+    versus P50+65 shows no significant change.
 failed_attempts:
-- approach: Cumulative BrdU labeling to estimate the growth fraction of oligodendrocyte precursors
+- approach: Cumulative BrdU labeling to estimate the growth fraction of oligodendrocyte
+    precursors
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: BrdU required harsh antigen retrieval that likely damaged the marker or inhibited cell
-    division, causing the growth fraction to be underestimated at ~50% instead of the true ~100%, which
-    in turn led to a 2-fold underestimation of cell-cycle time at all ages.
+  why_it_failed: BrdU required harsh antigen retrieval that likely damaged the marker
+    or inhibited cell division, causing the growth fraction to be underestimated at
+    ~50% instead of the true ~100%, which in turn led to a 2-fold underestimation
+    of cell-cycle time at all ages.
   span: s:021
-- approach: Reliance on conventional markers without genetic fate-mapping to distinguish adult-born from
-    developmentally born oligodendrocytes
+- approach: Reliance on conventional markers without genetic fate-mapping to distinguish
+    adult-born from developmentally born oligodendrocytes
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Without a Cre-dependent genetic fate-mapping system, it was impossible to track the birthdate,
-    morphology, and internode output of individual adult-born oligodendrocytes in situ, making it unidentifiable
-    whether new oligodendrocytes were adding myelin to naked axons or remodeling existing sheaths.
+  why_it_failed: Without a Cre-dependent genetic fate-mapping system, it was impossible
+    to track the birthdate, morphology, and internode output of individual adult-born
+    oligodendrocytes in situ, making it unidentifiable whether new oligodendrocytes
+    were adding myelin to naked axons or remodeling existing sheaths.
   span: s:004
 operator_interface:
   requires:
-  - A system with continuous production of functional units whose purpose is ambiguous (de novo creation
-    vs. maintenance/remodeling)
-  - At least two contrasting sub-environments differing in saturation level of the target substrate
-  - A selective labeling mechanism to temporally tag and track newly produced units versus pre-existing
-    ones
-  - A quantitative morphological or functional metric that can distinguish the two competing hypotheses
+  - A system with continuous production of functional units whose purpose is ambiguous
+    (de novo creation vs. maintenance/remodeling)
+  - At least two contrasting sub-environments differing in saturation level of the
+    target substrate
+  - A selective labeling mechanism to temporally tag and track newly produced units
+    versus pre-existing ones
+  - A quantitative morphological or functional metric that can distinguish the two
+    competing hypotheses
   produces:
-  - Disambiguated functional role (de novo vs. remodeling) of continuously produced units via comparative
-    rate and morphology analysis
+  - Disambiguated functional role (de novo vs. remodeling) of continuously produced
+    units via comparative rate and morphology analysis
   - Quantitative scaling law linking production epoch to output morphology
-  - Corrected measurement of system parameters (e.g., growth fraction) free from labeling-agent artifacts
+  - Corrected measurement of system parameters (e.g., growth fraction) free from labeling-agent
+    artifacts
   conflicts_with:
-  - Systems where both de novo and remodeling contributions are simultaneously active and cannot be separated
-    by environmental contrast alone
-  - Systems where the labeling mechanism itself alters the quantity being measured (e.g., agent inhibits
-    proliferation)
+  - Systems where both de novo and remodeling contributions are simultaneously active
+    and cannot be separated by environmental contrast alone
+  - Systems where the labeling mechanism itself alters the quantity being measured
+    (e.g., agent inhibits proliferation)
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: contrastive_saturation_inference
-  abstract_form: 'Infer the functional role of a continuously produced entity by comparing its production
-    rate and output morphology across two environments that differ in substrate saturation, exploiting
-    the fact that de novo creation predicts production cessation at saturation while maintenance/remodeling
-    predicts sustained production.
+  abstract_form: 'Infer the functional role of a continuously produced entity by comparing
+    its production rate and output morphology across two environments that differ
+    in substrate saturation, exploiting the fact that de novo creation predicts production
+    cessation at saturation while maintenance/remodeling predicts sustained production.
 
     '
-  before_state: 'A system continuously produces new functional units; two competing hypotheses exist for
-    their purpose (additive creation on empty substrate vs. replacement/remodeling of existing units);
-    direct observation cannot distinguish the hypotheses because both produce observable new units.
+  before_state: 'A system continuously produces new functional units; two competing
+    hypotheses exist for their purpose (additive creation on empty substrate vs. replacement/remodeling
+    of existing units); direct observation cannot distinguish the hypotheses because
+    both produce observable new units.
 
     '
-  obstacle: 'The functional role of newly produced units is observationally degenerate — both hypotheses
-    predict the presence of new units, and the system lacks a natural stopping condition that would differentiate
-    them. Additionally, the measurement tool (labeling agent) may itself suppress the signal (underestimate
-    production rate), compounding the ambiguity.
+  obstacle: 'The functional role of newly produced units is observationally degenerate
+    — both hypotheses predict the presence of new units, and the system lacks a natural
+    stopping condition that would differentiate them. Additionally, the measurement
+    tool (labeling agent) may itself suppress the signal (underestimate production
+    rate), compounding the ambiguity.
 
     '
-  transformation: '(1) Replace the measurement tool with one that does not artifactually suppress the
-    signal, correcting the production-rate estimate. (2) Selectively tag units born at a known time via
-    inducible genetic labeling. (3) Compare production rates and output morphology in a saturated environment
-    (substrate nearly fully occupied) versus an unsaturated environment (substrate largely empty). (4)
-    If production persists in the saturated environment at rates far exceeding remaining unoccupied substrate,
-    infer remodeling; if output morphology shifts systematically with birth epoch, quantify the remodeling
-    signature.
+  transformation: '(1) Replace the measurement tool with one that does not artifactually
+    suppress the signal, correcting the production-rate estimate. (2) Selectively
+    tag units born at a known time via inducible genetic labeling. (3) Compare production
+    rates and output morphology in a saturated environment (substrate nearly fully
+    occupied) versus an unsaturated environment (substrate largely empty). (4) If
+    production persists in the saturated environment at rates far exceeding remaining
+    unoccupied substrate, infer remodeling; if output morphology shifts systematically
+    with birth epoch, quantify the remodeling signature.
 
     '
-  invariant_exploited: 'Conservation of total output per unit across birth epochs (total myelin sheath
-    length per cell is approximately constant regardless of when the cell was born), even though the distribution
-    across sub-units (internode number × length) changes dramatically — this invariant constrains the
-    remodeling hypothesis and rules out progressive degradation.
+  invariant_exploited: 'Conservation of total output per unit across birth epochs
+    (total myelin sheath length per cell is approximately constant regardless of when
+    the cell was born), even though the distribution across sub-units (internode number
+    × length) changes dramatically — this invariant constrains the remodeling hypothesis
+    and rules out progressive degradation.
 
     '
-  cost_paid: 'Requires a naturally or experimentally available saturated environment for contrast; requires
-    inducible genetic labeling system with temporal precision; requires longitudinal tracking over sufficient
-    time to observe morphological differences; the inference is indirect (comparative) rather than direct
-    mechanistic proof of the remodeling process.
+  cost_paid: 'Requires a naturally or experimentally available saturated environment
+    for contrast; requires inducible genetic labeling system with temporal precision;
+    requires longitudinal tracking over sufficient time to observe morphological differences;
+    the inference is indirect (comparative) rather than direct mechanistic proof of
+    the remodeling process.
 
     '
   preconditions:
   - A system with demonstrable continuous production of functional units over time
-  - At least two sub-environments with contrasting substrate saturation levels (one near-complete, one
-    with substantial unoccupied substrate)
-  - A selective temporal tagging mechanism that distinguishes newly produced units from pre-existing ones
-    without altering their behavior
-  - A quantitative output metric sensitive enough to detect morphological or functional differences between
-    birth cohorts
+  - At least two sub-environments with contrasting substrate saturation levels (one
+    near-complete, one with substantial unoccupied substrate)
+  - A selective temporal tagging mechanism that distinguishes newly produced units
+    from pre-existing ones without altering their behavior
+  - A quantitative output metric sensitive enough to detect morphological or functional
+    differences between birth cohorts
   failure_modes:
-  - If both de novo creation and remodeling are simultaneously active and the saturated environment still
-    contains enough unoccupied substrate to account for all new production, the hypotheses remain confounded
-  - If the labeling agent itself perturbs the production rate or cell behavior, corrected estimates may
-    still be biased
-  - If the system lacks a natural saturated environment, the critical contrast is unavailable and the
-    inference cannot be made
-  - If total output per unit is not conserved across birth epochs, the invariant exploited for validation
-    does not hold and the remodeling interpretation weakens
+  - If both de novo creation and remodeling are simultaneously active and the saturated
+    environment still contains enough unoccupied substrate to account for all new
+    production, the hypotheses remain confounded
+  - If the labeling agent itself perturbs the production rate or cell behavior, corrected
+    estimates may still be biased
+  - If the system lacks a natural saturated environment, the critical contrast is
+    unavailable and the inference cannot be made
+  - If total output per unit is not conserved across birth epochs, the invariant exploited
+    for validation does not hold and the remodeling interpretation weakens
 sources:
 - id: PMC-3842597
   title: 'Oligodendrocyte Dynamics in the Healthy Adult CNS: Evidence for Myelin Remodeling'
   url: https://doi.org/10.1016/j.neuron.2013.01.006
 solves:
 - P-oligodendrocyte-dynamics-in-the-healthy-adult-cns-eviden
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - measurement-artifact-suppresses-signal-detection
 - functional-role-ambiguity-in-continuous-production-system

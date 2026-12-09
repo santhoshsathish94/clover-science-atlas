@@ -165,8 +165,7 @@ sources:
   url: https://doi.org/10.1038/nature12005
 solves:
 - P-dipeptidyl-peptidase-4-is-a-functional-receptor-for-the-
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 depends_on: []

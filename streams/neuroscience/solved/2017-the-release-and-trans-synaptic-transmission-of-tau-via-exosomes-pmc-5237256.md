@@ -12,152 +12,173 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: d61f4c718059a18dde78c3a0b6da90bbeb40eafd8e4fe23709444b69b7e2367b
-one_sentence_insight: Tau protein spreads between anatomically connected neurons as cargo inside exosomes,
-  requiring intact vesicles and synaptic contacts for transmission.
-the_trick: The authors tagged Tau with GFP in N2a cells and purified TauGFP-loaded exosomes from conditioned
-  medium, then used microfluidic devices with physical microgroove barriers to separate somal and neuritic
-  compartments so that exosomes could only reach 2nd-order neurons through synaptic connections. This
-  design allowed direct visualization of TauGFP puncta arriving exclusively in synaptically connected
-  neurons, and sonication of exosomes abolished transmission, proving vesicle integrity is essential.
-counterfactual: Without the microfluidic compartmentalization and vesicle-integrity requirement, one could
-  not distinguish vesicle-mediated trans-synaptic spread from passive extracellular diffusion, and sonicated
-  exosomes would have been indistinguishable from intact ones in a free-diffusion assay.
+one_sentence_insight: Tau protein spreads between anatomically connected neurons as
+  cargo inside exosomes, requiring intact vesicles and synaptic contacts for transmission.
+the_trick: The authors tagged Tau with GFP in N2a cells and purified TauGFP-loaded
+  exosomes from conditioned medium, then used microfluidic devices with physical microgroove
+  barriers to separate somal and neuritic compartments so that exosomes could only
+  reach 2nd-order neurons through synaptic connections. This design allowed direct
+  visualization of TauGFP puncta arriving exclusively in synaptically connected neurons,
+  and sonication of exosomes abolished transmission, proving vesicle integrity is
+  essential.
+counterfactual: Without the microfluidic compartmentalization and vesicle-integrity
+  requirement, one could not distinguish vesicle-mediated trans-synaptic spread from
+  passive extracellular diffusion, and sonicated exosomes would have been indistinguishable
+  from intact ones in a free-diffusion assay.
 enabling_conditions:
-- GFP-tagged Tau (TauGFP) enabling real-time fluorescence visualization of exosomal cargo
-- Microfluidic devices with microgroove barriers physically separating somal and neuritic compartments
-- Sequential differential centrifugation protocol yielding pure exosome populations characterized by nanoparticle
-  tracking (70–100 nm)
-- Proteinase K protection assay with saponin permeabilization to confirm intraluminal encapsulation
-- Time-controlled neuronal maturation (DIV4 vs DIV18 vs DIV25) to gate synaptic contact formation
+- GFP-tagged Tau (TauGFP) enabling real-time fluorescence visualization of exosomal
+  cargo
+- Microfluidic devices with microgroove barriers physically separating somal and neuritic
+  compartments
+- Sequential differential centrifugation protocol yielding pure exosome populations
+  characterized by nanoparticle tracking (70–100 nm)
+- Proteinase K protection assay with saponin permeabilization to confirm intraluminal
+  encapsulation
+- Time-controlled neuronal maturation (DIV4 vs DIV18 vs DIV25) to gate synaptic contact
+  formation
 problem_structure:
-  objects: Exosomes (70–100 nm extracellular vesicles), TauGFP fusion protein (full-length and truncated
-    forms), cultured neuronal populations (1st-order somal neurons, 2nd-order neuritic neurons), microfluidic
-    compartment devices with microgroove barriers, proteinase K and saponin reagents.
-  unknown: Whether Tau pathology propagates via intact exosome-mediated trans-synaptic transmission rather
-    than passive extracellular diffusion, and which Tau species (intact vs truncated, free vs encapsulated)
-    are competent for inter-neuronal transfer.
-  constraints: Exosomal Tau constitutes only ~2–3% of total extracellular Tau, making detection difficult.
-    Only full-length TauGFP (not truncated forms) is packaged into exosomes. Transmission requires intact
-    vesicle membranes and pre-existing synaptic contacts between donor and recipient neurons.
-  objective: Demonstrate that Tau-containing exosomes are the vehicle for trans-synaptic Tau propagation,
-    prove vesicle integrity is necessary, and establish that transmission follows anatomical connectivity
-    rather than differential vulnerability.
-  regime: In vitro cultured neuronal systems (N2a mouse neuroblastoma cells) at defined days in vitro
-    (DIV4–DIV25), with exosome concentrations in the low nanomolar range and Tau cargo at ~2% of total
-    extracellular Tau.
-  invariants: Exosome size distribution peaks at 70–100 nm across preparations. Only intact full-length
-    TauGFP is found inside exosomes (never truncated forms). No exosomes are detected on the neuritic
-    (non-donor) side of compartmentalized devices, confirming unidirectional synaptic release.
+  objects: Exosomes (70–100 nm extracellular vesicles), TauGFP fusion protein (full-length
+    and truncated forms), cultured neuronal populations (1st-order somal neurons,
+    2nd-order neuritic neurons), microfluidic compartment devices with microgroove
+    barriers, proteinase K and saponin reagents.
+  unknown: Whether Tau pathology propagates via intact exosome-mediated trans-synaptic
+    transmission rather than passive extracellular diffusion, and which Tau species
+    (intact vs truncated, free vs encapsulated) are competent for inter-neuronal transfer.
+  constraints: Exosomal Tau constitutes only ~2–3% of total extracellular Tau, making
+    detection difficult. Only full-length TauGFP (not truncated forms) is packaged
+    into exosomes. Transmission requires intact vesicle membranes and pre-existing
+    synaptic contacts between donor and recipient neurons.
+  objective: Demonstrate that Tau-containing exosomes are the vehicle for trans-synaptic
+    Tau propagation, prove vesicle integrity is necessary, and establish that transmission
+    follows anatomical connectivity rather than differential vulnerability.
+  regime: In vitro cultured neuronal systems (N2a mouse neuroblastoma cells) at defined
+    days in vitro (DIV4–DIV25), with exosome concentrations in the low nanomolar range
+    and Tau cargo at ~2% of total extracellular Tau.
+  invariants: Exosome size distribution peaks at 70–100 nm across preparations. Only
+    intact full-length TauGFP is found inside exosomes (never truncated forms). No
+    exosomes are detected on the neuritic (non-donor) side of compartmentalized devices,
+    confirming unidirectional synaptic release.
 failed_attempts:
-- approach: Inferring spread mechanism from anatomical co-localization of Tau pathology in connected brain
-    regions
+- approach: Inferring spread mechanism from anatomical co-localization of Tau pathology
+    in connected brain regions
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Neurons affected by Tau pathology are anatomically connected, making it impossible to
-    distinguish whether spread reflects synaptic connectivity or differential vulnerability of specific
-    neuron types.
+  why_it_failed: Neurons affected by Tau pathology are anatomically connected, making
+    it impossible to distinguish whether spread reflects synaptic connectivity or
+    differential vulnerability of specific neuron types.
   span: s:002
 - approach: Measuring free extracellular Tau as the primary transmission agent
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Exosomal Tau represents only ~2–3% of total extracellular Tau, making the vesicle-bound
-    fraction too scarce to detect reliably, and the debate over whether CSF Tau is intact or truncated,
-    hypophosphorylated or phosphorylated, obscured which species actually matters for transmission.
+  why_it_failed: Exosomal Tau represents only ~2–3% of total extracellular Tau, making
+    the vesicle-bound fraction too scarce to detect reliably, and the debate over
+    whether CSF Tau is intact or truncated, hypophosphorylated or phosphorylated,
+    obscured which species actually matters for transmission.
   span: s:008
-- approach: Inoculating Tau aggregates into brain tissue and tracking spread without controlling for vesicle
-    integrity
+- approach: Inoculating Tau aggregates into brain tissue and tracking spread without
+    controlling for vesicle integrity
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: While inoculation studies showed time-dependent spreading to synaptically connected regions,
-    they could not isolate whether the spreading agent was free protein, vesicle-encapsulated cargo, or
-    aggregate fragments, leaving the transmission pathway and Tau species responsible unresolved.
+  why_it_failed: While inoculation studies showed time-dependent spreading to synaptically
+    connected regions, they could not isolate whether the spreading agent was free
+    protein, vesicle-encapsulated cargo, or aggregate fragments, leaving the transmission
+    pathway and Tau species responsible unresolved.
   span: s:001
 operator_interface:
   requires:
-  - A tagged cargo molecule that can be distinguished from endogenous untagged counterpart via fluorescence
-    or equivalent reporter
-  - A physical compartmentalization scheme that spatially separates source and receiver populations while
-    permitting only specific inter-compartment channels
-  - A membrane-integrity assay (e.g., detergent-permeabilized enzymatic digestion) to confirm cargo is
-    encapsulated rather than surface-adsorbed
-  - Receiver population must possess the specific inter-compartment channel structures (e.g., synaptic
-    contacts) for transmission to occur
+  - A tagged cargo molecule that can be distinguished from endogenous untagged counterpart
+    via fluorescence or equivalent reporter
+  - A physical compartmentalization scheme that spatially separates source and receiver
+    populations while permitting only specific inter-compartment channels
+  - A membrane-integrity assay (e.g., detergent-permeabilized enzymatic digestion)
+    to confirm cargo is encapsulated rather than surface-adsorbed
+  - Receiver population must possess the specific inter-compartment channel structures
+    (e.g., synaptic contacts) for transmission to occur
   produces:
-  - Demonstrated directed transmission of cargo from source to receiver exclusively through intact vesicular
-    carriers across defined inter-compartment channels
-  - Quantitative partition of cargo into intraluminal (protected) vs. surface-accessible (digestible)
-    fractions via permeabilization-digestion assay
-  - Temporal resolution of transmission onset tied to maturation of inter-compartment channels
+  - Demonstrated directed transmission of cargo from source to receiver exclusively
+    through intact vesicular carriers across defined inter-compartment channels
+  - Quantitative partition of cargo into intraluminal (protected) vs. surface-accessible
+    (digestible) fractions via permeabilization-digestion assay
+  - Temporal resolution of transmission onset tied to maturation of inter-compartment
+    channels
   conflicts_with:
-  - If inter-compartment channels are absent or immature, no transmission occurs regardless of vesicle
-    integrity
-  - If vesicle membrane is disrupted (e.g., sonication), cargo transmission ceases even when channels
-    are intact
-  - If cargo is truncated or misfolded, it is not selectively packaged into vesicles and transmission
-    fails
+  - If inter-compartment channels are absent or immature, no transmission occurs regardless
+    of vesicle integrity
+  - If vesicle membrane is disrupted (e.g., sonication), cargo transmission ceases
+    even when channels are intact
+  - If cargo is truncated or misfolded, it is not selectively packaged into vesicles
+    and transmission fails
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A tagged molecular cargo is selectively packaged into membrane-bound vesicular carriers
-    by a source population, transmitted exclusively across defined inter-compartment channels to a receiver
-    population, and internalized only when vesicle membrane integrity is maintained—demonstrating that
-    directed inter-population transfer requires both a physical channel and an intact encapsulating boundary.
+  abstract_form: 'A tagged molecular cargo is selectively packaged into membrane-bound
+    vesicular carriers by a source population, transmitted exclusively across defined
+    inter-compartment channels to a receiver population, and internalized only when
+    vesicle membrane integrity is maintained—demonstrating that directed inter-population
+    transfer requires both a physical channel and an intact encapsulating boundary.
 
     '
-  before_state: 'A source population produces and releases membrane-bound vesicular carriers containing
-    a specific molecular cargo; a receiver population is spatially separated from the source but potentially
-    connected via defined inter-compartment channels. The mode of cargo transfer (vesicular vs. free diffusion)
-    is unknown.
+  before_state: 'A source population produces and releases membrane-bound vesicular
+    carriers containing a specific molecular cargo; a receiver population is spatially
+    separated from the source but potentially connected via defined inter-compartment
+    channels. The mode of cargo transfer (vesicular vs. free diffusion) is unknown.
 
     '
-  obstacle: 'Source and receiver populations are anatomically connected, making it impossible to distinguish
-    whether cargo transfer occurs through directed vesicular transport across specific channels or through
-    passive diffusion in the shared extracellular space. Additionally, the cargo is present at low abundance
-    within the carrier fraction, complicating detection.
+  obstacle: 'Source and receiver populations are anatomically connected, making it
+    impossible to distinguish whether cargo transfer occurs through directed vesicular
+    transport across specific channels or through passive diffusion in the shared
+    extracellular space. Additionally, the cargo is present at low abundance within
+    the carrier fraction, complicating detection.
 
     '
-  transformation: '(1) Tag the cargo with a fluorescent reporter to enable single-molecule tracking. (2)
-    Physically compartmentalize source and receiver populations with a barrier permitting only specific
-    inter-compartment channels. (3) Apply purified tagged-cargo vesicles exclusively to the source side.
-    (4) Confirm encapsulation via membrane-permeabilization plus enzymatic digestion (protected fraction
-    = intraluminal cargo). (5) Verify channel-dependence by testing receiver populations at immature vs.
-    mature channel states. (6) Verify vesicle-integrity dependence by disrupting vesicles and re-testing
-    transmission.
+  transformation: '(1) Tag the cargo with a fluorescent reporter to enable single-molecule
+    tracking. (2) Physically compartmentalize source and receiver populations with
+    a barrier permitting only specific inter-compartment channels. (3) Apply purified
+    tagged-cargo vesicles exclusively to the source side. (4) Confirm encapsulation
+    via membrane-permeabilization plus enzymatic digestion (protected fraction = intraluminal
+    cargo). (5) Verify channel-dependence by testing receiver populations at immature
+    vs. mature channel states. (6) Verify vesicle-integrity dependence by disrupting
+    vesicles and re-testing transmission.
 
     '
-  invariant_exploited: 'Selective packaging: only full-length (intact) cargo is encapsulated into vesicular
-    carriers, not truncated forms. Channel-gated transmission: cargo crosses only when specific inter-compartment
-    channels exist, not by passive diffusion. Membrane-encapsulation invariant: cargo is protected from
-    external enzymatic digestion unless the vesicle membrane is chemically permeabilized.
+  invariant_exploited: 'Selective packaging: only full-length (intact) cargo is encapsulated
+    into vesicular carriers, not truncated forms. Channel-gated transmission: cargo
+    crosses only when specific inter-compartment channels exist, not by passive diffusion.
+    Membrane-encapsulation invariant: cargo is protected from external enzymatic digestion
+    unless the vesicle membrane is chemically permeabilized.
 
     '
-  cost_paid: 'Requires genetic tagging of cargo (may alter cargo behavior), specialized microfluidic compartmentalization
-    hardware, and multi-step vesicle purification with significant centrifugation effort. The low abundance
-    of cargo within the vesicular fraction (~2–3% of total) demands high-sensitivity detection. Temporal
-    resolution is limited by the maturation time of inter-compartment channels (days to weeks).
+  cost_paid: 'Requires genetic tagging of cargo (may alter cargo behavior), specialized
+    microfluidic compartmentalization hardware, and multi-step vesicle purification
+    with significant centrifugation effort. The low abundance of cargo within the
+    vesicular fraction (~2–3% of total) demands high-sensitivity detection. Temporal
+    resolution is limited by the maturation time of inter-compartment channels (days
+    to weeks).
 
     '
   preconditions:
-  - Cargo can be genetically tagged with a fluorescent reporter without abolishing its vesicular packaging
-  - Source and receiver populations can be physically separated while allowing specific inter-compartment
-    channels to form
-  - Receiver populations must develop functional inter-compartment channels over the experimental timescale
+  - Cargo can be genetically tagged with a fluorescent reporter without abolishing
+    its vesicular packaging
+  - Source and receiver populations can be physically separated while allowing specific
+    inter-compartment channels to form
+  - Receiver populations must develop functional inter-compartment channels over the
+    experimental timescale
   - Vesicle purification protocol preserves membrane integrity and cargo encapsulation
   failure_modes:
-  - If inter-compartment channels are absent or immature, no transmission occurs even with intact vesicles
-    present
-  - If vesicle membranes are disrupted, cargo is released but cannot be transmitted (no uptake mechanism
-    for free cargo)
-  - If cargo is truncated or misfolded, it is excluded from vesicular packaging and transmission fails
-  - If the tagged cargo behaves differently from endogenous cargo (tag artifact), conclusions about native
-    transmission may not hold
+  - If inter-compartment channels are absent or immature, no transmission occurs even
+    with intact vesicles present
+  - If vesicle membranes are disrupted, cargo is released but cannot be transmitted
+    (no uptake mechanism for free cargo)
+  - If cargo is truncated or misfolded, it is excluded from vesicular packaging and
+    transmission fails
+  - If the tagged cargo behaves differently from endogenous cargo (tag artifact),
+    conclusions about native transmission may not hold
 sources:
 - id: PMC-5237256
   title: The release and trans-synaptic transmission of Tau via exosomes
   url: https://doi.org/10.1186/s13024-016-0143-y
 solves:
 - P-the-release-and-trans-synaptic-transmission-of-tau-via-e
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - vesicle_encapsulated_cargo_transmission_confounded_with_free_diffusion
 depends_on: []

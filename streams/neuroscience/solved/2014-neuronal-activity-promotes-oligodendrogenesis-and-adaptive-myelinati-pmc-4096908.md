@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4096908
 kind: solved_problem
-title: Neuronal Activity Promotes Oligodendrogenesis and Adaptive Myelination in the Mammalian Brain
+title: Neuronal Activity Promotes Oligodendrogenesis and Adaptive Myelination in the
+  Mammalian Brain
 year: 2014
 streams:
 - neuroscience
@@ -12,152 +13,173 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1107a88b8a66257657cecd3ac57b51bf61cfc6065958ce144d93253d4e8cfc59
-one_sentence_insight: Physiological optogenetic stimulation of cortical layer V neurons in awake mice
-  drives a fourfold proliferation of oligodendrocyte-lineage progenitors, thickens myelin sheaths, and
-  improves forelimb motor speed.
-the_trick: The authors used optogenetic stimulation of Thy1::ChR2-expressing layer V projection neurons
-  at a physiological 20 Hz firing rate in awake, behaving mice, paired with identically manipulated wild-type
-  littermate controls to isolate the effect of neuronal activity from surgical injury and light artifacts.
-  Epigenetic blockade of oligodendrocyte differentiation via TSA then proved that myelination was necessary
-  for the behavioral improvement, not merely correlated with it.
-counterfactual: Without the WT littermate control surgery paradigm, proliferative and myelination effects
-  could not be distinguished from microglial inflammation caused by fiber implantation. Without the TSA
-  epigenetic blockade, the behavioral improvement could not be attributed specifically to oligodendrogenesis
-  rather than to activity-dependent synaptic plasticity.
+one_sentence_insight: Physiological optogenetic stimulation of cortical layer V neurons
+  in awake mice drives a fourfold proliferation of oligodendrocyte-lineage progenitors,
+  thickens myelin sheaths, and improves forelimb motor speed.
+the_trick: The authors used optogenetic stimulation of Thy1::ChR2-expressing layer
+  V projection neurons at a physiological 20 Hz firing rate in awake, behaving mice,
+  paired with identically manipulated wild-type littermate controls to isolate the
+  effect of neuronal activity from surgical injury and light artifacts. Epigenetic
+  blockade of oligodendrocyte differentiation via TSA then proved that myelination
+  was necessary for the behavioral improvement, not merely correlated with it.
+counterfactual: Without the WT littermate control surgery paradigm, proliferative
+  and myelination effects could not be distinguished from microglial inflammation
+  caused by fiber implantation. Without the TSA epigenetic blockade, the behavioral
+  improvement could not be attributed specifically to oligodendrogenesis rather than
+  to activity-dependent synaptic plasticity.
 enabling_conditions:
-- Thy1::ChR2 transgenic expression restricts optogenetic actuation to layer V projection neurons
-- Wild-type littermate controls undergo identical surgery, fiber placement, and light exposure to cancel
-  inflammation artifacts
+- Thy1::ChR2 transgenic expression restricts optogenetic actuation to layer V projection
+  neurons
+- Wild-type littermate controls undergo identical surgery, fiber placement, and light
+  exposure to cancel inflammation artifacts
 - Physiological 20 Hz stimulation frequency avoids seizure-level pathological activity
 - TSA epigenetic blockade provides causal necessity test for oligodendrocyte differentiation
-- Multi-modal readouts (EdU proliferation, lineage immunofluorescence, TEM g-ratio, CatWalk gait) span
-  molecular to behavioral scales
+- Multi-modal readouts (EdU proliferation, lineage immunofluorescence, TEM g-ratio,
+  CatWalk gait) span molecular to behavioral scales
 problem_structure:
-  objects: Cortical layer V projection neurons expressing ChR2, oligodendrocyte precursor cells (OPCs),
-    neural progenitor cells, myelin sheaths on axons, and the behavioral motor output (forelimb swing
-    speed) measured via CatWalk gait analysis.
-  unknown: Whether and how physiological excitatory neuronal activity in a defined cortical region instructs
-    OPC proliferation, differentiation into mature oligodendrocytes, myelin sheath thickening, and functional
-    motor improvement in the intact mammalian brain.
-  constraints: Fiber optic implantation causes microglial activation (~75% of dividing activated microglia
-    localize near the fiber), which independently influences OPC behavior. Pathological seizure activity
-    must be ruled out as a confound. Epigenetic blockade must confirm causal necessity of oligodendrogenesis
-    for behavioral change.
-  objective: Demonstrate that behaviorally relevant neuronal activity at physiological firing rates is
-    sufficient to drive oligodendrogenesis and adaptive myelination, and that this myelination is necessary
-    for the observed functional improvement.
-  regime: Postnatal and adult mammalian cortex (P35 juvenile, P84 adult mice) in the intact, awake, behaving
-    state — beyond the developmental window where myelination was previously thought to be complete.
-  invariants: Contralateral (unstimulated) hemisphere serves as internal baseline for myelination and
-    proliferation measures. WT littermate controls maintain identical surgical and light-exposure conditions.
-    Seizure controls confirm that only behaviorally relevant activity patterns drive the proliferative
-    response.
+  objects: Cortical layer V projection neurons expressing ChR2, oligodendrocyte precursor
+    cells (OPCs), neural progenitor cells, myelin sheaths on axons, and the behavioral
+    motor output (forelimb swing speed) measured via CatWalk gait analysis.
+  unknown: Whether and how physiological excitatory neuronal activity in a defined
+    cortical region instructs OPC proliferation, differentiation into mature oligodendrocytes,
+    myelin sheath thickening, and functional motor improvement in the intact mammalian
+    brain.
+  constraints: Fiber optic implantation causes microglial activation (~75% of dividing
+    activated microglia localize near the fiber), which independently influences OPC
+    behavior. Pathological seizure activity must be ruled out as a confound. Epigenetic
+    blockade must confirm causal necessity of oligodendrogenesis for behavioral change.
+  objective: Demonstrate that behaviorally relevant neuronal activity at physiological
+    firing rates is sufficient to drive oligodendrogenesis and adaptive myelination,
+    and that this myelination is necessary for the observed functional improvement.
+  regime: Postnatal and adult mammalian cortex (P35 juvenile, P84 adult mice) in the
+    intact, awake, behaving state — beyond the developmental window where myelination
+    was previously thought to be complete.
+  invariants: Contralateral (unstimulated) hemisphere serves as internal baseline
+    for myelination and proliferation measures. WT littermate controls maintain identical
+    surgical and light-exposure conditions. Seizure controls confirm that only behaviorally
+    relevant activity patterns drive the proliferative response.
 failed_attempts:
-- approach: Nonphysiological high-frequency electrical stimulation (e.g., 333 Hz) of neural tissue
+- approach: Nonphysiological high-frequency electrical stimulation (e.g., 333 Hz)
+    of neural tissue
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Earlier studies used stimulation frequencies far above physiological firing rates, making
-    it impossible to distinguish adaptive activity-dependent myelination from injury or stress responses
-    triggered by pathological activity levels.
+  why_it_failed: Earlier studies used stimulation frequencies far above physiological
+    firing rates, making it impossible to distinguish adaptive activity-dependent
+    myelination from injury or stress responses triggered by pathological activity
+    levels.
   span: s:004
-- approach: Conditional ablation of NMDA receptor subunits in oligodendroglial lineage cells
+- approach: Conditional ablation of NMDA receptor subunits in oligodendroglial lineage
+    cells
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Genetic ablation of NMDA receptors in the oligodendroglial lineage did not produce oligodendrogenesis
-    deficits, leaving the role of upstream neuronal activity on OPC behavior unproven and the causal chain
-    from neuronal firing to myelination unobserved.
+  why_it_failed: Genetic ablation of NMDA receptors in the oligodendroglial lineage
+    did not produce oligodendrogenesis deficits, leaving the role of upstream neuronal
+    activity on OPC behavior unproven and the causal chain from neuronal firing to
+    myelination unobserved.
   span: s:004
 - approach: Fiber optic implantation without matched wild-type littermate controls
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Fiber implantation alone caused microglial activation with approximately 75% of dividing
-    activated microglia localizing to superficial cortex near the fiber, which could independently drive
-    OPC proliferation and confound any readout of activity-dependent oligodendrogenesis.
+  why_it_failed: Fiber implantation alone caused microglial activation with approximately
+    75% of dividing activated microglia localizing to superficial cortex near the
+    fiber, which could independently drive OPC proliferation and confound any readout
+    of activity-dependent oligodendrogenesis.
   span: s:014
 operator_interface:
   requires:
-  - A target cell population expressible as a lineage-committed progenitor pool capable of proliferation
-    and terminal differentiation
-  - A selective activation channel that can drive the upstream signal at physiological (non-pathological)
-    intensity in a behaving system
-  - A pharmacological or genetic blockade of the downstream differentiation step to test causal necessity
-  - A matched-control system subjected to identical invasive manipulation without the selective activation
+  - A target cell population expressible as a lineage-committed progenitor pool capable
+    of proliferation and terminal differentiation
+  - A selective activation channel that can drive the upstream signal at physiological
+    (non-pathological) intensity in a behaving system
+  - A pharmacological or genetic blockade of the downstream differentiation step to
+    test causal necessity
+  - A matched-control system subjected to identical invasive manipulation without
+    the selective activation
   produces:
-  - Quantified proliferation rate of the target lineage (fold-change over matched control)
-  - Causal attribution of a functional improvement specifically to the differentiation step (not to parallel
-    plasticity pathways)
-  - Measurable structural change in the output compartment (e.g., sheath thickness, matrix density) with
-    a continuous metric
+  - Quantified proliferation rate of the target lineage (fold-change over matched
+    control)
+  - Causal attribution of a functional improvement specifically to the differentiation
+    step (not to parallel plasticity pathways)
+  - Measurable structural change in the output compartment (e.g., sheath thickness,
+    matrix density) with a continuous metric
   conflicts_with:
-  - Regions where the progenitor pool is absent or non-responsive to the upstream signal
-  - Conditions where the activation intensity crosses into pathological territory, collapsing the signal-to-noise
-    distinction between adaptive and injury responses
-  - Systems where the downstream differentiation step is already epigenetically locked (e.g., terminally
-    differentiated or senescent progenitors)
+  - Regions where the progenitor pool is absent or non-responsive to the upstream
+    signal
+  - Conditions where the activation intensity crosses into pathological territory,
+    collapsing the signal-to-noise distinction between adaptive and injury responses
+  - Systems where the downstream differentiation step is already epigenetically locked
+    (e.g., terminally differentiated or senescent progenitors)
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively activate an upstream signal-generating population at physiological intensity
-    in a behaving system, then apply a downstream differentiation blockade to causally attribute a functional
-    improvement to a specific intermediate transformation step rather than to parallel adaptive pathways.
+  abstract_form: 'Selectively activate an upstream signal-generating population at
+    physiological intensity in a behaving system, then apply a downstream differentiation
+    blockade to causally attribute a functional improvement to a specific intermediate
+    transformation step rather than to parallel adaptive pathways.
 
     '
-  before_state: 'A multi-stage cascade (signal generation → progenitor proliferation → differentiation
-    → structural output → functional readout) in which the contribution of each stage to the final functional
-    outcome is inseparable from confounding injury responses, non-specific activation, and parallel plasticity
-    pathways.
+  before_state: 'A multi-stage cascade (signal generation → progenitor proliferation
+    → differentiation → structural output → functional readout) in which the contribution
+    of each stage to the final functional outcome is inseparable from confounding
+    injury responses, non-specific activation, and parallel plasticity pathways.
 
     '
-  obstacle: 'The upstream signal cannot be isolated from surgical injury artifacts or pathological over-activation;
-    without a matched-control paradigm and a downstream causal blockade, any observed functional improvement
-    remains correlational and cannot be attributed to the specific intermediate step under test.
+  obstacle: 'The upstream signal cannot be isolated from surgical injury artifacts
+    or pathological over-activation; without a matched-control paradigm and a downstream
+    causal blockade, any observed functional improvement remains correlational and
+    cannot be attributed to the specific intermediate step under test.
 
     '
-  transformation: '(1) Selectively drive the upstream signal-generating population at a physiologically
-    calibrated intensity via a genetically encoded actuator; (2) apply identical invasive manipulation
-    to a matched control lacking the actuator to cancel injury and light artifacts; (3) verify that supra-physiological
-    activation does not reproduce the effect (pathological-activity exclusion); (4) apply a pharmacological
-    or genetic blockade of the downstream differentiation step to test whether the functional improvement
-    is abolished, establishing causal necessity of the intermediate step.
+  transformation: '(1) Selectively drive the upstream signal-generating population
+    at a physiologically calibrated intensity via a genetically encoded actuator;
+    (2) apply identical invasive manipulation to a matched control lacking the actuator
+    to cancel injury and light artifacts; (3) verify that supra-physiological activation
+    does not reproduce the effect (pathological-activity exclusion); (4) apply a pharmacological
+    or genetic blockade of the downstream differentiation step to test whether the
+    functional improvement is abolished, establishing causal necessity of the intermediate
+    step.
 
     '
-  invariant_exploited: 'The cascade is approximately modular: the upstream signal, the proliferation step,
-    and the differentiation step are separable by selective perturbation at each junction, so blocking
-    any single junction isolates that junction''s causal contribution to the final output.
+  invariant_exploited: 'The cascade is approximately modular: the upstream signal,
+    the proliferation step, and the differentiation step are separable by selective
+    perturbation at each junction, so blocking any single junction isolates that junction''s
+    causal contribution to the final output.
 
     '
-  cost_paid: 'Requires genetically encoded actuator expression in the target population (viral vector
-    or transgenic line), stereotaxic implantation causing local inflammation (mitigated but not eliminated
-    by matched controls), and a pharmacological agent that blocks differentiation without off-target effects
-    on proliferation or survival; the blockade itself is not cell-type-specific at the transcriptomic
-    level.
+  cost_paid: 'Requires genetically encoded actuator expression in the target population
+    (viral vector or transgenic line), stereotaxic implantation causing local inflammation
+    (mitigated but not eliminated by matched controls), and a pharmacological agent
+    that blocks differentiation without off-target effects on proliferation or survival;
+    the blockade itself is not cell-type-specific at the transcriptomic level.
 
     '
   preconditions:
-  - The upstream signal-generating population is genetically accessible (e.g., expressible actuator under
-    a cell-type-specific promoter)
-  - The downstream differentiation step is pharmacologically or genetically blockable without abolishing
-    upstream proliferation
-  - A quantifiable structural output metric exists that is sensitive enough to detect small changes (e.g.,
-    continuous ratio metric, not binary presence/absence)
-  - The behaving-system paradigm permits repeated stimulation without habituation or fatigue confounds
-    over the experimental timescale
+  - The upstream signal-generating population is genetically accessible (e.g., expressible
+    actuator under a cell-type-specific promoter)
+  - The downstream differentiation step is pharmacologically or genetically blockable
+    without abolishing upstream proliferation
+  - A quantifiable structural output metric exists that is sensitive enough to detect
+    small changes (e.g., continuous ratio metric, not binary presence/absence)
+  - The behaving-system paradigm permits repeated stimulation without habituation
+    or fatigue confounds over the experimental timescale
   failure_modes:
-  - If the progenitor pool in the target region is non-responsive to the upstream signal, proliferation
-    and downstream effects are absent despite correct stimulation parameters
-  - If the activation intensity crosses into pathological territory, the response becomes indistinguishable
-    from injury-driven gliosis and the specificity claim collapses
-  - If the pharmacological blockade has off-target effects on parallel plasticity pathways, the causal
-    attribution to the blocked step is confounded
-  - If the structural output metric has insufficient dynamic range or sampling density, real changes fall
-    below detection threshold (false negative)
+  - If the progenitor pool in the target region is non-responsive to the upstream
+    signal, proliferation and downstream effects are absent despite correct stimulation
+    parameters
+  - If the activation intensity crosses into pathological territory, the response
+    becomes indistinguishable from injury-driven gliosis and the specificity claim
+    collapses
+  - If the pharmacological blockade has off-target effects on parallel plasticity
+    pathways, the causal attribution to the blocked step is confounded
+  - If the structural output metric has insufficient dynamic range or sampling density,
+    real changes fall below detection threshold (false negative)
 sources:
 - id: PMC-4096908
-  title: Neuronal Activity Promotes Oligodendrogenesis and Adaptive Myelination in the Mammalian Brain
+  title: Neuronal Activity Promotes Oligodendrogenesis and Adaptive Myelination in
+    the Mammalian Brain
   url: https://doi.org/10.1126/science.1252304
 solves:
 - P-neuronal-activity-promotes-oligodendrogenesis-and-adapti
-uses:
-- targeted-molecular-or-genetic-perturbation
+uses: []
 breaks_obstacle:
 - activity-inseparable-from-surgical-injury-and-pathological-firing
 depends_on: []

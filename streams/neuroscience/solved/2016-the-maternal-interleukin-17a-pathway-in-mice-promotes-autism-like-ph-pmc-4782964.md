@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-4782964
 kind: solved_problem
-title: The maternal interleukin-17a pathway in mice promotes autism-like phenotypes in offspring
+title: The maternal interleukin-17a pathway in mice promotes autism-like phenotypes
+  in offspring
 year: 2016
 streams:
 - neuroscience
@@ -12,137 +13,160 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 9418b9350d5cf628716015c31932027a560443a1d398f51571bb94af5fa82c4b
-one_sentence_insight: Maternal Th17 cells and their cytokine IL-17a are the specific immune mediators
-  causally required for maternal immune activation to produce autism-like phenotypes in offspring.
-the_trick: The authors used RORγt triple-knockout mice to genetically ablate Th17 cell differentiation
-  in pregnant dams and IL-17a blocking antibodies to pharmacologically neutralize the cytokine, then tested
-  whether either intervention rescued poly(I:C)-induced offspring phenotypes. Direct intraventricular
-  IL-17a injection into fetal brains—without any maternal inflammation—was sufficient to reproduce cortical
-  disorganization and behavioral abnormalities, confirming IL-17a acts directly on the developing cortex.
-counterfactual: Without ablating RORγt-expressing T cells or blocking IL-17a, poly(I:C)-induced maternal
-  immune activation reliably produces cortical lamination defects and ASD-like behaviors in offspring,
-  leaving the causal mediator unidentified. The field would remain stuck at correlational evidence linking
-  elevated IL-17a to autism without any mechanistic proof of necessity or sufficiency.
+one_sentence_insight: Maternal Th17 cells and their cytokine IL-17a are the specific
+  immune mediators causally required for maternal immune activation to produce autism-like
+  phenotypes in offspring.
+the_trick: The authors used RORγt triple-knockout mice to genetically ablate Th17
+  cell differentiation in pregnant dams and IL-17a blocking antibodies to pharmacologically
+  neutralize the cytokine, then tested whether either intervention rescued poly(I:C)-induced
+  offspring phenotypes. Direct intraventricular IL-17a injection into fetal brains—without
+  any maternal inflammation—was sufficient to reproduce cortical disorganization and
+  behavioral abnormalities, confirming IL-17a acts directly on the developing cortex.
+counterfactual: Without ablating RORγt-expressing T cells or blocking IL-17a, poly(I:C)-induced
+  maternal immune activation reliably produces cortical lamination defects and ASD-like
+  behaviors in offspring, leaving the causal mediator unidentified. The field would
+  remain stuck at correlational evidence linking elevated IL-17a to autism without
+  any mechanistic proof of necessity or sufficiency.
 enabling_conditions:
 - RORγt triple-knockout mice available as a genetic tool to ablate Th17 cell differentiation
 - IL-17a blocking antibodies for pharmacological neutralization in pregnant dams
-- Poly(I:C) maternal immune activation model with well-characterized timing (E12.5 injection)
+- Poly(I:C) maternal immune activation model with well-characterized timing (E12.5
+  injection)
 - IL-17Ra expression mapping in fetal brain via in situ hybridization
 - Direct intraventricular injection technique for fetal brain cytokine delivery
 problem_structure:
-  objects: CD4+ T lymphocyte subsets (Th17 cells), transcription factors (RORγt), cytokines (IL-6, IL-17a),
-    cytokine receptors (IL-17Ra), fetal cortical neurons, and behavioral readouts (ultrasonic vocalization,
-    social approach, marble burying).
-  unknown: The specific maternal immune cell population and effector cytokine causally required—not merely
-    correlated—for poly(I:C)-induced autism-like phenotypes in offspring.
-  constraints: RORγt is expressed in multiple cell types (Th17 cells, γδ T cells, ILC3), limiting genetic
-    tool specificity. IL-6 acts upstream of IL-17a induction. The causal chain must be linear and each
-    node individually necessary. Fetal brain IL-17Ra expression is developmentally regulated.
-  objective: Identify and causally validate the minimal immune pathway from maternal inflammation to fetal
-    brain disruption sufficient to produce ASD-like behavioral and cortical phenotypes.
-  regime: Murine gestational immune activation model at mid-gestation (E12.5 poly(I:C) injection), with
-    phenotypic readouts at E14.5–E18.5 and postnatal behavioral testing.
-  invariants: IL-6 is upstream of IL-17a in the signaling cascade. IL-17Ra is expressed in fetal cortex
-    and upregulated by MIA. The causal chain poly(I:C) → IL-6 → IL-17a → IL-17Ra → cortical malformation
-    → ASD-like behavior is linear with each node necessary.
+  objects: CD4+ T lymphocyte subsets (Th17 cells), transcription factors (RORγt),
+    cytokines (IL-6, IL-17a), cytokine receptors (IL-17Ra), fetal cortical neurons,
+    and behavioral readouts (ultrasonic vocalization, social approach, marble burying).
+  unknown: The specific maternal immune cell population and effector cytokine causally
+    required—not merely correlated—for poly(I:C)-induced autism-like phenotypes in
+    offspring.
+  constraints: RORγt is expressed in multiple cell types (Th17 cells, γδ T cells,
+    ILC3), limiting genetic tool specificity. IL-6 acts upstream of IL-17a induction.
+    The causal chain must be linear and each node individually necessary. Fetal brain
+    IL-17Ra expression is developmentally regulated.
+  objective: Identify and causally validate the minimal immune pathway from maternal
+    inflammation to fetal brain disruption sufficient to produce ASD-like behavioral
+    and cortical phenotypes.
+  regime: Murine gestational immune activation model at mid-gestation (E12.5 poly(I:C)
+    injection), with phenotypic readouts at E14.5–E18.5 and postnatal behavioral testing.
+  invariants: IL-6 is upstream of IL-17a in the signaling cascade. IL-17Ra is expressed
+    in fetal cortex and upregulated by MIA. The causal chain poly(I:C) → IL-6 → IL-17a
+    → IL-17Ra → cortical malformation → ASD-like behavior is linear with each node
+    necessary.
 failed_attempts:
-- approach: Correlational observation of elevated IL-17a in serum of autistic children and in MIA-model
-    offspring T cells upon in vitro activation.
+- approach: Correlational observation of elevated IL-17a in serum of autistic children
+    and in MIA-model offspring T cells upon in vitro activation.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Elevated IL-17a levels in autistic children and MIA offspring were purely correlational
-    evidence that could not establish whether Th17 cells were the specific immune cell population necessary
-    for MIA phenotypes, leaving the causal direction and cell-type specificity unresolved.
+  why_it_failed: Elevated IL-17a levels in autistic children and MIA offspring were
+    purely correlational evidence that could not establish whether Th17 cells were
+    the specific immune cell population necessary for MIA phenotypes, leaving the
+    causal direction and cell-type specificity unresolved.
   span: s:004
 - approach: Genetic knockout of IL-6 to demonstrate its necessity in the MIA pathway.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work established that IL-6 is required in mothers for MIA effects, but the specific
-    downstream immune cell populations and effector cytokines critical in the MIA model had not been identified,
-    leaving a gap between the upstream cytokine and the behavioral phenotype.
+  why_it_failed: Prior work established that IL-6 is required in mothers for MIA effects,
+    but the specific downstream immune cell populations and effector cytokines critical
+    in the MIA model had not been identified, leaving a gap between the upstream cytokine
+    and the behavioral phenotype.
   span: s:005
-- approach: Using RORγt expression as a marker for Th17 cells without genetic ablation tools.
+- approach: Using RORγt expression as a marker for Th17 cells without genetic ablation
+    tools.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: RORγt is also expressed in γδ T cells and innate lymphoid cells such as ILC3, making
-    it impossible to attribute MIA phenotypes specifically to Th17 cells using expression markers alone
-    without genetic or pharmacological perturbation.
+  why_it_failed: RORγt is also expressed in γδ T cells and innate lymphoid cells such
+    as ILC3, making it impossible to attribute MIA phenotypes specifically to Th17
+    cells using expression markers alone without genetic or pharmacological perturbation.
   span: s:003
 operator_interface:
   requires:
-  - A complex phenotype arising from a multi-step causal chain with at least one intermediate mediator
-  - At least one specific molecular mediator identified by correlational evidence as a candidate causal
-    link
-  - Availability of selective perturbation tools (genetic knockout or blocking antibody) targeting candidate
-    mediators
+  - A complex phenotype arising from a multi-step causal chain with at least one intermediate
+    mediator
+  - At least one specific molecular mediator identified by correlational evidence
+    as a candidate causal link
+  - Availability of selective perturbation tools (genetic knockout or blocking antibody)
+    targeting candidate mediators
   - A measurable downstream phenotype that can be scored as present or rescued
   produces:
-  - A verified linear causal chain from upstream trigger through identified mediators to downstream phenotype
+  - A verified linear causal chain from upstream trigger through identified mediators
+    to downstream phenotype
   - Necessity proof for each mediator via loss-of-function rescue
-  - Sufficiency proof for the terminal mediator via direct application bypassing upstream steps
+  - Sufficiency proof for the terminal mediator via direct application bypassing upstream
+    steps
   - Identification of a potential therapeutic intervention window
   conflicts_with:
-  - Systems where the mediator is expressed in multiple non-redundant cell types that cannot be selectively
-    ablated
-  - Phenotypes arising from parallel redundant pathways where blocking one mediator yields no rescue
-  - Cases where the perturbation tool has off-target effects in non-immune or non-relevant tissues
+  - Systems where the mediator is expressed in multiple non-redundant cell types that
+    cannot be selectively ablated
+  - Phenotypes arising from parallel redundant pathways where blocking one mediator
+    yields no rescue
+  - Cases where the perturbation tool has off-target effects in non-immune or non-relevant
+    tissues
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Selectively ablate or block each candidate mediator in a multi-step causal chain to
-    establish necessity of each link, then directly apply the terminal mediator to confirm sufficiency,
-    thereby converting a correlational association into a verified linear causal pathway.
+  abstract_form: 'Selectively ablate or block each candidate mediator in a multi-step
+    causal chain to establish necessity of each link, then directly apply the terminal
+    mediator to confirm sufficiency, thereby converting a correlational association
+    into a verified linear causal pathway.
 
     '
-  before_state: 'A complex phenotype is observed following an upstream trigger, and correlational evidence
-    implicates a specific intermediate factor, but the causal chain from trigger through mediator to phenotype
-    remains unverified; multiple candidate mediators exist along the pathway.
+  before_state: 'A complex phenotype is observed following an upstream trigger, and
+    correlational evidence implicates a specific intermediate factor, but the causal
+    chain from trigger through mediator to phenotype remains unverified; multiple
+    candidate mediators exist along the pathway.
 
     '
-  obstacle: 'The candidate mediator is expressed in multiple cell types or pathways, making it impossible
-    to attribute the phenotype to a single causal link by observation alone; without selective perturbation
-    tools, the field is stuck at association.
+  obstacle: 'The candidate mediator is expressed in multiple cell types or pathways,
+    making it impossible to attribute the phenotype to a single causal link by observation
+    alone; without selective perturbation tools, the field is stuck at association.
 
     '
-  transformation: 'Apply selective loss-of-function perturbations (genetic knockout of the transcription
-    factor controlling the mediator''s production, and blocking antibody against the mediator itself)
-    to each candidate link in the causal chain, testing whether each perturbation rescues the phenotype;
-    then apply the terminal mediator directly to the target tissue to confirm sufficiency independent
-    of upstream steps.
+  transformation: 'Apply selective loss-of-function perturbations (genetic knockout
+    of the transcription factor controlling the mediator''s production, and blocking
+    antibody against the mediator itself) to each candidate link in the causal chain,
+    testing whether each perturbation rescues the phenotype; then apply the terminal
+    mediator directly to the target tissue to confirm sufficiency independent of upstream
+    steps.
 
     '
-  invariant_exploited: 'Linear causal chain necessity: in a serial pathway A→B→C→D→E, removing any single
-    node breaks the chain, so each node''s necessity is independently testable; sufficiency of the terminal
-    node is confirmed by direct application bypassing all upstream nodes.
+  invariant_exploited: 'Linear causal chain necessity: in a serial pathway A→B→C→D→E,
+    removing any single node breaks the chain, so each node''s necessity is independently
+    testable; sufficiency of the terminal node is confirmed by direct application
+    bypassing all upstream nodes.
 
     '
-  cost_paid: 'Genetic knockout removes the target factor from all cell types expressing it (not just the
-    relevant population), introducing off-target confounds; blocking antibodies require precise temporal
-    dosing relative to the trigger; the linear-chain model may miss parallel redundant pathways.
+  cost_paid: 'Genetic knockout removes the target factor from all cell types expressing
+    it (not just the relevant population), introducing off-target confounds; blocking
+    antibodies require precise temporal dosing relative to the trigger; the linear-chain
+    model may miss parallel redundant pathways.
 
     '
   preconditions:
-  - A multi-step causal chain with identifiable intermediate mediators between trigger and phenotype
-  - Correlational or observational evidence narrowing candidate mediators to a tractable set
-  - Availability of selective perturbation tools (knockout models or blocking antibodies) for each candidate
-    mediator
+  - A multi-step causal chain with identifiable intermediate mediators between trigger
+    and phenotype
+  - Correlational or observational evidence narrowing candidate mediators to a tractable
+    set
+  - Availability of selective perturbation tools (knockout models or blocking antibodies)
+    for each candidate mediator
   - A quantifiable downstream phenotype scoreable as present or rescued
   failure_modes:
-  - The perturbation tool lacks cell-type specificity, ablating the mediator in non-relevant tissues and
-    confounding interpretation of rescue
-  - Parallel redundant pathways exist such that blocking one mediator produces no rescue, falsely suggesting
-    the mediator is not causal
-  - The causal chain is non-linear or involves feedback loops, so simple necessity testing via single-node
-    ablation is insufficient
-  - Dose, timing, or number of exposures to the upstream trigger alters which mediators are engaged, making
-    results non-reproducible across protocols
+  - The perturbation tool lacks cell-type specificity, ablating the mediator in non-relevant
+    tissues and confounding interpretation of rescue
+  - Parallel redundant pathways exist such that blocking one mediator produces no
+    rescue, falsely suggesting the mediator is not causal
+  - The causal chain is non-linear or involves feedback loops, so simple necessity
+    testing via single-node ablation is insufficient
+  - Dose, timing, or number of exposures to the upstream trigger alters which mediators
+    are engaged, making results non-reproducible across protocols
 sources:
 - id: PMC-4782964
-  title: The maternal interleukin-17a pathway in mice promotes autism-like phenotypes in offspring
+  title: The maternal interleukin-17a pathway in mice promotes autism-like phenotypes
+    in offspring
   url: https://doi.org/10.1126/science.aad0314
 solves:
 - P-the-maternal-interleukin-17a-pathway-in-mice-promotes-au
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - correlational_association_without_causal_mechanism
 depends_on: []

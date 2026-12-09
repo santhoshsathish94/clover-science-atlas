@@ -12,168 +12,193 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: dab27be3d6cacb8a3bb6410a716b6c9eaba9d0481707335a4c58a533bee75ede
-one_sentence_insight: Serial whole-hemisphere cryosectioning combined with laser microdissection of ~300
-  regions per brain reveals that the prenatal human cortex is a transcriptional mosaic of distinct layers,
-  zones, and areal positions, each with a unique gene-expression.
-the_trick: By serially cryosectioning entire hemispheres onto PEN membrane slides and laser-microdissecting
-  approximately 300 discrete anatomical regions per specimen, the authors obtained laminar-resolution
-  transcriptomes from four mid-gestational brains. Correlating each gene's expression vector against a
-  binary layer-membership vector (point-biserial correlation, threshold R > 0.5) extracted roughly 2000
-  layer-enriched genes per layer, validated by independent in situ hybridization on contralateral hemispheres.
-counterfactual: Without whole-hemisphere serial dissection at laminar resolution, the minimal transcriptional
-  differences between the primate-specific outer subventricular zone (SZo) and the inner subventricular
-  zone (SZi) — only 8 genes enriched in SZo versus 39 in SZi — would have remained invisible, leaving
-  a key question about primate cortical expansion unanswered.
+one_sentence_insight: Serial whole-hemisphere cryosectioning combined with laser microdissection
+  of ~300 regions per brain reveals that the prenatal human cortex is a transcriptional
+  mosaic of distinct layers, zones, and areal positions, each with a unique gene-expression.
+the_trick: By serially cryosectioning entire hemispheres onto PEN membrane slides
+  and laser-microdissecting approximately 300 discrete anatomical regions per specimen,
+  the authors obtained laminar-resolution transcriptomes from four mid-gestational
+  brains. Correlating each gene's expression vector against a binary layer-membership
+  vector (point-biserial correlation, threshold R > 0.5) extracted roughly 2000 layer-enriched
+  genes per layer, validated by independent in situ hybridization on contralateral
+  hemispheres.
+counterfactual: Without whole-hemisphere serial dissection at laminar resolution,
+  the minimal transcriptional differences between the primate-specific outer subventricular
+  zone (SZo) and the inner subventricular zone (SZi) — only 8 genes enriched in SZo
+  versus 39 in SZi — would have remained invisible, leaving a key question about primate
+  cortical expansion unanswered.
 enabling_conditions:
-- Access to four high-quality mid-gestational human brains (two at 15–16 pcw, two at 21 pcw) with ethical
-  approval
-- Serial cryosectioning at 14 µm onto PEN membrane slides enabling both RNA capture and interleaved histological
-  staining (Nissl, AChE, GAP43 ISH)
-- Custom two-cycle RT-IVT amplification protocol starting from only 5 ng total RNA, compatible with laser-microdissected
-  sample sizes
+- Access to four high-quality mid-gestational human brains (two at 15–16 pcw, two
+  at 21 pcw) with ethical approval
+- Serial cryosectioning at 14 µm onto PEN membrane slides enabling both RNA capture
+  and interleaved histological staining (Nissl, AChE, GAP43 ISH)
+- Custom two-cycle RT-IVT amplification protocol starting from only 5 ng total RNA,
+  compatible with laser-microdissected sample sizes
 - Custom 64K Agilent microarray platform with common RNA pool controls for batch management
-- Three-step normalization pipeline (within-batch, cross-batch ComBat, cross-brain) with ERCC spike-in
-  QC
+- Three-step normalization pipeline (within-batch, cross-batch ComBat, cross-brain)
+  with ERCC spike-in QC
 problem_structure:
-  objects: Gene-expression vectors (one per RefSeq gene) measured across approximately 300 anatomically
-    defined regions per hemisphere, each region belonging to a specific cortical layer (SG, MZ, CPo, CPi,
-    SP, IZ, SZo, SZi, VZ) and areal position (approximately 25 areas), from four mid-gestational human
-    brains.
-  unknown: The full map of layer-enriched and areally patterned gene expression across the prenatal human
-    neocortex — which genes are specifically enriched in each of nine layers, how co-expression modules
-    organize across layers and developmental ages, and which genes show fronto-temporal gradients or enrichment
-    near human-accelerated conserved noncoding sequences.
-  constraints: Prenatal human tissue is scarce and post-mortem, yielding low RNA integrity (average RIN
-    6.3) and requiring amplification from 5 ng input. Only four specimens are available, limiting statistical
-    power. The microarray platform captures approximately 95% of RefSeq genes but misses non-coding RNAs
-    and low-abundance transcripts. Layer boundaries must be delineated by histological staining on interleaved
-    slides, introducing anatomical registration uncertainty.
-  objective: Identify genes whose expression is significantly correlated with membership in each cortical
-    layer (R > 0.5 via point-biserial correlation), decompose the transcriptome into co-expression modules
-    via WGCNA, and map areal gradients — all validated by independent in situ hybridization.
-  regime: Mid-gestational human neocortex (15–16 and 21 post-conceptual weeks), laminar resolution across
-    nine layers and approximately 25 areal positions per hemisphere, with approximately 526 neocortical
-    samples total.
-  invariants: The nine-layer laminar architecture (SG, MZ, CPo, CPi, SP, IZ, SZo, SZi, VZ) is conserved
-    across both gestational ages and all four specimens. Dimension one of multidimensional scaling consistently
-    separates germinal from postmitotic zones. The eight consensus co-expression modules in germinal layers
-    are highly conserved between brains (p < 10⁻⁵⁰).
+  objects: Gene-expression vectors (one per RefSeq gene) measured across approximately
+    300 anatomically defined regions per hemisphere, each region belonging to a specific
+    cortical layer (SG, MZ, CPo, CPi, SP, IZ, SZo, SZi, VZ) and areal position (approximately
+    25 areas), from four mid-gestational human brains.
+  unknown: The full map of layer-enriched and areally patterned gene expression across
+    the prenatal human neocortex — which genes are specifically enriched in each of
+    nine layers, how co-expression modules organize across layers and developmental
+    ages, and which genes show fronto-temporal gradients or enrichment near human-accelerated
+    conserved noncoding sequences.
+  constraints: Prenatal human tissue is scarce and post-mortem, yielding low RNA integrity
+    (average RIN 6.3) and requiring amplification from 5 ng input. Only four specimens
+    are available, limiting statistical power. The microarray platform captures approximately
+    95% of RefSeq genes but misses non-coding RNAs and low-abundance transcripts.
+    Layer boundaries must be delineated by histological staining on interleaved slides,
+    introducing anatomical registration uncertainty.
+  objective: Identify genes whose expression is significantly correlated with membership
+    in each cortical layer (R > 0.5 via point-biserial correlation), decompose the
+    transcriptome into co-expression modules via WGCNA, and map areal gradients —
+    all validated by independent in situ hybridization.
+  regime: Mid-gestational human neocortex (15–16 and 21 post-conceptual weeks), laminar
+    resolution across nine layers and approximately 25 areal positions per hemisphere,
+    with approximately 526 neocortical samples total.
+  invariants: The nine-layer laminar architecture (SG, MZ, CPo, CPi, SP, IZ, SZo,
+    SZi, VZ) is conserved across both gestational ages and all four specimens. Dimension
+    one of multidimensional scaling consistently separates germinal from postmitotic
+    zones. The eight consensus co-expression modules in germinal layers are highly
+    conserved between brains (p < 10⁻⁵⁰).
 failed_attempts:
-- approach: Reliance on mouse or non-human primate model organisms for developmental brain transcriptomics
+- approach: Reliance on mouse or non-human primate model organisms for developmental
+    brain transcriptomics
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Significant species differences exist — the human neocortex has undergone massive evolutionary
-    expansion in superficial layers, the subventricular zone is split into outer and inner regions in
-    primates, and the subplate zone is greatly expanded in human — so extrapolation from model organisms
-    misses critical human-specific transcriptional programs.
+  why_it_failed: Significant species differences exist — the human neocortex has undergone
+    massive evolutionary expansion in superficial layers, the subventricular zone
+    is split into outer and inner regions in primates, and the subplate zone is greatly
+    expanded in human — so extrapolation from model organisms misses critical human-specific
+    transcriptional programs.
   span: s:003
-- approach: Assaying only a limited set of brain structures and layers from available prenatal human tissue
+- approach: Assaying only a limited set of brain structures and layers from available
+    prenatal human tissue
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior studies assayed only a limited set of structures and layers, missing the fine-grained
-    laminar and nuclear detail needed to capture the full transcriptional landscape, leaving a critical
-    gap in anatomically comprehensive coverage at fine nuclear/laminar resolution.
+  why_it_failed: Prior studies assayed only a limited set of structures and layers,
+    missing the fine-grained laminar and nuclear detail needed to capture the full
+    transcriptional landscape, leaving a critical gap in anatomically comprehensive
+    coverage at fine nuclear/laminar resolution.
   span: s:004
-- approach: Standard RNA extraction and amplification protocols applied to laser-microdissected regions
+- approach: Standard RNA extraction and amplification protocols applied to laser-microdissected
+    regions
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: The small amounts of RNA obtainable from laser-microdissected regions demanded a specialized
-    custom two-cycle RT-IVT protocol starting from just 5 ng of total RNA, which added technical complexity
-    and potential amplification bias that standard protocols could not handle.
+  why_it_failed: The small amounts of RNA obtainable from laser-microdissected regions
+    demanded a specialized custom two-cycle RT-IVT protocol starting from just 5 ng
+    of total RNA, which added technical complexity and potential amplification bias
+    that standard protocols could not handle.
   span: s:028
 operator_interface:
   requires:
-  - A high-dimensional sample space where each sample can be assigned to exactly one of K mutually exclusive
-    categorical labels via a reliable external annotation (e.g., histological staining)
-  - Per-sample expression vectors measured on a common feature space with sufficient dynamic range and
-    acceptable quality (RIN >= threshold)
+  - A high-dimensional sample space where each sample can be assigned to exactly one
+    of K mutually exclusive categorical labels via a reliable external annotation
+    (e.g., histological staining)
+  - Per-sample expression vectors measured on a common feature space with sufficient
+    dynamic range and acceptable quality (RIN >= threshold)
   - A binary-membership indicator vector constructible for each category of interest
   produces:
-  - A ranked list of features whose expression correlates above a tunable threshold R with each category,
-    with the point-biserial identity guaranteeing that R is a monotone function of (mean difference /
-    pooled std) × sqrt(n1·n0/N²)
-  - A co-expression module decomposition (via WGCNA) that partitions the feature space into clusters of
-    correlated features, each cluster enriched for a distinct category or gradient
+  - A ranked list of features whose expression correlates above a tunable threshold
+    R with each category, with the point-biserial identity guaranteeing that R is
+    a monotone function of (mean difference / pooled std) × sqrt(n1·n0/N²)
+  - A co-expression module decomposition (via WGCNA) that partitions the feature space
+    into clusters of correlated features, each cluster enriched for a distinct category
+    or gradient
   conflicts_with:
-  - When categories are not mutually exclusive or when boundary regions are ambiguous, the binary template
-    correlation loses interpretability and the point-biserial decomposition no longer isolates a clean
-    group-mean contrast
-  - When within-group variance is extremely high relative to between-group mean difference (low signal-to-noise),
-    no feature passes the R threshold regardless of biological relevance
+  - When categories are not mutually exclusive or when boundary regions are ambiguous,
+    the binary template correlation loses interpretability and the point-biserial
+    decomposition no longer isolates a clean group-mean contrast
+  - When within-group variance is extremely high relative to between-group mean difference
+    (low signal-to-noise), no feature passes the R threshold regardless of biological
+    relevance
 operator_card:
   operator_class: divide_and_conquer_or_multiscale
-  abstract_form: 'Partition a high-dimensional sample space into K mutually exclusive categorical regions
-    via exhaustive serial dissection, then apply a binary-template point-biserial correlation to extract
-    per-region enriched features, and finally apply hierarchical co-expression clustering to discover
-    higher-order module structure across regions.
+  abstract_form: 'Partition a high-dimensional sample space into K mutually exclusive
+    categorical regions via exhaustive serial dissection, then apply a binary-template
+    point-biserial correlation to extract per-region enriched features, and finally
+    apply hierarchical co-expression clustering to discover higher-order module structure
+    across regions.
 
     '
-  before_state: 'A heterogeneous sample space of N items, each belonging to one of K unlabeled or coarsely
-    labeled categories, with a measured feature vector per item but no known mapping from features to
-    category identity.
+  before_state: 'A heterogeneous sample space of N items, each belonging to one of
+    K unlabeled or coarsely labeled categories, with a measured feature vector per
+    item but no known mapping from features to category identity.
 
     '
-  obstacle: 'The structural obstruction is twofold: (1) the sample space cannot be resolved below a certain
-    granularity without exhaustive serial partitioning (analogous to needing to section an entire domain
-    to resolve fine sub-regions), and (2) the signal distinguishing categories is a subtle mean shift
-    in a high-variance feature space, so naive global comparisons wash out region-specific signatures.
+  obstacle: 'The structural obstruction is twofold: (1) the sample space cannot be
+    resolved below a certain granularity without exhaustive serial partitioning (analogous
+    to needing to section an entire domain to resolve fine sub-regions), and (2) the
+    signal distinguishing categories is a subtle mean shift in a high-variance feature
+    space, so naive global comparisons wash out region-specific signatures.
 
     '
-  transformation: 'Three-stage pipeline: (a) Exhaustive serial partitioning of the domain into ~300 sub-regions
-    per specimen, each assigned a binary membership vector; (b) Point-biserial correlation of each feature''s
-    expression vector against each binary membership vector, yielding a correlation R that decomposes
-    as r = (M1 − M0)/s_n · sqrt(n1·n0/N²), with a threshold R > 0.5 selecting enriched features; (c) Weighted
-    gene co-expression network analysis (hierarchical clustering on a topological overlap matrix) applied
-    to all samples jointly, producing modules of co-varying features that correspond to categories, gradients,
-    or cell-type programs.
+  transformation: 'Three-stage pipeline: (a) Exhaustive serial partitioning of the
+    domain into ~300 sub-regions per specimen, each assigned a binary membership vector;
+    (b) Point-biserial correlation of each feature''s expression vector against each
+    binary membership vector, yielding a correlation R that decomposes as r = (M1
+    − M0)/s_n · sqrt(n1·n0/N²), with a threshold R > 0.5 selecting enriched features;
+    (c) Weighted gene co-expression network analysis (hierarchical clustering on a
+    topological overlap matrix) applied to all samples jointly, producing modules
+    of co-varying features that correspond to categories, gradients, or cell-type
+    programs.
 
     '
-  invariant_exploited: 'The point-biserial identity: Pearson correlation between a continuous variable
-    and a binary indicator is a deterministic function of group means, pooled standard deviation, and
-    group proportions. This reduces the search for category-enriched features to a single-pass correlation
-    computation whose threshold has a closed-form interpretation in terms of effect size (Cohen''s d scaled
-    by group-balance factor). The co-expression module step exploits the scale-free topology assumption
-    of biological networks, allowing soft-thresholding to approximate a scale-free graph.
+  invariant_exploited: 'The point-biserial identity: Pearson correlation between a
+    continuous variable and a binary indicator is a deterministic function of group
+    means, pooled standard deviation, and group proportions. This reduces the search
+    for category-enriched features to a single-pass correlation computation whose
+    threshold has a closed-form interpretation in terms of effect size (Cohen''s d
+    scaled by group-balance factor). The co-expression module step exploits the scale-free
+    topology assumption of biological networks, allowing soft-thresholding to approximate
+    a scale-free graph.
 
     '
-  cost_paid: '(1) Exhaustive serial partitioning is expensive — ~300 dissections per specimen × 4 specimens
-    = ~1200 samples, each requiring low-input RNA amplification from 5 ng with two-cycle RT-IVT, introducing
-    amplification bias and a mean RIN of only 6.3. (2) The binary-template correlation assumes mutually
-    exclusive category membership; boundary or transitional regions are forced into discrete bins, losing
-    continuous spatial information. (3) The R > 0.5 threshold is a fixed cutoff that may miss genes with
-    moderate but biologically meaningful enrichment, especially when within-group variance is high. (4)
-    WGCNA module detection is sensitive to the soft-threshold power parameter and to the inclusion of
-    outlier samples.
+  cost_paid: '(1) Exhaustive serial partitioning is expensive — ~300 dissections per
+    specimen × 4 specimens = ~1200 samples, each requiring low-input RNA amplification
+    from 5 ng with two-cycle RT-IVT, introducing amplification bias and a mean RIN
+    of only 6.3. (2) The binary-template correlation assumes mutually exclusive category
+    membership; boundary or transitional regions are forced into discrete bins, losing
+    continuous spatial information. (3) The R > 0.5 threshold is a fixed cutoff that
+    may miss genes with moderate but biologically meaningful enrichment, especially
+    when within-group variance is high. (4) WGCNA module detection is sensitive to
+    the soft-threshold power parameter and to the inclusion of outlier samples.
 
     '
   preconditions:
-  - The domain can be serially partitioned into mutually exclusive sub-regions with reliable external
-    annotation (e.g., histological staining on interleaved sections)
-  - Feature measurements per sub-region are of sufficient quality (amplified RNA with acceptable integrity)
-    to support correlation analysis
-  - The number of sub-regions per category is large enough (n1, n0 both > 0 and ideally > 10) for the
-    point-biserial correlation to be stable
-  - Categories are defined at a granularity where within-category feature variance is substantially less
-    than between-category variance for at least some features
+  - The domain can be serially partitioned into mutually exclusive sub-regions with
+    reliable external annotation (e.g., histological staining on interleaved sections)
+  - Feature measurements per sub-region are of sufficient quality (amplified RNA with
+    acceptable integrity) to support correlation analysis
+  - The number of sub-regions per category is large enough (n1, n0 both > 0 and ideally
+    > 10) for the point-biserial correlation to be stable
+  - Categories are defined at a granularity where within-category feature variance
+    is substantially less than between-category variance for at least some features
   failure_modes:
-  - When two categories are transcriptionally near-identical (e.g., functionally analogous sub-regions),
-    the mean-difference term M1 − M0 approaches zero and no features pass the correlation threshold, leaving
-    the distinction invisible despite genuine biological difference
-  - When the domain cannot be exhaustively serially partitioned (e.g., in vivo, or when tissue is unavailable),
-    the exhaustive sampling precondition fails and only sparse, potentially biased sampling is possible
-  - When feature measurement quality degrades (low RIN, amplification bias), the pooled standard deviation
-    s_n inflates, suppressing all correlation values and causing false-negative enrichment calls
-  - When categories are not mutually exclusive (overlapping or continuous gradients), the binary membership
-    vector is an inappropriate template and the point-biserial decomposition loses its clean group-mean
-    interpretation
+  - When two categories are transcriptionally near-identical (e.g., functionally analogous
+    sub-regions), the mean-difference term M1 − M0 approaches zero and no features
+    pass the correlation threshold, leaving the distinction invisible despite genuine
+    biological difference
+  - When the domain cannot be exhaustively serially partitioned (e.g., in vivo, or
+    when tissue is unavailable), the exhaustive sampling precondition fails and only
+    sparse, potentially biased sampling is possible
+  - When feature measurement quality degrades (low RIN, amplification bias), the pooled
+    standard deviation s_n inflates, suppressing all correlation values and causing
+    false-negative enrichment calls
+  - When categories are not mutually exclusive (overlapping or continuous gradients),
+    the binary membership vector is an inappropriate template and the point-biserial
+    decomposition loses its clean group-mean interpretation
 sources:
 - id: PMC-4105188
   title: Transcriptional landscape of the prenatal human brain
   url: https://doi.org/10.1038/nature13185
 solves:
 - P-transcriptional-landscape-of-the-prenatal-human-brain
-uses:
-- divide_and_conquer_or_multiscale
+uses: []
 breaks_obstacle:
 - insufficient-anatomical-resolution-for-transcriptomic-profiling
 - limited-tissue-access-for-species-specific-study

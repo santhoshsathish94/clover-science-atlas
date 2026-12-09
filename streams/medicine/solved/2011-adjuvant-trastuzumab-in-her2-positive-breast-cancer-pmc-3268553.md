@@ -12,145 +12,164 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 84bf5d492667da29cc989889e74c162c86c903268247bd04666ab721a8ac1c7f
-one_sentence_insight: Replacing anthracyclines with carboplatin in trastuzumab-based adjuvant therapy
-  preserves full survival benefit while cutting heart failure five-fold.
-the_trick: Preclinical data revealed synergistic interactions between trastuzumab and platinum salts or
-  docetaxel that were absent with anthracyclines, enabling the TCH regimen (docetaxel + carboplatin +
-  trastuzumab) as a cardiotoxicity-free alternative. By swapping doxorubicin for carboplatin, the compounding
-  cardiac toxicity multiplier of anthracycline-trastuzumab co-administration is eliminated while maintaining
-  equivalent disease-free and overall survival.
-counterfactual: Without the non-anthracycline TCH alternative, clinicians would face a forced trade-off
-  between the proven 30% survival improvement from trastuzumab and a four- to five-fold increase in congestive
-  heart failure plus anthracycline-linked acute leukemia, with no way to decouple efficacy from toxicity.
+one_sentence_insight: Replacing anthracyclines with carboplatin in trastuzumab-based
+  adjuvant therapy preserves full survival benefit while cutting heart failure five-fold.
+the_trick: Preclinical data revealed synergistic interactions between trastuzumab
+  and platinum salts or docetaxel that were absent with anthracyclines, enabling the
+  TCH regimen (docetaxel + carboplatin + trastuzumab) as a cardiotoxicity-free alternative.
+  By swapping doxorubicin for carboplatin, the compounding cardiac toxicity multiplier
+  of anthracycline-trastuzumab co-administration is eliminated while maintaining equivalent
+  disease-free and overall survival.
+counterfactual: Without the non-anthracycline TCH alternative, clinicians would face
+  a forced trade-off between the proven 30% survival improvement from trastuzumab
+  and a four- to five-fold increase in congestive heart failure plus anthracycline-linked
+  acute leukemia, with no way to decouple efficacy from toxicity.
 enabling_conditions:
-- Preclinical demonstration of trastuzumab-platinum and trastuzumab-docetaxel synergy absent with anthracyclines
-- Confirmation that HER2-positive tumors derive no incremental benefit from anthracyclines specifically
-- Trial design with minimal control-arm crossover (2.1%) preserving unbiased long-term comparison
-- O'Brien-Fleming group sequential boundary with protocol-specified interim analyses enabling rigorous
-  hypothesis testing
+- Preclinical demonstration of trastuzumab-platinum and trastuzumab-docetaxel synergy
+  absent with anthracyclines
+- Confirmation that HER2-positive tumors derive no incremental benefit from anthracyclines
+  specifically
+- Trial design with minimal control-arm crossover (2.1%) preserving unbiased long-term
+  comparison
+- O'Brien-Fleming group sequential boundary with protocol-specified interim analyses
+  enabling rigorous hypothesis testing
 problem_structure:
-  objects: Three treatment arms (AC-T, AC-T+trastuzumab, TCH) applied to HER2-positive early-stage breast
-    cancer patients, each arm a combination of cytotoxic agents and a targeted monoclonal antibody.
-  unknown: The optimal regimen that maximizes disease-free and overall survival while minimizing congestive
-    heart failure, subclinical LVEF loss, and acute leukemia incidence.
-  constraints: Anthracycline-trastuzumab co-administration multiplicatively amplifies cardiac toxicity
-    (4-5x CHF increase); anthracyclines cause cumulative dose-dependent cardiomyopathy and secondary leukemia;
-    trastuzumab cannot be omitted given its proven survival benefit in HER2-positive disease.
-  objective: Identify a chemotherapy backbone compatible with trastuzumab that preserves the ~50% recurrence
-    reduction and ~30% survival improvement while reducing composite adverse events (recurrence + CHF
-    + leukemia).
-  regime: Adjuvant setting with micrometastatic disease, median follow-up 65 months, 3222 patients, event-driven
-    analysis at 656 disease-free survival events with 80% power for HR ≤ 0.75.
-  invariants: HER2 gene amplification status defines the eligible population; trastuzumab's mechanism
-    (HER2 tyrosine kinase receptor blockade) is constant across regimens; anthracycline cumulative cardiotoxicity
-    is dose-dependent and irreversible once subclinical LVEF loss occurs.
+  objects: Three treatment arms (AC-T, AC-T+trastuzumab, TCH) applied to HER2-positive
+    early-stage breast cancer patients, each arm a combination of cytotoxic agents
+    and a targeted monoclonal antibody.
+  unknown: The optimal regimen that maximizes disease-free and overall survival while
+    minimizing congestive heart failure, subclinical LVEF loss, and acute leukemia
+    incidence.
+  constraints: Anthracycline-trastuzumab co-administration multiplicatively amplifies
+    cardiac toxicity (4-5x CHF increase); anthracyclines cause cumulative dose-dependent
+    cardiomyopathy and secondary leukemia; trastuzumab cannot be omitted given its
+    proven survival benefit in HER2-positive disease.
+  objective: Identify a chemotherapy backbone compatible with trastuzumab that preserves
+    the ~50% recurrence reduction and ~30% survival improvement while reducing composite
+    adverse events (recurrence + CHF + leukemia).
+  regime: Adjuvant setting with micrometastatic disease, median follow-up 65 months,
+    3222 patients, event-driven analysis at 656 disease-free survival events with
+    80% power for HR ≤ 0.75.
+  invariants: HER2 gene amplification status defines the eligible population; trastuzumab's
+    mechanism (HER2 tyrosine kinase receptor blockade) is constant across regimens;
+    anthracycline cumulative cardiotoxicity is dose-dependent and irreversible once
+    subclinical LVEF loss occurs.
 failed_attempts:
-- approach: Anthracycline-based chemotherapy (AC) combined with trastuzumab as the standard backbone
+- approach: Anthracycline-based chemotherapy (AC) combined with trastuzumab as the
+    standard backbone
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Combining trastuzumab with anthracyclines amplified congestive heart failure by a factor
-    of four to five compared to trastuzumab alone, with persistent subclinical LVEF loss observed for
-    several years post-treatment, and all seven cases of acute leukemia occurred in anthracycline-exposed
-    patients.
+  why_it_failed: Combining trastuzumab with anthracyclines amplified congestive heart
+    failure by a factor of four to five compared to trastuzumab alone, with persistent
+    subclinical LVEF loss observed for several years post-treatment, and all seven
+    cases of acute leukemia occurred in anthracycline-exposed patients.
   span: s:006
-- approach: Universal anthracycline inclusion based on Early Breast Cancer Trialists' Group meta-analysis
+- approach: Universal anthracycline inclusion based on Early Breast Cancer Trialists'
+    Group meta-analysis
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Retrospective HER2-stratified analyses of approximately 5200 patients across eight trials
-    revealed that only HER2-positive women derived incremental benefit from anthracyclines, meaning the
-    75-80% of patients with HER2-negative disease were exposed to cardiotoxicity and leukemia risk with
-    no therapeutic gain.
+  why_it_failed: Retrospective HER2-stratified analyses of approximately 5200 patients
+    across eight trials revealed that only HER2-positive women derived incremental
+    benefit from anthracyclines, meaning the 75-80% of patients with HER2-negative
+    disease were exposed to cardiotoxicity and leukemia risk with no therapeutic gain.
   span: s:026
 - approach: Full-dose anthracycline regimens supported by myeloid growth factors
   operator_class: prior_heuristic
   failure_class: combinatorial_blowup
-  why_it_failed: Registry data suggested that myeloid growth factor use to support full-dose anthracycline
-    regimens doubled the incidence of acute leukemia and myelodysplasia, compounding rather than mitigating
-    the hematologic toxicity of anthracyclines.
+  why_it_failed: Registry data suggested that myeloid growth factor use to support
+    full-dose anthracycline regimens doubled the incidence of acute leukemia and myelodysplasia,
+    compounding rather than mitigating the hematologic toxicity of anthracyclines.
   span: s:029
 operator_interface:
   requires:
-  - A targetable driver whose amplification or overexpression is both a causal pathogenic factor and a
-    measurable biomarker
-  - A known effective targeted agent whose efficacy is demonstrated in one combination context
-  - An identified compounding-toxicity interaction between the targeted agent and at least one component
-    of the existing backbone regimen
-  - At least one alternative backbone agent with demonstrated preclinical synergy with the targeted agent
-    and absence of the compounding toxicity
+  - A targetable driver whose amplification or overexpression is both a causal pathogenic
+    factor and a measurable biomarker
+  - A known effective targeted agent whose efficacy is demonstrated in one combination
+    context
+  - An identified compounding-toxicity interaction between the targeted agent and
+    at least one component of the existing backbone regimen
+  - At least one alternative backbone agent with demonstrated preclinical synergy
+    with the targeted agent and absence of the compounding toxicity
   produces:
-  - A modified backbone regimen preserving the targeted agent's survival benefit while reducing compounding
-    toxicity to a clinically acceptable level
-  - A composite therapeutic index (efficacy minus toxicity) that dominates or matches the original regimen
+  - A modified backbone regimen preserving the targeted agent's survival benefit while
+    reducing compounding toxicity to a clinically acceptable level
+  - A composite therapeutic index (efficacy minus toxicity) that dominates or matches
+    the original regimen
   conflicts_with:
-  - Subpopulations defined by co-amplification of a secondary resistance marker that abolishes the targeted
-    agent's incremental benefit
-  - Cases where the compounding toxicity is the primary therapeutic mechanism rather than a side-effect
+  - Subpopulations defined by co-amplification of a secondary resistance marker that
+    abolishes the targeted agent's incremental benefit
+  - Cases where the compounding toxicity is the primary therapeutic mechanism rather
+    than a side-effect
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Replace a toxicity-compounding component in an existing effective combination regimen
-    with a mechanistically orthogonal agent that preserves the primary targeted intervention''s efficacy
-    while eliminating a specific compounding toxicity pathway.
+  abstract_form: 'Replace a toxicity-compounding component in an existing effective
+    combination regimen with a mechanistically orthogonal agent that preserves the
+    primary targeted intervention''s efficacy while eliminating a specific compounding
+    toxicity pathway.
 
     '
-  before_state: 'A combination regimen (backbone agents + targeted agent) that achieves desired primary
-    efficacy but whose combined toxicity profile is dominated by a compounding interaction between the
-    targeted agent and at least one backbone component, producing a multiplicative increase in a specific
-    adverse outcome relative to either agent alone.
+  before_state: 'A combination regimen (backbone agents + targeted agent) that achieves
+    desired primary efficacy but whose combined toxicity profile is dominated by a
+    compounding interaction between the targeted agent and at least one backbone component,
+    producing a multiplicative increase in a specific adverse outcome relative to
+    either agent alone.
 
     '
-  obstacle: 'The compounding toxicity arises from a shared downstream damage pathway activated by both
-    the targeted agent and the backbone component simultaneously; removing either agent eliminates the
-    toxicity but also eliminates efficacy, creating a coupled efficacy-toxicity trade-off with no obvious
-    decoupling route.
+  obstacle: 'The compounding toxicity arises from a shared downstream damage pathway
+    activated by both the targeted agent and the backbone component simultaneously;
+    removing either agent eliminates the toxicity but also eliminates efficacy, creating
+    a coupled efficacy-toxicity trade-off with no obvious decoupling route.
 
     '
-  transformation: 'Identify a replacement backbone agent that (a) retains or exceeds the primary efficacy
-    contribution of the original backbone component, (b) exhibits preclinical synergy with the targeted
-    agent, and (c) does not activate the shared downstream damage pathway responsible for the compounding
-    toxicity. Substitute the original backbone component with this agent, yielding a modified regimen
-    where the targeted agent''s benefit is preserved and the compounding toxicity is eliminated.
+  transformation: 'Identify a replacement backbone agent that (a) retains or exceeds
+    the primary efficacy contribution of the original backbone component, (b) exhibits
+    preclinical synergy with the targeted agent, and (c) does not activate the shared
+    downstream damage pathway responsible for the compounding toxicity. Substitute
+    the original backbone component with this agent, yielding a modified regimen where
+    the targeted agent''s benefit is preserved and the compounding toxicity is eliminated.
 
     '
-  invariant_exploited: 'The compounding toxicity is pathway-specific (mediated by a particular mechanism
-    activated by one backbone component in combination with the targeted agent), not a generic consequence
-    of multi-agent chemotherapy; therefore removing that specific component while retaining the targeted
-    agent''s mechanism of action decouples efficacy from the toxicity without loss of the primary therapeutic
+  invariant_exploited: 'The compounding toxicity is pathway-specific (mediated by
+    a particular mechanism activated by one backbone component in combination with
+    the targeted agent), not a generic consequence of multi-agent chemotherapy; therefore
+    removing that specific component while retaining the targeted agent''s mechanism
+    of action decouples efficacy from the toxicity without loss of the primary therapeutic
     signal.
 
     '
-  cost_paid: 'The replacement backbone agent may carry its own distinct toxicity profile (e.g., different
-    adverse events), and the modified regimen may achieve slightly lower primary efficacy (narrower margin
-    over the original backbone alone), requiring a sufficiently large trial to confirm non-inferiority;
-    additionally, the substitution must be validated in a fully powered randomized comparison, which may
-    be underpowered if the expected effect size is small.
+  cost_paid: 'The replacement backbone agent may carry its own distinct toxicity profile
+    (e.g., different adverse events), and the modified regimen may achieve slightly
+    lower primary efficacy (narrower margin over the original backbone alone), requiring
+    a sufficiently large trial to confirm non-inferiority; additionally, the substitution
+    must be validated in a fully powered randomized comparison, which may be underpowered
+    if the expected effect size is small.
 
     '
   preconditions:
-  - The compounding toxicity is attributable to a specific pairwise interaction between the targeted agent
-    and one backbone component, not to the targeted agent alone
-  - A candidate replacement backbone agent exists with demonstrated non-overlapping toxicity mechanism
-    and preclinical synergy with the targeted agent
-  - The primary efficacy contribution of the original backbone component can be matched or approximated
-    by the replacement agent
-  - The targetable driver is present in a sufficiently large subpopulation to justify a dedicated regimen
-    modification
+  - The compounding toxicity is attributable to a specific pairwise interaction between
+    the targeted agent and one backbone component, not to the targeted agent alone
+  - A candidate replacement backbone agent exists with demonstrated non-overlapping
+    toxicity mechanism and preclinical synergy with the targeted agent
+  - The primary efficacy contribution of the original backbone component can be matched
+    or approximated by the replacement agent
+  - The targetable driver is present in a sufficiently large subpopulation to justify
+    a dedicated regimen modification
   failure_modes:
-  - A co-occurring secondary molecular marker (co-amplification) defines a subpopulation in which the
-    targeted agent provides no incremental benefit, rendering the entire regimen modification moot for
-    that subgroup
-  - The compounding toxicity is not fully captured at the trial's follow-up horizon, so long-latency damage
-    from the original combination remains undetected and the apparent safety advantage of the modified
-    regimen is premature
-  - The replacement agent's own toxicity profile introduces a new compounding interaction with the targeted
-    agent that was not predicted by preclinical synergy data
+  - A co-occurring secondary molecular marker (co-amplification) defines a subpopulation
+    in which the targeted agent provides no incremental benefit, rendering the entire
+    regimen modification moot for that subgroup
+  - The compounding toxicity is not fully captured at the trial's follow-up horizon,
+    so long-latency damage from the original combination remains undetected and the
+    apparent safety advantage of the modified regimen is premature
+  - The replacement agent's own toxicity profile introduces a new compounding interaction
+    with the targeted agent that was not predicted by preclinical synergy data
 sources:
 - id: PMC-3268553
   title: Adjuvant Trastuzumab in HER2-Positive Breast Cancer
   url: https://doi.org/10.1056/nejmoa0910383
 solves:
 - P-adjuvant-trastuzumab-in-her2-positive-breast-cancer
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - compounding-toxicity-from-agent-combination
 depends_on: []

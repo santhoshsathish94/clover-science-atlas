@@ -186,8 +186,7 @@ sources:
   url: https://doi.org/10.1038/nature13701
 solves:
 - P-piezo1-integration-of-vascular-architecture-with-physiol
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - unknown_sensor_identity_behind_physical_force_transduction
 - indirect_phenotype_from_whole_organism_knockout

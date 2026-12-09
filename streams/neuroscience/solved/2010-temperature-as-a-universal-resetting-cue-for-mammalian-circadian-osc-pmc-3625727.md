@@ -12,132 +12,153 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 488fc9fd5feeffbd9d12e3f16f44a32f84a04cceae892f7d07eb4fcdbed07e6d
-one_sentence_insight: The SCN's dense intercellular network, not any individual cell, shields the master
-  clock from temperature resetting, freeing body temperature rhythms to entrain peripheral oscillators
-  universally.
-the_trick: Intercellular communication between ventrolateral and dorsomedial SCN neurons confers resistance
-  to temperature entrainment, while individual peripheral cells are inherently temperature-sensitive via
-  the heat shock response pathway. Pharmacological disruption of SCN network connectivity (TTX or nimodipine)
-  unmasks this latent cell-autonomous temperature sensitivity, proving it is a network-level property
-  rather than an absent one.
-counterfactual: Without SCN network integrity, the master clock would become susceptible to feedback from
-  its own body temperature rhythm, creating a destructive feedback loop that could interfere with coherent
-  entrainment of peripheral tissues. The SCN would lose its role as an invariant reference against which
-  peripheral oscillators are calibrated.
+one_sentence_insight: The SCN's dense intercellular network, not any individual cell,
+  shields the master clock from temperature resetting, freeing body temperature rhythms
+  to entrain peripheral oscillators universally.
+the_trick: Intercellular communication between ventrolateral and dorsomedial SCN neurons
+  confers resistance to temperature entrainment, while individual peripheral cells
+  are inherently temperature-sensitive via the heat shock response pathway. Pharmacological
+  disruption of SCN network connectivity (TTX or nimodipine) unmasks this latent cell-autonomous
+  temperature sensitivity, proving it is a network-level property rather than an absent
+  one.
+counterfactual: Without SCN network integrity, the master clock would become susceptible
+  to feedback from its own body temperature rhythm, creating a destructive feedback
+  loop that could interfere with coherent entrainment of peripheral tissues. The SCN
+  would lose its role as an invariant reference against which peripheral oscillators
+  are calibrated.
 enabling_conditions:
-- Real-time PER2::LUC bioluminescence monitoring enabling continuous phase readout in cultured tissues
-- Pharmacological tools (TTX, nimodipine, KNK437) to selectively disrupt SCN network connectivity or heat
-  shock signaling
-- Precise temperature control within the narrow physiological range (36°C–38.5°C) in culture systems
+- Real-time PER2::LUC bioluminescence monitoring enabling continuous phase readout
+  in cultured tissues
+- Pharmacological tools (TTX, nimodipine, KNK437) to selectively disrupt SCN network
+  connectivity or heat shock signaling
+- Precise temperature control within the narrow physiological range (36°C–38.5°C)
+  in culture systems
 - Availability of Per2Luciferase reporter mice for whole-tissue circadian imaging
 problem_structure:
-  objects: Cell-autonomous circadian oscillators in peripheral tissues (pituitary, lung) and in the SCN
-    master clock, each characterized by a phase and amplitude of PER2 bioluminescence rhythm.
-  unknown: Whether temperature sensitivity of circadian clocks is a cell-autonomous property or a network
-    property, and whether body temperature can serve as a universal entraining cue for peripheral oscillators.
-  constraints: SCN must remain resistant to physiologic temperature fluctuations (36°C–38.5°C) to avoid
-    feedback interference; peripheral oscillators must be sensitive to subtle temperature changes within
-    this same narrow range; heat shock pathway mediates temperature resetting in peripheral tissues.
-  objective: Identify the mechanism by which the SCN resists temperature entrainment while peripheral
-    tissues respond, establishing body temperature as a universal resetting cue for cell-autonomous oscillators.
-  regime: Mammalian physiology at near-body temperatures (36°C–38.5°C in mice); in vitro culture conditions
-    with controlled temperature cycles; circadian timescale (period ~24 h).
-  invariants: Circadian period is temperature-compensated (Q10 ≈ 1.0) in both SCN and peripheral tissues
-    under control conditions; SCN network coupling maintains coherent phase across neurons unless disrupted
-    pharmacologically.
+  objects: Cell-autonomous circadian oscillators in peripheral tissues (pituitary,
+    lung) and in the SCN master clock, each characterized by a phase and amplitude
+    of PER2 bioluminescence rhythm.
+  unknown: Whether temperature sensitivity of circadian clocks is a cell-autonomous
+    property or a network property, and whether body temperature can serve as a universal
+    entraining cue for peripheral oscillators.
+  constraints: SCN must remain resistant to physiologic temperature fluctuations (36°C–38.5°C)
+    to avoid feedback interference; peripheral oscillators must be sensitive to subtle
+    temperature changes within this same narrow range; heat shock pathway mediates
+    temperature resetting in peripheral tissues.
+  objective: Identify the mechanism by which the SCN resists temperature entrainment
+    while peripheral tissues respond, establishing body temperature as a universal
+    resetting cue for cell-autonomous oscillators.
+  regime: Mammalian physiology at near-body temperatures (36°C–38.5°C in mice); in
+    vitro culture conditions with controlled temperature cycles; circadian timescale
+    (period ~24 h).
+  invariants: Circadian period is temperature-compensated (Q10 ≈ 1.0) in both SCN
+    and peripheral tissues under control conditions; SCN network coupling maintains
+    coherent phase across neurons unless disrupted pharmacologically.
 failed_attempts:
-- approach: Searching for a universal entraining mechanism for peripheral oscillators by cataloging known
-    resetting factors without distinguishing SCN network properties from cell-autonomous properties.
+- approach: Searching for a universal entraining mechanism for peripheral oscillators
+    by cataloging known resetting factors without distinguishing SCN network properties
+    from cell-autonomous properties.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Multiple factors had been implicated in resetting peripheral tissues, but no one could
-    isolate whether temperature sensitivity was cell-autonomous or masked by SCN network interactions,
-    leaving body temperature unidentified as a universal cue.
+  why_it_failed: Multiple factors had been implicated in resetting peripheral tissues,
+    but no one could isolate whether temperature sensitivity was cell-autonomous or
+    masked by SCN network interactions, leaving body temperature unidentified as a
+    universal cue.
   span: s:003
-- approach: Applying external temperature cycles to the SCN to test for direct entrainment, assuming temperature
-    sensitivity would be uniform across all circadian tissues.
+- approach: Applying external temperature cycles to the SCN to test for direct entrainment,
+    assuming temperature sensitivity would be uniform across all circadian tissues.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Externally applied temperature cycles sustained rhythmic clock gene expression in peripheral
-    cells but failed to shift the SCN, revealing that SCN resistance was a previously unrecognized network-level
-    phenomenon rather than a simple absence of temperature sensitivity.
+  why_it_failed: Externally applied temperature cycles sustained rhythmic clock gene
+    expression in peripheral cells but failed to shift the SCN, revealing that SCN
+    resistance was a previously unrecognized network-level phenomenon rather than
+    a simple absence of temperature sensitivity.
   span: s:004
 operator_interface:
   requires:
-  - A coupled oscillator network where individual units possess a latent sensitivity to an external cue
-    that is normally suppressed by inter-unit coupling
-  - A pharmacological or structural means to selectively weaken inter-unit coupling without destroying
-    individual unit dynamics
+  - A coupled oscillator network where individual units possess a latent sensitivity
+    to an external cue that is normally suppressed by inter-unit coupling
+  - A pharmacological or structural means to selectively weaken inter-unit coupling
+    without destroying individual unit dynamics
   - A measurable rhythmic output per unit to track phase and amplitude responses
   produces:
-  - Unmasked cell-autonomous sensitivity to the external cue, revealed as high-amplitude type-0 phase
-    resetting in isolated units
-  - Identification of the molecular pathway mediating the latent sensitivity (e.g., heat shock response)
-  - Confirmation that the network-level resistance is an emergent property of coupling, not of individual
-    units
+  - Unmasked cell-autonomous sensitivity to the external cue, revealed as high-amplitude
+    type-0 phase resetting in isolated units
+  - Identification of the molecular pathway mediating the latent sensitivity (e.g.,
+    heat shock response)
+  - Confirmation that the network-level resistance is an emergent property of coupling,
+    not of individual units
   conflicts_with:
-  - Conditions where inter-unit coupling is so strong that pharmacological disruption cannot fully unmask
-    latent sensitivity
-  - Systems where the external cue also disrupts inter-unit coupling, confounding the distinction between
-    network and cell-autonomous effects
+  - Conditions where inter-unit coupling is so strong that pharmacological disruption
+    cannot fully unmask latent sensitivity
+  - Systems where the external cue also disrupts inter-unit coupling, confounding
+    the distinction between network and cell-autonomous effects
 operator_card:
   operator_class: unclassified_novel
   proposed_operator_class: network_masked_sensitivity_unmasking
-  abstract_form: 'Selective weakening of inter-unit coupling in a network of self-oscillating units reveals
-    a latent per-unit sensitivity to an external cue that was previously suppressed by the coupling, demonstrating
-    that the network-level resistance is an emergent property rather than a cell-autonomous one.
+  abstract_form: 'Selective weakening of inter-unit coupling in a network of self-oscillating
+    units reveals a latent per-unit sensitivity to an external cue that was previously
+    suppressed by the coupling, demonstrating that the network-level resistance is
+    an emergent property rather than a cell-autonomous one.
 
     '
-  before_state: 'A network of coupled self-oscillating units, each possessing a latent sensitivity to
-    an external cue, but collectively exhibiting resistance to that cue due to inter-unit coupling. The
-    network-level behavior (resistance) is misattributed to individual units.
+  before_state: 'A network of coupled self-oscillating units, each possessing a latent
+    sensitivity to an external cue, but collectively exhibiting resistance to that
+    cue due to inter-unit coupling. The network-level behavior (resistance) is misattributed
+    to individual units.
 
     '
-  obstacle: 'The emergent resistance of the coupled network masks the intrinsic sensitivity of individual
-    units, making it impossible to determine whether the cue acts at the unit level or only at the network
-    level. Direct observation of individual units is confounded by coupling-mediated averaging and synchronization.
+  obstacle: 'The emergent resistance of the coupled network masks the intrinsic sensitivity
+    of individual units, making it impossible to determine whether the cue acts at
+    the unit level or only at the network level. Direct observation of individual
+    units is confounded by coupling-mediated averaging and synchronization.
 
     '
-  transformation: 'Apply a targeted perturbation (pharmacological or structural) that selectively weakens
-    inter-unit coupling while preserving individual unit dynamics. Observe whether individual units now
-    respond to the external cue with characteristic phase resetting. Confirm the effect is reversible
-    upon restoration of coupling. Identify the molecular mediator of the unmasked sensitivity by applying
-    a specific pathway antagonist.
+  transformation: 'Apply a targeted perturbation (pharmacological or structural) that
+    selectively weakens inter-unit coupling while preserving individual unit dynamics.
+    Observe whether individual units now respond to the external cue with characteristic
+    phase resetting. Confirm the effect is reversible upon restoration of coupling.
+    Identify the molecular mediator of the unmasked sensitivity by applying a specific
+    pathway antagonist.
 
     '
-  invariant_exploited: 'The distinction between emergent network-level properties and cell-autonomous
-    (unit-level) properties: coupling can suppress but does not eliminate intrinsic sensitivity. The type-0
-    phase resetting signature (convergence to a common phase regardless of initial phase) serves as an
-    invariant marker of the unmasked sensitivity.
+  invariant_exploited: 'The distinction between emergent network-level properties
+    and cell-autonomous (unit-level) properties: coupling can suppress but does not
+    eliminate intrinsic sensitivity. The type-0 phase resetting signature (convergence
+    to a common phase regardless of initial phase) serves as an invariant marker of
+    the unmasked sensitivity.
 
     '
-  cost_paid: 'Pharmacological disruption of coupling degrades network coherence and synchronization, temporarily
-    destroying the functional output of the network. The unmasking is reversible but requires careful
-    dose titration to avoid irreversible damage to unit dynamics.
+  cost_paid: 'Pharmacological disruption of coupling degrades network coherence and
+    synchronization, temporarily destroying the functional output of the network.
+    The unmasking is reversible but requires careful dose titration to avoid irreversible
+    damage to unit dynamics.
 
     '
   preconditions:
-  - Individual units must possess a latent, cell-autonomous sensitivity to the external cue
+  - Individual units must possess a latent, cell-autonomous sensitivity to the external
+    cue
   - Inter-unit coupling must be the sole mechanism responsible for network-level resistance
-  - A selective perturbation must exist that weakens coupling without abolishing unit-intrinsic oscillation
-  - Individual unit outputs must be independently measurable (e.g., via bioluminescence reporters)
+  - A selective perturbation must exist that weakens coupling without abolishing unit-intrinsic
+    oscillation
+  - Individual unit outputs must be independently measurable (e.g., via bioluminescence
+    reporters)
   failure_modes:
-  - If the external cue also disrupts inter-unit coupling, the unmasking is confounded and the distinction
-    between network and unit-level effects cannot be made
-  - If coupling is so strong that the perturbation cannot fully weaken it, residual suppression of sensitivity
-    persists and the unmasking is incomplete
-  - If the latent sensitivity is not cell-autonomous but arises from a higher-level emergent property,
-    the perturbation will not reveal it at the unit level
-  - If the pathway antagonist used to confirm the molecular mediator also affects coupling, the mechanistic
-    attribution is confounded
+  - If the external cue also disrupts inter-unit coupling, the unmasking is confounded
+    and the distinction between network and unit-level effects cannot be made
+  - If coupling is so strong that the perturbation cannot fully weaken it, residual
+    suppression of sensitivity persists and the unmasking is incomplete
+  - If the latent sensitivity is not cell-autonomous but arises from a higher-level
+    emergent property, the perturbation will not reveal it at the unit level
+  - If the pathway antagonist used to confirm the molecular mediator also affects
+    coupling, the mechanistic attribution is confounded
 sources:
 - id: PMC-3625727
   title: Temperature as a Universal Resetting Cue for Mammalian Circadian Oscillators
   url: https://doi.org/10.1126/science.1195262
 solves:
 - P-temperature-as-a-universal-resetting-cue-for-mammalian-c
-uses:
-- unclassified_novel
+uses: []
 breaks_obstacle:
 - network_masked_cell_autonomous_sensitivity
 depends_on: []

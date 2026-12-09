@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-3081743
 kind: solved_problem
-title: Subretinal electronic chips allow blind patients to read letters and combine them to words
+title: Subretinal electronic chips allow blind patients to read letters and combine
+  them to words
 year: 2010
 streams:
 - neuroscience
@@ -12,148 +13,169 @@ distillation_status: trusted
 source_tier: A
 license: cc-by
 source_sha256: 4292a9060817f10a708199923aff098f859463b7598e6e2797f0dffed15d1879
-one_sentence_insight: A subretinal chip with 1500 self-amplifying photodiode pixels restores useful vision
-  to blind patients by replacing only lost photoreceptors while leaving the inner retinal circuitry intact.
-the_trick: Each of the 1500 pixels on a 20 µm polyimide foil contains its own photodiode, differential
-  amplifier, and titanium nitride electrode in a single 72 × 72 µm unit, so incident light is converted
-  point-by-point into proportional electrical stimulation without any external camera or image processing.
-  The chip sits in the subretinal space directly above surviving bipolar cells, preserving natural retinotopic
-  mapping and eye movement coupling.
-counterfactual: Without per-pixel amplification, the tiny photodiodes generate currents too weak to reach
-  neuronal stimulation thresholds, as demonstrated by earlier unamplified multiphotodiode arrays that
-  failed to restore vision. Without subretinal placement near the macula, patients cannot resolve letters
-  or shapes because stimulation falls on degenerated or remodeled tissue rather than healthy bipolar cells.
+one_sentence_insight: A subretinal chip with 1500 self-amplifying photodiode pixels
+  restores useful vision to blind patients by replacing only lost photoreceptors while
+  leaving the inner retinal circuitry intact.
+the_trick: Each of the 1500 pixels on a 20 µm polyimide foil contains its own photodiode,
+  differential amplifier, and titanium nitride electrode in a single 72 × 72 µm unit,
+  so incident light is converted point-by-point into proportional electrical stimulation
+  without any external camera or image processing. The chip sits in the subretinal
+  space directly above surviving bipolar cells, preserving natural retinotopic mapping
+  and eye movement coupling.
+counterfactual: Without per-pixel amplification, the tiny photodiodes generate currents
+  too weak to reach neuronal stimulation thresholds, as demonstrated by earlier unamplified
+  multiphotodiode arrays that failed to restore vision. Without subretinal placement
+  near the macula, patients cannot resolve letters or shapes because stimulation falls
+  on degenerated or remodeled tissue rather than healthy bipolar cells.
 enabling_conditions:
-- Surviving inner retinal neurons (bipolar and ganglion cells) remain functional after photoreceptor loss
-- Per-pixel differential amplification converts weak photodiode currents into suprathreshold charge pulses
-  (20–60 nC)
-- Subretinal placement positions electrodes directly above the bipolar cell layer for preferential activation
-- Chip moves with the eye, preserving natural fixation and eye-movement coupling to the visual scene
-- Sufficient pixel density (1500 pixels over 11° × 11° visual field) to resolve letters and shapes
+- Surviving inner retinal neurons (bipolar and ganglion cells) remain functional after
+  photoreceptor loss
+- Per-pixel differential amplification converts weak photodiode currents into suprathreshold
+  charge pulses (20–60 nC)
+- Subretinal placement positions electrodes directly above the bipolar cell layer
+  for preferential activation
+- Chip moves with the eye, preserving natural fixation and eye-movement coupling to
+  the visual scene
+- Sufficient pixel density (1500 pixels over 11° × 11° visual field) to resolve letters
+  and shapes
 problem_structure:
-  objects: A flat array of 1500 photodiode-amplifier-electrode pixel units on a flexible polyimide substrate,
-    positioned in the subretinal space above surviving bipolar cells in a degenerated retina.
-  unknown: Whether electrical stimulation of surviving inner retinal neurons via a high-density subretinal
-    array can restore functional vision sufficient for object recognition, letter reading, and word combination.
-  constraints: Photoreceptors are irreversibly lost; inner retinal circuitry (bipolar, ganglion cells)
-    survives but may remodel; charge density must stay within safety limits (≤600 µC cm⁻²); chip must
-    fit within macular geometry (~3 mm); power delivered transdermally; stimulation must be retinotopically
-    precise.
-  objective: Restore sufficient spatial resolution and temporal fidelity for daily-life visual tasks—shape
-    recognition, letter identification, and word reading—by substituting lost photoreceptor transduction
-    while leveraging intact inner retinal processing.
-  regime: Late-stage retinal degeneration (≥5 years post-loss) in human patients with retinitis pigmentosa
-    or age-related macular degeneration; mid-scale electrode count (~1500); mesoscopic visual angles (3°–11°).
-  invariants: Retinotopic mapping is preserved because subretinal stimulation activates bipolar cells
-    in their natural spatial arrangement; each pixel operates independently with local light-to-charge
-    conversion; the sigmoidal intensity-response curve spans ~2 log units and saturates at high intensities.
+  objects: A flat array of 1500 photodiode-amplifier-electrode pixel units on a flexible
+    polyimide substrate, positioned in the subretinal space above surviving bipolar
+    cells in a degenerated retina.
+  unknown: Whether electrical stimulation of surviving inner retinal neurons via a
+    high-density subretinal array can restore functional vision sufficient for object
+    recognition, letter reading, and word combination.
+  constraints: Photoreceptors are irreversibly lost; inner retinal circuitry (bipolar,
+    ganglion cells) survives but may remodel; charge density must stay within safety
+    limits (≤600 µC cm⁻²); chip must fit within macular geometry (~3 mm); power delivered
+    transdermally; stimulation must be retinotopically precise.
+  objective: Restore sufficient spatial resolution and temporal fidelity for daily-life
+    visual tasks—shape recognition, letter identification, and word reading—by substituting
+    lost photoreceptor transduction while leveraging intact inner retinal processing.
+  regime: Late-stage retinal degeneration (≥5 years post-loss) in human patients with
+    retinitis pigmentosa or age-related macular degeneration; mid-scale electrode
+    count (~1500); mesoscopic visual angles (3°–11°).
+  invariants: Retinotopic mapping is preserved because subretinal stimulation activates
+    bipolar cells in their natural spatial arrangement; each pixel operates independently
+    with local light-to-charge conversion; the sigmoidal intensity-response curve
+    spans ~2 log units and saturates at high intensities.
 failed_attempts:
 - approach: Epiretinal electrode arrays that directly stimulate retinal ganglion cells
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: Epiretinal implants bypass the inner retinal image processing entirely, requiring external
-    cameras and image processing, and are limited to arrays of up to 60 microelectrodes—far too few for
-    meaningful spatial resolution needed for reading or object recognition.
+  why_it_failed: Epiretinal implants bypass the inner retinal image processing entirely,
+    requiring external cameras and image processing, and are limited to arrays of
+    up to 60 microelectrodes—far too few for meaningful spatial resolution needed
+    for reading or object recognition.
   span: s:034
 - approach: Head-mounted camera systems paired with epiretinal or cortical implants
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: With head-mounted cameras, eye movements are uncorrelated with the perceived scene, creating
-    a mismatch between visual and proprioceptive information that makes object localization difficult
-    and confounds spatial perception.
+  why_it_failed: With head-mounted cameras, eye movements are uncorrelated with the
+    perceived scene, creating a mismatch between visual and proprioceptive information
+    that makes object localization difficult and confounds spatial perception.
   span: s:034
 - approach: Earlier subretinal unamplified multiphotodiode arrays
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Earlier subretinal attempts using unamplified multiphotodiode arrays failed because the
-    small light sensors could not generate sufficient energy to reach neuronal stimulation thresholds,
-    leaving currents too weak to activate surviving retinal neurons.
+  why_it_failed: Earlier subretinal attempts using unamplified multiphotodiode arrays
+    failed because the small light sensors could not generate sufficient energy to
+    reach neuronal stimulation thresholds, leaving currents too weak to activate surviving
+    retinal neurons.
   span: s:033
 - approach: Suprachoroidal electrode implants placed between choroid and sclera
   operator_class: prior_heuristic
   failure_class: asymptotic_or_regime_breakdown
-  why_it_failed: Suprachoroidal implants sit too far from target retinal cells, resulting in high stimulation
-    thresholds, increased power consumption, and loss of spatial resolution due to current spread through
-    intervening tissue.
+  why_it_failed: Suprachoroidal implants sit too far from target retinal cells, resulting
+    in high stimulation thresholds, increased power consumption, and loss of spatial
+    resolution due to current spread through intervening tissue.
   span: s:036
 operator_interface:
   requires:
-  - A downstream processing layer that remains structurally intact and functionally viable after upstream
-    input layer degeneracy
-  - A spatially distributed array of sensing elements with sufficient density to cover the functional
-    extent of the surviving downstream layer
-  - Per-element local amplification capable of exceeding the activation threshold of the downstream target
+  - A downstream processing layer that remains structurally intact and functionally
+    viable after upstream input layer degeneracy
+  - A spatially distributed array of sensing elements with sufficient density to cover
+    the functional extent of the surviving downstream layer
+  - Per-element local amplification capable of exceeding the activation threshold
+    of the downstream target
   produces:
-  - Point-by-point proportional signal transduction preserving spatial topology of the original stimulus
-    onto the downstream layer
-  - Natural co-motion of sensor array with the sensing organ, eliminating external reference-frame mismatch
+  - Point-by-point proportional signal transduction preserving spatial topology of
+    the original stimulus onto the downstream layer
+  - Natural co-motion of sensor array with the sensing organ, eliminating external
+    reference-frame mismatch
   conflicts_with:
-  - Downstream layer has undergone severe structural remodelling such that topographic correspondence
-    is destroyed
-  - Required placement site is inaccessible or the intervening tissue attenuates signal below activation
-    threshold
+  - Downstream layer has undergone severe structural remodelling such that topographic
+    correspondence is destroyed
+  - Required placement site is inaccessible or the intervening tissue attenuates signal
+    below activation threshold
 operator_card:
   operator_class: problem_reduction_or_unified_interface
-  abstract_form: 'Replace a degenerated input transduction layer with a co-located, per-element amplified
-    sensor array that feeds the surviving downstream processing layer directly, reducing the full-system
-    restoration problem to the single sub-problem of local signal-amplitude sufficiency at each element.
+  abstract_form: 'Replace a degenerated input transduction layer with a co-located,
+    per-element amplified sensor array that feeds the surviving downstream processing
+    layer directly, reducing the full-system restoration problem to the single sub-problem
+    of local signal-amplitude sufficiency at each element.
 
     '
-  before_state: 'A multi-layer signal-processing system whose first (input transduction) layer has degenerated,
-    leaving downstream layers structurally intact but functionally starved of input; prior replacement
-    attempts either lacked per-element amplification (signal too weak to activate downstream targets)
-    or bypassed downstream processing entirely (requiring external preprocessing and yielding insufficient
-    spatial resolution).
+  before_state: 'A multi-layer signal-processing system whose first (input transduction)
+    layer has degenerated, leaving downstream layers structurally intact but functionally
+    starved of input; prior replacement attempts either lacked per-element amplification
+    (signal too weak to activate downstream targets) or bypassed downstream processing
+    entirely (requiring external preprocessing and yielding insufficient spatial resolution).
 
     '
-  obstacle: 'The energy generated by unamplified micro-scale sensors falls below the activation threshold
-    of downstream neurons, and alternative strategies that bypass the downstream layer entirely are limited
-    to too few channels for meaningful spatial resolution and introduce reference-frame mismatch between
-    the sensor and the sensing organ.
+  obstacle: 'The energy generated by unamplified micro-scale sensors falls below the
+    activation threshold of downstream neurons, and alternative strategies that bypass
+    the downstream layer entirely are limited to too few channels for meaningful spatial
+    resolution and introduce reference-frame mismatch between the sensor and the sensing
+    organ.
 
     '
-  transformation: 'Deploy a spatially dense array of self-contained sensing units—each integrating its
-    own local amplifier and output electrode—directly adjacent to the surviving downstream layer, so that
-    each unit independently converts its local input into a supra-threshold proportional signal without
-    any global image processing or external preprocessing, thereby reducing the restoration problem to
-    verifying per-element amplification gain and placement proximity.
+  transformation: 'Deploy a spatially dense array of self-contained sensing units—each
+    integrating its own local amplifier and output electrode—directly adjacent to
+    the surviving downstream layer, so that each unit independently converts its local
+    input into a supra-threshold proportional signal without any global image processing
+    or external preprocessing, thereby reducing the restoration problem to verifying
+    per-element amplification gain and placement proximity.
 
     '
-  invariant_exploited: 'The topographic (retinotopic) mapping between the input surface and the downstream
-    processing layer is preserved despite upstream degeneracy; local stimulation at position x activates
-    downstream neurons at the corresponding position, so point-by-point replacement of the input layer
-    automatically reconstructs the spatial code without requiring global coordinate registration.
+  invariant_exploited: 'The topographic (retinotopic) mapping between the input surface
+    and the downstream processing layer is preserved despite upstream degeneracy;
+    local stimulation at position x activates downstream neurons at the corresponding
+    position, so point-by-point replacement of the input layer automatically reconstructs
+    the spatial code without requiring global coordinate registration.
 
     '
-  cost_paid: 'Surgical invasiveness (penetration of intervening tissue layers to reach the target site);
-    limited field of view constrained by physical chip dimensions; finite dynamic range (~2 log units)
-    of the sigmoidal per-element response; external power delivery via transdermal cable constraining
-    operational duration; inter-individual variability in downstream-layer viability and degeneration
-    stage.
+  cost_paid: 'Surgical invasiveness (penetration of intervening tissue layers to reach
+    the target site); limited field of view constrained by physical chip dimensions;
+    finite dynamic range (~2 log units) of the sigmoidal per-element response; external
+    power delivery via transdermal cable constraining operational duration; inter-individual
+    variability in downstream-layer viability and degeneration stage.
 
     '
   preconditions:
-  - Downstream processing layer must remain structurally and functionally viable (surviving neurons with
-    intact topographic connectivity) after upstream layer loss
-  - Target placement site must be physically accessible and close enough to downstream neurons that supra-threshold
-    stimulation is achievable at practical power levels
-  - Each sensor element must achieve local amplification gain sufficient to exceed the downstream activation
-    threshold given the available input signal range
+  - Downstream processing layer must remain structurally and functionally viable (surviving
+    neurons with intact topographic connectivity) after upstream layer loss
+  - Target placement site must be physically accessible and close enough to downstream
+    neurons that supra-threshold stimulation is achievable at practical power levels
+  - Each sensor element must achieve local amplification gain sufficient to exceed
+    the downstream activation threshold given the available input signal range
   failure_modes:
-  - Downstream layer has undergone extensive structural remodelling (e.g., synaptic rewiring) destroying
-    topographic correspondence, so local stimulation no longer maps to the correct perceptual location
-  - Chip is not positioned over the high-acuity central region of the downstream layer, yielding only
-    coarse peripheral detection without fine spatial discrimination
-  - Per-element amplification is insufficient (e.g., due to increased electrode-neuron distance or increased
-    stimulation threshold from tissue encapsulation), causing signal dropout below perception threshold
+  - Downstream layer has undergone extensive structural remodelling (e.g., synaptic
+    rewiring) destroying topographic correspondence, so local stimulation no longer
+    maps to the correct perceptual location
+  - Chip is not positioned over the high-acuity central region of the downstream layer,
+    yielding only coarse peripheral detection without fine spatial discrimination
+  - Per-element amplification is insufficient (e.g., due to increased electrode-neuron
+    distance or increased stimulation threshold from tissue encapsulation), causing
+    signal dropout below perception threshold
 sources:
 - id: PMC-3081743
-  title: Subretinal electronic chips allow blind patients to read letters and combine them to words
+  title: Subretinal electronic chips allow blind patients to read letters and combine
+    them to words
   url: https://doi.org/10.1098/rspb.2010.1747
 solves:
 - P-subretinal-electronic-chips-allow-blind-patients-to-read
-uses:
-- problem_reduction_or_unified_interface
+uses: []
 breaks_obstacle:
 - insufficient-signal-amplitude-at-transducer-neuron-interface
 - spatial-resolution-starvation-of-downstream-encoder

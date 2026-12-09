@@ -2,7 +2,8 @@
 schema_version: '2.1'
 id: PMC-2172747
 kind: solved_problem
-title: Amyloidogenic processing of the Alzheimer β-amyloid precursor protein depends on lipid rafts
+title: Amyloidogenic processing of the Alzheimer β-amyloid precursor protein depends
+  on lipid rafts
 year: 2003
 streams:
 - neuroscience
@@ -12,151 +13,172 @@ distillation_status: trusted
 source_tier: A
 license: cc-by-nc-sa
 source_sha256: aa017ee544bdab1b981128e07497f019d9144e36adb39030a9147e34e7ab8952
-one_sentence_insight: APP and BACE1 sit in separate lipid rafts at the plasma membrane, and their forced
-  co-clustering within shared raft domains is the critical spatial prerequisite for amyloidogenic β-cleavage.
-the_trick: Antibody cross-linking artificially forces APP and BACE1 into shared raft patches at the cell
-  surface, bypassing the normal endocytic requirement and triggering β-cleavage even when endocytosis
-  is blocked by dynamin K44A. This proved that raft coalescence—not endocytosis per se—was the critical
-  enabling event for enzyme-substrate encounter.
-counterfactual: Without raft clustering—whether by cholesterol depletion or endocytosis blockade—APP and
-  BACE1 remain in separate nanodomains, β-cleavage is abolished, and α-secretase processing dominates
-  at the cell surface.
+one_sentence_insight: APP and BACE1 sit in separate lipid rafts at the plasma membrane,
+  and their forced co-clustering within shared raft domains is the critical spatial
+  prerequisite for amyloidogenic β-cleavage.
+the_trick: Antibody cross-linking artificially forces APP and BACE1 into shared raft
+  patches at the cell surface, bypassing the normal endocytic requirement and triggering
+  β-cleavage even when endocytosis is blocked by dynamin K44A. This proved that raft
+  coalescence—not endocytosis per se—was the critical enabling event for enzyme-substrate
+  encounter.
+counterfactual: Without raft clustering—whether by cholesterol depletion or endocytosis
+  blockade—APP and BACE1 remain in separate nanodomains, β-cleavage is abolished,
+  and α-secretase processing dominates at the cell surface.
 enabling_conditions:
 - Cholesterol-rich membrane environment sustaining lipid raft nanodomains (~50 nm)
-- Endocytic trafficking that drives raft coalescence and co-localization of APP and BACE1 in endosomal
-  compartments
-- Antibody cross-linking capability to artificially force co-patching of APP and BACE1 into shared raft
-  domains
-- Fluorescence microscopy with CFP/YFP-tagged constructs to visualize raft co-localization in real time
-- Detergent-resistant membrane (DRM) fractionation to biochemically quantify raft association
+- Endocytic trafficking that drives raft coalescence and co-localization of APP and
+  BACE1 in endosomal compartments
+- Antibody cross-linking capability to artificially force co-patching of APP and BACE1
+  into shared raft domains
+- Fluorescence microscopy with CFP/YFP-tagged constructs to visualize raft co-localization
+  in real time
+- Detergent-resistant membrane (DRM) fractionation to biochemically quantify raft
+  association
 problem_structure:
-  objects: Two membrane proteins (APP substrate and BACE1 enzyme) partitioned into cholesterol-dependent
-    lipid raft nanodomains (~50 nm, ~10–30 proteins each) at the plasma membrane, plus endosomal compartments
-    where raft coalescence occurs.
-  unknown: The spatial and membrane-microdomain conditions that determine whether BACE1 gains access to
-    APP for amyloidogenic β-cleavage versus α-secretase nonamyloidogenic cleavage, and the causal role
-    of cholesterol-dependent raft co-localization.
-  constraints: Lipid rafts are extremely small (~50 nm) and contain only ~10–30 proteins; at steady state
-    APP and BACE1 predominantly occupy separate rafts, making their encounter rate vanishingly low. β-cleavage
-    is known to depend on endocytosis, but the precise compartment (surface vs. endosomal) where enzyme-substrate
-    encounter occurs was unresolved.
-  objective: Demonstrate that raft co-localization of APP and BACE1 is both necessary and sufficient for
-    β-cleavage, establishing a causal chain from cholesterol-dependent membrane organization to amyloidogenic
-    processing.
-  regime: Mammalian cell-surface membrane biology at physiological temperature; mouse neuroblastoma N2a
-    cells; steady-state and post-endocytic trafficking conditions; cholesterol concentrations spanning
-    15–100% of normal.
-  invariants: Total APP and BACE1 protein levels are conserved across raft/nonraft partitioning; α-secretase
-    cleavage site within the Aβ domain is fixed; the stoichiometry of BACE1 to γ-secretase processing
-    downstream of β-cleavage is maintained; GPI-anchored raft markers (PLAP) and nonraft markers (TfR)
-    remain distinct under all conditions tested.
+  objects: Two membrane proteins (APP substrate and BACE1 enzyme) partitioned into
+    cholesterol-dependent lipid raft nanodomains (~50 nm, ~10–30 proteins each) at
+    the plasma membrane, plus endosomal compartments where raft coalescence occurs.
+  unknown: The spatial and membrane-microdomain conditions that determine whether
+    BACE1 gains access to APP for amyloidogenic β-cleavage versus α-secretase nonamyloidogenic
+    cleavage, and the causal role of cholesterol-dependent raft co-localization.
+  constraints: Lipid rafts are extremely small (~50 nm) and contain only ~10–30 proteins;
+    at steady state APP and BACE1 predominantly occupy separate rafts, making their
+    encounter rate vanishingly low. β-cleavage is known to depend on endocytosis,
+    but the precise compartment (surface vs. endosomal) where enzyme-substrate encounter
+    occurs was unresolved.
+  objective: Demonstrate that raft co-localization of APP and BACE1 is both necessary
+    and sufficient for β-cleavage, establishing a causal chain from cholesterol-dependent
+    membrane organization to amyloidogenic processing.
+  regime: Mammalian cell-surface membrane biology at physiological temperature; mouse
+    neuroblastoma N2a cells; steady-state and post-endocytic trafficking conditions;
+    cholesterol concentrations spanning 15–100% of normal.
+  invariants: Total APP and BACE1 protein levels are conserved across raft/nonraft
+    partitioning; α-secretase cleavage site within the Aβ domain is fixed; the stoichiometry
+    of BACE1 to γ-secretase processing downstream of β-cleavage is maintained; GPI-anchored
+    raft markers (PLAP) and nonraft markers (TfR) remain distinct under all conditions
+    tested.
 failed_attempts:
-- approach: Bulk biochemical assays showing DRM association of APP and BACE1 without demonstrating functional
-    co-localization.
+- approach: Bulk biochemical assays showing DRM association of APP and BACE1 without
+    demonstrating functional co-localization.
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior work could show that APP and BACE1 each associate with detergent-resistant membranes
-    in a cholesterol-dependent manner, but could not demonstrate that their physical co-localization within
-    the same raft was necessary and sufficient for BACE1 to access its substrate, because bulk assays
-    cannot resolve ~50 nm nanodomain overlap.
+  why_it_failed: Prior work could show that APP and BACE1 each associate with detergent-resistant
+    membranes in a cholesterol-dependent manner, but could not demonstrate that their
+    physical co-localization within the same raft was necessary and sufficient for
+    BACE1 to access its substrate, because bulk assays cannot resolve ~50 nm nanodomain
+    overlap.
   span: s:005
-- approach: Steady-state observation of raft partitioning at the plasma membrane without forced clustering.
+- approach: Steady-state observation of raft partitioning at the plasma membrane without
+    forced clustering.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: At steady state, APP and BACE1 predominantly occupy separate rafts, so their encounter
-    rate is extremely low under normal conditions, making it impossible to detect β-cleavage as a raft-dependent
-    event or to distinguish whether raft association is causal or merely correlative.
+  why_it_failed: At steady state, APP and BACE1 predominantly occupy separate rafts,
+    so their encounter rate is extremely low under normal conditions, making it impossible
+    to detect β-cleavage as a raft-dependent event or to distinguish whether raft
+    association is causal or merely correlative.
   span: s:011
-- approach: Endocytosis blockade experiments alone to identify the compartment of β-cleavage.
+- approach: Endocytosis blockade experiments alone to identify the compartment of
+    β-cleavage.
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: Blocking endocytosis inhibited β-cleavage, but this could not distinguish whether the
-    critical event was the endocytic transport itself or the raft coalescence that normally occurs during
-    endocytosis, leaving the precise compartment and mechanism of enzyme-substrate encounter unresolved.
+  why_it_failed: Blocking endocytosis inhibited β-cleavage, but this could not distinguish
+    whether the critical event was the endocytic transport itself or the raft coalescence
+    that normally occurs during endocytosis, leaving the precise compartment and mechanism
+    of enzyme-substrate encounter unresolved.
   span: s:031
 operator_interface:
   requires:
-  - Two or more distinct molecular species that each partition into separate sub-populations of a shared
-    heterogeneous environment (e.g., distinct membrane microdomains)
-  - A specific multivalent cross-linking agent (antibody, ligand) capable of simultaneously engaging both
-    species to force co-localization
-  - An orthogonal perturbation tool to independently block the natural co-localization pathway (e.g.,
-    endocytosis inhibitor) to isolate the clustering mechanism
-  - A quantifiable output readout sensitive to the interaction of the two species (e.g., product secretion,
-    enzymatic activity)
+  - Two or more distinct molecular species that each partition into separate sub-populations
+    of a shared heterogeneous environment (e.g., distinct membrane microdomains)
+  - A specific multivalent cross-linking agent (antibody, ligand) capable of simultaneously
+    engaging both species to force co-localization
+  - An orthogonal perturbation tool to independently block the natural co-localization
+    pathway (e.g., endocytosis inhibitor) to isolate the clustering mechanism
+  - A quantifiable output readout sensitive to the interaction of the two species
+    (e.g., product secretion, enzymatic activity)
   produces:
-  - Causal demonstration that forced spatial co-clustering of two sequestered species is sufficient to
-    enable their interaction, even when the natural co-localization pathway is blocked
-  - Quantitative dose-response relationship between environmental scaffold integrity and interaction output,
-    revealing a nonlinear threshold
+  - Causal demonstration that forced spatial co-clustering of two sequestered species
+    is sufficient to enable their interaction, even when the natural co-localization
+    pathway is blocked
+  - Quantitative dose-response relationship between environmental scaffold integrity
+    and interaction output, revealing a nonlinear threshold
   conflicts_with:
-  - Conditions where the two species are already co-localized at baseline (no sequestration to overcome)
-  - Conditions where the cross-linking agent induces non-specific aggregation or activates signaling independent
-    of co-clustering
-  - Systems where the interaction requires a specific conformational change induced only by the natural
-    compartmentalization pathway, not mere proximity
+  - Conditions where the two species are already co-localized at baseline (no sequestration
+    to overcome)
+  - Conditions where the cross-linking agent induces non-specific aggregation or activates
+    signaling independent of co-clustering
+  - Systems where the interaction requires a specific conformational change induced
+    only by the natural compartmentalization pathway, not mere proximity
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'Apply a specific external perturbation to force two spatially segregated components
-    into shared functional clusters, bypassing the natural compartmentalization mechanism and revealing
-    the causal sufficiency of co-localization for interaction.
+  abstract_form: 'Apply a specific external perturbation to force two spatially segregated
+    components into shared functional clusters, bypassing the natural compartmentalization
+    mechanism and revealing the causal sufficiency of co-localization for interaction.
 
     '
-  before_state: 'Two components (A and B) each independently partition into separate sub-populations of
-    a heterogeneous environment; their encounter rate is negligible under baseline conditions, and their
-    interaction output is near-zero despite both being present in the system.
+  before_state: 'Two components (A and B) each independently partition into separate
+    sub-populations of a heterogeneous environment; their encounter rate is negligible
+    under baseline conditions, and their interaction output is near-zero despite both
+    being present in the system.
 
     '
-  obstacle: 'Spatial sequestration: components A and B are both present but occupy mutually exclusive
-    micro-environments, making their interaction rate vanishingly low and preventing detection of any
-    raft-dependent or compartment-dependent functional coupling using bulk assays.
+  obstacle: 'Spatial sequestration: components A and B are both present but occupy
+    mutually exclusive micro-environments, making their interaction rate vanishingly
+    low and preventing detection of any raft-dependent or compartment-dependent functional
+    coupling using bulk assays.
 
     '
-  transformation: 'Introduce a multivalent cross-linking agent that simultaneously binds A and B, forcing
-    their redistribution into shared clusters within the heterogeneous environment. Independently block
-    the natural co-localization pathway (e.g., endocytic transport) to test whether forced clustering
-    alone is sufficient. Measure interaction output as a function of environmental scaffold integrity
-    (e.g., cholesterol-dependent membrane order) to establish a nonlinear threshold.
+  transformation: 'Introduce a multivalent cross-linking agent that simultaneously
+    binds A and B, forcing their redistribution into shared clusters within the heterogeneous
+    environment. Independently block the natural co-localization pathway (e.g., endocytic
+    transport) to test whether forced clustering alone is sufficient. Measure interaction
+    output as a function of environmental scaffold integrity (e.g., cholesterol-dependent
+    membrane order) to establish a nonlinear threshold.
 
     '
-  invariant_exploited: 'The nonlinear threshold sensitivity of cluster-dependent interaction to scaffold
-    integrity: interaction output drops sharply once scaffold components fall below a critical fraction,
-    revealing that co-clustering within ordered micro-domains is a necessary and sufficient condition
-    for the interaction, not merely correlated with it.
+  invariant_exploited: 'The nonlinear threshold sensitivity of cluster-dependent interaction
+    to scaffold integrity: interaction output drops sharply once scaffold components
+    fall below a critical fraction, revealing that co-clustering within ordered micro-domains
+    is a necessary and sufficient condition for the interaction, not merely correlated
+    with it.
 
     '
-  cost_paid: 'Requires specific molecular tools (cross-linking antibodies, dominant-negative inhibitors,
-    cholesterol-depleting agents) that may introduce off-target effects; the forced clustering is artificial
-    and may overestimate physiological interaction rates; results are system-specific and may not generalize
-    across cell types or in vivo conditions.
+  cost_paid: 'Requires specific molecular tools (cross-linking antibodies, dominant-negative
+    inhibitors, cholesterol-depleting agents) that may introduce off-target effects;
+    the forced clustering is artificial and may overestimate physiological interaction
+    rates; results are system-specific and may not generalize across cell types or
+    in vivo conditions.
 
     '
   preconditions:
-  - Two components must each show independent partitioning into distinct sub-populations of a shared heterogeneous
-    environment (verified by orthogonal fractionation or imaging)
-  - A specific multivalent cross-linking agent must exist that can engage both components without triggering
-    independent activation pathways
-  - The natural co-localization pathway must be identifiable and independently blockable to isolate the
-    clustering mechanism from downstream transport effects
-  - A quantitative, dose-responsive output readout must be available to measure the functional consequence
-    of forced co-clustering
+  - Two components must each show independent partitioning into distinct sub-populations
+    of a shared heterogeneous environment (verified by orthogonal fractionation or
+    imaging)
+  - A specific multivalent cross-linking agent must exist that can engage both components
+    without triggering independent activation pathways
+  - The natural co-localization pathway must be identifiable and independently blockable
+    to isolate the clustering mechanism from downstream transport effects
+  - A quantitative, dose-responsive output readout must be available to measure the
+    functional consequence of forced co-clustering
   failure_modes:
-  - If the interaction requires a specific conformational change induced only by the natural compartmentalization
-    pathway (not mere proximity), forced clustering will fail to restore interaction
-  - If the cross-linking agent induces non-specific aggregation or activates signaling cascades independent
-    of co-clustering, the causal attribution to spatial proximity is confounded
-  - If the heterogeneous environment is too fluid or dynamic (low scaffold order), forced clusters may
-    disperse before interaction occurs, yielding a false negative
-  - If both components are already partially co-localized at baseline, the marginal effect of forced clustering
-    is small and may fall below detection threshold
+  - If the interaction requires a specific conformational change induced only by the
+    natural compartmentalization pathway (not mere proximity), forced clustering will
+    fail to restore interaction
+  - If the cross-linking agent induces non-specific aggregation or activates signaling
+    cascades independent of co-clustering, the causal attribution to spatial proximity
+    is confounded
+  - If the heterogeneous environment is too fluid or dynamic (low scaffold order),
+    forced clusters may disperse before interaction occurs, yielding a false negative
+  - If both components are already partially co-localized at baseline, the marginal
+    effect of forced clustering is small and may fall below detection threshold
 sources:
 - id: PMC-2172747
-  title: Amyloidogenic processing of the Alzheimer β-amyloid precursor protein depends on lipid rafts
+  title: Amyloidogenic processing of the Alzheimer β-amyloid precursor protein depends
+    on lipid rafts
   url: https://doi.org/10.1083/jcb.200207113
 solves:
 - P-amyloidogenic-processing-of-the-alzheimer-amyloid-precur
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - spatial_sequestration_of_enzyme_and_substrate
 depends_on: []

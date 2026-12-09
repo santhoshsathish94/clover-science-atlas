@@ -12,155 +12,178 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 1476475ffaa113fa365b56f580731c75ce2a8dbb4b8f8e5080e6ee00686898ef
-one_sentence_insight: SARS-CoV-2 spike binds ACE2 with nanomolar affinity comparable to SARS-CoV and carries
-  a unique furin cleavage site processed during biosynthesis, providing a structural blueprint for vaccine
-  design.
-the_trick: A prefusion-stabilized ectodomain trimer construct—engineered with an abrogated furin cleavage
-  site, two consecutive proline substitutions, and a C-terminal foldon domain—enabled high-resolution
-  single-particle cryo-EM reconstruction of both closed (2.8 Å) and partially open (3.2 Å) conformations.
-  Combined with MLV pseudovirus entry assays and biolayer interferometry, this yielded a complete structural
-  and functional map of spike-ACE2 engagement, furin processing, and cross-reactive neutralization in
-  a single integrated study.
-counterfactual: Without the engineered prefusion-stabilized construct, the spike trimer's conformational
-  heterogeneity (roughly half closed, half partially open) would have resisted crystallographic determination,
-  leaving the three-dimensional architecture of the receptor-binding domain unresolved. Without biolayer
-  interferometry and pseudovirus assays, the quantitative binding affinity and functional receptor identity
-  of SARS-CoV-2 spike would have remained inferred from sequence homology alone rather than directly measured.
+one_sentence_insight: SARS-CoV-2 spike binds ACE2 with nanomolar affinity comparable
+  to SARS-CoV and carries a unique furin cleavage site processed during biosynthesis,
+  providing a structural blueprint for vaccine design.
+the_trick: A prefusion-stabilized ectodomain trimer construct—engineered with an abrogated
+  furin cleavage site, two consecutive proline substitutions, and a C-terminal foldon
+  domain—enabled high-resolution single-particle cryo-EM reconstruction of both closed
+  (2.8 Å) and partially open (3.2 Å) conformations. Combined with MLV pseudovirus
+  entry assays and biolayer interferometry, this yielded a complete structural and
+  functional map of spike-ACE2 engagement, furin processing, and cross-reactive neutralization
+  in a single integrated study.
+counterfactual: Without the engineered prefusion-stabilized construct, the spike trimer's
+  conformational heterogeneity (roughly half closed, half partially open) would have
+  resisted crystallographic determination, leaving the three-dimensional architecture
+  of the receptor-binding domain unresolved. Without biolayer interferometry and pseudovirus
+  assays, the quantitative binding affinity and functional receptor identity of SARS-CoV-2
+  spike would have remained inferred from sequence homology alone rather than directly
+  measured.
 enabling_conditions:
-- Prefusion-stabilized spike ectodomain trimer with proline substitutions and foldon domain enabling cryo-EM
-  reconstruction
-- VeroE6 cells expressing endogenous ACE2 and BHK cells transfected with human ACE2 for pseudovirus entry
-  validation
+- Prefusion-stabilized spike ectodomain trimer with proline substitutions and foldon
+  domain enabling cryo-EM reconstruction
+- VeroE6 cells expressing endogenous ACE2 and BHK cells transfected with human ACE2
+  for pseudovirus entry validation
 - Biolayer interferometry for quantitative kinetic measurement of RBD-hACE2 binding
-- Western blot confirmation of furin cleavage site processing during biosynthesis in HEK293T cells
-- Conservation of S2 fusion machinery (88% sequence identity) enabling cross-neutralization assays with
-  SARS-CoV antisera
+- Western blot confirmation of furin cleavage site processing during biosynthesis
+  in HEK293T cells
+- Conservation of S2 fusion machinery (88% sequence identity) enabling cross-neutralization
+  assays with SARS-CoV antisera
 problem_structure:
-  objects: Homotrimeric spike glycoprotein ectodomain (residues 1–1147), human ACE2 receptor, receptor-binding
-    domain (RBD) subunit, furin protease cleavage site (Q677TNSPRRAR↓SV687), MLV pseudovirus envelope,
-    murine polyclonal IgG antibodies.
-  unknown: Three-dimensional conformational architecture of the prefusion spike trimer (closed and partially
-    open states), quantitative equilibrium dissociation constant (KD) and kinetic rate constants (kon,
-    koff) for RBD-ACE2 binding, functional role of the furin cleavage site in entry, and degree of cross-neutralization
-    by SARS-CoV-elicited antibodies.
-  constraints: Spike exists in conformational heterogeneity (closed vs. partially open RBD states), limiting
-    crystallographic approaches. RBD shares only ~50% amino acid identity in receptor-binding motifs with
-    SARS-CoV, preventing direct structural transfer. The C-terminal heptad repeat 2 is invisible in cryo-EM
-    maps. Cell lines were not authenticated or tested for mycoplasma.
-  objective: Resolve the atomic structure of the prefusion spike trimer, quantify ACE2 binding affinity,
-    determine whether the furin cleavage site is functionally essential, and assess whether SARS-CoV antibodies
-    cross-neutralize SARS-CoV-2.
-  regime: In vitro structural biology and cell-based virology regime at nanomolar binding affinity scale;
-    single-particle cryo-EM at 2.8–3.2 Å resolution; no in vivo or clinical data available.
-  invariants: S2 fusion machinery is highly conserved (88% sequence identity, 1.2 Å RMSD over 417 Cα positions).
-    The furin cleavage site is conserved among 144 sequenced SARS-CoV-2 isolates but absent in RaTG13.
-    ACE2 usage is confirmed as the sole functional entry receptor across tested cell lines.
+  objects: Homotrimeric spike glycoprotein ectodomain (residues 1–1147), human ACE2
+    receptor, receptor-binding domain (RBD) subunit, furin protease cleavage site
+    (Q677TNSPRRAR↓SV687), MLV pseudovirus envelope, murine polyclonal IgG antibodies.
+  unknown: Three-dimensional conformational architecture of the prefusion spike trimer
+    (closed and partially open states), quantitative equilibrium dissociation constant
+    (KD) and kinetic rate constants (kon, koff) for RBD-ACE2 binding, functional role
+    of the furin cleavage site in entry, and degree of cross-neutralization by SARS-CoV-elicited
+    antibodies.
+  constraints: Spike exists in conformational heterogeneity (closed vs. partially
+    open RBD states), limiting crystallographic approaches. RBD shares only ~50% amino
+    acid identity in receptor-binding motifs with SARS-CoV, preventing direct structural
+    transfer. The C-terminal heptad repeat 2 is invisible in cryo-EM maps. Cell lines
+    were not authenticated or tested for mycoplasma.
+  objective: Resolve the atomic structure of the prefusion spike trimer, quantify
+    ACE2 binding affinity, determine whether the furin cleavage site is functionally
+    essential, and assess whether SARS-CoV antibodies cross-neutralize SARS-CoV-2.
+  regime: In vitro structural biology and cell-based virology regime at nanomolar
+    binding affinity scale; single-particle cryo-EM at 2.8–3.2 Å resolution; no in
+    vivo or clinical data available.
+  invariants: S2 fusion machinery is highly conserved (88% sequence identity, 1.2
+    Å RMSD over 417 Cα positions). The furin cleavage site is conserved among 144
+    sequenced SARS-CoV-2 isolates but absent in RaTG13. ACE2 usage is confirmed as
+    the sole functional entry receptor across tested cell lines.
 failed_attempts:
-- approach: Direct structural prediction from SARS-CoV spike crystallography via sequence homology transfer
+- approach: Direct structural prediction from SARS-CoV spike crystallography via sequence
+    homology transfer
   operator_class: prior_heuristic
   failure_class: non_identifiability_or_confounding
-  why_it_failed: SARS-CoV and SARS-CoV-2 spike share only ~75% identity in the RBD and just 50% identity
-    within the receptor-binding motifs, meaning structural predictions from SARS-CoV cannot be assumed
-    to transfer directly to SARS-CoV-2, and antibodies targeting the SARS-CoV RBD may not cross-react.
+  why_it_failed: SARS-CoV and SARS-CoV-2 spike share only ~75% identity in the RBD
+    and just 50% identity within the receptor-binding motifs, meaning structural predictions
+    from SARS-CoV cannot be assumed to transfer directly to SARS-CoV-2, and antibodies
+    targeting the SARS-CoV RBD may not cross-react.
   span: s:011
 - approach: X-ray crystallography of the full-length spike trimer
   operator_class: prior_heuristic
   failure_class: discontinuity_or_nondifferentiability
-  why_it_failed: The conformational heterogeneity of the spike trimer—existing in both closed and partially
-    open states with roughly half the particles in each conformation—made structural determination by
-    crystallography intractable, requiring instead single-particle cryo-EM with a carefully engineered
-    prefusion-stabilized construct.
+  why_it_failed: The conformational heterogeneity of the spike trimer—existing in
+    both closed and partially open states with roughly half the particles in each
+    conformation—made structural determination by crystallography intractable, requiring
+    instead single-particle cryo-EM with a carefully engineered prefusion-stabilized
+    construct.
   span: s:021
-- approach: Reliance on sequence-only analysis without functional binding or structural validation
+- approach: Reliance on sequence-only analysis without functional binding or structural
+    validation
   operator_class: prior_heuristic
   failure_class: missing_observable
-  why_it_failed: Prior to this work, the structural and functional details of SARS-CoV-2 spike were entirely
-    unknown; no direct measurement of ACE2 binding affinity, no resolved three-dimensional architecture,
-    and no functional assay for cross-neutralization existed, leaving all three critical questions unanswerable
-    from sequence data alone.
+  why_it_failed: Prior to this work, the structural and functional details of SARS-CoV-2
+    spike were entirely unknown; no direct measurement of ACE2 binding affinity, no
+    resolved three-dimensional architecture, and no functional assay for cross-neutralization
+    existed, leaving all three critical questions unanswerable from sequence data
+    alone.
   span: s:003
 operator_interface:
   requires:
-  - A metastable multi-subunit surface complex whose conformational heterogeneity prevents direct high-resolution
-    structural determination
-  - A candidate receptor-ligand pair with sufficient sequence divergence from known homologs to preclude
-    direct structural transfer
-  - Ability to express and purify a stabilized ectodomain construct amenable to single-particle imaging
+  - A metastable multi-subunit surface complex whose conformational heterogeneity
+    prevents direct high-resolution structural determination
+  - A candidate receptor-ligand pair with sufficient sequence divergence from known
+    homologs to preclude direct structural transfer
+  - Ability to express and purify a stabilized ectodomain construct amenable to single-particle
+    imaging
   produces:
-  - High-resolution (≤3.2 Å) conformational ensemble of the target complex in functionally relevant states
+  - High-resolution (≤3.2 Å) conformational ensemble of the target complex in functionally
+    relevant states
   - Quantitative binding affinity (KD, kon, koff) for the receptor-ligand interface
-  - Identification and functional validation of lineage-specific structural features (e.g., cleavage sites)
-    distinguishing the target from close homologs
+  - Identification and functional validation of lineage-specific structural features
+    (e.g., cleavage sites) distinguishing the target from close homologs
   - Cross-reactivity assessment against antibodies elicited by related agents
   conflicts_with:
-  - When sequence identity in the functionally critical domain exceeds ~90%, structural transfer from
-    homologs is reliable and de novo characterization adds marginal value
-  - When the complex cannot be stabilized in a homogeneous prefusion state, single-particle cryo-EM resolution
-    degrades below interpretable thresholds
+  - When sequence identity in the functionally critical domain exceeds ~90%, structural
+    transfer from homologs is reliable and de novo characterization adds marginal
+    value
+  - When the complex cannot be stabilized in a homogeneous prefusion state, single-particle
+    cryo-EM resolution degrades below interpretable thresholds
 operator_card:
   operator_class: targeted_molecular_or_genetic_perturbation
-  abstract_form: 'A metastable multi-component molecular complex is stabilized via targeted point mutations,
-    resolved into discrete conformational states by single-particle imaging, and its functional interface
-    is quantified through receptor-transduction assays and biophysical binding measurements, yielding
-    a structural-functional blueprint for rational intervention design.
+  abstract_form: 'A metastable multi-component molecular complex is stabilized via
+    targeted point mutations, resolved into discrete conformational states by single-particle
+    imaging, and its functional interface is quantified through receptor-transduction
+    assays and biophysical binding measurements, yielding a structural-functional
+    blueprint for rational intervention design.
 
     '
-  before_state: 'A novel multi-subunit surface complex with unknown 3D architecture, conformational heterogeneity
-    preventing crystallographic determination, and only moderate sequence identity (~76%) to a characterized
-    homolog whose structural predictions cannot be reliably transferred.
+  before_state: 'A novel multi-subunit surface complex with unknown 3D architecture,
+    conformational heterogeneity preventing crystallographic determination, and only
+    moderate sequence identity (~76%) to a characterized homolog whose structural
+    predictions cannot be reliably transferred.
 
     '
-  obstacle: 'Conformational heterogeneity (coexisting closed and partially open states) and insufficient
-    sequence identity in functionally critical sub-domains (~50% identity in binding motifs) prevent direct
-    structural transfer from the homolog and block crystallographic determination, leaving the molecular
-    entry mechanism and antibody cross-reactivity entirely unresolved.
+  obstacle: 'Conformational heterogeneity (coexisting closed and partially open states)
+    and insufficient sequence identity in functionally critical sub-domains (~50%
+    identity in binding motifs) prevent direct structural transfer from the homolog
+    and block crystallographic determination, leaving the molecular entry mechanism
+    and antibody cross-reactivity entirely unresolved.
 
     '
-  transformation: '(1) Introduce stabilizing point mutations (proline substitutions) and ablate a cleavage
-    site to lock the complex in a homogeneous prefusion state; (2) resolve discrete conformational sub-states
-    by single-particle cryo-EM with symmetry averaging; (3) confirm receptor usage via pseudovirus transduction
-    into receptor-expressing and receptor-null cells; (4) quantify binding kinetics by label-free biolayer
-    interferometry; (5) test functional consequences of lineage-specific insertions by site-directed mutagenesis
-    and re-assay entry.
+  transformation: '(1) Introduce stabilizing point mutations (proline substitutions)
+    and ablate a cleavage site to lock the complex in a homogeneous prefusion state;
+    (2) resolve discrete conformational sub-states by single-particle cryo-EM with
+    symmetry averaging; (3) confirm receptor usage via pseudovirus transduction into
+    receptor-expressing and receptor-null cells; (4) quantify binding kinetics by
+    label-free biolayer interferometry; (5) test functional consequences of lineage-specific
+    insertions by site-directed mutagenesis and re-assay entry.
 
     '
-  invariant_exploited: 'The conserved fusion machinery (S2 subunit, 88% sequence identity, 1.2 Å RMSD
-    over 417 Cα positions) persists despite divergence in the receptor-binding domain, allowing structural
-    and immunological information from the homolog to transfer selectively to the conserved sub-domain
-    while the divergent sub-domain requires de novo characterization.
+  invariant_exploited: 'The conserved fusion machinery (S2 subunit, 88% sequence identity,
+    1.2 Å RMSD over 417 Cα positions) persists despite divergence in the receptor-binding
+    domain, allowing structural and immunological information from the homolog to
+    transfer selectively to the conserved sub-domain while the divergent sub-domain
+    requires de novo characterization.
 
     '
-  cost_paid: 'Engineering of a multi-mutation stabilized construct (two proline substitutions + furin
-    site ablation + foldon tag) sacrifices native cleavage-site processing context; cryo-EM reconstruction
-    requires extensive particle sorting to separate conformational sub-states; the C-terminal heptad repeat
-    2 remains invisible in all determined structures; cell lines used were not authenticated or mycoplasma-tested;
+  cost_paid: 'Engineering of a multi-mutation stabilized construct (two proline substitutions
+    + furin site ablation + foldon tag) sacrifices native cleavage-site processing
+    context; cryo-EM reconstruction requires extensive particle sorting to separate
+    conformational sub-states; the C-terminal heptad repeat 2 remains invisible in
+    all determined structures; cell lines used were not authenticated or mycoplasma-tested;
     all functional data are in vitro and not clinically validated.
 
     '
   preconditions:
   - The target complex can be recombinantly expressed as a soluble ectodomain trimer
-  - Stabilizing mutations exist or can be identified that lock the complex in a single prefusion conformation
-    without perturbing the binding interface
-  - A homolog with known structure exists at sufficient sequence identity in at least one sub-domain to
-    provide a structural scaffold for model building
-  - The host receptor can be heterologously expressed in a permissive cell line for transduction assays
+  - Stabilizing mutations exist or can be identified that lock the complex in a single
+    prefusion conformation without perturbing the binding interface
+  - A homolog with known structure exists at sufficient sequence identity in at least
+    one sub-domain to provide a structural scaffold for model building
+  - The host receptor can be heterologously expressed in a permissive cell line for
+    transduction assays
   failure_modes:
-  - If stabilizing mutations alter the conformational equilibrium or binding interface, the resolved structure
-    misrepresents the native functional state
-  - If sequence divergence in the functionally critical domain is too high (>60%), structural transfer
-    from the homolog fails and de novo model building becomes intractable at achievable resolutions
-  - If the complex exists in many interconverting states with no dominant prefusion form, single-particle
-    averaging produces uninterpretable density maps
-  - In vitro binding affinity may not predict in vivo entry efficiency due to missing co-factors, glycan
-    shielding, or protease processing context
+  - If stabilizing mutations alter the conformational equilibrium or binding interface,
+    the resolved structure misrepresents the native functional state
+  - If sequence divergence in the functionally critical domain is too high (>60%),
+    structural transfer from the homolog fails and de novo model building becomes
+    intractable at achievable resolutions
+  - If the complex exists in many interconverting states with no dominant prefusion
+    form, single-particle averaging produces uninterpretable density maps
+  - In vitro binding affinity may not predict in vivo entry efficiency due to missing
+    co-factors, glycan shielding, or protease processing context
 sources:
 - id: PMC-7102599
   title: Structure, Function, and Antigenicity of the SARS-CoV-2 Spike Glycoprotein
   url: https://doi.org/10.1016/j.cell.2020.02.058
 solves:
 - P-structure-function-and-antigenicity-of-the-sars-cov-2-sp
-uses:
-- targeted_molecular_or_genetic_perturbation
+uses: []
 breaks_obstacle:
 - targeted-panel-blindness-to-novel-agent
 depends_on: []

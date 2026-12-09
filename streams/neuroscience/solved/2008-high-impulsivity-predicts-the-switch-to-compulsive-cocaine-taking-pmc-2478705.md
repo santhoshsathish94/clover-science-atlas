@@ -167,8 +167,7 @@ sources:
   url: https://doi.org/10.1126/science.1158136
 solves:
 - P-high-impulsivity-predicts-the-switch-to-compulsive-cocai
-uses:
-- targeted-molecular-or-genetic-perturbation
+uses: []
 breaks_obstacle:
 - post-hoc-trait-outcome-confounding
 - multidimensional-construct-conflation

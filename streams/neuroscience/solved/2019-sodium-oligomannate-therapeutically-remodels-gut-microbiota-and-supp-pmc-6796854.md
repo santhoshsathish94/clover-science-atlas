@@ -202,8 +202,7 @@ sources:
   url: https://doi.org/10.1038/s41422-019-0216-x
 solves:
 - P-sodium-oligomannate-therapeutically-remodels-gut-microbi
-uses:
-- targeted-molecular-or-genetic-perturbation
+uses: []
 breaks_obstacle:
 - peripheral-metabolite-driven-neuroinflammation
 depends_on: []

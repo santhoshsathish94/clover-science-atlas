@@ -166,7 +166,6 @@ sources:
 solves:
 - P-apoe4-markedly-exacerbates-tau-mediated-neurodegeneratio
 uses:
-- targeted_molecular_or_genetic_perturbation
 - confound_isolation_via_genetic_background_control
 - isoform_dose_response_comparison
 breaks_obstacle:
