@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5526681",
+  "md_path": "streams/neuroscience/solved/2017-using-connectome-based-predictive-modeling-to-predict-individual-beh-pmc-5526681.md",
+  "md_sha256": "f3b7413f0ce0d68385131c65eaa12f757478ce8c2e0a88f0c021c2427aea5d3b",
+  "source_sha256": "4cfc1e82902e180808aa77d793fa42e687156b418f3d957ff709b08976eb5ec3",
+  "canonical_title": "Using connectome-based predictive modeling to predict individual behavior from brain connectivity",
+  "canonical_year": 2017,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:35:20.336483+00:00"
+}
