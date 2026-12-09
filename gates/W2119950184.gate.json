@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2119950184",
+  "md_path": "streams/engineering/solved/1994-numerical-simulations-of-particulate-suspensions-via-a-discretized-b-w2119950184.md",
+  "md_sha256": "600a4e4a8702993d083f66af20c8e664a2cb8ed0b940367043a9d3eaa891b326",
+  "source_sha256": "fe1f7938c97d46946065e17699a25d4d1789fdd2cb246c38f795fd751643c4de",
+  "canonical_title": "Numerical simulations of particulate suspensions via a discretized Boltzmann equation. Part 1. Theoretical foundation",
+  "canonical_year": 1994,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T09:04:18.517929+00:00"
+}
