@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2147654971",
+  "md_path": "streams/earth-climate/solved/2011-the-joint-uk-land-environment-simulator-jules-model-description-part-w2147654971.md",
+  "md_sha256": "391acae80723c3378a61fe116e37824803177f6c6e8f22bfc5da7753e931dbf7",
+  "source_sha256": "4937193be812c469dbc012c8c4a1822bc42990297c29eed08563c671009b5519",
+  "canonical_title": "The Joint UK Land Environment Simulator (JULES), model description \u2013 Part 1: Energy and water fluxes",
+  "canonical_year": 2011,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:53:30.412699+00:00"
+}
