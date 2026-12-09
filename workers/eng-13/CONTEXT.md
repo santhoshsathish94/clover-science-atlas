@@ -13,7 +13,6 @@ You do NOT hold global atlas context; execute ONLY your specialized role below i
 Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, experimental verification tier, and `[s:NNN]` anchors.
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:21 UTC] `PMC-2852113` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=interferometric_differential_sensing)
 - [2026-12-09 02:23 UTC] `PMC-3471149` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 02:25 UTC] `PMC-3272464` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:25 UTC] `PMC-3733119` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
@@ -27,3 +26,4 @@ Extract molecular/genetic bottleneck, exact enzymatic/RNA/genomic mechanism, exp
 - [2026-12-09 02:39 UTC] `PMC-4702792` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:41 UTC] `PMC-3965110` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=divide_and_conquer_or_multiscale)
 - [2026-12-09 02:44 UTC] `PMC-5241818` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
+- [2026-12-09 02:46 UTC] `PMC-3965103` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
