@@ -2,7 +2,7 @@
   "schema_version": "2.1",
   "id": "PMC-10432133",
   "md_path": "streams/chemistry/solved/2022-a-wearable-electrochemical-biosensor-for-the-monitoring-of-metabolit-pmc-10432133.md",
-  "md_sha256": "93358c2ec3e50ce5fb720b851a6d825af540a9f96a51b547b13d9290caa36155",
+  "md_sha256": "724565326a012fd7359a7f4e740cc0b4dbf35cd55e6d0f27fae73f21330ad936",
   "source_sha256": "87836dbcf7d0ba5430d8426dd7f127a204a768a677fd444d96c0fc47311dfff7",
   "canonical_title": "A wearable electrochemical biosensor for the monitoring of metabolites and nutrients",
   "canonical_year": 2022,
@@ -18,5 +18,5 @@
   "critic_score": 4,
   "sympy_checks_passed": 1,
   "errors": [],
-  "verified_at": "2026-12-09T02:40:45.459788+00:00"
+  "verified_at": "2026-12-09T04:32:15.040805+00:00"
 }
