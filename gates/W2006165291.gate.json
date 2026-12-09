@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "W2006165291",
+  "md_path": "streams/earth-climate/solved/2003-global-analyses-of-sea-surface-temperature-sea-ice-and-night-marine-w2006165291.md",
+  "md_sha256": "4bb6168b2aaf70d612d0ed1b1f1ae795c2866230ef0fca224d187061c7d090d1",
+  "source_sha256": "a8dc6e93ac91afa5e81040ac1c88541c276977ded2b360723954e55196fb8cf2",
+  "canonical_title": "Global analyses of sea surface temperature, sea ice, and night marine air temperature since the late nineteenth century",
+  "canonical_year": 2003,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:44:43.212371+00:00"
+}
