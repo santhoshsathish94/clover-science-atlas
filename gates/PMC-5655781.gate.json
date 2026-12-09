@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-5655781",
+  "md_path": "streams/neuroscience/solved/2017-deep-learning-with-convolutional-neural-networks-for-eeg-decoding-an-pmc-5655781.md",
+  "md_sha256": "c71f16b1bed45c549e75137bd17bbe4a2fe3355a11954590e903a97d8f8139d1",
+  "source_sha256": "7ddb4cfefe312f0c055ca954880944df78802ddcfde404c02ddfc17be6287bf8",
+  "canonical_title": "Deep learning with convolutional neural networks for EEG decoding and visualization",
+  "canonical_year": 2017,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T01:46:22.704667+00:00"
+}

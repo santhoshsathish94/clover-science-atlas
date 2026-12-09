@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 01:35 UTC] `W2614349964` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): This paper is a population-level prevalence surveillance report from the ADDM Network, estimating ASD prevalence (1 in 59 children) among 8-
 - [2026-12-09 01:40 UTC] `W1922715780` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 01:40 UTC] `W2124940469` (`trusted`): passed 4-Pillar Gate (rev=1, faith=5/5, clar=4/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:41 UTC] `W2093353037` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=feedback_or_homeostatic_control)
@@ -19,3 +18,4 @@
 - [2026-12-09 01:44 UTC] `PMC-3138752` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=renormalization_or_coarse_graining)
 - [2026-12-09 01:46 UTC] `PMC-3880190` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=targeted_molecular_or_genetic_perturbation)
 - [2026-12-09 01:46 UTC] `PMC-3763210` (`rejected_triage`): eng-11 rejected (SURVEY): The paper is explicitly a systematic review of existing epidemiological surveys (s:002, s:006), not a solution to a specific problem. It com
+- [2026-12-09 01:46 UTC] `PMC-5655781` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=4/5, op=divide_and_conquer_or_multiscale)
