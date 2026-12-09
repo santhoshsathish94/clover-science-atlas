@@ -5,7 +5,6 @@
 - **Grounding Invariant:** 100% of mechanism claims anchored to `[s:NNN]` spans from legally open `Tier A` (arXiv `.tex` / PMC OA / Unpaywall OA / public domain) or `Tier B` (official Nobel/Fields/Abel/Turing lectures & author OA retrospectives).
 
 ## Live Empirical Growth Log
-- [2026-12-09 02:11 UTC] `W2116341229` (`quarantined`): Quarantined on ['derived_python_check_failed:Traceback (most recent call last):\n  File "<string>", line 22, in <module>\nAssertionError: S*T*S should equal T^{-1}'] — avoid ungrounded glosses/untagged lines!
 - [2026-12-09 02:12 UTC] `W2061356302` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
 - [2026-12-09 02:13 UTC] `W2097673562` (`trusted`): passed 4-Pillar Gate (rev=0, faith=4/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:13 UTC] `PMC-6350423` (`rejected_triage`): eng-11 rejected (DESCRIPTIVE_COHORT): The paper is a pedagogical tutorial/review that restates well-known descriptive statistics (mean, median, mode, SD, CV) and standard normali
@@ -19,3 +18,4 @@
 - [2026-12-09 02:18 UTC] `ARXIV-0911.1393` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:20 UTC] `W2097673562` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=problem_reduction_or_unified_interface)
 - [2026-12-09 02:22 UTC] `W2061356302` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=change_of_representation)
+- [2026-12-09 02:23 UTC] `W2139416652` (`trusted`): passed 4-Pillar Gate (rev=0, faith=5/5, clar=5/5, op=error_correction_or_channel_polarization)

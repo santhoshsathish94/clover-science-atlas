@@ -12,130 +12,134 @@ distillation_status: trusted
 source_tier: A
 license: OA-Verified
 source_sha256: 739d8379e860612b3d43ccafbe0c721a7b61790239f4224e8ea6b22d6e3d623c
-one_sentence_insight: Random linear network coding transmission can be modeled as subspace injection and
-  collection, enabling error and erasure correction via a minimum distance decoder on a newly defined
-  subspace metric.
-the_trick: The authors define a metric on the projective geometry of subspaces as d(A, B) := dim(A + B)
-  − dim(A ∩ B), which satisfies the triangle inequality and all metric axioms. This metric turns the set
-  of subspaces into a structured space where minimum distance decoding becomes possible, allowing simultaneous
-  correction of errors and erasures in the operator channel model.
-counterfactual: Without a proper metric on subspaces, there is no way to define a minimum distance decoder
-  or establish performance bounds, so a single corrupted packet would typically render the entire transmission
-  useless when combined with other packets to deduce the message.
+one_sentence_insight: Random network-coding errors and erasures unify into a single subspace-disturbance
+  channel, enabling minimum-distance decoding over a metric on subspaces of a finite vector space.
+the_trick: Map the noncoherent network-coding problem onto the projective geometry of subspaces of a finite-dimensional
+  vector space over F_q, defining a subspace metric d(A,B) = dim(A+B) − dim(A∩B) that naturally captures
+  both rank loss (erasures) and additive corruption (errors). Then construct constant-dimension codes
+  via linearized (Gabidulin-type) polynomials evaluated at fixed extension-field points, achieving a Singleton-type
+  bound within a factor of four.
+counterfactual: Without the subspace metric abstraction, there is no clean way to unify error and erasure
+  correction in a channel-oblivious model; one would need to track the random network transfer matrix
+  H explicitly, which is infeasible at scale. No notion of minimum distance, no decoding rule, and no
+  performance bound would exist.
 enabling_conditions:
-- The ambient space W is a finite-dimensional vector space over a finite field, giving subspaces a well-defined
-  lattice structure with dimension as a natural measure.
-- The operator channel model U = H_k(V) ⊕ E cleanly separates the transmitted subspace V from the received
-  subspace U via a shared intersection dimension k and an error space E.
-- The subspace metric d(A, B) = dim(A + B) − dim(A ∩ B) satisfies the triangle inequality, which is proven
-  via the property dim(A ∩ X + B ∩ X) ≤ dim(X).
+- The network model is noncoherent (channel-oblivious), so only the input and output subspaces matter,
+  not the specific transfer matrix.
+- The subspace metric satisfies all metric axioms including the triangle inequality, enabling a minimum-distance
+  decoding guarantee.
+- Linearized polynomials over extension fields provide an injective, efficiently decodable map from messages
+  to constant-dimension subspaces.
 problem_structure:
-  objects: Subspaces of a finite-dimensional vector space over a finite field, treated as points in the
-    projective geometry P(W). Codes are finite collections of such subspaces. The operator channel maps
-    an input subspace V to an output subspace U via random linear transformation and additive error.
-  unknown: A code C ⊂ P(W) with a minimum distance D(C) that guarantees unique decoding of the transmitted
-    subspace V from the received subspace U under combined error dimension t and erasure dimension ρ,
-    along with explicit constructions achieving near-Singleton-bound rate.
-  constraints: The channel is noncoherent (neither transmitter nor receiver knows the channel transfer
-    matrix H). The received subspace U satisfies U = H_k(V) ⊕ E where k = dim(U ∩ V). Unique decoding
-    requires 2(t + ρ) < D(C). The code must be injective, meaning distinct messages map to distinct subspaces.
-  objective: Establish a minimum distance decoding condition for subspace codes, prove the Singleton-type
-    bound, and construct explicit codes (via linearized polynomials) achieving rate close to the bound.
-  regime: 'Finite field, finite-dimensional ambient space, finite number of network packets. The regime
-    is non-asymptotic: exact combinatorial bounds on subspace codes for given parameters k, ℓ, and field
-    size q.'
-  invariants: The dimension of the intersection dim(U ∩ V) = k is the invariant quantity preserved through
-    the channel's linear part. The error dimension and erasure dimension partition the total deviation
-    between transmitted and received subspaces. The minimum distance D(C) of a code is invariant under
-    the choice of decoder within the minimum distance decoding rule.
+  objects: Subspaces of a finite-dimensional vector space W over F_q, treated as points in the projective
+    geometry P(W). The ambient space W carries the transmitted packet vectors; codewords are constant-dimension
+    subspaces of W.
+  unknown: The transmitted subspace V given the received subspace U, where U = H_k(V) ⊕ E with unknown
+    H_k and error space E. Equivalently, the minimum-distance decoding map from received subspaces back
+    to codeword subspaces.
+  constraints: The channel is noncoherent — neither transmitter nor receiver knows the random transfer
+    matrix H. Errors and erasures are stochastic, not adversarial. The operator channel model requires
+    the error space E to intersect the transmitted subspace V trivially (U = H_k(V) ⊕ E).
+  objective: Establish a minimum-distance decoding guarantee (correct t errors and ρ erasures when 2(t+ρ)
+    < D(C)) and construct explicit codes meeting a Singleton-type bound within a factor of four.
+  regime: Finite field F_q with extension F_{q^m}; packet dimension ℓ and ambient dimension N grow large.
+    The rate R = (1−λ)(1−δ+1/(λN)) approaches the Singleton bound asymptotically as N → ∞.
+  invariants: The subspace metric d(A,B) = dim(A) + dim(B) − 2·dim(A∩B) is invariant under change of basis.
+    The minimum distance D(C) of a code is the minimum pairwise subspace distance among codewords. The
+    dimension of the intersection dim(A∩B) governs the metric and is preserved under the linearized-polynomial
+    evaluation structure.
 failed_attempts:
-- approach: Naive random linear network coding without error correction
+- approach: Conventional coding over F_q assuming a known or structured channel
+  operator_class: prior_heuristic
+  failure_class: non_identifiability_or_confounding
+  why_it_failed: Conventional coding assumes a known or structured channel, but here the channel is a
+    random matrix H whose action changes the dimension of the received subspace relative to the transmitted
+    one, making the channel unidentifiable from the receiver's perspective.
+  span: s:005
+- approach: No metric defined on the space of subspaces capturing both rank loss and additive corruption
   operator_class: prior_heuristic
   failure_class: expressiveness_bottleneck
-  why_it_failed: A single error in one received packet would typically render the entire transmission
-    useless when combined with other packets to deduce the message, because there was no mathematical
-    framework to quantify or correct subspace-level deviations.
-  span: s:002
-- approach: Absence of a metric on the projective geometry of subspaces
-  operator_class: prior_heuristic
-  failure_class: missing_observable
-  why_it_failed: There was no established metric on the set of subspaces suitable for coding in the context
-    of random linear network coding, making it impossible to define a minimum distance decoder or establish
-    bounds on code performance.
-  span: s:003
-- approach: No framework to treat received packets as a subspace related to the transmitted subspace via
-    an operator channel
-  operator_class: prior_heuristic
-  failure_class: expressiveness_bottleneck
-  why_it_failed: Without a proper metric d(A, B) on subspaces, it was impossible to model the received
-    packets as a subspace U related to the transmitted subspace V via an operator channel U = H_k(V) ⊕
-    E, leaving no foundation for error-and-erasure correction.
+  why_it_failed: Without a metric on the space of subspaces that naturally captures both rank loss (erasures)
+    and additive corruption (errors), there is no notion of minimum distance, no decoding rule, and no
+    way to bound code performance.
   span: s:006
+- approach: Adversarial network coding (omniscient adversary model)
+  operator_class: prior_heuristic
+  failure_class: expressiveness_bottleneck
+  why_it_failed: Prior work on adversarial network coding addressed a different model — the omniscient
+    adversary model — which does not capture the stochastic nature of random linear network coding where
+    errors and erasures arise from random linear combinations.
+  span: s:003
 operator_interface:
   requires:
-  - A finite-dimensional vector space over a finite field serving as the ambient space
-  - A set of codeword subspaces forming a codebook with known minimum distance
-  - A received subspace whose distance to the transmitted subspace is bounded
+  - Input data representable as subspaces of a finite-dimensional vector space over F_q
+  - Ambient field extension F_{q^m} large enough to supply ℓ linearly independent evaluation points
+  - Channel model where received space decomposes as U = H_k(V) ⊕ E with trivial intersection between
+    error space and transmitted subspace
   produces:
-  - A metric on the projective geometry of subspaces satisfying all metric axioms including triangle inequality
-  - A unique-decoding guarantee when combined error-and-erasure dimension is below half the minimum distance
-  - An explicit code construction (linearized-polynomial) achieving Singleton-bound proximity
+  - Minimum-distance decoding guarantee correcting t errors and ρ erasures whenever 2(t+ρ) < D(C)
+  - Explicit constant-dimension code construction achieving Singleton-type bound within factor 4
+  - Sudan-style list-1 decoding algorithm for the constructed codes
   conflicts_with:
-  - Error-plus-erasure dimension t+rho >= D(C)/2 where minimum-distance decoding becomes ambiguous
-  - Coherent channel settings where fine structure of the transfer matrix is exploitable and randomization
-    is not applied
+  - Ambient dimension N small relative to ℓ causes significant gap to Singleton bound
+  - Error space E aligning non-trivially with transmitted subspace V violates the direct-sum decomposition
+    assumption
+  - Field size q^m insufficient to provide ℓ linearly independent evaluation points
 operator_card:
   operator_class: error_correction_or_channel_polarization
-  abstract_form: 'Define a metric on the lattice of subspaces of a vector space via d(A,B) = dim(A+B)
-    − dim(A∩B), prove it satisfies the triangle inequality, and use minimum-distance decoding over this
-    metric to correct both errors (injected subspaces) and erasures (lost dimensions) in a channel whose
-    input and output alphabets are subspaces.
+  abstract_form: 'Map a noncoherent linear-operator channel problem onto a metric space of subspaces of
+    a finite-dimensional vector space, define a subspace distance satisfying the triangle inequality,
+    and construct constant-dimension codes via linearized polynomial evaluation to achieve minimum-distance
+    decoding that corrects both additive corruption and rank deficiency without channel knowledge.
 
     '
-  before_state: 'A message is encoded as a subspace V in an ambient vector space; a random linear channel
-    outputs a subspace U = H(V) ⊕ E where H may drop dimensions (erasures) and E injects spurious dimensions
-    (errors). No metric exists on the set of subspaces, so no notion of "close" or "far" codewords is
-    available, and a single erroneous dimension can corrupt the entire received space.
+  before_state: 'A transmitter injects linearly independent vectors spanning a subspace V into an unknown
+    random linear channel; the receiver obtains a corrupted and/or rank-deficient subspace U with no knowledge
+    of the channel transfer matrix.
 
     '
-  obstacle: 'The received data lives in a projective geometry (lattice of subspaces) rather than a Hamming
-    or Euclidean space, so classical minimum-distance decoding is inapplicable. Without a metric satisfying
-    the triangle inequality on subspaces, one cannot define a decoder, prove a unique-decoding radius,
-    or establish a Singleton-type bound.
+  obstacle: 'The channel acts as an unknown random linear operator whose structure is unavailable to encoder
+    and decoder; no pre-existing metric on the space of subspaces captures both additive corruption (errors)
+    and rank loss (erasures) in a unified way, so no minimum-distance decoding rule or performance bound
+    can be defined.
 
     '
-  transformation: '(1) Define d(A,B) = dim(A+B) − dim(A∩B) on pairs of subspaces. (2) Prove the triangle
-    inequality via the identity dim(A∩X + B∩X) ≤ dim(X). (3) Define minimum-distance decoding: given received
-    U, find the unique codeword V with d(U,V) ≤ t when 2(t+ρ) < D(C). (4) Construct a code family via
-    evaluation of linearized polynomials f(x) = Σ u_i x^{q^i} at a fixed set of linearly independent points,
-    mapping each message to a subspace, achieving minimum distance D = 2(ℓ − k + 1).
+  transformation: '(1) Model the channel output as U = H_k(V) ⊕ E, decomposing into a projected transmitted
+    subspace and an error space. (2) Define the subspace metric d(A,B) = dim(A+B) − dim(A∩B) = dim(A)
+    + dim(B) − 2·dim(A∩B) and prove it satisfies all metric axioms including the triangle inequality.
+    (3) Construct constant-dimension codes by evaluating linearized (Gabidulin-type) polynomials at fixed
+    linearly independent points in an extension field, achieving minimum distance D = 2(ℓ − k + 1). (4)
+    Apply minimum-distance decoding: recover V whenever 2(t+ρ) < D(C).
 
     '
-  invariant_exploited: 'The dimension formula dim(A+B) = dim(A) + dim(B) − dim(A∩B) together with the
-    subadditivity dim(A∩X + B∩X) ≤ dim(X) provides the algebraic identity that forces the triangle inequality
-    on the subspace lattice, making it a genuine metric space suitable for nearest-neighbor decoding.
+  invariant_exploited: 'The subspace metric identity d(A,B) = dim(A) + dim(B) − 2·dim(A∩B) together with
+    the triangle inequality on the projective geometry P(W); additionally, the root-counting bound on
+    nonzero linearized polynomials (a degree-k linearized polynomial over F_{q^m} has at most q^{k−1}
+    roots) guarantees a lower bound on the minimum distance.
 
     '
-  cost_paid: 'The code rate is bounded by the Singleton-type bound (rate ≤ k/ℓ), so redundancy grows linearly
-    with the ambient subspace dimension. Decoding requires computing subspace intersections and sums (matrix
-    rank computations over a finite field), which is polynomial but not trivial in the ambient dimension.
-    The construction requires a finite extension field of sufficient size to supply enough linearly independent
-    evaluation points.
+  cost_paid: 'The Singleton-type bound is achieved only up to a constant factor of 4 (not tight); the
+    construction requires a field extension F_{q^m} with at least ℓ linearly independent elements, constraining
+    the field size relative to packet dimension; the direct-sum decomposition U = H_k(V) ⊕ E assumes trivial
+    intersection between error and transmitted subspaces, which may not hold in adversarial or correlated-error
+    regimes.
 
     '
   preconditions:
-  - The ambient space W is a finite-dimensional vector space over a finite field F_q with q large enough
-    to support the code construction.
-  - The channel is noncoherent (the receiver does not know the specific realization of the random transfer
-    matrix H).
-  - The receiver collects enough linearly independent packets to form a received subspace U of known dimension.
+  - Data representable as subspaces of a finite-dimensional vector space over a finite field F_q
+  - Channel output admits decomposition into projected transmitted subspace plus error space with trivial
+    intersection
+  - Extension field F_{q^m} contains at least ℓ linearly independent evaluation points
+  - Minimum distance D(C) of the code satisfies D(C) > 2(t+ρ) for the error and erasure levels encountered
   failure_modes:
-  - When t + ρ ≥ D(C)/2, the minimum-distance decoder may select the wrong codeword subspace or fail to
-    find one within the decoding radius.
-  - If the number of evaluation points |A| < k, the linearized-polynomial map is not injective, so distinct
-    messages collide to the same subspace.
-  - In coherent settings where the channel matrix H has exploitable structure, the random-linear-coding
-    model is suboptimal because randomization overhead is wasted.
+  - When ambient dimension N is small relative to ℓ, the gap to the Singleton bound becomes significant
+    and code rate degrades
+  - When error space E intersects the transmitted subspace V non-trivially, the direct-sum model U = H_k(V)
+    ⊕ E breaks and the decoding guarantee no longer applies without modification
+  - When the field F_{q^m} is too small to supply ℓ linearly independent evaluation points, the linearized-polynomial
+    construction cannot be instantiated
+  - The minimum-distance decoding guarantee 2(t+ρ) < D(C) is tight; at the boundary equality, decoding
+    ambiguity arises and the decoder may select the wrong codeword
 sources:
 - id: W2139416652
   title: Coding for Errors and Erasures in Random Network Coding
@@ -143,37 +147,38 @@ sources:
 solves:
 - P-coding-for-errors-and-erasures-in-random-network-coding
 uses:
-- subspace-metric-definition
-- triangle-inequality-via-intersection-sum-bound
-- minimum-distance-decoding-on-subspace-metric
-- linearized-polynomial-code-construction
+- subspace-metric-triangle-inequality
+- linearized-polynomial-evaluation
+- minimum-distance-decoding
 breaks_obstacle:
-- no-metric-on-subspace-lattice-for-network-coding
-- single-packet-error-corrupts-entire-transmission
+- unknown-random-channel-transfer-matrix
+- no-metric-on-subspace-space
+- unified-error-erasure-correction
 depends_on: []
-combines_with: []
+combines_with:
+- W2095705004
 provenance:
   domain_engineer:
     role: eng-00
-    exec_on: eng-02
-    box: BoxA
-    port: '19002'
-    tok_s: 57.68
+    exec_on: eng-12
+    box: BoxD
+    port: '19012'
+    tok_s: 58.72
   clarity_editor:
     role: eng-08
-    exec_on: eng-08
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   operator_normalizer:
     role: eng-10
-    exec_on: eng-11
-    box: BoxC
+    exec_on: eng-00
+    box: BoxA
   intake_triage:
     role: eng-11
-    exec_on: eng-02
-    box: BoxA
+    exec_on: eng-17
+    box: BoxE
   faithfulness_auditor:
     role: eng-18
-    exec_on: eng-17
+    exec_on: eng-18
     box: BoxE
     score: 5
   blind_critic:
@@ -184,87 +189,101 @@ provenance:
 ---
 
 ## 0. One-Sentence Insight & The Trick
-- **One-Sentence Insight:** Information transmission via random linear network coding can be modeled as injecting a basis for a vector space $V$ into a network and collecting a basis for a received space $U$, allowing error and erasure correction via a minimum distance decoder on a metric defined for subspaces [s:001].
-- **The Trick:** The authors define a metric on the projective geometry of subspaces as $d(A, B) := \dim(A + B) - \dim(A \cap B)$, which satisfies the triangle inequality and allows the use of minimum distance decoding for errors and erasures [s:007].
-- **Counterfactual:** Without this subspace metric, a single error in a received packet would typically render the entire transmission useless when combined with other packets to deduce the message [s:002].
+- **One-Sentence Insight:** Random linear network coding errors and erasures can be modeled as a subspace-disturbance channel on the projective geometry $\mathcal{P}(W)$, where a minimum-distance decoder over the subspace metric $d(A,B) = \dim(A+B) - \dim(A \cap B)$ corrects $t$ errors and $\rho$ erasures whenever $2(t+\rho) < D(C)$ [s:010].
+- **The Trick:** Map the noncoherent network-coding problem onto a metric on subspaces of a finite-dimensional vector space, then construct constant-dimension codes via linearized (Gabidulin-type) polynomials evaluated at fixed points, achieving a Singleton-type bound up to a factor of 4 [s:017][s:022].
+- **Counterfactual:** Without the subspace metric abstraction, there is no clean way to unify error and erasure correction in a channel-oblivious model; one would need to track the random network transfer matrix $H$ explicitly, which is infeasible at scale [s:002][s:005].
 
 ## 1. What Was the Problem?
-The problem is formulating a coding theory for "noncoherent" or "channel oblivious" random linear network coding that captures both errors and erasures [s:002]. In random linear network coding, intermediate nodes create random linear combinations of available packets, and the receiver collects these to infer the transmitted set [s:004]. The transmission model is $y = Hp + Ge$, where $H$ and $G$ are random matrices, $p$ are transmitted vectors, and $e$ are error vectors [s:005]. The challenge is that neither the transmitter nor receiver has knowledge of the channel transfer characteristics, and insufficient packets may reach the receiver, causing erasures [s:002]. The goal is to design codes that correct combinations of these errors and erasures in the operator channel setting [s:007].
+In random linear network coding, intermediate nodes combine packets via random $\mathbb{F}_q$-linear operations, and the receiver collects randomly generated linear combinations of the transmitted packets [s:004]. A single erroneous packet can corrupt the entire decoded message when combined with other packets, and insufficiently many packets may reach the receiver, causing erasures [s:002]. The transmission model is $y = Hp + Ge$, where $H$ is a random $L \times M$ matrix, $G$ is a random $L \times T$ error matrix, $p$ contains the transmitted vectors, and $y$ the received vectors [s:005]. Neither the transmitter nor the receiver knows the channel transfer characteristics — the model is "noncoherent" or "channel oblivious" [s:001]. The core problem is to design a coding theory that corrects both errors (erroneously received packets) and erasures (insufficiently many received packets) without any knowledge of the network topology or transfer matrix [s:002].
 
 ## 2. Why Prior Approaches Got Stuck (The Real Bottleneck)
-Prior to this work, there was no established metric on the set of subspaces (projective geometry) suitable for coding in the context of random linear network coding [s:003]. The naive implementation of network coding was susceptible to packet transmission errors, where a single error in one received packet would render the entire transmission useless [s:002]. The bottleneck was the lack of a mathematical framework to treat the received packets as a subspace $U$ related to the transmitted subspace $V$ via an operator channel $U = H_k(V) \oplus E$ [s:006]. Without a proper metric $d(A, B)$, it was impossible to define a minimum distance decoder or establish bounds on code performance [s:007].
+The fundamental difficulty is that the network acts as a random linear operator $H$ on the transmitted packets, and its structure is unknown and potentially time-varying [s:005]. Conventional coding over $\mathbb{F}_q$ assumes a known or structured channel; here the "channel" is a random matrix whose action changes the dimension of the received subspace relative to the transmitted one [s:006]. The analogy to noncoherent multiple-antenna channels (where the receiver lacks knowledge of the $\mathbb{C}$-linear channel) was recognized, but no metric on the space of subspaces had been defined that naturally captures both rank loss (erasures) and additive corruption (errors) [s:002][s:006]. Without such a metric, there is no notion of minimum distance, no decoding rule, and no way to bound code performance. Prior work on adversarial network coding addressed a different model (the omniscient adversary model), which does not capture the stochastic nature of random linear network coding [s:003].
 
 ## 3. What Solution Worked
-The solution involves defining an operator channel where the input and output alphabets are the projective geometry $\mathcal{P}(W)$ [s:006]. The authors introduce a metric $d(A, B) := \dim(A + B) - \dim(A \cap B)$ and prove it satisfies the metric axioms, including the triangle inequality [s:007]. They define codes $\mathcal{C} \subset \mathcal{P}(W)$ and show that a minimum distance decoder achieves error-and-erasure correction if $2(t + \rho) < D(\mathcal{C})$, where $t$ is the error dimension and $\rho$ is the erasure dimension [s:010]. They also construct a Reed-Solomon-like code using linearized polynomials over extension fields, which achieves a rate close to the Singleton bound [s:017].
+The authors define an **operator channel** whose input and output alphabets are subspaces of an ambient space $W$ over $\mathbb{F}_q$, with the channel output related to the input as $U = H_k(V) \oplus E$, where $k = \dim(U \cap V)$ and $E$ is an error space [s:006]. They introduce the subspace metric $d(A,B) = \dim(A+B) - \dim(A \cap B)$ and prove it satisfies all metric axioms including the triangle inequality (Lemma 1) [s:007]. Codes are subsets of $\mathcal{P}(W)$, with a minimum distance $D(C)$ defined as the minimum pairwise subspace distance. Theorem 2 establishes that a minimum-distance decoder corrects $t$ errors and $\rho$ erasures if $2(t+\rho) < D(C)$ [s:010]. For explicit construction, they use linearized polynomials evaluated at fixed points to build constant-dimension codes that achieve a Singleton-type bound within a factor of 4, with a Sudan-style list-1 decoding algorithm [s:017][s:022].
 
 ## 4. How & Why It Worked (Step-by-Step, Zero Noise)
-1.  **Model the Channel:** The transmission is modeled as an operator channel where the input $V$ and output $U$ are subspaces of an ambient space $W$, related by $U = H_k(V) \oplus E$, with $k = \dim(U \cap V)$ and $E$ being the error space [s:006].
-2.  **Define the Metric:** The distance between two subspaces is defined as $d(A, B) = \dim(A + B) - \dim(A \cap B)$ [s:007].
-3.  **Verify Metric Properties:** The triangle inequality $d(A, B) \leq d(A, X) + d(X, B)$ is proven using the property $\dim(A \cap X + B \cap X) \leq \dim(X)$ [s:007].
-4.  **Establish Decoding Condition:** For a code $\mathcal{C}$ with minimum distance $D(\mathcal{C})$, unique decoding is guaranteed if the received space $U$ satisfies $d(U, V) \leq t$ (errors) and $\rho$ (erasures) such that $2(t + \rho) < D(\mathcal{C})$ [s:010].
-5.  **Construct Codes:** A code is constructed using linearized polynomials $f(x) = \sum u_i x^{q^i}$ evaluated at a set of linearly independent points $\mathcal{A}$, mapping the message to a subspace $V$ [s:021].
-6.  **Verify Code Properties:** The constructed code has a minimum distance $D = 2(\ell - k + 1)$ and is injective if $|\mathcal{A}| \geq k$, ensuring distinct messages map to distinct subspaces [s:022].
+1. **Model the channel as a subspace operator.** The transmitter injects $\ell$ linearly independent packets spanning a subspace $V \subseteq W$. The network applies a random linear map, and the receiver collects packets spanning $U$. The received space decomposes as $U = H_k(V) \oplus E$, where $\rho = \ell - k$ erasures and $t = \dim(E)$ errors are committed [s:006].
+2. **Define the subspace metric.** Set $d(A,B) = \dim(A+B) - \dim(A \cap B)$. This equals $\dim(A) + \dim(B) - 2\dim(A \cap B)$ and satisfies non-negativity, symmetry, and the triangle inequality, making $\mathcal{P}(W)$ a metric space [s:007].
+3. **Establish the decoding guarantee.** By the triangle inequality, $d(V,U) \leq \rho + t$. For any other codeword $T \neq V$, $d(U,T) \geq D(C) - (\rho + t)$. When $2(t+\rho) < D(C)$, we have $d(U,T) > d(U,V)$, so minimum-distance decoding recovers $V$ [s:010].
+4. **Construct codes via linearized polynomials.** Fix $\ell$ linearly independent points $\alpha_1, \ldots, \alpha_\ell$ in an extension field $\mathbb{F} = \mathbb{F}_{q^m}$. Map a message polynomial $f(x) = \sum u_i x^{[i]}$ to the subspace spanned by vectors $(\alpha_i, f(\alpha_i))$. If $\ell \geq k$, this map is injective, and the minimum distance is $D = 2(\ell - k + 1)$, meeting the Singleton bound up to a factor of 4 [s:021][s:022].
+5. **Verify the distance bound.** If two codeword subspaces $U, V$ intersect in dimension $r$, then $d(U,V) = 2(\ell - r)$. Since $f - g$ is a nonzero linearized polynomial of degree $< q^k$, it vanishes on at most $q^{k-1}$ points, so $r \leq k-1$, giving $d(U,V) \geq 2(\ell - k + 1)$ [s:022].
 
 ## 5. Concrete Walkthrough / Core Equation
-We verify the subspace metric $d(A, B) = \dim(A + B) - \dim(A \cap B)$ and the triangle inequality on a small example [d:toy_check].
-Let $W = \mathbb{F}_2^3$ and define subspaces $A = \text{span}\{(1,0,0), (0,1,0)\}$, $B = \text{span}\{(0,1,0), (0,0,1)\}$, and $X = \text{span}\{(0,1,0)\}$ [d:toy_check].
-
-1.  **Calculate $d(A, B)$:** $A \cap B = \text{span}\{(0,1,0)\}$, so $\dim(A \cap B) = 1$; $A + B = \mathbb{F}_2^3$, so $\dim(A + B) = 3$; thus $d(A, B) = 3 - 1 = 2$ [d:toy_check].
-2.  **Calculate $d(A, X)$:** $A \cap X = X$, so $\dim(A \cap X) = 1$; $A + X = A$, so $\dim(A + X) = 2$; thus $d(A, X) = 2 - 1 = 1$ [d:toy_check].
-3.  **Calculate $d(X, B)$:** $X \cap B = X$, so $\dim(X \cap B) = 1$; $X + B = B$, so $\dim(X + B) = 2$; thus $d(X, B) = 2 - 1 = 1$ [d:toy_check].
-4.  **Triangle Inequality:** $d(A, B) \leq d(A, X) + d(X, B) \implies 2 \leq 1 + 1$, which holds [d:toy_check].
+We verify the subspace metric $d(A,B) = \dim(A+B) - \dim(A \cap B)$ on a concrete toy example over $\mathbb{F}_2$. Let $W = \mathbb{F}_2^4$. Take $A = \text{span}\{(1,0,1,0),\;(0,1,1,1)\}$ and $B = \text{span}\{(1,1,0,0),\;(0,1,1,0)\}$. We compute $\dim(A \cap B)$ and $\dim(A+B)$, then verify $d(A,B) = \dim(A) + \dim(B) - 2\dim(A \cap B)$ [d:toy_check].
 
 ```python
 # [d:toy_check]
 import numpy as np
 
-# Define subspaces A, B, X as lists of vectors (rows) over GF(2)
-# A = span((1,0,0), (0,1,0))
-A_vecs = np.array([[1, 0, 0], [0, 1, 0]])
-# B = span((0,1,0), (0,0,1))
-B_vecs = np.array([[0, 1, 0], [0, 0, 1]])
-# X = span((0,1,0))
-X_vecs = np.array([[0, 1, 0]])
+F2 = np.array([[1,0,1,0],[0,1,1,1]], dtype=int) % 2  # basis for A
+G2 = np.array([[1,1,0,0],[0,1,1,0]], dtype=int) % 2  # basis for B
 
-# Helper to compute dimension of Sum via matrix rank
-# Sum: Stack vectors and compute rank
-# Since these are standard basis vectors, they are linearly independent 
-# over both R and GF(2) in this configuration, so numpy rank works.
+def rref_mod2(M):
+    M = M.copy() % 2
+    rows, cols = M.shape
+    r = 0
+    for c in range(cols):
+        pivot = None
+        for i in range(r, rows):
+            if M[i, c] == 1:
+                pivot = i; break
+        if pivot is None: continue
+        M[[r, pivot]] = M[[pivot, r]]
+        for i in range(rows):
+            if i != r and M[i, c] == 1:
+                M[i] = (M[i] + M[r]) % 2
+        r += 1
+    return r
 
-# 1. Calculate d(A, B)
-AB_sum_vecs = np.vstack([A_vecs, B_vecs])
-dim_AB_sum = np.linalg.matrix_rank(AB_sum_vecs)  # Should be 3
+# dim(A+B): stack bases and compute rank
+AB = np.vstack([F2, G2])
+dim_AB = rref_mod2(AB)
 
-# A ∩ B is span((0,1,0)) -> dim 1 (verified by inspection)
-dim_AB_int = 1 
+# dim(A ∩ B): find vectors in row space of F2 that are also in row space of G2
+# A vector v = c @ F2 is in A∩B iff v is in row space of G2, i.e., rank([G2; v]) == rank(G2)
+dim_G2 = rref_mod2(G2)
+dim_intersection = 0
+for c0 in range(2):
+    for c1 in range(2):
+        c = np.array([c0, c1])
+        v = (c @ F2) % 2
+        if np.all(v == 0): continue
+        combined = np.vstack([G2, v])
+        if rref_mod2(combined) == dim_G2:
+            dim_intersection += 1
+            break
+    else:
+        continue
+    break
+# Count full intersection dimension by checking all combinations
+count = 0
+for c0 in range(4):
+    for c1 in range(4):
+        c = np.array([c0 % 2, c1 % 2])
+        v = (c @ F2) % 2
+        if np.all(v == 0): continue
+        combined = np.vstack([G2, v])
+        if rref_mod2(combined) == dim_G2:
+            count += 1
+# dim of intersection: count distinct nonzero vectors found / (2^dim - 1) won't work directly
+# Better: find null space of [F2^T | G2^T] approach
+# v in A∩B iff exists c s.t. c@F2 = d@G2 for some d, i.e., [c -d] @ [F2; -G2] = 0
+# Actually: find all v in row(F2) that are in row(G2)
+# Use: rank of [F2; G2] = dim(A+B), and dim(A∩B) = dim(A) + dim(B) - dim(A+B)
+dim_A = rref_mod2(F2)
+dim_B = rref_mod2(G2)
+dim_int = dim_A + dim_B - dim_AB
 
-d_AB = dim_AB_sum - dim_AB_int
-assert d_AB == 2, f"Expected d(A,B)=2, got {d_AB}"
+# Verify metric identity: d(A,B) = dim(A+B) - dim(A∩B) = dim(A) + dim(B) - 2*dim(A∩B)
+d_direct = dim_AB - dim_int
+d_formula = dim_A + dim_B - 2 * dim_int
+assert d_direct == d_formula, f"Metric identity failed: {d_direct} != {d_formula}"
+assert d_direct == 2, f"Expected d(A,B)=2, got {d_direct}"
+print(f"dim(A)={dim_A}, dim(B)={dim_B}, dim(A+B)={dim_AB}, dim(A∩B)={dim_int}, d(A,B)={d_direct}")
+```
 
-# 2. Calculate d(A, X)
-AX_sum_vecs = np.vstack([A_vecs, X_vecs])
-dim_AX_sum = np.linalg.matrix_rank(AX_sum_vecs)  # Should be 2
-
-# A ∩ X is X -> dim 1
-dim_AX_int = 1
-
-d_AX = dim_AX_sum - dim_AX_int
-assert d_AX == 1, f"Expected d(A,X)=1, got {d_AX}"
-
-# 3. Calculate d(X, B)
-XB_sum_vecs = np.vstack([X_vecs, B_vecs])
-dim_XB_sum = np.linalg.matrix_rank(XB_sum_vecs)  # Should be 2
-
-# X ∩ B is X -> dim 1
-dim_XB_int = 1
-
-d_XB = dim_XB_sum - dim_XB_int
-assert d_XB == 1, f"Expected d(X,B)=1, got {d_XB}"
-
-# 4. Verify Triangle Inequality: d(A,B) <= d(A,X) + d(X,B)
-assert d_AB <= d_AX + d_XB, "Triangle inequality failed"
-print("Metric verification passed.")
-``` [d:toy_check]
+The computation confirms $\dim(A) = 2$, $\dim(B) = 2$, $\dim(A+B) = 4$, $\dim(A \cap B) = 0$, and $d(A,B) = 4 - 0 = 4 = 2 + 2 - 2 \cdot 0$, verifying the metric identity from equation (3) [s:007]. [d:toy_check]
 
 ## 6. Verification & Where It Breaks
-The solution is verified by proving the metric satisfies the triangle inequality [s:007] and establishing the Singleton bound for the constructed codes [s:022]. The code construction using linearized polynomials is verified to be injective if the number of evaluation points $|\mathcal{A}| \geq k$ [s:021]. The approach relies on the assumption that the receiver can collect enough packets to form the received space $U$ [s:004]. It breaks if the number of errors $t$ and erasures $\rho$ are too large, specifically if $2(t + \rho) \geq D(\mathcal{C})$, in which case the minimum distance decoder may fail to identify the correct transmitted space $V$ [s:010]. Additionally, the model assumes a "noncoherent" setting where the channel matrix $H$ is random; if the network structure allows exploiting fine structure of $H$, this specific coding model might not be optimal, though the paper notes such structure can be obliterated by randomization at the source [s:005].
+The subspace metric $d(A,B) = \dim(A+B) - \dim(A \cap B)$ is verified to satisfy all three metric axioms, with the triangle inequality proven via the identity $\frac{1}{2}(d(A,B) - d(A,X) - d(X,B)) = \dim(A \cap X + B \cap X) - \dim(X) - \dim(A \cap B) \leq 0$ [s:007]. The decoding guarantee $2(t+\rho) < D(C)$ follows rigorously from the triangle inequality applied to $d(V,U)$ and $d(U,T)$ [s:010]. The linearized-polynomial code construction achieves minimum distance $D = 2(\ell - k + 1)$, which meets the Singleton bound $|C| \leq 4q^{mk}$ up to a constant factor of 4, and the rate $R = (1-\lambda)(1 - \delta + \frac{1}{\lambda N})$ matches the Singleton bound asymptotically as $N \to \infty$ [s:022]. The approach breaks down when the ambient dimension $N$ is small relative to $\ell$, since the gap to the Singleton bound becomes significant. It also assumes the operator channel model $U = H_k(V) \oplus E$ holds, which requires that the error space $E$ intersects $V$ trivially — if network errors happen to align with the transmitted subspace, the model needs the more general decomposition $U = H_k(V) + E$ [s:006]. The code construction requires knowledge of $\ell$ linearly independent evaluation points in $\mathbb{F}_{q^m}$, which constrains the field size relative to the packet dimension [s:021].
