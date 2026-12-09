@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1302.2257",
+  "md_path": "streams/physics/solved/2013-current-driven-dynamics-of-chiral-ferromagnetic-domain-walls-arxiv-1302.2257.md",
+  "md_sha256": "b6783c439a74da2585b51aa0be1be6b227b695ba3bf58c2b2ef18bb7cad51eea",
+  "source_sha256": "f06683965f3eb2bdbd6ae41d2a8fa3f130ef3af6c823bafd99dac973e230d276",
+  "canonical_title": "Current-driven dynamics of chiral ferromagnetic domain walls",
+  "canonical_year": 2013,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T06:28:51.386903+00:00"
+}
