@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "PMC-4854736",
+  "md_path": "streams/neuroscience/solved/2016-trem2-mediated-early-microglial-response-limits-diffusion-and-toxici-pmc-4854736.md",
+  "md_sha256": "1e28a87ac216b602a1b062397a777f1d5873b1c2a0003ec3538f2678875708db",
+  "source_sha256": "f6120ae36ff1dca5b5f3439c3dcc3daf48f41c409e8ac6bf6c2ae639529a5f8d",
+  "canonical_title": "TREM2-mediated early microglial response limits diffusion and toxicity of amyloid plaques",
+  "canonical_year": 2016,
+  "epistemic_status": "replicated",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:26:35.560773+00:00"
+}
