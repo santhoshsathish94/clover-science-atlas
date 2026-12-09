@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-2204.08890",
+  "md_path": "streams/earth-climate/solved/2022-membrane-electrode-assemblies-for-flow-electrode-capacitive-deioniza-arxiv-2204.08890.md",
+  "md_sha256": "ec51502ba5385b423ae74021c45b3f25c60b7eb4a9cc2de6c1cc936515b7b808",
+  "source_sha256": "6091b7536af92a83ccad8948c0b5cc69b3f884f9be9c665854b05ed335fecfc9",
+  "canonical_title": "Membrane-electrode assemblies for flow-electrode capacitive deionization",
+  "canonical_year": 2022,
+  "epistemic_status": "claimed_preprint",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 4,
+  "critic_score": 4,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T12:46:11.646934+00:00"
+}
