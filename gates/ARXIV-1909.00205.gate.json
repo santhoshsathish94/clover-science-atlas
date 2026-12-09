@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-1909.00205",
+  "md_path": "streams/engineering/solved/2020-ultrafast-machine-vision-with-2d-material-neural-network-image-senso-arxiv-1909.00205.md",
+  "md_sha256": "b5679782c74bea0e2845ea2046778e2e71095c23f79725992cc2cbf79c7bb6ff",
+  "source_sha256": "b6a41fc629ee13537833a2b9225b9a1c655a22daaea33903ac6e956d270d3785",
+  "canonical_title": "Ultrafast machine vision with 2D material neural network image sensors",
+  "canonical_year": 2020,
+  "epistemic_status": "benchmark",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T08:47:17.912734+00:00"
+}
