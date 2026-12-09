@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.1",
+  "id": "ARXIV-0808.3572",
+  "md_path": "streams/computer-science/solved/2010-model-based-compressive-sensing-arxiv-0808.3572.md",
+  "md_sha256": "5313c84bcee59374256b764b3dfad606eed2a1d2fe2df4ed3c49933014baa957",
+  "source_sha256": "79637c5f895ecea2bb4cbd80b862bdbb0b94eb9f23a0153ee1e8dd6f7cbb6400",
+  "canonical_title": "Model-Based Compressive Sensing",
+  "canonical_year": 2010,
+  "epistemic_status": "proved",
+  "passed": true,
+  "pillars": {
+    "identity_verified": true,
+    "source_verified": true,
+    "findings_verified": true,
+    "explanation_verified": true
+  },
+  "auditor_score": 5,
+  "critic_score": 5,
+  "sympy_checks_passed": 1,
+  "errors": [],
+  "verified_at": "2026-12-09T07:26:38.976612+00:00"
+}
